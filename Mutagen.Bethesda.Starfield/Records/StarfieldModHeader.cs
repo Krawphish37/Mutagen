@@ -53,6 +53,16 @@ public partial class StarfieldModHeader : IModHeaderInteriorCellCount
         Blueprint = 0x0000_0800,
     }
 
+    /// <summary>
+    /// The form type of a TNAM transient type (CK only; ignored by the game). xEdit 4.1.5r names the two Starfield.esm
+    /// has; other values read as their number.
+    /// </summary>
+    public enum TransientFormType
+    {
+        DialogTopic = 89,
+        Scene = 136,
+    }
+
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     int IModHeaderCommon.RawFlags
     {

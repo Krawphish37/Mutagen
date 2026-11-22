@@ -40,7 +40,7 @@ namespace Mutagen.Bethesda.Starfield
 {
     #region Class
     /// <summary>
-    /// Implemented by: [LocationCell, LocationFallback, LocationKeyword, LocationObjectId, LocationObjectType, LocationTarget]
+    /// Implemented by: [LocationCell, LocationFallback, LocationKeyword, LocationObjectId, LocationObjectType, LocationTarget, LocationUnknownKeyword]
     /// </summary>
     public abstract partial class ALocationTarget :
         IALocationTarget,
@@ -355,7 +355,7 @@ namespace Mutagen.Bethesda.Starfield
 
     #region Interface
     /// <summary>
-    /// Implemented by: [LocationCell, LocationFallback, LocationKeyword, LocationObjectId, LocationObjectType, LocationTarget]
+    /// Implemented by: [LocationCell, LocationFallback, LocationKeyword, LocationObjectId, LocationObjectType, LocationTarget, LocationUnknownKeyword]
     /// </summary>
     public partial interface IALocationTarget :
         IALocationTargetGetter,
@@ -365,7 +365,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [LocationCell, LocationFallback, LocationKeyword, LocationObjectId, LocationObjectType, LocationTarget]
+    /// Implemented by: [LocationCell, LocationFallback, LocationKeyword, LocationObjectId, LocationObjectType, LocationTarget, LocationUnknownKeyword]
     /// </summary>
     public partial interface IALocationTargetGetter :
         ILoquiObject,

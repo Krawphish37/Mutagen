@@ -38,6 +38,13 @@
       <FormLink name="Link" refName="Keyword" />
     </Fields>
   </Object>
+  <!-- Kind 16: xEdit's enum leaves it unnamed ("Unknown 16") but reads its value as a keyword's FormID. Starfield.esm's
+       DMP_ packages use it (DMP_Room_SandboxKeyword, DMP_Room_HoldPositionKeyword), 22 locations -->
+  <Object name="LocationUnknownKeyword" baseClass="ALocationTarget" objType="Subrecord" selectorValue="UnknownKeyword">
+    <Fields>
+      <FormLink name="Link" refName="Keyword" />
+    </Fields>
+  </Object>
   <Object name="LocationFallback" baseClass="ALocationTarget" objType="Subrecord" selectorValue="*">
     <Fields>
       <Enum name="Type" enumName="LocationTargetRadius.LocationType" byteLength="4" />

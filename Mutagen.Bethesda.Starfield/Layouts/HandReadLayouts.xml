@@ -365,8 +365,9 @@
     <Bytes length="3" field="PreferredSpeedUnknown" />
   </Define>
   <!-- A package target (PTDA): an int32 picks the class (0 a specific reference, 1 an object ID, 2 an object type, 3 a
-       linked reference, 4 an alias, 5 interrupt data, 6 self, 7 a keyword, any other an unknown target, which keeps the
-       number), then its 4 bytes, then CountOrDistance. APackageTarget.CreateFromBinary (Records/Major Records/APackageTarget.cs). -->
+       linked reference, 4 an alias, 5 interrupt data, 6 self, 7 a keyword, 8 a ref collection alias, 9 the scene's
+       primary actor, any other an unknown target, which keeps the number), then its 4 bytes, then CountOrDistance.
+       APackageTarget.CreateFromBinary (Records/Major Records/APackageTarget.cs). -->
   <Define name="PackageTarget">
     <I32 name="targetType" />
     <Switch on="targetType">
@@ -378,6 +379,8 @@
       <Case value="5" type="PackageTargetInterruptData"><U32 field="Data" /></Case>
       <Case value="6" type="PackageTargetSelf"><I32 field="Data" /></Case>
       <Case value="7" type="PackageTargetKeyword"><FormID field="Keyword" /></Case>
+      <Case value="8" type="PackageTargetRefCollectionAlias"><I32 field="Alias" /></Case>
+      <Case value="9" type="PackageTargetScenePrimaryActor"><I32 field="Data" /></Case>
       <Default type="PackageTargetUnknown"><Const field="Type" value="$targetType" /><I32 field="Data" /></Default>
     </Switch>
     <I32 field="CountOrDistance" />

@@ -33,7 +33,8 @@
   </Object>
   <Object name="TransientType" recordType="TNAM" objType="Subrecord">
     <Fields>
-      <UInt32 name="FormType" />
+      <!-- xEdit 4.1.5r names the two kinds Starfield.esm has: 89 Dialogue Topic, 136 Scene -->
+      <Enum name="FormType" enumName="StarfieldModHeader.TransientFormType" byteLength="4" />
       <List name="Links">
         <FormLink refName="StarfieldMajorRecord" />
       </List>

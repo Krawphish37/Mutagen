@@ -16,7 +16,10 @@ partial class APackageTarget
         RefAlias,
         InterruptData,
         Self,
-        Keyword
+        Keyword,
+        // xEdit 4.1.5's PTDA kinds 8 and 9
+        RefCollectionAlias,
+        ScenePrimaryActor
     }
 
     public static APackageTarget CreateFromBinary(MutagenFrame frame)
@@ -56,6 +59,14 @@ partial class APackageTarget
             APackageTarget.Type.Keyword => new PackageTargetKeyword()
             {
                 Keyword = new FormLink<IKeywordGetter>(FormKeyBinaryTranslation.Instance.Parse(frame))
+            },
+            APackageTarget.Type.RefCollectionAlias => new PackageTargetRefCollectionAlias()
+            {
+                Alias = frame.ReadInt32()
+            },
+            APackageTarget.Type.ScenePrimaryActor => new PackageTargetScenePrimaryActor()
+            {
+                Data = frame.ReadInt32()
             },
             _ => new PackageTargetUnknown()
             {
@@ -99,6 +110,12 @@ partial class APackageTarget
                 break;
             case PackageTargetKeyword r:
                 ValuePositionRecorder.At(nameof(r.Keyword), at + 4, 4);
+                break;
+            case PackageTargetRefCollectionAlias r:
+                ValuePositionRecorder.At(nameof(r.Alias), at + 4, 4);
+                break;
+            case PackageTargetScenePrimaryActor r:
+                ValuePositionRecorder.At(nameof(r.Data), at + 4, 4);
                 break;
             case PackageTargetUnknown r:
                 // A kind Mutagen has no class for is kept as the Type value
@@ -154,6 +171,14 @@ partial class APackageTargetBinaryWriteTranslation
             case PackageTargetKeyword r:
                 writer.Write((int)APackageTarget.Type.Keyword);
                 FormKeyBinaryTranslation.Instance.Write(writer, r.Keyword);
+                break;
+            case PackageTargetRefCollectionAlias r:
+                writer.Write((int)APackageTarget.Type.RefCollectionAlias);
+                writer.Write(r.Alias);
+                break;
+            case PackageTargetScenePrimaryActor r:
+                writer.Write((int)APackageTarget.Type.ScenePrimaryActor);
+                writer.Write(r.Data);
                 break;
             case PackageTargetUnknown r:
                 writer.Write(r.Type);

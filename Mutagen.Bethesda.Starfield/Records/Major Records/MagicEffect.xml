@@ -41,7 +41,8 @@
           <Float name="DualCastingScale" />
           <Enum name="Flags" enumName="MagicEffect.Flag" byteLength="4" />
           <UInt32 name="MinimumSkillLevel" />
-          <UInt16 name="UnknownCounterEffectCount" unknown="true" />
+          <!-- xEdit 4.1.5r: Unused (it was "wbUnknown(2) // unused Counter Effect count?"); 0 in all 853 MGEF of Starfield.esm -->
+          <UInt16 name="Unused" />
           <Float name="SecondActorValueWeight" />
           <Float name="SkillUsageMultiplier" />
           <Float name="TaperCurve" />

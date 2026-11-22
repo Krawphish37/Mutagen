@@ -177,6 +177,18 @@
       <FormLink name="Keyword" refName="Keyword" />
     </Fields>
   </Object>
+  <!-- PTDA kind 8, xEdit's "Ref Collection Alias": its value is the alias collection's ID (xEdit "Alias Collection") -->
+  <Object name="PackageTargetRefCollectionAlias" baseClass="APackageTarget" objType="Subrecord" selectorValue="RefCollectionAlias">
+    <Fields>
+      <Int32 name="Alias" />
+    </Fields>
+  </Object>
+  <!-- PTDA kind 9, xEdit's "Scene Primary Actor": no value; xEdit calls its 4 bytes padding. Kept as read, as Self does -->
+  <Object name="PackageTargetScenePrimaryActor" baseClass="APackageTarget" objType="Subrecord" selectorValue="ScenePrimaryActor">
+    <Fields>
+      <Int32 name="Data" />
+    </Fields>
+  </Object>
   <Object name="PackageTargetUnknown" baseClass="APackageTarget" objType="Subrecord" selectorValue="*">
     <Fields>
       <Int32 name="Data" />

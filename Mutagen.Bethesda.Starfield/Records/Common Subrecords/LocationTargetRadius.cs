@@ -29,7 +29,9 @@ public partial class LocationTargetRadius
         TargetLocation = 11,
         NearSelf = 12,
         NearEditorLocationCell = 13,
-        AliasForCollection = 14
+        AliasForCollection = 14,
+        // xEdit 4.1.5: unnamed ("Unknown 16"), its value a keyword's FormID
+        UnknownKeyword = 16
     }
 }
     
@@ -71,6 +73,12 @@ partial class LocationTargetRadiusBinaryCreateTranslation
                 break;
             case LocationTargetRadius.LocationType.LinkedReference:
                 ret = new LocationKeyword()
+                {
+                    Link = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<IKeywordGetter>()
+                };
+                break;
+            case LocationTargetRadius.LocationType.UnknownKeyword:
+                ret = new LocationUnknownKeyword()
                 {
                     Link = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<IKeywordGetter>()
                 };
@@ -121,6 +129,10 @@ partial class LocationTargetRadiusBinaryWriteTranslation
             case LocationKeyword keyw:
                 writer.Write((int)LocationTargetRadius.LocationType.LinkedReference);
                 FormKeyBinaryTranslation.Instance.Write(writer, keyw.Link);
+                break;
+            case LocationUnknownKeyword unknownKeyword:
+                writer.Write((int)LocationTargetRadius.LocationType.UnknownKeyword);
+                FormKeyBinaryTranslation.Instance.Write(writer, unknownKeyword.Link);
                 break;
             case LocationFallback fallback:
                 writer.Write((int)fallback.Type);

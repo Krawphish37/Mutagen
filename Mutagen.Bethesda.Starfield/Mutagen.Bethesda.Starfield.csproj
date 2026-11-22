@@ -7109,5 +7109,14 @@
     <Compile Include="Records\Common Subrecords\UnknownComponent_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\LocationUnknownKeyword_Generated.cs">
+      <DependentUpon>LocationTargetRadius.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\PackageTargetRefCollectionAlias_Generated.cs">
+      <DependentUpon>Package.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\PackageTargetScenePrimaryActor_Generated.cs">
+      <DependentUpon>Package.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

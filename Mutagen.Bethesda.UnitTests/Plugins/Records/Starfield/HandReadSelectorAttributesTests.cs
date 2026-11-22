@@ -79,7 +79,7 @@ public class HandReadSelectorAttributesTests
         selected.ShouldBe(SelectorEnums.Keys, ignoreOrder: true);
 
         var withValues = objects.Where(o => o.Attribute("selectorValue") != null).ToList();
-        withValues.Count.ShouldBe(166); // 99 since C39 (NoteSound); 165 since C57 (the 66 component kinds); 166 since C63 (UnknownComponent, "*")
+        withValues.Count.ShouldBe(169); // 99 since C39 (NoteSound); 165 since C57 (the 66 component kinds); 166 since C63 (UnknownComponent, "*"); 169 with xEdit 4.1.5's package target kinds 8 and 9 and location kind 16
         foreach (var o in withValues)
         {
             var name = (string)o.Attribute("name")!;

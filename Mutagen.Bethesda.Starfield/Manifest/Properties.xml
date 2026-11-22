@@ -6324,6 +6324,9 @@
     <Break />
     <Property name="CollectionIndex" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
+  <Object name="LocationUnknownKeyword" baseClass="ALocationTarget" objType="Subrecord" enteredBy="LocationTargetRadius.Target">
+    <Property name="Link" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="LocationTargetRadius.Target" />
+  </Object>
   <Object name="LockData" objType="Subrecord" recordTypes="XLOC">
     <Property name="Versioning" type="LockData.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Level" type="LockLevel" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
@@ -6373,7 +6376,7 @@
     <Property name="DualCastingScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="102" length="4" />
     <Property name="Flags" type="MagicEffect.Flag" field="Enum" nullable="false" binary="Normal" data="DATA" offset="106" length="4" />
     <Property name="MinimumSkillLevel" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="110" length="4" />
-    <Property name="UnknownCounterEffectCount" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="114" length="2" />
+    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="114" length="2" />
     <Property name="SecondActorValueWeight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="116" length="4" />
     <Property name="SkillUsageMultiplier" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="120" length="4" />
     <Property name="TaperCurve" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="124" length="4" />
@@ -7432,6 +7435,12 @@
   </Object>
   <Object name="PackageTargetObjectType" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
     <Property name="Type" type="TargetObjectType" field="Enum" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
+  </Object>
+  <Object name="PackageTargetRefCollectionAlias" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Alias" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
+  </Object>
+  <Object name="PackageTargetScenePrimaryActor" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
+    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
   </Object>
   <Object name="PackageTargetSelf" baseClass="APackageTarget" objType="Subrecord" enteredBy="APackageTarget.CreateFromBinary">
     <Property name="Data" type="Int32" field="Int32" nullable="false" binary="Normal" filledBy="APackageTarget.CreateFromBinary" />
@@ -9468,7 +9477,7 @@
     <Property name="ResearchMenu" type="IFormLink&lt;ITransformGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="28" length="4" />
   </Object>
   <Object name="TransientType" objType="Subrecord" recordTypes="TNAM">
-    <Property name="FormType" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="FormType" type="StarfieldModHeader.TransientFormType" field="Enum" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Links" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="4" />
   </Object>
   <Object name="Traversal" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="TRAV">

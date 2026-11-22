@@ -40,7 +40,7 @@ namespace Mutagen.Bethesda.Starfield
 {
     #region Class
     /// <summary>
-    /// Implemented by: [PackageTargetAlias, PackageTargetInterruptData, PackageTargetKeyword, PackageTargetLinkedReference, PackageTargetObjectID, PackageTargetObjectType, PackageTargetSelf, PackageTargetSpecificReference, PackageTargetUnknown]
+    /// Implemented by: [PackageTargetAlias, PackageTargetInterruptData, PackageTargetKeyword, PackageTargetLinkedReference, PackageTargetObjectID, PackageTargetObjectType, PackageTargetRefCollectionAlias, PackageTargetScenePrimaryActor, PackageTargetSelf, PackageTargetSpecificReference, PackageTargetUnknown]
     /// </summary>
     public abstract partial class APackageTarget :
         IAPackageTarget,
@@ -388,7 +388,7 @@ namespace Mutagen.Bethesda.Starfield
 
     #region Interface
     /// <summary>
-    /// Implemented by: [PackageTargetAlias, PackageTargetInterruptData, PackageTargetKeyword, PackageTargetLinkedReference, PackageTargetObjectID, PackageTargetObjectType, PackageTargetSelf, PackageTargetSpecificReference, PackageTargetUnknown]
+    /// Implemented by: [PackageTargetAlias, PackageTargetInterruptData, PackageTargetKeyword, PackageTargetLinkedReference, PackageTargetObjectID, PackageTargetObjectType, PackageTargetRefCollectionAlias, PackageTargetScenePrimaryActor, PackageTargetSelf, PackageTargetSpecificReference, PackageTargetUnknown]
     /// </summary>
     public partial interface IAPackageTarget :
         IAPackageTargetGetter,
@@ -399,7 +399,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [PackageTargetAlias, PackageTargetInterruptData, PackageTargetKeyword, PackageTargetLinkedReference, PackageTargetObjectID, PackageTargetObjectType, PackageTargetSelf, PackageTargetSpecificReference, PackageTargetUnknown]
+    /// Implemented by: [PackageTargetAlias, PackageTargetInterruptData, PackageTargetKeyword, PackageTargetLinkedReference, PackageTargetObjectID, PackageTargetObjectType, PackageTargetRefCollectionAlias, PackageTargetScenePrimaryActor, PackageTargetSelf, PackageTargetSpecificReference, PackageTargetUnknown]
     /// </summary>
     public partial interface IAPackageTargetGetter :
         ILoquiObject,

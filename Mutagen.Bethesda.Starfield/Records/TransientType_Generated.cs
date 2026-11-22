@@ -53,7 +53,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region FormType
-        public UInt32 FormType { get; set; } = default(UInt32);
+        public StarfieldModHeader.TransientFormType FormType { get; set; } = default(StarfieldModHeader.TransientFormType);
         #endregion
         #region Links
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -532,7 +532,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<ITransientType>,
         ITransientTypeGetter
     {
-        new UInt32 FormType { get; set; }
+        new StarfieldModHeader.TransientFormType FormType { get; set; }
         new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>> Links { get; }
     }
 
@@ -549,7 +549,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => TransientType_Registration.Instance;
-        UInt32 FormType { get; }
+        StarfieldModHeader.TransientFormType FormType { get; }
         IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> Links { get; }
 
     }
@@ -807,7 +807,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ITransientType item)
         {
             ClearPartial();
-            item.FormType = default(UInt32);
+            item.FormType = default(StarfieldModHeader.TransientFormType);
             item.Links.Clear();
         }
         
@@ -1125,7 +1125,10 @@ namespace Mutagen.Bethesda.Starfield
             ITransientTypeGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.FormType);
+            EnumBinaryTranslation<StarfieldModHeader.TransientFormType, MutagenFrame, MutagenWriter>.Instance.Write(
+                writer,
+                item.FormType,
+                length: 4);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IStarfieldMajorRecordGetter>>.Instance.Write(
                 writer: writer,
                 items: item.Links,
@@ -1176,7 +1179,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FormType");
-            item.FormType = frame.ReadUInt32();
+            item.FormType = EnumBinaryTranslation<StarfieldModHeader.TransientFormType, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Links");
             item.Links.SetTo(
@@ -1250,7 +1255,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public UInt32 FormType => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        public StarfieldModHeader.TransientFormType FormType => (StarfieldModHeader.TransientFormType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         #region Links
         public IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> Links => BinaryOverlayList.FactoryByStartIndex<IFormLinkGetter<IStarfieldMajorRecordGetter>>(_structData.Slice(0x4), _package, 4, (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(p, s));
         protected int LinksEndingPos;
