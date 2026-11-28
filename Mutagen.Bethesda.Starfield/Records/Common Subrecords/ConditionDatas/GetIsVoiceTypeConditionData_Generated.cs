@@ -49,21 +49,20 @@ namespace Mutagen.Bethesda.Starfield
         #region Ctor
         public GetIsVoiceTypeConditionData()
         {
-            _VoiceTypeOrList = new FormLinkOrIndex<IVoiceTypeOrListGetter>(this);
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
         #region VoiceTypeOrList
-        private readonly IFormLinkOrIndex<IVoiceTypeOrListGetter> _VoiceTypeOrList = default!;
-        public IFormLinkOrIndex<IVoiceTypeOrListGetter> VoiceTypeOrList
+        private readonly IFormLink<IVoiceTypeOrListGetter> _VoiceTypeOrList = new FormLink<IVoiceTypeOrListGetter>();
+        public IFormLink<IVoiceTypeOrListGetter> VoiceTypeOrList
         {
             get => _VoiceTypeOrList;
             set => _VoiceTypeOrList.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkOrIndexGetter<IVoiceTypeOrListGetter> IGetIsVoiceTypeConditionDataGetter.VoiceTypeOrList => this.VoiceTypeOrList;
+        IFormLinkGetter<IVoiceTypeOrListGetter> IGetIsVoiceTypeConditionDataGetter.VoiceTypeOrList => this.VoiceTypeOrList;
         #endregion
         #region FirstUnusedStringParameter
         public String? FirstUnusedStringParameter { get; set; }
@@ -472,7 +471,7 @@ namespace Mutagen.Bethesda.Starfield
         object? IConditionParameters.Parameter1
         {
             get => VoiceTypeOrList;
-            set => VoiceTypeOrList = (value is IFormLinkOrIndex<IVoiceTypeOrListGetter> v ? v : throw new ArgumentException());
+            set => VoiceTypeOrList = (value is IFormLink<IVoiceTypeOrListGetter> v ? v : throw new ArgumentException());
         }
         object? IConditionParametersGetter.Parameter1
         {
@@ -480,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         Type? IConditionParametersGetter.Parameter1Type
         {
-            get => typeof(IFormLinkOrIndexGetter<IVoiceTypeOrListGetter>);
+            get => typeof(IFormLinkGetter<IVoiceTypeOrListGetter>);
         }
         object? IConditionParameters.Parameter2
         {
@@ -559,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
         IGetIsVoiceTypeConditionDataGetter,
         ILoquiObjectSetter<IGetIsVoiceTypeConditionData>
     {
-        new IFormLinkOrIndex<IVoiceTypeOrListGetter> VoiceTypeOrList { get; set; }
+        new IFormLink<IVoiceTypeOrListGetter> VoiceTypeOrList { get; set; }
         new String? FirstUnusedStringParameter { get; set; }
         new Int32 SecondParameter { get; set; }
         new String? SecondUnusedStringParameter { get; set; }
@@ -572,7 +571,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IGetIsVoiceTypeConditionDataGetter>
     {
         static new ILoquiRegistration StaticRegistration => GetIsVoiceTypeConditionData_Registration.Instance;
-        IFormLinkOrIndexGetter<IVoiceTypeOrListGetter> VoiceTypeOrList { get; }
+        IFormLinkGetter<IVoiceTypeOrListGetter> VoiceTypeOrList { get; }
         String? FirstUnusedStringParameter { get; }
         Int32 SecondParameter { get; }
         String? SecondUnusedStringParameter { get; }
@@ -947,7 +946,7 @@ namespace Mutagen.Bethesda.Starfield
                 printMask: printMask);
             if (printMask?.VoiceTypeOrList ?? true)
             {
-                sb.AppendItem(item.VoiceTypeOrList, "VoiceTypeOrList");
+                sb.AppendItem(item.VoiceTypeOrList.FormKey, "VoiceTypeOrList");
             }
             if ((printMask?.FirstUnusedStringParameter ?? true)
                 && item.FirstUnusedStringParameter is {} FirstUnusedStringParameterItem)
@@ -1061,10 +1060,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var l in obj.VoiceTypeOrList.EnumerateFormLinks(iterateNestedRecords))
-            {
-                yield return l;
-            }
+            yield return FormLinkInformation.Factory(obj.VoiceTypeOrList);
             yield break;
         }
         
@@ -1091,7 +1087,7 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: deepCopy);
             if ((copyMask?.GetShouldTranslate((int)GetIsVoiceTypeConditionData_FieldIndex.VoiceTypeOrList) ?? true))
             {
-                item.VoiceTypeOrList.SetTo(rhs.VoiceTypeOrList);
+                item.VoiceTypeOrList.SetTo(rhs.VoiceTypeOrList.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)GetIsVoiceTypeConditionData_FieldIndex.FirstUnusedStringParameter) ?? true))
             {
@@ -1228,7 +1224,7 @@ namespace Mutagen.Bethesda.Starfield
             ConditionDataBinaryWriteTranslation.WriteEmbedded(
                 item: item,
                 writer: writer);
-            FormLinkOrIndexBinaryTranslation.Instance.Write(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.VoiceTypeOrList);
             writer.Write(item.SecondParameter);
@@ -1291,9 +1287,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VoiceTypeOrList");
-            FormLinkOrIndexBinaryTranslation.Instance.ParseInto(
-                reader: frame,
-                item: item.VoiceTypeOrList);
+            item.VoiceTypeOrList.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SecondParameter");
             item.SecondParameter = frame.ReadInt32();

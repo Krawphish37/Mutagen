@@ -63,11 +63,11 @@ public class ConditionParamsC216Tests
         foreach (var condition in ReadBoth(bytes))
         {
             var data = condition.Data.ShouldBeAssignableTo<IGetIsUsedItemEquipTypeConditionDataGetter>()!;
-            data.FirstParameter.Link.FormKey.ShouldBe(new FormKey(TestModKey, 0x812));
+            data.FirstParameter.FormKey.ShouldBe(new FormKey(TestModKey, 0x812));
             Write(condition).ShouldBe(bytes);
         }
         var built = new ConditionFloat { Data = new GetIsUsedItemEquipTypeConditionData() };
-        ((GetIsUsedItemEquipTypeConditionData)built.Data).FirstParameter.Link.SetTo(new FormKey(TestModKey, 0x812));
+        ((GetIsUsedItemEquipTypeConditionData)built.Data).FirstParameter.SetTo(new FormKey(TestModKey, 0x812));
         BitConverter.ToUInt32(Write(built), 6 + 12).ShouldBe(0x000812u);
     }
 

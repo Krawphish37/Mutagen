@@ -88,8 +88,8 @@ public class LinkInterfaceImplementerTests
         placedBase!.FormKey.ShouldBe(stat.FormKey);
 
         var getIsId = new GetIsIDConditionData();
-        getIsId.FirstParameter.Link.SetTo(npc.FormKey);
-        getIsId.FirstParameter.Link.TryResolve(cache, out _).ShouldBeTrue();
+        getIsId.FirstParameter.SetTo(npc.FormKey);
+        getIsId.FirstParameter.TryResolve(cache, out _).ShouldBeTrue();
 
         var explosion = new Explosion(FormKey.Factory($"123457:{modKey.FileName}"), StarfieldRelease.Starfield);
         explosion.PlacedObject.SetTo(hazard.FormKey);

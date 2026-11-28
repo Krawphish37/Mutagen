@@ -49,21 +49,20 @@ namespace Mutagen.Bethesda.Starfield
         #region Ctor
         public EPMagic_SpellIsConditionData()
         {
-            _FirstParameter = new FormLinkOrIndex<ISpellGetter>(this);
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
         #region FirstParameter
-        private readonly IFormLinkOrIndex<ISpellGetter> _FirstParameter = default!;
-        public IFormLinkOrIndex<ISpellGetter> FirstParameter
+        private readonly IFormLink<ISpellGetter> _FirstParameter = new FormLink<ISpellGetter>();
+        public IFormLink<ISpellGetter> FirstParameter
         {
             get => _FirstParameter;
             set => _FirstParameter.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkOrIndexGetter<ISpellGetter> IEPMagic_SpellIsConditionDataGetter.FirstParameter => this.FirstParameter;
+        IFormLinkGetter<ISpellGetter> IEPMagic_SpellIsConditionDataGetter.FirstParameter => this.FirstParameter;
         #endregion
         #region FirstUnusedStringParameter
         public String? FirstUnusedStringParameter { get; set; }
@@ -472,7 +471,7 @@ namespace Mutagen.Bethesda.Starfield
         object? IConditionParameters.Parameter1
         {
             get => FirstParameter;
-            set => FirstParameter = (value is IFormLinkOrIndex<ISpellGetter> v ? v : throw new ArgumentException());
+            set => FirstParameter = (value is IFormLink<ISpellGetter> v ? v : throw new ArgumentException());
         }
         object? IConditionParametersGetter.Parameter1
         {
@@ -480,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         Type? IConditionParametersGetter.Parameter1Type
         {
-            get => typeof(IFormLinkOrIndexGetter<ISpellGetter>);
+            get => typeof(IFormLinkGetter<ISpellGetter>);
         }
         object? IConditionParameters.Parameter2
         {
@@ -559,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<IEPMagic_SpellIsConditionData>
     {
-        new IFormLinkOrIndex<ISpellGetter> FirstParameter { get; set; }
+        new IFormLink<ISpellGetter> FirstParameter { get; set; }
         new String? FirstUnusedStringParameter { get; set; }
         new Int32 SecondParameter { get; set; }
         new String? SecondUnusedStringParameter { get; set; }
@@ -572,7 +571,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IEPMagic_SpellIsConditionDataGetter>
     {
         static new ILoquiRegistration StaticRegistration => EPMagic_SpellIsConditionData_Registration.Instance;
-        IFormLinkOrIndexGetter<ISpellGetter> FirstParameter { get; }
+        IFormLinkGetter<ISpellGetter> FirstParameter { get; }
         String? FirstUnusedStringParameter { get; }
         Int32 SecondParameter { get; }
         String? SecondUnusedStringParameter { get; }
@@ -947,7 +946,7 @@ namespace Mutagen.Bethesda.Starfield
                 printMask: printMask);
             if (printMask?.FirstParameter ?? true)
             {
-                sb.AppendItem(item.FirstParameter, "FirstParameter");
+                sb.AppendItem(item.FirstParameter.FormKey, "FirstParameter");
             }
             if ((printMask?.FirstUnusedStringParameter ?? true)
                 && item.FirstUnusedStringParameter is {} FirstUnusedStringParameterItem)
@@ -1061,10 +1060,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var l in obj.FirstParameter.EnumerateFormLinks(iterateNestedRecords))
-            {
-                yield return l;
-            }
+            yield return FormLinkInformation.Factory(obj.FirstParameter);
             yield break;
         }
         
@@ -1091,7 +1087,7 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: deepCopy);
             if ((copyMask?.GetShouldTranslate((int)EPMagic_SpellIsConditionData_FieldIndex.FirstParameter) ?? true))
             {
-                item.FirstParameter.SetTo(rhs.FirstParameter);
+                item.FirstParameter.SetTo(rhs.FirstParameter.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)EPMagic_SpellIsConditionData_FieldIndex.FirstUnusedStringParameter) ?? true))
             {
@@ -1228,7 +1224,7 @@ namespace Mutagen.Bethesda.Starfield
             ConditionDataBinaryWriteTranslation.WriteEmbedded(
                 item: item,
                 writer: writer);
-            FormLinkOrIndexBinaryTranslation.Instance.Write(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.FirstParameter);
             writer.Write(item.SecondParameter);
@@ -1291,9 +1287,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstParameter");
-            FormLinkOrIndexBinaryTranslation.Instance.ParseInto(
-                reader: frame,
-                item: item.FirstParameter);
+            item.FirstParameter.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SecondParameter");
             item.SecondParameter = frame.ReadInt32();

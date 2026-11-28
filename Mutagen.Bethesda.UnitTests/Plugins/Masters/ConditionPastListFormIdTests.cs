@@ -118,7 +118,7 @@ public class ConditionPastListFormIdTests
         var c = record.Conditions;
         c.Count.ShouldBe(Conditions.Length);
         var own = new FormKey(Plugin, 0x801);
-        ((IGetIsIDConditionDataGetter)c[0].Data).FirstParameter.Link.FormKey.ShouldBe(own);
+        ((IGetIsIDConditionDataGetter)c[0].Data).FirstParameter.FormKey.ShouldBe(own);
         c[1].Data.Reference.FormKey.ShouldBe(own);
         c[2].Data.LinkedReferenceKeyword.FormKey.ShouldBe(own);
         c[3].Data.LinkedReferenceKeyword.FormKey.ShouldBe(new FormKey(Plugin, 0xFFFFFE));
@@ -149,7 +149,7 @@ public class ConditionPastListFormIdTests
         var s = Make();
         var mod = StarfieldMod.CreateFromBinary(s.Path, StarfieldRelease.Starfield, ReadParams(s));
         var conditions = mod.ConditionRecords.Single().Conditions;
-        ((GetIsIDConditionData)conditions[0].Data).FirstParameter.Link.SetTo(new FormKey(Plugin, 0x802));
+        ((GetIsIDConditionData)conditions[0].Data).FirstParameter.SetTo(new FormKey(Plugin, 0x802));
         var written = Write(s, mod);
         var at = written.AsSpan().IndexOf("CTDA"u8);
         BitConverter.ToUInt32(written, at + 6 + 12).ShouldBe(0x01000802u);

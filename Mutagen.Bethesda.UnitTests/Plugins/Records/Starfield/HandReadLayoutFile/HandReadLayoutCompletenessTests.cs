@@ -24,6 +24,7 @@ public class HandReadLayoutCompletenessTests
         ["ResearchProject.Conditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader",
         ["ScenePhase.StartConditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader",
         ["ScenePhase.CompletionConditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader, between NEXT markers",
+        ["Activity.ConfigurationLinks"] = "the decimal FormIDs of ATAV's JSON \"Stream\" array, text in the Configuration string, not bytes of their own",
     };
 
     private static string RecordsDir()

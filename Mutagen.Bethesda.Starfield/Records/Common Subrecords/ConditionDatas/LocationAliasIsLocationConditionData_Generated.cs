@@ -49,7 +49,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Ctor
         public LocationAliasIsLocationConditionData()
         {
-            _SecondParameter = new FormLinkOrIndex<ILocationGetter>(this);
             CustomCtor();
         }
         partial void CustomCtor();
@@ -64,14 +63,14 @@ namespace Mutagen.Bethesda.Starfield
         String? ILocationAliasIsLocationConditionDataGetter.FirstUnusedStringParameter => this.FirstUnusedStringParameter;
         #endregion
         #region SecondParameter
-        private readonly IFormLinkOrIndex<ILocationGetter> _SecondParameter = default!;
-        public IFormLinkOrIndex<ILocationGetter> SecondParameter
+        private readonly IFormLink<ILocationGetter> _SecondParameter = new FormLink<ILocationGetter>();
+        public IFormLink<ILocationGetter> SecondParameter
         {
             get => _SecondParameter;
             set => _SecondParameter.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkOrIndexGetter<ILocationGetter> ILocationAliasIsLocationConditionDataGetter.SecondParameter => this.SecondParameter;
+        IFormLinkGetter<ILocationGetter> ILocationAliasIsLocationConditionDataGetter.SecondParameter => this.SecondParameter;
         #endregion
         #region SecondUnusedStringParameter
         public String? SecondUnusedStringParameter { get; set; }
@@ -485,7 +484,7 @@ namespace Mutagen.Bethesda.Starfield
         object? IConditionParameters.Parameter2
         {
             get => SecondParameter;
-            set => SecondParameter = (value is IFormLinkOrIndex<ILocationGetter> v ? v : throw new ArgumentException());
+            set => SecondParameter = (value is IFormLink<ILocationGetter> v ? v : throw new ArgumentException());
         }
         object? IConditionParametersGetter.Parameter2
         {
@@ -493,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         Type? IConditionParametersGetter.Parameter2Type
         {
-            get => typeof(IFormLinkOrIndexGetter<ILocationGetter>);
+            get => typeof(IFormLinkGetter<ILocationGetter>);
         }
         #endregion
 
@@ -561,7 +560,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new Int32 FirstParameter { get; set; }
         new String? FirstUnusedStringParameter { get; set; }
-        new IFormLinkOrIndex<ILocationGetter> SecondParameter { get; set; }
+        new IFormLink<ILocationGetter> SecondParameter { get; set; }
         new String? SecondUnusedStringParameter { get; set; }
     }
 
@@ -574,7 +573,7 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => LocationAliasIsLocationConditionData_Registration.Instance;
         Int32 FirstParameter { get; }
         String? FirstUnusedStringParameter { get; }
-        IFormLinkOrIndexGetter<ILocationGetter> SecondParameter { get; }
+        IFormLinkGetter<ILocationGetter> SecondParameter { get; }
         String? SecondUnusedStringParameter { get; }
 
     }
@@ -956,7 +955,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (printMask?.SecondParameter ?? true)
             {
-                sb.AppendItem(item.SecondParameter, "SecondParameter");
+                sb.AppendItem(item.SecondParameter.FormKey, "SecondParameter");
             }
             if ((printMask?.SecondUnusedStringParameter ?? true)
                 && item.SecondUnusedStringParameter is {} SecondUnusedStringParameterItem)
@@ -1061,10 +1060,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var l in obj.SecondParameter.EnumerateFormLinks(iterateNestedRecords))
-            {
-                yield return l;
-            }
+            yield return FormLinkInformation.Factory(obj.SecondParameter);
             yield break;
         }
         
@@ -1099,7 +1095,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)LocationAliasIsLocationConditionData_FieldIndex.SecondParameter) ?? true))
             {
-                item.SecondParameter.SetTo(rhs.SecondParameter);
+                item.SecondParameter.SetTo(rhs.SecondParameter.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)LocationAliasIsLocationConditionData_FieldIndex.SecondUnusedStringParameter) ?? true))
             {
@@ -1229,7 +1225,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer);
             writer.Write(item.FirstParameter);
-            FormLinkOrIndexBinaryTranslation.Instance.Write(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.SecondParameter);
         }
@@ -1294,9 +1290,7 @@ namespace Mutagen.Bethesda.Starfield
             item.FirstParameter = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SecondParameter");
-            FormLinkOrIndexBinaryTranslation.Instance.ParseInto(
-                reader: frame,
-                item: item.SecondParameter);
+            item.SecondParameter.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 

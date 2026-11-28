@@ -337,7 +337,7 @@ public class CustomLogicFillsTests
     public void EveryCustomFieldAndCustomBinaryEnd_SaysWhatItFills()
     {
         var all = CustomFields().Concat(CustomBinaryEnds()).ToList();
-        all.Count.ShouldBe(68);
+        all.Count.ShouldBe(69); // 69 with Activity.Configuration (ATAV and its Stream links)
         foreach (var f in all)
         {
             f.Fills.ShouldNotBeNull($"{f} has no fills attribute");

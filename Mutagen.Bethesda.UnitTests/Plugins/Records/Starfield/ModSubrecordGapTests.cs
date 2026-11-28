@@ -299,7 +299,7 @@ public class ModSubrecordGapTests
             sech.DefaultStartMarker.ShouldNotBeNull();
             sech.DefaultStartMarker.Conditions.Count.ShouldBe(1);
             var data = sech.DefaultStartMarker.Conditions[0].Data.ShouldBeAssignableTo<IGetStageDoneConditionDataGetter>()!;
-            data.FirstParameter.Link.FormKey.ShouldBe(Fk(0x801));
+            data.FirstParameter.FormKey.ShouldBe(Fk(0x801));
             data.SecondParameter.ShouldBe(900);
 
             ShouldKeep(bytes, Write(sech), "ECHL", "CTDA", "ECHD", "ECHE");

@@ -118,6 +118,20 @@ namespace Mutagen.Bethesda.Starfield
         #region Configuration
         public String Configuration { get; set; } = string.Empty;
         #endregion
+        #region ConfigurationLinks
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>> _ConfigurationLinks = new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>();
+        public ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ConfigurationLinks
+        {
+            get => this._ConfigurationLinks;
+            init => this._ConfigurationLinks = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> IActivityGetter.ConfigurationLinks => _ConfigurationLinks;
+        #endregion
+
+        #endregion
 
         #region To String
 
@@ -163,6 +177,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ProgressionEvalutor = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ProgressionEvaluatorArgument.Mask<TItem>?>>?>(initialValue, []);
                 this.ANAM = initialValue;
                 this.Configuration = initialValue;
+                this.ConfigurationLinks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
 
             public Mask(
@@ -171,7 +186,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Description,
                 TItem ProgressionEvalutor,
                 TItem ANAM,
-                TItem Configuration)
+                TItem Configuration,
+                TItem ConfigurationLinks)
             {
                 this.ActivityType = ActivityType;
                 this.Name = Name;
@@ -179,6 +195,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ProgressionEvalutor = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ProgressionEvaluatorArgument.Mask<TItem>?>>?>(ProgressionEvalutor, []);
                 this.ANAM = ANAM;
                 this.Configuration = Configuration;
+                this.ConfigurationLinks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ConfigurationLinks, []);
             }
 
             #pragma warning disable CS8618
@@ -196,6 +213,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ProgressionEvaluatorArgument.Mask<TItem>?>>?>? ProgressionEvalutor;
             public TItem ANAM;
             public TItem Configuration;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ConfigurationLinks;
             #endregion
 
             #region Equals
@@ -214,6 +232,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ProgressionEvalutor, rhs.ProgressionEvalutor)) return false;
                 if (!object.Equals(this.ANAM, rhs.ANAM)) return false;
                 if (!object.Equals(this.Configuration, rhs.Configuration)) return false;
+                if (!object.Equals(this.ConfigurationLinks, rhs.ConfigurationLinks)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -225,6 +244,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ProgressionEvalutor);
                 hash.Add(this.ANAM);
                 hash.Add(this.Configuration);
+                hash.Add(this.ConfigurationLinks);
                 return hash.ToHashCode();
             }
 
@@ -250,6 +270,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.ANAM)) return false;
                 if (!eval(this.Configuration)) return false;
+                if (this.ConfigurationLinks != null)
+                {
+                    if (!eval(this.ConfigurationLinks.Overall)) return false;
+                    if (this.ConfigurationLinks.Specific != null)
+                    {
+                        foreach (var item in this.ConfigurationLinks.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -274,6 +305,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.ANAM)) return true;
                 if (eval(this.Configuration)) return true;
+                if (this.ConfigurationLinks != null)
+                {
+                    if (eval(this.ConfigurationLinks.Overall)) return true;
+                    if (this.ConfigurationLinks.Specific != null)
+                    {
+                        foreach (var item in this.ConfigurationLinks.Specific)
+                        {
+                            if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
                 return false;
             }
             #endregion
@@ -308,6 +350,20 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.ANAM = eval(this.ANAM);
                 obj.Configuration = eval(this.Configuration);
+                if (ConfigurationLinks != null)
+                {
+                    obj.ConfigurationLinks = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ConfigurationLinks.Overall), []);
+                    if (ConfigurationLinks.Specific != null)
+                    {
+                        var l = new List<(int Index, R Item)>();
+                        obj.ConfigurationLinks.Specific = l;
+                        foreach (var item in ConfigurationLinks.Specific)
+                        {
+                            R mask = eval(item.Value);
+                            l.Add((item.Index, mask));
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -365,6 +421,27 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Configuration, "Configuration");
                     }
+                    if ((printMask?.ConfigurationLinks?.Overall ?? true)
+                        && ConfigurationLinks is {} ConfigurationLinksItem)
+                    {
+                        sb.AppendLine("ConfigurationLinks =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(ConfigurationLinksItem.Overall);
+                            if (ConfigurationLinksItem.Specific != null)
+                            {
+                                foreach (var subItem in ConfigurationLinksItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        {
+                                            sb.AppendItem(subItem);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -395,6 +472,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ProgressionEvaluatorArgument.ErrorMask?>>?>? ProgressionEvalutor;
             public Exception? ANAM;
             public Exception? Configuration;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ConfigurationLinks;
             #endregion
 
             #region IErrorMask
@@ -415,6 +493,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ANAM;
                     case Activity_FieldIndex.Configuration:
                         return Configuration;
+                    case Activity_FieldIndex.ConfigurationLinks:
+                        return ConfigurationLinks;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -442,6 +522,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Activity_FieldIndex.Configuration:
                         this.Configuration = ex;
+                        break;
+                    case Activity_FieldIndex.ConfigurationLinks:
+                        this.ConfigurationLinks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -471,6 +554,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Activity_FieldIndex.Configuration:
                         this.Configuration = (Exception?)obj;
                         break;
+                    case Activity_FieldIndex.ConfigurationLinks:
+                        this.ConfigurationLinks = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -485,6 +571,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ProgressionEvalutor != null) return true;
                 if (ANAM != null) return true;
                 if (Configuration != null) return true;
+                if (ConfigurationLinks != null) return true;
                 return false;
             }
             #endregion
@@ -543,6 +630,26 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Configuration, "Configuration");
                 }
+                if (ConfigurationLinks is {} ConfigurationLinksItem)
+                {
+                    sb.AppendLine("ConfigurationLinks =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(ConfigurationLinksItem.Overall);
+                        if (ConfigurationLinksItem.Specific != null)
+                        {
+                            foreach (var subItem in ConfigurationLinksItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    {
+                                        sb.AppendItem(subItem);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -557,6 +664,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ProgressionEvalutor = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ProgressionEvaluatorArgument.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ProgressionEvalutor?.Overall, rhs.ProgressionEvalutor?.Overall), Noggog.ExceptionExt.Combine(this.ProgressionEvalutor?.Specific, rhs.ProgressionEvalutor?.Specific));
                 ret.ANAM = this.ANAM.Combine(rhs.ANAM);
                 ret.Configuration = this.Configuration.Combine(rhs.Configuration);
+                ret.ConfigurationLinks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ConfigurationLinks?.Overall, rhs.ConfigurationLinks?.Overall), Noggog.ExceptionExt.Combine(this.ConfigurationLinks?.Specific, rhs.ConfigurationLinks?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -586,6 +694,7 @@ namespace Mutagen.Bethesda.Starfield
             public ProgressionEvaluatorArgument.TranslationMask? ProgressionEvalutor;
             public bool ANAM;
             public bool Configuration;
+            public bool ConfigurationLinks;
             #endregion
 
             #region Ctors
@@ -600,6 +709,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = defaultOn;
                 this.ANAM = defaultOn;
                 this.Configuration = defaultOn;
+                this.ConfigurationLinks = defaultOn;
             }
 
             #endregion
@@ -621,6 +731,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ProgressionEvalutor == null ? DefaultOn : !ProgressionEvalutor.GetCrystal().CopyNothing, ProgressionEvalutor?.GetCrystal()));
                 ret.Add((ANAM, null));
                 ret.Add((Configuration, null));
+                ret.Add((ConfigurationLinks, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -712,6 +823,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<ProgressionEvaluatorArgument> ProgressionEvalutor { get; }
         new String ANAM { get; set; }
         new String Configuration { get; set; }
+        new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ConfigurationLinks { get; }
     }
 
     public partial interface IActivityGetter :
@@ -742,6 +854,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IProgressionEvaluatorArgumentGetter> ProgressionEvalutor { get; }
         String ANAM { get; }
         String Configuration { get; }
+        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ConfigurationLinks { get; }
 
     }
 
@@ -917,6 +1030,7 @@ namespace Mutagen.Bethesda.Starfield
         ProgressionEvalutor = 3,
         ANAM = 4,
         Configuration = 5,
+        ConfigurationLinks = 6,
     }
     #endregion
 
@@ -927,9 +1041,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 6;
+        public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 6;
+        public const ushort FieldCount = 7;
 
         public static readonly Type MaskType = typeof(Activity.Mask<>);
 
@@ -1024,12 +1138,14 @@ namespace Mutagen.Bethesda.Starfield
             item.ProgressionEvalutor.Clear();
             item.ANAM = string.Empty;
             item.Configuration = string.Empty;
+            item.ConfigurationLinks.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(IActivity obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.ProgressionEvalutor.RemapLinks(mapping);
+            obj.ConfigurationLinks.RemapLinks(mapping);
         }
         
         #endregion
@@ -1044,6 +1160,7 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
+                fillStructs: ActivityBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: ActivityBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
@@ -1083,6 +1200,10 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.ANAM = string.Equals(item.ANAM, rhs.ANAM);
             ret.Configuration = string.Equals(item.Configuration, rhs.Configuration);
+            ret.ConfigurationLinks = item.ConfigurationLinks.CollectionEqualsHelper(
+                rhs.ConfigurationLinks,
+                (l, r) => object.Equals(l, r),
+                include);
         }
         
         public string Print(
@@ -1162,6 +1283,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Configuration, "Configuration");
             }
+            if (printMask?.ConfigurationLinks?.Overall ?? true)
+            {
+                sb.AppendLine("ConfigurationLinks =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.ConfigurationLinks)
+                    {
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(subItem.FormKey);
+                        }
+                    }
+                }
+            }
         }
         
         #region Equals and Hash
@@ -1195,6 +1330,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Configuration, rhs.Configuration)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Activity_FieldIndex.ConfigurationLinks) ?? true))
+            {
+                if (!lhs.ConfigurationLinks.SequenceEqualNullable(rhs.ConfigurationLinks)) return false;
+            }
             return true;
         }
         
@@ -1213,6 +1352,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.ANAM);
             hash.Add(item.Configuration);
+            foreach (var subItem in item.ConfigurationLinks)
+            {
+                hash.Add(subItem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1228,6 +1371,10 @@ namespace Mutagen.Bethesda.Starfield
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IActivityGetter obj, bool iterateNestedRecords = true)
         {
             foreach (var item in obj.ProgressionEvalutor.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
+            foreach (var item in obj.ConfigurationLinks)
             {
                 yield return FormLinkInformation.Factory(item);
             }
@@ -1292,6 +1439,25 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Activity_FieldIndex.Configuration) ?? true))
             {
                 item.Configuration = rhs.Configuration;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Activity_FieldIndex.ConfigurationLinks) ?? true))
+            {
+                errorMask?.PushIndex((int)Activity_FieldIndex.ConfigurationLinks);
+                try
+                {
+                    item.ConfigurationLinks.SetTo(
+                        rhs.ConfigurationLinks
+                            .Select(b => (IFormLinkGetter<IStarfieldMajorRecordGetter>)new FormLink<IStarfieldMajorRecordGetter>(b.FormKey)));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -1397,6 +1563,12 @@ namespace Mutagen.Bethesda.Starfield
     {
         public static readonly ActivityBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            IActivityGetter item,
+            MutagenWriter writer)
+        {
+        }
+
         public static void WriteRecordTypes(
             IActivityGetter item,
             MutagenWriter writer,
@@ -1435,11 +1607,22 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ANAM,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 binaryType: StringBinaryType.NullTerminate);
-            StringBinaryTranslation.Instance.Write(
+            ActivityBinaryWriteTranslation.WriteBinaryConfiguration(
                 writer: writer,
-                item: item.Configuration,
-                header: translationParams.ConvertToCustom(RecordTypes.ATAV),
-                binaryType: StringBinaryType.Plain);
+                item: item);
+        }
+
+        public static partial void WriteBinaryConfigurationCustom(
+            MutagenWriter writer,
+            IActivityGetter item);
+
+        public static void WriteBinaryConfiguration(
+            MutagenWriter writer,
+            IActivityGetter item)
+        {
+            WriteBinaryConfigurationCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1447,6 +1630,9 @@ namespace Mutagen.Bethesda.Starfield
             IActivityGetter item,
             TypedWriteParams translationParams)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer);
             WriteRecordTypes(
                 item: item,
                 writer: writer,
@@ -1470,6 +1656,12 @@ namespace Mutagen.Bethesda.Starfield
     internal partial class ActivityBinaryCreateTranslation
     {
         public static readonly ActivityBinaryCreateTranslation Instance = new ActivityBinaryCreateTranslation();
+
+        public static void FillBinaryStructs(
+            IActivity item,
+            MutagenFrame frame)
+        {
+        }
 
         public static ParseResult FillBinaryRecordTypes(
             IActivity item,
@@ -1548,12 +1740,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATAV:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Configuration");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Configuration = StringBinaryTranslation.Instance.Parse(
-                        reader: frame.SpawnWithLength(contentLength),
-                        stringBinaryType: StringBinaryType.Plain,
-                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Configuration");
+                    ActivityBinaryCreateTranslation.FillBinaryConfigurationCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Activity_FieldIndex.Configuration;
                 }
@@ -1566,6 +1757,11 @@ namespace Mutagen.Bethesda.Starfield
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryConfigurationCustom(
+            MutagenFrame frame,
+            IActivity item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1657,8 +1853,12 @@ namespace Mutagen.Bethesda.Starfield
         public String ANAM => _ANAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         #endregion
         #region Configuration
-        private int? _ConfigurationLocation;
-        public String Configuration => _ConfigurationLocation.HasValue ? BinaryStringUtility.ToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ConfigurationLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        partial void ConfigurationCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial String GetConfigurationCustom();
+        public String Configuration => GetConfigurationCustom();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1757,7 +1957,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATAV:
                 {
-                    _ConfigurationLocation = (stream.Position - offset);
+                    ConfigurationCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)Activity_FieldIndex.Configuration;
                 }
                 case RecordTypeInts.ATAF: // End Marker

@@ -49,21 +49,20 @@ namespace Mutagen.Bethesda.Starfield
         #region Ctor
         public IsResearchCompleteConditionData()
         {
-            _FirstParameter = new FormLinkOrIndex<IResearchProjectGetter>(this);
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
         #region FirstParameter
-        private readonly IFormLinkOrIndex<IResearchProjectGetter> _FirstParameter = default!;
-        public IFormLinkOrIndex<IResearchProjectGetter> FirstParameter
+        private readonly IFormLink<IResearchProjectGetter> _FirstParameter = new FormLink<IResearchProjectGetter>();
+        public IFormLink<IResearchProjectGetter> FirstParameter
         {
             get => _FirstParameter;
             set => _FirstParameter.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkOrIndexGetter<IResearchProjectGetter> IIsResearchCompleteConditionDataGetter.FirstParameter => this.FirstParameter;
+        IFormLinkGetter<IResearchProjectGetter> IIsResearchCompleteConditionDataGetter.FirstParameter => this.FirstParameter;
         #endregion
         #region FirstUnusedStringParameter
         public String? FirstUnusedStringParameter { get; set; }
@@ -472,7 +471,7 @@ namespace Mutagen.Bethesda.Starfield
         object? IConditionParameters.Parameter1
         {
             get => FirstParameter;
-            set => FirstParameter = (value is IFormLinkOrIndex<IResearchProjectGetter> v ? v : throw new ArgumentException());
+            set => FirstParameter = (value is IFormLink<IResearchProjectGetter> v ? v : throw new ArgumentException());
         }
         object? IConditionParametersGetter.Parameter1
         {
@@ -480,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         Type? IConditionParametersGetter.Parameter1Type
         {
-            get => typeof(IFormLinkOrIndexGetter<IResearchProjectGetter>);
+            get => typeof(IFormLinkGetter<IResearchProjectGetter>);
         }
         object? IConditionParameters.Parameter2
         {
@@ -559,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
         IIsResearchCompleteConditionDataGetter,
         ILoquiObjectSetter<IIsResearchCompleteConditionData>
     {
-        new IFormLinkOrIndex<IResearchProjectGetter> FirstParameter { get; set; }
+        new IFormLink<IResearchProjectGetter> FirstParameter { get; set; }
         new String? FirstUnusedStringParameter { get; set; }
         new Int32 SecondParameter { get; set; }
         new String? SecondUnusedStringParameter { get; set; }
@@ -572,7 +571,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IIsResearchCompleteConditionDataGetter>
     {
         static new ILoquiRegistration StaticRegistration => IsResearchCompleteConditionData_Registration.Instance;
-        IFormLinkOrIndexGetter<IResearchProjectGetter> FirstParameter { get; }
+        IFormLinkGetter<IResearchProjectGetter> FirstParameter { get; }
         String? FirstUnusedStringParameter { get; }
         Int32 SecondParameter { get; }
         String? SecondUnusedStringParameter { get; }
@@ -947,7 +946,7 @@ namespace Mutagen.Bethesda.Starfield
                 printMask: printMask);
             if (printMask?.FirstParameter ?? true)
             {
-                sb.AppendItem(item.FirstParameter, "FirstParameter");
+                sb.AppendItem(item.FirstParameter.FormKey, "FirstParameter");
             }
             if ((printMask?.FirstUnusedStringParameter ?? true)
                 && item.FirstUnusedStringParameter is {} FirstUnusedStringParameterItem)
@@ -1061,10 +1060,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var l in obj.FirstParameter.EnumerateFormLinks(iterateNestedRecords))
-            {
-                yield return l;
-            }
+            yield return FormLinkInformation.Factory(obj.FirstParameter);
             yield break;
         }
         
@@ -1091,7 +1087,7 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: deepCopy);
             if ((copyMask?.GetShouldTranslate((int)IsResearchCompleteConditionData_FieldIndex.FirstParameter) ?? true))
             {
-                item.FirstParameter.SetTo(rhs.FirstParameter);
+                item.FirstParameter.SetTo(rhs.FirstParameter.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)IsResearchCompleteConditionData_FieldIndex.FirstUnusedStringParameter) ?? true))
             {
@@ -1228,7 +1224,7 @@ namespace Mutagen.Bethesda.Starfield
             ConditionDataBinaryWriteTranslation.WriteEmbedded(
                 item: item,
                 writer: writer);
-            FormLinkOrIndexBinaryTranslation.Instance.Write(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.FirstParameter);
             writer.Write(item.SecondParameter);
@@ -1291,9 +1287,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstParameter");
-            FormLinkOrIndexBinaryTranslation.Instance.ParseInto(
-                reader: frame,
-                item: item.FirstParameter);
+            item.FirstParameter.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SecondParameter");
             item.SecondParameter = frame.ReadInt32();

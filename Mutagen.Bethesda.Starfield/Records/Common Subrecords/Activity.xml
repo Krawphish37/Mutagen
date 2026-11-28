@@ -7,7 +7,13 @@
       <String name="Description" recordType="DESC" translated="DL" nullable="False" />
       <RefList name="ProgressionEvalutor" refName="ProgressionEvaluatorArgument" />
       <String name="ANAM" recordType="ANAM" nullable="false" unknown="true" />
-      <String name="Configuration" recordType="ATAV" nullable="false" binaryType="Plain" />
+      <!-- ATAV: the activity's reflection object as JSON text. Its root "Stream" array holds the FormIDs its pointers
+           name, as decimal text ("4076550" = 0x3E3406); xEdit 4.1.5 reads them as FormIDs (wbPerkActivityLoadVirtualJSON).
+           They are ConfigurationLinks: read as FormKeys and written back with the writer's master list -->
+      <String name="Configuration" recordType="ATAV" nullable="false" binaryType="Plain" binary="Custom" fills="Configuration,ConfigurationLinks" />
+      <List name="ConfigurationLinks" binary="NoGeneration">
+        <FormLink refName="StarfieldMajorRecord" />
+      </List>
     </Fields>
   </Object>
   <Object name="ProgressionEvaluatorArgument" objType="Subrecord">

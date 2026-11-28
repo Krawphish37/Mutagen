@@ -119,9 +119,10 @@ public class ConditionFunctionTests
         foreach (var condition in ReadBoth(bytes, Masters(MasterModKey)))
         {
             var parameters = (IConditionParametersGetter)condition.Data;
-            parameters.Parameter1Type.ShouldBe(typeof(IFormLinkOrIndexGetter<IGameplayOptionGetter>));
-            var link = parameters.Parameter1.ShouldBeAssignableTo<IFormLinkOrIndexGetter<IGameplayOptionGetter>>()!;
-            link.Link.FormKey.ShouldBe(expected);
+            // A gameplay option is never an alias or package data (xEdit: ptGamePlayOption), so it is a plain link
+            parameters.Parameter1Type.ShouldBe(typeof(IFormLinkGetter<IGameplayOptionGetter>));
+            var link = parameters.Parameter1.ShouldBeAssignableTo<IFormLinkGetter<IGameplayOptionGetter>>()!;
+            link.FormKey.ShouldBe(expected);
             condition.EnumerateFormLinks().Select(x => x.FormKey).ShouldContain(expected);
         }
     }

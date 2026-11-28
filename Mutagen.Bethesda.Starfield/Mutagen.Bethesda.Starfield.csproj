@@ -4617,6 +4617,9 @@
     <Compile Include="Records\ModStats_Generated.cs">
       <DependentUpon>StarfieldModHeader.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\Activity.cs">
+      <DependentUpon>Activity.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Common Subrecords\Activity_Generated.cs">
       <DependentUpon>Activity.xml</DependentUpon>
     </Compile>
