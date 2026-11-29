@@ -135,7 +135,8 @@
       <Float name="MaxSeconds" recordType="SNAM" />
       <Float name="MinSeconds" recordType="TNAM" />
       <Bool name="HoldForAnimationEvent" recordType="HNAM" boolAsMarker="True" />
-      <Int16 name="SCQS" recordType="SCQS" />
+      <!-- xEdit: SCQS "Set Parent Quest Stage" in a Timer action -->
+      <Int16 name="SetParentQuestStage" recordType="SCQS" />
       <Int16 name="INTV" recordType="INTV" />
     </Fields>
   </Object>
@@ -247,9 +248,12 @@
     <Fields>
       <Enum name="Type" enumName="TimelineSceneAction.TimelineType" recordType="TNAM" byteLength="4" />
       <Float name="StartTime" recordType="SNAM" />
-      <Int32 name="UNAM" recordType="UNAM" unknown="true" />
-      <Int32 name="LNAM" recordType="LNAM" unknown="true" />
-      <Int32 name="CNAM" recordType="CNAM" unknown="true" />
+      <!-- xEdit decodes UNAM, LNAM and CNAM by Type: Camera: Target Actor ID and Location Actor ID (scene aliases), CNAM a
+           camera shot (CAMS); Headtrack angles: Track Angle X and Y, CNAM unused; Headtrack enable: Target Actor ID, the
+           rest unused; any other type: all three unused (wbDefinitionsSF1 SCEN timeline union). Unused CNAM is 0, a null link -->
+      <Int32 name="TargetActorIdOrTrackAngleX" recordType="UNAM" />
+      <Int32 name="LocationActorIdOrTrackAngleY" recordType="LNAM" />
+      <FormLink name="CameraShot" recordType="CNAM" refName="CameraShot" />
     </Fields>
   </Object>
 </Loqui>

@@ -1655,7 +1655,7 @@
     <Property name="ReplacementModelDelay" type="Single" field="Float" nullable="false" binary="Normal" data="DSTD" offset="20" length="4" />
     <Property name="SequenceName" type="String" field="String" nullable="true" binary="Normal" subrecords="DSTA" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="DMDL,DMDT,MOLM,FLLD,XFLG,MODC,MODF" />
-    <Property name="UnusedMaterialSwap" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="DMDS" />
+    <Property name="MaterialSwap" type="IFormLinkNullable&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DMDS" />
     <Property name="DSTDDataTypeState" type="DestructionStage.DSTDDataType" field="Enum" nullable="false" derived="DataType" from="DSTD" />
   </Object>
   <Object name="DialogBranch" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="DLBR">
@@ -1668,7 +1668,7 @@
     <Property name="Emotion" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="TRDA" offset="0" length="4" />
     <Property name="WEMFile" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="TRDA" offset="4" length="4" />
     <Property name="EmotionOut" type="Single" field="Float" nullable="false" binary="Normal" data="TRDA" offset="8" length="4" />
-    <Property name="TROI" type="IFormLinkNullable&lt;IDialogResponsesGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TROI" />
+    <Property name="OriginalInfo" type="IFormLinkNullable&lt;IDialogResponsesGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TROI" />
     <Property name="TROTs" type="ExtendedList&lt;DialogResponseTROT&gt;" field="List" nullable="false" binary="Normal" subrecords="TROT" />
     <Property name="ResponseText" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="NAM1" />
     <Property name="ScriptNotes" type="String" field="String" nullable="false" binary="Normal" subrecords="NAM2" />
@@ -6493,7 +6493,7 @@
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
-    <Property name="INAM" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="INAM" />
+    <Property name="UnusedIcon" type="Int32" field="Int32" nullable="false" binary="Normal" subrecords="INAM" />
     <Property name="OwnerQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="Flags" type="Message.Flag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />
     <Property name="DisplayTime" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="TNAM" />
@@ -7358,8 +7358,8 @@
     <Property name="ProcedureType" type="String" field="String" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="Flags" type="PackageBranch.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="DataInputIndices" type="ExtendedList&lt;Byte&gt;" field="List" nullable="false" binary="Normal" subrecords="PKC2" />
-    <Property name="FlagsOverride" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="Custom" subrecords="PFO2" reader="FlagsOverride" fills="FlagsOverride,FlagsOverrideUnused" />
-    <Property name="FlagsOverrideUnused" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="NoGeneration" subrecords="PFO2" filledBy="FlagsOverride" />
+    <Property name="FlagsOverride" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="Custom" subrecords="PFO2" reader="FlagsOverride" fills="FlagsOverride,SecondFlagsOverride" />
+    <Property name="SecondFlagsOverride" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="NoGeneration" subrecords="PFO2" filledBy="FlagsOverride" />
   </Object>
   <Object name="PackageDataBool" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
     <Property name="Data" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
@@ -8158,8 +8158,8 @@
     <Property name="Filter" type="String" field="String" nullable="true" binary="Normal" subrecords="FLTR" />
     <Property name="Summary" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM3" />
     <Property name="DialogConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Custom" subrecords="CTDA" reader="DialogConditions" fills="DialogConditions" />
-    <Step name="UnusedConditionsLogic" fills="UnusedConditions" subrecords="NEXT" />
-    <Property name="UnusedConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="CTDA" filledBy="UnusedConditionsLogic" />
+    <Step name="UnusedConditionsLogic" fills="StoryManagerConditions" subrecords="NEXT" />
+    <Property name="StoryManagerConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="CTDA" filledBy="UnusedConditionsLogic" />
     <Property name="Stages" type="ExtendedList&lt;QuestStage&gt;" field="List" nullable="false" binary="Normal" subrecords="INDX" />
     <Property name="Objectives" type="ExtendedList&lt;QuestObjective&gt;" field="List" nullable="false" binary="Normal" subrecords="QOBJ" />
     <Step name="AliasParse" fills="NextAliasID,Aliases" subrecords="ANAM,ALST,ALLS,ALCS,ALMI" />
@@ -9318,7 +9318,7 @@
     <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DAMC,DSDL,DSTD" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="MarkerColor" type="Color" field="Color" nullable="true" binary="Normal" subrecords="PNAM" />
-    <Property name="FNAM" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="Flags" type="TalkingActivator.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="ActivationAngle" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="JNAM" />
     <Property name="Voice" type="IFormLinkNullable&lt;IVoiceTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="VNAM" />
     <Property name="MajorFlags" type="TalkingActivator.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
@@ -9435,15 +9435,15 @@
   <Object name="TimelineSceneAction" baseClass="ASceneAction" objType="Subrecord" recordTypes="NAM0">
     <Property name="Type" type="TimelineSceneAction.TimelineType" field="Enum" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="StartTime" type="Single" field="Float" nullable="true" binary="Normal" subrecords="SNAM" />
-    <Property name="UNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="UNAM" />
-    <Property name="LNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="LNAM" />
-    <Property name="CNAM" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="CNAM" />
+    <Property name="TargetActorIdOrTrackAngleX" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="UNAM" />
+    <Property name="LocationActorIdOrTrackAngleY" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="LNAM" />
+    <Property name="CameraShot" type="IFormLinkNullable&lt;ICameraShotGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
   </Object>
   <Object name="TimerSceneAction" baseClass="ASceneAction" objType="Subrecord" recordTypes="NAM0">
     <Property name="MaxSeconds" type="Single" field="Float" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="MinSeconds" type="Single" field="Float" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="HoldForAnimationEvent" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="HNAM" />
-    <Property name="SCQS" type="Int16" field="Int16" nullable="true" binary="Normal" subrecords="SCQS" />
+    <Property name="SetParentQuestStage" type="Int16" field="Int16" nullable="true" binary="Normal" subrecords="SCQS" />
     <Property name="INTV" type="Int16" field="Int16" nullable="true" binary="Normal" subrecords="INTV" />
   </Object>
   <Object name="TopicReference" baseClass="ATopicReference" objType="Subrecord" recordTypes="PDTO" enteredBy="ATopicReference.Factory">

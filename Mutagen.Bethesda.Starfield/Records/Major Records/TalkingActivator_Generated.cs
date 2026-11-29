@@ -272,10 +272,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Color? ITalkingActivatorGetter.MarkerColor => this.MarkerColor;
         #endregion
-        #region FNAM
-        public UInt16? FNAM { get; set; }
+        #region Flags
+        public TalkingActivator.Flag? Flags { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt16? ITalkingActivatorGetter.FNAM => this.FNAM;
+        TalkingActivator.Flag? ITalkingActivatorGetter.Flags => this.Flags;
         #endregion
         #region ActivationAngle
         public UInt16? ActivationAngle { get; set; }
@@ -332,7 +332,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(initialValue, new Destructible.Mask<TItem>(initialValue));
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.MarkerColor = initialValue;
-                this.FNAM = initialValue;
+                this.Flags = initialValue;
                 this.ActivationAngle = initialValue;
                 this.Voice = initialValue;
             }
@@ -362,7 +362,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Destructible,
                 TItem Keywords,
                 TItem MarkerColor,
-                TItem FNAM,
+                TItem Flags,
                 TItem ActivationAngle,
                 TItem Voice)
             : base(
@@ -391,7 +391,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(Destructible, new Destructible.Mask<TItem>(Destructible));
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.MarkerColor = MarkerColor;
-                this.FNAM = FNAM;
+                this.Flags = Flags;
                 this.ActivationAngle = ActivationAngle;
                 this.Voice = Voice;
             }
@@ -420,7 +420,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, Destructible.Mask<TItem>?>? Destructible { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public TItem MarkerColor;
-            public TItem FNAM;
+            public TItem Flags;
             public TItem ActivationAngle;
             public TItem Voice;
             #endregion
@@ -451,7 +451,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Destructible, rhs.Destructible)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.MarkerColor, rhs.MarkerColor)) return false;
-                if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
+                if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.ActivationAngle, rhs.ActivationAngle)) return false;
                 if (!object.Equals(this.Voice, rhs.Voice)) return false;
                 return true;
@@ -474,7 +474,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Destructible);
                 hash.Add(this.Keywords);
                 hash.Add(this.MarkerColor);
-                hash.Add(this.FNAM);
+                hash.Add(this.Flags);
                 hash.Add(this.ActivationAngle);
                 hash.Add(this.Voice);
                 hash.Add(base.GetHashCode());
@@ -547,7 +547,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.MarkerColor)) return false;
-                if (!eval(this.FNAM)) return false;
+                if (!eval(this.Flags)) return false;
                 if (!eval(this.ActivationAngle)) return false;
                 if (!eval(this.Voice)) return false;
                 return true;
@@ -618,7 +618,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.MarkerColor)) return true;
-                if (eval(this.FNAM)) return true;
+                if (eval(this.Flags)) return true;
                 if (eval(this.ActivationAngle)) return true;
                 if (eval(this.Voice)) return true;
                 return false;
@@ -678,7 +678,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.MarkerColor = eval(this.MarkerColor);
-                obj.FNAM = eval(this.FNAM);
+                obj.Flags = eval(this.Flags);
                 obj.ActivationAngle = eval(this.ActivationAngle);
                 obj.Voice = eval(this.Voice);
             }
@@ -791,9 +791,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(MarkerColor, "MarkerColor");
                     }
-                    if (printMask?.FNAM ?? true)
+                    if (printMask?.Flags ?? true)
                     {
-                        sb.AppendItem(FNAM, "FNAM");
+                        sb.AppendItem(Flags, "Flags");
                     }
                     if (printMask?.ActivationAngle ?? true)
                     {
@@ -829,7 +829,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, Destructible.ErrorMask?>? Destructible;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public Exception? MarkerColor;
-            public Exception? FNAM;
+            public Exception? Flags;
             public Exception? ActivationAngle;
             public Exception? Voice;
             #endregion
@@ -870,8 +870,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Keywords;
                     case TalkingActivator_FieldIndex.MarkerColor:
                         return MarkerColor;
-                    case TalkingActivator_FieldIndex.FNAM:
-                        return FNAM;
+                    case TalkingActivator_FieldIndex.Flags:
+                        return Flags;
                     case TalkingActivator_FieldIndex.ActivationAngle:
                         return ActivationAngle;
                     case TalkingActivator_FieldIndex.Voice:
@@ -931,8 +931,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TalkingActivator_FieldIndex.MarkerColor:
                         this.MarkerColor = ex;
                         break;
-                    case TalkingActivator_FieldIndex.FNAM:
-                        this.FNAM = ex;
+                    case TalkingActivator_FieldIndex.Flags:
+                        this.Flags = ex;
                         break;
                     case TalkingActivator_FieldIndex.ActivationAngle:
                         this.ActivationAngle = ex;
@@ -996,8 +996,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TalkingActivator_FieldIndex.MarkerColor:
                         this.MarkerColor = (Exception?)obj;
                         break;
-                    case TalkingActivator_FieldIndex.FNAM:
-                        this.FNAM = (Exception?)obj;
+                    case TalkingActivator_FieldIndex.Flags:
+                        this.Flags = (Exception?)obj;
                         break;
                     case TalkingActivator_FieldIndex.ActivationAngle:
                         this.ActivationAngle = (Exception?)obj;
@@ -1029,7 +1029,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Destructible != null) return true;
                 if (Keywords != null) return true;
                 if (MarkerColor != null) return true;
-                if (FNAM != null) return true;
+                if (Flags != null) return true;
                 if (ActivationAngle != null) return true;
                 if (Voice != null) return true;
                 return false;
@@ -1124,7 +1124,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(MarkerColor, "MarkerColor");
                 }
                 {
-                    sb.AppendItem(FNAM, "FNAM");
+                    sb.AppendItem(Flags, "Flags");
                 }
                 {
                     sb.AppendItem(ActivationAngle, "ActivationAngle");
@@ -1155,7 +1155,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Destructible = this.Destructible.Combine(rhs.Destructible, (l, r) => l.Combine(r));
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.MarkerColor = this.MarkerColor.Combine(rhs.MarkerColor);
-                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
+                ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.ActivationAngle = this.ActivationAngle.Combine(rhs.ActivationAngle);
                 ret.Voice = this.Voice.Combine(rhs.Voice);
                 return ret;
@@ -1195,7 +1195,7 @@ namespace Mutagen.Bethesda.Starfield
             public Destructible.TranslationMask? Destructible;
             public bool Keywords;
             public bool MarkerColor;
-            public bool FNAM;
+            public bool Flags;
             public bool ActivationAngle;
             public bool Voice;
             #endregion
@@ -1214,7 +1214,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = defaultOn;
                 this.Keywords = defaultOn;
                 this.MarkerColor = defaultOn;
-                this.FNAM = defaultOn;
+                this.Flags = defaultOn;
                 this.ActivationAngle = defaultOn;
                 this.Voice = defaultOn;
             }
@@ -1239,7 +1239,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Destructible != null ? Destructible.OnOverall : DefaultOn, Destructible?.GetCrystal()));
                 ret.Add((Keywords, null));
                 ret.Add((MarkerColor, null));
-                ret.Add((FNAM, null));
+                ret.Add((Flags, null));
                 ret.Add((ActivationAngle, null));
                 ret.Add((Voice, null));
             }
@@ -1446,7 +1446,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new Color? MarkerColor { get; set; }
-        new UInt16? FNAM { get; set; }
+        new TalkingActivator.Flag? Flags { get; set; }
         new UInt16? ActivationAngle { get; set; }
         new IFormLinkNullable<IVoiceTypeGetter> Voice { get; set; }
         #region Mutagen
@@ -1531,7 +1531,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         Color? MarkerColor { get; }
-        UInt16? FNAM { get; }
+        TalkingActivator.Flag? Flags { get; }
         UInt16? ActivationAngle { get; }
         IFormLinkNullableGetter<IVoiceTypeGetter> Voice { get; }
 
@@ -1731,7 +1731,7 @@ namespace Mutagen.Bethesda.Starfield
         Destructible = 21,
         Keywords = 22,
         MarkerColor = 23,
-        FNAM = 24,
+        Flags = 24,
         ActivationAngle = 25,
         Voice = 26,
     }
@@ -1868,7 +1868,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Destructible = null;
             item.Keywords = null;
             item.MarkerColor = default;
-            item.FNAM = default;
+            item.Flags = default;
             item.ActivationAngle = default;
             item.Voice.Clear();
             base.Clear(item);
@@ -2046,7 +2046,7 @@ namespace Mutagen.Bethesda.Starfield
                 (l, r) => object.Equals(l, r),
                 include);
             ret.MarkerColor = item.MarkerColor.ColorOnlyEquals(rhs.MarkerColor);
-            ret.FNAM = item.FNAM == rhs.FNAM;
+            ret.Flags = item.Flags == rhs.Flags;
             ret.ActivationAngle = item.ActivationAngle == rhs.ActivationAngle;
             ret.Voice = item.Voice.Equals(rhs.Voice);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -2187,10 +2187,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(MarkerColorItem, "MarkerColor");
             }
-            if ((printMask?.FNAM ?? true)
-                && item.FNAM is {} FNAMItem)
+            if ((printMask?.Flags ?? true)
+                && item.Flags is {} FlagsItem)
             {
-                sb.AppendItem(FNAMItem, "FNAM");
+                sb.AppendItem(FlagsItem, "Flags");
             }
             if ((printMask?.ActivationAngle ?? true)
                 && item.ActivationAngle is {} ActivationAngleItem)
@@ -2343,9 +2343,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.MarkerColor.ColorOnlyEquals(rhs.MarkerColor)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.FNAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Flags) ?? true))
             {
-                if (lhs.FNAM != rhs.FNAM) return false;
+                if (lhs.Flags != rhs.Flags) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ActivationAngle) ?? true))
             {
@@ -2431,9 +2431,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(MarkerColoritem.ToArgb());
             }
-            if (item.FNAM is {} FNAMitem)
+            if (item.Flags is {} Flagsitem)
             {
-                hash.Add(FNAMitem);
+                hash.Add(Flagsitem);
             }
             if (item.ActivationAngle is {} ActivationAngleitem)
             {
@@ -2880,9 +2880,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MarkerColor = rhs.MarkerColor;
             }
-            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.FNAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.Flags) ?? true))
             {
-                item.FNAM = rhs.FNAM;
+                item.Flags = rhs.Flags;
             }
             if ((copyMask?.GetShouldTranslate((int)TalkingActivator_FieldIndex.ActivationAngle) ?? true))
             {
@@ -3155,9 +3155,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.MarkerColor,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
-            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.FNAM,
+            EnumBinaryTranslation<TalkingActivator.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer,
+                item.Flags,
+                length: 2,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -3384,11 +3385,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FNAM = frame.ReadUInt16();
+                    item.Flags = EnumBinaryTranslation<TalkingActivator.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                        reader: frame,
+                        length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TalkingActivator_FieldIndex.FNAM;
+                    return (int)TalkingActivator_FieldIndex.Flags;
                 }
                 case RecordTypeInts.JNAM:
                 {
@@ -3534,9 +3537,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _MarkerColorLocation;
         public Color? MarkerColor => _MarkerColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MarkerColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
         #endregion
-        #region FNAM
-        private int? _FNAMLocation;
-        public UInt16? FNAM => _FNAMLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        #region Flags
+        private int? _FlagsLocation;
+        public TalkingActivator.Flag? Flags => EnumBinaryTranslation<TalkingActivator.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 2);
         #endregion
         #region ActivationAngle
         private int? _ActivationAngleLocation;
@@ -3724,8 +3727,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _FNAMLocation = (stream.Position - offset);
-                    return (int)TalkingActivator_FieldIndex.FNAM;
+                    _FlagsLocation = (stream.Position - offset);
+                    return (int)TalkingActivator_FieldIndex.Flags;
                 }
                 case RecordTypeInts.JNAM:
                 {

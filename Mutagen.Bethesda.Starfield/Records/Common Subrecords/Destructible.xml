@@ -48,7 +48,8 @@
           <Mapping From="MODT" To="DMDT" />
         </RecordTypeOverrides>
       </RefDirect>
-      <Int32 name="UnusedMaterialSwap" recordType="DMDS" />
+      <!-- xEdit: DMDS "Material Swap", a FormID (MSWP, which Starfield has no records of); untyped so it is remapped -->
+      <FormLink name="MaterialSwap" recordType="DMDS" refName="StarfieldMajorRecord" />
     </Fields>
   </Object>
 </Loqui>

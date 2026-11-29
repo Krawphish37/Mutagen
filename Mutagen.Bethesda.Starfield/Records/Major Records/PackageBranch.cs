@@ -23,8 +23,8 @@ partial class PackageBranchBinaryCreateTranslation
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         if (frame.Reader.TryGetSubrecordHeader(RecordTypes.PFO2, out var rec))
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.FlagsOverrideUnused));
-            item.FlagsOverrideUnused = PackageFlagsOverride.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.SecondFlagsOverride));
+            item.SecondFlagsOverride = PackageFlagsOverride.CreateFromBinary(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
     }
@@ -35,13 +35,13 @@ partial class PackageBranchBinaryWriteTranslation
     public static partial void WriteBinaryFlagsOverrideCustom(MutagenWriter writer, IPackageBranchGetter item)
     {
         item.FlagsOverride?.WriteToBinary(writer);
-        item.FlagsOverrideUnused?.WriteToBinary(writer);
+        item.SecondFlagsOverride?.WriteToBinary(writer);
     }
 }
 
 partial class PackageBranchBinaryOverlay
 {
-    public IPackageFlagsOverrideGetter? FlagsOverrideUnused { get; private set; }
+    public IPackageFlagsOverrideGetter? SecondFlagsOverride { get; private set; }
 
     private IPackageFlagsOverrideGetter? _flagsOverride;
     public partial IPackageFlagsOverrideGetter? GetFlagsOverrideCustom() => _flagsOverride;
@@ -52,7 +52,7 @@ partial class PackageBranchBinaryOverlay
             new MutagenInterfaceReadStream(stream, _package.MetaData)));
         if (stream.TryGetSubrecordHeader(RecordTypes.PFO2, out var rec))
         {
-            FlagsOverrideUnused = PackageFlagsOverride.CreateFromBinary(new MutagenFrame(
+            SecondFlagsOverride = PackageFlagsOverride.CreateFromBinary(new MutagenFrame(
                 new MutagenInterfaceReadStream(stream, _package.MetaData)));
         }
     }

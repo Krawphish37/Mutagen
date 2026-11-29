@@ -121,16 +121,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IPackageFlagsOverrideGetter? IPackageBranchGetter.FlagsOverride => this.FlagsOverride;
         #endregion
-        #region FlagsOverrideUnused
+        #region SecondFlagsOverride
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private PackageFlagsOverride? _FlagsOverrideUnused;
-        public PackageFlagsOverride? FlagsOverrideUnused
+        private PackageFlagsOverride? _SecondFlagsOverride;
+        public PackageFlagsOverride? SecondFlagsOverride
         {
-            get => _FlagsOverrideUnused;
-            set => _FlagsOverrideUnused = value;
+            get => _SecondFlagsOverride;
+            set => _SecondFlagsOverride = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IPackageFlagsOverrideGetter? IPackageBranchGetter.FlagsOverrideUnused => this.FlagsOverrideUnused;
+        IPackageFlagsOverrideGetter? IPackageBranchGetter.SecondFlagsOverride => this.SecondFlagsOverride;
         #endregion
 
         #region To String
@@ -179,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = initialValue;
                 this.DataInputIndices = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.FlagsOverride = new MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>(initialValue, new PackageFlagsOverride.Mask<TItem>(initialValue));
-                this.FlagsOverrideUnused = new MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>(initialValue, new PackageFlagsOverride.Mask<TItem>(initialValue));
+                this.SecondFlagsOverride = new MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>(initialValue, new PackageFlagsOverride.Mask<TItem>(initialValue));
             }
 
             public Mask(
@@ -191,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Flags,
                 TItem DataInputIndices,
                 TItem FlagsOverride,
-                TItem FlagsOverrideUnused)
+                TItem SecondFlagsOverride)
             {
                 this.BranchType = BranchType;
                 this.Note = Note;
@@ -201,7 +201,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = Flags;
                 this.DataInputIndices = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(DataInputIndices, []);
                 this.FlagsOverride = new MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>(FlagsOverride, new PackageFlagsOverride.Mask<TItem>(FlagsOverride));
-                this.FlagsOverrideUnused = new MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>(FlagsOverrideUnused, new PackageFlagsOverride.Mask<TItem>(FlagsOverrideUnused));
+                this.SecondFlagsOverride = new MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>(SecondFlagsOverride, new PackageFlagsOverride.Mask<TItem>(SecondFlagsOverride));
             }
 
             #pragma warning disable CS8618
@@ -221,7 +221,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Flags;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? DataInputIndices;
             public MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>? FlagsOverride { get; set; }
-            public MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>? FlagsOverrideUnused { get; set; }
+            public MaskItem<TItem, PackageFlagsOverride.Mask<TItem>?>? SecondFlagsOverride { get; set; }
             #endregion
 
             #region Equals
@@ -242,7 +242,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.DataInputIndices, rhs.DataInputIndices)) return false;
                 if (!object.Equals(this.FlagsOverride, rhs.FlagsOverride)) return false;
-                if (!object.Equals(this.FlagsOverrideUnused, rhs.FlagsOverrideUnused)) return false;
+                if (!object.Equals(this.SecondFlagsOverride, rhs.SecondFlagsOverride)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -256,7 +256,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Flags);
                 hash.Add(this.DataInputIndices);
                 hash.Add(this.FlagsOverride);
-                hash.Add(this.FlagsOverrideUnused);
+                hash.Add(this.SecondFlagsOverride);
                 return hash.ToHashCode();
             }
 
@@ -302,10 +302,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.FlagsOverride.Overall)) return false;
                     if (this.FlagsOverride.Specific != null && !this.FlagsOverride.Specific.All(eval)) return false;
                 }
-                if (FlagsOverrideUnused != null)
+                if (SecondFlagsOverride != null)
                 {
-                    if (!eval(this.FlagsOverrideUnused.Overall)) return false;
-                    if (this.FlagsOverrideUnused.Specific != null && !this.FlagsOverrideUnused.Specific.All(eval)) return false;
+                    if (!eval(this.SecondFlagsOverride.Overall)) return false;
+                    if (this.SecondFlagsOverride.Specific != null && !this.SecondFlagsOverride.Specific.All(eval)) return false;
                 }
                 return true;
             }
@@ -351,10 +351,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.FlagsOverride.Overall)) return true;
                     if (this.FlagsOverride.Specific != null && this.FlagsOverride.Specific.Any(eval)) return true;
                 }
-                if (FlagsOverrideUnused != null)
+                if (SecondFlagsOverride != null)
                 {
-                    if (eval(this.FlagsOverrideUnused.Overall)) return true;
-                    if (this.FlagsOverrideUnused.Specific != null && this.FlagsOverrideUnused.Specific.Any(eval)) return true;
+                    if (eval(this.SecondFlagsOverride.Overall)) return true;
+                    if (this.SecondFlagsOverride.Specific != null && this.SecondFlagsOverride.Specific.Any(eval)) return true;
                 }
                 return false;
             }
@@ -405,7 +405,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.FlagsOverride = this.FlagsOverride == null ? null : new MaskItem<R, PackageFlagsOverride.Mask<R>?>(eval(this.FlagsOverride.Overall), this.FlagsOverride.Specific?.Translate(eval));
-                obj.FlagsOverrideUnused = this.FlagsOverrideUnused == null ? null : new MaskItem<R, PackageFlagsOverride.Mask<R>?>(eval(this.FlagsOverrideUnused.Overall), this.FlagsOverrideUnused.Specific?.Translate(eval));
+                obj.SecondFlagsOverride = this.SecondFlagsOverride == null ? null : new MaskItem<R, PackageFlagsOverride.Mask<R>?>(eval(this.SecondFlagsOverride.Overall), this.SecondFlagsOverride.Specific?.Translate(eval));
             }
             #endregion
 
@@ -488,9 +488,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         FlagsOverride?.Print(sb);
                     }
-                    if (printMask?.FlagsOverrideUnused?.Overall ?? true)
+                    if (printMask?.SecondFlagsOverride?.Overall ?? true)
                     {
-                        FlagsOverrideUnused?.Print(sb);
+                        SecondFlagsOverride?.Print(sb);
                     }
                 }
             }
@@ -524,7 +524,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Flags;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? DataInputIndices;
             public MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>? FlagsOverride;
-            public MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>? FlagsOverrideUnused;
+            public MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>? SecondFlagsOverride;
             #endregion
 
             #region IErrorMask
@@ -549,8 +549,8 @@ namespace Mutagen.Bethesda.Starfield
                         return DataInputIndices;
                     case PackageBranch_FieldIndex.FlagsOverride:
                         return FlagsOverride;
-                    case PackageBranch_FieldIndex.FlagsOverrideUnused:
-                        return FlagsOverrideUnused;
+                    case PackageBranch_FieldIndex.SecondFlagsOverride:
+                        return SecondFlagsOverride;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -585,8 +585,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PackageBranch_FieldIndex.FlagsOverride:
                         this.FlagsOverride = new MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>(ex, null);
                         break;
-                    case PackageBranch_FieldIndex.FlagsOverrideUnused:
-                        this.FlagsOverrideUnused = new MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>(ex, null);
+                    case PackageBranch_FieldIndex.SecondFlagsOverride:
+                        this.SecondFlagsOverride = new MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -622,8 +622,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PackageBranch_FieldIndex.FlagsOverride:
                         this.FlagsOverride = (MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>?)obj;
                         break;
-                    case PackageBranch_FieldIndex.FlagsOverrideUnused:
-                        this.FlagsOverrideUnused = (MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>?)obj;
+                    case PackageBranch_FieldIndex.SecondFlagsOverride:
+                        this.SecondFlagsOverride = (MaskItem<Exception?, PackageFlagsOverride.ErrorMask?>?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -641,7 +641,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Flags != null) return true;
                 if (DataInputIndices != null) return true;
                 if (FlagsOverride != null) return true;
-                if (FlagsOverrideUnused != null) return true;
+                if (SecondFlagsOverride != null) return true;
                 return false;
             }
             #endregion
@@ -719,7 +719,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 FlagsOverride?.Print(sb);
-                FlagsOverrideUnused?.Print(sb);
+                SecondFlagsOverride?.Print(sb);
             }
             #endregion
 
@@ -736,7 +736,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.DataInputIndices = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.DataInputIndices?.Overall, rhs.DataInputIndices?.Overall), Noggog.ExceptionExt.Combine(this.DataInputIndices?.Specific, rhs.DataInputIndices?.Specific));
                 ret.FlagsOverride = this.FlagsOverride.Combine(rhs.FlagsOverride, (l, r) => l.Combine(r));
-                ret.FlagsOverrideUnused = this.FlagsOverrideUnused.Combine(rhs.FlagsOverrideUnused, (l, r) => l.Combine(r));
+                ret.SecondFlagsOverride = this.SecondFlagsOverride.Combine(rhs.SecondFlagsOverride, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -768,7 +768,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Flags;
             public bool DataInputIndices;
             public PackageFlagsOverride.TranslationMask? FlagsOverride;
-            public PackageFlagsOverride.TranslationMask? FlagsOverrideUnused;
+            public PackageFlagsOverride.TranslationMask? SecondFlagsOverride;
             #endregion
 
             #region Ctors
@@ -806,7 +806,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Flags, null));
                 ret.Add((DataInputIndices, null));
                 ret.Add((FlagsOverride != null ? FlagsOverride.OnOverall : DefaultOn, FlagsOverride?.GetCrystal()));
-                ret.Add((FlagsOverrideUnused != null ? FlagsOverrideUnused.OnOverall : DefaultOn, FlagsOverrideUnused?.GetCrystal()));
+                ret.Add((SecondFlagsOverride != null ? SecondFlagsOverride.OnOverall : DefaultOn, SecondFlagsOverride?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -893,7 +893,7 @@ namespace Mutagen.Bethesda.Starfield
         new PackageBranch.Flag? Flags { get; set; }
         new ExtendedList<Byte> DataInputIndices { get; }
         new PackageFlagsOverride? FlagsOverride { get; set; }
-        new PackageFlagsOverride? FlagsOverrideUnused { get; set; }
+        new PackageFlagsOverride? SecondFlagsOverride { get; set; }
     }
 
     public partial interface IPackageBranchGetter :
@@ -917,7 +917,7 @@ namespace Mutagen.Bethesda.Starfield
         PackageBranch.Flag? Flags { get; }
         IReadOnlyList<Byte> DataInputIndices { get; }
         IPackageFlagsOverrideGetter? FlagsOverride { get; }
-        IPackageFlagsOverrideGetter? FlagsOverrideUnused { get; }
+        IPackageFlagsOverrideGetter? SecondFlagsOverride { get; }
 
     }
 
@@ -1095,7 +1095,7 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 5,
         DataInputIndices = 6,
         FlagsOverride = 7,
-        FlagsOverrideUnused = 8,
+        SecondFlagsOverride = 8,
     }
     #endregion
 
@@ -1203,7 +1203,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Flags = default;
             item.DataInputIndices.Clear();
             item.FlagsOverride = null;
-            item.FlagsOverrideUnused = null;
+            item.SecondFlagsOverride = null;
         }
         
         #region Mutagen
@@ -1276,9 +1276,9 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.FlagsOverride,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.FlagsOverrideUnused = EqualsMaskHelper.EqualsHelper(
-                item.FlagsOverrideUnused,
-                rhs.FlagsOverrideUnused,
+            ret.SecondFlagsOverride = EqualsMaskHelper.EqualsHelper(
+                item.SecondFlagsOverride,
+                rhs.SecondFlagsOverride,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
         }
@@ -1382,10 +1382,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 FlagsOverrideItem?.Print(sb, "FlagsOverride");
             }
-            if ((printMask?.FlagsOverrideUnused?.Overall ?? true)
-                && item.FlagsOverrideUnused is {} FlagsOverrideUnusedItem)
+            if ((printMask?.SecondFlagsOverride?.Overall ?? true)
+                && item.SecondFlagsOverride is {} SecondFlagsOverrideItem)
             {
-                FlagsOverrideUnusedItem?.Print(sb, "FlagsOverrideUnused");
+                SecondFlagsOverrideItem?.Print(sb, "SecondFlagsOverride");
             }
         }
         
@@ -1436,13 +1436,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isFlagsOverrideEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.FlagsOverrideUnused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.SecondFlagsOverride) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.FlagsOverrideUnused, rhs.FlagsOverrideUnused, out var lhsFlagsOverrideUnused, out var rhsFlagsOverrideUnused, out var isFlagsOverrideUnusedEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.SecondFlagsOverride, rhs.SecondFlagsOverride, out var lhsSecondFlagsOverride, out var rhsSecondFlagsOverride, out var isSecondFlagsOverrideEqual))
                 {
-                    if (!((PackageFlagsOverrideCommon)((IPackageFlagsOverrideGetter)lhsFlagsOverrideUnused).CommonInstance()!).Equals(lhsFlagsOverrideUnused, rhsFlagsOverrideUnused, equalsMask?.GetSubCrystal((int)PackageBranch_FieldIndex.FlagsOverrideUnused))) return false;
+                    if (!((PackageFlagsOverrideCommon)((IPackageFlagsOverrideGetter)lhsSecondFlagsOverride).CommonInstance()!).Equals(lhsSecondFlagsOverride, rhsSecondFlagsOverride, equalsMask?.GetSubCrystal((int)PackageBranch_FieldIndex.SecondFlagsOverride))) return false;
                 }
-                else if (!isFlagsOverrideUnusedEqual) return false;
+                else if (!isSecondFlagsOverrideEqual) return false;
             }
             return true;
         }
@@ -1479,9 +1479,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(FlagsOverrideitem);
             }
-            if (item.FlagsOverrideUnused is {} FlagsOverrideUnuseditem)
+            if (item.SecondFlagsOverride is {} SecondFlagsOverrideitem)
             {
-                hash.Add(FlagsOverrideUnuseditem);
+                hash.Add(SecondFlagsOverrideitem);
             }
             return hash.ToHashCode();
         }
@@ -1628,20 +1628,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.FlagsOverrideUnused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.SecondFlagsOverride) ?? true))
             {
-                errorMask?.PushIndex((int)PackageBranch_FieldIndex.FlagsOverrideUnused);
+                errorMask?.PushIndex((int)PackageBranch_FieldIndex.SecondFlagsOverride);
                 try
                 {
-                    if(rhs.FlagsOverrideUnused is {} rhsFlagsOverrideUnused)
+                    if(rhs.SecondFlagsOverride is {} rhsSecondFlagsOverride)
                     {
-                        item.FlagsOverrideUnused = rhsFlagsOverrideUnused.DeepCopy(
+                        item.SecondFlagsOverride = rhsSecondFlagsOverride.DeepCopy(
                             errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)PackageBranch_FieldIndex.FlagsOverrideUnused));
+                            copyMask?.GetSubCrystal((int)PackageBranch_FieldIndex.SecondFlagsOverride));
                     }
                     else
                     {
-                        item.FlagsOverrideUnused = default;
+                        item.SecondFlagsOverride = default;
                     }
                 }
                 catch (Exception ex)

@@ -121,12 +121,12 @@ public class DialogResponseTroiTests
             info.Responses.Count.ShouldBe(2);
 
             var first = info.Responses[0];
-            first.TROI.IsNull.ShouldBeTrue();
+            first.OriginalInfo.IsNull.ShouldBeTrue();
             first.ResponseText.String.ShouldBe("First line");
             first.CreationTime.ShouldBe(BitConverter.ToUInt64(Hash1));
 
             var second = info.Responses[1];
-            second.TROI.FormKeyNullable.ShouldBe(new FormKey(TestModKey, 0x802));
+            second.OriginalInfo.FormKeyNullable.ShouldBe(new FormKey(TestModKey, 0x802));
             second.ResponseText.String.ShouldBe("Second line");
             second.CreationTime.ShouldBe(BitConverter.ToUInt64(Hash2));
         }

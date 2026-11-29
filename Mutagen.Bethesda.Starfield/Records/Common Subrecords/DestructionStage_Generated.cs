@@ -130,10 +130,15 @@ namespace Mutagen.Bethesda.Starfield
         IModelGetter? IModeledGetter.Model => this.Model;
         #endregion
         #endregion
-        #region UnusedMaterialSwap
-        public Int32? UnusedMaterialSwap { get; set; }
+        #region MaterialSwap
+        private readonly IFormLinkNullable<IStarfieldMajorRecordGetter> _MaterialSwap = new FormLinkNullable<IStarfieldMajorRecordGetter>();
+        public IFormLinkNullable<IStarfieldMajorRecordGetter> MaterialSwap
+        {
+            get => _MaterialSwap;
+            set => _MaterialSwap.SetTo(value);
+        }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IDestructionStageGetter.UnusedMaterialSwap => this.UnusedMaterialSwap;
+        IFormLinkNullableGetter<IStarfieldMajorRecordGetter> IDestructionStageGetter.MaterialSwap => this.MaterialSwap;
         #endregion
         #region DSTDDataTypeState
         public DestructionStage.DSTDDataType DSTDDataTypeState { get; set; } = default(DestructionStage.DSTDDataType);
@@ -188,7 +193,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ReplacementModelDelay = initialValue;
                 this.SequenceName = initialValue;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
-                this.UnusedMaterialSwap = initialValue;
+                this.MaterialSwap = initialValue;
                 this.DSTDDataTypeState = initialValue;
             }
 
@@ -204,7 +209,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ReplacementModelDelay,
                 TItem SequenceName,
                 TItem Model,
-                TItem UnusedMaterialSwap,
+                TItem MaterialSwap,
                 TItem DSTDDataTypeState)
             {
                 this.HealthPercent = HealthPercent;
@@ -218,7 +223,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ReplacementModelDelay = ReplacementModelDelay;
                 this.SequenceName = SequenceName;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
-                this.UnusedMaterialSwap = UnusedMaterialSwap;
+                this.MaterialSwap = MaterialSwap;
                 this.DSTDDataTypeState = DSTDDataTypeState;
             }
 
@@ -242,7 +247,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ReplacementModelDelay;
             public TItem SequenceName;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
-            public TItem UnusedMaterialSwap;
+            public TItem MaterialSwap;
             public TItem DSTDDataTypeState;
             #endregion
 
@@ -267,7 +272,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ReplacementModelDelay, rhs.ReplacementModelDelay)) return false;
                 if (!object.Equals(this.SequenceName, rhs.SequenceName)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
-                if (!object.Equals(this.UnusedMaterialSwap, rhs.UnusedMaterialSwap)) return false;
+                if (!object.Equals(this.MaterialSwap, rhs.MaterialSwap)) return false;
                 if (!object.Equals(this.DSTDDataTypeState, rhs.DSTDDataTypeState)) return false;
                 return true;
             }
@@ -285,7 +290,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ReplacementModelDelay);
                 hash.Add(this.SequenceName);
                 hash.Add(this.Model);
-                hash.Add(this.UnusedMaterialSwap);
+                hash.Add(this.MaterialSwap);
                 hash.Add(this.DSTDDataTypeState);
                 return hash.ToHashCode();
             }
@@ -310,7 +315,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Model.Overall)) return false;
                     if (this.Model.Specific != null && !this.Model.Specific.All(eval)) return false;
                 }
-                if (!eval(this.UnusedMaterialSwap)) return false;
+                if (!eval(this.MaterialSwap)) return false;
                 if (!eval(this.DSTDDataTypeState)) return false;
                 return true;
             }
@@ -334,7 +339,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Model.Overall)) return true;
                     if (this.Model.Specific != null && this.Model.Specific.Any(eval)) return true;
                 }
-                if (eval(this.UnusedMaterialSwap)) return true;
+                if (eval(this.MaterialSwap)) return true;
                 if (eval(this.DSTDDataTypeState)) return true;
                 return false;
             }
@@ -361,7 +366,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ReplacementModelDelay = eval(this.ReplacementModelDelay);
                 obj.SequenceName = eval(this.SequenceName);
                 obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
-                obj.UnusedMaterialSwap = eval(this.UnusedMaterialSwap);
+                obj.MaterialSwap = eval(this.MaterialSwap);
                 obj.DSTDDataTypeState = eval(this.DSTDDataTypeState);
             }
             #endregion
@@ -425,9 +430,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Model?.Print(sb);
                     }
-                    if (printMask?.UnusedMaterialSwap ?? true)
+                    if (printMask?.MaterialSwap ?? true)
                     {
-                        sb.AppendItem(UnusedMaterialSwap, "UnusedMaterialSwap");
+                        sb.AppendItem(MaterialSwap, "MaterialSwap");
                     }
                     if (printMask?.DSTDDataTypeState ?? true)
                     {
@@ -468,7 +473,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ReplacementModelDelay;
             public Exception? SequenceName;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
-            public Exception? UnusedMaterialSwap;
+            public Exception? MaterialSwap;
             public Exception? DSTDDataTypeState;
             #endregion
 
@@ -500,8 +505,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SequenceName;
                     case DestructionStage_FieldIndex.Model:
                         return Model;
-                    case DestructionStage_FieldIndex.UnusedMaterialSwap:
-                        return UnusedMaterialSwap;
+                    case DestructionStage_FieldIndex.MaterialSwap:
+                        return MaterialSwap;
                     case DestructionStage_FieldIndex.DSTDDataTypeState:
                         return DSTDDataTypeState;
                     default:
@@ -547,8 +552,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DestructionStage_FieldIndex.Model:
                         this.Model = new MaskItem<Exception?, Model.ErrorMask?>(ex, null);
                         break;
-                    case DestructionStage_FieldIndex.UnusedMaterialSwap:
-                        this.UnusedMaterialSwap = ex;
+                    case DestructionStage_FieldIndex.MaterialSwap:
+                        this.MaterialSwap = ex;
                         break;
                     case DestructionStage_FieldIndex.DSTDDataTypeState:
                         this.DSTDDataTypeState = ex;
@@ -596,8 +601,8 @@ namespace Mutagen.Bethesda.Starfield
                     case DestructionStage_FieldIndex.Model:
                         this.Model = (MaskItem<Exception?, Model.ErrorMask?>?)obj;
                         break;
-                    case DestructionStage_FieldIndex.UnusedMaterialSwap:
-                        this.UnusedMaterialSwap = (Exception?)obj;
+                    case DestructionStage_FieldIndex.MaterialSwap:
+                        this.MaterialSwap = (Exception?)obj;
                         break;
                     case DestructionStage_FieldIndex.DSTDDataTypeState:
                         this.DSTDDataTypeState = (Exception?)obj;
@@ -621,7 +626,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ReplacementModelDelay != null) return true;
                 if (SequenceName != null) return true;
                 if (Model != null) return true;
-                if (UnusedMaterialSwap != null) return true;
+                if (MaterialSwap != null) return true;
                 if (DSTDDataTypeState != null) return true;
                 return false;
             }
@@ -680,7 +685,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 Model?.Print(sb);
                 {
-                    sb.AppendItem(UnusedMaterialSwap, "UnusedMaterialSwap");
+                    sb.AppendItem(MaterialSwap, "MaterialSwap");
                 }
                 {
                     sb.AppendItem(DSTDDataTypeState, "DSTDDataTypeState");
@@ -704,7 +709,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ReplacementModelDelay = this.ReplacementModelDelay.Combine(rhs.ReplacementModelDelay);
                 ret.SequenceName = this.SequenceName.Combine(rhs.SequenceName);
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
-                ret.UnusedMaterialSwap = this.UnusedMaterialSwap.Combine(rhs.UnusedMaterialSwap);
+                ret.MaterialSwap = this.MaterialSwap.Combine(rhs.MaterialSwap);
                 ret.DSTDDataTypeState = this.DSTDDataTypeState.Combine(rhs.DSTDDataTypeState);
                 return ret;
             }
@@ -740,7 +745,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ReplacementModelDelay;
             public bool SequenceName;
             public Model.TranslationMask? Model;
-            public bool UnusedMaterialSwap;
+            public bool MaterialSwap;
             public bool DSTDDataTypeState;
             #endregion
 
@@ -761,7 +766,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DebrisCount = defaultOn;
                 this.ReplacementModelDelay = defaultOn;
                 this.SequenceName = defaultOn;
-                this.UnusedMaterialSwap = defaultOn;
+                this.MaterialSwap = defaultOn;
                 this.DSTDDataTypeState = defaultOn;
             }
 
@@ -789,7 +794,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ReplacementModelDelay, null));
                 ret.Add((SequenceName, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
-                ret.Add((UnusedMaterialSwap, null));
+                ret.Add((MaterialSwap, null));
                 ret.Add((DSTDDataTypeState, null));
             }
 
@@ -894,7 +899,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IModeled
         /// </summary>
         new Model? Model { get; set; }
-        new Int32? UnusedMaterialSwap { get; set; }
+        new IFormLinkNullable<IStarfieldMajorRecordGetter> MaterialSwap { get; set; }
         new DestructionStage.DSTDDataType DSTDDataTypeState { get; set; }
     }
 
@@ -929,7 +934,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IModelGetter? Model { get; }
         #endregion
-        Int32? UnusedMaterialSwap { get; }
+        IFormLinkNullableGetter<IStarfieldMajorRecordGetter> MaterialSwap { get; }
         DestructionStage.DSTDDataType DSTDDataTypeState { get; }
 
     }
@@ -1111,7 +1116,7 @@ namespace Mutagen.Bethesda.Starfield
         ReplacementModelDelay = 8,
         SequenceName = 9,
         Model = 10,
-        UnusedMaterialSwap = 11,
+        MaterialSwap = 11,
         DSTDDataTypeState = 12,
     }
     #endregion
@@ -1232,7 +1237,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ReplacementModelDelay = default(Single);
             item.SequenceName = default;
             item.Model = null;
-            item.UnusedMaterialSwap = default;
+            item.MaterialSwap.Clear();
             item.DSTDDataTypeState = default(DestructionStage.DSTDDataType);
         }
         
@@ -1242,6 +1247,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Explosion.Relink(mapping);
             obj.Debris.Relink(mapping);
             obj.Model?.RemapLinks(mapping);
+            obj.MaterialSwap.Relink(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IDestructionStage obj, bool iterateNestedRecords = true)
@@ -1323,7 +1329,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Model,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.UnusedMaterialSwap = item.UnusedMaterialSwap == rhs.UnusedMaterialSwap;
+            ret.MaterialSwap = item.MaterialSwap.Equals(rhs.MaterialSwap);
             ret.DSTDDataTypeState = item.DSTDDataTypeState == rhs.DSTDDataTypeState;
         }
         
@@ -1415,10 +1421,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ModelItem?.Print(sb, "Model");
             }
-            if ((printMask?.UnusedMaterialSwap ?? true)
-                && item.UnusedMaterialSwap is {} UnusedMaterialSwapItem)
+            if (printMask?.MaterialSwap ?? true)
             {
-                sb.AppendItem(UnusedMaterialSwapItem, "UnusedMaterialSwap");
+                sb.AppendItem(item.MaterialSwap.FormKeyNullable, "MaterialSwap");
             }
             if (printMask?.DSTDDataTypeState ?? true)
             {
@@ -1481,9 +1486,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isModelEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.UnusedMaterialSwap) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.MaterialSwap) ?? true))
             {
-                if (lhs.UnusedMaterialSwap != rhs.UnusedMaterialSwap) return false;
+                if (!lhs.MaterialSwap.Equals(rhs.MaterialSwap)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.DSTDDataTypeState) ?? true))
             {
@@ -1512,10 +1517,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Modelitem);
             }
-            if (item.UnusedMaterialSwap is {} UnusedMaterialSwapitem)
-            {
-                hash.Add(UnusedMaterialSwapitem);
-            }
+            hash.Add(item.MaterialSwap);
             hash.Add(item.DSTDDataTypeState);
             return hash.ToHashCode();
         }
@@ -1539,6 +1541,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return item;
                 }
+            }
+            if (FormLinkInformation.TryFactory(obj.MaterialSwap, out var MaterialSwapInfo))
+            {
+                yield return MaterialSwapInfo;
             }
             yield break;
         }
@@ -1636,9 +1642,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.UnusedMaterialSwap) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.MaterialSwap) ?? true))
             {
-                item.UnusedMaterialSwap = rhs.UnusedMaterialSwap;
+                item.MaterialSwap.SetTo(rhs.MaterialSwap.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.DSTDDataTypeState) ?? true))
             {
@@ -1795,9 +1801,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(DestructionStage_Registration.ModelConverter));
             }
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.UnusedMaterialSwap,
+                item: item.MaterialSwap,
                 header: translationParams.ConvertToCustom(RecordTypes.DMDS));
         }
 
@@ -1929,11 +1935,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DMDS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedMaterialSwap");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaterialSwap");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.UnusedMaterialSwap = frame.ReadInt32();
+                    item.MaterialSwap.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)DestructionStage_FieldIndex.UnusedMaterialSwap;
+                    return (int)DestructionStage_FieldIndex.MaterialSwap;
                 }
                 case RecordTypeInts.DSTF: // End Marker
                 {
@@ -2062,9 +2068,9 @@ namespace Mutagen.Bethesda.Starfield
         public String? SequenceName => _SequenceNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SequenceNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         public IModelGetter? Model { get; private set; }
-        #region UnusedMaterialSwap
-        private int? _UnusedMaterialSwapLocation;
-        public Int32? UnusedMaterialSwap => _UnusedMaterialSwapLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedMaterialSwapLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region MaterialSwap
+        private int? _MaterialSwapLocation;
+        public IFormLinkNullableGetter<IStarfieldMajorRecordGetter> MaterialSwap => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IStarfieldMajorRecordGetter>(_package, _recordData, _MaterialSwapLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2161,8 +2167,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DMDS:
                 {
-                    _UnusedMaterialSwapLocation = (stream.Position - offset);
-                    return (int)DestructionStage_FieldIndex.UnusedMaterialSwap;
+                    _MaterialSwapLocation = (stream.Position - offset);
+                    return (int)DestructionStage_FieldIndex.MaterialSwap;
                 }
                 case RecordTypeInts.DSTF: // End Marker
                 {

@@ -21,8 +21,9 @@
       <String name="Filter" recordType="FLTR" />
       <String name="Summary" recordType="NAM3" />
       <RefList name="DialogConditions" refName="Condition" binary="Custom" fills="DialogConditions" />
-      <CustomLogic name="UnusedConditionsLogic" recordType="NEXT" fills="UnusedConditions" />
-      <RefList name="UnusedConditions" refName="Condition" binary="NoGeneration" nullable="True" />
+      <!-- xEdit: after NEXT, "Story Manager Conditions" (about 800 of 3,460 quests of a 418-plugin Data folder have some) -->
+      <CustomLogic name="UnusedConditionsLogic" recordType="NEXT" fills="StoryManagerConditions" />
+      <RefList name="StoryManagerConditions" refName="Condition" binary="NoGeneration" nullable="True" />
       <RefList name="Stages" refName="QuestStage" />
       <RefList name="Objectives" refName="QuestObjective" />
       <CustomLogic name="AliasParse" fills="NextAliasID,Aliases">

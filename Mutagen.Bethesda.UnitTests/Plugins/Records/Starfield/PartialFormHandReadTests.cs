@@ -61,8 +61,8 @@ public class PartialFormHandReadTests
         foreach (var quest in ReadBoth<IQuestGetter>(bytes, f => Quest.CreateFromBinary(f), (s, p) => QuestBinaryOverlay.QuestFactory(s, p)))
         {
             quest.NextAliasID.ShouldBe(5u);
-            quest.UnusedConditions!.Count.ShouldBe(1);
-            Present(quest).ShouldBe(new[] { "EditorID", "DialogConditions", "UnusedConditions", "NextAliasID", "Aliases" }, ignoreOrder: true);
+            quest.StoryManagerConditions!.Count.ShouldBe(1);
+            Present(quest).ShouldBe(new[] { "EditorID", "DialogConditions", "StoryManagerConditions", "NextAliasID", "Aliases" }, ignoreOrder: true);
         }
         var bare = Record("QUST", Subrecord("EDID", Text("Q")));
         foreach (var quest in ReadBoth<IQuestGetter>(bare, f => Quest.CreateFromBinary(f), (s, p) => QuestBinaryOverlay.QuestFactory(s, p)))
@@ -105,7 +105,7 @@ public class PartialFormHandReadTests
             {
                 var merged = p.MergeOnto(b).ShouldBeOfType<Quest>();
                 merged.NextAliasID.ShouldBe(5u);
-                merged.UnusedConditions!.Count.ShouldBe(1);
+                merged.StoryManagerConditions!.Count.ShouldBe(1);
                 merged.DialogConditions.Count.ShouldBe(1);
                 ExceptHeader(merged, b).ShouldBeTrue();
             }

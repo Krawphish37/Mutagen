@@ -19,7 +19,8 @@
         <FormLink refName="Keyword" />
       </List>
       <Color name="MarkerColor" recordType="PNAM" />
-      <UInt16 name="FNAM" recordType="FNAM" unknown="true" />
+      <!-- xEdit: FNAM "Flags" (bits 2 Is Water, 3 Non-Planar, 4 Is a Radio); 0 in every TACT of a 418-plugin Data folder -->
+      <Enum name="Flags" enumName="TalkingActivator.Flag" recordType="FNAM" byteLength="2" />
       <UInt16 name="ActivationAngle" recordType="JNAM" />
       <FormLink name="Voice" recordType="VNAM" refName="VoiceType" />
     </Fields>
