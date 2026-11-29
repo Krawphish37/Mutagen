@@ -728,15 +728,15 @@
   <Object name="DefaultObjectManager" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="DOBJ">
     <Property name="Objects" type="ExtendedList&lt;DefaultObject&gt;" field="List" nullable="true" binary="Normal" subrecords="DNAM" />
   </Object>
-  <Object name="DestructableData" objType="Subrecord" recordTypes="DEST">
+  <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DSTD,DMDL">
+    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
+    <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD,DMDL" />
+  </Object>
+  <Object name="DestructibleData" objType="Subrecord" recordTypes="DEST">
     <Property name="Health" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="DESTCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="4" length="1" />
     <Property name="VATSTargetable" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="5" length="1" />
     <Property name="Unknown" type="Int16" field="Int16" nullable="false" binary="Normal" offset="6" length="2" />
-  </Object>
-  <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DSTD,DMDL">
-    <Property name="Data" type="DestructableData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
-    <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD,DMDL" />
   </Object>
   <Object name="DestructionStage" objType="Subrecord" recordTypes="DSTD,DMDL">
     <Property name="Data" type="DestructionStageData" field="Loqui" nullable="true" binary="Normal" subrecords="DSTD" />

@@ -1628,17 +1628,17 @@
     <Property name="Use" type="RecordType" field="Record" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Object" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
-  <Object name="DestructableData" objType="Subrecord" recordTypes="DEST">
+  <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DAMC,DSDL,DSTD">
+    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
+    <Property name="Resistances" type="ExtendedList&lt;ResistanceDestructible&gt;" field="List" nullable="true" binary="Normal" subrecords="DAMC" />
+    <Property name="SecondaryDamageList" type="IFormLinkNullable&lt;ISecondaryDamageListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DSDL" />
+    <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD" />
+  </Object>
+  <Object name="DestructibleData" objType="Subrecord" recordTypes="DEST">
     <Property name="Health" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="DESTCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="4" length="1" />
     <Property name="Flags" type="Destructible.DestructibleFlag" field="Enum" nullable="false" binary="Normal" offset="5" length="1" />
     <Property name="Unknown" type="Int16" field="Int16" nullable="false" binary="Normal" offset="6" length="2" />
-  </Object>
-  <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DAMC,DSDL,DSTD">
-    <Property name="Data" type="DestructableData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
-    <Property name="Resistances" type="ExtendedList&lt;ResistanceDestructible&gt;" field="List" nullable="true" binary="Normal" subrecords="DAMC" />
-    <Property name="SecondaryDamageList" type="IFormLinkNullable&lt;ISecondaryDamageListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DSDL" />
-    <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD" />
   </Object>
   <Object name="DestructibleObjectComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DAMC,DSDL,DSTD" />

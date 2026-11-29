@@ -55,14 +55,14 @@ namespace Mutagen.Bethesda.Fallout3
 
         #region Data
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private DestructableData? _Data;
-        public DestructableData? Data
+        private DestructibleData? _Data;
+        public DestructibleData? Data
         {
             get => _Data;
             set => _Data = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IDestructableDataGetter? IDestructibleGetter.Data => this.Data;
+        IDestructibleDataGetter? IDestructibleGetter.Data => this.Data;
         #endregion
         #region Stages
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -117,7 +117,7 @@ namespace Mutagen.Bethesda.Fallout3
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Data = new MaskItem<TItem, DestructableData.Mask<TItem>?>(initialValue, new DestructableData.Mask<TItem>(initialValue));
+                this.Data = new MaskItem<TItem, DestructibleData.Mask<TItem>?>(initialValue, new DestructibleData.Mask<TItem>(initialValue));
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>(initialValue, []);
             }
 
@@ -125,7 +125,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem Data,
                 TItem Stages)
             {
-                this.Data = new MaskItem<TItem, DestructableData.Mask<TItem>?>(Data, new DestructableData.Mask<TItem>(Data));
+                this.Data = new MaskItem<TItem, DestructibleData.Mask<TItem>?>(Data, new DestructibleData.Mask<TItem>(Data));
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>(Stages, []);
             }
 
@@ -138,7 +138,7 @@ namespace Mutagen.Bethesda.Fallout3
             #endregion
 
             #region Members
-            public MaskItem<TItem, DestructableData.Mask<TItem>?>? Data { get; set; }
+            public MaskItem<TItem, DestructibleData.Mask<TItem>?>? Data { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DestructionStage.Mask<TItem>?>>?>? Stages;
             #endregion
 
@@ -224,7 +224,7 @@ namespace Mutagen.Bethesda.Fallout3
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Data = this.Data == null ? null : new MaskItem<R, DestructableData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
+                obj.Data = this.Data == null ? null : new MaskItem<R, DestructibleData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
                 if (Stages != null)
                 {
                     obj.Stages = new MaskItem<R, IEnumerable<MaskItemIndexed<R, DestructionStage.Mask<R>?>>?>(eval(this.Stages.Overall), []);
@@ -305,7 +305,7 @@ namespace Mutagen.Bethesda.Fallout3
                     return _warnings;
                 }
             }
-            public MaskItem<Exception?, DestructableData.ErrorMask?>? Data;
+            public MaskItem<Exception?, DestructibleData.ErrorMask?>? Data;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DestructionStage.ErrorMask?>>?>? Stages;
             #endregion
 
@@ -330,7 +330,7 @@ namespace Mutagen.Bethesda.Fallout3
                 switch (enu)
                 {
                     case Destructible_FieldIndex.Data:
-                        this.Data = new MaskItem<Exception?, DestructableData.ErrorMask?>(ex, null);
+                        this.Data = new MaskItem<Exception?, DestructibleData.ErrorMask?>(ex, null);
                         break;
                     case Destructible_FieldIndex.Stages:
                         this.Stages = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DestructionStage.ErrorMask?>>?>(ex, null);
@@ -346,7 +346,7 @@ namespace Mutagen.Bethesda.Fallout3
                 switch (enu)
                 {
                     case Destructible_FieldIndex.Data:
-                        this.Data = (MaskItem<Exception?, DestructableData.ErrorMask?>?)obj;
+                        this.Data = (MaskItem<Exception?, DestructibleData.ErrorMask?>?)obj;
                         break;
                     case Destructible_FieldIndex.Stages:
                         this.Stages = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DestructionStage.ErrorMask?>>?>)obj;
@@ -438,7 +438,7 @@ namespace Mutagen.Bethesda.Fallout3
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public DestructableData.TranslationMask? Data;
+            public DestructibleData.TranslationMask? Data;
             public DestructionStage.TranslationMask? Stages;
             #endregion
 
@@ -544,7 +544,7 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkContainer,
         ILoquiObjectSetter<IDestructible>
     {
-        new DestructableData? Data { get; set; }
+        new DestructibleData? Data { get; set; }
         new ExtendedList<DestructionStage> Stages { get; }
     }
 
@@ -561,7 +561,7 @@ namespace Mutagen.Bethesda.Fallout3
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => Destructible_Registration.Instance;
-        IDestructableDataGetter? Data { get; }
+        IDestructibleDataGetter? Data { get; }
         IReadOnlyList<IDestructionStageGetter> Stages { get; }
 
     }
@@ -968,7 +968,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Data, rhs.Data, out var lhsData, out var rhsData, out var isDataEqual))
                 {
-                    if (!((DestructableDataCommon)((IDestructableDataGetter)lhsData).CommonInstance()!).Equals(lhsData, rhsData, equalsMask?.GetSubCrystal((int)Destructible_FieldIndex.Data))) return false;
+                    if (!((DestructibleDataCommon)((IDestructibleDataGetter)lhsData).CommonInstance()!).Equals(lhsData, rhsData, equalsMask?.GetSubCrystal((int)Destructible_FieldIndex.Data))) return false;
                 }
                 else if (!isDataEqual) return false;
             }
@@ -1187,7 +1187,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             if (item.Data is {} DataItem)
             {
-                ((DestructableDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
+                ((DestructibleDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
                     item: DataItem,
                     writer: writer,
                     translationParams: translationParams);
@@ -1249,7 +1249,7 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     if (lastParsed.ShortCircuit((int)Destructible_FieldIndex.Data, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
-                    item.Data = Mutagen.Bethesda.Fallout3.DestructableData.CreateFromBinary(frame: frame);
+                    item.Data = Mutagen.Bethesda.Fallout3.DestructibleData.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Destructible_FieldIndex.Data;
                 }
@@ -1337,7 +1337,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         #region Data
         private RangeInt32? _DataLocation;
-        public IDestructableDataGetter? Data => _DataLocation.HasValue ? DestructableDataBinaryOverlay.DestructableDataFactory(_recordData.Slice(_DataLocation!.Value.Min), _package) : default;
+        public IDestructibleDataGetter? Data => _DataLocation.HasValue ? DestructibleDataBinaryOverlay.DestructibleDataFactory(_recordData.Slice(_DataLocation!.Value.Min), _package) : default;
         #endregion
         public IReadOnlyList<IDestructionStageGetter> Stages { get; private set; } = [];
         partial void CustomFactoryEnd(

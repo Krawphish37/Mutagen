@@ -9,7 +9,7 @@ using Loqui;
 using Loqui.Interfaces;
 using Loqui.Internal;
 using Mutagen.Bethesda.Binary;
-using Mutagen.Bethesda.Fallout3.Internals;
+using Mutagen.Bethesda.Fallout4.Internals;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
@@ -25,8 +25,8 @@ using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 using Noggog.StructuredStrings;
 using Noggog.StructuredStrings.CSharp;
-using RecordTypeInts = Mutagen.Bethesda.Fallout3.Internals.RecordTypeInts;
-using RecordTypes = Mutagen.Bethesda.Fallout3.Internals.RecordTypes;
+using RecordTypeInts = Mutagen.Bethesda.Fallout4.Internals.RecordTypeInts;
+using RecordTypes = Mutagen.Bethesda.Fallout4.Internals.RecordTypes;
 using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -35,16 +35,16 @@ using System.Reactive.Linq;
 #endregion
 
 #nullable enable
-namespace Mutagen.Bethesda.Fallout3
+namespace Mutagen.Bethesda.Fallout4
 {
     #region Class
-    public partial class DestructableData :
-        IDestructableData,
-        IEquatable<IDestructableDataGetter>,
-        ILoquiObjectSetter<DestructableData>
+    public partial class DestructibleData :
+        IDestructibleData,
+        IEquatable<IDestructibleDataGetter>,
+        ILoquiObjectSetter<DestructibleData>
     {
         #region Ctor
-        public DestructableData()
+        public DestructibleData()
         {
             CustomCtor();
         }
@@ -57,11 +57,11 @@ namespace Mutagen.Bethesda.Fallout3
         #region DESTCount
         public Byte DESTCount { get; set; } = default(Byte);
         #endregion
-        #region VATSTargetable
-        public Boolean VATSTargetable { get; set; } = default(Boolean);
+        #region Flags
+        public Destructible.DestructibleFlag Flags { get; set; } = default(Destructible.DestructibleFlag);
         #endregion
-        #region Unused
-        public UInt16 Unused { get; set; } = default(UInt16);
+        #region Unknown
+        public Int16 Unknown { get; set; } = default(Int16);
         #endregion
 
         #region To String
@@ -70,7 +70,7 @@ namespace Mutagen.Bethesda.Fallout3
             StructuredStringBuilder sb,
             string? name = null)
         {
-            DestructableDataMixIn.Print(
+            DestructibleDataMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -81,16 +81,16 @@ namespace Mutagen.Bethesda.Fallout3
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IDestructableDataGetter rhs) return false;
-            return ((DestructableDataCommon)((IDestructableDataGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IDestructibleDataGetter rhs) return false;
+            return ((DestructibleDataCommon)((IDestructibleDataGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IDestructableDataGetter? obj)
+        public bool Equals(IDestructibleDataGetter? obj)
         {
-            return ((DestructableDataCommon)((IDestructableDataGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((DestructibleDataCommon)((IDestructibleDataGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((DestructableDataCommon)((IDestructableDataGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((DestructibleDataCommon)((IDestructibleDataGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -104,20 +104,20 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 this.Health = initialValue;
                 this.DESTCount = initialValue;
-                this.VATSTargetable = initialValue;
-                this.Unused = initialValue;
+                this.Flags = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Health,
                 TItem DESTCount,
-                TItem VATSTargetable,
-                TItem Unused)
+                TItem Flags,
+                TItem Unknown)
             {
                 this.Health = Health;
                 this.DESTCount = DESTCount;
-                this.VATSTargetable = VATSTargetable;
-                this.Unused = Unused;
+                this.Flags = Flags;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -131,8 +131,8 @@ namespace Mutagen.Bethesda.Fallout3
             #region Members
             public TItem Health;
             public TItem DESTCount;
-            public TItem VATSTargetable;
-            public TItem Unused;
+            public TItem Flags;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -147,8 +147,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (rhs == null) return false;
                 if (!object.Equals(this.Health, rhs.Health)) return false;
                 if (!object.Equals(this.DESTCount, rhs.DESTCount)) return false;
-                if (!object.Equals(this.VATSTargetable, rhs.VATSTargetable)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -156,8 +156,8 @@ namespace Mutagen.Bethesda.Fallout3
                 var hash = new HashCode();
                 hash.Add(this.Health);
                 hash.Add(this.DESTCount);
-                hash.Add(this.VATSTargetable);
-                hash.Add(this.Unused);
+                hash.Add(this.Flags);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -168,8 +168,8 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (!eval(this.Health)) return false;
                 if (!eval(this.DESTCount)) return false;
-                if (!eval(this.VATSTargetable)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.Flags)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -179,8 +179,8 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (eval(this.Health)) return true;
                 if (eval(this.DESTCount)) return true;
-                if (eval(this.VATSTargetable)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.Flags)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -188,7 +188,7 @@ namespace Mutagen.Bethesda.Fallout3
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new DestructableData.Mask<R>();
+                var ret = new DestructibleData.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
@@ -197,24 +197,24 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 obj.Health = eval(this.Health);
                 obj.DESTCount = eval(this.DESTCount);
-                obj.VATSTargetable = eval(this.VATSTargetable);
-                obj.Unused = eval(this.Unused);
+                obj.Flags = eval(this.Flags);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(DestructableData.Mask<bool>? printMask = null)
+            public string Print(DestructibleData.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, DestructableData.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, DestructibleData.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(DestructableData.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(DestructibleData.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
                     if (printMask?.Health ?? true)
@@ -225,13 +225,13 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(DESTCount, "DESTCount");
                     }
-                    if (printMask?.VATSTargetable ?? true)
+                    if (printMask?.Flags ?? true)
                     {
-                        sb.AppendItem(VATSTargetable, "VATSTargetable");
+                        sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -259,24 +259,24 @@ namespace Mutagen.Bethesda.Fallout3
             }
             public Exception? Health;
             public Exception? DESTCount;
-            public Exception? VATSTargetable;
-            public Exception? Unused;
+            public Exception? Flags;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                DestructableData_FieldIndex enu = (DestructableData_FieldIndex)index;
+                DestructibleData_FieldIndex enu = (DestructibleData_FieldIndex)index;
                 switch (enu)
                 {
-                    case DestructableData_FieldIndex.Health:
+                    case DestructibleData_FieldIndex.Health:
                         return Health;
-                    case DestructableData_FieldIndex.DESTCount:
+                    case DestructibleData_FieldIndex.DESTCount:
                         return DESTCount;
-                    case DestructableData_FieldIndex.VATSTargetable:
-                        return VATSTargetable;
-                    case DestructableData_FieldIndex.Unused:
-                        return Unused;
+                    case DestructibleData_FieldIndex.Flags:
+                        return Flags;
+                    case DestructibleData_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -284,20 +284,20 @@ namespace Mutagen.Bethesda.Fallout3
 
             public void SetNthException(int index, Exception ex)
             {
-                DestructableData_FieldIndex enu = (DestructableData_FieldIndex)index;
+                DestructibleData_FieldIndex enu = (DestructibleData_FieldIndex)index;
                 switch (enu)
                 {
-                    case DestructableData_FieldIndex.Health:
+                    case DestructibleData_FieldIndex.Health:
                         this.Health = ex;
                         break;
-                    case DestructableData_FieldIndex.DESTCount:
+                    case DestructibleData_FieldIndex.DESTCount:
                         this.DESTCount = ex;
                         break;
-                    case DestructableData_FieldIndex.VATSTargetable:
-                        this.VATSTargetable = ex;
+                    case DestructibleData_FieldIndex.Flags:
+                        this.Flags = ex;
                         break;
-                    case DestructableData_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case DestructibleData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -306,20 +306,20 @@ namespace Mutagen.Bethesda.Fallout3
 
             public void SetNthMask(int index, object obj)
             {
-                DestructableData_FieldIndex enu = (DestructableData_FieldIndex)index;
+                DestructibleData_FieldIndex enu = (DestructibleData_FieldIndex)index;
                 switch (enu)
                 {
-                    case DestructableData_FieldIndex.Health:
+                    case DestructibleData_FieldIndex.Health:
                         this.Health = (Exception?)obj;
                         break;
-                    case DestructableData_FieldIndex.DESTCount:
+                    case DestructibleData_FieldIndex.DESTCount:
                         this.DESTCount = (Exception?)obj;
                         break;
-                    case DestructableData_FieldIndex.VATSTargetable:
-                        this.VATSTargetable = (Exception?)obj;
+                    case DestructibleData_FieldIndex.Flags:
+                        this.Flags = (Exception?)obj;
                         break;
-                    case DestructableData_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case DestructibleData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -331,8 +331,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Overall != null) return true;
                 if (Health != null) return true;
                 if (DESTCount != null) return true;
-                if (VATSTargetable != null) return true;
-                if (Unused != null) return true;
+                if (Flags != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -365,10 +365,10 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(DESTCount, "DESTCount");
                 }
                 {
-                    sb.AppendItem(VATSTargetable, "VATSTargetable");
+                    sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
             }
             #endregion
@@ -380,8 +380,8 @@ namespace Mutagen.Bethesda.Fallout3
                 var ret = new ErrorMask();
                 ret.Health = this.Health.Combine(rhs.Health);
                 ret.DESTCount = this.DESTCount.Combine(rhs.DESTCount);
-                ret.VATSTargetable = this.VATSTargetable.Combine(rhs.VATSTargetable);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -407,8 +407,8 @@ namespace Mutagen.Bethesda.Fallout3
             public bool OnOverall;
             public bool Health;
             public bool DESTCount;
-            public bool VATSTargetable;
-            public bool Unused;
+            public bool Flags;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -420,8 +420,8 @@ namespace Mutagen.Bethesda.Fallout3
                 this.OnOverall = onOverall;
                 this.Health = defaultOn;
                 this.DESTCount = defaultOn;
-                this.VATSTargetable = defaultOn;
-                this.Unused = defaultOn;
+                this.Flags = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -439,8 +439,8 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 ret.Add((Health, null));
                 ret.Add((DESTCount, null));
-                ret.Add((VATSTargetable, null));
-                ret.Add((Unused, null));
+                ret.Add((Flags, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -453,25 +453,25 @@ namespace Mutagen.Bethesda.Fallout3
 
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => DestructableDataBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => DestructibleDataBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((DestructableDataBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((DestructibleDataBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static DestructableData CreateFromBinary(
+        public static DestructibleData CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new DestructableData();
-            ((DestructableDataSetterCommon)((IDestructableDataGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new DestructibleData();
+            ((DestructibleDataSetterCommon)((IDestructibleDataGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -482,7 +482,7 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out DestructableData item,
+            out DestructibleData item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -497,32 +497,32 @@ namespace Mutagen.Bethesda.Fallout3
 
         void IClearable.Clear()
         {
-            ((DestructableDataSetterCommon)((IDestructableDataGetter)this).CommonSetterInstance()!).Clear(this);
+            ((DestructibleDataSetterCommon)((IDestructibleDataGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static DestructableData GetNew()
+        internal static DestructibleData GetNew()
         {
-            return new DestructableData();
+            return new DestructibleData();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IDestructableData :
-        IDestructableDataGetter,
-        ILoquiObjectSetter<IDestructableData>
+    public partial interface IDestructibleData :
+        IDestructibleDataGetter,
+        ILoquiObjectSetter<IDestructibleData>
     {
         new Int32 Health { get; set; }
         new Byte DESTCount { get; set; }
-        new Boolean VATSTargetable { get; set; }
-        new UInt16 Unused { get; set; }
+        new Destructible.DestructibleFlag Flags { get; set; }
+        new Int16 Unknown { get; set; }
     }
 
-    public partial interface IDestructableDataGetter :
+    public partial interface IDestructibleDataGetter :
         ILoquiObject,
         IBinaryItem,
-        ILoquiObject<IDestructableDataGetter>
+        ILoquiObject<IDestructibleDataGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -530,53 +530,53 @@ namespace Mutagen.Bethesda.Fallout3
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => DestructableData_Registration.Instance;
+        static ILoquiRegistration StaticRegistration => DestructibleData_Registration.Instance;
         Int32 Health { get; }
         Byte DESTCount { get; }
-        Boolean VATSTargetable { get; }
-        UInt16 Unused { get; }
+        Destructible.DestructibleFlag Flags { get; }
+        Int16 Unknown { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class DestructableDataMixIn
+    public static partial class DestructibleDataMixIn
     {
-        public static void Clear(this IDestructableData item)
+        public static void Clear(this IDestructibleData item)
         {
-            ((DestructableDataSetterCommon)((IDestructableDataGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((DestructibleDataSetterCommon)((IDestructibleDataGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static DestructableData.Mask<bool> GetEqualsMask(
-            this IDestructableDataGetter item,
-            IDestructableDataGetter rhs,
+        public static DestructibleData.Mask<bool> GetEqualsMask(
+            this IDestructibleDataGetter item,
+            IDestructibleDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((DestructableDataCommon)((IDestructableDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((DestructibleDataCommon)((IDestructibleDataGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IDestructableDataGetter item,
+            this IDestructibleDataGetter item,
             string? name = null,
-            DestructableData.Mask<bool>? printMask = null)
+            DestructibleData.Mask<bool>? printMask = null)
         {
-            return ((DestructableDataCommon)((IDestructableDataGetter)item).CommonInstance()!).Print(
+            return ((DestructibleDataCommon)((IDestructibleDataGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IDestructableDataGetter item,
+            this IDestructibleDataGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            DestructableData.Mask<bool>? printMask = null)
+            DestructibleData.Mask<bool>? printMask = null)
         {
-            ((DestructableDataCommon)((IDestructableDataGetter)item).CommonInstance()!).Print(
+            ((DestructibleDataCommon)((IDestructibleDataGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -584,21 +584,21 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public static bool Equals(
-            this IDestructableDataGetter item,
-            IDestructableDataGetter rhs,
-            DestructableData.TranslationMask? equalsMask = null)
+            this IDestructibleDataGetter item,
+            IDestructibleDataGetter rhs,
+            DestructibleData.TranslationMask? equalsMask = null)
         {
-            return ((DestructableDataCommon)((IDestructableDataGetter)item).CommonInstance()!).Equals(
+            return ((DestructibleDataCommon)((IDestructibleDataGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IDestructableData lhs,
-            IDestructableDataGetter rhs)
+            this IDestructibleData lhs,
+            IDestructibleDataGetter rhs)
         {
-            ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -607,11 +607,11 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public static void DeepCopyIn(
-            this IDestructableData lhs,
-            IDestructableDataGetter rhs,
-            DestructableData.TranslationMask? copyMask = null)
+            this IDestructibleData lhs,
+            IDestructibleDataGetter rhs,
+            DestructibleData.TranslationMask? copyMask = null)
         {
-            ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -620,28 +620,28 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public static void DeepCopyIn(
-            this IDestructableData lhs,
-            IDestructableDataGetter rhs,
-            out DestructableData.ErrorMask errorMask,
-            DestructableData.TranslationMask? copyMask = null)
+            this IDestructibleData lhs,
+            IDestructibleDataGetter rhs,
+            out DestructibleData.ErrorMask errorMask,
+            DestructibleData.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = DestructableData.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = DestructibleData.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IDestructableData lhs,
-            IDestructableDataGetter rhs,
+            this IDestructibleData lhs,
+            IDestructibleDataGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -649,32 +649,32 @@ namespace Mutagen.Bethesda.Fallout3
                 deepCopy: false);
         }
 
-        public static DestructableData DeepCopy(
-            this IDestructableDataGetter item,
-            DestructableData.TranslationMask? copyMask = null)
+        public static DestructibleData DeepCopy(
+            this IDestructibleDataGetter item,
+            DestructibleData.TranslationMask? copyMask = null)
         {
-            return ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static DestructableData DeepCopy(
-            this IDestructableDataGetter item,
-            out DestructableData.ErrorMask errorMask,
-            DestructableData.TranslationMask? copyMask = null)
+        public static DestructibleData DeepCopy(
+            this IDestructibleDataGetter item,
+            out DestructibleData.ErrorMask errorMask,
+            DestructibleData.TranslationMask? copyMask = null)
         {
-            return ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static DestructableData DeepCopy(
-            this IDestructableDataGetter item,
+        public static DestructibleData DeepCopy(
+            this IDestructibleDataGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -682,11 +682,11 @@ namespace Mutagen.Bethesda.Fallout3
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IDestructableData item,
+            this IDestructibleData item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((DestructableDataSetterCommon)((IDestructableDataGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((DestructibleDataSetterCommon)((IDestructibleDataGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -699,48 +699,48 @@ namespace Mutagen.Bethesda.Fallout3
 
 }
 
-namespace Mutagen.Bethesda.Fallout3
+namespace Mutagen.Bethesda.Fallout4
 {
     #region Field Index
-    internal enum DestructableData_FieldIndex
+    internal enum DestructibleData_FieldIndex
     {
         Health = 0,
         DESTCount = 1,
-        VATSTargetable = 2,
-        Unused = 3,
+        Flags = 2,
+        Unknown = 3,
     }
     #endregion
 
     #region Registration
-    internal partial class DestructableData_Registration : ILoquiRegistration
+    internal partial class DestructibleData_Registration : ILoquiRegistration
     {
-        public static readonly DestructableData_Registration Instance = new DestructableData_Registration();
+        public static readonly DestructibleData_Registration Instance = new DestructibleData_Registration();
 
-        public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
+        public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
         public const ushort AdditionalFieldCount = 4;
 
         public const ushort FieldCount = 4;
 
-        public static readonly Type MaskType = typeof(DestructableData.Mask<>);
+        public static readonly Type MaskType = typeof(DestructibleData.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(DestructableData.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(DestructibleData.ErrorMask);
 
-        public static readonly Type ClassType = typeof(DestructableData);
+        public static readonly Type ClassType = typeof(DestructibleData);
 
-        public static readonly Type GetterType = typeof(IDestructableDataGetter);
+        public static readonly Type GetterType = typeof(IDestructibleDataGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IDestructableData);
+        public static readonly Type SetterType = typeof(IDestructibleData);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Fallout3.DestructableData";
+        public const string FullName = "Mutagen.Bethesda.Fallout4.DestructibleData";
 
-        public const string Name = "DestructableData";
+        public const string Name = "DestructibleData";
 
-        public const string Namespace = "Mutagen.Bethesda.Fallout3";
+        public const string Namespace = "Mutagen.Bethesda.Fallout4";
 
         public const byte GenericCount = 0;
 
@@ -753,7 +753,7 @@ namespace Mutagen.Bethesda.Fallout3
             var all = RecordCollection.Factory(RecordTypes.DEST);
             return new RecordTriggerSpecs(allRecordTypes: all);
         });
-        public static readonly Type BinaryWriteTranslation = typeof(DestructableDataBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(DestructibleDataBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -784,23 +784,23 @@ namespace Mutagen.Bethesda.Fallout3
     #endregion
 
     #region Common
-    internal partial class DestructableDataSetterCommon
+    internal partial class DestructibleDataSetterCommon
     {
-        public static readonly DestructableDataSetterCommon Instance = new DestructableDataSetterCommon();
+        public static readonly DestructibleDataSetterCommon Instance = new DestructibleDataSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IDestructableData item)
+        public void Clear(IDestructibleData item)
         {
             ClearPartial();
             item.Health = default(Int32);
             item.DESTCount = default(Byte);
-            item.VATSTargetable = default(Boolean);
-            item.Unused = default(UInt16);
+            item.Flags = default(Destructible.DestructibleFlag);
+            item.Unknown = default(Int16);
         }
         
         #region Mutagen
-        public void RemapLinks(IDestructableData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(IDestructibleData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
         }
         
@@ -808,7 +808,7 @@ namespace Mutagen.Bethesda.Fallout3
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IDestructableData item,
+            IDestructibleData item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -820,23 +820,23 @@ namespace Mutagen.Bethesda.Fallout3
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: DestructableDataBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: DestructibleDataBinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class DestructableDataCommon
+    internal partial class DestructibleDataCommon
     {
-        public static readonly DestructableDataCommon Instance = new DestructableDataCommon();
+        public static readonly DestructibleDataCommon Instance = new DestructibleDataCommon();
 
-        public DestructableData.Mask<bool> GetEqualsMask(
-            IDestructableDataGetter item,
-            IDestructableDataGetter rhs,
+        public DestructibleData.Mask<bool> GetEqualsMask(
+            IDestructibleDataGetter item,
+            IDestructibleDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new DestructableData.Mask<bool>(false);
-            ((DestructableDataCommon)((IDestructableDataGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new DestructibleData.Mask<bool>(false);
+            ((DestructibleDataCommon)((IDestructibleDataGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -845,21 +845,21 @@ namespace Mutagen.Bethesda.Fallout3
         }
         
         public void FillEqualsMask(
-            IDestructableDataGetter item,
-            IDestructableDataGetter rhs,
-            DestructableData.Mask<bool> ret,
+            IDestructibleDataGetter item,
+            IDestructibleDataGetter rhs,
+            DestructibleData.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Health = item.Health == rhs.Health;
             ret.DESTCount = item.DESTCount == rhs.DESTCount;
-            ret.VATSTargetable = item.VATSTargetable == rhs.VATSTargetable;
-            ret.Unused = item.Unused == rhs.Unused;
+            ret.Flags = item.Flags == rhs.Flags;
+            ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
         public string Print(
-            IDestructableDataGetter item,
+            IDestructibleDataGetter item,
             string? name = null,
-            DestructableData.Mask<bool>? printMask = null)
+            DestructibleData.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -871,18 +871,18 @@ namespace Mutagen.Bethesda.Fallout3
         }
         
         public void Print(
-            IDestructableDataGetter item,
+            IDestructibleDataGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            DestructableData.Mask<bool>? printMask = null)
+            DestructibleData.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"DestructableData =>");
+                sb.AppendLine($"DestructibleData =>");
             }
             else
             {
-                sb.AppendLine($"{name} (DestructableData) =>");
+                sb.AppendLine($"{name} (DestructibleData) =>");
             }
             using (sb.Brace())
             {
@@ -894,9 +894,9 @@ namespace Mutagen.Bethesda.Fallout3
         }
         
         protected static void ToStringFields(
-            IDestructableDataGetter item,
+            IDestructibleDataGetter item,
             StructuredStringBuilder sb,
-            DestructableData.Mask<bool>? printMask = null)
+            DestructibleData.Mask<bool>? printMask = null)
         {
             if (printMask?.Health ?? true)
             {
@@ -906,49 +906,49 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.DESTCount, "DESTCount");
             }
-            if (printMask?.VATSTargetable ?? true)
+            if (printMask?.Flags ?? true)
             {
-                sb.AppendItem(item.VATSTargetable, "VATSTargetable");
+                sb.AppendItem(item.Flags, "Flags");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.Unknown ?? true)
             {
-                sb.AppendItem(item.Unused, "Unused");
+                sb.AppendItem(item.Unknown, "Unknown");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            IDestructableDataGetter? lhs,
-            IDestructableDataGetter? rhs,
+            IDestructibleDataGetter? lhs,
+            IDestructibleDataGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)DestructableData_FieldIndex.Health) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DestructibleData_FieldIndex.Health) ?? true))
             {
                 if (lhs.Health != rhs.Health) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DestructableData_FieldIndex.DESTCount) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DestructibleData_FieldIndex.DESTCount) ?? true))
             {
                 if (lhs.DESTCount != rhs.DESTCount) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DestructableData_FieldIndex.VATSTargetable) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DestructibleData_FieldIndex.Flags) ?? true))
             {
-                if (lhs.VATSTargetable != rhs.VATSTargetable) return false;
+                if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DestructableData_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DestructibleData_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.Unused != rhs.Unused) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(IDestructableDataGetter item)
+        public virtual int GetHashCode(IDestructibleDataGetter item)
         {
             var hash = new HashCode();
             hash.Add(item.Health);
             hash.Add(item.DESTCount);
-            hash.Add(item.VATSTargetable);
-            hash.Add(item.Unused);
+            hash.Add(item.Flags);
+            hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -957,11 +957,11 @@ namespace Mutagen.Bethesda.Fallout3
         
         public object GetNew()
         {
-            return DestructableData.GetNew();
+            return DestructibleData.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IDestructableDataGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IDestructibleDataGetter obj, bool iterateNestedRecords = true)
         {
             yield break;
         }
@@ -969,33 +969,33 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         
     }
-    internal partial class DestructableDataSetterTranslationCommon
+    internal partial class DestructibleDataSetterTranslationCommon
     {
-        public static readonly DestructableDataSetterTranslationCommon Instance = new DestructableDataSetterTranslationCommon();
+        public static readonly DestructibleDataSetterTranslationCommon Instance = new DestructibleDataSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IDestructableData item,
-            IDestructableDataGetter rhs,
+            IDestructibleData item,
+            IDestructibleDataGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)DestructableData_FieldIndex.Health) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DestructibleData_FieldIndex.Health) ?? true))
             {
                 item.Health = rhs.Health;
             }
-            if ((copyMask?.GetShouldTranslate((int)DestructableData_FieldIndex.DESTCount) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DestructibleData_FieldIndex.DESTCount) ?? true))
             {
                 item.DESTCount = rhs.DESTCount;
             }
-            if ((copyMask?.GetShouldTranslate((int)DestructableData_FieldIndex.VATSTargetable) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DestructibleData_FieldIndex.Flags) ?? true))
             {
-                item.VATSTargetable = rhs.VATSTargetable;
+                item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)DestructableData_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DestructibleData_FieldIndex.Unknown) ?? true))
             {
-                item.Unused = rhs.Unused;
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1006,19 +1006,19 @@ namespace Mutagen.Bethesda.Fallout3
         }
         
         partial void DeepCopyInCustom(
-            IDestructableData item,
-            IDestructableDataGetter rhs,
+            IDestructibleData item,
+            IDestructibleDataGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public DestructableData DeepCopy(
-            IDestructableDataGetter item,
-            DestructableData.TranslationMask? copyMask = null)
+        public DestructibleData DeepCopy(
+            IDestructibleDataGetter item,
+            DestructibleData.TranslationMask? copyMask = null)
         {
-            DestructableData ret = (DestructableData)((DestructableDataCommon)((IDestructableDataGetter)item).CommonInstance()!).GetNew();
-            ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            DestructibleData ret = (DestructibleData)((DestructibleDataCommon)((IDestructibleDataGetter)item).CommonInstance()!).GetNew();
+            ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -1027,30 +1027,30 @@ namespace Mutagen.Bethesda.Fallout3
             return ret;
         }
         
-        public DestructableData DeepCopy(
-            IDestructableDataGetter item,
-            out DestructableData.ErrorMask errorMask,
-            DestructableData.TranslationMask? copyMask = null)
+        public DestructibleData DeepCopy(
+            IDestructibleDataGetter item,
+            out DestructibleData.ErrorMask errorMask,
+            DestructibleData.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            DestructableData ret = (DestructableData)((DestructableDataCommon)((IDestructableDataGetter)item).CommonInstance()!).GetNew();
-            ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            DestructibleData ret = (DestructibleData)((DestructibleDataCommon)((IDestructibleDataGetter)item).CommonInstance()!).GetNew();
+            ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = DestructableData.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = DestructibleData.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public DestructableData DeepCopy(
-            IDestructableDataGetter item,
+        public DestructibleData DeepCopy(
+            IDestructibleDataGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            DestructableData ret = (DestructableData)((DestructableDataCommon)((IDestructableDataGetter)item).CommonInstance()!).GetNew();
-            ((DestructableDataSetterTranslationCommon)((IDestructableDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            DestructibleData ret = (DestructibleData)((DestructibleDataCommon)((IDestructibleDataGetter)item).CommonInstance()!).GetNew();
+            ((DestructibleDataSetterTranslationCommon)((IDestructibleDataGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -1064,29 +1064,29 @@ namespace Mutagen.Bethesda.Fallout3
 
 }
 
-namespace Mutagen.Bethesda.Fallout3
+namespace Mutagen.Bethesda.Fallout4
 {
-    public partial class DestructableData
+    public partial class DestructibleData
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => DestructableData_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => DestructableData_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => DestructibleData_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => DestructibleData_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => DestructableDataCommon.Instance;
+        protected object CommonInstance() => DestructibleDataCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return DestructableDataSetterCommon.Instance;
+            return DestructibleDataSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => DestructableDataSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => DestructibleDataSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IDestructableDataGetter.CommonInstance() => this.CommonInstance();
+        object IDestructibleDataGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object IDestructableDataGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object IDestructibleDataGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object IDestructableDataGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IDestructibleDataGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -1095,25 +1095,28 @@ namespace Mutagen.Bethesda.Fallout3
 
 #region Modules
 #region Binary Translation
-namespace Mutagen.Bethesda.Fallout3
+namespace Mutagen.Bethesda.Fallout4
 {
-    public partial class DestructableDataBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class DestructibleDataBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly DestructableDataBinaryWriteTranslation Instance = new();
+        public static readonly DestructibleDataBinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            IDestructableDataGetter item,
+            IDestructibleDataGetter item,
             MutagenWriter writer)
         {
             writer.Write(item.Health);
             writer.Write(item.DESTCount);
-            writer.Write(item.VATSTargetable);
-            writer.Write(item.Unused);
+            EnumBinaryTranslation<Destructible.DestructibleFlag, MutagenFrame, MutagenWriter>.Instance.Write(
+                writer,
+                item.Flags,
+                length: 1);
+            writer.Write(item.Unknown);
         }
 
         public void Write(
             MutagenWriter writer,
-            IDestructableDataGetter item,
+            IDestructibleDataGetter item,
             TypedWriteParams translationParams)
         {
             using (HeaderExport.Subrecord(
@@ -1134,19 +1137,19 @@ namespace Mutagen.Bethesda.Fallout3
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IDestructableDataGetter)item,
+                item: (IDestructibleDataGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class DestructableDataBinaryCreateTranslation
+    internal partial class DestructibleDataBinaryCreateTranslation
     {
-        public static readonly DestructableDataBinaryCreateTranslation Instance = new DestructableDataBinaryCreateTranslation();
+        public static readonly DestructibleDataBinaryCreateTranslation Instance = new DestructibleDataBinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            IDestructableData item,
+            IDestructibleData item,
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Health");
@@ -1155,28 +1158,30 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DESTCount");
             item.DESTCount = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VATSTargetable");
-            item.VATSTargetable = frame.ReadBoolean();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+            item.Flags = EnumBinaryTranslation<Destructible.DestructibleFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
 
 }
-namespace Mutagen.Bethesda.Fallout3
+namespace Mutagen.Bethesda.Fallout4
 {
     #region Binary Write Mixins
-    public static class DestructableDataBinaryTranslationMixIn
+    public static class DestructibleDataBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this IDestructableDataGetter item,
+            this IDestructibleDataGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((DestructableDataBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((DestructibleDataBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1187,40 +1192,40 @@ namespace Mutagen.Bethesda.Fallout3
 
 
 }
-namespace Mutagen.Bethesda.Fallout3
+namespace Mutagen.Bethesda.Fallout4
 {
-    internal partial class DestructableDataBinaryOverlay :
+    internal partial class DestructibleDataBinaryOverlay :
         PluginBinaryOverlay,
-        IDestructableDataGetter
+        IDestructibleDataGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => DestructableData_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => DestructableData_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => DestructibleData_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => DestructibleData_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => DestructableDataCommon.Instance;
+        protected object CommonInstance() => DestructibleDataCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => DestructableDataSetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => DestructibleDataSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IDestructableDataGetter.CommonInstance() => this.CommonInstance();
+        object IDestructibleDataGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? IDestructableDataGetter.CommonSetterInstance() => null;
+        object? IDestructibleDataGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object IDestructableDataGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IDestructibleDataGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => DestructableDataBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => DestructibleDataBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((DestructableDataBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((DestructibleDataBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
@@ -1228,15 +1233,15 @@ namespace Mutagen.Bethesda.Fallout3
 
         public Int32 Health => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Byte DESTCount => _structData.Span[0x4];
-        public Boolean VATSTargetable => _structData.Slice(0x5, 0x1)[0] >= 1;
-        public UInt16 Unused => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
+        public Destructible.DestructibleFlag Flags => (Destructible.DestructibleFlag)_structData.Span.Slice(0x5, 0x1)[0];
+        public Int16 Unknown => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x6, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected DestructableDataBinaryOverlay(
+        protected DestructibleDataBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1246,7 +1251,7 @@ namespace Mutagen.Bethesda.Fallout3
             this.CustomCtor();
         }
 
-        public static IDestructableDataGetter DestructableDataFactory(
+        public static IDestructibleDataGetter DestructibleDataFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1258,7 +1263,7 @@ namespace Mutagen.Bethesda.Fallout3
                 length: 0x8,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
-            var ret = new DestructableDataBinaryOverlay(
+            var ret = new DestructibleDataBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
             stream.Position += 0x8 + package.MetaData.Constants.SubConstants.HeaderLength;
@@ -1269,12 +1274,12 @@ namespace Mutagen.Bethesda.Fallout3
             return ret;
         }
 
-        public static IDestructableDataGetter DestructableDataFactory(
+        public static IDestructibleDataGetter DestructibleDataFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return DestructableDataFactory(
+            return DestructibleDataFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1286,7 +1291,7 @@ namespace Mutagen.Bethesda.Fallout3
             StructuredStringBuilder sb,
             string? name = null)
         {
-            DestructableDataMixIn.Print(
+            DestructibleDataMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1297,16 +1302,16 @@ namespace Mutagen.Bethesda.Fallout3
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IDestructableDataGetter rhs) return false;
-            return ((DestructableDataCommon)((IDestructableDataGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IDestructibleDataGetter rhs) return false;
+            return ((DestructibleDataCommon)((IDestructibleDataGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IDestructableDataGetter? obj)
+        public bool Equals(IDestructibleDataGetter? obj)
         {
-            return ((DestructableDataCommon)((IDestructableDataGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((DestructibleDataCommon)((IDestructibleDataGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((DestructableDataCommon)((IDestructableDataGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((DestructibleDataCommon)((IDestructibleDataGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

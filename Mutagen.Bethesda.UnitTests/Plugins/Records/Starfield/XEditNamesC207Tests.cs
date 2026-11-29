@@ -9,7 +9,7 @@ namespace Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield;
 
 // C207: xEdit's names for two unknown fields that the data bears out: AVMD TNAM is the record's Name (xEdit keys its
 // AVMD index on it; YNAM, also "Name" in xEdit, keeps its signature name), WRLD GNAM is the GravityScale float.
-// DestructableData.Unknown and QuestReferenceAlias.ALFG stay unknown (see their xml comments).
+// DestructibleData.Unknown and QuestReferenceAlias.ALFG stay unknown (see their xml comments).
 public class XEditNamesC207Tests
 {
     [Fact]

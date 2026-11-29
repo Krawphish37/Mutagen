@@ -736,15 +736,15 @@
     <Property name="TriggerThreshold" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="ActorEffect" type="IFormLink&lt;ISpellGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
   </Object>
-  <Object name="DestructableData" objType="Subrecord" recordTypes="DEST">
+  <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DSTD">
+    <Property name="Data" type="DestructibleData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
+    <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD" />
+  </Object>
+  <Object name="DestructibleData" objType="Subrecord" recordTypes="DEST">
     <Property name="Health" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="DESTCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="4" length="1" />
     <Property name="VATSTargetable" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="5" length="1" />
     <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="6" length="2" />
-  </Object>
-  <Object name="Destructible" objType="Subrecord" recordTypes="DEST,DSTD">
-    <Property name="Data" type="DestructableData" field="Loqui" nullable="true" binary="Normal" subrecords="DEST" />
-    <Property name="Stages" type="ExtendedList&lt;DestructionStage&gt;" field="List" nullable="false" binary="Normal" subrecords="DSTD" />
   </Object>
   <Object name="DestructionStage" objType="Subrecord" recordTypes="DSTD">
     <Property name="Data" type="DestructionStageData" field="Loqui" nullable="false" binary="Normal" subrecords="DSTD" />
