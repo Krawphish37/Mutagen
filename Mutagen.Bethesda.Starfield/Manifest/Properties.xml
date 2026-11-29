@@ -6377,7 +6377,7 @@
     <Property name="DualCastingScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="102" length="4" />
     <Property name="Flags" type="MagicEffect.Flag" field="Enum" nullable="false" binary="Normal" data="DATA" offset="106" length="4" />
     <Property name="MinimumSkillLevel" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="110" length="4" />
-    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="114" length="2" />
+    <Property name="UnknownCounterEffectCount" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="114" length="2" />
     <Property name="SecondActorValueWeight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="116" length="4" />
     <Property name="SkillUsageMultiplier" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="120" length="4" />
     <Property name="TaperCurve" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="124" length="4" />
