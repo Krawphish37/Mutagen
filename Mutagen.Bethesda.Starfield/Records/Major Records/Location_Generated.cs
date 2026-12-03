@@ -3939,6 +3939,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.RCUR,
                 RecordTypes.ACUN,
                 RecordTypes.LCUN,
+                RecordTypes.RCUN,
                 RecordTypes.ACSR,
                 RecordTypes.LCSR,
                 RecordTypes.RCSR,
@@ -6550,7 +6551,7 @@ namespace Mutagen.Bethesda.Starfield
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Write(
                 writer: writer,
                 items: item.RemovedUniqueNpcs,
-                recordType: translationParams.ConvertToCustom(RecordTypes.RCUR),
+                recordType: translationParams.ConvertToCustom(RecordTypes.RCUN),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<INpcGetter> subItem, TypedWriteParams conv) =>
                 {
                     FormLinkBinaryTranslation.Instance.Write(
@@ -6961,59 +6962,15 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.RCUR:
                 {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)Location_FieldIndex.LocationCellUniqueReferences)
-                    {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueBaseForms");
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.RemovedUniqueBaseForms = 
-                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGenericBaseFormGetter>>.Instance.Parse(
-                                reader: frame.SpawnWithLength(contentLength),
-                                transl: FormLinkBinaryTranslation.Instance.Parse)
-                            .CastExtendedList<IFormLinkGetter<IGenericBaseFormGetter>>();
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)Location_FieldIndex.RemovedUniqueBaseForms, nextRecordType);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Location_FieldIndex.MasterUniqueNpcs)
-                    {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueNpcs");
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.RemovedUniqueNpcs = 
-                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Parse(
-                                reader: frame.SpawnWithLength(contentLength),
-                                transl: FormLinkBinaryTranslation.Instance.Parse)
-                            .CastExtendedList<IFormLinkGetter<INpcGetter>>();
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)Location_FieldIndex.RemovedUniqueNpcs, nextRecordType);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
-                        {
-                            case 0:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueBaseForms");
-                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.RemovedUniqueBaseForms = 
-                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGenericBaseFormGetter>>.Instance.Parse(
-                                        reader: frame.SpawnWithLength(contentLength),
-                                        transl: FormLinkBinaryTranslation.Instance.Parse)
-                                    .CastExtendedList<IFormLinkGetter<IGenericBaseFormGetter>>();
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)Location_FieldIndex.RemovedUniqueBaseForms, nextRecordType);
-                            case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueNpcs");
-                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.RemovedUniqueNpcs = 
-                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Parse(
-                                        reader: frame.SpawnWithLength(contentLength),
-                                        transl: FormLinkBinaryTranslation.Instance.Parse)
-                                    .CastExtendedList<IFormLinkGetter<INpcGetter>>();
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)Location_FieldIndex.RemovedUniqueNpcs, nextRecordType);
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueBaseForms");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.RemovedUniqueBaseForms = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IGenericBaseFormGetter>>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: FormLinkBinaryTranslation.Instance.Parse)
+                        .CastExtendedList<IFormLinkGetter<IGenericBaseFormGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Location_FieldIndex.RemovedUniqueBaseForms;
                 }
                 case RecordTypeInts.ACUN:
                 {
@@ -7038,6 +6995,18 @@ namespace Mutagen.Bethesda.Starfield
                         .CastExtendedList<LocationCellUnique>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Location_FieldIndex.MasterUniqueNpcs;
+                }
+                case RecordTypeInts.RCUN:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "RemovedUniqueNpcs");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.RemovedUniqueNpcs = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: FormLinkBinaryTranslation.Instance.Parse)
+                        .CastExtendedList<IFormLinkGetter<INpcGetter>>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Location_FieldIndex.RemovedUniqueNpcs;
                 }
                 case RecordTypeInts.ACSR:
                 {
@@ -7623,55 +7592,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.RCUR:
                 {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)Location_FieldIndex.LocationCellUniqueReferences)
-                    {
-                        this.RemovedUniqueBaseForms = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IGenericBaseFormGetter>>(
-                            stream: stream,
-                            package: _package,
-                            finalPos: finalPos,
-                            itemLength: 4,
-                            getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IGenericBaseFormGetter>(p, s));
-                        return new ParseResult((int)Location_FieldIndex.RemovedUniqueBaseForms, type);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Location_FieldIndex.MasterUniqueNpcs)
-                    {
-                        this.RemovedUniqueNpcs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<INpcGetter>>(
-                            stream: stream,
-                            package: _package,
-                            finalPos: finalPos,
-                            itemLength: 4,
-                            getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INpcGetter>(p, s));
-                        return new ParseResult((int)Location_FieldIndex.RemovedUniqueNpcs, type);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
-                        {
-                            case 0:
-                            {
-                                this.RemovedUniqueBaseForms = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IGenericBaseFormGetter>>(
-                                    stream: stream,
-                                    package: _package,
-                                    finalPos: finalPos,
-                                    itemLength: 4,
-                                    getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IGenericBaseFormGetter>(p, s));
-                                return new ParseResult((int)Location_FieldIndex.RemovedUniqueBaseForms, type);
-                            }
-                            case 1:
-                            {
-                                this.RemovedUniqueNpcs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<INpcGetter>>(
-                                    stream: stream,
-                                    package: _package,
-                                    finalPos: finalPos,
-                                    itemLength: 4,
-                                    getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INpcGetter>(p, s));
-                                return new ParseResult((int)Location_FieldIndex.RemovedUniqueNpcs, type);
-                            }
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
+                    this.RemovedUniqueBaseForms = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IGenericBaseFormGetter>>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 4,
+                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IGenericBaseFormGetter>(p, s));
+                    return (int)Location_FieldIndex.RemovedUniqueBaseForms;
                 }
                 case RecordTypeInts.ACUN:
                 {
@@ -7692,6 +7619,16 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 12,
                         getter: (s, p) => LocationCellUniqueBinaryOverlay.LocationCellUniqueFactory(s, p));
                     return (int)Location_FieldIndex.MasterUniqueNpcs;
+                }
+                case RecordTypeInts.RCUN:
+                {
+                    this.RemovedUniqueNpcs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<INpcGetter>>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 4,
+                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INpcGetter>(p, s));
+                    return (int)Location_FieldIndex.RemovedUniqueNpcs;
                 }
                 case RecordTypeInts.ACSR:
                 {

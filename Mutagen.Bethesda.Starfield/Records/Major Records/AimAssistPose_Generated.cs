@@ -54,19 +54,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region AttachPoints
+        #region AttachPoint
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<AimAssistPosePoint> _AttachPoints = new ExtendedList<AimAssistPosePoint>();
-        public ExtendedList<AimAssistPosePoint> AttachPoints
+        private AimAssistPosePoint? _AttachPoint;
+        public AimAssistPosePoint? AttachPoint
         {
-            get => this._AttachPoints;
-            init => this._AttachPoints = value;
+            get => _AttachPoint;
+            set => _AttachPoint = value;
         }
-        #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IAimAssistPosePointGetter> IAimAssistPoseGetter.AttachPoints => _AttachPoints;
-        #endregion
-
+        IAimAssistPosePointGetter? IAimAssistPoseGetter.AttachPoint => this.AttachPoint;
         #endregion
         #region Connections
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -107,7 +104,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.AttachPoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AimAssistPosePoint.Mask<TItem>?>>?>(initialValue, []);
+                this.AttachPoint = new MaskItem<TItem, AimAssistPosePoint.Mask<TItem>?>(initialValue, new AimAssistPosePoint.Mask<TItem>(initialValue));
                 this.Connections = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AimAssistPosePoint.Mask<TItem>?>>?>(initialValue, []);
             }
 
@@ -121,7 +118,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem AttachPoints,
+                TItem AttachPoint,
                 TItem Connections)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -134,7 +131,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.AttachPoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AimAssistPosePoint.Mask<TItem>?>>?>(AttachPoints, []);
+                this.AttachPoint = new MaskItem<TItem, AimAssistPosePoint.Mask<TItem>?>(AttachPoint, new AimAssistPosePoint.Mask<TItem>(AttachPoint));
                 this.Connections = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AimAssistPosePoint.Mask<TItem>?>>?>(Connections, []);
             }
 
@@ -147,7 +144,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AimAssistPosePoint.Mask<TItem>?>>?>? AttachPoints;
+            public MaskItem<TItem, AimAssistPosePoint.Mask<TItem>?>? AttachPoint { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AimAssistPosePoint.Mask<TItem>?>>?>? Connections;
             #endregion
 
@@ -162,14 +159,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.AttachPoints, rhs.AttachPoints)) return false;
+                if (!object.Equals(this.AttachPoint, rhs.AttachPoint)) return false;
                 if (!object.Equals(this.Connections, rhs.Connections)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.AttachPoints);
+                hash.Add(this.AttachPoint);
                 hash.Add(this.Connections);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -181,17 +178,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (this.AttachPoints != null)
+                if (AttachPoint != null)
                 {
-                    if (!eval(this.AttachPoints.Overall)) return false;
-                    if (this.AttachPoints.Specific != null)
-                    {
-                        foreach (var item in this.AttachPoints.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
+                    if (!eval(this.AttachPoint.Overall)) return false;
+                    if (this.AttachPoint.Specific != null && !this.AttachPoint.Specific.All(eval)) return false;
                 }
                 if (this.Connections != null)
                 {
@@ -213,17 +203,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (this.AttachPoints != null)
+                if (AttachPoint != null)
                 {
-                    if (eval(this.AttachPoints.Overall)) return true;
-                    if (this.AttachPoints.Specific != null)
-                    {
-                        foreach (var item in this.AttachPoints.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
+                    if (eval(this.AttachPoint.Overall)) return true;
+                    if (this.AttachPoint.Specific != null && this.AttachPoint.Specific.Any(eval)) return true;
                 }
                 if (this.Connections != null)
                 {
@@ -252,21 +235,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                if (AttachPoints != null)
-                {
-                    obj.AttachPoints = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AimAssistPosePoint.Mask<R>?>>?>(eval(this.AttachPoints.Overall), []);
-                    if (AttachPoints.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, AimAssistPosePoint.Mask<R>?>>();
-                        obj.AttachPoints.Specific = l;
-                        foreach (var item in AttachPoints.Specific)
-                        {
-                            MaskItemIndexed<R, AimAssistPosePoint.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AimAssistPosePoint.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
+                obj.AttachPoint = this.AttachPoint == null ? null : new MaskItem<R, AimAssistPosePoint.Mask<R>?>(eval(this.AttachPoint.Overall), this.AttachPoint.Specific?.Translate(eval));
                 if (Connections != null)
                 {
                     obj.Connections = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AimAssistPosePoint.Mask<R>?>>?>(eval(this.Connections.Overall), []);
@@ -300,24 +269,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(AimAssistPose.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if ((printMask?.AttachPoints?.Overall ?? true)
-                        && AttachPoints is {} AttachPointsItem)
+                    if (printMask?.AttachPoint?.Overall ?? true)
                     {
-                        sb.AppendLine("AttachPoints =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(AttachPointsItem.Overall);
-                            if (AttachPointsItem.Specific != null)
-                            {
-                                foreach (var subItem in AttachPointsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
+                        AttachPoint?.Print(sb);
                     }
                     if ((printMask?.Connections?.Overall ?? true)
                         && Connections is {} ConnectionsItem)
@@ -349,7 +303,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>>?>? AttachPoints;
+            public MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>? AttachPoint;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>>?>? Connections;
             #endregion
 
@@ -359,8 +313,8 @@ namespace Mutagen.Bethesda.Starfield
                 AimAssistPose_FieldIndex enu = (AimAssistPose_FieldIndex)index;
                 switch (enu)
                 {
-                    case AimAssistPose_FieldIndex.AttachPoints:
-                        return AttachPoints;
+                    case AimAssistPose_FieldIndex.AttachPoint:
+                        return AttachPoint;
                     case AimAssistPose_FieldIndex.Connections:
                         return Connections;
                     default:
@@ -373,8 +327,8 @@ namespace Mutagen.Bethesda.Starfield
                 AimAssistPose_FieldIndex enu = (AimAssistPose_FieldIndex)index;
                 switch (enu)
                 {
-                    case AimAssistPose_FieldIndex.AttachPoints:
-                        this.AttachPoints = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>>?>(ex, null);
+                    case AimAssistPose_FieldIndex.AttachPoint:
+                        this.AttachPoint = new MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>(ex, null);
                         break;
                     case AimAssistPose_FieldIndex.Connections:
                         this.Connections = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>>?>(ex, null);
@@ -390,8 +344,8 @@ namespace Mutagen.Bethesda.Starfield
                 AimAssistPose_FieldIndex enu = (AimAssistPose_FieldIndex)index;
                 switch (enu)
                 {
-                    case AimAssistPose_FieldIndex.AttachPoints:
-                        this.AttachPoints = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>>?>)obj;
+                    case AimAssistPose_FieldIndex.AttachPoint:
+                        this.AttachPoint = (MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>?)obj;
                         break;
                     case AimAssistPose_FieldIndex.Connections:
                         this.Connections = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>>?>)obj;
@@ -405,7 +359,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (AttachPoints != null) return true;
+                if (AttachPoint != null) return true;
                 if (Connections != null) return true;
                 return false;
             }
@@ -433,24 +387,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
-                if (AttachPoints is {} AttachPointsItem)
-                {
-                    sb.AppendLine("AttachPoints =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(AttachPointsItem.Overall);
-                        if (AttachPointsItem.Specific != null)
-                        {
-                            foreach (var subItem in AttachPointsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
+                AttachPoint?.Print(sb);
                 if (Connections is {} ConnectionsItem)
                 {
                     sb.AppendLine("Connections =>");
@@ -477,7 +414,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.AttachPoints = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachPoints?.Overall, rhs.AttachPoints?.Overall), Noggog.ExceptionExt.Combine(this.AttachPoints?.Specific, rhs.AttachPoints?.Specific));
+                ret.AttachPoint = this.AttachPoint.Combine(rhs.AttachPoint, (l, r) => l.Combine(r));
                 ret.Connections = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AimAssistPosePoint.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Connections?.Overall, rhs.Connections?.Overall), Noggog.ExceptionExt.Combine(this.Connections?.Specific, rhs.Connections?.Specific));
                 return ret;
             }
@@ -501,7 +438,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public AimAssistPosePoint.TranslationMask? AttachPoints;
+            public AimAssistPosePoint.TranslationMask? AttachPoint;
             public AimAssistPosePoint.TranslationMask? Connections;
             #endregion
 
@@ -518,7 +455,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((AttachPoints == null ? DefaultOn : !AttachPoints.GetCrystal().CopyNothing, AttachPoints?.GetCrystal()));
+                ret.Add((AttachPoint != null ? AttachPoint.OnOverall : DefaultOn, AttachPoint?.GetCrystal()));
                 ret.Add((Connections == null ? DefaultOn : !Connections.GetCrystal().CopyNothing, Connections?.GetCrystal()));
             }
 
@@ -664,7 +601,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IAimAssistPoseInternal>,
         IStarfieldMajorRecordInternal
     {
-        new ExtendedList<AimAssistPosePoint> AttachPoints { get; }
+        new AimAssistPosePoint? AttachPoint { get; set; }
         new ExtendedList<AimAssistPosePoint>? Connections { get; set; }
     }
 
@@ -683,7 +620,7 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IAimAssistPoseGetter>
     {
         static new ILoquiRegistration StaticRegistration => AimAssistPose_Registration.Instance;
-        IReadOnlyList<IAimAssistPosePointGetter> AttachPoints { get; }
+        IAimAssistPosePointGetter? AttachPoint { get; }
         IReadOnlyList<IAimAssistPosePointGetter>? Connections { get; }
 
     }
@@ -863,7 +800,7 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        AttachPoints = 9,
+        AttachPoint = 9,
         Connections = 10,
     }
     #endregion
@@ -960,7 +897,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IAimAssistPoseInternal item)
         {
             ClearPartial();
-            item.AttachPoints.Clear();
+            item.AttachPoint = null;
             item.Connections = null;
             base.Clear(item);
         }
@@ -1046,9 +983,10 @@ namespace Mutagen.Bethesda.Starfield
             AimAssistPose.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.AttachPoints = item.AttachPoints.CollectionEqualsHelper(
-                rhs.AttachPoints,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+            ret.AttachPoint = EqualsMaskHelper.EqualsHelper(
+                item.AttachPoint,
+                rhs.AttachPoint,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Connections = item.Connections.CollectionEqualsHelper(
                 rhs.Connections,
@@ -1103,19 +1041,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.AttachPoints?.Overall ?? true)
+            if ((printMask?.AttachPoint?.Overall ?? true)
+                && item.AttachPoint is {} AttachPointItem)
             {
-                sb.AppendLine("AttachPoints =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in item.AttachPoints)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
+                AttachPointItem?.Print(sb, "AttachPoint");
             }
             if ((printMask?.Connections?.Overall ?? true)
                 && item.Connections is {} ConnectionsItem)
@@ -1190,9 +1119,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)AimAssistPose_FieldIndex.AttachPoints) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AimAssistPose_FieldIndex.AttachPoint) ?? true))
             {
-                if (!lhs.AttachPoints.SequenceEqual(rhs.AttachPoints, (l, r) => ((AimAssistPosePointCommon)((IAimAssistPosePointGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)AimAssistPose_FieldIndex.AttachPoints)))) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.AttachPoint, rhs.AttachPoint, out var lhsAttachPoint, out var rhsAttachPoint, out var isAttachPointEqual))
+                {
+                    if (!((AimAssistPosePointCommon)((IAimAssistPosePointGetter)lhsAttachPoint).CommonInstance()!).Equals(lhsAttachPoint, rhsAttachPoint, equalsMask?.GetSubCrystal((int)AimAssistPose_FieldIndex.AttachPoint))) return false;
+                }
+                else if (!isAttachPointEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AimAssistPose_FieldIndex.Connections) ?? true))
             {
@@ -1226,9 +1159,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IAimAssistPoseGetter item)
         {
             var hash = new HashCode();
-            foreach (var subItem in item.AttachPoints)
+            if (item.AttachPoint is {} AttachPointitem)
             {
-                hash.Add(subItem);
+                hash.Add(AttachPointitem);
             }
             if (item.Connections is {} Connectionsitem)
             {
@@ -1362,19 +1295,21 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)AimAssistPose_FieldIndex.AttachPoints) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AimAssistPose_FieldIndex.AttachPoint) ?? true))
             {
-                errorMask?.PushIndex((int)AimAssistPose_FieldIndex.AttachPoints);
+                errorMask?.PushIndex((int)AimAssistPose_FieldIndex.AttachPoint);
                 try
                 {
-                    item.AttachPoints.SetTo(
-                        rhs.AttachPoints
-                        .Select(r =>
-                        {
-                            return r.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                        }));
+                    if(rhs.AttachPoint is {} rhsAttachPoint)
+                    {
+                        item.AttachPoint = rhsAttachPoint.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)AimAssistPose_FieldIndex.AttachPoint));
+                    }
+                    else
+                    {
+                        item.AttachPoint = default;
+                    }
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1587,18 +1522,14 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            using (HeaderExport.Subrecord(writer, RecordTypes.AAAP)) { }
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAimAssistPosePointGetter>.Instance.Write(
-                writer: writer,
-                items: item.AttachPoints,
-                transl: (MutagenWriter subWriter, IAimAssistPosePointGetter subItem, TypedWriteParams conv) =>
-                {
-                    var Item = subItem;
-                    ((AimAssistPosePointBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
+            if (item.AttachPoint is {} AttachPointItem)
+            {
+                using (HeaderExport.Subrecord(writer, RecordTypes.AAAP)) { }
+                ((AimAssistPosePointBinaryWriteTranslation)((IBinaryItem)AttachPointItem).BinaryWriteTranslator).Write(
+                    item: AttachPointItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAimAssistPosePointGetter>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.Connections,
@@ -1682,16 +1613,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.AAAP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachPoints");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttachPoint");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength + contentLength; // Skip marker
-                    item.AttachPoints.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AimAssistPosePoint>.Instance.Parse(
-                            reader: frame,
-                            triggeringRecord: AimAssistPosePoint_Registration.TriggerSpecs,
-                            translationParams: translationParams,
-                            transl: AimAssistPosePoint.TryCreateFromBinary));
+                    item.AttachPoint = Mutagen.Bethesda.Starfield.AimAssistPosePoint.CreateFromBinary(
+                        frame: frame,
+                        translationParams: translationParams.DoNotShortCircuit());
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)AimAssistPose_FieldIndex.AttachPoints;
+                    return (int)AimAssistPose_FieldIndex.AttachPoint;
                 }
                 case RecordTypeInts.ANAM:
                 case RecordTypeInts.BNAM:
@@ -1770,7 +1698,7 @@ namespace Mutagen.Bethesda.Starfield
         protected override Type LinkType => typeof(IAimAssistPoseGetter);
 
 
-        public IReadOnlyList<IAimAssistPosePointGetter> AttachPoints { get; private set; } = [];
+        public IAimAssistPosePointGetter? AttachPoint { get; private set; }
         public IReadOnlyList<IAimAssistPosePointGetter>? Connections { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1844,12 +1772,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.AAAP:
                 {
                     stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength; // Skip marker
-                    this.AttachPoints = this.ParseRepeatedTypelessSubrecord<IAimAssistPosePointGetter>(
+                    this.AttachPoint = AimAssistPosePointBinaryOverlay.AimAssistPosePointFactory(
                         stream: stream,
-                        translationParams: translationParams,
-                        trigger: AimAssistPosePoint_Registration.TriggerSpecs,
-                        factory: AimAssistPosePointBinaryOverlay.AimAssistPosePointFactory);
-                    return (int)AimAssistPose_FieldIndex.AttachPoints;
+                        package: _package,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    return (int)AimAssistPose_FieldIndex.AttachPoint;
                 }
                 case RecordTypeInts.ANAM:
                 case RecordTypeInts.BNAM:

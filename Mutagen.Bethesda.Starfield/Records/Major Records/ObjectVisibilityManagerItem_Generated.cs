@@ -65,17 +65,14 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region ObjectBounds
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<ObjectBoundsFloat>? _ObjectBounds;
-        public ExtendedList<ObjectBoundsFloat>? ObjectBounds
+        private ObjectBoundsFloat? _ObjectBounds;
+        public ObjectBoundsFloat? ObjectBounds
         {
-            get => this._ObjectBounds;
-            set => this._ObjectBounds = value;
+            get => _ObjectBounds;
+            set => _ObjectBounds = value;
         }
-        #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IObjectBoundsFloatGetter>? IObjectVisibilityManagerItemGetter.ObjectBounds => _ObjectBounds;
-        #endregion
-
+        IObjectBoundsFloatGetter? IObjectVisibilityManagerItemGetter.ObjectBounds => this.ObjectBounds;
         #endregion
 
         #region To String
@@ -117,7 +114,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Object = initialValue;
-                this.ObjectBounds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectBoundsFloat.Mask<TItem>?>>?>(initialValue, []);
+                this.ObjectBounds = new MaskItem<TItem, ObjectBoundsFloat.Mask<TItem>?>(initialValue, new ObjectBoundsFloat.Mask<TItem>(initialValue));
             }
 
             public Mask(
@@ -125,7 +122,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ObjectBounds)
             {
                 this.Object = Object;
-                this.ObjectBounds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectBoundsFloat.Mask<TItem>?>>?>(ObjectBounds, []);
+                this.ObjectBounds = new MaskItem<TItem, ObjectBoundsFloat.Mask<TItem>?>(ObjectBounds, new ObjectBoundsFloat.Mask<TItem>(ObjectBounds));
             }
 
             #pragma warning disable CS8618
@@ -138,7 +135,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Object;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectBoundsFloat.Mask<TItem>?>>?>? ObjectBounds;
+            public MaskItem<TItem, ObjectBoundsFloat.Mask<TItem>?>? ObjectBounds { get; set; }
             #endregion
 
             #region Equals
@@ -169,17 +166,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Object)) return false;
-                if (this.ObjectBounds != null)
+                if (ObjectBounds != null)
                 {
                     if (!eval(this.ObjectBounds.Overall)) return false;
-                    if (this.ObjectBounds.Specific != null)
-                    {
-                        foreach (var item in this.ObjectBounds.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
+                    if (this.ObjectBounds.Specific != null && !this.ObjectBounds.Specific.All(eval)) return false;
                 }
                 return true;
             }
@@ -189,17 +179,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Object)) return true;
-                if (this.ObjectBounds != null)
+                if (ObjectBounds != null)
                 {
                     if (eval(this.ObjectBounds.Overall)) return true;
-                    if (this.ObjectBounds.Specific != null)
-                    {
-                        foreach (var item in this.ObjectBounds.Specific)
-                        {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
-                        }
-                    }
+                    if (this.ObjectBounds.Specific != null && this.ObjectBounds.Specific.Any(eval)) return true;
                 }
                 return false;
             }
@@ -216,21 +199,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Object = eval(this.Object);
-                if (ObjectBounds != null)
-                {
-                    obj.ObjectBounds = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ObjectBoundsFloat.Mask<R>?>>?>(eval(this.ObjectBounds.Overall), []);
-                    if (ObjectBounds.Specific != null)
-                    {
-                        var l = new List<MaskItemIndexed<R, ObjectBoundsFloat.Mask<R>?>>();
-                        obj.ObjectBounds.Specific = l;
-                        foreach (var item in ObjectBounds.Specific)
-                        {
-                            MaskItemIndexed<R, ObjectBoundsFloat.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, ObjectBoundsFloat.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
-                            if (mask == null) continue;
-                            l.Add(mask);
-                        }
-                    }
-                }
+                obj.ObjectBounds = this.ObjectBounds == null ? null : new MaskItem<R, ObjectBoundsFloat.Mask<R>?>(eval(this.ObjectBounds.Overall), this.ObjectBounds.Specific?.Translate(eval));
             }
             #endregion
 
@@ -253,24 +222,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Object, "Object");
                     }
-                    if ((printMask?.ObjectBounds?.Overall ?? true)
-                        && ObjectBounds is {} ObjectBoundsItem)
+                    if (printMask?.ObjectBounds?.Overall ?? true)
                     {
-                        sb.AppendLine("ObjectBounds =>");
-                        using (sb.Brace())
-                        {
-                            sb.AppendItem(ObjectBoundsItem.Overall);
-                            if (ObjectBoundsItem.Specific != null)
-                            {
-                                foreach (var subItem in ObjectBoundsItem.Specific)
-                                {
-                                    using (sb.Brace())
-                                    {
-                                        subItem?.Print(sb);
-                                    }
-                                }
-                            }
-                        }
+                        ObjectBounds?.Print(sb);
                     }
                 }
             }
@@ -297,7 +251,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Object;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectBoundsFloat.ErrorMask?>>?>? ObjectBounds;
+            public MaskItem<Exception?, ObjectBoundsFloat.ErrorMask?>? ObjectBounds;
             #endregion
 
             #region IErrorMask
@@ -324,7 +278,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Object = ex;
                         break;
                     case ObjectVisibilityManagerItem_FieldIndex.ObjectBounds:
-                        this.ObjectBounds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectBoundsFloat.ErrorMask?>>?>(ex, null);
+                        this.ObjectBounds = new MaskItem<Exception?, ObjectBoundsFloat.ErrorMask?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -340,7 +294,7 @@ namespace Mutagen.Bethesda.Starfield
                         this.Object = (Exception?)obj;
                         break;
                     case ObjectVisibilityManagerItem_FieldIndex.ObjectBounds:
-                        this.ObjectBounds = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectBoundsFloat.ErrorMask?>>?>)obj;
+                        this.ObjectBounds = (MaskItem<Exception?, ObjectBoundsFloat.ErrorMask?>?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -380,24 +334,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Object, "Object");
                 }
-                if (ObjectBounds is {} ObjectBoundsItem)
-                {
-                    sb.AppendLine("ObjectBounds =>");
-                    using (sb.Brace())
-                    {
-                        sb.AppendItem(ObjectBoundsItem.Overall);
-                        if (ObjectBoundsItem.Specific != null)
-                        {
-                            foreach (var subItem in ObjectBoundsItem.Specific)
-                            {
-                                using (sb.Brace())
-                                {
-                                    subItem?.Print(sb);
-                                }
-                            }
-                        }
-                    }
-                }
+                ObjectBounds?.Print(sb);
             }
             #endregion
 
@@ -407,7 +344,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Object = this.Object.Combine(rhs.Object);
-                ret.ObjectBounds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectBoundsFloat.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectBounds?.Overall, rhs.ObjectBounds?.Overall), Noggog.ExceptionExt.Combine(this.ObjectBounds?.Specific, rhs.ObjectBounds?.Specific));
+                ret.ObjectBounds = this.ObjectBounds.Combine(rhs.ObjectBounds, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -459,7 +396,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Object, null));
-                ret.Add((ObjectBounds == null ? DefaultOn : !ObjectBounds.GetCrystal().CopyNothing, ObjectBounds?.GetCrystal()));
+                ret.Add((ObjectBounds != null ? ObjectBounds.OnOverall : DefaultOn, ObjectBounds?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -539,7 +476,7 @@ namespace Mutagen.Bethesda.Starfield
         IObjectVisibilityManagerItemGetter
     {
         new IFormLinkNullable<IStaticGetter> Object { get; set; }
-        new ExtendedList<ObjectBoundsFloat>? ObjectBounds { get; set; }
+        new ObjectBoundsFloat? ObjectBounds { get; set; }
     }
 
     public partial interface IObjectVisibilityManagerItemGetter :
@@ -556,7 +493,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => ObjectVisibilityManagerItem_Registration.Instance;
         IFormLinkNullableGetter<IStaticGetter> Object { get; }
-        IReadOnlyList<IObjectBoundsFloatGetter>? ObjectBounds { get; }
+        IObjectBoundsFloatGetter? ObjectBounds { get; }
 
     }
 
@@ -867,9 +804,10 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Object = item.Object.Equals(rhs.Object);
-            ret.ObjectBounds = item.ObjectBounds.CollectionEqualsHelper(
+            ret.ObjectBounds = EqualsMaskHelper.EqualsHelper(
+                item.ObjectBounds,
                 rhs.ObjectBounds,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
         }
         
@@ -922,17 +860,7 @@ namespace Mutagen.Bethesda.Starfield
             if ((printMask?.ObjectBounds?.Overall ?? true)
                 && item.ObjectBounds is {} ObjectBoundsItem)
             {
-                sb.AppendLine("ObjectBounds =>");
-                using (sb.Brace())
-                {
-                    foreach (var subItem in ObjectBoundsItem)
-                    {
-                        using (sb.Brace())
-                        {
-                            subItem?.Print(sb, "Item");
-                        }
-                    }
-                }
+                ObjectBoundsItem?.Print(sb, "ObjectBounds");
             }
         }
         
@@ -949,7 +877,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds) ?? true))
             {
-                if (!lhs.ObjectBounds.SequenceEqualNullable(rhs.ObjectBounds, (l, r) => ((ObjectBoundsFloatCommon)((IObjectBoundsFloatGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds)))) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.ObjectBounds, rhs.ObjectBounds, out var lhsObjectBounds, out var rhsObjectBounds, out var isObjectBoundsEqual))
+                {
+                    if (!((ObjectBoundsFloatCommon)((IObjectBoundsFloatGetter)lhsObjectBounds).CommonInstance()!).Equals(lhsObjectBounds, rhsObjectBounds, equalsMask?.GetSubCrystal((int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds))) return false;
+                }
+                else if (!isObjectBoundsEqual) return false;
             }
             return true;
         }
@@ -960,10 +892,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Object);
             if (item.ObjectBounds is {} ObjectBoundsitem)
             {
-                foreach (var subItem in ObjectBoundsitem)
-                {
-                    hash.Add(subItem);
-                }
+                hash.Add(ObjectBoundsitem);
             }
             return hash.ToHashCode();
         }
@@ -1010,21 +939,15 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((rhs.ObjectBounds != null))
+                    if(rhs.ObjectBounds is {} rhsObjectBounds)
                     {
-                        item.ObjectBounds = 
-                            rhs.ObjectBounds
-                            .Select(r =>
-                            {
-                                return r.DeepCopy(
-                                    errorMask: errorMask,
-                                    default(TranslationCrystal));
-                            })
-                            .ToExtendedList<ObjectBoundsFloat>();
+                        item.ObjectBounds = rhsObjectBounds.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds));
                     }
                     else
                     {
-                        item.ObjectBounds = null;
+                        item.ObjectBounds = default;
                     }
                 }
                 catch (Exception ex)
@@ -1150,18 +1073,16 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Object,
                 header: translationParams.ConvertToCustom(RecordTypes.INDX));
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectBoundsFloatGetter>.Instance.Write(
-                writer: writer,
-                items: item.ObjectBounds,
-                recordType: translationParams.ConvertToCustom(RecordTypes.DATA),
-                transl: (MutagenWriter subWriter, IObjectBoundsFloatGetter subItem, TypedWriteParams conv) =>
+            if (item.ObjectBounds is {} ObjectBoundsItem)
+            {
+                using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
                 {
-                    var Item = subItem;
-                    ((ObjectBoundsFloatBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                        item: Item,
-                        writer: subWriter,
-                        translationParams: conv);
-                });
+                    ((ObjectBoundsFloatBinaryWriteTranslation)((IBinaryItem)ObjectBoundsItem).BinaryWriteTranslator).Write(
+                        item: ObjectBoundsItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
+            }
         }
 
         public void Write(
@@ -1216,13 +1137,9 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DATA:
                 {
                     if (lastParsed.ShortCircuit((int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ObjectBounds");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ObjectBounds = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectBoundsFloat>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: ObjectBoundsFloat.TryCreateFromBinary)
-                        .CastExtendedList<ObjectBoundsFloat>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectBounds");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
+                    item.ObjectBounds = Mutagen.Bethesda.Starfield.ObjectBoundsFloat.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds;
                 }
@@ -1299,7 +1216,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ObjectLocation;
         public IFormLinkNullableGetter<IStaticGetter> Object => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IStaticGetter>(_package, _recordData, _ObjectLocation);
         #endregion
-        public IReadOnlyList<IObjectBoundsFloatGetter>? ObjectBounds { get; private set; }
+        public IObjectBoundsFloatGetter? ObjectBounds { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1372,12 +1289,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DATA:
                 {
                     if (lastParsed.ShortCircuit((int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds, translationParams)) return ParseResult.Stop;
-                    this.ObjectBounds = BinaryOverlayList.FactoryByStartIndexWithTrigger<IObjectBoundsFloatGetter>(
+                    stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
+                    this.ObjectBounds = ObjectBoundsFloatBinaryOverlay.ObjectBoundsFloatFactory(
                         stream: stream,
                         package: _package,
-                        finalPos: finalPos,
-                        itemLength: 24,
-                        getter: (s, p) => ObjectBoundsFloatBinaryOverlay.ObjectBoundsFloatFactory(s, p));
+                        translationParams: translationParams.DoNotShortCircuit());
                     return (int)ObjectVisibilityManagerItem_FieldIndex.ObjectBounds;
                 }
                 default:

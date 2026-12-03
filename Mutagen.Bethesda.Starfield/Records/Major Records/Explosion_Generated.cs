@@ -211,10 +211,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISoundReferenceGetter IExplosionGetter.Sound1 => Sound1;
         #endregion
-        #region Sound2
-        public SoundReference Sound2 { get; set; } = new SoundReference();
+        #region UnusedSound
+        public SoundReference UnusedSound { get; set; } = new SoundReference();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ISoundReferenceGetter IExplosionGetter.Sound2 => Sound2;
+        ISoundReferenceGetter IExplosionGetter.UnusedSound => UnusedSound;
         #endregion
         #region ImpactDataSet
         private readonly IFormLink<IImpactDataSetGetter> _ImpactDataSet = new FormLink<IImpactDataSetGetter>();
@@ -349,7 +349,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ImageSpaceModifier = initialValue;
                 this.Light = initialValue;
                 this.Sound1 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.Sound2 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
+                this.UnusedSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.ImpactDataSet = initialValue;
                 this.PlacedObject = initialValue;
                 this.SpawnProjectile = initialValue;
@@ -393,7 +393,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ImageSpaceModifier,
                 TItem Light,
                 TItem Sound1,
-                TItem Sound2,
+                TItem UnusedSound,
                 TItem ImpactDataSet,
                 TItem PlacedObject,
                 TItem SpawnProjectile,
@@ -436,7 +436,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ImageSpaceModifier = ImageSpaceModifier;
                 this.Light = Light;
                 this.Sound1 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound1, new SoundReference.Mask<TItem>(Sound1));
-                this.Sound2 = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound2, new SoundReference.Mask<TItem>(Sound2));
+                this.UnusedSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(UnusedSound, new SoundReference.Mask<TItem>(UnusedSound));
                 this.ImpactDataSet = ImpactDataSet;
                 this.PlacedObject = PlacedObject;
                 this.SpawnProjectile = SpawnProjectile;
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ImageSpaceModifier;
             public TItem Light;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound1 { get; set; }
-            public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound2 { get; set; }
+            public MaskItem<TItem, SoundReference.Mask<TItem>?>? UnusedSound { get; set; }
             public TItem ImpactDataSet;
             public TItem PlacedObject;
             public TItem SpawnProjectile;
@@ -524,7 +524,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ImageSpaceModifier, rhs.ImageSpaceModifier)) return false;
                 if (!object.Equals(this.Light, rhs.Light)) return false;
                 if (!object.Equals(this.Sound1, rhs.Sound1)) return false;
-                if (!object.Equals(this.Sound2, rhs.Sound2)) return false;
+                if (!object.Equals(this.UnusedSound, rhs.UnusedSound)) return false;
                 if (!object.Equals(this.ImpactDataSet, rhs.ImpactDataSet)) return false;
                 if (!object.Equals(this.PlacedObject, rhs.PlacedObject)) return false;
                 if (!object.Equals(this.SpawnProjectile, rhs.SpawnProjectile)) return false;
@@ -561,7 +561,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ImageSpaceModifier);
                 hash.Add(this.Light);
                 hash.Add(this.Sound1);
-                hash.Add(this.Sound2);
+                hash.Add(this.UnusedSound);
                 hash.Add(this.ImpactDataSet);
                 hash.Add(this.PlacedObject);
                 hash.Add(this.SpawnProjectile);
@@ -630,10 +630,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Sound1.Overall)) return false;
                     if (this.Sound1.Specific != null && !this.Sound1.Specific.All(eval)) return false;
                 }
-                if (Sound2 != null)
+                if (UnusedSound != null)
                 {
-                    if (!eval(this.Sound2.Overall)) return false;
-                    if (this.Sound2.Specific != null && !this.Sound2.Specific.All(eval)) return false;
+                    if (!eval(this.UnusedSound.Overall)) return false;
+                    if (this.UnusedSound.Specific != null && !this.UnusedSound.Specific.All(eval)) return false;
                 }
                 if (!eval(this.ImpactDataSet)) return false;
                 if (!eval(this.PlacedObject)) return false;
@@ -712,10 +712,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Sound1.Overall)) return true;
                     if (this.Sound1.Specific != null && this.Sound1.Specific.Any(eval)) return true;
                 }
-                if (Sound2 != null)
+                if (UnusedSound != null)
                 {
-                    if (eval(this.Sound2.Overall)) return true;
-                    if (this.Sound2.Specific != null && this.Sound2.Specific.Any(eval)) return true;
+                    if (eval(this.UnusedSound.Overall)) return true;
+                    if (this.UnusedSound.Specific != null && this.UnusedSound.Specific.Any(eval)) return true;
                 }
                 if (eval(this.ImpactDataSet)) return true;
                 if (eval(this.PlacedObject)) return true;
@@ -788,7 +788,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ImageSpaceModifier = eval(this.ImageSpaceModifier);
                 obj.Light = eval(this.Light);
                 obj.Sound1 = this.Sound1 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound1.Overall), this.Sound1.Specific?.Translate(eval));
-                obj.Sound2 = this.Sound2 == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound2.Overall), this.Sound2.Specific?.Translate(eval));
+                obj.UnusedSound = this.UnusedSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.UnusedSound.Overall), this.UnusedSound.Specific?.Translate(eval));
                 obj.ImpactDataSet = eval(this.ImpactDataSet);
                 obj.PlacedObject = eval(this.PlacedObject);
                 obj.SpawnProjectile = eval(this.SpawnProjectile);
@@ -903,9 +903,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Sound1?.Print(sb);
                     }
-                    if (printMask?.Sound2?.Overall ?? true)
+                    if (printMask?.UnusedSound?.Overall ?? true)
                     {
-                        Sound2?.Print(sb);
+                        UnusedSound?.Print(sb);
                     }
                     if (printMask?.ImpactDataSet ?? true)
                     {
@@ -1021,7 +1021,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ImageSpaceModifier;
             public Exception? Light;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound1;
-            public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound2;
+            public MaskItem<Exception?, SoundReference.ErrorMask?>? UnusedSound;
             public Exception? ImpactDataSet;
             public Exception? PlacedObject;
             public Exception? SpawnProjectile;
@@ -1073,8 +1073,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Light;
                     case Explosion_FieldIndex.Sound1:
                         return Sound1;
-                    case Explosion_FieldIndex.Sound2:
-                        return Sound2;
+                    case Explosion_FieldIndex.UnusedSound:
+                        return UnusedSound;
                     case Explosion_FieldIndex.ImpactDataSet:
                         return ImpactDataSet;
                     case Explosion_FieldIndex.PlacedObject:
@@ -1159,8 +1159,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Explosion_FieldIndex.Sound1:
                         this.Sound1 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case Explosion_FieldIndex.Sound2:
-                        this.Sound2 = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
+                    case Explosion_FieldIndex.UnusedSound:
+                        this.UnusedSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
                     case Explosion_FieldIndex.ImpactDataSet:
                         this.ImpactDataSet = ex;
@@ -1266,8 +1266,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Explosion_FieldIndex.Sound1:
                         this.Sound1 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case Explosion_FieldIndex.Sound2:
-                        this.Sound2 = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
+                    case Explosion_FieldIndex.UnusedSound:
+                        this.UnusedSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
                     case Explosion_FieldIndex.ImpactDataSet:
                         this.ImpactDataSet = (Exception?)obj;
@@ -1347,7 +1347,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ImageSpaceModifier != null) return true;
                 if (Light != null) return true;
                 if (Sound1 != null) return true;
-                if (Sound2 != null) return true;
+                if (UnusedSound != null) return true;
                 if (ImpactDataSet != null) return true;
                 if (PlacedObject != null) return true;
                 if (SpawnProjectile != null) return true;
@@ -1436,7 +1436,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Light, "Light");
                 }
                 Sound1?.Print(sb);
-                Sound2?.Print(sb);
+                UnusedSound?.Print(sb);
                 {
                     sb.AppendItem(ImpactDataSet, "ImpactDataSet");
                 }
@@ -1529,7 +1529,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ImageSpaceModifier = this.ImageSpaceModifier.Combine(rhs.ImageSpaceModifier);
                 ret.Light = this.Light.Combine(rhs.Light);
                 ret.Sound1 = this.Sound1.Combine(rhs.Sound1, (l, r) => l.Combine(r));
-                ret.Sound2 = this.Sound2.Combine(rhs.Sound2, (l, r) => l.Combine(r));
+                ret.UnusedSound = this.UnusedSound.Combine(rhs.UnusedSound, (l, r) => l.Combine(r));
                 ret.ImpactDataSet = this.ImpactDataSet.Combine(rhs.ImpactDataSet);
                 ret.PlacedObject = this.PlacedObject.Combine(rhs.PlacedObject);
                 ret.SpawnProjectile = this.SpawnProjectile.Combine(rhs.SpawnProjectile);
@@ -1583,7 +1583,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ImageSpaceModifier;
             public bool Light;
             public SoundReference.TranslationMask? Sound1;
-            public SoundReference.TranslationMask? Sound2;
+            public SoundReference.TranslationMask? UnusedSound;
             public bool ImpactDataSet;
             public bool PlacedObject;
             public bool SpawnProjectile;
@@ -1655,7 +1655,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ImageSpaceModifier, null));
                 ret.Add((Light, null));
                 ret.Add((Sound1 != null ? Sound1.OnOverall : DefaultOn, Sound1?.GetCrystal()));
-                ret.Add((Sound2 != null ? Sound2.OnOverall : DefaultOn, Sound2?.GetCrystal()));
+                ret.Add((UnusedSound != null ? UnusedSound.OnOverall : DefaultOn, UnusedSound?.GetCrystal()));
                 ret.Add((ImpactDataSet, null));
                 ret.Add((PlacedObject, null));
                 ret.Add((SpawnProjectile, null));
@@ -1857,7 +1857,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IImageSpaceAdapterGetter> ImageSpaceModifier { get; set; }
         new IFormLink<ILightGetter> Light { get; set; }
         new SoundReference Sound1 { get; set; }
-        new SoundReference Sound2 { get; set; }
+        new SoundReference UnusedSound { get; set; }
         new IFormLink<IImpactDataSetGetter> ImpactDataSet { get; set; }
         new IFormLink<IExplodeSpawnGetter> PlacedObject { get; set; }
         new IFormLink<IProjectileGetter> SpawnProjectile { get; set; }
@@ -1932,7 +1932,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IImageSpaceAdapterGetter> ImageSpaceModifier { get; }
         IFormLinkGetter<ILightGetter> Light { get; }
         ISoundReferenceGetter Sound1 { get; }
-        ISoundReferenceGetter Sound2 { get; }
+        ISoundReferenceGetter UnusedSound { get; }
         IFormLinkGetter<IImpactDataSetGetter> ImpactDataSet { get; }
         IFormLinkGetter<IExplodeSpawnGetter> PlacedObject { get; }
         IFormLinkGetter<IProjectileGetter> SpawnProjectile { get; }
@@ -2142,7 +2142,7 @@ namespace Mutagen.Bethesda.Starfield
         ImageSpaceModifier = 18,
         Light = 19,
         Sound1 = 20,
-        Sound2 = 21,
+        UnusedSound = 21,
         ImpactDataSet = 22,
         PlacedObject = 23,
         SpawnProjectile = 24,
@@ -2282,7 +2282,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ImageSpaceModifier.Clear();
             item.Light.Clear();
             item.Sound1.Clear();
-            item.Sound2.Clear();
+            item.UnusedSound.Clear();
             item.ImpactDataSet.Clear();
             item.PlacedObject.Clear();
             item.SpawnProjectile.Clear();
@@ -2326,7 +2326,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.ImageSpaceModifier.Relink(mapping);
             obj.Light.Relink(mapping);
             obj.Sound1.RemapLinks(mapping);
-            obj.Sound2.RemapLinks(mapping);
+            obj.UnusedSound.RemapLinks(mapping);
             obj.ImpactDataSet.Relink(mapping);
             obj.PlacedObject.Relink(mapping);
             obj.SpawnProjectile.Relink(mapping);
@@ -2454,7 +2454,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.ImageSpaceModifier = item.ImageSpaceModifier.Equals(rhs.ImageSpaceModifier);
             ret.Light = item.Light.Equals(rhs.Light);
             ret.Sound1 = MaskItemExt.Factory(item.Sound1.GetEqualsMask(rhs.Sound1, include), include);
-            ret.Sound2 = MaskItemExt.Factory(item.Sound2.GetEqualsMask(rhs.Sound2, include), include);
+            ret.UnusedSound = MaskItemExt.Factory(item.UnusedSound.GetEqualsMask(rhs.UnusedSound, include), include);
             ret.ImpactDataSet = item.ImpactDataSet.Equals(rhs.ImpactDataSet);
             ret.PlacedObject = item.PlacedObject.Equals(rhs.PlacedObject);
             ret.SpawnProjectile = item.SpawnProjectile.Equals(rhs.SpawnProjectile);
@@ -2588,9 +2588,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Sound1?.Print(sb, "Sound1");
             }
-            if (printMask?.Sound2?.Overall ?? true)
+            if (printMask?.UnusedSound?.Overall ?? true)
             {
-                item.Sound2?.Print(sb, "Sound2");
+                item.UnusedSound?.Print(sb, "UnusedSound");
             }
             if (printMask?.ImpactDataSet ?? true)
             {
@@ -2801,13 +2801,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isSound1Equal) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Explosion_FieldIndex.Sound2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Explosion_FieldIndex.UnusedSound) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.Sound2, rhs.Sound2, out var lhsSound2, out var rhsSound2, out var isSound2Equal))
+                if (EqualsMaskHelper.RefEquality(lhs.UnusedSound, rhs.UnusedSound, out var lhsUnusedSound, out var rhsUnusedSound, out var isUnusedSoundEqual))
                 {
-                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsSound2).CommonInstance()!).Equals(lhsSound2, rhsSound2, equalsMask?.GetSubCrystal((int)Explosion_FieldIndex.Sound2))) return false;
+                    if (!((SoundReferenceCommon)((ISoundReferenceGetter)lhsUnusedSound).CommonInstance()!).Equals(lhsUnusedSound, rhsUnusedSound, equalsMask?.GetSubCrystal((int)Explosion_FieldIndex.UnusedSound))) return false;
                 }
-                else if (!isSound2Equal) return false;
+                else if (!isUnusedSoundEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Explosion_FieldIndex.ImpactDataSet) ?? true))
             {
@@ -2940,7 +2940,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ImageSpaceModifier);
             hash.Add(item.Light);
             hash.Add(item.Sound1);
-            hash.Add(item.Sound2);
+            hash.Add(item.UnusedSound);
             hash.Add(item.ImpactDataSet);
             hash.Add(item.PlacedObject);
             hash.Add(item.SpawnProjectile);
@@ -3024,7 +3024,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var item in obj.Sound2.EnumerateFormLinks(iterateNestedRecords))
+            foreach (var item in obj.UnusedSound.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
@@ -3304,15 +3304,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Explosion_FieldIndex.Sound2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Explosion_FieldIndex.UnusedSound) ?? true))
             {
-                errorMask?.PushIndex((int)Explosion_FieldIndex.Sound2);
+                errorMask?.PushIndex((int)Explosion_FieldIndex.UnusedSound);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Explosion_FieldIndex.Sound2) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)Explosion_FieldIndex.UnusedSound) ?? true))
                     {
-                        item.Sound2 = rhs.Sound2.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)Explosion_FieldIndex.Sound2),
+                        item.UnusedSound = rhs.UnusedSound.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)Explosion_FieldIndex.UnusedSound),
                             errorMask: errorMask);
                     }
                 }
@@ -3671,9 +3671,9 @@ namespace Mutagen.Bethesda.Starfield
                     item: Sound1Item,
                     writer: writer,
                     translationParams: translationParams);
-                var Sound2Item = item.Sound2;
-                ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)Sound2Item).BinaryWriteTranslator).Write(
-                    item: Sound2Item,
+                var UnusedSoundItem = item.UnusedSound;
+                ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)UnusedSoundItem).BinaryWriteTranslator).Write(
+                    item: UnusedSoundItem,
                     writer: writer,
                     translationParams: translationParams);
                 FormLinkBinaryTranslation.Instance.Write(
@@ -3685,9 +3685,12 @@ namespace Mutagen.Bethesda.Starfield
                 FormLinkBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.SpawnProjectile);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.Condition);
+                if (writer.MetaData.FormVersion!.Value >= 507)
+                {
+                    FormLinkBinaryTranslation.Instance.Write(
+                        writer: writer,
+                        item: item.Condition);
+                }
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Force);
@@ -3923,8 +3926,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.Sound1 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Sound2");
-                    item.Sound2 = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnusedSound");
+                    item.UnusedSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ImpactDataSet");
@@ -3939,9 +3942,12 @@ namespace Mutagen.Bethesda.Starfield
                     item.SpawnProjectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Condition");
-                    item.Condition.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 507)) ValuePositionRecorder.Field(dataFrame, "Condition");
+                    if (frame.MetaData.FormVersion!.Value >= 507)
+                    {
+                        item.Condition.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 507)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Force");
                     item.Force = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
@@ -4133,11 +4139,11 @@ namespace Mutagen.Bethesda.Starfield
         private ISoundReferenceGetter? _Sound1 => _Sound1_IsSet ? SoundReferenceBinaryOverlay.SoundReferenceFactory(_recordData.Slice(_Sound1Location), _package) : default;
         public ISoundReferenceGetter Sound1 => _Sound1 ?? new SoundReference();
         #endregion
-        #region Sound2
-        private int _Sound2Location => _ENAMLocation!.Value.Min + 0x2C;
-        private bool _Sound2_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _Sound2Location + 1 >= 1;
-        private ISoundReferenceGetter? _Sound2 => _Sound2_IsSet ? SoundReferenceBinaryOverlay.SoundReferenceFactory(_recordData.Slice(_Sound2Location), _package) : default;
-        public ISoundReferenceGetter Sound2 => _Sound2 ?? new SoundReference();
+        #region UnusedSound
+        private int _UnusedSoundLocation => _ENAMLocation!.Value.Min + 0x2C;
+        private bool _UnusedSound_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _UnusedSoundLocation + 1 >= 1;
+        private ISoundReferenceGetter? _UnusedSound => _UnusedSound_IsSet ? SoundReferenceBinaryOverlay.SoundReferenceFactory(_recordData.Slice(_UnusedSoundLocation), _package) : default;
+        public ISoundReferenceGetter UnusedSound => _UnusedSound ?? new SoundReference();
         #endregion
         #region ImpactDataSet
         private int _ImpactDataSetLocation => _ENAMLocation!.Value.Min + 0x54;
@@ -4156,76 +4162,77 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Condition
         private int _ConditionLocation => _ENAMLocation!.Value.Min + 0x60;
-        private bool _Condition_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _ConditionLocation + 1 >= 4;
+        private bool _Condition_IsSet => _ENAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 507 && _ENAMLocation!.Value.Max - _ConditionLocation + 1 >= 4;
         public IFormLinkGetter<IConditionRecordGetter> Condition => _Condition_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IConditionRecordGetter>(_package, _recordData.Span.Slice(_ConditionLocation, 0x4), isSet: _Condition_IsSet) : FormLink<IConditionRecordGetter>.Null;
+        int ConditionVersioningOffset => _package.FormVersion!.FormVersion!.Value < 507 ? -4 : 0;
         #endregion
         #region Force
-        private int _ForceLocation => _ENAMLocation!.Value.Min + 0x64;
+        private int _ForceLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x64;
         private bool _Force_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _ForceLocation + 1 >= 4;
         public Single Force => _Force_IsSet ? _recordData.Slice(_ForceLocation, 4).Float() : default(Single);
         #endregion
         #region Damage
-        private int _DamageLocation => _ENAMLocation!.Value.Min + 0x68;
+        private int _DamageLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x68;
         private bool _Damage_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _DamageLocation + 1 >= 4;
         public Single Damage => _Damage_IsSet ? _recordData.Slice(_DamageLocation, 4).Float() : default(Single);
         #endregion
         #region InnerRadius
-        private int _InnerRadiusLocation => _ENAMLocation!.Value.Min + 0x6C;
+        private int _InnerRadiusLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x6C;
         private bool _InnerRadius_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _InnerRadiusLocation + 1 >= 4;
         public Single InnerRadius => _InnerRadius_IsSet ? _recordData.Slice(_InnerRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region OuterRadius
-        private int _OuterRadiusLocation => _ENAMLocation!.Value.Min + 0x70;
+        private int _OuterRadiusLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x70;
         private bool _OuterRadius_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _OuterRadiusLocation + 1 >= 4;
         public Single OuterRadius => _OuterRadius_IsSet ? _recordData.Slice(_OuterRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region ISRadius
-        private int _ISRadiusLocation => _ENAMLocation!.Value.Min + 0x74;
+        private int _ISRadiusLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x74;
         private bool _ISRadius_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _ISRadiusLocation + 1 >= 4;
         public Single ISRadius => _ISRadius_IsSet ? _recordData.Slice(_ISRadiusLocation, 4).Float() : default(Single);
         #endregion
         #region VerticalOffsetMult
-        private int _VerticalOffsetMultLocation => _ENAMLocation!.Value.Min + 0x78;
+        private int _VerticalOffsetMultLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x78;
         private bool _VerticalOffsetMult_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _VerticalOffsetMultLocation + 1 >= 4;
         public Single VerticalOffsetMult => _VerticalOffsetMult_IsSet ? _recordData.Slice(_VerticalOffsetMultLocation, 4).Float() : default(Single);
         #endregion
         #region Flags
-        private int _FlagsLocation => _ENAMLocation!.Value.Min + 0x7C;
+        private int _FlagsLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x7C;
         private bool _Flags_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public Explosion.Flag Flags => _Flags_IsSet ? (Explosion.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Explosion.Flag);
         #endregion
         #region SoundLevel
-        private int _SoundLevelLocation => _ENAMLocation!.Value.Min + 0x80;
+        private int _SoundLevelLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x80;
         private bool _SoundLevel_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _SoundLevelLocation + 1 >= 4;
         public SoundLevel SoundLevel => _SoundLevel_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SoundLevelLocation, 0x4)) : default(SoundLevel);
         #endregion
         #region PlacedObjectAutofadeDelay
-        private int _PlacedObjectAutofadeDelayLocation => _ENAMLocation!.Value.Min + 0x84;
+        private int _PlacedObjectAutofadeDelayLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x84;
         private bool _PlacedObjectAutofadeDelay_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _PlacedObjectAutofadeDelayLocation + 1 >= 4;
         public Single PlacedObjectAutofadeDelay => _PlacedObjectAutofadeDelay_IsSet ? _recordData.Slice(_PlacedObjectAutofadeDelayLocation, 4).Float() : default(Single);
         #endregion
         #region Stagger
-        private int _StaggerLocation => _ENAMLocation!.Value.Min + 0x88;
+        private int _StaggerLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x88;
         private bool _Stagger_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _StaggerLocation + 1 >= 4;
         public Stagger Stagger => _Stagger_IsSet ? (Stagger)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_StaggerLocation, 0x4)) : default(Stagger);
         #endregion
         #region SpawnPoint
-        private int _SpawnPointLocation => _ENAMLocation!.Value.Min + 0x8C;
+        private int _SpawnPointLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x8C;
         private bool _SpawnPoint_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _SpawnPointLocation + 1 >= 12;
         public P3Float SpawnPoint => _SpawnPoint_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_SpawnPointLocation, 12)) : default(P3Float);
         #endregion
         #region SpawnSpreadDegrees
-        private int _SpawnSpreadDegreesLocation => _ENAMLocation!.Value.Min + 0x98;
+        private int _SpawnSpreadDegreesLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x98;
         private bool _SpawnSpreadDegrees_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _SpawnSpreadDegreesLocation + 1 >= 4;
         public Single SpawnSpreadDegrees => _SpawnSpreadDegrees_IsSet ? _recordData.Slice(_SpawnSpreadDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region Count
-        private int _CountLocation => _ENAMLocation!.Value.Min + 0x9C;
+        private int _CountLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0x9C;
         private bool _Count_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _CountLocation + 1 >= 4;
         public UInt32 Count => _Count_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_CountLocation, 4)) : default(UInt32);
         #endregion
         #region Duration
-        private int _DurationLocation => _ENAMLocation!.Value.Min + 0xA0;
+        private int _DurationLocation => _ENAMLocation!.Value.Min + ConditionVersioningOffset + 0xA0;
         private bool _Duration_IsSet => _ENAMLocation.HasValue && _ENAMLocation!.Value.Max - _DurationLocation + 1 >= 4;
         public Single Duration => _Duration_IsSet ? _recordData.Slice(_DurationLocation, 4).Float() : default(Single);
         #endregion

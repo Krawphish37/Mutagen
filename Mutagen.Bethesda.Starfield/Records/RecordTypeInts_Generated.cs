@@ -877,6 +877,7 @@ public partial class RecordTypeInts
     public const int RCLR = 0x524C4352;
     public const int RCPR = 0x52504352;
     public const int RCSR = 0x52534352;
+    public const int RCUN = 0x4E554352;
     public const int RCUR = 0x52554352;
     public const int RDAT = 0x54414452;
     public const int RDIF = 0x46494452;

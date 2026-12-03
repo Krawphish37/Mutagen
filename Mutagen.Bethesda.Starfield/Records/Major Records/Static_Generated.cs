@@ -266,38 +266,22 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
         #endregion
-        #region MaxAngle
-        public Single MaxAngle { get; set; } = default(Single);
-        public static RangeFloat MaxAngle_Range = new RangeFloat(30f, 120f);
-        #endregion
-        #region UnknownDNAMFloat
-        public Single UnknownDNAMFloat { get; set; } = default(Single);
+        #region UnusedDNAM
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _UnusedDNAM = new byte[8];
+        public MemorySlice<Byte> UnusedDNAM
+        {
+            get => _UnusedDNAM;
+            set => this._UnusedDNAM = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IStaticGetter.UnusedDNAM => this.UnusedDNAM;
         #endregion
         #region LeafAmplitude
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _LeafAmplitude;
-        public Single LeafAmplitude
-        {
-            get => this._LeafAmplitude;
-            set
-            {
-                this.DNAMDataTypeState &= ~DNAMDataType.Break0;
-                this._LeafAmplitude = value;
-            }
-        }
+        public Single LeafAmplitude { get; set; } = default(Single);
         #endregion
         #region LeafFrequency
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _LeafFrequency;
-        public Single LeafFrequency
-        {
-            get => this._LeafFrequency;
-            set
-            {
-                this.DNAMDataTypeState &= ~DNAMDataType.Break0;
-                this._LeafFrequency = value;
-            }
-        }
+        public Single LeafFrequency { get; set; } = default(Single);
         #endregion
         #region AmbientSound
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -320,9 +304,6 @@ namespace Mutagen.Bethesda.Starfield
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         INavmeshGeometryGetter? IStaticGetter.NavmeshGeometry => this.NavmeshGeometry;
-        #endregion
-        #region DNAMDataTypeState
-        public Static.DNAMDataType DNAMDataTypeState { get; set; } = default(Static.DNAMDataType);
         #endregion
 
         #region To String
@@ -364,13 +345,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(initialValue, []);
                 this.Name = initialValue;
-                this.MaxAngle = initialValue;
-                this.UnknownDNAMFloat = initialValue;
+                this.UnusedDNAM = initialValue;
                 this.LeafAmplitude = initialValue;
                 this.LeafFrequency = initialValue;
                 this.AmbientSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.NavmeshGeometry = new MaskItem<TItem, NavmeshGeometry.Mask<TItem>?>(initialValue, new NavmeshGeometry.Mask<TItem>(initialValue));
-                this.DNAMDataTypeState = initialValue;
             }
 
             public Mask(
@@ -398,13 +377,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Model,
                 TItem Properties,
                 TItem Name,
-                TItem MaxAngle,
-                TItem UnknownDNAMFloat,
+                TItem UnusedDNAM,
                 TItem LeafAmplitude,
                 TItem LeafFrequency,
                 TItem AmbientSound,
-                TItem NavmeshGeometry,
-                TItem DNAMDataTypeState)
+                TItem NavmeshGeometry)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -431,13 +408,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(Properties, []);
                 this.Name = Name;
-                this.MaxAngle = MaxAngle;
-                this.UnknownDNAMFloat = UnknownDNAMFloat;
+                this.UnusedDNAM = UnusedDNAM;
                 this.LeafAmplitude = LeafAmplitude;
                 this.LeafFrequency = LeafFrequency;
                 this.AmbientSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(AmbientSound, new SoundReference.Mask<TItem>(AmbientSound));
                 this.NavmeshGeometry = new MaskItem<TItem, NavmeshGeometry.Mask<TItem>?>(NavmeshGeometry, new NavmeshGeometry.Mask<TItem>(NavmeshGeometry));
-                this.DNAMDataTypeState = DNAMDataTypeState;
             }
 
             #pragma warning disable CS8618
@@ -464,13 +439,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>? Properties;
             public TItem Name;
-            public TItem MaxAngle;
-            public TItem UnknownDNAMFloat;
+            public TItem UnusedDNAM;
             public TItem LeafAmplitude;
             public TItem LeafFrequency;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? AmbientSound { get; set; }
             public MaskItem<TItem, NavmeshGeometry.Mask<TItem>?>? NavmeshGeometry { get; set; }
-            public TItem DNAMDataTypeState;
             #endregion
 
             #region Equals
@@ -499,13 +472,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Model, rhs.Model)) return false;
                 if (!object.Equals(this.Properties, rhs.Properties)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
-                if (!object.Equals(this.MaxAngle, rhs.MaxAngle)) return false;
-                if (!object.Equals(this.UnknownDNAMFloat, rhs.UnknownDNAMFloat)) return false;
+                if (!object.Equals(this.UnusedDNAM, rhs.UnusedDNAM)) return false;
                 if (!object.Equals(this.LeafAmplitude, rhs.LeafAmplitude)) return false;
                 if (!object.Equals(this.LeafFrequency, rhs.LeafFrequency)) return false;
                 if (!object.Equals(this.AmbientSound, rhs.AmbientSound)) return false;
                 if (!object.Equals(this.NavmeshGeometry, rhs.NavmeshGeometry)) return false;
-                if (!object.Equals(this.DNAMDataTypeState, rhs.DNAMDataTypeState)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -526,13 +497,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Model);
                 hash.Add(this.Properties);
                 hash.Add(this.Name);
-                hash.Add(this.MaxAngle);
-                hash.Add(this.UnknownDNAMFloat);
+                hash.Add(this.UnusedDNAM);
                 hash.Add(this.LeafAmplitude);
                 hash.Add(this.LeafFrequency);
                 hash.Add(this.AmbientSound);
                 hash.Add(this.NavmeshGeometry);
-                hash.Add(this.DNAMDataTypeState);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -614,8 +583,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Name)) return false;
-                if (!eval(this.MaxAngle)) return false;
-                if (!eval(this.UnknownDNAMFloat)) return false;
+                if (!eval(this.UnusedDNAM)) return false;
                 if (!eval(this.LeafAmplitude)) return false;
                 if (!eval(this.LeafFrequency)) return false;
                 if (AmbientSound != null)
@@ -628,7 +596,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.NavmeshGeometry.Overall)) return false;
                     if (this.NavmeshGeometry.Specific != null && !this.NavmeshGeometry.Specific.All(eval)) return false;
                 }
-                if (!eval(this.DNAMDataTypeState)) return false;
                 return true;
             }
             #endregion
@@ -708,8 +675,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Name)) return true;
-                if (eval(this.MaxAngle)) return true;
-                if (eval(this.UnknownDNAMFloat)) return true;
+                if (eval(this.UnusedDNAM)) return true;
                 if (eval(this.LeafAmplitude)) return true;
                 if (eval(this.LeafFrequency)) return true;
                 if (AmbientSound != null)
@@ -722,7 +688,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.NavmeshGeometry.Overall)) return true;
                     if (this.NavmeshGeometry.Specific != null && this.NavmeshGeometry.Specific.Any(eval)) return true;
                 }
-                if (eval(this.DNAMDataTypeState)) return true;
                 return false;
             }
             #endregion
@@ -794,13 +759,11 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Name = eval(this.Name);
-                obj.MaxAngle = eval(this.MaxAngle);
-                obj.UnknownDNAMFloat = eval(this.UnknownDNAMFloat);
+                obj.UnusedDNAM = eval(this.UnusedDNAM);
                 obj.LeafAmplitude = eval(this.LeafAmplitude);
                 obj.LeafFrequency = eval(this.LeafFrequency);
                 obj.AmbientSound = this.AmbientSound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.AmbientSound.Overall), this.AmbientSound.Specific?.Translate(eval));
                 obj.NavmeshGeometry = this.NavmeshGeometry == null ? null : new MaskItem<R, NavmeshGeometry.Mask<R>?>(eval(this.NavmeshGeometry.Overall), this.NavmeshGeometry.Specific?.Translate(eval));
-                obj.DNAMDataTypeState = eval(this.DNAMDataTypeState);
             }
             #endregion
 
@@ -926,13 +889,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Name, "Name");
                     }
-                    if (printMask?.MaxAngle ?? true)
+                    if (printMask?.UnusedDNAM ?? true)
                     {
-                        sb.AppendItem(MaxAngle, "MaxAngle");
-                    }
-                    if (printMask?.UnknownDNAMFloat ?? true)
-                    {
-                        sb.AppendItem(UnknownDNAMFloat, "UnknownDNAMFloat");
+                        sb.AppendItem(UnusedDNAM, "UnusedDNAM");
                     }
                     if (printMask?.LeafAmplitude ?? true)
                     {
@@ -949,10 +908,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.NavmeshGeometry?.Overall ?? true)
                     {
                         NavmeshGeometry?.Print(sb);
-                    }
-                    if (printMask?.DNAMDataTypeState ?? true)
-                    {
-                        sb.AppendItem(DNAMDataTypeState, "DNAMDataTypeState");
                     }
                 }
             }
@@ -980,13 +935,11 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>? Properties;
             public Exception? Name;
-            public Exception? MaxAngle;
-            public Exception? UnknownDNAMFloat;
+            public Exception? UnusedDNAM;
             public Exception? LeafAmplitude;
             public Exception? LeafFrequency;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? AmbientSound;
             public MaskItem<Exception?, NavmeshGeometry.ErrorMask?>? NavmeshGeometry;
-            public Exception? DNAMDataTypeState;
             #endregion
 
             #region IErrorMask
@@ -1025,10 +978,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Properties;
                     case Static_FieldIndex.Name:
                         return Name;
-                    case Static_FieldIndex.MaxAngle:
-                        return MaxAngle;
-                    case Static_FieldIndex.UnknownDNAMFloat:
-                        return UnknownDNAMFloat;
+                    case Static_FieldIndex.UnusedDNAM:
+                        return UnusedDNAM;
                     case Static_FieldIndex.LeafAmplitude:
                         return LeafAmplitude;
                     case Static_FieldIndex.LeafFrequency:
@@ -1037,8 +988,6 @@ namespace Mutagen.Bethesda.Starfield
                         return AmbientSound;
                     case Static_FieldIndex.NavmeshGeometry:
                         return NavmeshGeometry;
-                    case Static_FieldIndex.DNAMDataTypeState:
-                        return DNAMDataTypeState;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -1094,11 +1043,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Static_FieldIndex.Name:
                         this.Name = ex;
                         break;
-                    case Static_FieldIndex.MaxAngle:
-                        this.MaxAngle = ex;
-                        break;
-                    case Static_FieldIndex.UnknownDNAMFloat:
-                        this.UnknownDNAMFloat = ex;
+                    case Static_FieldIndex.UnusedDNAM:
+                        this.UnusedDNAM = ex;
                         break;
                     case Static_FieldIndex.LeafAmplitude:
                         this.LeafAmplitude = ex;
@@ -1111,9 +1057,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Static_FieldIndex.NavmeshGeometry:
                         this.NavmeshGeometry = new MaskItem<Exception?, NavmeshGeometry.ErrorMask?>(ex, null);
-                        break;
-                    case Static_FieldIndex.DNAMDataTypeState:
-                        this.DNAMDataTypeState = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -1171,11 +1114,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Static_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
-                    case Static_FieldIndex.MaxAngle:
-                        this.MaxAngle = (Exception?)obj;
-                        break;
-                    case Static_FieldIndex.UnknownDNAMFloat:
-                        this.UnknownDNAMFloat = (Exception?)obj;
+                    case Static_FieldIndex.UnusedDNAM:
+                        this.UnusedDNAM = (Exception?)obj;
                         break;
                     case Static_FieldIndex.LeafAmplitude:
                         this.LeafAmplitude = (Exception?)obj;
@@ -1188,9 +1128,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Static_FieldIndex.NavmeshGeometry:
                         this.NavmeshGeometry = (MaskItem<Exception?, NavmeshGeometry.ErrorMask?>?)obj;
-                        break;
-                    case Static_FieldIndex.DNAMDataTypeState:
-                        this.DNAMDataTypeState = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -1216,13 +1153,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (Model != null) return true;
                 if (Properties != null) return true;
                 if (Name != null) return true;
-                if (MaxAngle != null) return true;
-                if (UnknownDNAMFloat != null) return true;
+                if (UnusedDNAM != null) return true;
                 if (LeafAmplitude != null) return true;
                 if (LeafFrequency != null) return true;
                 if (AmbientSound != null) return true;
                 if (NavmeshGeometry != null) return true;
-                if (DNAMDataTypeState != null) return true;
                 return false;
             }
             #endregion
@@ -1330,10 +1265,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Name, "Name");
                 }
                 {
-                    sb.AppendItem(MaxAngle, "MaxAngle");
-                }
-                {
-                    sb.AppendItem(UnknownDNAMFloat, "UnknownDNAMFloat");
+                    sb.AppendItem(UnusedDNAM, "UnusedDNAM");
                 }
                 {
                     sb.AppendItem(LeafAmplitude, "LeafAmplitude");
@@ -1343,9 +1275,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 AmbientSound?.Print(sb);
                 NavmeshGeometry?.Print(sb);
-                {
-                    sb.AppendItem(DNAMDataTypeState, "DNAMDataTypeState");
-                }
             }
             #endregion
 
@@ -1369,13 +1298,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 ret.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Properties?.Overall, rhs.Properties?.Overall), Noggog.ExceptionExt.Combine(this.Properties?.Specific, rhs.Properties?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
-                ret.MaxAngle = this.MaxAngle.Combine(rhs.MaxAngle);
-                ret.UnknownDNAMFloat = this.UnknownDNAMFloat.Combine(rhs.UnknownDNAMFloat);
+                ret.UnusedDNAM = this.UnusedDNAM.Combine(rhs.UnusedDNAM);
                 ret.LeafAmplitude = this.LeafAmplitude.Combine(rhs.LeafAmplitude);
                 ret.LeafFrequency = this.LeafFrequency.Combine(rhs.LeafFrequency);
                 ret.AmbientSound = this.AmbientSound.Combine(rhs.AmbientSound, (l, r) => l.Combine(r));
                 ret.NavmeshGeometry = this.NavmeshGeometry.Combine(rhs.NavmeshGeometry, (l, r) => l.Combine(r));
-                ret.DNAMDataTypeState = this.DNAMDataTypeState.Combine(rhs.DNAMDataTypeState);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1413,13 +1340,11 @@ namespace Mutagen.Bethesda.Starfield
             public Model.TranslationMask? Model;
             public ObjectProperty.TranslationMask? Properties;
             public bool Name;
-            public bool MaxAngle;
-            public bool UnknownDNAMFloat;
+            public bool UnusedDNAM;
             public bool LeafAmplitude;
             public bool LeafFrequency;
             public SoundReference.TranslationMask? AmbientSound;
             public NavmeshGeometry.TranslationMask? NavmeshGeometry;
-            public bool DNAMDataTypeState;
             #endregion
 
             #region Ctors
@@ -1435,11 +1360,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultLayer = defaultOn;
                 this.ForcedLocations = defaultOn;
                 this.Name = defaultOn;
-                this.MaxAngle = defaultOn;
-                this.UnknownDNAMFloat = defaultOn;
+                this.UnusedDNAM = defaultOn;
                 this.LeafAmplitude = defaultOn;
                 this.LeafFrequency = defaultOn;
-                this.DNAMDataTypeState = defaultOn;
             }
 
             #endregion
@@ -1462,13 +1385,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
                 ret.Add((Name, null));
-                ret.Add((MaxAngle, null));
-                ret.Add((UnknownDNAMFloat, null));
+                ret.Add((UnusedDNAM, null));
                 ret.Add((LeafAmplitude, null));
                 ret.Add((LeafFrequency, null));
                 ret.Add((AmbientSound != null ? AmbientSound.OnOverall : DefaultOn, AmbientSound?.GetCrystal()));
                 ret.Add((NavmeshGeometry != null ? NavmeshGeometry.OnOverall : DefaultOn, NavmeshGeometry?.GetCrystal()));
-                ret.Add((DNAMDataTypeState, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1536,11 +1457,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             get => (MajorFlag)this.MajorRecordFlagsRaw;
             set => this.MajorRecordFlagsRaw = (int)value;
-        }
-        [Flags]
-        public enum DNAMDataType
-        {
-            Break0 = 1
         }
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => StaticCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => StaticSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
@@ -1672,13 +1588,11 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
-        new Single MaxAngle { get; set; }
-        new Single UnknownDNAMFloat { get; set; }
+        new MemorySlice<Byte> UnusedDNAM { get; set; }
         new Single LeafAmplitude { get; set; }
         new Single LeafFrequency { get; set; }
         new SoundReference? AmbientSound { get; set; }
         new NavmeshGeometry? NavmeshGeometry { get; set; }
-        new Static.DNAMDataType DNAMDataTypeState { get; set; }
         #region Mutagen
         new Static.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -1751,13 +1665,11 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
-        Single MaxAngle { get; }
-        Single UnknownDNAMFloat { get; }
+        ReadOnlyMemorySlice<Byte> UnusedDNAM { get; }
         Single LeafAmplitude { get; }
         Single LeafFrequency { get; }
         ISoundReferenceGetter? AmbientSound { get; }
         INavmeshGeometryGetter? NavmeshGeometry { get; }
-        Static.DNAMDataType DNAMDataTypeState { get; }
 
         #region Mutagen
         Static.MajorFlag MajorFlags { get; }
@@ -1955,13 +1867,11 @@ namespace Mutagen.Bethesda.Starfield
         Model = 21,
         Properties = 22,
         Name = 23,
-        MaxAngle = 24,
-        UnknownDNAMFloat = 25,
-        LeafAmplitude = 26,
-        LeafFrequency = 27,
-        AmbientSound = 28,
-        NavmeshGeometry = 29,
-        DNAMDataTypeState = 30,
+        UnusedDNAM = 24,
+        LeafAmplitude = 25,
+        LeafFrequency = 26,
+        AmbientSound = 27,
+        NavmeshGeometry = 28,
     }
     #endregion
 
@@ -1972,9 +1882,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 22;
+        public const ushort AdditionalFieldCount = 20;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 29;
 
         public static readonly Type MaskType = typeof(Static.Mask<>);
 
@@ -2092,13 +2002,11 @@ namespace Mutagen.Bethesda.Starfield
             item.Model = null;
             item.Properties = null;
             item.Name = default;
-            item.MaxAngle = default(Single);
-            item.UnknownDNAMFloat = default(Single);
+            item.UnusedDNAM = new byte[8];
             item.LeafAmplitude = default(Single);
             item.LeafFrequency = default(Single);
             item.AmbientSound = null;
             item.NavmeshGeometry = null;
-            item.DNAMDataTypeState = default(Static.DNAMDataType);
             base.Clear(item);
         }
         
@@ -2271,8 +2179,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Name = object.Equals(item.Name, rhs.Name);
-            ret.MaxAngle = item.MaxAngle.EqualsWithin(rhs.MaxAngle);
-            ret.UnknownDNAMFloat = item.UnknownDNAMFloat.EqualsWithin(rhs.UnknownDNAMFloat);
+            ret.UnusedDNAM = MemoryExtensions.SequenceEqual(item.UnusedDNAM.Span, rhs.UnusedDNAM.Span);
             ret.LeafAmplitude = item.LeafAmplitude.EqualsWithin(rhs.LeafAmplitude);
             ret.LeafFrequency = item.LeafFrequency.EqualsWithin(rhs.LeafFrequency);
             ret.AmbientSound = EqualsMaskHelper.EqualsHelper(
@@ -2285,7 +2192,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.NavmeshGeometry,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.DNAMDataTypeState = item.DNAMDataTypeState == rhs.DNAMDataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -2434,13 +2340,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if (printMask?.MaxAngle ?? true)
+            if (printMask?.UnusedDNAM ?? true)
             {
-                sb.AppendItem(item.MaxAngle, "MaxAngle");
-            }
-            if (printMask?.UnknownDNAMFloat ?? true)
-            {
-                sb.AppendItem(item.UnknownDNAMFloat, "UnknownDNAMFloat");
+                sb.AppendLine($"UnusedDNAM => {SpanExt.ToHexString(item.UnusedDNAM)}");
             }
             if (printMask?.LeafAmplitude ?? true)
             {
@@ -2459,10 +2361,6 @@ namespace Mutagen.Bethesda.Starfield
                 && item.NavmeshGeometry is {} NavmeshGeometryItem)
             {
                 NavmeshGeometryItem?.Print(sb, "NavmeshGeometry");
-            }
-            if (printMask?.DNAMDataTypeState ?? true)
-            {
-                sb.AppendItem(item.DNAMDataTypeState, "DNAMDataTypeState");
             }
         }
         
@@ -2606,13 +2504,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Name, rhs.Name)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Static_FieldIndex.MaxAngle) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Static_FieldIndex.UnusedDNAM) ?? true))
             {
-                if (!lhs.MaxAngle.EqualsWithin(rhs.MaxAngle)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Static_FieldIndex.UnknownDNAMFloat) ?? true))
-            {
-                if (!lhs.UnknownDNAMFloat.EqualsWithin(rhs.UnknownDNAMFloat)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.UnusedDNAM.Span, rhs.UnusedDNAM.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Static_FieldIndex.LeafAmplitude) ?? true))
             {
@@ -2637,10 +2531,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!((NavmeshGeometryCommon)((INavmeshGeometryGetter)lhsNavmeshGeometry).CommonInstance()!).Equals(lhsNavmeshGeometry, rhsNavmeshGeometry, equalsMask?.GetSubCrystal((int)Static_FieldIndex.NavmeshGeometry))) return false;
                 }
                 else if (!isNavmeshGeometryEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Static_FieldIndex.DNAMDataTypeState) ?? true))
-            {
-                if (lhs.DNAMDataTypeState != rhs.DNAMDataTypeState) return false;
             }
             return true;
         }
@@ -2721,8 +2611,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.MaxAngle);
-            hash.Add(item.UnknownDNAMFloat);
+            hash.AddBytes(item.UnusedDNAM);
             hash.Add(item.LeafAmplitude);
             hash.Add(item.LeafFrequency);
             if (item.AmbientSound is {} AmbientSounditem)
@@ -2733,7 +2622,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(NavmeshGeometryitem);
             }
-            hash.Add(item.DNAMDataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -3212,13 +3100,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Name = rhs.Name?.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)Static_FieldIndex.MaxAngle) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Static_FieldIndex.UnusedDNAM) ?? true))
             {
-                item.MaxAngle = rhs.MaxAngle;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Static_FieldIndex.UnknownDNAMFloat) ?? true))
-            {
-                item.UnknownDNAMFloat = rhs.UnknownDNAMFloat;
+                item.UnusedDNAM = rhs.UnusedDNAM.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)Static_FieldIndex.LeafAmplitude) ?? true))
             {
@@ -3279,10 +3163,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Static_FieldIndex.DNAMDataTypeState) ?? true))
-            {
-                item.DNAMDataTypeState = rhs.DNAMDataTypeState;
             }
             DeepCopyInCustom(
                 item: item,
@@ -3444,15 +3324,6 @@ namespace Mutagen.Bethesda.Starfield
     {
         public new static readonly StaticBinaryWriteTranslation Instance = new();
 
-        public static void WriteEmbedded(
-            IStaticGetter item,
-            MutagenWriter writer)
-        {
-            StarfieldMajorRecordBinaryWriteTranslation.WriteEmbedded(
-                item: item,
-                writer: writer);
-        }
-
         public static void WriteRecordTypes(
             IStaticGetter item,
             MutagenWriter writer,
@@ -3564,21 +3435,18 @@ namespace Mutagen.Bethesda.Starfield
                 source: StringsSource.Normal);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DNAM)))
             {
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.MaxAngle);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.UnknownDNAMFloat);
-                if (!item.DNAMDataTypeState.HasFlag(Static.DNAMDataType.Break0))
+                if (writer.MetaData.FormVersion!.Value < 273)
                 {
-                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.LeafAmplitude);
-                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                        writer: writer,
-                        item: item.LeafFrequency);
+                        item: item.UnusedDNAM);
                 }
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.LeafAmplitude);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.LeafFrequency);
             }
             if (item.AmbientSound is {} AmbientSoundItem)
             {
@@ -3653,15 +3521,6 @@ namespace Mutagen.Bethesda.Starfield
         public new static readonly StaticBinaryCreateTranslation Instance = new StaticBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.STAT;
-        public static void FillBinaryStructs(
-            IStaticInternal item,
-            MutagenFrame frame)
-        {
-            StarfieldMajorRecordBinaryCreateTranslation.FillBinaryStructs(
-                item: item,
-                frame: frame);
-        }
-
         public static ParseResult FillBinaryRecordTypes(
             IStaticInternal item,
             MutagenFrame frame,
@@ -3821,19 +3680,12 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxAngle");
-                    item.MaxAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownDNAMFloat");
-                    item.UnknownDNAMFloat = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Complete)
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 273)) ValuePositionRecorder.Field(dataFrame, "UnusedDNAM");
+                    if (frame.MetaData.FormVersion!.Value < 273)
                     {
-                        item.DNAMDataTypeState |= Static.DNAMDataType.Break0;
-                        return (int)Static_FieldIndex.UnknownDNAMFloat;
+                        item.UnusedDNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(8));
                     }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 273)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeafAmplitude");
                     item.LeafAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
@@ -3987,25 +3839,20 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #endregion
         private RangeInt32? _DNAMLocation;
-        public Static.DNAMDataType DNAMDataTypeState { get; private set; }
-        #region MaxAngle
-        private int _MaxAngleLocation => _DNAMLocation!.Value.Min;
-        private bool _MaxAngle_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MaxAngleLocation + 1 >= 4;
-        public Single MaxAngle => _MaxAngle_IsSet ? _recordData.Slice(_MaxAngleLocation, 4).Float() : default(Single);
-        #endregion
-        #region UnknownDNAMFloat
-        private int _UnknownDNAMFloatLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _UnknownDNAMFloat_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnknownDNAMFloatLocation + 1 >= 4;
-        public Single UnknownDNAMFloat => _UnknownDNAMFloat_IsSet ? _recordData.Slice(_UnknownDNAMFloatLocation, 4).Float() : default(Single);
+        #region UnusedDNAM
+        private int _UnusedDNAMLocation => _DNAMLocation!.Value.Min;
+        private bool _UnusedDNAM_IsSet => _DNAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value < 273;
+        public ReadOnlyMemorySlice<Byte> UnusedDNAM => _UnusedDNAM_IsSet ? _recordData.Span.Slice(_UnusedDNAMLocation, 8).ToArray() : UtilityTranslation.Zeros.Slice(0, 8);
+        int UnusedDNAMVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 273 ? -8 : 0;
         #endregion
         #region LeafAmplitude
-        private int _LeafAmplitudeLocation => _DNAMLocation!.Value.Min + 0x8;
-        private bool _LeafAmplitude_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Static.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _LeafAmplitudeLocation + 1 >= 4;
+        private int _LeafAmplitudeLocation => _DNAMLocation!.Value.Min + UnusedDNAMVersioningOffset + 0x8;
+        private bool _LeafAmplitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _LeafAmplitudeLocation + 1 >= 4;
         public Single LeafAmplitude => _LeafAmplitude_IsSet ? _recordData.Slice(_LeafAmplitudeLocation, 4).Float() : default(Single);
         #endregion
         #region LeafFrequency
-        private int _LeafFrequencyLocation => _DNAMLocation!.Value.Min + 0xC;
-        private bool _LeafFrequency_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Static.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _LeafFrequencyLocation + 1 >= 4;
+        private int _LeafFrequencyLocation => _DNAMLocation!.Value.Min + UnusedDNAMVersioningOffset + 0xC;
+        private bool _LeafFrequency_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _LeafFrequencyLocation + 1 >= 4;
         public Single LeafFrequency => _LeafFrequency_IsSet ? _recordData.Slice(_LeafFrequencyLocation, 4).Float() : default(Single);
         #endregion
         public ISoundReferenceGetter? AmbientSound { get; private set; }
@@ -4189,11 +4036,6 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DNAM:
                 {
                     _DNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
-                    if (subLen <= 0x8)
-                    {
-                        this.DNAMDataTypeState |= Static.DNAMDataType.Break0;
-                    }
                     return (int)Static_FieldIndex.LeafFrequency;
                 }
                 case RecordTypeInts.STLS:

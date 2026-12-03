@@ -743,9 +743,9 @@ namespace Mutagen.Bethesda.Starfield
         P3Float? IPlacedObjectGetter.RagdollBipedRotation => this.RagdollBipedRotation;
         #endregion
         #region HealthPercent
-        public UInt32? HealthPercent { get; set; }
+        public Single? HealthPercent { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlacedObjectGetter.HealthPercent => this.HealthPercent;
+        Single? IPlacedObjectGetter.HealthPercent => this.HealthPercent;
         #endregion
         #region TimeOfDay
         private readonly IFormLinkNullable<ITimeOfDayDataGetter> _TimeOfDay = new FormLinkNullable<ITimeOfDayDataGetter>();
@@ -4996,7 +4996,7 @@ namespace Mutagen.Bethesda.Starfield
         new Reflection? NavMeshSplineExtraData { get; set; }
         new IFormLinkNullable<IPlacedGetter> AttachRef { get; set; }
         new P3Float? RagdollBipedRotation { get; set; }
-        new UInt32? HealthPercent { get; set; }
+        new Single? HealthPercent { get; set; }
         new IFormLinkNullable<ITimeOfDayDataGetter> TimeOfDay { get; set; }
         new EnableParent? EnableParent { get; set; }
         new PlacedObjectLightFlicker? LightFlicker { get; set; }
@@ -5115,7 +5115,7 @@ namespace Mutagen.Bethesda.Starfield
         IReflectionGetter? NavMeshSplineExtraData { get; }
         IFormLinkNullableGetter<IPlacedGetter> AttachRef { get; }
         P3Float? RagdollBipedRotation { get; }
-        UInt32? HealthPercent { get; }
+        Single? HealthPercent { get; }
         IFormLinkNullableGetter<ITimeOfDayDataGetter> TimeOfDay { get; }
         IEnableParentGetter? EnableParent { get; }
         IPlacedObjectLightFlickerGetter? LightFlicker { get; }
@@ -6012,7 +6012,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.AttachRef = item.AttachRef.Equals(rhs.AttachRef);
             ret.RagdollBipedRotation = item.RagdollBipedRotation.Equals(rhs.RagdollBipedRotation);
-            ret.HealthPercent = item.HealthPercent == rhs.HealthPercent;
+            ret.HealthPercent = item.HealthPercent.EqualsWithin(rhs.HealthPercent);
             ret.TimeOfDay = item.TimeOfDay.Equals(rhs.TimeOfDay);
             ret.EnableParent = EqualsMaskHelper.EqualsHelper(
                 item.EnableParent,
@@ -7073,7 +7073,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.HealthPercent) ?? true))
             {
-                if (lhs.HealthPercent != rhs.HealthPercent) return false;
+                if (!lhs.HealthPercent.EqualsWithin(rhs.HealthPercent)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.TimeOfDay) ?? true))
             {
@@ -9743,7 +9743,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.RagdollBipedRotation,
                 header: translationParams.ConvertToCustom(RecordTypes.XRGB));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.HealthPercent,
                 header: translationParams.ConvertToCustom(RecordTypes.XHLT));
@@ -10535,7 +10535,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HealthPercent");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.HealthPercent = frame.ReadUInt32();
+                    item.HealthPercent = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.HealthPercent;
                 }
@@ -10927,7 +10927,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region HealthPercent
         private int? _HealthPercentLocation;
-        public UInt32? HealthPercent => _HealthPercentLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _HealthPercentLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        public Single? HealthPercent => _HealthPercentLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HealthPercentLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region TimeOfDay
         private int? _TimeOfDayLocation;

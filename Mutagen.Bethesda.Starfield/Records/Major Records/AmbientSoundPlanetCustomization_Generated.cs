@@ -1015,7 +1015,7 @@ namespace Mutagen.Bethesda.Starfield
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.SwitchState,
-                binaryType: StringBinaryType.NullTerminate);
+                binaryType: StringBinaryType.PrependLengthWithNullIfContent);
         }
 
         public void Write(
@@ -1055,8 +1055,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SwitchState");
             item.SwitchState = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
-                stringBinaryType: StringBinaryType.NullTerminate,
-                parseWhole: false);
+                stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
+                parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1126,7 +1126,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public IFormLinkGetter<IPlanetGetter> Planet => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlanetGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         #region SwitchState
-        public String SwitchState { get; private set; } = string.Empty;
+        public String SwitchState => BinaryStringUtility.ParsePrependedString(_structData.Slice(0x4), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
         protected int SwitchStateEndingPos;
         #endregion
         partial void CustomFactoryEnd(
@@ -1149,8 +1149,7 @@ namespace Mutagen.Bethesda.Starfield
             AmbientSoundPlanetCustomizationBinaryOverlay ret,
             BinaryOverlayFactoryPackage package)
         {
-            ret.SwitchState = BinaryStringUtility.ParseUnknownLengthString(ret._structData.Slice(0x4), package.MetaData.Encodings.NonTranslated);
-            ret.SwitchStateEndingPos = 0x4 + ret.SwitchState.Length + 1;
+            ret.SwitchStateEndingPos = 0x4 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x4)) + 4;
         }
 
         public static IAmbientSoundPlanetCustomizationGetter AmbientSoundPlanetCustomizationFactory(

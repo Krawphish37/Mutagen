@@ -879,6 +879,7 @@ public partial class RecordTypes
     public static readonly RecordType RCLR = new(0x524C4352);
     public static readonly RecordType RCPR = new(0x52504352);
     public static readonly RecordType RCSR = new(0x52534352);
+    public static readonly RecordType RCUN = new(0x4E554352);
     public static readonly RecordType RCUR = new(0x52554352);
     public static readonly RecordType RDAT = new(0x54414452);
     public static readonly RecordType RDIF = new(0x46494452);

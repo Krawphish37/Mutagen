@@ -233,8 +233,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region PackageGroup
-        public Package.Group PackageGroup { get; set; } = default(Package.Group);
+        #region NextDataInputIndex
+        public Byte NextDataInputIndex { get; set; } = default(Byte);
         #endregion
         #region ProcedureTree
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -332,7 +332,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.PackageTemplate = initialValue;
                 this.DataInputVersion = initialValue;
                 this.Data = new MaskItem<TItem, IEnumerable<MaskItemIndexed<SByte, TItem, APackageData.Mask<TItem>?>>?>(initialValue, null);
-                this.PackageGroup = initialValue;
+                this.NextDataInputIndex = initialValue;
                 this.ProcedureTree = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PackageBranch.Mask<TItem>?>>?>(initialValue, []);
                 this.OnBegin = new MaskItem<TItem, PackageEvent.Mask<TItem>?>(initialValue, new PackageEvent.Mask<TItem>(initialValue));
                 this.OnEnd = new MaskItem<TItem, PackageEvent.Mask<TItem>?>(initialValue, new PackageEvent.Mask<TItem>(initialValue));
@@ -373,7 +373,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem PackageTemplate,
                 TItem DataInputVersion,
                 TItem Data,
-                TItem PackageGroup,
+                TItem NextDataInputIndex,
                 TItem ProcedureTree,
                 TItem OnBegin,
                 TItem OnEnd,
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.PackageTemplate = PackageTemplate;
                 this.DataInputVersion = DataInputVersion;
                 this.Data = new MaskItem<TItem, IEnumerable<MaskItemIndexed<SByte, TItem, APackageData.Mask<TItem>?>>?>(Data, null);
-                this.PackageGroup = PackageGroup;
+                this.NextDataInputIndex = NextDataInputIndex;
                 this.ProcedureTree = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PackageBranch.Mask<TItem>?>>?>(ProcedureTree, []);
                 this.OnBegin = new MaskItem<TItem, PackageEvent.Mask<TItem>?>(OnBegin, new PackageEvent.Mask<TItem>(OnBegin));
                 this.OnEnd = new MaskItem<TItem, PackageEvent.Mask<TItem>?>(OnEnd, new PackageEvent.Mask<TItem>(OnEnd));
@@ -453,7 +453,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem PackageTemplate;
             public TItem DataInputVersion;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<SByte, TItem, APackageData.Mask<TItem>?>>?>? Data;
-            public TItem PackageGroup;
+            public TItem NextDataInputIndex;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PackageBranch.Mask<TItem>?>>?>? ProcedureTree;
             public MaskItem<TItem, PackageEvent.Mask<TItem>?>? OnBegin { get; set; }
             public MaskItem<TItem, PackageEvent.Mask<TItem>?>? OnEnd { get; set; }
@@ -495,7 +495,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.PackageTemplate, rhs.PackageTemplate)) return false;
                 if (!object.Equals(this.DataInputVersion, rhs.DataInputVersion)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
-                if (!object.Equals(this.PackageGroup, rhs.PackageGroup)) return false;
+                if (!object.Equals(this.NextDataInputIndex, rhs.NextDataInputIndex)) return false;
                 if (!object.Equals(this.ProcedureTree, rhs.ProcedureTree)) return false;
                 if (!object.Equals(this.OnBegin, rhs.OnBegin)) return false;
                 if (!object.Equals(this.OnEnd, rhs.OnEnd)) return false;
@@ -529,7 +529,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.PackageTemplate);
                 hash.Add(this.DataInputVersion);
                 hash.Add(this.Data);
-                hash.Add(this.PackageGroup);
+                hash.Add(this.NextDataInputIndex);
                 hash.Add(this.ProcedureTree);
                 hash.Add(this.OnBegin);
                 hash.Add(this.OnEnd);
@@ -612,7 +612,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.PackageGroup)) return false;
+                if (!eval(this.NextDataInputIndex)) return false;
                 if (this.ProcedureTree != null)
                 {
                     if (!eval(this.ProcedureTree.Overall)) return false;
@@ -716,7 +716,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.PackageGroup)) return true;
+                if (eval(this.NextDataInputIndex)) return true;
                 if (this.ProcedureTree != null)
                 {
                     if (eval(this.ProcedureTree.Overall)) return true;
@@ -823,7 +823,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.PackageGroup = eval(this.PackageGroup);
+                obj.NextDataInputIndex = eval(this.NextDataInputIndex);
                 if (ProcedureTree != null)
                 {
                     obj.ProcedureTree = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PackageBranch.Mask<R>?>>?>(eval(this.ProcedureTree.Overall), []);
@@ -1019,9 +1019,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.PackageGroup ?? true)
+                    if (printMask?.NextDataInputIndex ?? true)
                     {
-                        sb.AppendItem(PackageGroup, "PackageGroup");
+                        sb.AppendItem(NextDataInputIndex, "NextDataInputIndex");
                     }
                     if ((printMask?.ProcedureTree?.Overall ?? true)
                         && ProcedureTree is {} ProcedureTreeItem)
@@ -1089,7 +1089,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? PackageTemplate;
             public Exception? DataInputVersion;
             public MaskItem<Exception?, IEnumerable<MaskItemIndexed<SByte, Exception?, APackageData.ErrorMask?>>?>? Data;
-            public Exception? PackageGroup;
+            public Exception? NextDataInputIndex;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PackageBranch.ErrorMask?>>?>? ProcedureTree;
             public MaskItem<Exception?, PackageEvent.ErrorMask?>? OnBegin;
             public MaskItem<Exception?, PackageEvent.ErrorMask?>? OnEnd;
@@ -1150,8 +1150,8 @@ namespace Mutagen.Bethesda.Starfield
                         return DataInputVersion;
                     case Package_FieldIndex.Data:
                         return Data;
-                    case Package_FieldIndex.PackageGroup:
-                        return PackageGroup;
+                    case Package_FieldIndex.NextDataInputIndex:
+                        return NextDataInputIndex;
                     case Package_FieldIndex.ProcedureTree:
                         return ProcedureTree;
                     case Package_FieldIndex.OnBegin:
@@ -1242,8 +1242,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Package_FieldIndex.Data:
                         this.Data = new MaskItem<Exception?, IEnumerable<MaskItemIndexed<SByte, Exception?, APackageData.ErrorMask?>>?>(ex, null);
                         break;
-                    case Package_FieldIndex.PackageGroup:
-                        this.PackageGroup = ex;
+                    case Package_FieldIndex.NextDataInputIndex:
+                        this.NextDataInputIndex = ex;
                         break;
                     case Package_FieldIndex.ProcedureTree:
                         this.ProcedureTree = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PackageBranch.ErrorMask?>>?>(ex, null);
@@ -1340,8 +1340,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Package_FieldIndex.Data:
                         this.Data = (MaskItem<Exception?, IEnumerable<MaskItemIndexed<SByte, Exception?, APackageData.ErrorMask?>>?>)obj;
                         break;
-                    case Package_FieldIndex.PackageGroup:
-                        this.PackageGroup = (Exception?)obj;
+                    case Package_FieldIndex.NextDataInputIndex:
+                        this.NextDataInputIndex = (Exception?)obj;
                         break;
                     case Package_FieldIndex.ProcedureTree:
                         this.ProcedureTree = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PackageBranch.ErrorMask?>>?>)obj;
@@ -1388,7 +1388,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (PackageTemplate != null) return true;
                 if (DataInputVersion != null) return true;
                 if (Data != null) return true;
-                if (PackageGroup != null) return true;
+                if (NextDataInputIndex != null) return true;
                 if (ProcedureTree != null) return true;
                 if (OnBegin != null) return true;
                 if (OnEnd != null) return true;
@@ -1551,7 +1551,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(PackageGroup, "PackageGroup");
+                    sb.AppendItem(NextDataInputIndex, "NextDataInputIndex");
                 }
                 if (ProcedureTree is {} ProcedureTreeItem)
                 {
@@ -1606,7 +1606,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.PackageTemplate = this.PackageTemplate.Combine(rhs.PackageTemplate);
                 ret.DataInputVersion = this.DataInputVersion.Combine(rhs.DataInputVersion);
                 ret.Data = new MaskItem<Exception?, IEnumerable<MaskItemIndexed<SByte, Exception?, APackageData.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Data?.Overall, rhs.Data?.Overall), Noggog.ExceptionExt.Combine(this.Data?.Specific, rhs.Data?.Specific));
-                ret.PackageGroup = this.PackageGroup.Combine(rhs.PackageGroup);
+                ret.NextDataInputIndex = this.NextDataInputIndex.Combine(rhs.NextDataInputIndex);
                 ret.ProcedureTree = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PackageBranch.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ProcedureTree?.Overall, rhs.ProcedureTree?.Overall), Noggog.ExceptionExt.Combine(this.ProcedureTree?.Specific, rhs.ProcedureTree?.Specific));
                 ret.OnBegin = this.OnBegin.Combine(rhs.OnBegin, (l, r) => l.Combine(r));
                 ret.OnEnd = this.OnEnd.Combine(rhs.OnEnd, (l, r) => l.Combine(r));
@@ -1657,7 +1657,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool PackageTemplate;
             public bool DataInputVersion;
             public APackageData.TranslationMask? Data;
-            public bool PackageGroup;
+            public bool NextDataInputIndex;
             public PackageBranch.TranslationMask? ProcedureTree;
             public PackageEvent.TranslationMask? OnBegin;
             public PackageEvent.TranslationMask? OnEnd;
@@ -1689,7 +1689,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.AnimationFlavor = defaultOn;
                 this.PackageTemplate = defaultOn;
                 this.DataInputVersion = defaultOn;
-                this.PackageGroup = defaultOn;
+                this.NextDataInputIndex = defaultOn;
             }
 
             #endregion
@@ -1721,7 +1721,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((PackageTemplate, null));
                 ret.Add((DataInputVersion, null));
                 ret.Add((Data != null || DefaultOn, Data?.GetCrystal()));
-                ret.Add((PackageGroup, null));
+                ret.Add((NextDataInputIndex, null));
                 ret.Add((ProcedureTree == null ? DefaultOn : !ProcedureTree.GetCrystal().CopyNothing, ProcedureTree?.GetCrystal()));
                 ret.Add((OnBegin != null ? OnBegin.OnOverall : DefaultOn, OnBegin?.GetCrystal()));
                 ret.Add((OnEnd != null ? OnEnd.OnOverall : DefaultOn, OnEnd?.GetCrystal()));
@@ -1906,7 +1906,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IPackageGetter> PackageTemplate { get; set; }
         new Int32 DataInputVersion { get; set; }
         new IDictionary<SByte, APackageData> Data { get; }
-        new Package.Group PackageGroup { get; set; }
+        new Byte NextDataInputIndex { get; set; }
         new ExtendedList<PackageBranch> ProcedureTree { get; }
         new PackageEvent? OnBegin { get; set; }
         new PackageEvent? OnEnd { get; set; }
@@ -1961,7 +1961,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IPackageGetter> PackageTemplate { get; }
         Int32 DataInputVersion { get; }
         IReadOnlyDictionary<SByte, IAPackageDataGetter> Data { get; }
-        Package.Group PackageGroup { get; }
+        Byte NextDataInputIndex { get; }
         IReadOnlyList<IPackageBranchGetter> ProcedureTree { get; }
         IPackageEventGetter? OnBegin { get; }
         IPackageEventGetter? OnEnd { get; }
@@ -2168,7 +2168,7 @@ namespace Mutagen.Bethesda.Starfield
         PackageTemplate = 30,
         DataInputVersion = 31,
         Data = 32,
-        PackageGroup = 33,
+        NextDataInputIndex = 33,
         ProcedureTree = 34,
         OnBegin = 35,
         OnEnd = 36,
@@ -2314,7 +2314,7 @@ namespace Mutagen.Bethesda.Starfield
             item.PackageTemplate.Clear();
             item.DataInputVersion = default(Int32);
             item.Data.Clear();
-            item.PackageGroup = default(Package.Group);
+            item.NextDataInputIndex = default(Byte);
             item.ProcedureTree.Clear();
             item.OnBegin = null;
             item.OnEnd = null;
@@ -2482,7 +2482,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs: rhs.Data,
                 maskGetter: (k, l, r) => l.GetEqualsMask(r, include),
                 include: include);
-            ret.PackageGroup = item.PackageGroup == rhs.PackageGroup;
+            ret.NextDataInputIndex = item.NextDataInputIndex == rhs.NextDataInputIndex;
             ret.ProcedureTree = item.ProcedureTree.CollectionEqualsHelper(
                 rhs.ProcedureTree,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -2680,9 +2680,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.PackageGroup ?? true)
+            if (printMask?.NextDataInputIndex ?? true)
             {
-                sb.AppendItem(item.PackageGroup, "PackageGroup");
+                sb.AppendItem(item.NextDataInputIndex, "NextDataInputIndex");
             }
             if (printMask?.ProcedureTree?.Overall ?? true)
             {
@@ -2875,9 +2875,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Data.DictEqualsNullable(rhs.Data)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.PackageGroup) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.NextDataInputIndex) ?? true))
             {
-                if (lhs.PackageGroup != rhs.PackageGroup) return false;
+                if (lhs.NextDataInputIndex != rhs.NextDataInputIndex) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Package_FieldIndex.ProcedureTree) ?? true))
             {
@@ -2976,7 +2976,7 @@ namespace Mutagen.Bethesda.Starfield
                 DataHash += HashCode.Combine(subItem.Key, subItem.Value);
             }
             hash.Add(DataHash);
-            hash.Add(item.PackageGroup);
+            hash.Add(item.NextDataInputIndex);
             foreach (var subItem in item.ProcedureTree)
             {
                 hash.Add(subItem);
@@ -3386,9 +3386,9 @@ namespace Mutagen.Bethesda.Starfield
                             return new KeyValuePair<SByte, APackageData>(r.Key, value);
                         }));
             }
-            if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.PackageGroup) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.NextDataInputIndex) ?? true))
             {
-                item.PackageGroup = rhs.PackageGroup;
+                item.NextDataInputIndex = rhs.NextDataInputIndex;
             }
             if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.ProcedureTree) ?? true))
             {
@@ -3765,10 +3765,9 @@ namespace Mutagen.Bethesda.Starfield
             PackageBinaryWriteTranslation.WriteBinaryPackageTemplate(
                 writer: writer,
                 item: item);
-            EnumBinaryTranslation<Package.Group, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.PackageGroup,
-                length: 1,
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.NextDataInputIndex,
                 header: translationParams.ConvertToCustom(RecordTypes.XNAM));
             PackageBinaryWriteTranslation.WriteBinaryProcedureTree(
                 writer: writer,
@@ -4071,13 +4070,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PackageGroup");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NextDataInputIndex");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PackageGroup = EnumBinaryTranslation<Package.Group, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    item.NextDataInputIndex = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Package_FieldIndex.PackageGroup;
+                    return (int)Package_FieldIndex.NextDataInputIndex;
                 }
                 case RecordTypeInts.ANAM:
                 {
@@ -4311,9 +4308,9 @@ namespace Mutagen.Bethesda.Starfield
         public partial IFormLinkGetter<IPackageGetter> GetPackageTemplateCustom();
         public IFormLinkGetter<IPackageGetter> PackageTemplate => GetPackageTemplateCustom();
         #endregion
-        #region PackageGroup
-        private int? _PackageGroupLocation;
-        public Package.Group PackageGroup => EnumBinaryTranslation<Package.Group, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_PackageGroupLocation, _recordData, _package, 1);
+        #region NextDataInputIndex
+        private int? _NextDataInputIndexLocation;
+        public Byte NextDataInputIndex => _NextDataInputIndexLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NextDataInputIndexLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
         #endregion
         #region ProcedureTree
         partial void ProcedureTreeCustomParse(
@@ -4478,8 +4475,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XNAM:
                 {
-                    _PackageGroupLocation = (stream.Position - offset);
-                    return (int)Package_FieldIndex.PackageGroup;
+                    _NextDataInputIndexLocation = (stream.Position - offset);
+                    return (int)Package_FieldIndex.NextDataInputIndex;
                 }
                 case RecordTypeInts.ANAM:
                 {

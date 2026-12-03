@@ -62,10 +62,15 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IQuestGetter> IStoryManagerQuestGetter.Quest => this.Quest;
         #endregion
-        #region DaysUntilReset
-        public Single? DaysUntilReset { get; set; }
+        #region Flags
+        public UInt32? Flags { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? IStoryManagerQuestGetter.DaysUntilReset => this.DaysUntilReset;
+        UInt32? IStoryManagerQuestGetter.Flags => this.Flags;
+        #endregion
+        #region HoursUntilResetTimes24
+        public Single? HoursUntilResetTimes24 { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Single? IStoryManagerQuestGetter.HoursUntilResetTimes24 => this.HoursUntilResetTimes24;
         #endregion
 
         #region To String
@@ -107,15 +112,18 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Quest = initialValue;
-                this.DaysUntilReset = initialValue;
+                this.Flags = initialValue;
+                this.HoursUntilResetTimes24 = initialValue;
             }
 
             public Mask(
                 TItem Quest,
-                TItem DaysUntilReset)
+                TItem Flags,
+                TItem HoursUntilResetTimes24)
             {
                 this.Quest = Quest;
-                this.DaysUntilReset = DaysUntilReset;
+                this.Flags = Flags;
+                this.HoursUntilResetTimes24 = HoursUntilResetTimes24;
             }
 
             #pragma warning disable CS8618
@@ -128,7 +136,8 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Quest;
-            public TItem DaysUntilReset;
+            public TItem Flags;
+            public TItem HoursUntilResetTimes24;
             #endregion
 
             #region Equals
@@ -142,14 +151,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Quest, rhs.Quest)) return false;
-                if (!object.Equals(this.DaysUntilReset, rhs.DaysUntilReset)) return false;
+                if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.HoursUntilResetTimes24, rhs.HoursUntilResetTimes24)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Quest);
-                hash.Add(this.DaysUntilReset);
+                hash.Add(this.Flags);
+                hash.Add(this.HoursUntilResetTimes24);
                 return hash.ToHashCode();
             }
 
@@ -159,7 +170,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Quest)) return false;
-                if (!eval(this.DaysUntilReset)) return false;
+                if (!eval(this.Flags)) return false;
+                if (!eval(this.HoursUntilResetTimes24)) return false;
                 return true;
             }
             #endregion
@@ -168,7 +180,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Quest)) return true;
-                if (eval(this.DaysUntilReset)) return true;
+                if (eval(this.Flags)) return true;
+                if (eval(this.HoursUntilResetTimes24)) return true;
                 return false;
             }
             #endregion
@@ -184,7 +197,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Quest = eval(this.Quest);
-                obj.DaysUntilReset = eval(this.DaysUntilReset);
+                obj.Flags = eval(this.Flags);
+                obj.HoursUntilResetTimes24 = eval(this.HoursUntilResetTimes24);
             }
             #endregion
 
@@ -207,9 +221,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Quest, "Quest");
                     }
-                    if (printMask?.DaysUntilReset ?? true)
+                    if (printMask?.Flags ?? true)
                     {
-                        sb.AppendItem(DaysUntilReset, "DaysUntilReset");
+                        sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.HoursUntilResetTimes24 ?? true)
+                    {
+                        sb.AppendItem(HoursUntilResetTimes24, "HoursUntilResetTimes24");
                     }
                 }
             }
@@ -236,7 +254,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Quest;
-            public Exception? DaysUntilReset;
+            public Exception? Flags;
+            public Exception? HoursUntilResetTimes24;
             #endregion
 
             #region IErrorMask
@@ -247,8 +266,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case StoryManagerQuest_FieldIndex.Quest:
                         return Quest;
-                    case StoryManagerQuest_FieldIndex.DaysUntilReset:
-                        return DaysUntilReset;
+                    case StoryManagerQuest_FieldIndex.Flags:
+                        return Flags;
+                    case StoryManagerQuest_FieldIndex.HoursUntilResetTimes24:
+                        return HoursUntilResetTimes24;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -262,8 +283,11 @@ namespace Mutagen.Bethesda.Starfield
                     case StoryManagerQuest_FieldIndex.Quest:
                         this.Quest = ex;
                         break;
-                    case StoryManagerQuest_FieldIndex.DaysUntilReset:
-                        this.DaysUntilReset = ex;
+                    case StoryManagerQuest_FieldIndex.Flags:
+                        this.Flags = ex;
+                        break;
+                    case StoryManagerQuest_FieldIndex.HoursUntilResetTimes24:
+                        this.HoursUntilResetTimes24 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -278,8 +302,11 @@ namespace Mutagen.Bethesda.Starfield
                     case StoryManagerQuest_FieldIndex.Quest:
                         this.Quest = (Exception?)obj;
                         break;
-                    case StoryManagerQuest_FieldIndex.DaysUntilReset:
-                        this.DaysUntilReset = (Exception?)obj;
+                    case StoryManagerQuest_FieldIndex.Flags:
+                        this.Flags = (Exception?)obj;
+                        break;
+                    case StoryManagerQuest_FieldIndex.HoursUntilResetTimes24:
+                        this.HoursUntilResetTimes24 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -290,7 +317,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Quest != null) return true;
-                if (DaysUntilReset != null) return true;
+                if (Flags != null) return true;
+                if (HoursUntilResetTimes24 != null) return true;
                 return false;
             }
             #endregion
@@ -320,7 +348,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Quest, "Quest");
                 }
                 {
-                    sb.AppendItem(DaysUntilReset, "DaysUntilReset");
+                    sb.AppendItem(Flags, "Flags");
+                }
+                {
+                    sb.AppendItem(HoursUntilResetTimes24, "HoursUntilResetTimes24");
                 }
             }
             #endregion
@@ -331,7 +362,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Quest = this.Quest.Combine(rhs.Quest);
-                ret.DaysUntilReset = this.DaysUntilReset.Combine(rhs.DaysUntilReset);
+                ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.HoursUntilResetTimes24 = this.HoursUntilResetTimes24.Combine(rhs.HoursUntilResetTimes24);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -356,7 +388,8 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Quest;
-            public bool DaysUntilReset;
+            public bool Flags;
+            public bool HoursUntilResetTimes24;
             #endregion
 
             #region Ctors
@@ -367,7 +400,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Quest = defaultOn;
-                this.DaysUntilReset = defaultOn;
+                this.Flags = defaultOn;
+                this.HoursUntilResetTimes24 = defaultOn;
             }
 
             #endregion
@@ -384,7 +418,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Quest, null));
-                ret.Add((DaysUntilReset, null));
+                ret.Add((Flags, null));
+                ret.Add((HoursUntilResetTimes24, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -464,7 +499,8 @@ namespace Mutagen.Bethesda.Starfield
         IStoryManagerQuestGetter
     {
         new IFormLinkNullable<IQuestGetter> Quest { get; set; }
-        new Single? DaysUntilReset { get; set; }
+        new UInt32? Flags { get; set; }
+        new Single? HoursUntilResetTimes24 { get; set; }
     }
 
     public partial interface IStoryManagerQuestGetter :
@@ -481,7 +517,8 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => StoryManagerQuest_Registration.Instance;
         IFormLinkNullableGetter<IQuestGetter> Quest { get; }
-        Single? DaysUntilReset { get; }
+        UInt32? Flags { get; }
+        Single? HoursUntilResetTimes24 { get; }
 
     }
 
@@ -652,7 +689,8 @@ namespace Mutagen.Bethesda.Starfield
     internal enum StoryManagerQuest_FieldIndex
     {
         Quest = 0,
-        DaysUntilReset = 1,
+        Flags = 1,
+        HoursUntilResetTimes24 = 2,
     }
     #endregion
 
@@ -663,9 +701,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(StoryManagerQuest.Mask<>);
 
@@ -696,6 +734,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var all = RecordCollection.Factory(
                 RecordTypes.NNAM,
+                RecordTypes.FNAM,
                 RecordTypes.RNAM);
             return new RecordTriggerSpecs(allRecordTypes: all);
         });
@@ -740,7 +779,8 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Quest.Clear();
-            item.DaysUntilReset = default;
+            item.Flags = default;
+            item.HoursUntilResetTimes24 = default;
         }
         
         #region Mutagen
@@ -792,7 +832,8 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Quest = item.Quest.Equals(rhs.Quest);
-            ret.DaysUntilReset = item.DaysUntilReset.EqualsWithin(rhs.DaysUntilReset);
+            ret.Flags = item.Flags == rhs.Flags;
+            ret.HoursUntilResetTimes24 = item.HoursUntilResetTimes24.EqualsWithin(rhs.HoursUntilResetTimes24);
         }
         
         public string Print(
@@ -841,10 +882,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Quest.FormKeyNullable, "Quest");
             }
-            if ((printMask?.DaysUntilReset ?? true)
-                && item.DaysUntilReset is {} DaysUntilResetItem)
+            if ((printMask?.Flags ?? true)
+                && item.Flags is {} FlagsItem)
             {
-                sb.AppendItem(DaysUntilResetItem, "DaysUntilReset");
+                sb.AppendItem(FlagsItem, "Flags");
+            }
+            if ((printMask?.HoursUntilResetTimes24 ?? true)
+                && item.HoursUntilResetTimes24 is {} HoursUntilResetTimes24Item)
+            {
+                sb.AppendItem(HoursUntilResetTimes24Item, "HoursUntilResetTimes24");
             }
         }
         
@@ -859,9 +905,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Quest.Equals(rhs.Quest)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StoryManagerQuest_FieldIndex.DaysUntilReset) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StoryManagerQuest_FieldIndex.Flags) ?? true))
             {
-                if (!lhs.DaysUntilReset.EqualsWithin(rhs.DaysUntilReset)) return false;
+                if (lhs.Flags != rhs.Flags) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)StoryManagerQuest_FieldIndex.HoursUntilResetTimes24) ?? true))
+            {
+                if (!lhs.HoursUntilResetTimes24.EqualsWithin(rhs.HoursUntilResetTimes24)) return false;
             }
             return true;
         }
@@ -870,9 +920,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Quest);
-            if (item.DaysUntilReset is {} DaysUntilResetitem)
+            if (item.Flags is {} Flagsitem)
             {
-                hash.Add(DaysUntilResetitem);
+                hash.Add(Flagsitem);
+            }
+            if (item.HoursUntilResetTimes24 is {} HoursUntilResetTimes24item)
+            {
+                hash.Add(HoursUntilResetTimes24item);
             }
             return hash.ToHashCode();
         }
@@ -914,9 +968,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Quest.SetTo(rhs.Quest.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)StoryManagerQuest_FieldIndex.DaysUntilReset) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StoryManagerQuest_FieldIndex.Flags) ?? true))
             {
-                item.DaysUntilReset = rhs.DaysUntilReset;
+                item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)StoryManagerQuest_FieldIndex.HoursUntilResetTimes24) ?? true))
+            {
+                item.HoursUntilResetTimes24 = rhs.HoursUntilResetTimes24;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1031,9 +1089,13 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Quest,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM));
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.Flags,
+                header: translationParams.ConvertToCustom(RecordTypes.FNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.DaysUntilReset,
+                item: item.HoursUntilResetTimes24,
                 header: translationParams.ConvertToCustom(RecordTypes.RNAM));
         }
 
@@ -1086,14 +1148,23 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)StoryManagerQuest_FieldIndex.Quest;
                 }
+                case RecordTypeInts.FNAM:
+                {
+                    if (lastParsed.ShortCircuit((int)StoryManagerQuest_FieldIndex.Flags, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Flags = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)StoryManagerQuest_FieldIndex.Flags;
+                }
                 case RecordTypeInts.RNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)StoryManagerQuest_FieldIndex.DaysUntilReset, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DaysUntilReset");
+                    if (lastParsed.ShortCircuit((int)StoryManagerQuest_FieldIndex.HoursUntilResetTimes24, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HoursUntilResetTimes24");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DaysUntilReset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.HoursUntilResetTimes24 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)StoryManagerQuest_FieldIndex.DaysUntilReset;
+                    return (int)StoryManagerQuest_FieldIndex.HoursUntilResetTimes24;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1168,9 +1239,13 @@ namespace Mutagen.Bethesda.Starfield
         private int? _QuestLocation;
         public IFormLinkNullableGetter<IQuestGetter> Quest => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _QuestLocation);
         #endregion
-        #region DaysUntilReset
-        private int? _DaysUntilResetLocation;
-        public Single? DaysUntilReset => _DaysUntilResetLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DaysUntilResetLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region Flags
+        private int? _FlagsLocation;
+        public UInt32? Flags => _FlagsLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FlagsLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #endregion
+        #region HoursUntilResetTimes24
+        private int? _HoursUntilResetTimes24Location;
+        public Single? HoursUntilResetTimes24 => _HoursUntilResetTimes24Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HoursUntilResetTimes24Location.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1241,11 +1316,17 @@ namespace Mutagen.Bethesda.Starfield
                     _QuestLocation = (stream.Position - offset);
                     return (int)StoryManagerQuest_FieldIndex.Quest;
                 }
+                case RecordTypeInts.FNAM:
+                {
+                    if (lastParsed.ShortCircuit((int)StoryManagerQuest_FieldIndex.Flags, translationParams)) return ParseResult.Stop;
+                    _FlagsLocation = (stream.Position - offset);
+                    return (int)StoryManagerQuest_FieldIndex.Flags;
+                }
                 case RecordTypeInts.RNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)StoryManagerQuest_FieldIndex.DaysUntilReset, translationParams)) return ParseResult.Stop;
-                    _DaysUntilResetLocation = (stream.Position - offset);
-                    return (int)StoryManagerQuest_FieldIndex.DaysUntilReset;
+                    if (lastParsed.ShortCircuit((int)StoryManagerQuest_FieldIndex.HoursUntilResetTimes24, translationParams)) return ParseResult.Stop;
+                    _HoursUntilResetTimes24Location = (stream.Position - offset);
+                    return (int)StoryManagerQuest_FieldIndex.HoursUntilResetTimes24;
                 }
                 default:
                     return ParseResult.Stop;

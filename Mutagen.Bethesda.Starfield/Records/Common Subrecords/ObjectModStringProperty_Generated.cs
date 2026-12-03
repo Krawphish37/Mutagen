@@ -57,9 +57,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Value
         public String Value { get; set; } = string.Empty;
         #endregion
-        #region Unused
-        public UInt32 Unused { get; set; } = default(UInt32);
-        #endregion
         #region FunctionType
         public ObjectModProperty.FloatFunctionType FunctionType { get; set; } = default(ObjectModProperty.FloatFunctionType);
         #endregion
@@ -157,7 +154,6 @@ namespace Mutagen.Bethesda.Starfield
         where T : struct, Enum
     {
         new String Value { get; set; }
-        new UInt32 Unused { get; set; }
         new ObjectModProperty.FloatFunctionType FunctionType { get; set; }
     }
 
@@ -169,7 +165,6 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => ObjectModStringProperty_Registration.Instance;
         String Value { get; }
-        UInt32 Unused { get; }
         ObjectModProperty.FloatFunctionType FunctionType { get; }
 
     }
@@ -340,8 +335,7 @@ namespace Mutagen.Bethesda.Starfield
         Property = 0,
         Step = 1,
         Value = 2,
-        Unused = 3,
-        FunctionType = 4,
+        FunctionType = 3,
     }
     #endregion
 
@@ -352,9 +346,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(ObjectModStringProperty.Mask<>);
 
@@ -429,7 +423,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Value = string.Empty;
-            item.Unused = default(UInt32);
             item.FunctionType = default(ObjectModProperty.FloatFunctionType);
             base.Clear(item);
         }
@@ -500,7 +493,6 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Value = string.Equals(item.Value, rhs.Value);
-            ret.Unused = item.Unused == rhs.Unused;
             ret.FunctionType = item.FunctionType == rhs.FunctionType;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -555,10 +547,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Value, "Value");
             }
-            if (printMask?.Unused ?? true)
-            {
-                sb.AppendItem(item.Unused, "Unused");
-            }
             if (printMask?.FunctionType ?? true)
             {
                 sb.AppendItem(item.FunctionType, "FunctionType");
@@ -590,10 +578,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Value, rhs.Value)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ObjectModStringProperty_FieldIndex.Unused) ?? true))
-            {
-                if (lhs.Unused != rhs.Unused) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)ObjectModStringProperty_FieldIndex.FunctionType) ?? true))
             {
                 if (lhs.FunctionType != rhs.FunctionType) return false;
@@ -616,7 +600,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Value);
-            hash.Add(item.Unused);
             hash.Add(item.FunctionType);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -670,10 +653,6 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)ObjectModStringProperty_FieldIndex.Value) ?? true))
             {
                 item.Value = rhs.Value;
-            }
-            if ((copyMask?.GetShouldTranslate((int)ObjectModStringProperty_FieldIndex.Unused) ?? true))
-            {
-                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)ObjectModStringProperty_FieldIndex.FunctionType) ?? true))
             {
@@ -811,7 +790,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Value,
                 binaryType: StringBinaryType.NullTerminate);
-            writer.Write(item.Unused);
             EnumBinaryTranslation<ObjectModProperty.FloatFunctionType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.FunctionType,
@@ -867,9 +845,6 @@ namespace Mutagen.Bethesda.Starfield
                 reader: frame,
                 stringBinaryType: StringBinaryType.NullTerminate,
                 parseWhole: false);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FunctionType");
             item.FunctionType = EnumBinaryTranslation<ObjectModProperty.FloatFunctionType, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -927,8 +902,7 @@ namespace Mutagen.Bethesda.Starfield
         public String Value { get; private set; } = string.Empty;
         protected int ValueEndingPos;
         #endregion
-        public UInt32 Unused => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(ValueEndingPos, 0x4));
-        public ObjectModProperty.FloatFunctionType FunctionType => (ObjectModProperty.FloatFunctionType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ValueEndingPos + 0x4, 0x4));
+        public ObjectModProperty.FloatFunctionType FunctionType => (ObjectModProperty.FloatFunctionType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ValueEndingPos, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -969,7 +943,7 @@ namespace Mutagen.Bethesda.Starfield
                 memoryPair: memoryPair,
                 package: package);
             ObjectModStringPropertyParseEndingPositions(ret, package);
-            stream.Position += ret.ValueEndingPos + 0x8;
+            stream.Position += ret.ValueEndingPos + 0x4;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1039,7 +1013,6 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Value = initialValue;
-                this.Unused = initialValue;
                 this.FunctionType = initialValue;
             }
         
@@ -1047,14 +1020,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Property,
                 TItem Step,
                 TItem Value,
-                TItem Unused,
                 TItem FunctionType)
             : base(
                 Property: Property,
                 Step: Step)
             {
                 this.Value = Value;
-                this.Unused = Unused;
                 this.FunctionType = FunctionType;
             }
         
@@ -1068,7 +1039,6 @@ namespace Mutagen.Bethesda.Starfield
         
             #region Members
             public TItem Value;
-            public TItem Unused;
             public TItem FunctionType;
             #endregion
         
@@ -1084,7 +1054,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Value, rhs.Value)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.FunctionType, rhs.FunctionType)) return false;
                 return true;
             }
@@ -1092,7 +1061,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Value);
-                hash.Add(this.Unused);
                 hash.Add(this.FunctionType);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -1105,7 +1073,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!base.All(eval)) return false;
                 if (!eval(this.Value)) return false;
-                if (!eval(this.Unused)) return false;
                 if (!eval(this.FunctionType)) return false;
                 return true;
             }
@@ -1116,7 +1083,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (base.Any(eval)) return true;
                 if (eval(this.Value)) return true;
-                if (eval(this.Unused)) return true;
                 if (eval(this.FunctionType)) return true;
                 return false;
             }
@@ -1134,7 +1100,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Value = eval(this.Value);
-                obj.Unused = eval(this.Unused);
                 obj.FunctionType = eval(this.FunctionType);
             }
             #endregion
@@ -1158,10 +1123,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Value, "Value");
                     }
-                    if (printMask?.Unused ?? true)
-                    {
-                        sb.AppendItem(Unused, "Unused");
-                    }
                     if (printMask?.FunctionType ?? true)
                     {
                         sb.AppendItem(FunctionType, "FunctionType");
@@ -1178,7 +1139,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public Exception? Value;
-            public Exception? Unused;
             public Exception? FunctionType;
             #endregion
         
@@ -1190,8 +1150,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case ObjectModStringProperty_FieldIndex.Value:
                         return Value;
-                    case ObjectModStringProperty_FieldIndex.Unused:
-                        return Unused;
                     case ObjectModStringProperty_FieldIndex.FunctionType:
                         return FunctionType;
                     default:
@@ -1206,9 +1164,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case ObjectModStringProperty_FieldIndex.Value:
                         this.Value = ex;
-                        break;
-                    case ObjectModStringProperty_FieldIndex.Unused:
-                        this.Unused = ex;
                         break;
                     case ObjectModStringProperty_FieldIndex.FunctionType:
                         this.FunctionType = ex;
@@ -1227,9 +1182,6 @@ namespace Mutagen.Bethesda.Starfield
                     case ObjectModStringProperty_FieldIndex.Value:
                         this.Value = (Exception?)obj;
                         break;
-                    case ObjectModStringProperty_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
-                        break;
                     case ObjectModStringProperty_FieldIndex.FunctionType:
                         this.FunctionType = (Exception?)obj;
                         break;
@@ -1243,7 +1195,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Value != null) return true;
-                if (Unused != null) return true;
                 if (FunctionType != null) return true;
                 return false;
             }
@@ -1275,9 +1226,6 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Value, "Value");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
-                }
-                {
                     sb.AppendItem(FunctionType, "FunctionType");
                 }
             }
@@ -1289,7 +1237,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Value = this.Value.Combine(rhs.Value);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.FunctionType = this.FunctionType.Combine(rhs.FunctionType);
                 return ret;
             }
@@ -1314,7 +1261,6 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public bool Value;
-            public bool Unused;
             public bool FunctionType;
             #endregion
         
@@ -1325,7 +1271,6 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.Value = defaultOn;
-                this.Unused = defaultOn;
                 this.FunctionType = defaultOn;
             }
         
@@ -1335,7 +1280,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Value, null));
-                ret.Add((Unused, null));
                 ret.Add((FunctionType, null));
             }
         

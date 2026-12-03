@@ -2993,10 +2993,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            LeveledBaseFormBinaryWriteTranslation.WriteBinaryChanceNone(
                 writer: writer,
-                item: item.ChanceNone,
-                header: translationParams.ConvertToCustom(RecordTypes.LVLD));
+                item: item);
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.MaxCount,
@@ -3053,6 +3052,19 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
+        }
+
+        public static partial void WriteBinaryChanceNoneCustom(
+            MutagenWriter writer,
+            ILeveledBaseFormGetter item);
+
+        public static void WriteBinaryChanceNone(
+            MutagenWriter writer,
+            ILeveledBaseFormGetter item)
+        {
+            WriteBinaryChanceNoneCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -3183,9 +3195,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.LVLD:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChanceNone");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ChanceNone = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ChanceNone");
+                    LeveledBaseFormBinaryCreateTranslation.FillBinaryChanceNoneCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LeveledBaseForm_FieldIndex.ChanceNone;
                 }
@@ -3287,6 +3301,11 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
 
+        public static partial void FillBinaryChanceNoneCustom(
+            MutagenFrame frame,
+            ILeveledBaseFormInternal item,
+            PreviousParse lastParsed);
+
     }
 
 }
@@ -3365,8 +3384,12 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
         #region ChanceNone
-        private int? _ChanceNoneLocation;
-        public Single ChanceNone => _ChanceNoneLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ChanceNoneLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        partial void ChanceNoneCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial Single GetChanceNoneCustom();
+        public Single ChanceNone => GetChanceNoneCustom();
         #endregion
         #region MaxCount
         private int? _MaxCountLocation;
@@ -3499,7 +3522,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.LVLD:
                 {
-                    _ChanceNoneLocation = (stream.Position - offset);
+                    ChanceNoneCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)LeveledBaseForm_FieldIndex.ChanceNone;
                 }
                 case RecordTypeInts.LVLM:

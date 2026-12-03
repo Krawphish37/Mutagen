@@ -51,14 +51,14 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Bottom
-        public Single Bottom { get; set; } = default(Single);
+        #region Left
+        public Single Left { get; set; } = default(Single);
         #endregion
         #region Right
         public Single Right { get; set; } = default(Single);
         #endregion
-        #region Left
-        public Single Left { get; set; } = default(Single);
+        #region Bottom
+        public Single Bottom { get; set; } = default(Single);
         #endregion
         #region Top
         public Single Top { get; set; } = default(Single);
@@ -114,9 +114,9 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Bottom = initialValue;
-                this.Right = initialValue;
                 this.Left = initialValue;
+                this.Right = initialValue;
+                this.Bottom = initialValue;
                 this.Top = initialValue;
                 this.FalloffIntensity = initialValue;
                 this.HasBarndoor = initialValue;
@@ -125,18 +125,18 @@ namespace Mutagen.Bethesda.Starfield
             }
 
             public Mask(
-                TItem Bottom,
-                TItem Right,
                 TItem Left,
+                TItem Right,
+                TItem Bottom,
                 TItem Top,
                 TItem FalloffIntensity,
                 TItem HasBarndoor,
                 TItem HasFalloff,
                 TItem Unused)
             {
-                this.Bottom = Bottom;
-                this.Right = Right;
                 this.Left = Left;
+                this.Right = Right;
+                this.Bottom = Bottom;
                 this.Top = Top;
                 this.FalloffIntensity = FalloffIntensity;
                 this.HasBarndoor = HasBarndoor;
@@ -153,9 +153,9 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Bottom;
-            public TItem Right;
             public TItem Left;
+            public TItem Right;
+            public TItem Bottom;
             public TItem Top;
             public TItem FalloffIntensity;
             public TItem HasBarndoor;
@@ -173,9 +173,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Bottom, rhs.Bottom)) return false;
-                if (!object.Equals(this.Right, rhs.Right)) return false;
                 if (!object.Equals(this.Left, rhs.Left)) return false;
+                if (!object.Equals(this.Right, rhs.Right)) return false;
+                if (!object.Equals(this.Bottom, rhs.Bottom)) return false;
                 if (!object.Equals(this.Top, rhs.Top)) return false;
                 if (!object.Equals(this.FalloffIntensity, rhs.FalloffIntensity)) return false;
                 if (!object.Equals(this.HasBarndoor, rhs.HasBarndoor)) return false;
@@ -186,9 +186,9 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Bottom);
-                hash.Add(this.Right);
                 hash.Add(this.Left);
+                hash.Add(this.Right);
+                hash.Add(this.Bottom);
                 hash.Add(this.Top);
                 hash.Add(this.FalloffIntensity);
                 hash.Add(this.HasBarndoor);
@@ -202,9 +202,9 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Bottom)) return false;
-                if (!eval(this.Right)) return false;
                 if (!eval(this.Left)) return false;
+                if (!eval(this.Right)) return false;
+                if (!eval(this.Bottom)) return false;
                 if (!eval(this.Top)) return false;
                 if (!eval(this.FalloffIntensity)) return false;
                 if (!eval(this.HasBarndoor)) return false;
@@ -217,9 +217,9 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Bottom)) return true;
-                if (eval(this.Right)) return true;
                 if (eval(this.Left)) return true;
+                if (eval(this.Right)) return true;
+                if (eval(this.Bottom)) return true;
                 if (eval(this.Top)) return true;
                 if (eval(this.FalloffIntensity)) return true;
                 if (eval(this.HasBarndoor)) return true;
@@ -239,9 +239,9 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Bottom = eval(this.Bottom);
-                obj.Right = eval(this.Right);
                 obj.Left = eval(this.Left);
+                obj.Right = eval(this.Right);
+                obj.Bottom = eval(this.Bottom);
                 obj.Top = eval(this.Top);
                 obj.FalloffIntensity = eval(this.FalloffIntensity);
                 obj.HasBarndoor = eval(this.HasBarndoor);
@@ -265,17 +265,17 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlacedObjectLightBarndoorData.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Bottom ?? true)
+                    if (printMask?.Left ?? true)
                     {
-                        sb.AppendItem(Bottom, "Bottom");
+                        sb.AppendItem(Left, "Left");
                     }
                     if (printMask?.Right ?? true)
                     {
                         sb.AppendItem(Right, "Right");
                     }
-                    if (printMask?.Left ?? true)
+                    if (printMask?.Bottom ?? true)
                     {
-                        sb.AppendItem(Left, "Left");
+                        sb.AppendItem(Bottom, "Bottom");
                     }
                     if (printMask?.Top ?? true)
                     {
@@ -321,9 +321,9 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Bottom;
-            public Exception? Right;
             public Exception? Left;
+            public Exception? Right;
+            public Exception? Bottom;
             public Exception? Top;
             public Exception? FalloffIntensity;
             public Exception? HasBarndoor;
@@ -337,12 +337,12 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightBarndoorData_FieldIndex enu = (PlacedObjectLightBarndoorData_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightBarndoorData_FieldIndex.Bottom:
-                        return Bottom;
-                    case PlacedObjectLightBarndoorData_FieldIndex.Right:
-                        return Right;
                     case PlacedObjectLightBarndoorData_FieldIndex.Left:
                         return Left;
+                    case PlacedObjectLightBarndoorData_FieldIndex.Right:
+                        return Right;
+                    case PlacedObjectLightBarndoorData_FieldIndex.Bottom:
+                        return Bottom;
                     case PlacedObjectLightBarndoorData_FieldIndex.Top:
                         return Top;
                     case PlacedObjectLightBarndoorData_FieldIndex.FalloffIntensity:
@@ -363,14 +363,14 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightBarndoorData_FieldIndex enu = (PlacedObjectLightBarndoorData_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightBarndoorData_FieldIndex.Bottom:
-                        this.Bottom = ex;
+                    case PlacedObjectLightBarndoorData_FieldIndex.Left:
+                        this.Left = ex;
                         break;
                     case PlacedObjectLightBarndoorData_FieldIndex.Right:
                         this.Right = ex;
                         break;
-                    case PlacedObjectLightBarndoorData_FieldIndex.Left:
-                        this.Left = ex;
+                    case PlacedObjectLightBarndoorData_FieldIndex.Bottom:
+                        this.Bottom = ex;
                         break;
                     case PlacedObjectLightBarndoorData_FieldIndex.Top:
                         this.Top = ex;
@@ -397,14 +397,14 @@ namespace Mutagen.Bethesda.Starfield
                 PlacedObjectLightBarndoorData_FieldIndex enu = (PlacedObjectLightBarndoorData_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlacedObjectLightBarndoorData_FieldIndex.Bottom:
-                        this.Bottom = (Exception?)obj;
+                    case PlacedObjectLightBarndoorData_FieldIndex.Left:
+                        this.Left = (Exception?)obj;
                         break;
                     case PlacedObjectLightBarndoorData_FieldIndex.Right:
                         this.Right = (Exception?)obj;
                         break;
-                    case PlacedObjectLightBarndoorData_FieldIndex.Left:
-                        this.Left = (Exception?)obj;
+                    case PlacedObjectLightBarndoorData_FieldIndex.Bottom:
+                        this.Bottom = (Exception?)obj;
                         break;
                     case PlacedObjectLightBarndoorData_FieldIndex.Top:
                         this.Top = (Exception?)obj;
@@ -429,9 +429,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Bottom != null) return true;
-                if (Right != null) return true;
                 if (Left != null) return true;
+                if (Right != null) return true;
+                if (Bottom != null) return true;
                 if (Top != null) return true;
                 if (FalloffIntensity != null) return true;
                 if (HasBarndoor != null) return true;
@@ -463,13 +463,13 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Bottom, "Bottom");
+                    sb.AppendItem(Left, "Left");
                 }
                 {
                     sb.AppendItem(Right, "Right");
                 }
                 {
-                    sb.AppendItem(Left, "Left");
+                    sb.AppendItem(Bottom, "Bottom");
                 }
                 {
                     sb.AppendItem(Top, "Top");
@@ -494,9 +494,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Bottom = this.Bottom.Combine(rhs.Bottom);
-                ret.Right = this.Right.Combine(rhs.Right);
                 ret.Left = this.Left.Combine(rhs.Left);
+                ret.Right = this.Right.Combine(rhs.Right);
+                ret.Bottom = this.Bottom.Combine(rhs.Bottom);
                 ret.Top = this.Top.Combine(rhs.Top);
                 ret.FalloffIntensity = this.FalloffIntensity.Combine(rhs.FalloffIntensity);
                 ret.HasBarndoor = this.HasBarndoor.Combine(rhs.HasBarndoor);
@@ -525,9 +525,9 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Bottom;
-            public bool Right;
             public bool Left;
+            public bool Right;
+            public bool Bottom;
             public bool Top;
             public bool FalloffIntensity;
             public bool HasBarndoor;
@@ -542,9 +542,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Bottom = defaultOn;
-                this.Right = defaultOn;
                 this.Left = defaultOn;
+                this.Right = defaultOn;
+                this.Bottom = defaultOn;
                 this.Top = defaultOn;
                 this.FalloffIntensity = defaultOn;
                 this.HasBarndoor = defaultOn;
@@ -565,9 +565,9 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Bottom, null));
-                ret.Add((Right, null));
                 ret.Add((Left, null));
+                ret.Add((Right, null));
+                ret.Add((Bottom, null));
                 ret.Add((Top, null));
                 ret.Add((FalloffIntensity, null));
                 ret.Add((HasBarndoor, null));
@@ -645,9 +645,9 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPlacedObjectLightBarndoorData>,
         IPlacedObjectLightBarndoorDataGetter
     {
-        new Single Bottom { get; set; }
-        new Single Right { get; set; }
         new Single Left { get; set; }
+        new Single Right { get; set; }
+        new Single Bottom { get; set; }
         new Single Top { get; set; }
         new Single FalloffIntensity { get; set; }
         new Boolean HasBarndoor { get; set; }
@@ -667,9 +667,9 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlacedObjectLightBarndoorData_Registration.Instance;
-        Single Bottom { get; }
-        Single Right { get; }
         Single Left { get; }
+        Single Right { get; }
+        Single Bottom { get; }
         Single Top { get; }
         Single FalloffIntensity { get; }
         Boolean HasBarndoor { get; }
@@ -844,9 +844,9 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PlacedObjectLightBarndoorData_FieldIndex
     {
-        Bottom = 0,
+        Left = 0,
         Right = 1,
-        Left = 2,
+        Bottom = 2,
         Top = 3,
         FalloffIntensity = 4,
         HasBarndoor = 5,
@@ -937,9 +937,9 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlacedObjectLightBarndoorData item)
         {
             ClearPartial();
-            item.Bottom = default(Single);
-            item.Right = default(Single);
             item.Left = default(Single);
+            item.Right = default(Single);
+            item.Bottom = default(Single);
             item.Top = default(Single);
             item.FalloffIntensity = default(Single);
             item.HasBarndoor = default(Boolean);
@@ -998,9 +998,9 @@ namespace Mutagen.Bethesda.Starfield
             PlacedObjectLightBarndoorData.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Bottom = item.Bottom.EqualsWithin(rhs.Bottom);
-            ret.Right = item.Right.EqualsWithin(rhs.Right);
             ret.Left = item.Left.EqualsWithin(rhs.Left);
+            ret.Right = item.Right.EqualsWithin(rhs.Right);
+            ret.Bottom = item.Bottom.EqualsWithin(rhs.Bottom);
             ret.Top = item.Top.EqualsWithin(rhs.Top);
             ret.FalloffIntensity = item.FalloffIntensity.EqualsWithin(rhs.FalloffIntensity);
             ret.HasBarndoor = item.HasBarndoor == rhs.HasBarndoor;
@@ -1050,17 +1050,17 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PlacedObjectLightBarndoorData.Mask<bool>? printMask = null)
         {
-            if (printMask?.Bottom ?? true)
+            if (printMask?.Left ?? true)
             {
-                sb.AppendItem(item.Bottom, "Bottom");
+                sb.AppendItem(item.Left, "Left");
             }
             if (printMask?.Right ?? true)
             {
                 sb.AppendItem(item.Right, "Right");
             }
-            if (printMask?.Left ?? true)
+            if (printMask?.Bottom ?? true)
             {
-                sb.AppendItem(item.Left, "Left");
+                sb.AppendItem(item.Bottom, "Bottom");
             }
             if (printMask?.Top ?? true)
             {
@@ -1091,17 +1091,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Bottom) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Left) ?? true))
             {
-                if (!lhs.Bottom.EqualsWithin(rhs.Bottom)) return false;
+                if (!lhs.Left.EqualsWithin(rhs.Left)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Right) ?? true))
             {
                 if (!lhs.Right.EqualsWithin(rhs.Right)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Left) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Bottom) ?? true))
             {
-                if (!lhs.Left.EqualsWithin(rhs.Left)) return false;
+                if (!lhs.Bottom.EqualsWithin(rhs.Bottom)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Top) ?? true))
             {
@@ -1129,9 +1129,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlacedObjectLightBarndoorDataGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Bottom);
-            hash.Add(item.Right);
             hash.Add(item.Left);
+            hash.Add(item.Right);
+            hash.Add(item.Bottom);
             hash.Add(item.Top);
             hash.Add(item.FalloffIntensity);
             hash.Add(item.HasBarndoor);
@@ -1169,17 +1169,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Bottom) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Left) ?? true))
             {
-                item.Bottom = rhs.Bottom;
+                item.Left = rhs.Left;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Right) ?? true))
             {
                 item.Right = rhs.Right;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Left) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Bottom) ?? true))
             {
-                item.Left = rhs.Left;
+                item.Bottom = rhs.Bottom;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectLightBarndoorData_FieldIndex.Top) ?? true))
             {
@@ -1311,13 +1311,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Bottom);
+                item: item.Left);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Right);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Left);
+                item: item.Bottom);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Top);
@@ -1367,14 +1367,14 @@ namespace Mutagen.Bethesda.Starfield
             IPlacedObjectLightBarndoorData item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Bottom");
-            item.Bottom = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Left");
+            item.Left = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Right");
             item.Right = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Left");
-            item.Left = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Bottom");
+            item.Bottom = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Top");
             item.Top = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1456,9 +1456,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Single Bottom => _structData.Slice(0x0, 0x4).Float();
+        public Single Left => _structData.Slice(0x0, 0x4).Float();
         public Single Right => _structData.Slice(0x4, 0x4).Float();
-        public Single Left => _structData.Slice(0x8, 0x4).Float();
+        public Single Bottom => _structData.Slice(0x8, 0x4).Float();
         public Single Top => _structData.Slice(0xC, 0x4).Float();
         public Single FalloffIntensity => _structData.Slice(0x10, 0x4).Float();
         public Boolean HasBarndoor => _structData.Slice(0x14, 0x1)[0] >= 1;

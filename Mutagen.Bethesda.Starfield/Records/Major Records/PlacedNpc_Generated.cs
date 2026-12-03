@@ -348,9 +348,9 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IPlacedGetter> IPlacedNpcGetter.AttachRef => this.AttachRef;
         #endregion
         #region Health
-        public UInt32? Health { get; set; }
+        public Single? Health { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlacedNpcGetter.Health => this.Health;
+        Single? IPlacedNpcGetter.Health => this.Health;
         #endregion
         #region IsActivationPoint
         public Boolean IsActivationPoint { get; set; } = default(Boolean);
@@ -2379,7 +2379,7 @@ namespace Mutagen.Bethesda.Starfield
         new Boolean IsIgnoredBySandbox { get; set; }
         new ExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? LayeredMaterialSwaps { get; set; }
         new IFormLinkNullable<IPlacedGetter> AttachRef { get; set; }
-        new UInt32? Health { get; set; }
+        new Single? Health { get; set; }
         new Boolean IsActivationPoint { get; set; }
         new Single? Scale { get; set; }
         new P3Float Position { get; set; }
@@ -2452,7 +2452,7 @@ namespace Mutagen.Bethesda.Starfield
         Boolean IsIgnoredBySandbox { get; }
         IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? LayeredMaterialSwaps { get; }
         IFormLinkNullableGetter<IPlacedGetter> AttachRef { get; }
-        UInt32? Health { get; }
+        Single? Health { get; }
         Boolean IsActivationPoint { get; }
         Single? Scale { get; }
         P3Float Position { get; }
@@ -3039,7 +3039,7 @@ namespace Mutagen.Bethesda.Starfield
                 (l, r) => object.Equals(l, r),
                 include);
             ret.AttachRef = item.AttachRef.Equals(rhs.AttachRef);
-            ret.Health = item.Health == rhs.Health;
+            ret.Health = item.Health.EqualsWithin(rhs.Health);
             ret.IsActivationPoint = item.IsActivationPoint == rhs.IsActivationPoint;
             ret.Scale = item.Scale.EqualsWithin(rhs.Scale);
             ret.Position = item.Position.Equals(rhs.Position);
@@ -3531,7 +3531,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.Health) ?? true))
             {
-                if (lhs.Health != rhs.Health) return false;
+                if (!lhs.Health.EqualsWithin(rhs.Health)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.IsActivationPoint) ?? true))
             {
@@ -4685,7 +4685,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.AttachRef,
                 header: translationParams.ConvertToCustom(RecordTypes.XATR));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.Health,
                 header: translationParams.ConvertToCustom(RecordTypes.XHLT));
@@ -5074,7 +5074,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Health");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Health = frame.ReadUInt32();
+                    item.Health = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedNpc_FieldIndex.Health;
                 }
@@ -5288,7 +5288,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Health
         private int? _HealthLocation;
-        public UInt32? Health => _HealthLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _HealthLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        public Single? Health => _HealthLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HealthLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region IsActivationPoint
         private int? _IsActivationPointLocation;
