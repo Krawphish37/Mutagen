@@ -578,9 +578,9 @@
   <Object name="AttachParentArrayComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Slots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
   </Object>
-  <Object name="Attack" objType="Subrecord" recordTypes="ATKD,ATKE,ATKW,ATKS,ATKT">
+  <Object name="Attack" objType="Subrecord" recordTypes="ATKD,ATKE">
     <Property name="AttackData" type="AttackData" field="Loqui" nullable="true" binary="Normal" subrecords="ATKD" />
-    <Property name="AttackEvent" type="String" field="String" nullable="true" binary="Normal" subrecords="ATKE" />
+    <Property name="AttackEvent" type="String" field="String" nullable="false" binary="Normal" subrecords="ATKE" />
     <Property name="WeaponSlot" type="IFormLinkNullable&lt;IEquipTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ATKW" />
     <Property name="RequiredSlot" type="IFormLinkNullable&lt;IEquipTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ATKS" />
     <Property name="Description" type="String" field="String" nullable="true" binary="Normal" subrecords="ATKT" />
@@ -6776,7 +6776,7 @@
     <Property name="GridMaxDistance" type="P2Float" field="P2Float" nullable="false" binary="Normal" />
     <Property name="GridMin" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="GridMax" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
-    <Property name="GridArrays" type="ExtendedList&lt;NavmeshGridArray&gt;" field="List" nullable="false" binary="Custom" reader="GridArrays" />
+    <Property name="GridArrays" type="ExtendedList&lt;NavmeshGridArray&gt;" field="List" nullable="false" binary="Custom" reader="GridArrays" fills="GridArrays" />
     <Break />
     <Property name="GenerationVersion" type="UInt16" field="UInt16" nullable="false" binary="Normal" />
     <Property name="FinalizeVersion" type="UInt16" field="UInt16" nullable="false" binary="Normal" />
@@ -6893,7 +6893,7 @@
     <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DAMC,DSDL,DSTD" />
     <Property name="Skin" type="IFormLinkNullable&lt;IArmorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WNAM" />
     <Property name="AttackRace" type="IFormLinkNullable&lt;IRaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ATKR" />
-    <Property name="Attacks" type="ExtendedList&lt;Attack&gt;" field="List" nullable="false" binary="Normal" subrecords="ATKD,ATKE,ATKW,ATKS,ATKT" />
+    <Property name="Attacks" type="ExtendedList&lt;Attack&gt;" field="List" nullable="false" binary="Normal" subrecords="ATKD,ATKE" />
     <Property name="SpectatorOverridePackageList" type="IFormLinkNullable&lt;IFormListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SPOR" />
     <Property name="ObserveDeadBodyOverridePackageList" type="IFormLinkNullable&lt;IFormListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="OCOR" />
     <Property name="GuardWarnOverridePackageList" type="IFormLinkNullable&lt;IFormListGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="GWOR" />
@@ -7903,7 +7903,7 @@
     <Property name="ColorRed" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
     <Property name="ColorGreen" type="Single" field="Float" nullable="false" binary="Normal" offset="64" length="4" />
     <Property name="ColorBlue" type="Single" field="Float" nullable="false" binary="Normal" offset="68" length="4" />
-    <Property name="Unknown17" type="Single" field="Float" nullable="false" binary="Normal" offset="72" length="4" />
+    <Property name="FallbackRtxFactor" type="Single" field="Float" nullable="false" binary="Normal" offset="72" length="4" />
     <Property name="NearScatteringDepth" type="Single" field="Float" nullable="false" binary="Normal" offset="76" length="4" />
     <Property name="EnableStretching" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="80" length="1" />
     <Break />
@@ -8435,7 +8435,7 @@
     <Property name="Voices" type="IGenderedItem&lt;IFormLinkGetter&lt;IVoiceTypeGetter&gt;&gt;" field="Gendered" nullable="false" binary="Normal" subrecords="VTCK" />
     <Property name="FacegenMainClamp" type="Single" field="Float" nullable="false" binary="Normal" subrecords="PNAM" />
     <Property name="FacegenFaceClamp" type="Single" field="Float" nullable="false" binary="Normal" subrecords="UNAM" />
-    <Property name="Attacks" type="ExtendedList&lt;Attack&gt;" field="List" nullable="false" binary="Normal" subrecords="ATKD,ATKE,ATKW,ATKS,ATKT" />
+    <Property name="Attacks" type="ExtendedList&lt;Attack&gt;" field="List" nullable="false" binary="Normal" subrecords="ATKD,ATKE" />
     <Property name="BodyData" type="IGenderedItem&lt;BodyData?&gt;" field="Gendered" nullable="false" binary="Normal" subrecords="NAM1" />
     <Property name="AimAssistPose" type="IFormLinkNullable&lt;IAimAssistPoseGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ENAM" />
     <Step name="NAM3" fills="" writtenFrom="marker" subrecords="NAM3" />

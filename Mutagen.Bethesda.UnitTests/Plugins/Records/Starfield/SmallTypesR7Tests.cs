@@ -81,8 +81,8 @@ public class SmallTypesR7Tests
         var bytes = Record("ARMA", Subrecord("EDID", "736378536B696E5570706572626F6479414100"), Subrecord("DNAM", Dnam));
         foreach (var arma in ReadBoth<IArmorAddonGetter>(bytes, f => ArmorAddon.CreateFromBinary(f), (s, p) => ArmorAddonBinaryOverlay.ArmorAddonFactory(s, p)))
         {
-            arma.UnknownMale.ShouldBe((byte)1);
-            arma.UnknownFemale.ShouldBe((byte)1);
+            arma.WeightSliderMale.ShouldBe((byte)1);
+            arma.WeightSliderFemale.ShouldBe((byte)1);
             arma.MalePriority.ShouldBe((byte)0);
             arma.FemalePriority.ShouldBe((byte)0);
             var written = GameConstants.Starfield.MajorRecord(Write(w => arma.WriteToBinary(w)));

@@ -34,7 +34,7 @@ public class ResourceGenerationDataTests
             common.VeinNodesMax.ShouldBe(11f);
             common.NodeSizeMin.ShouldBe(11f);
             common.NodeSizeMax.ShouldBe(22f);
-            common.Unknown1.ShouldBe(0f);
+            common.SegmentLengthMin.ShouldBe(0f);
             common.MaxAngleOffset.ShouldBe(45f);
             common.ChanceToAppear.ShouldBe(30f);
             iron.GenerationData.Biome.Exotic.ChancePerNode.ShouldBe(10f);

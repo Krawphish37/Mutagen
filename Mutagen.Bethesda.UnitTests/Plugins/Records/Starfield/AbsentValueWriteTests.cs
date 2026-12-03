@@ -155,7 +155,6 @@ public class AbsentValueWriteTests
         {
             EditorID = "TestContainerMod",
             Unknown = 1,
-            Unknown3 = 2,
         };
         omod.Properties.Add(new ObjectModFormLinkIntProperty<Container.Property>()
         {
@@ -169,7 +168,7 @@ public class AbsentValueWriteTests
             var container = reread.ShouldBeAssignableTo<IContainerModificationGetter>()!;
             container.EditorID.ShouldBe("TestContainerMod");
             container.Unknown.ShouldBe((ushort)1);
-            container.Unknown3.ShouldBe(2u);
+            container.Items.ShouldBeEmpty();
             var prop = container.Properties.ShouldHaveSingleItem()
                 .ShouldBeAssignableTo<IObjectModFormLinkIntPropertyGetter<Container.Property>>()!;
             prop.Property.ShouldBe(Container.Property.Keyword);

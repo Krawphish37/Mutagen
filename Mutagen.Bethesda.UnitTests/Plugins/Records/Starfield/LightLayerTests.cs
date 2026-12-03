@@ -64,7 +64,7 @@ public class LightLayerTests
     }
 
     [Theory]
-    [InlineData(0x0Fu, "Default, Helmet, ShipInterior, ShipExterior")]
+    [InlineData(0x0Fu, "All")]
     [InlineData(0x0Du, "Default, ShipInterior, ShipExterior")]
     [InlineData(0x01u, "Default")]
     public void CombinedLayers_ReadAndPrintAsMemberNames(uint raw, string expected)

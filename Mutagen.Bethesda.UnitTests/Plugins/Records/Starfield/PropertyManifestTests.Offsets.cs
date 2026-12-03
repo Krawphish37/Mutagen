@@ -93,7 +93,7 @@ public partial class PropertyManifestTests
                  {
                      "Weapon.MeleeOrCreature", "Weapon.Equip", "Weapon.FastEquip", "MovementData.MaxSpeedForward",
                      "MovementData.MaxSpeedLeft", "MovementData.MaxRotationSpeedYaw", "MovementSpeeds.Run",
-                     "CombatStyle.SpaceGeneralPowerWeighting", "Explosion.Sound1", "Explosion.Sound2",
+                     "CombatStyle.SpaceGeneralPowerWeighting", "Explosion.Sound1", "Explosion.UnusedSound",
                  })
         {
             check.Held.ShouldContainKey(held, check.Report());

@@ -118,13 +118,13 @@ public class UnknownStructureC221Tests
         {
             traversals.Add(new TraversalReference
             {
-                Unknown1 = i + 1,
+                Index = i + 1,
                 From = new P3Float(1, 2, 3),
                 To = new P3Float(4, 5, 6),
-                Unknown2 = H(OddHalves[i]),
-                Unknown3 = H(OddHalves[i + 1]),
-                Unknown4 = H(OddHalves[i + 2]),
-                Unknown5 = H(OddHalves[i + 3]),
+                StartHeading = H(OddHalves[i]),
+                EndHeading = H(OddHalves[i + 1]),
+                StartSpaceRadius = H(OddHalves[i + 2]),
+                EndSpaceRadius = H(OddHalves[i + 3]),
             });
         }
         // one with a traversal FormID, so the halves sit 4 bytes later
@@ -138,8 +138,8 @@ public class UnknownStructureC221Tests
             for (int i = 0; i < traversals.Count; i++)
             {
                 var t = read.Traversals[i];
-                new[] { t.Unknown2, t.Unknown3, t.Unknown4, t.Unknown5 }.Select(Bits).ShouldBe(
-                    new[] { traversals[i].Unknown2, traversals[i].Unknown3, traversals[i].Unknown4, traversals[i].Unknown5 }.Select(Bits));
+                new[] { t.StartHeading, t.EndHeading, t.StartSpaceRadius, t.EndSpaceRadius }.Select(Bits).ShouldBe(
+                    new[] { traversals[i].StartHeading, traversals[i].EndHeading, traversals[i].StartSpaceRadius, traversals[i].EndSpaceRadius }.Select(Bits));
             }
         }
         using var again = new Written(written.Full);
@@ -155,7 +155,7 @@ public class UnknownStructureC221Tests
         var imad = new ImageSpaceAdapter(mod) { EditorID = "TestIMAD" };
         mod.ImageSpaceAdapters.Add(imad);
         var placed = new PlacedObject(mod) { EditorID = "Volume", VolumeData = new PlacedObjectVolumeData() };
-        placed.VolumeData.Unknown1.SetTo(imad);
+        placed.VolumeData.ImageSpaceModifier.SetTo(imad);
         var cell = new Cell(mod) { EditorID = "TestCell" };
         cell.Temporary.Add(placed);
         AddInteriorCell(mod, cell);
@@ -166,13 +166,13 @@ public class UnknownStructureC221Tests
         using var written = new Written(mod);
         foreach (var read in written.Both<IPlacedObjectGetter>(placed.FormKey))
         {
-            read.VolumeData!.Unknown1.FormKey.ShouldBe(imad.FormKey);
+            read.VolumeData!.ImageSpaceModifier.FormKey.ShouldBe(imad.FormKey);
             read.EnumerateFormLinks().Select(l => l.FormKey).ShouldContain(imad.FormKey);
         }
 
         // remapped like any link
         var other = new FormKey(ModKey.FromNameAndExtension("Other.esm"), 0x123);
         placed.RemapLinks(new Dictionary<FormKey, FormKey> { [imad.FormKey] = other });
-        placed.VolumeData.Unknown1.FormKey.ShouldBe(other);
+        placed.VolumeData.ImageSpaceModifier.FormKey.ShouldBe(other);
     }
 }

@@ -3,7 +3,8 @@
   <Object name="Attack" objType="Subrecord">
     <Fields>
       <RefDirect name="AttackData" refName="AttackData" />
-      <String name="AttackEvent" recordType="ATKE" />
+      <!-- Always written: the game takes the subrecord after ATKD as the event without checking its name -->
+      <String name="AttackEvent" recordType="ATKE" nullable="False" />
       <FormLink name="WeaponSlot" recordType="ATKW" refName="EquipType" />
       <FormLink name="RequiredSlot" recordType="ATKS" refName="EquipType" />
       <String name="Description" recordType="ATKT" />

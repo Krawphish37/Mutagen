@@ -19,11 +19,11 @@ public class LockFlagTests
 
     [Theory]
     // REFR 26FECA:Starfield.esm: level 75, key LC012Scow_ZooPassword (0F55E0:Starfield.esm), flags 05
-    [InlineData("4B-00-00-00-E0-55-0F-00-05-00-00-00-00-00-00-00", LockLevel.Expert, LockData.Flag.Unknown0 | LockData.Flag.LeveledLock)]
+    [InlineData("4B-00-00-00-E0-55-0F-00-05-00-00-00-00-00-00-00", LockLevel.Expert, LockData.Flag.Locked | LockData.Flag.LeveledLock)]
     // REFR 150B03:Starfield.esm: level None, key LC102EngineeringKey (150A8C:Starfield.esm), flags 04
     [InlineData("00-00-00-00-8C-0A-15-00-04-00-00-00-07-00-00-00", LockLevel.None, LockData.Flag.LeveledLock)]
     // REFR 10C9CE:Starfield.esm: Inaccessible, flags 01
-    [InlineData("FE-FD-5E-00-00-00-00-00-01-00-00-00-00-00-00-00", LockLevel.Inaccessible, LockData.Flag.Unknown0)]
+    [InlineData("FE-FD-5E-00-00-00-00-00-01-00-00-00-00-00-00-00", LockLevel.Inaccessible, LockData.Flag.Locked)]
     public void Flags(string xloc, LockLevel level, LockData.Flag flags)
     {
         foreach (var placed in Read(xloc))

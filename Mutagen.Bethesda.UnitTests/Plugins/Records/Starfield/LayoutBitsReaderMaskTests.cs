@@ -102,7 +102,7 @@ public class LayoutBitsReaderMaskTests
                 {
                     Traversals = new ExtendedList<TraversalReference>
                     {
-                        new() { Flags = TraversalReference.Flag.Unknown0 },
+                        new() { Flags = TraversalReference.Flag.ActivatorMustBeOpened },
                     },
                 },
             },

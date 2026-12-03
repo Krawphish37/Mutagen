@@ -93,7 +93,7 @@ public class SmallEnumTests
             trav.Type.ShouldBe(Traversal.TraversalType.Vault);
             trav.MinHeight.ShouldBe(0.6f);
             trav.MaxHeight.ShouldBe(1.0f);
-            trav.Unknown.ShouldBe(1u);
+            trav.IsAdvanced.ShouldBeTrue();
             WritesBack(trav, ("DNAM", dnam));
         }
     }

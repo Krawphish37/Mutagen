@@ -17,7 +17,7 @@
       <P3Float name="GridMin" />
       <P3Float name="GridMax" />
       <!-- GridSize x GridSize arrays, each a 4-byte count and that many Int16 -->
-      <RefList name="GridArrays" refName="NavmeshGridArray" binary="Custom" />
+      <RefList name="GridArrays" refName="NavmeshGridArray" binary="Custom" fills="GridArrays" />
       <Break />
       <!-- The two versions follow on navmeshes above NavmeshVersion 16. Names from the Creation Kit's NavMesh Inspector.
            The game stores GenerationVersion and does not read it again; with FinalizeVersion above 4 it takes a vertex's

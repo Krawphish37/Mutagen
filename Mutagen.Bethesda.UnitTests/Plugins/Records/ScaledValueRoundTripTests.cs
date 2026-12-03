@@ -72,15 +72,15 @@ public class ScaledValueRoundTripTests
         using var tmp = new TempFile(extraDirectoryPaths: TestPathing.TempFolderPath, suffix: ".esp");
         var mod = new Mutagen.Bethesda.Starfield.StarfieldMod(ModKey.FromNameAndExtension("ChanceNone.esp"), Mutagen.Bethesda.Starfield.StarfieldRelease.Starfield);
         var lvln = mod.LeveledNpcs.AddNew();
-        // Below this form version the chance is stored as a byte out of 255
+        // Below this form version the chance is stored as a byte: the percentage itself (0 to 100)
         lvln.FormVersion = Mutagen.Bethesda.Starfield.LeveledNpcBinaryCreateTranslation.FloatChanceNoneVersion - 1;
-        // 0.29 * 255 = 73.95
-        lvln.ChanceNone = 0.29f;
+        // 28.6 is written as the nearest whole percentage
+        lvln.ChanceNone = 28.6f;
         var path = WritePath(tmp, mod.ModKey);
         mod.BeginWrite.ToPath(path).WithNoLoadOrder().NoModKeySync().Write();
 
         var reloaded = Mutagen.Bethesda.Starfield.StarfieldMod.CreateFromBinary(path, Mutagen.Bethesda.Starfield.StarfieldRelease.Starfield);
-        reloaded.LeveledNpcs.First().ChanceNone.ShouldBe(74 / 255f);
+        reloaded.LeveledNpcs.First().ChanceNone.ShouldBe(29f);
     }
 
     [Theory]

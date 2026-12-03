@@ -30,7 +30,7 @@ public class SurfaceTreeEdgeSizeTests
         foreach (var tree in ReadBoth<ISurfaceTreeGetter>(bytes, f => SurfaceTree.CreateFromBinary(f), (s, p) => SurfaceTreeBinaryOverlay.SurfaceTreeFactory(s, p)))
         {
             tree.EditorID.ShouldBe("CassiopeiaeISurfaceTree");
-            tree.CNAM.ShouldBe(2u);
+            tree.Depth.ShouldBe(2u);
             tree.EdgeSize.ShouldBe(256u);
             tree.Filter.ShouldBe("Eta Cassiopeiae\\");
             var written = GameConstants.Starfield.MajorRecord(Write(w => tree.WriteToBinary(w)));

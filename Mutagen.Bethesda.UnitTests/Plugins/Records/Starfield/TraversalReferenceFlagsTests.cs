@@ -153,7 +153,7 @@ public class TraversalReferenceFlagsTests
             new FormKey(TestModKey, 0x802),
         });
         var t0 = placed.Traversals[0]; // C221: the 8 bytes are four halves
-        new[] { t0.Unknown2, t0.Unknown3, t0.Unknown4, t0.Unknown5 }.Select(BitConverter.HalfToUInt16Bits)
+        new[] { t0.StartHeading, t0.EndHeading, t0.StartSpaceRadius, t0.EndSpaceRadius }.Select(BitConverter.HalfToUInt16Bits)
             .ShouldBe(new ushort[] { 0x1110, 0x1312, 0x1514, 0x1716 });
         Subrecord(Write(placed), "XTV2").ShouldBe(xtv2);
     }
@@ -188,23 +188,23 @@ public class TraversalReferenceFlagsTests
             {
                 new()
                 {
-                    Unknown1 = 1,
+                    Index = 1,
                     From = new P3Float(10, 11, 12),
                     Flags = (TraversalReference.Flag)2 | TraversalReference.Flag.Jump,
-                    Unknown2 = BitConverter.UInt16BitsToHalf(0x1110),
-                    Unknown3 = BitConverter.UInt16BitsToHalf(0x1312),
-                    Unknown4 = BitConverter.UInt16BitsToHalf(0x1514),
-                    Unknown5 = BitConverter.UInt16BitsToHalf(0x1716),
+                    StartHeading = BitConverter.UInt16BitsToHalf(0x1110),
+                    EndHeading = BitConverter.UInt16BitsToHalf(0x1312),
+                    StartSpaceRadius = BitConverter.UInt16BitsToHalf(0x1514),
+                    EndSpaceRadius = BitConverter.UInt16BitsToHalf(0x1716),
                 },
                 new()
                 {
-                    Unknown1 = 2,
+                    Index = 2,
                     From = new P3Float(20, 21, 22),
                     Flags = (TraversalReference.Flag)1,
-                    Unknown2 = BitConverter.UInt16BitsToHalf(0x2120),
-                    Unknown3 = BitConverter.UInt16BitsToHalf(0x2322),
-                    Unknown4 = BitConverter.UInt16BitsToHalf(0x2524),
-                    Unknown5 = BitConverter.UInt16BitsToHalf(0x2726),
+                    StartHeading = BitConverter.UInt16BitsToHalf(0x2120),
+                    EndHeading = BitConverter.UInt16BitsToHalf(0x2322),
+                    StartSpaceRadius = BitConverter.UInt16BitsToHalf(0x2524),
+                    EndSpaceRadius = BitConverter.UInt16BitsToHalf(0x2726),
                 },
             }
         };

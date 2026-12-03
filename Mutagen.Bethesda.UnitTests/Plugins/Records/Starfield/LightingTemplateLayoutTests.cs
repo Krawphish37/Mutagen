@@ -34,7 +34,7 @@ public class LightingTemplateLayoutTests
             t.FogMax.ShouldBe(0.2f, 1e-6f);
             t.LightFadeStartDistance.ShouldBe(0f);
             t.LightFadeEndDistance.ShouldBe(0f);
-            t.Unknown.ShouldBe(0x79F);
+            t.Unused.ShouldBe(0x79F);
             t.NearHeightMid.ShouldBe(-40f);
             t.NearHeightRange.ShouldBe(15f);
             Rgb(t.FogColorHighNear).ShouldBe(216 << 16 | 228 << 8 | 233);
@@ -46,7 +46,7 @@ public class LightingTemplateLayoutTests
             t.HighFarScale.ShouldBe(0.15f, 1e-6f);
             t.FarHeightMid.ShouldBe(-20f);
             t.FarHeightRange.ShouldBe(10f);
-            t.Unknown2.ToArray().ShouldBe(new byte[] { 0x00, 0xEA, 0xA7, 0x4C });
+            t.Unused2.ToArray().ShouldBe(new byte[] { 0x00, 0xEA, 0xA7, 0x4C });
         }
     }
 

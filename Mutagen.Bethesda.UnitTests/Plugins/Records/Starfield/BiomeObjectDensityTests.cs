@@ -32,21 +32,21 @@ public class BiomeObjectDensityTests
             talus.ProceduralObjectGenerationMaskName.ShouldBe("Talus");
             var first = talus.Objects[0];
             first.PackIn.FormKey.ID.ShouldBe(0x298973u);
-            first.Unknown1.ToArray().ShouldBe(new byte[16]);
-            first.Unknown2.ShouldBe(1f);
-            first.Unknown3.ToArray().ShouldBe(new byte[28]);
-            first.Unknown4.ShouldBe(1f);
-            first.Unknown5.ToArray().ShouldBe(new byte[4]);
-            first.ObjectDensity.ShouldBe(0.2f);
-            first.Unknown6.ToArray().ShouldBe(Hex("0000803F00000000050000000000000000000000"));
+            ((uint)first.Flags).ShouldBe(0u); first.SinkMeters.ShouldBe(0f); first.SinkVariance.ShouldBe(0f); first.XYOffsetVariance.ShouldBe(0f);
+            first.ScalePercent.ShouldBe(1f);
+            new[] { first.ScaleVariance, first.AngleX, first.AngleXVariance, first.AngleY, first.AngleYVariance, first.AngleZ, first.AngleZVariance }.ShouldAllBe(x => x == 0f);
+            first.SlopePercent.ShouldBe(1f);
+            first.SlopePercentVariance.ShouldBe(0f);
+            first.Density.ShouldBe(0.2f);
+            first.Frequency.ShouldBe(1f); first.SlopeLimit.ShouldBe(0f); BitConverter.SingleToUInt32Bits(first.DistanceAboveWater).ShouldBe(5u); first.DistanceBelowWater.ShouldBe(0f); ((uint)first.FootprintSize).ShouldBe(0u);
 
             var flatInner = biom.ProceduralObjectGeneration[1];
             flatInner.ProceduralObjectGenerationMaskName.ShouldBe("FlatInner");
-            flatInner.Objects[0].ObjectDensity.ShouldBe(0.022891378f);
+            flatInner.Objects[0].Density.ShouldBe(0.022891378f);
 
             var all = biom.ProceduralObjectGeneration.SelectMany(x => x.Objects).ToList();
             all.Count.ShouldBe(54);
-            all.Count(o => o.Unknown6.Span.SequenceEqual(Hex("0000803F00000000FFFF7F7F0000000005000000"))).ShouldBe(4);
+            all.Count(o => o.Frequency == 1f && o.SlopeLimit == 0f && o.DistanceAboveWater == float.MaxValue && o.DistanceBelowWater == 0f && (uint)o.FootprintSize == 5u).ShouldBe(4);
 
             var written = GameConstants.Starfield.MajorRecord(Write(w => biom.WriteToBinary(w)));
             written.Content.ToArray().ShouldBe(Hex(Frozen));

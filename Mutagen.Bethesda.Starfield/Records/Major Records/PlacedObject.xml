@@ -154,7 +154,8 @@
       <Float name="ColorRed" />
       <Float name="ColorGreen" />
       <Float name="ColorBlue" />
-      <Float name="Unknown17" />
+      <!-- The reflection probe's fallback RTX factor -->
+      <Float name="FallbackRtxFactor" />
       <Float name="NearScatteringDepth" />
       <Bool name="EnableStretching" byteLength="1" />
       <Break />

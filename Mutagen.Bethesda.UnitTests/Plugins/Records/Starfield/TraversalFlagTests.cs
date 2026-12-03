@@ -55,7 +55,7 @@ public class TraversalFlagTests
             trav.Flags.ShouldBe((TraversalReference.Flag)0); // the fixes chain keeps bit 2 out of Flags (it follows whether Traversal is set)
             trav.Traversal.IsNull.ShouldBeTrue();
             trav.Traversal.IsNull.ShouldBeTrue();
-            trav.Unknown1.ShouldBe(6);
+            trav.Index.ShouldBe(6);
             WritesBack(cell, NoFormID);
         }
     }

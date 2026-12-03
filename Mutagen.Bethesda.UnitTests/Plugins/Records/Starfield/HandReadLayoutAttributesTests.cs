@@ -174,7 +174,7 @@ public class HandReadLayoutAttributesTests
         var floatValue = Offset("ConditionFloat", "ComparisonValue");
         var globalValue = Offset("ConditionGlobal", "ComparisonValue");
         var function = Offset("Condition", "FunctionParse");
-        var unknown2 = Offset("Condition", "Unknown2");
+        var unknown2 = Offset("Condition", "Unused2");
         (floatValue, globalValue, function, unknown2).ShouldBe((4, 4, 8, 10));
         ((string)Field(condition, "Condition", "FunctionParse").Attribute("layoutEncoding")!).ShouldBe("uint16");
 
@@ -198,7 +198,7 @@ public class HandReadLayoutAttributesTests
         {
             c.ShouldBeAssignableTo<IConditionFloatGetter>()!.ComparisonValue.ShouldBe(2.5f);
             ((ushort)c.Data.Function).ShouldBe((ushort)72);
-            c.Unknown2.ShouldBe((ushort)0xBEEF);
+            c.Unused2.ShouldBe((ushort)0xBEEF);
             Write(c).ShouldBe(floatBytes);
         }
         // flag 0x04: the comparison value is a global (own record of the test mod, which has no masters)
@@ -207,7 +207,7 @@ public class HandReadLayoutAttributesTests
         {
             c.ShouldBeAssignableTo<IConditionGlobalGetter>()!.ComparisonValue.FormKey.ShouldBe(new FormKey(TestModKey, 0x805));
             ((ushort)c.Data.Function).ShouldBe((ushort)72);
-            c.Unknown2.ShouldBe((ushort)0xBEEF);
+            c.Unused2.ShouldBe((ushort)0xBEEF);
             Write(c).ShouldBe(globalBytes);
         }
     }

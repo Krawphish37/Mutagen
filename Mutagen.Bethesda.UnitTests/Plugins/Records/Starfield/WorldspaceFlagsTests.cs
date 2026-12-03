@@ -43,7 +43,7 @@ public class WorldspaceFlagsTests
         foreach (var world in Read(CharredWater))
         {
             world.Flags2.ShouldBe(Worldspace.Flag2.PlayerFollowersCannotWarpHere);
-            world.HNAM.ShouldBe((byte)5);
+            ((byte)world.NavmeshToolFlags!.Value).ShouldBe((byte)5);
             WritesBack(world, CharredWater);
         }
     }
@@ -54,7 +54,7 @@ public class WorldspaceFlagsTests
         foreach (var world in Read(Lc030World))
         {
             world.Flags2.ShouldBe(Worldspace.Flag2.PreventMergeCellContent);
-            world.HNAM.ShouldBe((byte)5);
+            ((byte)world.NavmeshToolFlags!.Value).ShouldBe((byte)5);
             WritesBack(world, Lc030World);
         }
     }
@@ -65,7 +65,7 @@ public class WorldspaceFlagsTests
         var world = new Worldspace(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield)
         {
             Flags2 = Worldspace.Flag2.AllowProcGen | Worldspace.Flag2.ShowSpace,
-            HNAM = 5,
+            NavmeshToolFlags = (Worldspace.NavmeshToolFlag)5,
         };
         var written = GameConstants.Starfield.MajorRecord(Write(w => world.WriteToBinary(w)));
         written.FindSubrecord(new RecordType("FNAM")).Content.ToArray().ShouldBe(new byte[] { 0x0A });

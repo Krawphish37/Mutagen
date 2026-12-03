@@ -171,13 +171,13 @@ public class EqualityTests
         {
             Index = 1
         };
-        subObject.DATAs.Add(new byte[] { 1, 2, 3 });
+        subObject.CoverSegments.Add(new Mutagen.Bethesda.Starfield.NavigationMeshObstacleCoverSegment { Start = 1, End = 2, Data = 3 });
         var other = Mutagen.Bethesda.Starfield.NavigationMeshObstacleManagerSubObjectMixIn.DeepCopy(subObject);
 
         subObject.Equals(other)
             .ShouldBeTrue();
 
-        other.DATAs[0] = new byte[] { 1, 2, 4 };
+        other.CoverSegments[0] = new Mutagen.Bethesda.Starfield.NavigationMeshObstacleCoverSegment { Start = 1, End = 2, Data = 4 };
         subObject.Equals(other)
             .ShouldBeFalse();
     }

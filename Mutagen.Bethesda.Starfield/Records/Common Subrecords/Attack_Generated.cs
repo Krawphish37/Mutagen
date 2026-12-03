@@ -65,9 +65,7 @@ namespace Mutagen.Bethesda.Starfield
         IAttackDataGetter? IAttackGetter.AttackData => this.AttackData;
         #endregion
         #region AttackEvent
-        public String? AttackEvent { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IAttackGetter.AttackEvent => this.AttackEvent;
+        public String AttackEvent { get; set; } = string.Empty;
         #endregion
         #region WeaponSlot
         private readonly IFormLinkNullable<IEquipTypeGetter> _WeaponSlot = new FormLinkNullable<IEquipTypeGetter>();
@@ -586,7 +584,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IAttack>
     {
         new AttackData? AttackData { get; set; }
-        new String? AttackEvent { get; set; }
+        new String AttackEvent { get; set; }
         new IFormLinkNullable<IEquipTypeGetter> WeaponSlot { get; set; }
         new IFormLinkNullable<IEquipTypeGetter> RequiredSlot { get; set; }
         new String? Description { get; set; }
@@ -606,7 +604,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => Attack_Registration.Instance;
         IAttackDataGetter? AttackData { get; }
-        String? AttackEvent { get; }
+        String AttackEvent { get; }
         IFormLinkNullableGetter<IEquipTypeGetter> WeaponSlot { get; }
         IFormLinkNullableGetter<IEquipTypeGetter> RequiredSlot { get; }
         String? Description { get; }
@@ -825,13 +823,18 @@ namespace Mutagen.Bethesda.Starfield
         public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
+            var triggers = RecordCollection.Factory(
+                RecordTypes.ATKD,
+                RecordTypes.ATKE);
             var all = RecordCollection.Factory(
                 RecordTypes.ATKD,
                 RecordTypes.ATKE,
                 RecordTypes.ATKW,
                 RecordTypes.ATKS,
                 RecordTypes.ATKT);
-            return new RecordTriggerSpecs(allRecordTypes: all);
+            return new RecordTriggerSpecs(
+                allRecordTypes: all,
+                triggeringRecordTypes: triggers);
         });
         public static readonly Type BinaryWriteTranslation = typeof(AttackBinaryWriteTranslation);
         #region Interface
@@ -874,7 +877,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.AttackData = null;
-            item.AttackEvent = default;
+            item.AttackEvent = string.Empty;
             item.WeaponSlot.Clear();
             item.RequiredSlot.Clear();
             item.Description = default;
@@ -988,10 +991,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 AttackDataItem?.Print(sb, "AttackData");
             }
-            if ((printMask?.AttackEvent ?? true)
-                && item.AttackEvent is {} AttackEventItem)
+            if (printMask?.AttackEvent ?? true)
             {
-                sb.AppendItem(AttackEventItem, "AttackEvent");
+                sb.AppendItem(item.AttackEvent, "AttackEvent");
             }
             if (printMask?.WeaponSlot ?? true)
             {
@@ -1049,10 +1051,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(AttackDataitem);
             }
-            if (item.AttackEvent is {} AttackEventitem)
-            {
-                hash.Add(AttackEventitem);
-            }
+            hash.Add(item.AttackEvent);
             hash.Add(item.WeaponSlot);
             hash.Add(item.RequiredSlot);
             if (item.Description is {} Descriptionitem)
@@ -1264,7 +1263,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.AttackEvent,
                 header: translationParams.ConvertToCustom(RecordTypes.ATKE),
@@ -1346,7 +1345,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATKW:
                 {
-                    if (lastParsed.ShortCircuit((int)Attack_FieldIndex.WeaponSlot, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WeaponSlot");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.WeaponSlot.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1355,7 +1353,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATKS:
                 {
-                    if (lastParsed.ShortCircuit((int)Attack_FieldIndex.RequiredSlot, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RequiredSlot");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.RequiredSlot.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1364,7 +1361,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATKT:
                 {
-                    if (lastParsed.ShortCircuit((int)Attack_FieldIndex.Description, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Description");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Description = StringBinaryTranslation.Instance.Parse(
@@ -1449,7 +1445,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region AttackEvent
         private int? _AttackEventLocation;
-        public String? AttackEvent => _AttackEventLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AttackEventLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        public String AttackEvent => _AttackEventLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AttackEventLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         #endregion
         #region WeaponSlot
         private int? _WeaponSlotLocation;
@@ -1540,19 +1536,16 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATKW:
                 {
-                    if (lastParsed.ShortCircuit((int)Attack_FieldIndex.WeaponSlot, translationParams)) return ParseResult.Stop;
                     _WeaponSlotLocation = (stream.Position - offset);
                     return (int)Attack_FieldIndex.WeaponSlot;
                 }
                 case RecordTypeInts.ATKS:
                 {
-                    if (lastParsed.ShortCircuit((int)Attack_FieldIndex.RequiredSlot, translationParams)) return ParseResult.Stop;
                     _RequiredSlotLocation = (stream.Position - offset);
                     return (int)Attack_FieldIndex.RequiredSlot;
                 }
                 case RecordTypeInts.ATKT:
                 {
-                    if (lastParsed.ShortCircuit((int)Attack_FieldIndex.Description, translationParams)) return ParseResult.Stop;
                     _DescriptionLocation = (stream.Position - offset);
                     return (int)Attack_FieldIndex.Description;
                 }

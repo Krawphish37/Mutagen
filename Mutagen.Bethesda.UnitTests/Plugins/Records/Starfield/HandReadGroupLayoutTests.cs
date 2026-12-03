@@ -60,13 +60,13 @@ public class HandReadGroupLayoutTests
     {
         string[] checkedFields =
         [
-            "Cell.NumTraversalFluffBytes", "Cell.NavigationMeshes", "Cell.Timestamp", "Cell.UnknownGroupData",
-            "Cell.PersistentTimestamp", "Cell.PersistentUnknownGroupData", "Cell.Persistent",
-            "Cell.TemporaryTimestamp", "Cell.TemporaryUnknownGroupData", "Cell.Temporary",
+            "Cell.NumTraversalFluffBytes", "Cell.NavigationMeshes", "Cell.Timestamp", "Cell.UnusedGroupData",
+            "Cell.PersistentTimestamp", "Cell.PersistentUnusedGroupData", "Cell.Persistent",
+            "Cell.TemporaryTimestamp", "Cell.TemporaryUnusedGroupData", "Cell.Temporary",
             "PlacedObject.NumTraversalFluffBytes",
-            "Worldspace.TopCell", "Worldspace.SubCellsTimestamp", "Worldspace.SubCellsUnknown", "Worldspace.SubCells",
-            "Quest.Timestamp", "Quest.Unknown", "Quest.DialogBranches", "Quest.DialogTopics", "Quest.Scenes",
-            "DialogTopic.Timestamp", "DialogTopic.Unknown", "DialogTopic.Responses",
+            "Worldspace.TopCell", "Worldspace.SubCellsTimestamp", "Worldspace.SubCellsUnusedGroupData", "Worldspace.SubCells",
+            "Quest.Timestamp", "Quest.UnusedGroupData", "Quest.DialogBranches", "Quest.DialogTopics", "Quest.Scenes",
+            "DialogTopic.Timestamp", "DialogTopic.UnusedGroupData", "DialogTopic.Responses",
         ];
         AnnotatedFields.Value.Keys.Order().ShouldBe(checkedFields.Order());
     }
@@ -175,7 +175,7 @@ public class HandReadGroupLayoutTests
 
     private static TraversalReference Traversal() => new()
     {
-        Unknown1 = 1,
+        Index = 1,
         From = new P3Float(1, 2, 3),
         To = new P3Float(4, 5, 6),
     };
@@ -192,9 +192,9 @@ public class HandReadGroupLayoutTests
         var cell = new Cell(mod)
         {
             EditorID = "TestCell",
-            Timestamp = 0x11, UnknownGroupData = 0x12,
-            PersistentTimestamp = 0x21, PersistentUnknownGroupData = 0x22,
-            TemporaryTimestamp = 0x31, TemporaryUnknownGroupData = 0x32,
+            Timestamp = 0x11, UnusedGroupData = 0x12,
+            PersistentTimestamp = 0x21, PersistentUnusedGroupData = 0x22,
+            TemporaryTimestamp = 0x31, TemporaryUnusedGroupData = 0x32,
         };
         cell.Persistent.Add(persistent);
         cell.Temporary.Add(temporary);
@@ -204,9 +204,9 @@ public class HandReadGroupLayoutTests
 
         var values = new Dictionary<string, int>
         {
-            ["Cell.Timestamp"] = 0x11, ["Cell.UnknownGroupData"] = 0x12,
-            ["Cell.PersistentTimestamp"] = 0x21, ["Cell.PersistentUnknownGroupData"] = 0x22,
-            ["Cell.TemporaryTimestamp"] = 0x31, ["Cell.TemporaryUnknownGroupData"] = 0x32,
+            ["Cell.Timestamp"] = 0x11, ["Cell.UnusedGroupData"] = 0x12,
+            ["Cell.PersistentTimestamp"] = 0x21, ["Cell.PersistentUnusedGroupData"] = 0x22,
+            ["Cell.TemporaryTimestamp"] = 0x31, ["Cell.TemporaryUnusedGroupData"] = 0x32,
         };
         foreach (var (key, value) in values)
         {
@@ -239,7 +239,7 @@ public class HandReadGroupLayoutTests
             EditorID = "TestWorld",
             TopCell = topCell,
             SubCellsTimestamp = 0x41,
-            SubCellsUnknown = 0x42,
+            SubCellsUnusedGroupData = 0x42,
         };
         world.SubCells.Add(new WorldspaceBlock
         {
@@ -253,7 +253,7 @@ public class HandReadGroupLayoutTests
         using var written = new Written(mod);
 
         CheckHeaderValue(written.Bytes, world.FormKey, "Worldspace.SubCellsTimestamp", 0x41);
-        CheckHeaderValue(written.Bytes, world.FormKey, "Worldspace.SubCellsUnknown", 0x42);
+        CheckHeaderValue(written.Bytes, world.FormKey, "Worldspace.SubCellsUnusedGroupData", 0x42);
         var children = Find(written.Bytes, Attr("Worldspace.TopCell", "layoutGroup")!, world.FormKey);
         children.Records.ShouldBe([topCell.FormKey.ID]);
         var block = Find(written.Bytes, Attr("Worldspace.SubCells", "layoutGroup")!, world.FormKey);
@@ -263,7 +263,7 @@ public class HandReadGroupLayoutTests
         foreach (var read in written.Both<IWorldspaceGetter>(world.FormKey))
         {
             read.SubCellsTimestamp.ShouldBe(0x41);
-            read.SubCellsUnknown.ShouldBe(0x42);
+            read.SubCellsUnusedGroupData.ShouldBe(0x42);
             read.TopCell!.FormKey.ShouldBe(topCell.FormKey);
             read.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items).Select(c => c.FormKey)
                 .ShouldBe([exterior.FormKey]);
@@ -275,11 +275,11 @@ public class HandReadGroupLayoutTests
     {
         var mod = NewMod();
         var response = new DialogResponses(mod) { EditorID = "Response" };
-        var topic = new DialogTopic(mod) { EditorID = "Topic", Timestamp = 0x61, Unknown = 0x62 };
+        var topic = new DialogTopic(mod) { EditorID = "Topic", Timestamp = 0x61, UnusedGroupData = 0x62 };
         topic.Responses.Add(response);
         var branch = new DialogBranch(mod) { EditorID = "Branch" };
         var scene = new Scene(mod) { EditorID = "Scene" };
-        var quest = new Quest(mod) { EditorID = "TestQuest", Timestamp = 0x51, Unknown = 0x52 };
+        var quest = new Quest(mod) { EditorID = "TestQuest", Timestamp = 0x51, UnusedGroupData = 0x52 };
         quest.DialogTopics.Add(topic);
         quest.DialogBranches.Add(branch);
         quest.Scenes.Add(scene);
@@ -287,9 +287,9 @@ public class HandReadGroupLayoutTests
         using var written = new Written(mod);
 
         CheckHeaderValue(written.Bytes, quest.FormKey, "Quest.Timestamp", 0x51);
-        CheckHeaderValue(written.Bytes, quest.FormKey, "Quest.Unknown", 0x52);
+        CheckHeaderValue(written.Bytes, quest.FormKey, "Quest.UnusedGroupData", 0x52);
         CheckHeaderValue(written.Bytes, topic.FormKey, "DialogTopic.Timestamp", 0x61);
-        CheckHeaderValue(written.Bytes, topic.FormKey, "DialogTopic.Unknown", 0x62);
+        CheckHeaderValue(written.Bytes, topic.FormKey, "DialogTopic.UnusedGroupData", 0x62);
         foreach (var (key, child) in new (string, IMajorRecordGetter)[]
                  {
                      ("Quest.DialogBranches", branch), ("Quest.DialogTopics", topic), ("Quest.Scenes", scene),
@@ -305,13 +305,13 @@ public class HandReadGroupLayoutTests
         foreach (var read in written.Both<IQuestGetter>(quest.FormKey))
         {
             read.Timestamp.ShouldBe(0x51);
-            read.Unknown.ShouldBe(0x52);
+            read.UnusedGroupData.ShouldBe(0x52);
             read.DialogBranches.Select(r => r.FormKey).ShouldBe([branch.FormKey]);
             read.Scenes.Select(r => r.FormKey).ShouldBe([scene.FormKey]);
             var readTopic = read.DialogTopics.Single();
             readTopic.FormKey.ShouldBe(topic.FormKey);
             readTopic.Timestamp.ShouldBe(0x61);
-            readTopic.Unknown.ShouldBe(0x62);
+            readTopic.UnusedGroupData.ShouldBe(0x62);
             readTopic.Responses.Select(r => r.FormKey).ShouldBe([response.FormKey]);
         }
     }

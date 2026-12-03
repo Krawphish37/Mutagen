@@ -137,8 +137,8 @@ namespace Mutagen.Bethesda.Starfield
         #region ColorBlue
         public Single ColorBlue { get; set; } = default(Single);
         #endregion
-        #region Unknown17
-        public Single Unknown17 { get; set; } = default(Single);
+        #region FallbackRtxFactor
+        public Single FallbackRtxFactor { get; set; } = default(Single);
         #endregion
         #region NearScatteringDepth
         public Single NearScatteringDepth { get; set; } = default(Single);
@@ -207,7 +207,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ColorRed = initialValue;
                 this.ColorGreen = initialValue;
                 this.ColorBlue = initialValue;
-                this.Unknown17 = initialValue;
+                this.FallbackRtxFactor = initialValue;
                 this.NearScatteringDepth = initialValue;
                 this.EnableStretching = initialValue;
                 this.IndirectBlendDistance = initialValue;
@@ -233,7 +233,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ColorRed,
                 TItem ColorGreen,
                 TItem ColorBlue,
-                TItem Unknown17,
+                TItem FallbackRtxFactor,
                 TItem NearScatteringDepth,
                 TItem EnableStretching,
                 TItem IndirectBlendDistance)
@@ -257,7 +257,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ColorRed = ColorRed;
                 this.ColorGreen = ColorGreen;
                 this.ColorBlue = ColorBlue;
-                this.Unknown17 = Unknown17;
+                this.FallbackRtxFactor = FallbackRtxFactor;
                 this.NearScatteringDepth = NearScatteringDepth;
                 this.EnableStretching = EnableStretching;
                 this.IndirectBlendDistance = IndirectBlendDistance;
@@ -291,7 +291,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ColorRed;
             public TItem ColorGreen;
             public TItem ColorBlue;
-            public TItem Unknown17;
+            public TItem FallbackRtxFactor;
             public TItem NearScatteringDepth;
             public TItem EnableStretching;
             public TItem IndirectBlendDistance;
@@ -326,7 +326,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ColorRed, rhs.ColorRed)) return false;
                 if (!object.Equals(this.ColorGreen, rhs.ColorGreen)) return false;
                 if (!object.Equals(this.ColorBlue, rhs.ColorBlue)) return false;
-                if (!object.Equals(this.Unknown17, rhs.Unknown17)) return false;
+                if (!object.Equals(this.FallbackRtxFactor, rhs.FallbackRtxFactor)) return false;
                 if (!object.Equals(this.NearScatteringDepth, rhs.NearScatteringDepth)) return false;
                 if (!object.Equals(this.EnableStretching, rhs.EnableStretching)) return false;
                 if (!object.Equals(this.IndirectBlendDistance, rhs.IndirectBlendDistance)) return false;
@@ -354,7 +354,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ColorRed);
                 hash.Add(this.ColorGreen);
                 hash.Add(this.ColorBlue);
-                hash.Add(this.Unknown17);
+                hash.Add(this.FallbackRtxFactor);
                 hash.Add(this.NearScatteringDepth);
                 hash.Add(this.EnableStretching);
                 hash.Add(this.IndirectBlendDistance);
@@ -385,7 +385,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ColorRed)) return false;
                 if (!eval(this.ColorGreen)) return false;
                 if (!eval(this.ColorBlue)) return false;
-                if (!eval(this.Unknown17)) return false;
+                if (!eval(this.FallbackRtxFactor)) return false;
                 if (!eval(this.NearScatteringDepth)) return false;
                 if (!eval(this.EnableStretching)) return false;
                 if (!eval(this.IndirectBlendDistance)) return false;
@@ -415,7 +415,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ColorRed)) return true;
                 if (eval(this.ColorGreen)) return true;
                 if (eval(this.ColorBlue)) return true;
-                if (eval(this.Unknown17)) return true;
+                if (eval(this.FallbackRtxFactor)) return true;
                 if (eval(this.NearScatteringDepth)) return true;
                 if (eval(this.EnableStretching)) return true;
                 if (eval(this.IndirectBlendDistance)) return true;
@@ -452,7 +452,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ColorRed = eval(this.ColorRed);
                 obj.ColorGreen = eval(this.ColorGreen);
                 obj.ColorBlue = eval(this.ColorBlue);
-                obj.Unknown17 = eval(this.Unknown17);
+                obj.FallbackRtxFactor = eval(this.FallbackRtxFactor);
                 obj.NearScatteringDepth = eval(this.NearScatteringDepth);
                 obj.EnableStretching = eval(this.EnableStretching);
                 obj.IndirectBlendDistance = eval(this.IndirectBlendDistance);
@@ -550,9 +550,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ColorBlue, "ColorBlue");
                     }
-                    if (printMask?.Unknown17 ?? true)
+                    if (printMask?.FallbackRtxFactor ?? true)
                     {
-                        sb.AppendItem(Unknown17, "Unknown17");
+                        sb.AppendItem(FallbackRtxFactor, "FallbackRtxFactor");
                     }
                     if (printMask?.NearScatteringDepth ?? true)
                     {
@@ -609,7 +609,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ColorRed;
             public Exception? ColorGreen;
             public Exception? ColorBlue;
-            public Exception? Unknown17;
+            public Exception? FallbackRtxFactor;
             public Exception? NearScatteringDepth;
             public Exception? EnableStretching;
             public Exception? IndirectBlendDistance;
@@ -659,8 +659,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ColorGreen;
                     case PlacedObjectVolumeData_FieldIndex.ColorBlue:
                         return ColorBlue;
-                    case PlacedObjectVolumeData_FieldIndex.Unknown17:
-                        return Unknown17;
+                    case PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor:
+                        return FallbackRtxFactor;
                     case PlacedObjectVolumeData_FieldIndex.NearScatteringDepth:
                         return NearScatteringDepth;
                     case PlacedObjectVolumeData_FieldIndex.EnableStretching:
@@ -734,8 +734,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectVolumeData_FieldIndex.ColorBlue:
                         this.ColorBlue = ex;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Unknown17:
-                        this.Unknown17 = ex;
+                    case PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor:
+                        this.FallbackRtxFactor = ex;
                         break;
                     case PlacedObjectVolumeData_FieldIndex.NearScatteringDepth:
                         this.NearScatteringDepth = ex;
@@ -813,8 +813,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectVolumeData_FieldIndex.ColorBlue:
                         this.ColorBlue = (Exception?)obj;
                         break;
-                    case PlacedObjectVolumeData_FieldIndex.Unknown17:
-                        this.Unknown17 = (Exception?)obj;
+                    case PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor:
+                        this.FallbackRtxFactor = (Exception?)obj;
                         break;
                     case PlacedObjectVolumeData_FieldIndex.NearScatteringDepth:
                         this.NearScatteringDepth = (Exception?)obj;
@@ -852,7 +852,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ColorRed != null) return true;
                 if (ColorGreen != null) return true;
                 if (ColorBlue != null) return true;
-                if (Unknown17 != null) return true;
+                if (FallbackRtxFactor != null) return true;
                 if (NearScatteringDepth != null) return true;
                 if (EnableStretching != null) return true;
                 if (IndirectBlendDistance != null) return true;
@@ -939,7 +939,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ColorBlue, "ColorBlue");
                 }
                 {
-                    sb.AppendItem(Unknown17, "Unknown17");
+                    sb.AppendItem(FallbackRtxFactor, "FallbackRtxFactor");
                 }
                 {
                     sb.AppendItem(NearScatteringDepth, "NearScatteringDepth");
@@ -977,7 +977,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ColorRed = this.ColorRed.Combine(rhs.ColorRed);
                 ret.ColorGreen = this.ColorGreen.Combine(rhs.ColorGreen);
                 ret.ColorBlue = this.ColorBlue.Combine(rhs.ColorBlue);
-                ret.Unknown17 = this.Unknown17.Combine(rhs.Unknown17);
+                ret.FallbackRtxFactor = this.FallbackRtxFactor.Combine(rhs.FallbackRtxFactor);
                 ret.NearScatteringDepth = this.NearScatteringDepth.Combine(rhs.NearScatteringDepth);
                 ret.EnableStretching = this.EnableStretching.Combine(rhs.EnableStretching);
                 ret.IndirectBlendDistance = this.IndirectBlendDistance.Combine(rhs.IndirectBlendDistance);
@@ -1023,7 +1023,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ColorRed;
             public bool ColorGreen;
             public bool ColorBlue;
-            public bool Unknown17;
+            public bool FallbackRtxFactor;
             public bool NearScatteringDepth;
             public bool EnableStretching;
             public bool IndirectBlendDistance;
@@ -1055,7 +1055,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ColorRed = defaultOn;
                 this.ColorGreen = defaultOn;
                 this.ColorBlue = defaultOn;
-                this.Unknown17 = defaultOn;
+                this.FallbackRtxFactor = defaultOn;
                 this.NearScatteringDepth = defaultOn;
                 this.EnableStretching = defaultOn;
                 this.IndirectBlendDistance = defaultOn;
@@ -1093,7 +1093,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ColorRed, null));
                 ret.Add((ColorGreen, null));
                 ret.Add((ColorBlue, null));
-                ret.Add((Unknown17, null));
+                ret.Add((FallbackRtxFactor, null));
                 ret.Add((NearScatteringDepth, null));
                 ret.Add((EnableStretching, null));
                 ret.Add((IndirectBlendDistance, null));
@@ -1199,7 +1199,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single ColorRed { get; set; }
         new Single ColorGreen { get; set; }
         new Single ColorBlue { get; set; }
-        new Single Unknown17 { get; set; }
+        new Single FallbackRtxFactor { get; set; }
         new Single NearScatteringDepth { get; set; }
         new Boolean EnableStretching { get; set; }
         new Single IndirectBlendDistance { get; set; }
@@ -1237,7 +1237,7 @@ namespace Mutagen.Bethesda.Starfield
         Single ColorRed { get; }
         Single ColorGreen { get; }
         Single ColorBlue { get; }
-        Single Unknown17 { get; }
+        Single FallbackRtxFactor { get; }
         Single NearScatteringDepth { get; }
         Boolean EnableStretching { get; }
         Single IndirectBlendDistance { get; }
@@ -1429,7 +1429,7 @@ namespace Mutagen.Bethesda.Starfield
         ColorRed = 16,
         ColorGreen = 17,
         ColorBlue = 18,
-        Unknown17 = 19,
+        FallbackRtxFactor = 19,
         NearScatteringDepth = 20,
         EnableStretching = 21,
         IndirectBlendDistance = 22,
@@ -1537,7 +1537,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ColorRed = default(Single);
             item.ColorGreen = default(Single);
             item.ColorBlue = default(Single);
-            item.Unknown17 = default(Single);
+            item.FallbackRtxFactor = default(Single);
             item.NearScatteringDepth = default(Single);
             item.EnableStretching = default(Boolean);
             item.IndirectBlendDistance = default(Single);
@@ -1617,7 +1617,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.ColorRed = item.ColorRed.EqualsWithin(rhs.ColorRed);
             ret.ColorGreen = item.ColorGreen.EqualsWithin(rhs.ColorGreen);
             ret.ColorBlue = item.ColorBlue.EqualsWithin(rhs.ColorBlue);
-            ret.Unknown17 = item.Unknown17.EqualsWithin(rhs.Unknown17);
+            ret.FallbackRtxFactor = item.FallbackRtxFactor.EqualsWithin(rhs.FallbackRtxFactor);
             ret.NearScatteringDepth = item.NearScatteringDepth.EqualsWithin(rhs.NearScatteringDepth);
             ret.EnableStretching = item.EnableStretching == rhs.EnableStretching;
             ret.IndirectBlendDistance = item.IndirectBlendDistance.EqualsWithin(rhs.IndirectBlendDistance);
@@ -1741,9 +1741,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ColorBlue, "ColorBlue");
             }
-            if (printMask?.Unknown17 ?? true)
+            if (printMask?.FallbackRtxFactor ?? true)
             {
-                sb.AppendItem(item.Unknown17, "Unknown17");
+                sb.AppendItem(item.FallbackRtxFactor, "FallbackRtxFactor");
             }
             if (printMask?.NearScatteringDepth ?? true)
             {
@@ -1842,9 +1842,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ColorBlue.EqualsWithin(rhs.ColorBlue)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown17) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor) ?? true))
             {
-                if (!lhs.Unknown17.EqualsWithin(rhs.Unknown17)) return false;
+                if (!lhs.FallbackRtxFactor.EqualsWithin(rhs.FallbackRtxFactor)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.NearScatteringDepth) ?? true))
             {
@@ -1883,7 +1883,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ColorRed);
             hash.Add(item.ColorGreen);
             hash.Add(item.ColorBlue);
-            hash.Add(item.Unknown17);
+            hash.Add(item.FallbackRtxFactor);
             hash.Add(item.NearScatteringDepth);
             hash.Add(item.EnableStretching);
             hash.Add(item.IndirectBlendDistance);
@@ -1999,9 +1999,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ColorBlue = rhs.ColorBlue;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.Unknown17) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.FallbackRtxFactor) ?? true))
             {
-                item.Unknown17 = rhs.Unknown17;
+                item.FallbackRtxFactor = rhs.FallbackRtxFactor;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectVolumeData_FieldIndex.NearScatteringDepth) ?? true))
             {
@@ -2177,7 +2177,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ColorBlue);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown17);
+                item: item.FallbackRtxFactor);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.NearScatteringDepth);
@@ -2284,8 +2284,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorBlue");
             item.ColorBlue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown17");
-            item.Unknown17 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FallbackRtxFactor");
+            item.FallbackRtxFactor = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NearScatteringDepth");
             item.NearScatteringDepth = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -2386,7 +2386,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single ColorRed => _structData.Slice(0x3C, 0x4).Float();
         public Single ColorGreen => _structData.Slice(0x40, 0x4).Float();
         public Single ColorBlue => _structData.Slice(0x44, 0x4).Float();
-        public Single Unknown17 => _structData.Slice(0x48, 0x4).Float();
+        public Single FallbackRtxFactor => _structData.Slice(0x48, 0x4).Float();
         public Single NearScatteringDepth => _structData.Slice(0x4C, 0x4).Float();
         public Boolean EnableStretching => _structData.Slice(0x50, 0x1)[0] >= 1;
         public Single IndirectBlendDistance => _structData.Length <= 0x51 ? default(Single) : _structData.Slice(0x51, 0x4).Float();

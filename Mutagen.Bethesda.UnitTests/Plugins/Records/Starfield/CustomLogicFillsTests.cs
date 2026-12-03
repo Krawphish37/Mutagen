@@ -115,7 +115,7 @@ public class CustomLogicFillsTests
     public void EveryStep_SaysWhatItFills()
     {
         var steps = Steps();
-        steps.Count.ShouldBe(40);
+        steps.Count.ShouldBe(41);
         foreach (var step in steps)
         {
             step.Fills.ShouldNotBeNull($"{step} has no fills attribute");
@@ -337,7 +337,7 @@ public class CustomLogicFillsTests
     public void EveryCustomFieldAndCustomBinaryEnd_SaysWhatItFills()
     {
         var all = CustomFields().Concat(CustomBinaryEnds()).ToList();
-        all.Count.ShouldBe(69); // 69 with Activity.Configuration (ATAV and its Stream links)
+        all.Count.ShouldBe(71); // 71 with NavmeshGeometry.GridArrays and LeveledBaseForm.ChanceNone
         foreach (var f in all)
         {
             f.Fills.ShouldNotBeNull($"{f} has no fills attribute");

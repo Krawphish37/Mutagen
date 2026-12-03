@@ -78,7 +78,7 @@ public class SnapTemplateFieldNameTests
             stmp.Nodes[0].NodeID.ShouldBe(0x1Du);
             stmp.Nodes[0].DisplayCaseSlot.ShouldBe(8u);
             stmp.Nodes.Select(n => n.DisplayCaseSlot).Max().ShouldBe(11u);
-            stmp.Nodes.ShouldAllBe(n => n.Unknown == 0);
+            stmp.Nodes.ShouldAllBe(n => n.Unused == 0);
             WritesBack(w => stmp.WriteToBinary(w), WeaponRack);
         }
     }

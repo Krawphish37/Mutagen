@@ -32,8 +32,8 @@ public class PlanetHashTests
             Subrecord("HNAM", Hnam));
         foreach (var planet in ReadBoth<IPlanetGetter>(bytes, f => Planet.CreateFromBinary(f), (s, p) => PlanetBinaryOverlay.PlanetFactory(s, p)))
         {
-            var item = planet.Components.OfType<IPlanetModelComponentGetter>().Single().XMPM!.UnknownSubItems.Single();
-            item.ResourceID.ShouldBe("planet_mesh:0");
+            var item = planet.Components.OfType<IPlanetModelComponentGetter>().Single().XMPM!.MaterialPermutations.Single().Materials.Single();
+            item.MeshPart.ShouldBe("planet_mesh:0");
             item.FileHash.ShouldBe(0x8449235Bu);
             item.Extension.ShouldBe("mat");
             item.FolderHash.ShouldBe(0x23EC5A18u);

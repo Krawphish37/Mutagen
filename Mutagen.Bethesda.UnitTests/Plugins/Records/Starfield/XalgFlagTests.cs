@@ -58,6 +58,6 @@ public class XalgFlagTests
     // A bit no list names (63) is kept and written back
     [Fact]
     public void UnnamedBit_RoundTrips()
-        => Check<IStaticGetter>("STAT", "0400000000000080", XalgFlag.Unknown2 | (XalgFlag)0x8000_0000_0000_0000,
+        => Check<IStaticGetter>("STAT", "0400000000000080", XalgFlag.NoFadeIn | (XalgFlag)0x8000_0000_0000_0000,
             f => Static.CreateFromBinary(f), (s, p) => StaticBinaryOverlay.StaticFactory(s, p), x => x.XalgFlags);
 }

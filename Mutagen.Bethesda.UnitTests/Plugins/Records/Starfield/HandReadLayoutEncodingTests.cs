@@ -83,12 +83,12 @@ public class HandReadLayoutEncodingTests
         "PlacedNpc.Position", "PlacedNpc.Rotation", "PlacedNpc.HasPlacementData",
         "PlacedPrimitive.Bounds", "Worldspace.ObjectBoundsMin", "Worldspace.ObjectBoundsMax",
         "RegionData.Flags", "RegionData.Priority", "GameSettingBool.Data",
-        "LeveledItem.ChanceNone", "LeveledNpc.ChanceNone", "LeveledPackIn.ChanceNone", "LeveledSpaceCell.ChanceNone",
+        "LeveledBaseForm.ChanceNone", "LeveledItem.ChanceNone", "LeveledNpc.ChanceNone", "LeveledPackIn.ChanceNone", "LeveledSpaceCell.ChanceNone",
         "FindMatchingRefNearAlias.AliasID", "Subgraph.Role", "Subgraph.Perspective",
         "Package.PackageTemplate", "Package.DataInputVersion", "ColorRecord.Flags",
         "Npc.Flags", "Npc.Level", "PcLevelMult.LevelMult",
         "TraversalReference.Flags", "TraversalReference.Traversal",
-        "TraversalReference.Unknown2", "TraversalReference.Unknown3", "TraversalReference.Unknown4", "TraversalReference.Unknown5",
+        "TraversalReference.StartHeading", "TraversalReference.EndHeading", "TraversalReference.StartSpaceRadius", "TraversalReference.EndSpaceRadius",
         "NavmeshPathingCell.ParentCell", "NavmeshPathingCell.Grid",
         "PerkEntryPointModifyValue.Modification", "PerkEntryPointModifyValues.Modification",
         "PerkEntryPointModifyActorValue.Modification",
@@ -578,8 +578,8 @@ public class HandReadLayoutEncodingTests
         Attr("TraversalReference.Flags", "layoutDroppedBits").ShouldBe("2");
         Offset("TraversalReference.Traversal").ShouldBe(44);
         Attr("TraversalReference.Traversal", "layoutPresentWhen").ShouldBe("field:Flags:bit=2:clear");
-        Attr("TraversalReference.Unknown2", "layoutOffset").ShouldBe("after:Traversal"); // C221: the 8 bytes are 4 halves
-        Attr("TraversalReference.Unknown5", "layoutOffset").ShouldBe("after:Unknown4");
+        Attr("TraversalReference.StartHeading", "layoutOffset").ShouldBe("after:Traversal"); // C221: the 8 bytes are 4 halves
+        Attr("TraversalReference.EndSpaceRadius", "layoutOffset").ShouldBe("after:StartSpaceRadius");
 
         var target = new FormKey(TestModKey, 0x900);
         byte[] unknown = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -587,12 +587,12 @@ public class HandReadLayoutEncodingTests
         {
             var item = new TraversalReference
             {
-                Unknown1 = 1,
-                Flags = TraversalReference.Flag.Unknown0,
-                Unknown2 = BitConverter.UInt16BitsToHalf(0x0201),
-                Unknown3 = BitConverter.UInt16BitsToHalf(0x0403),
-                Unknown4 = BitConverter.UInt16BitsToHalf(0x0605),
-                Unknown5 = BitConverter.UInt16BitsToHalf(0x0807),
+                Index = 1,
+                Flags = TraversalReference.Flag.ActivatorMustBeOpened,
+                StartHeading = BitConverter.UInt16BitsToHalf(0x0201),
+                EndHeading = BitConverter.UInt16BitsToHalf(0x0403),
+                StartSpaceRadius = BitConverter.UInt16BitsToHalf(0x0605),
+                EndSpaceRadius = BitConverter.UInt16BitsToHalf(0x0807),
             };
             if (hasTraversal) item.Traversal.SetTo(target);
             else item.Traversal.SetToNull();
@@ -602,9 +602,9 @@ public class HandReadLayoutEncodingTests
             if (hasTraversal) U32(bytes, 44).ShouldBe(target.ID);
             bytes.AsSpan(hasTraversal ? 48 : 44, 8).ToArray().ShouldBe(unknown);
             var read = TraversalReference.CreateFromBinary(Frame(bytes));
-            read.Flags.ShouldBe(TraversalReference.Flag.Unknown0);
+            read.Flags.ShouldBe(TraversalReference.Flag.ActivatorMustBeOpened);
             read.Traversal.FormKeyNullable.ShouldBe(hasTraversal ? target : null);
-            new[] { read.Unknown2, read.Unknown3, read.Unknown4, read.Unknown5 }.Select(BitConverter.HalfToUInt16Bits)
+            new[] { read.StartHeading, read.EndHeading, read.StartSpaceRadius, read.EndSpaceRadius }.Select(BitConverter.HalfToUInt16Bits)
                 .ShouldBe(new ushort[] { 0x0201, 0x0403, 0x0605, 0x0807 });
         }
     }

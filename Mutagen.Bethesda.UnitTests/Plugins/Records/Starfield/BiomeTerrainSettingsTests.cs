@@ -49,10 +49,10 @@ public class BiomeTerrainSettingsTests
             dv.TextureOffsetV.ShouldBe(0.1f);
             dv.TextureScaleU.ShouldBe(0.003125f, 1e-9);
             dv.TextureScaleV.ShouldBe(0.003125f, 1e-9);
-            dv.Unknown1.ShouldBe(0f);
-            dv.Unknown2.ShouldBe(1f);
-            dv.Unknown3.ShouldBe(0f);
-            dv.Unknown4.ShouldBe(1f);
+            dv.Unused1.ShouldBe(0f);
+            dv.Unused2.ShouldBe(1f);
+            dv.Unused3.ShouldBe(0f);
+            dv.Unused4.ShouldBe(1f);
             dv.NormalStrength.ShouldBe(0.6f);
             dv.SlopeStart.ShouldBe(0.1f);
             dv.SlopeRange.ShouldBe(0.25f);

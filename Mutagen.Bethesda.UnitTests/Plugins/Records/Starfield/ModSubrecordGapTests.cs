@@ -194,9 +194,9 @@ public class ModSubrecordGapTests
                      (s, p) => PlacedNpcBinaryOverlay.PlacedNpcFactory(s, p)))
         {
             achr.GroupedPackIn.ShouldNotBeNull();
-            achr.GroupedPackIn.GNAM.FormKey.ShouldBe(Fk(0x802));
-            achr.GroupedPackIn.HNAM.FormKey.ShouldBe(Fk(0x803));
-            achr.GroupedPackIn.JNAM.FormKey.ShouldBe(Fk(0x802));
+            achr.GroupedPackIn.TopLevelPackIn.FormKey.ShouldBe(Fk(0x802));
+            achr.GroupedPackIn.GroupMarkerReference.FormKey.ShouldBe(Fk(0x803));
+            achr.GroupedPackIn.PackIn.FormKey.ShouldBe(Fk(0x802));
             achr.BlueprintPartOrigin.ShouldBe(0x13u);
             achr.Layer.FormKey.ShouldBe(Fk(0x804));
             achr.LayeredMaterialSwaps.ShouldNotBeNull();

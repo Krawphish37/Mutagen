@@ -19,7 +19,7 @@ public class TraversalShortTailTests
 
     private static TraversalReference Entry(float x) => new()
     {
-        Unknown1 = 1,
+        Index = 1,
         From = new P3Float(x, 2, 3),
         To = new P3Float(4, 5, 6),
     };

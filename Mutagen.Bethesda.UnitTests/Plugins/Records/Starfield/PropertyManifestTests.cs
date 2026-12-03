@@ -129,11 +129,11 @@ public partial class PropertyManifestTests
     {
         var condition = Manifest().Elements("Object").Single(o => (string)o.Attribute("name")! == "Condition");
         var step = condition.Elements("Step").Single(s => (string)s.Attribute("name")! == "FunctionParse");
-        ((string?)step.Attribute("fills")).ShouldBe("ComparisonValue,Unknown2,Data");
+        ((string?)step.Attribute("fills")).ShouldBe("ComparisonValue,Unused2,Data");
         var flags = condition.Elements("Property").Single(p => (string)p.Attribute("name")! == "Flags");
         ((string?)flags.Attribute("binary")).ShouldBe("Custom");
         ((string?)flags.Attribute("fills")).ShouldBe("Flags,CompareOperator");
-        var unknown2 = condition.Elements("Property").Single(p => (string)p.Attribute("name")! == "Unknown2");
+        var unknown2 = condition.Elements("Property").Single(p => (string)p.Attribute("name")! == "Unused2");
         ((string?)unknown2.Attribute("filledBy")).ShouldBe("FunctionParse");
     }
 

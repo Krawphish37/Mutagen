@@ -8921,9 +8921,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATKD:
                 case RecordTypeInts.ATKE:
-                case RecordTypeInts.ATKW:
-                case RecordTypeInts.ATKS:
-                case RecordTypeInts.ATKT:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Attacks");
                     item.Attacks.SetTo(
@@ -9990,9 +9987,6 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ATKD:
                 case RecordTypeInts.ATKE:
-                case RecordTypeInts.ATKW:
-                case RecordTypeInts.ATKS:
-                case RecordTypeInts.ATKT:
                 {
                     this.Attacks = this.ParseRepeatedTypelessSubrecord<IAttackGetter>(
                         stream: stream,

@@ -105,8 +105,8 @@ public class PersDat2LengthTests
             for (int j = 0; j < items.Count; j++)
             {
                 items[j].Record.FormKey.ShouldBe(new FormKey(TestModKey, 0x800u + (uint)j));
-                items[j].Unknown1.ShouldBe((uint)j);
-                items[j].Unknown2.ShouldBe(expected[i].Base + (uint)j);
+                ((uint)items[j].PersistentId).ShouldBe((uint)j);
+                ((uint)(items[j].PersistentId >> 32)).ShouldBe(expected[i].Base + (uint)j);
             }
         }
     }

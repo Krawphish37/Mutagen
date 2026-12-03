@@ -133,8 +133,8 @@ public class VolumesComponentTests
         {
             var item = Items(placed).ShouldHaveSingleItem();
             item.Ender.ShouldBeAssignableTo<IVolumesUnknownEnderEmptyPaddedGetter>()!
-                .Unknown1.ShouldBe(BitConverter.SingleToUInt32Bits(2.5f));
-            item.Unknown3.ShouldBe(1f);
+                .Unused.ShouldBe(BitConverter.SingleToUInt32Bits(2.5f));
+            item.ScaleZ.ShouldBe(1f);
             VlmsContent(Write(placed)).ShouldBe(vlms);
         }
     }
@@ -150,9 +150,9 @@ public class VolumesComponentTests
             var items = Items(placed);
             items.Count.ShouldBe(2);
             items[0].Ender.ShouldBeAssignableTo<IVolumesUnknownEnderEmptyPaddedGetter>()!
-                .Unknown1.ShouldBe(0u);
+                .Unused.ShouldBe(0u);
             items[1].Ender.ShouldBeAssignableTo<IVolumesUnknownEnderSingleGetter>()!
-                .Unknown1.ShouldBe(2.5f);
+                .Radius.ShouldBe(2.5f);
             VlmsContent(Write(placed)).ShouldBe(vlms);
         }
     }
@@ -184,7 +184,7 @@ public class VolumesComponentTests
             items.Count.ShouldBe(2);
             items[0].Ender.ShouldBeAssignableTo<IVolumesUnknownEnderEmptyGetter>();
             items[1].Ender.ShouldBeAssignableTo<IVolumesUnknownEnderSingleGetter>()!
-                .Unknown1.ShouldBe(2.5f);
+                .Radius.ShouldBe(2.5f);
             VlmsContent(Write(placed)).ShouldBe(vlms);
         }
     }

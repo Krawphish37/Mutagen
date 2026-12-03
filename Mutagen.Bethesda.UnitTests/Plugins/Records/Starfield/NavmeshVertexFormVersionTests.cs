@@ -17,7 +17,7 @@ namespace Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield;
 
 public class NavmeshVertexFormVersionTests
 {
-    private const ushort VertexUnknownFormVersion = 493;
+    private const ushort VertexUnknownFormVersion = 485;
     private const ushort FormVersionBeforeVertexUnknown = VertexUnknownFormVersion - 1;
 
     private static byte[] Navmesh(ModKey modKey, ushort formVersion, IReadOnlyCollection<P3Float> points, int? unknown)
@@ -75,7 +75,7 @@ public class NavmeshVertexFormVersionTests
     {
         var vertices = navmesh.NavmeshGeometry.ShouldNotBeNull().Vertices;
         vertices.Select(x => x.Point).ShouldBe(points);
-        vertices.ShouldAllBe(x => x.Unknown == unknown);
+        vertices.ShouldAllBe(x => x.IsOnEdge == (unknown != 0));
     }
 
     private static INavigationMeshGetter DeepParse(byte[] navmesh, ModKey modKey) =>
@@ -96,7 +96,7 @@ public class NavmeshVertexFormVersionTests
         geometry.Vertices.SetTo(points.Select(point => new NavmeshVertex
         {
             Point = point,
-            Unknown = unknown,
+            IsOnEdge = unknown != 0,
         }));
         var cell = new Cell(mod);
         cell.NavigationMeshes.Add(new NavigationMesh(mod)

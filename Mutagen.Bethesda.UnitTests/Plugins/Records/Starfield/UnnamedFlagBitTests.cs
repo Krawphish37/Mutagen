@@ -25,26 +25,26 @@ public class UnnamedFlagBitTests
 
     public static IEnumerable<object[]> NewMembers() => new (Type Enum, string Name, ulong Value)[]
     {
-        (typeof(ActorValueInformation.Flag), "Unknown6", 0x40),
-        (typeof(ActorValueInformation.Flag), "Unknown13", 0x2000),
-        (typeof(ActorValueInformation.Flag), "Unknown16", 0x1_0000),
-        (typeof(ActorValueInformation.Flag), "Unknown25", 0x200_0000),
-        (typeof(ActorValueInformation.Flag), "Unknown28", 0x1000_0000),
+        (typeof(ActorValueInformation.Flag), "Unused6", 0x40),
+        (typeof(ActorValueInformation.Flag), "Unused13", 0x2000),
+        (typeof(ActorValueInformation.Flag), "Unused16", 0x1_0000),
+        (typeof(ActorValueInformation.Flag), "Unused25", 0x200_0000),
+        (typeof(ActorValueInformation.Flag), "Unused28", 0x1000_0000),
         (typeof(Book.Flag), "AddPerk", 0x10),
         (typeof(Book.Flag), "Unknown5", 0x20),
         (typeof(CameraPath.Flags), "Unknown3", 0x8),
         (typeof(CameraShot.Flag), "Unknown10", 0x400),
-        (typeof(Cell.Flag), "Unknown14", 0x4000),
-        (typeof(Cell.Flag), "Unknown15", 0x8000),
+        (typeof(Cell.Flag), "ShowSpace", 0x4000),
+        (typeof(Cell.Flag), "ShipInterior", 0x8000),
         (typeof(ConstructibleObject.Flag), "Unknown1", 0x2),
         (typeof(Container.Flag), "Unknown3", 0x8),
-        (typeof(DialogResponses.Flag), "Unknown9", 0x200),
-        (typeof(DialogTopic.TopicFlag), "Unknown1", 0x2),
-        (typeof(DialogTopic.TopicFlag), "Unknown2", 0x4),
+        (typeof(DialogResponses.Flag), "ForceSubtitle", 0x200),
+        (typeof(DialogTopic.TopicFlag), "NeverHighlight", 0x2),
+        (typeof(DialogTopic.TopicFlag), "TreatAsDialogue", 0x4),
         (typeof(EffectShader.Flag), "Unknown3", 0x8),
         (typeof(Faction.FactionFlag), "ReportCrimesByMembersAgainstMembers", 0x4_0000),
         (typeof(IdleAnimation.Flag), "Unknown4", 0x10),
-        (typeof(IdleMarker.Flag), "Unknown3", 0x8),
+        (typeof(IdleMarker.Flag), "UseSpecificIdles", 0x8),
         (typeof(Light.Flag), "Unknown0", 0x1),
         (typeof(Light.Flag), "Unknown10", 0x400),
         (typeof(NavmeshTriangle.Flag), "Unknown12", 0x1000),
@@ -65,7 +65,7 @@ public class UnnamedFlagBitTests
         (typeof(PlacedObject.ActionFlag), "Open", 0x4),
         (typeof(PlacedObject.ActionFlag), "OpenByDefault", 0x8),
         (typeof(Quest.Flag), "Unknown16", 0x1_0000),
-        (typeof(Quest.Flag), "Unknown17", 0x2_0000),
+        (typeof(Quest.Flag), "HasDuplicates", 0x2_0000),
         (typeof(Quest.Flag), "ShipDialogueOnly", 0x4_0000),
         (typeof(Quest.Flag), "CanBeRejected", 0x8_0000),
         (typeof(Quest.Flag), "AudioLogOnly", 0x10_0000),
@@ -80,10 +80,10 @@ public class UnnamedFlagBitTests
         (typeof(AQuestAlias.Flag), "Consumable", 0x8000_0000),
         (typeof(QuestStage.Flag), "StartQuestTimer", 0x20),
         (typeof(QuestStage.Flag), "ReadyToDisplayOnUi", 0x40),
-        (typeof(Race.Flag), "Unknown55", 1UL << 55),
+        (typeof(Race.Flag), "SubgraphDataProcessed", 1UL << 55),
         (typeof(ASceneAction.Flag), "RunOnEndOfPhase", 0x4000),
         (typeof(ASceneAction.Flag), "AnimationOnlyMovement", 0x80_0000),
-        (typeof(Scene.Flag), "Unknown7", 0x80),
+        (typeof(Scene.Flag), "Unused7", 0x80),
         (typeof(Scene.Flag), "Unknown21", 0x20_0000),
         (typeof(SceneActor.BehaviorFlag), "ReactionRadiusPause", 0x100),
         (typeof(SceneActor.BehaviorFlag), "ReactionRadiusEnd", 0x200),
@@ -104,8 +104,8 @@ public class UnnamedFlagBitTests
     [Fact]
     public void ActorValueInformation_RoundTrips()
     {
-        var flags = ActorValueInformation.Flag.Unknown6 | ActorValueInformation.Flag.Unknown13 | ActorValueInformation.Flag.Unknown16
-            | ActorValueInformation.Flag.Unknown25 | ActorValueInformation.Flag.Unknown28;
+        var flags = ActorValueInformation.Flag.Unused6 | ActorValueInformation.Flag.Unused13 | ActorValueInformation.Flag.Unused16
+            | ActorValueInformation.Flag.Unused25 | ActorValueInformation.Flag.Unused28;
         var rec = new ActorValueInformation(Fk, StarfieldRelease.Starfield) { Flags = flags };
         foreach (var r in ReadBoth<IActorValueInformationGetter>(Write(w => rec.WriteToBinary(w)),
                      f => ActorValueInformation.CreateFromBinary(f), (s, p) => ActorValueInformationBinaryOverlay.ActorValueInformationFactory(s, p)))
@@ -153,7 +153,7 @@ public class UnnamedFlagBitTests
     [Fact]
     public void Cell_RoundTrips()
     {
-        var flags = Cell.Flag.IsInteriorCell | Cell.Flag.Unknown14 | Cell.Flag.Unknown15;
+        var flags = Cell.Flag.IsInteriorCell | Cell.Flag.ShowSpace | Cell.Flag.ShipInterior;
         var rec = new Cell(Fk, StarfieldRelease.Starfield) { Flags = flags };
         foreach (var r in ReadBoth<ICellGetter>(Write(w => rec.WriteToBinary(w)),
                      f => Cell.CreateFromBinary(f), (s, p) => CellBinaryOverlay.CellFactory(s, p)))
@@ -187,18 +187,18 @@ public class UnnamedFlagBitTests
     [Fact]
     public void DialogResponses_RoundTrips()
     {
-        var rec = new DialogResponses(Fk, StarfieldRelease.Starfield) { Flags = new DialogResponseFlags { Flags = DialogResponses.Flag.Unknown9 } };
+        var rec = new DialogResponses(Fk, StarfieldRelease.Starfield) { Flags = new DialogResponseFlags { Flags = DialogResponses.Flag.ForceSubtitle } };
         foreach (var r in ReadBoth<IDialogResponsesGetter>(Write(w => rec.WriteToBinary(w)),
                      f => DialogResponses.CreateFromBinary(f), (s, p) => DialogResponsesBinaryOverlay.DialogResponsesFactory(s, p)))
         {
-            ShouldBeNamed(r.Flags!.Flags, DialogResponses.Flag.Unknown9);
+            ShouldBeNamed(r.Flags!.Flags, DialogResponses.Flag.ForceSubtitle);
         }
     }
 
     [Fact]
     public void DialogTopic_RoundTrips()
     {
-        var flags = DialogTopic.TopicFlag.Unknown1 | DialogTopic.TopicFlag.Unknown2;
+        var flags = DialogTopic.TopicFlag.NeverHighlight | DialogTopic.TopicFlag.TreatAsDialogue;
         var rec = new DialogTopic(Fk, StarfieldRelease.Starfield) { TopicFlags = flags };
         foreach (var r in ReadBoth<IDialogTopicGetter>(Write(w => rec.WriteToBinary(w)),
                      f => DialogTopic.CreateFromBinary(f), (s, p) => DialogTopicBinaryOverlay.DialogTopicFactory(s, p)))
@@ -247,11 +247,11 @@ public class UnnamedFlagBitTests
     [Fact]
     public void IdleMarker_RoundTrips()
     {
-        var rec = new IdleMarker(Fk, StarfieldRelease.Starfield) { Flags = IdleMarker.Flag.Unknown3 };
+        var rec = new IdleMarker(Fk, StarfieldRelease.Starfield) { Flags = IdleMarker.Flag.UseSpecificIdles };
         foreach (var r in ReadBoth<IIdleMarkerGetter>(Write(w => rec.WriteToBinary(w)),
                      f => IdleMarker.CreateFromBinary(f), (s, p) => IdleMarkerBinaryOverlay.IdleMarkerFactory(s, p)))
         {
-            ShouldBeNamed(r.Flags!.Value, IdleMarker.Flag.Unknown3);
+            ShouldBeNamed(r.Flags!.Value, IdleMarker.Flag.UseSpecificIdles);
         }
     }
 
@@ -353,7 +353,7 @@ public class UnnamedFlagBitTests
     [Fact]
     public void Quest_RoundTrips()
     {
-        var data = Quest.Flag.Unknown16 | Quest.Flag.Unknown17 | Quest.Flag.ShipDialogueOnly | Quest.Flag.CanBeRejected
+        var data = Quest.Flag.Unknown16 | Quest.Flag.HasDuplicates | Quest.Flag.ShipDialogueOnly | Quest.Flag.CanBeRejected
             | Quest.Flag.AudioLogOnly | Quest.Flag.DoNotStopInterruptPackagesOnAliasFill | Quest.Flag.DoNotDumpOldLocationEventParameter;
         var stage = QuestStage.Flag.StartQuestTimer | QuestStage.Flag.ReadyToDisplayOnUi;
         var refAlias = AQuestAlias.Flag.MatchingRefFromCrowd | AQuestAlias.Flag.QuestObjectCargo | AQuestAlias.Flag.Consumable;
@@ -379,7 +379,7 @@ public class UnnamedFlagBitTests
     public void Race_RoundTrips()
     {
         // HumanRace (RACE 00347D) sets bit 55
-        var flags = Race.Flag.Playable | Race.Flag.Unknown55;
+        var flags = Race.Flag.Playable | Race.Flag.SubgraphDataProcessed;
         var rec = new Race(Fk, StarfieldRelease.Starfield) { Flags = flags };
         foreach (var r in ReadBoth<IRaceGetter>(Write(w => rec.WriteToBinary(w)),
                      f => Race.CreateFromBinary(f), (s, p) => RaceBinaryOverlay.RaceFactory(s, p)))
@@ -391,7 +391,7 @@ public class UnnamedFlagBitTests
     [Fact]
     public void Scene_RoundTrips()
     {
-        var sceneFlags = Scene.Flag.Unknown7 | Scene.Flag.Unknown21;
+        var sceneFlags = Scene.Flag.Unused7 | Scene.Flag.Unknown21;
         var behavior = SceneActor.BehaviorFlag.ReactionRadiusPause | SceneActor.BehaviorFlag.ReactionRadiusEnd;
         var rec = new Scene(Fk, StarfieldRelease.Starfield)
         {

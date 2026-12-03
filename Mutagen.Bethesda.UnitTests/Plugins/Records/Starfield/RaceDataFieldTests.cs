@@ -51,7 +51,7 @@ public class RaceDataFieldTests
             race.FlightRadius.ShouldBe(0f);
             race.AngularAccelerationRate.ShouldBe(0.25f);
             race.AngularTolerance.ShouldBe(45f);
-            race.Unknown2.ShouldBe(-300f);
+            race.MountCameraOffset.Y.ShouldBe(-300f);
             ((int)race.PipboyBipedObject).ShouldBe(-1);
             race.XpValue.ShouldBe((short)0);
             race.OrientationLimitsPitch.ShouldBe(90f);

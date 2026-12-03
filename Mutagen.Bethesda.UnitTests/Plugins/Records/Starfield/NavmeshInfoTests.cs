@@ -46,7 +46,7 @@ public class NavmeshInfoTests
             info.PathingCell.ParentWorld.FormKey.ID.ShouldBe(0x2BA5C5u);
             info.PathingCell.Grid.ShouldBe(new P2Int16(1, -1));
             info.UnknownByte.ShouldBe((byte)0x0C);
-            info.UnknownCrcs.ShouldBeEmpty();
+            info.DynamicLinkedDoors.ShouldBeEmpty();
             info.Unknown.Length.ShouldBe(0);
             var links = navi.EnumerateFormLinks().Select(l => l.FormKey.ID).ToArray();
             foreach (var id in new uint[] { 0x2BA5C0, 0xAFF2, 0x31627B, 0x2BA5C5 }) links.ShouldContain(id);

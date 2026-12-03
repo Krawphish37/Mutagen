@@ -24,10 +24,7 @@ public class CellLightingNameTests
         {
             var l = cell.Lighting!;
             l.GravityScale.ShouldBe(0.38f);
-            l.UnknownColor.R.ShouldBe((byte)0x10);
-            l.UnknownColor.G.ShouldBe((byte)0x11);
-            l.UnknownColor.B.ShouldBe((byte)0x0A);
-            l.UnknownColor.A.ShouldBe((byte)0);
+            ((uint)l.Inherits).ShouldBe(0x000A1110u);
             var written = GameConstants.Starfield.MajorRecord(Write(w => cell.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("XCLL")).Content.ToArray().ShouldBe(Hex(Cydonia));
         }

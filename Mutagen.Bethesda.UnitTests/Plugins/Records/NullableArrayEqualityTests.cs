@@ -50,7 +50,7 @@ public class NullableArrayEqualityTests
     public void StarfieldWeatherNam4BothNull()
     {
         var item = new SF.Weather(TestConstants.Form1, SF.StarfieldRelease.Starfield);
-        item.NAM4.ShouldBeNull();
+        item.UnusedNAM4.ShouldBeNull();
         item.Equals(item.DeepCopy()).ShouldBeTrue();
     }
 
@@ -59,11 +59,11 @@ public class NullableArrayEqualityTests
     {
         var item = new SF.Weather(TestConstants.Form1, SF.StarfieldRelease.Starfield);
         var other = item.DeepCopy();
-        other.NAM4 = new float[32];
+        other.UnusedNAM4 = new float[32];
         item.Equals(other).ShouldBeFalse();
-        item.NAM4 = new float[32];
+        item.UnusedNAM4 = new float[32];
         item.Equals(other).ShouldBeTrue();
-        other.NAM4[31] = 1;
+        other.UnusedNAM4[31] = 1;
         item.Equals(other).ShouldBeFalse();
     }
 

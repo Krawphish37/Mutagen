@@ -38,7 +38,7 @@ public class DecisionNameTests
         foreach (var npc in ReadBoth<INpcGetter>(bytes, f => Npc.CreateFromBinary(f), (s, p) => NpcBinaryOverlay.NpcFactory(s, p)))
         {
             npc.GearedUpWeapons.ShouldBe((byte)1);
-            npc.Unknown.ShouldBe((byte)0x2B);
+            npc.Unused.ShouldBe((byte)0x2B);
             var written = GameConstants.Starfield.MajorRecord(Write(w => npc.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("DNAM")).Content.ToArray().ShouldBe(Hex(dnam));
         }
@@ -46,9 +46,10 @@ public class DecisionNameTests
 
     // XHLT Health %: an integer percent (xEdit itU32). All 16 in Starfield.esm store 0; 50 is synthetic.
     [Theory]
-    [InlineData("00000000", 0u)]
-    [InlineData("32000000", 50u)]
-    public void Xhlt_IntegerPercent(string xhlt, uint expected)
+    [InlineData("00000000", 0f)]
+    [InlineData("0000003F", 0.5f)]
+    [InlineData("0000803F", 1f)]
+    public void Xhlt_FloatFraction(string xhlt, float expected)
     {
         var refr = Record("REFR", Subrecord("XHLT", xhlt));
         foreach (var placed in ReadBoth<IPlacedObjectGetter>(refr, f => PlacedObject.CreateFromBinary(f), (s, p) => PlacedObjectBinaryOverlay.PlacedObjectFactory(s, p)))

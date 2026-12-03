@@ -28,7 +28,7 @@ public class HandReadLayoutSyntheticTests
         "RecordPERK/SegmentsRanks/SegmentsEffects/AnyOrder/SubEPFD/Switch/Case1,2,3/Switch/Case2/F32Value2",
         "RecordPERK/SegmentsRanks/SegmentsEffects/AnyOrder/SubEPFD/Switch/Case4/F32To",
         "RecordPERK/SegmentsRanks/SegmentsEffects/AnyOrder/SubEPFD/Switch/Case11/ZStringText",
-        "Define/Switch/Case3/ZStringValue",
+        "Define/Switch/Case3/I32StringValue",
         "RecordOMOD/SubDATA/Switch/CaseContainer_InstanceData",
         "RecordOMOD/SubDATA/Switch/Default/ConstObjectModificationTargetName",
         "Define/Switch/Case1/FormIDObject",
@@ -42,9 +42,9 @@ public class HandReadLayoutSyntheticTests
         "RecordINNR/ObjectRules/Switch/Case36",
         "RecordINNR/ObjectRules/Switch/Case46",
         "RecordINNR/ObjectRules/Switch/Case47",
-        "RecordNAVI/SubRepeatNVMI/RepeatUnknownCrcs/U32.",
+        "RecordNAVI/SubRepeatNVMI/RepeatDynamicLinkedDoors/U32Type",
         "AnyRecordBFCB/SegmentsComponents/TypeSwitch/CaseVolumesComponent/SubVLMS/RepeatItems/ObjectEnder/Switch/Case11/TypeSwitch/CaseVolumesUnknownEnderEmpty",
-        "AnyRecordBFCB/SegmentsComponents/TypeSwitch/CaseVolumesComponent/SubVLMS/RepeatItems/ObjectEnder/Switch/Case11/TypeSwitch/CaseVolumesUnknownEnderEmptyPadded/U32Unknown1",
+        "AnyRecordBFCB/SegmentsComponents/TypeSwitch/CaseVolumesComponent/SubVLMS/RepeatItems/ObjectEnder/Switch/Case11/TypeSwitch/CaseVolumesUnknownEnderEmptyPadded/U32Unused",
         // C57: the record header of every record written, and the plugin header
         "Header/I32MajorRecordFlagsRaw", "Header/BitIsDeleted", "Header/BitIsCompressed", "Header/ViewStarfieldMajorRecordFlags",
         "Header/ViewMajorFlags", "Header/FormIDFormKey", "Header/U32VersionControl", "Header/U16FormVersion", "Header/U16Version2",
@@ -60,19 +60,19 @@ public class HandReadLayoutSyntheticTests
         "AnyRecordNVNM/SubNVNM/U32NavmeshVersion", "AnyRecordNVNM/SubNVNM/ObjectParent/Switch/Case0/FormIDParentWorld",
         "AnyRecordNVNM/SubNVNM/ObjectParent/Switch/Default/ObjectCoordinates/I16Y",
         "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/from", "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/below",
-        "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/I32Unknown", "AnyRecordNVNM/SubNVNM/RepeatTriangles/U16CoverFlags",
+        "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/I32IsOnEdge", "AnyRecordNVNM/SubNVNM/RepeatTriangles/U16CoverFlags",
         "AnyRecordNVNM/SubNVNM/RepeatEdgeLinks/I8EdgeIndex", "AnyRecordNVNM/SubNVNM/RepeatDoorTriangles/FormIDDoor",
         "AnyRecordNVNM/SubNVNM/RepeatCover/U64Data", "AnyRecordNVNM/SubNVNM/RepeatCoverTriangleMappings/U16Triangle",
         "AnyRecordNVNM/SubNVNM/RepeatWaypoints/U32Flags", "AnyRecordNVNM/SubNVNM/ObjectGridMaxDistance/F32Y",
-        "AnyRecordNVNM/SubNVNM/RepeatGridArrays/RepeatGridCell/I16.", "AnyRecordNVNM/SubNVNM/ConstVersioning",
-        "AnyRecordNVNM/SubNVNM/ConstUnknown3",
-        "RecordSFTR/SubFNAM/RepeatSurfacePatterns/FormID.", "RecordSFTR/SubGNAM/BytesGNAM",
-        "RecordSFTR/SubFNAM/RepeatSurfacePatterns2/FormID.", "RecordSFTR/SubGNAM/BytesGNAM2",
+        "AnyRecordNVNM/SubNVNM/RepeatGridArrays/RepeatGridCell/I16.", "AnyRecordNVNM/SubNVNM/U16GenerationVersion",
+        "AnyRecordNVNM/SubNVNM/U16FinalizeVersion",
+        "RecordSFTR/SubFNAM/RepeatSurfacePatterns/FormID.", "RecordSFTR/SubGNAM/BytesPatternFlags",
+        "RecordSFTR/SubFNAM/RepeatSurfacePatterns2/FormID.", "RecordSFTR/SubGNAM/BytesPatternFlags2",
         "AnyRecordXTRV/SubXTRV/FormIDTraversal", "AnyRecordXTRV/SubXTRV/Versioning/from", "AnyRecordXTRV/SubXTRV/Versioning/BytesUnknown",
         "AnyRecordXCZR,XCZC,XCZA/SegmentsWaterCurrentReferences/SubXCZR/FormIDReference",
-        "AnyRecordXCZR,XCZC,XCZA/SegmentsWaterCurrentReferences/SubXCZA/BytesXCZA",
+        "AnyRecordXCZR,XCZC,XCZA/SegmentsWaterCurrentReferences/SubXCZA/BytesUnusedXCZA",
         "AnyRecordXCZR,XCZC,XCZA/ObjectCurrentZoneCell/SubXCZC/FormIDCurrentZoneCell",
-        "AnyRecordXCZR,XCZC,XCZA/ObjectCurrentZoneCell/SubXCZA/BytesXCZA",
+        "AnyRecordXCZR,XCZC,XCZA/ObjectCurrentZoneCell/SubXCZA/BytesUnusedXCZA",
         "RecordREFR/ObjectPatrol/SubTNAM/FormIDTopic",
         // C85: NVNM's seven list counts at their Count positions
         "AnyRecordNVNM/SubNVNM/RepeatVertices/positionCount", "AnyRecordNVNM/SubNVNM/RepeatTriangles/positionCount",
@@ -83,7 +83,7 @@ public class HandReadLayoutSyntheticTests
         "AnyRecordXNSE/SubXNSE", "Define/BytesData", "Define/BytesData/position", "Define/ReflectionFormLinksFormLinks/links",
         // C84: a value read at the place Mutagen's value positions give, and a count at its list's count
         "AnyRecordNVNM/SubNVNM/U32NavmeshVersion/position", "AnyRecordVMAD/SubVMAD/RepeatScripts/positionCount",
-        "AnyRecordXCZR,XCZC,XCZA/ObjectCurrentZoneCell/SubXCZA/BytesXCZA/position",
+        "AnyRecordXCZR,XCZC,XCZA/ObjectCurrentZoneCell/SubXCZA/BytesUnusedXCZA/position",
         "RecordSFTR/SubFNAM/RepeatSurfacePatterns2/FormID./position",
     ];
 
@@ -219,7 +219,8 @@ public class HandReadLayoutSyntheticTests
 
         var mapInfo = new NavigationMapInfo { PathingCell = new NavmeshPathingCell { Crc = 5 } };
         mapInfo.PathingCell.ParentCell.SetTo(target);
-        mapInfo.UnknownCrcs.AddRange([0x11111111u, 0x22222222u]);
+        mapInfo.DynamicLinkedDoors.Add(new LinkedDoor { Type = 0x11111111u, Door = new FormLink<IPlacedObjectGetter>(target) });
+        mapInfo.DynamicLinkedDoors.Add(new LinkedDoor { Type = 0 });
         var navi = new NavigationMeshInfoMap(mod) { EditorID = "LayoutNavi" };
         navi.MapInfos.Add(mapInfo);
         mod.NavigationMeshInfoMaps.Add(navi);
@@ -230,7 +231,7 @@ public class HandReadLayoutSyntheticTests
             Items =
             [
                 new VolumesComponentItem { Ender = new VolumesUnknownEnderEmpty() },
-                new VolumesComponentItem { Ender = new VolumesUnknownEnderEmptyPadded { Unknown1 = 7 } },
+                new VolumesComponentItem { Ender = new VolumesUnknownEnderEmptyPadded { Unused = 7 } },
             ],
         };
         var stat = new Static(mod) { EditorID = "LayoutVolumes" };
@@ -245,10 +246,10 @@ public class HandReadLayoutSyntheticTests
     {
         NavmeshGeometry Geometry(ANavmeshParent parent, int vertexUnknown)
         {
-            var geometry = new NavmeshGeometry { Parent = parent, GridSize = 2, GridMaxDistance = new P2Float(1.5f, 2.5f) };
-            geometry.Vertices.Add(new NavmeshVertex { Point = new P3Float(1, 2, 3), Unknown = vertexUnknown });
-            geometry.Vertices.Add(new NavmeshVertex { Point = new P3Float(4, 5, 6), Unknown = vertexUnknown });
-            geometry.Triangles.Add(new NavmeshTriangle { Vertices = new P3Int16(0, 1, 0), EdgeLink_0_1 = -1, Height = 2, Unknown = 3, Flags = NavmeshTriangle.Flag.Door, CoverFlags = 5 });
+            var geometry = new NavmeshGeometry { Parent = parent, GridSize = 2, GridMaxDistance = new P2Float(1.5f, 2.5f), GenerationVersion = 12, FinalizeVersion = 3 };
+            geometry.Vertices.Add(new NavmeshVertex { Point = new P3Float(1, 2, 3), IsOnEdge = vertexUnknown != 0 });
+            geometry.Vertices.Add(new NavmeshVertex { Point = new P3Float(4, 5, 6), IsOnEdge = vertexUnknown != 0 });
+            geometry.Triangles.Add(new NavmeshTriangle { Vertices = new P3Int16(0, 1, 0), EdgeLink_0_1 = -1, Height = 2, PathingFlags = (NavmeshTriangle.PathingFlag)3, Flags = NavmeshTriangle.Flag.Door, CoverFlags = 5 });
             var edge = new EdgeLink { Type = EdgeLink.EdgeLinkType.LedgeDown, TriangleIndex = 1, EdgeIndex = 2 };
             edge.Mesh.SetTo(target);
             geometry.EdgeLinks.Add(edge);
@@ -258,9 +259,13 @@ public class HandReadLayoutSyntheticTests
             geometry.Cover.Add(new NavmeshCover { Vertex1 = 0, Vertex2 = 1, Data = 0x0102_0304_0506_0708 });
             geometry.CoverTriangleMappings.Add(new NavmeshCoverTriangleMap { Cover = 0, Triangle = 0 });
             geometry.Waypoints.Add(new NavmeshWaypoint { Location = new P3Float(7, 8, 9), TriangleIndex = 0, Flags = 4 });
-            var grid = new NavmeshGridArray();
-            grid.GridCell.AddRange([1, 2, 3]);
-            geometry.GridArrays.Add(grid);
+            // GridSize x GridSize arrays, as the game reads them
+            for (int i = 0; i < 4; i++)
+            {
+                var grid = new NavmeshGridArray();
+                if (i != 2) grid.GridCell.AddRange([(short)(i + 1), 2, 3]);
+                geometry.GridArrays.Add(grid);
+            }
             return geometry;
         }
         var world = new WorldspaceNavmeshParent { Coordinates = new P2Int16(3, -4) };
@@ -275,20 +280,20 @@ public class HandReadLayoutSyntheticTests
         {
             EditorID = "LayoutSurfaceTree",
             SurfacePatterns = patterns,
-            GNAM = Enumerable.Range(0, 65536).Select(i => (byte)i).ToArray(),
+            PatternFlags = Enumerable.Range(0, 65536).Select(i => (byte)i).ToArray(),
             SurfacePatterns2 = Enumerable.Reverse(patterns).ToArray(),
-            GNAM2 = new byte[65536],
+            PatternFlags2 = new byte[65536],
         });
 
         var cell = new Cell(mod) { EditorID = "LayoutPlacedCell" };
         var placed = new PlacedObject(mod) { EditorID = "LayoutPlaced", XTRV = new XTRV { Unknown = new byte[] { 1, 2, 3, 4, 5 } } };
         placed.XTRV.Traversal.SetTo(target);
-        var current = new PlacedObjectWaterCurrentReference { XCZA = new byte[] { 9, 8, 7, 6 } };
+        var current = new PlacedObjectWaterCurrentReference { UnusedXCZA = new byte[] { 9, 8, 7, 6 } };
         current.Reference.SetTo(target);
         var plain = new PlacedObjectWaterCurrentReference();
         plain.Reference.SetTo(target);
         placed.WaterCurrentReferences.AddRange([current, plain]);
-        placed.CurrentZoneCell = new PlacedObjectCurrentZoneCell { XCZA = new byte[] { 5, 5, 5, 5 } };
+        placed.CurrentZoneCell = new PlacedObjectCurrentZoneCell { UnusedXCZA = new byte[] { 5, 5, 5, 5 } };
         placed.CurrentZoneCell.CurrentZoneCell.SetTo(target);
         var topic = new TopicReference();
         topic.Reference.SetTo(target);
@@ -302,7 +307,7 @@ public class HandReadLayoutSyntheticTests
         cell.Temporary.Add(new PlacedObject(mod)
         {
             EditorID = "LayoutPlacedZoneBytes",
-            CurrentZoneCell = new PlacedObjectCurrentZoneCell { XCZA = new byte[] { 1, 1, 1, 1 } },
+            CurrentZoneCell = new PlacedObjectCurrentZoneCell { UnusedXCZA = new byte[] { 1, 1, 1, 1 } },
         });
         mod.Cells.Add(new CellBlock
         {
