@@ -13,7 +13,7 @@
           <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" />
           <Bool name="NoDecalData" byteLength="1" />
           <Enum name="Result" enumName="Impact.ResultType" byteLength="1" />
-          <Int16 name="Unknown" />
+          <Int16 name="Unused" />
         </Fields>
       </Data>
       <List name="ProjectedDecals" recordType="GNAM" >

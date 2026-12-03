@@ -8,11 +8,20 @@
   <Object name="NavigationMeshObstacleManagerSubObject" objType="Subrecord">
     <Fields>
       <UInt32 name="Index" recordType="INDX" />
-      <List name="DATAs">
-        <ByteArray recordType="DATA" />
-      </List>
-      <ByteArray name="INTV" recordType="INTV" />
+      <RefList name="CoverSegments" refName="NavigationMeshObstacleCoverSegment" />
+      <!-- Which of the obstacle's four sides have cover -->
+      <Enum name="CoverSides" enumName="NavigationMeshObstacleManagerSubObject.CoverSide" byteLength="4" recordType="INTV" />
       <String name="Model" recordType="NAM1" />
+    </Fields>
+  </Object>
+  <!-- A cover segment along one side of an obstacle -->
+  <Object name="NavigationMeshObstacleCoverSegment" objType="Subrecord" recordType="DATA">
+    <Fields>
+      <!-- Start and End: fractions of the side, 0 to 0xFFFF -->
+      <UInt16 name="Start" />
+      <UInt16 name="End" />
+      <!-- The engine's cover edge data, as NavmeshCover.Data: see CoverEdgeData -->
+      <UInt64 name="Data" />
     </Fields>
   </Object>
 </Loqui>

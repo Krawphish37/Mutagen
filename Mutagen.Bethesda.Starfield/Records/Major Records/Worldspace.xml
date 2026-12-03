@@ -3,7 +3,7 @@
   <!-- partialForm: a Worldspace can be a partial form (header flag 0x4000, xEdit's 'Partial Form'; 20 in the official
        add-ons) (C58/W7). It declares no SubgroupType: a partial form's children group follows its record, as in every
        plugin read, so no orphaned children group is read for it -->
-  <Object name="Worldspace" recordType="WRLD" objType="Record" customBinaryEnd="Normal" customBinaryEndFills="TopCell,SubCells,SubCellsTimestamp,SubCellsUnknown" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" >
+  <Object name="Worldspace" recordType="WRLD" objType="Record" customBinaryEnd="Normal" customBinaryEndFills="TopCell,SubCells,SubCellsTimestamp,SubCellsUnusedGroupData" baseClass="StarfieldMajorRecord" majorFlag="true" partialForm="true" >
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <RefList name="LargeReferences" refName="WorldspaceGridReference" />
@@ -49,7 +49,8 @@
       <List name="WaterHeights" recordType="WHGT" >
         <Float />
       </List>
-      <UInt8 name="HNAM" recordType="HNAM" unknown="true" />
+      <!-- Editor data: the navmesh tool tick boxes, each bit set when the box is not ticked -->
+      <Enum name="NavmeshToolFlags" enumName="Worldspace.NavmeshToolFlag" byteLength="1" recordType="HNAM" />
       <!-- OFST: for each exterior cell of the grid (rows by NAM0/NAM9, a row per Y), the offset of the CELL record from the
            start of this WRLD record, 0 for none. CLSZ (xEdit: Cell Sizes): the same grid, one size per cell. Kept as read; not regenerated on write. -->
       <List name="OffsetData" recordType="OFST" overflowRecordType="XXXX">
@@ -60,7 +61,7 @@
       </List>
       <RefDirect name="TopCell" refName="Cell" binary="NoGeneration" layoutGroup="WorldChildren" />
       <Int32 name="SubCellsTimestamp" binary="NoGeneration" layoutGroup="WorldChildren" layoutOffset="16" />
-      <Int32 name="SubCellsUnknown" binary="NoGeneration" layoutGroup="WorldChildren" layoutOffset="20" />
+      <Int32 name="SubCellsUnusedGroupData" binary="NoGeneration" layoutGroup="WorldChildren" layoutOffset="20" />
       <RefList name="SubCells" refName="WorldspaceBlock" binary="NoGeneration" thread="true" layoutGroup="WorldChildren/ExteriorCellBlock" />
     </Fields>
     <LinkInterface>IComplexLocation</LinkInterface>

@@ -19,7 +19,7 @@
         <Fields>
           <RefDirect name="SkyUpperColor" refName="WeatherColor" />
           <RefDirect name="FogNearColor" refName="WeatherColor" />
-          <RefDirect name="UnknownColor" refName="WeatherColor" />
+          <RefDirect name="UnusedColor" refName="WeatherColor" />
           <RefDirect name="AmbientColor" refName="WeatherColor" />
           <RefDirect name="SunlightColor" refName="WeatherColor" />
           <RefDirect name="SunColor" refName="WeatherColor" />
@@ -38,7 +38,8 @@
           <RefDirect name="FogFarHigh" refName="WeatherColor" />
         </Fields>
       </Data>
-      <Array name="NAM4" recordType="NAM4" fixedSize="32" default="NAM4Default">
+      <!-- Only the loader touches it -->
+      <Array name="UnusedNAM4" recordType="NAM4" fixedSize="32" default="NAM4Default">
         <Float />
       </Array>
       <Data recordType="FNAM">
@@ -66,7 +67,7 @@
       <Data>
         <Fields>
           <Percent name="WindSpeed" integerType="Byte" />
-          <UInt16 name="Unknown" />
+          <UInt16 name="Unused" />
           <Float name="TransDelta" integerType="Byte" min="0" max="0.25" multiplier="4" />
           <Percent name="SunGlare" integerType="Byte" />
           <Percent name="SunDamage" integerType="Byte" />

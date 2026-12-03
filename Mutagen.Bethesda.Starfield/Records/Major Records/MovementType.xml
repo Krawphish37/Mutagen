@@ -49,7 +49,7 @@
       <Float name="Run" />
       <Float name="Sprint" />
       <Float name="Acceleration" />
-      <Float name="Unknown" />
+      <Float name="Deceleration" />
     </Fields>
   </Object>
 </Loqui>

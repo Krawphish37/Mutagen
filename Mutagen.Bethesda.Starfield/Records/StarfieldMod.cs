@@ -443,7 +443,7 @@ partial class StarfieldModCommon
             Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(worldGroupWriter, worldspace, (int)GroupTypeEnum.WorldChildren);
             worldGroupWriter.Write((int)GroupTypeEnum.WorldChildren);
             worldGroupWriter.Write(worldspace.SubCellsTimestamp);
-            worldGroupWriter.Write(worldspace.SubCellsUnknown);
+            worldGroupWriter.Write(worldspace.SubCellsUnusedGroupData);
             topCell?.WriteToBinary(worldGroupWriter);
             subStreams[0] = worldGroupTrib;
 

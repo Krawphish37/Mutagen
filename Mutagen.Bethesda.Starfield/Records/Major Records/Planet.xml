@@ -31,7 +31,8 @@
     <Fields>
       <FormLink name="Biome" refName="Biome" />
       <Float name="Chance" />
-      <Int32 name="Unknown2" unknown="true" />
+      <!-- The biome entry's own resource seed, used when the planet's ResourceCreationSeed is 0 -->
+      <Int32 name="ResourceCreationSeed" />
       <FormLink name="ResourceGeneration" refName="ResourceGenerationData" />
       <List name="Fauna" counterLength="4">
         <FormLink refName="Npc" />
@@ -65,7 +66,7 @@
       <Float name="MassInKg" />
       <Float name="RadiusInKilometers" />
       <Float name="Gravity" />
-      <Int32 name="Unknown2" unknown="true" />
+      <Int32 name="Unused" />
     </Fields>
   </Object>
   <Object name="GalaxyData" objType="Subrecord" recordType="GNAM">
@@ -94,7 +95,8 @@
       <Float name="InnerHz" />
       <Float name="OuterHz" />
       <Float name="PerihelionAngle" />
-      <Int32 name="Unknown2" unknown="true" />
+      <!-- Kept by the game and never used -->
+      <Int32 name="Unused" />
       <Float name="StartAngleInDegrees" />
       <Float name="YearLengthInDays" />
       <UInt32 name="Asteroids" />
@@ -151,6 +153,21 @@
       <Bool name="GeostationaryOrbit" byteLength="1" />
       <UInt32 name="Unknown1" />
       <UInt16 name="Unknown2" />
+    </Fields>
+  </Object>
+  <!-- The 58-byte orbital data of a star (ONAM) and of the orbital data component (DATA): one reader in the game -->
+  <Object name="StarOrbitalData" objType="Subrecord" >
+    <Fields>
+      <Double name="MajorAxis" />
+      <Double name="MinorAxis" />
+      <Double name="Aphelion" />
+      <Double name="Eccentricity" />
+      <Double name="Incline" />
+      <Double name="MeanOrbit" />
+      <Float name="AxialTilt" />
+      <Float name="RotationalVelocity" />
+      <Bool name="ApplyOrbitalVelocity" byteLength="1" />
+      <Bool name="GeostationaryOrbit" byteLength="1" />
     </Fields>
   </Object>
   <Object name="BiomeNoise" objType="Subrecord" recordType="KNAM" >

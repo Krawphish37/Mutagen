@@ -74,7 +74,7 @@
       <UInt16 name="WaterReflection" recordType="BOLV" />
       <RefList name="WaterCurrentVelocities" refName="WaterCurrentVelocity" recordType="XWCU" counterRecType="XWCN" />
       <FormLink name="Location" refName="Location" recordType="XLRL" />
-      <UInt32 name="XTRI" recordType="XTRI" unknown="true" />
+      <UInt32 name="CollisionLayer" recordType="XTRI" />
       <RefDirect name="LightRoundedness" refName="LightRoundness" recordType="XLRD" />
       <FormLink name="ReferenceGroup" recordType="XRFG" refName="ReferenceGroup" />
       <RefList name="LinkedReferences" refName="LinkedReferences" />
@@ -176,7 +176,7 @@
     <Fields>
       <Float name="LuminanceScale" />
       <Bool name="OverrideEnabled" byteLength="1" />
-      <ByteArray name="OverrideEnabledUnknown" byteLength="3" nullable="False" />
+      <ByteArray name="Unused" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="VolumeReflectionProbeOffsetIntensity" objType="Subrecord" recordType="XVOI" >
@@ -218,10 +218,10 @@
       <Float name="NearClipCutOn" />
       <Float name="InnerFov" />
       <Float name="ShadowOffset" />
-      <ByteArray name="ShadowOffsetUnknown" byteLength="4" nullable="False" />
+      <ByteArray name="Unused" byteLength="4" nullable="False" />
       <Break />
-      <UInt8 name="Unknown2" />
-      <ByteArray name="Unknown3" byteLength="3" nullable="False" />
+      <Bool name="DisableSpecular" byteLength="1" />
+      <ByteArray name="Unused2" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="TeleportDestination" objType="Subrecord" recordType="XTEL">
@@ -283,10 +283,10 @@
     <Fields>
       <FormLink name="TopLevelPackIn" refName="PackIn" recordType="GNAM" />
       <FormLink name="GroupMarkerReference" refName="PlacedObject" recordType="HNAM" />
-      <Bool name="INAM" recordType="INAM" byteLength="2" unknown="true" />
+      <Bool name="IsGroupMarker" recordType="INAM" byteLength="2" />
       <FormLink name="PackIn" refName="PackIn" recordType="JNAM" />
-      <ByteArray name="LNAM" recordType="LNAM" nullable="False" unknown="true" />
-      <Bool name="XGOM" boolAsMarker="XGOM" unknown="true" />
+      <UInt32 name="GroupNumber" recordType="LNAM" />
+      <Bool name="OneMotion" boolAsMarker="XGOM" />
     </Fields>
   </Object>
   <Object name="PlacedObjectSpline" engineClass="ExtraBendableSplineParams::ParamData" objType="Subrecord" recordType="XBSD">
@@ -295,7 +295,7 @@
       <Float name="SplineRadius" ckName="Spline Radius" engineField="fThickness" />
       <P3Float name="HalfExtents" />
       <Bool name="IsWindDetachedEnd" byteLength="1" />
-      <ByteArray name="IsWindDetachedEndUnknown" byteLength="3" nullable="false" />
+      <ByteArray name="Unused" byteLength="3" nullable="false" />
     </Fields>
   </Object>
   <Object name="NavigationDoorLink" objType="Subrecord" recordType="XNDP">
@@ -335,19 +335,21 @@
       <Float name="WaveScrollAmountV" />
       <Float name="RandomTimeOffsetRange" />
       <Bool name="IsAnimated" byteLength="1" />
-      <ByteArray name="IsAnimatedUnknown" byteLength="3" nullable="false" />
+      <ByteArray name="Unused" byteLength="3" nullable="false" />
     </Fields>
   </Object>
   <Object name="PlacedObjectWaterCurrentReference" objType="Subrecord" >
     <Fields>
       <FormLink name="Reference" recordType="XCZR" refName="PlacedObject" nullable="False" />
-      <ByteArray name="XCZA" recordType="XCZA" unknown="true" />
+      <!-- Never read by the game -->
+      <ByteArray name="UnusedXCZA" recordType="XCZA" />
     </Fields>
   </Object>
   <Object name="PlacedObjectCurrentZoneCell" objType="Subrecord" >
     <Fields>
       <FormLink name="CurrentZoneCell" refName="Cell" recordType="XCZC" />
-      <ByteArray name="XCZA" recordType="XCZA" unknown="true" />
+      <!-- Never read by the game -->
+      <ByteArray name="UnusedXCZA" recordType="XCZA" />
     </Fields>
   </Object>
 </Loqui>

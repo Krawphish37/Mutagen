@@ -34,11 +34,11 @@
       <Float name="VeinNodesMax" />
       <Float name="NodeSizeMin" />
       <Float name="NodeSizeMax" />
-      <Float name="Unknown1" />
-      <Float name="Unknown2" />
+      <Float name="SegmentLengthMin" />
+      <Float name="SegmentLengthMax" />
       <Float name="MaxAngleOffset" />
       <Float name="ChanceToAppear" />
-      <Float name="Unknown3" />
+      <Float name="SurfaceItemChanceNone" />
       <Float name="Blobbiness" />
     </Fields>
   </Object>
@@ -48,11 +48,11 @@
       <Float name="VeinNodesMax" />
       <Float name="NodeSizeMin" />
       <Float name="NodeSizeMax" />
-      <Float name="Unknown1" />
-      <Float name="Unknown2" />
+      <Float name="SegmentLengthMin" />
+      <Float name="SegmentLengthMax" />
       <Float name="MaxNodeOffset" />
       <Float name="ChancePerNode" />
-      <Float name="Unknown3" />
+      <Float name="SurfaceItemChanceNone" />
       <Float name="Blobbiness" />
     </Fields>
   </Object>

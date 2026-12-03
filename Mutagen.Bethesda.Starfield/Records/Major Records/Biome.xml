@@ -133,10 +133,11 @@
       <Float name="TextureOffsetV" />
       <Float name="TextureScaleU" />
       <Float name="TextureScaleV" />
-      <Float name="Unknown1" />
-      <Float name="Unknown2" />
-      <Float name="Unknown3" />
-      <Float name="Unknown4" />
+      <!-- Kept by the game and never used -->
+      <Float name="Unused1" />
+      <Float name="Unused2" />
+      <Float name="Unused3" />
+      <Float name="Unused4" />
       <Float name="NormalStrength" />
       <Float name="SlopeStart" />
       <Float name="SlopeRange" />

@@ -230,7 +230,8 @@
   </Object>
   <Object name="VolumesUnknownEnderEmptyPadded" objType="Subrecord" baseClass="AVolumesUnknownEnder" selectorValue="11">
     <Fields>
-      <UInt32 name="Unknown1" />
+      <!-- Four stray bytes the game's parser does not read -->
+      <UInt32 name="Unused" />
     </Fields>
   </Object>
   <Object name="PlanetContentManagerContentPropertiesComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSPlanetContentManagerContentProperties_Component">
@@ -539,6 +540,7 @@
       <Array2D name="SurfaceBlocks" fixedWidth="16" fixedHeight="16" recordType="DAT2" nullable="False">
         <RefDirect refName="BlockHeightAdjustmentComponentItem" />
       </Array2D>
+      <!-- DATA: read by the game with the reader and layout of DAT2; no plugin carries it -->
       <ByteArray name="DATA" recordType="DATA" unknown="true" />
     </Fields>
   </Object>
@@ -626,7 +628,7 @@
   </Object>
   <Object name="OrbitalDataComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSOrbitalDataComponent_Component">
     <Fields>
-      <ByteArray name="DATA" recordType="DATA" unknown="true" />
+      <RefDirect name="Data" refName="StarOrbitalData" recordType="DATA" />
     </Fields>
   </Object>
   <Object name="CityMapsUsageComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSCityMapsUsage_Component">
@@ -670,7 +672,7 @@
   </Object>
   <Object name="AdaptiveTriggerEffect" objType="Subrecord">
     <Fields>
-      <UInt8 name="Unknown" />
+      <UInt8 name="Unused" />
       <UInt8 name="StartPosition" />
       <UInt8 name="EndPosition" />
       <UInt8 name="Strength" />

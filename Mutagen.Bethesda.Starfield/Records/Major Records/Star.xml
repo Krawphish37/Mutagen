@@ -8,7 +8,7 @@
       </List>
       <String name="Name" recordType="ANAM" />
       <P3Float name="SystemParsecLocation" recordType="BNAM" />
-      <ByteArray name="ONAM" recordType="ONAM" unknown="true" />
+      <RefDirect name="OrbitalData" refName="StarOrbitalData" recordType="ONAM" />
       <UInt32 name="ID" recordType="DNAM" />
       <Color name="Color" recordType="ENAM" />
       <FormLink name="SunPreset" recordType="PNAM" refName="SunPreset" />

@@ -142,7 +142,7 @@
         <Interface>IPlaced</Interface>
       </FormLink>
       <Bool name="SetEnableStateToOppositeOfParent" byteLength="1" />
-      <ByteArray name="SetEnableStateToOppositeOfParentUnknown" byteLength="3" nullable="false" />
+      <ByteArray name="Unused" byteLength="3" nullable="false" />
     </Fields>
   </Object>
 </Loqui>

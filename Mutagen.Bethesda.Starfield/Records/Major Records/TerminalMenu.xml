@@ -7,7 +7,8 @@
       <Enum name="ShowBodyText" recordType="TMVT" enumName="TerminalMenu.ShowBodyTextOption" />
       <Enum name="MenuButtonStyle" recordType="DNAM" enumName="TerminalMenu.MenuButtonStyleOption" byteLength="1" />
       <Enum name="Style" recordType="SNAM" enumName="TerminalMenu.StyleOption" />
-      <String name="INAM" recordType="INAM" unknown="true" translated="Normal"/>
+      <!-- The text this menu is listed under when it is another menu's submenu -->
+      <String name="ItemText" recordType="INAM" translated="Normal"/>
       <RefList name="BodyTexts" counterRecType="BSIZ" refName="TerminalMenuBodyText" allowNoCounter="false"/>
       <RefList name="MenuItems" counterRecType="ISIZ" refName="TerminalMenuItem" allowNoCounter="false"/>
     </Fields>
@@ -27,8 +28,7 @@
         <Fields>
           <CustomLogic name="TypeParse" byteLength="2" fills="Target" />
           <UInt16 name="UnusedISET" />
-          <Enum name="Flags" byteLength="1" enumName="TerminalMenuItem.Flag" />
-          <ByteArray name="UnusedISET2" byteLength="3" nullable="false" />
+          <Enum name="Flags" byteLength="4" enumName="TerminalMenuItem.Flag" />
         </Fields>
       </Data>
       <UInt16 name="ID" recordType="ITID" nullable="False" />
