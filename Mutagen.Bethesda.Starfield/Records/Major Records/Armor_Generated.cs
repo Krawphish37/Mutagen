@@ -333,18 +333,7 @@ namespace Mutagen.Bethesda.Starfield
         public UInt16 BaseAddonIndex { get; set; } = default(UInt16);
         #endregion
         #region StaggerRating
-        public Byte StaggerRating { get; set; } = default(Byte);
-        #endregion
-        #region Unused
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unused = new byte[3];
-        public MemorySlice<Byte> Unused
-        {
-            get => _Unused;
-            set => this._Unused = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IArmorGetter.Unused => this.Unused;
+        public UInt32 StaggerRating { get; set; } = default(UInt32);
         #endregion
         #region Resistances
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -462,7 +451,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.ArmorRating = initialValue;
                 this.BaseAddonIndex = initialValue;
                 this.StaggerRating = initialValue;
-                this.Unused = initialValue;
                 this.Resistances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DamageTypeValue.Mask<TItem>?>>?>(initialValue, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
@@ -507,7 +495,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ArmorRating,
                 TItem BaseAddonIndex,
                 TItem StaggerRating,
-                TItem Unused,
                 TItem Resistances,
                 TItem AttachParentSlots,
                 TItem ObjectTemplates,
@@ -551,7 +538,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.ArmorRating = ArmorRating;
                 this.BaseAddonIndex = BaseAddonIndex;
                 this.StaggerRating = StaggerRating;
-                this.Unused = Unused;
                 this.Resistances = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DamageTypeValue.Mask<TItem>?>>?>(Resistances, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
@@ -595,7 +581,6 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ArmorRating;
             public TItem BaseAddonIndex;
             public TItem StaggerRating;
-            public TItem Unused;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DamageTypeValue.Mask<TItem>?>>?>? Resistances;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
@@ -641,7 +626,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ArmorRating, rhs.ArmorRating)) return false;
                 if (!object.Equals(this.BaseAddonIndex, rhs.BaseAddonIndex)) return false;
                 if (!object.Equals(this.StaggerRating, rhs.StaggerRating)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.Resistances, rhs.Resistances)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
@@ -679,7 +663,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ArmorRating);
                 hash.Add(this.BaseAddonIndex);
                 hash.Add(this.StaggerRating);
-                hash.Add(this.Unused);
                 hash.Add(this.Resistances);
                 hash.Add(this.AttachParentSlots);
                 hash.Add(this.ObjectTemplates);
@@ -780,7 +763,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ArmorRating)) return false;
                 if (!eval(this.BaseAddonIndex)) return false;
                 if (!eval(this.StaggerRating)) return false;
-                if (!eval(this.Unused)) return false;
                 if (this.Resistances != null)
                 {
                     if (!eval(this.Resistances.Overall)) return false;
@@ -919,7 +901,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ArmorRating)) return true;
                 if (eval(this.BaseAddonIndex)) return true;
                 if (eval(this.StaggerRating)) return true;
-                if (eval(this.Unused)) return true;
                 if (this.Resistances != null)
                 {
                     if (eval(this.Resistances.Overall)) return true;
@@ -1051,7 +1032,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ArmorRating = eval(this.ArmorRating);
                 obj.BaseAddonIndex = eval(this.BaseAddonIndex);
                 obj.StaggerRating = eval(this.StaggerRating);
-                obj.Unused = eval(this.Unused);
                 if (Resistances != null)
                 {
                     obj.Resistances = new MaskItem<R, IEnumerable<MaskItemIndexed<R, DamageTypeValue.Mask<R>?>>?>(eval(this.Resistances.Overall), []);
@@ -1272,10 +1252,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(StaggerRating, "StaggerRating");
                     }
-                    if (printMask?.Unused ?? true)
-                    {
-                        sb.AppendItem(Unused, "Unused");
-                    }
                     if ((printMask?.Resistances?.Overall ?? true)
                         && Resistances is {} ResistancesItem)
                     {
@@ -1381,7 +1357,6 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ArmorRating;
             public Exception? BaseAddonIndex;
             public Exception? StaggerRating;
-            public Exception? Unused;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DamageTypeValue.ErrorMask?>>?>? Resistances;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
@@ -1449,8 +1424,6 @@ namespace Mutagen.Bethesda.Starfield
                         return BaseAddonIndex;
                     case Armor_FieldIndex.StaggerRating:
                         return StaggerRating;
-                    case Armor_FieldIndex.Unused:
-                        return Unused;
                     case Armor_FieldIndex.Resistances:
                         return Resistances;
                     case Armor_FieldIndex.AttachParentSlots:
@@ -1551,9 +1524,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Armor_FieldIndex.StaggerRating:
                         this.StaggerRating = ex;
-                        break;
-                    case Armor_FieldIndex.Unused:
-                        this.Unused = ex;
                         break;
                     case Armor_FieldIndex.Resistances:
                         this.Resistances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DamageTypeValue.ErrorMask?>>?>(ex, null);
@@ -1662,9 +1632,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Armor_FieldIndex.StaggerRating:
                         this.StaggerRating = (Exception?)obj;
                         break;
-                    case Armor_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
-                        break;
                     case Armor_FieldIndex.Resistances:
                         this.Resistances = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DamageTypeValue.ErrorMask?>>?>)obj;
                         break;
@@ -1716,7 +1683,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (ArmorRating != null) return true;
                 if (BaseAddonIndex != null) return true;
                 if (StaggerRating != null) return true;
-                if (Unused != null) return true;
                 if (Resistances != null) return true;
                 if (AttachParentSlots != null) return true;
                 if (ObjectTemplates != null) return true;
@@ -1865,9 +1831,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(StaggerRating, "StaggerRating");
                 }
-                {
-                    sb.AppendItem(Unused, "Unused");
-                }
                 if (Resistances is {} ResistancesItem)
                 {
                     sb.AppendLine("Resistances =>");
@@ -1961,7 +1924,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ArmorRating = this.ArmorRating.Combine(rhs.ArmorRating);
                 ret.BaseAddonIndex = this.BaseAddonIndex.Combine(rhs.BaseAddonIndex);
                 ret.StaggerRating = this.StaggerRating.Combine(rhs.StaggerRating);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.Resistances = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DamageTypeValue.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Resistances?.Overall, rhs.Resistances?.Overall), Noggog.ExceptionExt.Combine(this.Resistances?.Specific, rhs.Resistances?.Specific));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
@@ -2016,7 +1978,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool ArmorRating;
             public bool BaseAddonIndex;
             public bool StaggerRating;
-            public bool Unused;
             public DamageTypeValue.TranslationMask? Resistances;
             public bool AttachParentSlots;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
@@ -2048,7 +2009,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.ArmorRating = defaultOn;
                 this.BaseAddonIndex = defaultOn;
                 this.StaggerRating = defaultOn;
-                this.Unused = defaultOn;
                 this.AttachParentSlots = defaultOn;
             }
 
@@ -2084,7 +2044,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ArmorRating, null));
                 ret.Add((BaseAddonIndex, null));
                 ret.Add((StaggerRating, null));
-                ret.Add((Unused, null));
                 ret.Add((Resistances == null ? DefaultOn : !Resistances.GetCrystal().CopyNothing, Resistances?.GetCrystal()));
                 ret.Add((AttachParentSlots, null));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
@@ -2306,8 +2265,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32 Health { get; set; }
         new UInt16 ArmorRating { get; set; }
         new UInt16 BaseAddonIndex { get; set; }
-        new Byte StaggerRating { get; set; }
-        new MemorySlice<Byte> Unused { get; set; }
+        new UInt32 StaggerRating { get; set; }
         new ExtendedList<DamageTypeValue>? Resistances { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
         new ExtendedList<ObjectTemplate<Armor.Property>>? ObjectTemplates { get; set; }
@@ -2406,8 +2364,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt32 Health { get; }
         UInt16 ArmorRating { get; }
         UInt16 BaseAddonIndex { get; }
-        Byte StaggerRating { get; }
-        ReadOnlyMemorySlice<Byte> Unused { get; }
+        UInt32 StaggerRating { get; }
         IReadOnlyList<IDamageTypeValueGetter>? Resistances { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
         IReadOnlyList<IObjectTemplateGetter<Armor.Property>>? ObjectTemplates { get; }
@@ -2622,12 +2579,11 @@ namespace Mutagen.Bethesda.Starfield
         ArmorRating = 33,
         BaseAddonIndex = 34,
         StaggerRating = 35,
-        Unused = 36,
-        Resistances = 37,
-        AttachParentSlots = 38,
-        ObjectTemplates = 39,
-        Voice = 40,
-        Foley = 41,
+        Resistances = 36,
+        AttachParentSlots = 37,
+        ObjectTemplates = 38,
+        Voice = 39,
+        Foley = 40,
     }
     #endregion
 
@@ -2638,9 +2594,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 33;
+        public const ushort AdditionalFieldCount = 32;
 
-        public const ushort FieldCount = 42;
+        public const ushort FieldCount = 41;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -2824,8 +2780,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Health = default(UInt32);
             item.ArmorRating = default(UInt16);
             item.BaseAddonIndex = default(UInt16);
-            item.StaggerRating = default(Byte);
-            item.Unused = new byte[3];
+            item.StaggerRating = default(UInt32);
             item.Resistances = null;
             item.AttachParentSlots = null;
             item.ObjectTemplates = null;
@@ -3033,7 +2988,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.ArmorRating = item.ArmorRating == rhs.ArmorRating;
             ret.BaseAddonIndex = item.BaseAddonIndex == rhs.BaseAddonIndex;
             ret.StaggerRating = item.StaggerRating == rhs.StaggerRating;
-            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
             ret.Resistances = item.Resistances.CollectionEqualsHelper(
                 rhs.Resistances,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -3253,10 +3207,6 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.StaggerRating ?? true)
             {
                 sb.AppendItem(item.StaggerRating, "StaggerRating");
-            }
-            if (printMask?.Unused ?? true)
-            {
-                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
             }
             if ((printMask?.Resistances?.Overall ?? true)
                 && item.Resistances is {} ResistancesItem)
@@ -3503,10 +3453,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.StaggerRating != rhs.StaggerRating) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.Unused) ?? true))
-            {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.Resistances) ?? true))
             {
                 if (!lhs.Resistances.SequenceEqualNullable(rhs.Resistances, (l, r) => ((DamageTypeValueCommon)((IDamageTypeValueGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Armor_FieldIndex.Resistances)))) return false;
@@ -3632,7 +3578,6 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ArmorRating);
             hash.Add(item.BaseAddonIndex);
             hash.Add(item.StaggerRating);
-            hash.AddBytes(item.Unused);
             if (item.Resistances is {} Resistancesitem)
             {
                 foreach (var subItem in Resistancesitem)
@@ -4235,10 +4180,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.StaggerRating = rhs.StaggerRating;
             }
-            if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.Unused) ?? true))
-            {
-                item.Unused = rhs.Unused.ToArray();
-            }
             if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.Resistances) ?? true))
             {
                 errorMask?.PushIndex((int)Armor_FieldIndex.Resistances);
@@ -4708,9 +4649,6 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.ArmorRating);
                 writer.Write(item.BaseAddonIndex);
                 writer.Write(item.StaggerRating);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Unused);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IDamageTypeValueGetter>.Instance.Write(
                 writer: writer,
@@ -5080,14 +5018,11 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseAddonIndex");
                     item.BaseAddonIndex = dataFrame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
+                    if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "StaggerRating");
-                    item.StaggerRating = dataFrame.ReadUInt8();
+                    item.StaggerRating = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
-                    item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Armor_FieldIndex.Unused;
+                    return (int)Armor_FieldIndex.StaggerRating;
                 }
                 case RecordTypeInts.DAMA:
                 {
@@ -5324,13 +5259,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region StaggerRating
         private int _StaggerRatingLocation => _FNAMLocation!.Value.Min + 0x4;
-        private bool _StaggerRating_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _StaggerRatingLocation + 1 >= 1;
-        public Byte StaggerRating => _StaggerRating_IsSet ? _recordData.Span[_StaggerRatingLocation] : default(Byte);
-        #endregion
-        #region Unused
-        private int _UnusedLocation => _FNAMLocation!.Value.Min + 0x5;
-        private bool _Unused_IsSet => _FNAMLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unused => _Unused_IsSet ? _recordData.Span.Slice(_UnusedLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
+        private bool _StaggerRating_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _StaggerRatingLocation + 1 >= 4;
+        public UInt32 StaggerRating => _StaggerRating_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_StaggerRatingLocation, 4)) : default(UInt32);
         #endregion
         public IReadOnlyList<IDamageTypeValueGetter>? Resistances { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
@@ -5573,7 +5503,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.FNAM:
                 {
                     _FNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Armor_FieldIndex.Unused;
+                    return (int)Armor_FieldIndex.StaggerRating;
                 }
                 case RecordTypeInts.DAMA:
                 {

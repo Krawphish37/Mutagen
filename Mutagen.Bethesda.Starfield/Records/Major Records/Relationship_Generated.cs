@@ -78,8 +78,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Rank
         public Relationship.RankType Rank { get; set; } = default(Relationship.RankType);
         #endregion
-        #region Unknown
-        public Byte Unknown { get; set; } = default(Byte);
+        #region Unused
+        public Byte Unused { get; set; } = default(Byte);
         #endregion
         #region Flags
         public Relationship.Flag Flags { get; set; } = default(Relationship.Flag);
@@ -122,7 +122,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Parent = initialValue;
                 this.Child = initialValue;
                 this.Rank = initialValue;
-                this.Unknown = initialValue;
+                this.Unused = initialValue;
                 this.Flags = initialValue;
                 this.AssociationType = initialValue;
             }
@@ -140,7 +140,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Parent,
                 TItem Child,
                 TItem Rank,
-                TItem Unknown,
+                TItem Unused,
                 TItem Flags,
                 TItem AssociationType)
             : base(
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Parent = Parent;
                 this.Child = Child;
                 this.Rank = Rank;
-                this.Unknown = Unknown;
+                this.Unused = Unused;
                 this.Flags = Flags;
                 this.AssociationType = AssociationType;
             }
@@ -174,7 +174,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Parent;
             public TItem Child;
             public TItem Rank;
-            public TItem Unknown;
+            public TItem Unused;
             public TItem Flags;
             public TItem AssociationType;
             #endregion
@@ -193,7 +193,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Parent, rhs.Parent)) return false;
                 if (!object.Equals(this.Child, rhs.Child)) return false;
                 if (!object.Equals(this.Rank, rhs.Rank)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.AssociationType, rhs.AssociationType)) return false;
                 return true;
@@ -204,7 +204,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Parent);
                 hash.Add(this.Child);
                 hash.Add(this.Rank);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unused);
                 hash.Add(this.Flags);
                 hash.Add(this.AssociationType);
                 hash.Add(base.GetHashCode());
@@ -220,7 +220,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Parent)) return false;
                 if (!eval(this.Child)) return false;
                 if (!eval(this.Rank)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unused)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.AssociationType)) return false;
                 return true;
@@ -234,7 +234,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Parent)) return true;
                 if (eval(this.Child)) return true;
                 if (eval(this.Rank)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unused)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.AssociationType)) return true;
                 return false;
@@ -255,7 +255,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Parent = eval(this.Parent);
                 obj.Child = eval(this.Child);
                 obj.Rank = eval(this.Rank);
-                obj.Unknown = eval(this.Unknown);
+                obj.Unused = eval(this.Unused);
                 obj.Flags = eval(this.Flags);
                 obj.AssociationType = eval(this.AssociationType);
             }
@@ -288,9 +288,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Rank, "Rank");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                     if (printMask?.Flags ?? true)
                     {
@@ -314,7 +314,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Parent;
             public Exception? Child;
             public Exception? Rank;
-            public Exception? Unknown;
+            public Exception? Unused;
             public Exception? Flags;
             public Exception? AssociationType;
             #endregion
@@ -331,8 +331,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Child;
                     case Relationship_FieldIndex.Rank:
                         return Rank;
-                    case Relationship_FieldIndex.Unknown:
-                        return Unknown;
+                    case Relationship_FieldIndex.Unused:
+                        return Unused;
                     case Relationship_FieldIndex.Flags:
                         return Flags;
                     case Relationship_FieldIndex.AssociationType:
@@ -356,8 +356,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Relationship_FieldIndex.Rank:
                         this.Rank = ex;
                         break;
-                    case Relationship_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case Relationship_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     case Relationship_FieldIndex.Flags:
                         this.Flags = ex;
@@ -385,8 +385,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Relationship_FieldIndex.Rank:
                         this.Rank = (Exception?)obj;
                         break;
-                    case Relationship_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case Relationship_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     case Relationship_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
@@ -406,7 +406,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Parent != null) return true;
                 if (Child != null) return true;
                 if (Rank != null) return true;
-                if (Unknown != null) return true;
+                if (Unused != null) return true;
                 if (Flags != null) return true;
                 if (AssociationType != null) return true;
                 return false;
@@ -445,7 +445,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Rank, "Rank");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 {
                     sb.AppendItem(Flags, "Flags");
@@ -464,7 +464,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Parent = this.Parent.Combine(rhs.Parent);
                 ret.Child = this.Child.Combine(rhs.Child);
                 ret.Rank = this.Rank.Combine(rhs.Rank);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.AssociationType = this.AssociationType.Combine(rhs.AssociationType);
                 return ret;
@@ -492,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Parent;
             public bool Child;
             public bool Rank;
-            public bool Unknown;
+            public bool Unused;
             public bool Flags;
             public bool AssociationType;
             #endregion
@@ -506,7 +506,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Parent = defaultOn;
                 this.Child = defaultOn;
                 this.Rank = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unused = defaultOn;
                 this.Flags = defaultOn;
                 this.AssociationType = defaultOn;
             }
@@ -519,7 +519,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Parent, null));
                 ret.Add((Child, null));
                 ret.Add((Rank, null));
-                ret.Add((Unknown, null));
+                ret.Add((Unused, null));
                 ret.Add((Flags, null));
                 ret.Add((AssociationType, null));
             }
@@ -672,7 +672,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<INpcGetter> Parent { get; set; }
         new IFormLink<INpcGetter> Child { get; set; }
         new Relationship.RankType Rank { get; set; }
-        new Byte Unknown { get; set; }
+        new Byte Unused { get; set; }
         new Relationship.Flag Flags { get; set; }
         new IFormLink<IStarfieldMajorRecordGetter> AssociationType { get; set; }
     }
@@ -696,7 +696,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<INpcGetter> Parent { get; }
         IFormLinkGetter<INpcGetter> Child { get; }
         Relationship.RankType Rank { get; }
-        Byte Unknown { get; }
+        Byte Unused { get; }
         Relationship.Flag Flags { get; }
         IFormLinkGetter<IStarfieldMajorRecordGetter> AssociationType { get; }
 
@@ -880,7 +880,7 @@ namespace Mutagen.Bethesda.Starfield
         Parent = 9,
         Child = 10,
         Rank = 11,
-        Unknown = 12,
+        Unused = 12,
         Flags = 13,
         AssociationType = 14,
     }
@@ -976,7 +976,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Parent.Clear();
             item.Child.Clear();
             item.Rank = default(Relationship.RankType);
-            item.Unknown = default(Byte);
+            item.Unused = default(Byte);
             item.Flags = default(Relationship.Flag);
             item.AssociationType.Clear();
             base.Clear(item);
@@ -1069,7 +1069,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Parent = item.Parent.Equals(rhs.Parent);
             ret.Child = item.Child.Equals(rhs.Child);
             ret.Rank = item.Rank == rhs.Rank;
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unused = item.Unused == rhs.Unused;
             ret.Flags = item.Flags == rhs.Flags;
             ret.AssociationType = item.AssociationType.Equals(rhs.AssociationType);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1133,9 +1133,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Rank, "Rank");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Unused, "Unused");
             }
             if (printMask?.Flags ?? true)
             {
@@ -1215,9 +1215,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Rank != rhs.Rank) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Relationship_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Relationship_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Relationship_FieldIndex.Flags) ?? true))
             {
@@ -1258,7 +1258,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Parent);
             hash.Add(item.Child);
             hash.Add(item.Rank);
-            hash.Add(item.Unknown);
+            hash.Add(item.Unused);
             hash.Add(item.Flags);
             hash.Add(item.AssociationType);
             hash.Add(base.GetHashCode());
@@ -1401,9 +1401,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Rank = rhs.Rank;
             }
-            if ((copyMask?.GetShouldTranslate((int)Relationship_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Relationship_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)Relationship_FieldIndex.Flags) ?? true))
             {
@@ -1594,7 +1594,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Rank,
                     length: 2);
-                writer.Write(item.Unknown);
+                writer.Write(item.Unused);
                 EnumBinaryTranslation<Relationship.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
@@ -1690,8 +1690,8 @@ namespace Mutagen.Bethesda.Starfield
                         length: 2);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
+                    item.Unused = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
@@ -1780,10 +1780,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Rank_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _RankLocation + 1 >= 2;
         public Relationship.RankType Rank => _Rank_IsSet ? (Relationship.RankType)BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_RankLocation, 0x2)) : default(Relationship.RankType);
         #endregion
-        #region Unknown
-        private int _UnknownLocation => _DATALocation!.Value.Min + 0xA;
-        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 1;
-        public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
+        #region Unused
+        private int _UnusedLocation => _DATALocation!.Value.Min + 0xA;
+        private bool _Unused_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnusedLocation + 1 >= 1;
+        public Byte Unused => _Unused_IsSet ? _recordData.Span[_UnusedLocation] : default(Byte);
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;

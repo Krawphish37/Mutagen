@@ -56,26 +56,26 @@ namespace Mutagen.Bethesda.Starfield
         #region Strength
         public P3Float Strength { get; set; } = default(P3Float);
         #endregion
-        #region Unknown
-        public Single Unknown { get; set; } = default(Single);
+        #region Unused
+        public Single Unused { get; set; } = default(Single);
         #endregion
         #region Damp
         public P3Float Damp { get; set; } = default(P3Float);
         #endregion
-        #region Unknown2
-        public Single Unknown2 { get; set; } = default(Single);
+        #region Unused2
+        public Single Unused2 { get; set; } = default(Single);
         #endregion
         #region Scale
         public P3Float Scale { get; set; } = default(P3Float);
         #endregion
-        #region Unknown3
-        public Single Unknown3 { get; set; } = default(Single);
+        #region Unused3
+        public Single Unused3 { get; set; } = default(Single);
         #endregion
         #region MaxDist
         public P3Float MaxDist { get; set; } = default(P3Float);
         #endregion
-        #region Unknown4
-        public Single Unknown4 { get; set; } = default(Single);
+        #region Unused4
+        public Single Unused4 { get; set; } = default(Single);
         #endregion
         #region LookAtParent
         public Boolean LookAtParent { get; set; } = default(Boolean);
@@ -122,13 +122,13 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Strength = initialValue;
-                this.Unknown = initialValue;
+                this.Unused = initialValue;
                 this.Damp = initialValue;
-                this.Unknown2 = initialValue;
+                this.Unused2 = initialValue;
                 this.Scale = initialValue;
-                this.Unknown3 = initialValue;
+                this.Unused3 = initialValue;
                 this.MaxDist = initialValue;
-                this.Unknown4 = initialValue;
+                this.Unused4 = initialValue;
                 this.LookAtParent = initialValue;
             }
 
@@ -137,13 +137,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Target,
                 TItem MaxAnimationDistance,
                 TItem Strength,
-                TItem Unknown,
+                TItem Unused,
                 TItem Damp,
-                TItem Unknown2,
+                TItem Unused2,
                 TItem Scale,
-                TItem Unknown3,
+                TItem Unused3,
                 TItem MaxDist,
-                TItem Unknown4,
+                TItem Unused4,
                 TItem LookAtParent)
             : base(
                 Driver: Driver,
@@ -151,13 +151,13 @@ namespace Mutagen.Bethesda.Starfield
                 MaxAnimationDistance: MaxAnimationDistance)
             {
                 this.Strength = Strength;
-                this.Unknown = Unknown;
+                this.Unused = Unused;
                 this.Damp = Damp;
-                this.Unknown2 = Unknown2;
+                this.Unused2 = Unused2;
                 this.Scale = Scale;
-                this.Unknown3 = Unknown3;
+                this.Unused3 = Unused3;
                 this.MaxDist = MaxDist;
-                this.Unknown4 = Unknown4;
+                this.Unused4 = Unused4;
                 this.LookAtParent = LookAtParent;
             }
 
@@ -171,13 +171,13 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Strength;
-            public TItem Unknown;
+            public TItem Unused;
             public TItem Damp;
-            public TItem Unknown2;
+            public TItem Unused2;
             public TItem Scale;
-            public TItem Unknown3;
+            public TItem Unused3;
             public TItem MaxDist;
-            public TItem Unknown4;
+            public TItem Unused4;
             public TItem LookAtParent;
             #endregion
 
@@ -193,13 +193,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Strength, rhs.Strength)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.Damp, rhs.Damp)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
                 if (!object.Equals(this.Scale, rhs.Scale)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unused3, rhs.Unused3)) return false;
                 if (!object.Equals(this.MaxDist, rhs.MaxDist)) return false;
-                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Unused4, rhs.Unused4)) return false;
                 if (!object.Equals(this.LookAtParent, rhs.LookAtParent)) return false;
                 return true;
             }
@@ -207,13 +207,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Strength);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unused);
                 hash.Add(this.Damp);
-                hash.Add(this.Unknown2);
+                hash.Add(this.Unused2);
                 hash.Add(this.Scale);
-                hash.Add(this.Unknown3);
+                hash.Add(this.Unused3);
                 hash.Add(this.MaxDist);
-                hash.Add(this.Unknown4);
+                hash.Add(this.Unused4);
                 hash.Add(this.LookAtParent);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -226,13 +226,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!base.All(eval)) return false;
                 if (!eval(this.Strength)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unused)) return false;
                 if (!eval(this.Damp)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unused2)) return false;
                 if (!eval(this.Scale)) return false;
-                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unused3)) return false;
                 if (!eval(this.MaxDist)) return false;
-                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Unused4)) return false;
                 if (!eval(this.LookAtParent)) return false;
                 return true;
             }
@@ -243,13 +243,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (base.Any(eval)) return true;
                 if (eval(this.Strength)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unused)) return true;
                 if (eval(this.Damp)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unused2)) return true;
                 if (eval(this.Scale)) return true;
-                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unused3)) return true;
                 if (eval(this.MaxDist)) return true;
-                if (eval(this.Unknown4)) return true;
+                if (eval(this.Unused4)) return true;
                 if (eval(this.LookAtParent)) return true;
                 return false;
             }
@@ -267,13 +267,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Strength = eval(this.Strength);
-                obj.Unknown = eval(this.Unknown);
+                obj.Unused = eval(this.Unused);
                 obj.Damp = eval(this.Damp);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unused2 = eval(this.Unused2);
                 obj.Scale = eval(this.Scale);
-                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unused3 = eval(this.Unused3);
                 obj.MaxDist = eval(this.MaxDist);
-                obj.Unknown4 = eval(this.Unknown4);
+                obj.Unused4 = eval(this.Unused4);
                 obj.LookAtParent = eval(this.LookAtParent);
             }
             #endregion
@@ -297,33 +297,33 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Strength, "Strength");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                     if (printMask?.Damp ?? true)
                     {
                         sb.AppendItem(Damp, "Damp");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.Unused2 ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(Unused2, "Unused2");
                     }
                     if (printMask?.Scale ?? true)
                     {
                         sb.AppendItem(Scale, "Scale");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.Unused3 ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(Unused3, "Unused3");
                     }
                     if (printMask?.MaxDist ?? true)
                     {
                         sb.AppendItem(MaxDist, "MaxDist");
                     }
-                    if (printMask?.Unknown4 ?? true)
+                    if (printMask?.Unused4 ?? true)
                     {
-                        sb.AppendItem(Unknown4, "Unknown4");
+                        sb.AppendItem(Unused4, "Unused4");
                     }
                     if (printMask?.LookAtParent ?? true)
                     {
@@ -341,13 +341,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public Exception? Strength;
-            public Exception? Unknown;
+            public Exception? Unused;
             public Exception? Damp;
-            public Exception? Unknown2;
+            public Exception? Unused2;
             public Exception? Scale;
-            public Exception? Unknown3;
+            public Exception? Unused3;
             public Exception? MaxDist;
-            public Exception? Unknown4;
+            public Exception? Unused4;
             public Exception? LookAtParent;
             #endregion
 
@@ -359,20 +359,20 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case BoneModifierSpringBoneData_FieldIndex.Strength:
                         return Strength;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown:
-                        return Unknown;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused:
+                        return Unused;
                     case BoneModifierSpringBoneData_FieldIndex.Damp:
                         return Damp;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused2:
+                        return Unused2;
                     case BoneModifierSpringBoneData_FieldIndex.Scale:
                         return Scale;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown3:
-                        return Unknown3;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused3:
+                        return Unused3;
                     case BoneModifierSpringBoneData_FieldIndex.MaxDist:
                         return MaxDist;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown4:
-                        return Unknown4;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused4:
+                        return Unused4;
                     case BoneModifierSpringBoneData_FieldIndex.LookAtParent:
                         return LookAtParent;
                     default:
@@ -388,26 +388,26 @@ namespace Mutagen.Bethesda.Starfield
                     case BoneModifierSpringBoneData_FieldIndex.Strength:
                         this.Strength = ex;
                         break;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     case BoneModifierSpringBoneData_FieldIndex.Damp:
                         this.Damp = ex;
                         break;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused2:
+                        this.Unused2 = ex;
                         break;
                     case BoneModifierSpringBoneData_FieldIndex.Scale:
                         this.Scale = ex;
                         break;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused3:
+                        this.Unused3 = ex;
                         break;
                     case BoneModifierSpringBoneData_FieldIndex.MaxDist:
                         this.MaxDist = ex;
                         break;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown4:
-                        this.Unknown4 = ex;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused4:
+                        this.Unused4 = ex;
                         break;
                     case BoneModifierSpringBoneData_FieldIndex.LookAtParent:
                         this.LookAtParent = ex;
@@ -426,26 +426,26 @@ namespace Mutagen.Bethesda.Starfield
                     case BoneModifierSpringBoneData_FieldIndex.Strength:
                         this.Strength = (Exception?)obj;
                         break;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     case BoneModifierSpringBoneData_FieldIndex.Damp:
                         this.Damp = (Exception?)obj;
                         break;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused2:
+                        this.Unused2 = (Exception?)obj;
                         break;
                     case BoneModifierSpringBoneData_FieldIndex.Scale:
                         this.Scale = (Exception?)obj;
                         break;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused3:
+                        this.Unused3 = (Exception?)obj;
                         break;
                     case BoneModifierSpringBoneData_FieldIndex.MaxDist:
                         this.MaxDist = (Exception?)obj;
                         break;
-                    case BoneModifierSpringBoneData_FieldIndex.Unknown4:
-                        this.Unknown4 = (Exception?)obj;
+                    case BoneModifierSpringBoneData_FieldIndex.Unused4:
+                        this.Unused4 = (Exception?)obj;
                         break;
                     case BoneModifierSpringBoneData_FieldIndex.LookAtParent:
                         this.LookAtParent = (Exception?)obj;
@@ -460,13 +460,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Strength != null) return true;
-                if (Unknown != null) return true;
+                if (Unused != null) return true;
                 if (Damp != null) return true;
-                if (Unknown2 != null) return true;
+                if (Unused2 != null) return true;
                 if (Scale != null) return true;
-                if (Unknown3 != null) return true;
+                if (Unused3 != null) return true;
                 if (MaxDist != null) return true;
-                if (Unknown4 != null) return true;
+                if (Unused4 != null) return true;
                 if (LookAtParent != null) return true;
                 return false;
             }
@@ -498,25 +498,25 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Strength, "Strength");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 {
                     sb.AppendItem(Damp, "Damp");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(Unused2, "Unused2");
                 }
                 {
                     sb.AppendItem(Scale, "Scale");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(Unused3, "Unused3");
                 }
                 {
                     sb.AppendItem(MaxDist, "MaxDist");
                 }
                 {
-                    sb.AppendItem(Unknown4, "Unknown4");
+                    sb.AppendItem(Unused4, "Unused4");
                 }
                 {
                     sb.AppendItem(LookAtParent, "LookAtParent");
@@ -530,13 +530,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Strength = this.Strength.Combine(rhs.Strength);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.Damp = this.Damp.Combine(rhs.Damp);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
                 ret.Scale = this.Scale.Combine(rhs.Scale);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unused3 = this.Unused3.Combine(rhs.Unused3);
                 ret.MaxDist = this.MaxDist.Combine(rhs.MaxDist);
-                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Unused4 = this.Unused4.Combine(rhs.Unused4);
                 ret.LookAtParent = this.LookAtParent.Combine(rhs.LookAtParent);
                 return ret;
             }
@@ -561,13 +561,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public bool Strength;
-            public bool Unknown;
+            public bool Unused;
             public bool Damp;
-            public bool Unknown2;
+            public bool Unused2;
             public bool Scale;
-            public bool Unknown3;
+            public bool Unused3;
             public bool MaxDist;
-            public bool Unknown4;
+            public bool Unused4;
             public bool LookAtParent;
             #endregion
 
@@ -578,13 +578,13 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.Strength = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unused = defaultOn;
                 this.Damp = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.Unused2 = defaultOn;
                 this.Scale = defaultOn;
-                this.Unknown3 = defaultOn;
+                this.Unused3 = defaultOn;
                 this.MaxDist = defaultOn;
-                this.Unknown4 = defaultOn;
+                this.Unused4 = defaultOn;
                 this.LookAtParent = defaultOn;
             }
 
@@ -594,13 +594,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Strength, null));
-                ret.Add((Unknown, null));
+                ret.Add((Unused, null));
                 ret.Add((Damp, null));
-                ret.Add((Unknown2, null));
+                ret.Add((Unused2, null));
                 ret.Add((Scale, null));
-                ret.Add((Unknown3, null));
+                ret.Add((Unused3, null));
                 ret.Add((MaxDist, null));
-                ret.Add((Unknown4, null));
+                ret.Add((Unused4, null));
                 ret.Add((LookAtParent, null));
             }
 
@@ -674,13 +674,13 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IBoneModifierSpringBoneData>
     {
         new P3Float Strength { get; set; }
-        new Single Unknown { get; set; }
+        new Single Unused { get; set; }
         new P3Float Damp { get; set; }
-        new Single Unknown2 { get; set; }
+        new Single Unused2 { get; set; }
         new P3Float Scale { get; set; }
-        new Single Unknown3 { get; set; }
+        new Single Unused3 { get; set; }
         new P3Float MaxDist { get; set; }
-        new Single Unknown4 { get; set; }
+        new Single Unused4 { get; set; }
         new Boolean LookAtParent { get; set; }
     }
 
@@ -691,13 +691,13 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => BoneModifierSpringBoneData_Registration.Instance;
         P3Float Strength { get; }
-        Single Unknown { get; }
+        Single Unused { get; }
         P3Float Damp { get; }
-        Single Unknown2 { get; }
+        Single Unused2 { get; }
         P3Float Scale { get; }
-        Single Unknown3 { get; }
+        Single Unused3 { get; }
         P3Float MaxDist { get; }
-        Single Unknown4 { get; }
+        Single Unused4 { get; }
         Boolean LookAtParent { get; }
 
     }
@@ -847,13 +847,13 @@ namespace Mutagen.Bethesda.Starfield
         Target = 1,
         MaxAnimationDistance = 2,
         Strength = 3,
-        Unknown = 4,
+        Unused = 4,
         Damp = 5,
-        Unknown2 = 6,
+        Unused2 = 6,
         Scale = 7,
-        Unknown3 = 8,
+        Unused3 = 8,
         MaxDist = 9,
-        Unknown4 = 10,
+        Unused4 = 10,
         LookAtParent = 11,
     }
     #endregion
@@ -934,13 +934,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Strength = default(P3Float);
-            item.Unknown = default(Single);
+            item.Unused = default(Single);
             item.Damp = default(P3Float);
-            item.Unknown2 = default(Single);
+            item.Unused2 = default(Single);
             item.Scale = default(P3Float);
-            item.Unknown3 = default(Single);
+            item.Unused3 = default(Single);
             item.MaxDist = default(P3Float);
-            item.Unknown4 = default(Single);
+            item.Unused4 = default(Single);
             item.LookAtParent = default(Boolean);
             base.Clear(item);
         }
@@ -1009,13 +1009,13 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Strength = item.Strength.Equals(rhs.Strength);
-            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
+            ret.Unused = item.Unused.EqualsWithin(rhs.Unused);
             ret.Damp = item.Damp.Equals(rhs.Damp);
-            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.Unused2 = item.Unused2.EqualsWithin(rhs.Unused2);
             ret.Scale = item.Scale.Equals(rhs.Scale);
-            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.Unused3 = item.Unused3.EqualsWithin(rhs.Unused3);
             ret.MaxDist = item.MaxDist.Equals(rhs.MaxDist);
-            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Unused4 = item.Unused4.EqualsWithin(rhs.Unused4);
             ret.LookAtParent = item.LookAtParent == rhs.LookAtParent;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1070,33 +1070,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Strength, "Strength");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Unused, "Unused");
             }
             if (printMask?.Damp ?? true)
             {
                 sb.AppendItem(item.Damp, "Damp");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.Unused2 ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.Unused2, "Unused2");
             }
             if (printMask?.Scale ?? true)
             {
                 sb.AppendItem(item.Scale, "Scale");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.Unused3 ?? true)
             {
-                sb.AppendItem(item.Unknown3, "Unknown3");
+                sb.AppendItem(item.Unused3, "Unused3");
             }
             if (printMask?.MaxDist ?? true)
             {
                 sb.AppendItem(item.MaxDist, "MaxDist");
             }
-            if (printMask?.Unknown4 ?? true)
+            if (printMask?.Unused4 ?? true)
             {
-                sb.AppendItem(item.Unknown4, "Unknown4");
+                sb.AppendItem(item.Unused4, "Unused4");
             }
             if (printMask?.LookAtParent ?? true)
             {
@@ -1131,33 +1131,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Strength.Equals(rhs.Strength)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unused) ?? true))
             {
-                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
+                if (!lhs.Unused.EqualsWithin(rhs.Unused)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Damp) ?? true))
             {
                 if (!lhs.Damp.Equals(rhs.Damp)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unused2) ?? true))
             {
-                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+                if (!lhs.Unused2.EqualsWithin(rhs.Unused2)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Scale) ?? true))
             {
                 if (!lhs.Scale.Equals(rhs.Scale)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unused3) ?? true))
             {
-                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+                if (!lhs.Unused3.EqualsWithin(rhs.Unused3)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.MaxDist) ?? true))
             {
                 if (!lhs.MaxDist.Equals(rhs.MaxDist)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unknown4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unused4) ?? true))
             {
-                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
+                if (!lhs.Unused4.EqualsWithin(rhs.Unused4)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.LookAtParent) ?? true))
             {
@@ -1181,13 +1181,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Strength);
-            hash.Add(item.Unknown);
+            hash.Add(item.Unused);
             hash.Add(item.Damp);
-            hash.Add(item.Unknown2);
+            hash.Add(item.Unused2);
             hash.Add(item.Scale);
-            hash.Add(item.Unknown3);
+            hash.Add(item.Unused3);
             hash.Add(item.MaxDist);
-            hash.Add(item.Unknown4);
+            hash.Add(item.Unused4);
             hash.Add(item.LookAtParent);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1237,33 +1237,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Strength = rhs.Strength;
             }
-            if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Damp) ?? true))
             {
                 item.Damp = rhs.Damp;
             }
-            if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unused2) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.Unused2 = rhs.Unused2;
             }
             if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Scale) ?? true))
             {
                 item.Scale = rhs.Scale;
             }
-            if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unused3) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3;
+                item.Unused3 = rhs.Unused3;
             }
             if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.MaxDist) ?? true))
             {
                 item.MaxDist = rhs.MaxDist;
             }
-            if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unknown4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.Unused4) ?? true))
             {
-                item.Unknown4 = rhs.Unknown4;
+                item.Unused4 = rhs.Unused4;
             }
             if ((copyMask?.GetShouldTranslate((int)BoneModifierSpringBoneData_FieldIndex.LookAtParent) ?? true))
             {
@@ -1397,25 +1397,25 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Strength);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown);
+                item: item.Unused);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Damp);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown2);
+                item: item.Unused2);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Scale);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown3);
+                item: item.Unused3);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.MaxDist);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown4);
+                item: item.Unused4);
             writer.Write(item.LookAtParent);
         }
 
@@ -1467,26 +1467,26 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Strength");
             item.Strength = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Damp");
             item.Damp = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
+            item.Unused2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Scale");
             item.Scale = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
-            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused3");
+            item.Unused3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxDist");
             item.MaxDist = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
-            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused4");
+            item.Unused4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LookAtParent");
             item.LookAtParent = frame.ReadBoolean();
@@ -1538,13 +1538,13 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public P3Float Strength => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(TargetEndingPos + 0x4, 0xC));
-        public Single Unknown => _structData.Slice(TargetEndingPos + 0x10, 0x4).Float();
+        public Single Unused => _structData.Slice(TargetEndingPos + 0x10, 0x4).Float();
         public P3Float Damp => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(TargetEndingPos + 0x14, 0xC));
-        public Single Unknown2 => _structData.Slice(TargetEndingPos + 0x20, 0x4).Float();
+        public Single Unused2 => _structData.Slice(TargetEndingPos + 0x20, 0x4).Float();
         public P3Float Scale => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(TargetEndingPos + 0x24, 0xC));
-        public Single Unknown3 => _structData.Slice(TargetEndingPos + 0x30, 0x4).Float();
+        public Single Unused3 => _structData.Slice(TargetEndingPos + 0x30, 0x4).Float();
         public P3Float MaxDist => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(TargetEndingPos + 0x34, 0xC));
-        public Single Unknown4 => _structData.Slice(TargetEndingPos + 0x40, 0x4).Float();
+        public Single Unused4 => _structData.Slice(TargetEndingPos + 0x40, 0x4).Float();
         public Boolean LookAtParent => _structData.Slice(TargetEndingPos + 0x44, 0x1)[0] >= 1;
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -351,23 +351,23 @@ namespace Mutagen.Bethesda.Starfield
         #region ControlsSteeringPidFirstPersonDValue
         public Single ControlsSteeringPidFirstPersonDValue { get; set; } = default(Single);
         #endregion
-        #region Unknown1
-        public Single Unknown1 { get; set; } = default(Single);
+        #region LevelingSoftAngle
+        public Single LevelingSoftAngle { get; set; } = default(Single);
         #endregion
-        #region Unknown2
-        public Single Unknown2 { get; set; } = default(Single);
+        #region LevelingSoftStrength
+        public Single LevelingSoftStrength { get; set; } = default(Single);
         #endregion
-        #region Unknown3
-        public Single Unknown3 { get; set; } = default(Single);
+        #region LevelingSoftDamp
+        public Single LevelingSoftDamp { get; set; } = default(Single);
         #endregion
-        #region Unknown4
-        public Single Unknown4 { get; set; } = default(Single);
+        #region LevelingHardAngle
+        public Single LevelingHardAngle { get; set; } = default(Single);
         #endregion
-        #region Unknown5
-        public Single Unknown5 { get; set; } = default(Single);
+        #region LevelingHardStrength
+        public Single LevelingHardStrength { get; set; } = default(Single);
         #endregion
-        #region Unknown6
-        public Single Unknown6 { get; set; } = default(Single);
+        #region LevelingHardDamp
+        public Single LevelingHardDamp { get; set; } = default(Single);
         #endregion
         #region CameraBaseZoomFirstPerson
         public Single CameraBaseZoomFirstPerson { get; set; } = default(Single);
@@ -625,12 +625,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.ControlsSteeringPidFirstPersonPValue = initialValue;
                 this.ControlsSteeringPidFirstPersonIValue = initialValue;
                 this.ControlsSteeringPidFirstPersonDValue = initialValue;
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
-                this.Unknown3 = initialValue;
-                this.Unknown4 = initialValue;
-                this.Unknown5 = initialValue;
-                this.Unknown6 = initialValue;
+                this.LevelingSoftAngle = initialValue;
+                this.LevelingSoftStrength = initialValue;
+                this.LevelingSoftDamp = initialValue;
+                this.LevelingHardAngle = initialValue;
+                this.LevelingHardStrength = initialValue;
+                this.LevelingHardDamp = initialValue;
                 this.CameraBaseZoomFirstPerson = initialValue;
                 this.CameraBaseZoomThirdPersonNear = initialValue;
                 this.CameraBaseZoomThirdPersonFar = initialValue;
@@ -773,12 +773,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ControlsSteeringPidFirstPersonPValue,
                 TItem ControlsSteeringPidFirstPersonIValue,
                 TItem ControlsSteeringPidFirstPersonDValue,
-                TItem Unknown1,
-                TItem Unknown2,
-                TItem Unknown3,
-                TItem Unknown4,
-                TItem Unknown5,
-                TItem Unknown6,
+                TItem LevelingSoftAngle,
+                TItem LevelingSoftStrength,
+                TItem LevelingSoftDamp,
+                TItem LevelingHardAngle,
+                TItem LevelingHardStrength,
+                TItem LevelingHardDamp,
                 TItem CameraBaseZoomFirstPerson,
                 TItem CameraBaseZoomThirdPersonNear,
                 TItem CameraBaseZoomThirdPersonFar,
@@ -919,12 +919,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.ControlsSteeringPidFirstPersonPValue = ControlsSteeringPidFirstPersonPValue;
                 this.ControlsSteeringPidFirstPersonIValue = ControlsSteeringPidFirstPersonIValue;
                 this.ControlsSteeringPidFirstPersonDValue = ControlsSteeringPidFirstPersonDValue;
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
-                this.Unknown3 = Unknown3;
-                this.Unknown4 = Unknown4;
-                this.Unknown5 = Unknown5;
-                this.Unknown6 = Unknown6;
+                this.LevelingSoftAngle = LevelingSoftAngle;
+                this.LevelingSoftStrength = LevelingSoftStrength;
+                this.LevelingSoftDamp = LevelingSoftDamp;
+                this.LevelingHardAngle = LevelingHardAngle;
+                this.LevelingHardStrength = LevelingHardStrength;
+                this.LevelingHardDamp = LevelingHardDamp;
                 this.CameraBaseZoomFirstPerson = CameraBaseZoomFirstPerson;
                 this.CameraBaseZoomThirdPersonNear = CameraBaseZoomThirdPersonNear;
                 this.CameraBaseZoomThirdPersonFar = CameraBaseZoomThirdPersonFar;
@@ -1075,12 +1075,12 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ControlsSteeringPidFirstPersonPValue;
             public TItem ControlsSteeringPidFirstPersonIValue;
             public TItem ControlsSteeringPidFirstPersonDValue;
-            public TItem Unknown1;
-            public TItem Unknown2;
-            public TItem Unknown3;
-            public TItem Unknown4;
-            public TItem Unknown5;
-            public TItem Unknown6;
+            public TItem LevelingSoftAngle;
+            public TItem LevelingSoftStrength;
+            public TItem LevelingSoftDamp;
+            public TItem LevelingHardAngle;
+            public TItem LevelingHardStrength;
+            public TItem LevelingHardDamp;
             public TItem CameraBaseZoomFirstPerson;
             public TItem CameraBaseZoomThirdPersonNear;
             public TItem CameraBaseZoomThirdPersonFar;
@@ -1232,12 +1232,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ControlsSteeringPidFirstPersonPValue, rhs.ControlsSteeringPidFirstPersonPValue)) return false;
                 if (!object.Equals(this.ControlsSteeringPidFirstPersonIValue, rhs.ControlsSteeringPidFirstPersonIValue)) return false;
                 if (!object.Equals(this.ControlsSteeringPidFirstPersonDValue, rhs.ControlsSteeringPidFirstPersonDValue)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
-                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
-                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
-                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
+                if (!object.Equals(this.LevelingSoftAngle, rhs.LevelingSoftAngle)) return false;
+                if (!object.Equals(this.LevelingSoftStrength, rhs.LevelingSoftStrength)) return false;
+                if (!object.Equals(this.LevelingSoftDamp, rhs.LevelingSoftDamp)) return false;
+                if (!object.Equals(this.LevelingHardAngle, rhs.LevelingHardAngle)) return false;
+                if (!object.Equals(this.LevelingHardStrength, rhs.LevelingHardStrength)) return false;
+                if (!object.Equals(this.LevelingHardDamp, rhs.LevelingHardDamp)) return false;
                 if (!object.Equals(this.CameraBaseZoomFirstPerson, rhs.CameraBaseZoomFirstPerson)) return false;
                 if (!object.Equals(this.CameraBaseZoomThirdPersonNear, rhs.CameraBaseZoomThirdPersonNear)) return false;
                 if (!object.Equals(this.CameraBaseZoomThirdPersonFar, rhs.CameraBaseZoomThirdPersonFar)) return false;
@@ -1382,12 +1382,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ControlsSteeringPidFirstPersonPValue);
                 hash.Add(this.ControlsSteeringPidFirstPersonIValue);
                 hash.Add(this.ControlsSteeringPidFirstPersonDValue);
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
-                hash.Add(this.Unknown3);
-                hash.Add(this.Unknown4);
-                hash.Add(this.Unknown5);
-                hash.Add(this.Unknown6);
+                hash.Add(this.LevelingSoftAngle);
+                hash.Add(this.LevelingSoftStrength);
+                hash.Add(this.LevelingSoftDamp);
+                hash.Add(this.LevelingHardAngle);
+                hash.Add(this.LevelingHardStrength);
+                hash.Add(this.LevelingHardDamp);
                 hash.Add(this.CameraBaseZoomFirstPerson);
                 hash.Add(this.CameraBaseZoomThirdPersonNear);
                 hash.Add(this.CameraBaseZoomThirdPersonFar);
@@ -1535,12 +1535,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ControlsSteeringPidFirstPersonPValue)) return false;
                 if (!eval(this.ControlsSteeringPidFirstPersonIValue)) return false;
                 if (!eval(this.ControlsSteeringPidFirstPersonDValue)) return false;
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Unknown3)) return false;
-                if (!eval(this.Unknown4)) return false;
-                if (!eval(this.Unknown5)) return false;
-                if (!eval(this.Unknown6)) return false;
+                if (!eval(this.LevelingSoftAngle)) return false;
+                if (!eval(this.LevelingSoftStrength)) return false;
+                if (!eval(this.LevelingSoftDamp)) return false;
+                if (!eval(this.LevelingHardAngle)) return false;
+                if (!eval(this.LevelingHardStrength)) return false;
+                if (!eval(this.LevelingHardDamp)) return false;
                 if (!eval(this.CameraBaseZoomFirstPerson)) return false;
                 if (!eval(this.CameraBaseZoomThirdPersonNear)) return false;
                 if (!eval(this.CameraBaseZoomThirdPersonFar)) return false;
@@ -1687,12 +1687,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ControlsSteeringPidFirstPersonPValue)) return true;
                 if (eval(this.ControlsSteeringPidFirstPersonIValue)) return true;
                 if (eval(this.ControlsSteeringPidFirstPersonDValue)) return true;
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
-                if (eval(this.Unknown3)) return true;
-                if (eval(this.Unknown4)) return true;
-                if (eval(this.Unknown5)) return true;
-                if (eval(this.Unknown6)) return true;
+                if (eval(this.LevelingSoftAngle)) return true;
+                if (eval(this.LevelingSoftStrength)) return true;
+                if (eval(this.LevelingSoftDamp)) return true;
+                if (eval(this.LevelingHardAngle)) return true;
+                if (eval(this.LevelingHardStrength)) return true;
+                if (eval(this.LevelingHardDamp)) return true;
                 if (eval(this.CameraBaseZoomFirstPerson)) return true;
                 if (eval(this.CameraBaseZoomThirdPersonNear)) return true;
                 if (eval(this.CameraBaseZoomThirdPersonFar)) return true;
@@ -1846,12 +1846,12 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ControlsSteeringPidFirstPersonPValue = eval(this.ControlsSteeringPidFirstPersonPValue);
                 obj.ControlsSteeringPidFirstPersonIValue = eval(this.ControlsSteeringPidFirstPersonIValue);
                 obj.ControlsSteeringPidFirstPersonDValue = eval(this.ControlsSteeringPidFirstPersonDValue);
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
-                obj.Unknown3 = eval(this.Unknown3);
-                obj.Unknown4 = eval(this.Unknown4);
-                obj.Unknown5 = eval(this.Unknown5);
-                obj.Unknown6 = eval(this.Unknown6);
+                obj.LevelingSoftAngle = eval(this.LevelingSoftAngle);
+                obj.LevelingSoftStrength = eval(this.LevelingSoftStrength);
+                obj.LevelingSoftDamp = eval(this.LevelingSoftDamp);
+                obj.LevelingHardAngle = eval(this.LevelingHardAngle);
+                obj.LevelingHardStrength = eval(this.LevelingHardStrength);
+                obj.LevelingHardDamp = eval(this.LevelingHardDamp);
                 obj.CameraBaseZoomFirstPerson = eval(this.CameraBaseZoomFirstPerson);
                 obj.CameraBaseZoomThirdPersonNear = eval(this.CameraBaseZoomThirdPersonNear);
                 obj.CameraBaseZoomThirdPersonFar = eval(this.CameraBaseZoomThirdPersonFar);
@@ -2309,29 +2309,29 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ControlsSteeringPidFirstPersonDValue, "ControlsSteeringPidFirstPersonDValue");
                     }
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.LevelingSoftAngle ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(LevelingSoftAngle, "LevelingSoftAngle");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.LevelingSoftStrength ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(LevelingSoftStrength, "LevelingSoftStrength");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.LevelingSoftDamp ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(LevelingSoftDamp, "LevelingSoftDamp");
                     }
-                    if (printMask?.Unknown4 ?? true)
+                    if (printMask?.LevelingHardAngle ?? true)
                     {
-                        sb.AppendItem(Unknown4, "Unknown4");
+                        sb.AppendItem(LevelingHardAngle, "LevelingHardAngle");
                     }
-                    if (printMask?.Unknown5 ?? true)
+                    if (printMask?.LevelingHardStrength ?? true)
                     {
-                        sb.AppendItem(Unknown5, "Unknown5");
+                        sb.AppendItem(LevelingHardStrength, "LevelingHardStrength");
                     }
-                    if (printMask?.Unknown6 ?? true)
+                    if (printMask?.LevelingHardDamp ?? true)
                     {
-                        sb.AppendItem(Unknown6, "Unknown6");
+                        sb.AppendItem(LevelingHardDamp, "LevelingHardDamp");
                     }
                     if (printMask?.CameraBaseZoomFirstPerson ?? true)
                     {
@@ -2613,12 +2613,12 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ControlsSteeringPidFirstPersonPValue;
             public Exception? ControlsSteeringPidFirstPersonIValue;
             public Exception? ControlsSteeringPidFirstPersonDValue;
-            public Exception? Unknown1;
-            public Exception? Unknown2;
-            public Exception? Unknown3;
-            public Exception? Unknown4;
-            public Exception? Unknown5;
-            public Exception? Unknown6;
+            public Exception? LevelingSoftAngle;
+            public Exception? LevelingSoftStrength;
+            public Exception? LevelingSoftDamp;
+            public Exception? LevelingHardAngle;
+            public Exception? LevelingHardStrength;
+            public Exception? LevelingHardDamp;
             public Exception? CameraBaseZoomFirstPerson;
             public Exception? CameraBaseZoomThirdPersonNear;
             public Exception? CameraBaseZoomThirdPersonFar;
@@ -2866,18 +2866,18 @@ namespace Mutagen.Bethesda.Starfield
                         return ControlsSteeringPidFirstPersonIValue;
                     case VehicleConfigData_FieldIndex.ControlsSteeringPidFirstPersonDValue:
                         return ControlsSteeringPidFirstPersonDValue;
-                    case VehicleConfigData_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case VehicleConfigData_FieldIndex.Unknown2:
-                        return Unknown2;
-                    case VehicleConfigData_FieldIndex.Unknown3:
-                        return Unknown3;
-                    case VehicleConfigData_FieldIndex.Unknown4:
-                        return Unknown4;
-                    case VehicleConfigData_FieldIndex.Unknown5:
-                        return Unknown5;
-                    case VehicleConfigData_FieldIndex.Unknown6:
-                        return Unknown6;
+                    case VehicleConfigData_FieldIndex.LevelingSoftAngle:
+                        return LevelingSoftAngle;
+                    case VehicleConfigData_FieldIndex.LevelingSoftStrength:
+                        return LevelingSoftStrength;
+                    case VehicleConfigData_FieldIndex.LevelingSoftDamp:
+                        return LevelingSoftDamp;
+                    case VehicleConfigData_FieldIndex.LevelingHardAngle:
+                        return LevelingHardAngle;
+                    case VehicleConfigData_FieldIndex.LevelingHardStrength:
+                        return LevelingHardStrength;
+                    case VehicleConfigData_FieldIndex.LevelingHardDamp:
+                        return LevelingHardDamp;
                     case VehicleConfigData_FieldIndex.CameraBaseZoomFirstPerson:
                         return CameraBaseZoomFirstPerson;
                     case VehicleConfigData_FieldIndex.CameraBaseZoomThirdPersonNear:
@@ -3266,23 +3266,23 @@ namespace Mutagen.Bethesda.Starfield
                     case VehicleConfigData_FieldIndex.ControlsSteeringPidFirstPersonDValue:
                         this.ControlsSteeringPidFirstPersonDValue = ex;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case VehicleConfigData_FieldIndex.LevelingSoftAngle:
+                        this.LevelingSoftAngle = ex;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case VehicleConfigData_FieldIndex.LevelingSoftStrength:
+                        this.LevelingSoftStrength = ex;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case VehicleConfigData_FieldIndex.LevelingSoftDamp:
+                        this.LevelingSoftDamp = ex;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown4:
-                        this.Unknown4 = ex;
+                    case VehicleConfigData_FieldIndex.LevelingHardAngle:
+                        this.LevelingHardAngle = ex;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown5:
-                        this.Unknown5 = ex;
+                    case VehicleConfigData_FieldIndex.LevelingHardStrength:
+                        this.LevelingHardStrength = ex;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown6:
-                        this.Unknown6 = ex;
+                    case VehicleConfigData_FieldIndex.LevelingHardDamp:
+                        this.LevelingHardDamp = ex;
                         break;
                     case VehicleConfigData_FieldIndex.CameraBaseZoomFirstPerson:
                         this.CameraBaseZoomFirstPerson = ex;
@@ -3711,23 +3711,23 @@ namespace Mutagen.Bethesda.Starfield
                     case VehicleConfigData_FieldIndex.ControlsSteeringPidFirstPersonDValue:
                         this.ControlsSteeringPidFirstPersonDValue = (Exception?)obj;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case VehicleConfigData_FieldIndex.LevelingSoftAngle:
+                        this.LevelingSoftAngle = (Exception?)obj;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case VehicleConfigData_FieldIndex.LevelingSoftStrength:
+                        this.LevelingSoftStrength = (Exception?)obj;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case VehicleConfigData_FieldIndex.LevelingSoftDamp:
+                        this.LevelingSoftDamp = (Exception?)obj;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown4:
-                        this.Unknown4 = (Exception?)obj;
+                    case VehicleConfigData_FieldIndex.LevelingHardAngle:
+                        this.LevelingHardAngle = (Exception?)obj;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown5:
-                        this.Unknown5 = (Exception?)obj;
+                    case VehicleConfigData_FieldIndex.LevelingHardStrength:
+                        this.LevelingHardStrength = (Exception?)obj;
                         break;
-                    case VehicleConfigData_FieldIndex.Unknown6:
-                        this.Unknown6 = (Exception?)obj;
+                    case VehicleConfigData_FieldIndex.LevelingHardDamp:
+                        this.LevelingHardDamp = (Exception?)obj;
                         break;
                     case VehicleConfigData_FieldIndex.CameraBaseZoomFirstPerson:
                         this.CameraBaseZoomFirstPerson = (Exception?)obj;
@@ -3954,12 +3954,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (ControlsSteeringPidFirstPersonPValue != null) return true;
                 if (ControlsSteeringPidFirstPersonIValue != null) return true;
                 if (ControlsSteeringPidFirstPersonDValue != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
-                if (Unknown3 != null) return true;
-                if (Unknown4 != null) return true;
-                if (Unknown5 != null) return true;
-                if (Unknown6 != null) return true;
+                if (LevelingSoftAngle != null) return true;
+                if (LevelingSoftStrength != null) return true;
+                if (LevelingSoftDamp != null) return true;
+                if (LevelingHardAngle != null) return true;
+                if (LevelingHardStrength != null) return true;
+                if (LevelingHardDamp != null) return true;
                 if (CameraBaseZoomFirstPerson != null) return true;
                 if (CameraBaseZoomThirdPersonNear != null) return true;
                 if (CameraBaseZoomThirdPersonFar != null) return true;
@@ -4325,22 +4325,22 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ControlsSteeringPidFirstPersonDValue, "ControlsSteeringPidFirstPersonDValue");
                 }
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(LevelingSoftAngle, "LevelingSoftAngle");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(LevelingSoftStrength, "LevelingSoftStrength");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(LevelingSoftDamp, "LevelingSoftDamp");
                 }
                 {
-                    sb.AppendItem(Unknown4, "Unknown4");
+                    sb.AppendItem(LevelingHardAngle, "LevelingHardAngle");
                 }
                 {
-                    sb.AppendItem(Unknown5, "Unknown5");
+                    sb.AppendItem(LevelingHardStrength, "LevelingHardStrength");
                 }
                 {
-                    sb.AppendItem(Unknown6, "Unknown6");
+                    sb.AppendItem(LevelingHardDamp, "LevelingHardDamp");
                 }
                 {
                     sb.AppendItem(CameraBaseZoomFirstPerson, "CameraBaseZoomFirstPerson");
@@ -4567,12 +4567,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ControlsSteeringPidFirstPersonPValue = this.ControlsSteeringPidFirstPersonPValue.Combine(rhs.ControlsSteeringPidFirstPersonPValue);
                 ret.ControlsSteeringPidFirstPersonIValue = this.ControlsSteeringPidFirstPersonIValue.Combine(rhs.ControlsSteeringPidFirstPersonIValue);
                 ret.ControlsSteeringPidFirstPersonDValue = this.ControlsSteeringPidFirstPersonDValue.Combine(rhs.ControlsSteeringPidFirstPersonDValue);
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
-                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
-                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
-                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
+                ret.LevelingSoftAngle = this.LevelingSoftAngle.Combine(rhs.LevelingSoftAngle);
+                ret.LevelingSoftStrength = this.LevelingSoftStrength.Combine(rhs.LevelingSoftStrength);
+                ret.LevelingSoftDamp = this.LevelingSoftDamp.Combine(rhs.LevelingSoftDamp);
+                ret.LevelingHardAngle = this.LevelingHardAngle.Combine(rhs.LevelingHardAngle);
+                ret.LevelingHardStrength = this.LevelingHardStrength.Combine(rhs.LevelingHardStrength);
+                ret.LevelingHardDamp = this.LevelingHardDamp.Combine(rhs.LevelingHardDamp);
                 ret.CameraBaseZoomFirstPerson = this.CameraBaseZoomFirstPerson.Combine(rhs.CameraBaseZoomFirstPerson);
                 ret.CameraBaseZoomThirdPersonNear = this.CameraBaseZoomThirdPersonNear.Combine(rhs.CameraBaseZoomThirdPersonNear);
                 ret.CameraBaseZoomThirdPersonFar = this.CameraBaseZoomThirdPersonFar.Combine(rhs.CameraBaseZoomThirdPersonFar);
@@ -4735,12 +4735,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool ControlsSteeringPidFirstPersonPValue;
             public bool ControlsSteeringPidFirstPersonIValue;
             public bool ControlsSteeringPidFirstPersonDValue;
-            public bool Unknown1;
-            public bool Unknown2;
-            public bool Unknown3;
-            public bool Unknown4;
-            public bool Unknown5;
-            public bool Unknown6;
+            public bool LevelingSoftAngle;
+            public bool LevelingSoftStrength;
+            public bool LevelingSoftDamp;
+            public bool LevelingHardAngle;
+            public bool LevelingHardStrength;
+            public bool LevelingHardDamp;
             public bool CameraBaseZoomFirstPerson;
             public bool CameraBaseZoomThirdPersonNear;
             public bool CameraBaseZoomThirdPersonFar;
@@ -4889,12 +4889,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.ControlsSteeringPidFirstPersonPValue = defaultOn;
                 this.ControlsSteeringPidFirstPersonIValue = defaultOn;
                 this.ControlsSteeringPidFirstPersonDValue = defaultOn;
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
-                this.Unknown3 = defaultOn;
-                this.Unknown4 = defaultOn;
-                this.Unknown5 = defaultOn;
-                this.Unknown6 = defaultOn;
+                this.LevelingSoftAngle = defaultOn;
+                this.LevelingSoftStrength = defaultOn;
+                this.LevelingSoftDamp = defaultOn;
+                this.LevelingHardAngle = defaultOn;
+                this.LevelingHardStrength = defaultOn;
+                this.LevelingHardDamp = defaultOn;
                 this.CameraBaseZoomFirstPerson = defaultOn;
                 this.CameraBaseZoomThirdPersonNear = defaultOn;
                 this.CameraBaseZoomThirdPersonFar = defaultOn;
@@ -5049,12 +5049,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ControlsSteeringPidFirstPersonPValue, null));
                 ret.Add((ControlsSteeringPidFirstPersonIValue, null));
                 ret.Add((ControlsSteeringPidFirstPersonDValue, null));
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
-                ret.Add((Unknown3, null));
-                ret.Add((Unknown4, null));
-                ret.Add((Unknown5, null));
-                ret.Add((Unknown6, null));
+                ret.Add((LevelingSoftAngle, null));
+                ret.Add((LevelingSoftStrength, null));
+                ret.Add((LevelingSoftDamp, null));
+                ret.Add((LevelingHardAngle, null));
+                ret.Add((LevelingHardStrength, null));
+                ret.Add((LevelingHardDamp, null));
                 ret.Add((CameraBaseZoomFirstPerson, null));
                 ret.Add((CameraBaseZoomThirdPersonNear, null));
                 ret.Add((CameraBaseZoomThirdPersonFar, null));
@@ -5266,12 +5266,12 @@ namespace Mutagen.Bethesda.Starfield
         new Single ControlsSteeringPidFirstPersonPValue { get; set; }
         new Single ControlsSteeringPidFirstPersonIValue { get; set; }
         new Single ControlsSteeringPidFirstPersonDValue { get; set; }
-        new Single Unknown1 { get; set; }
-        new Single Unknown2 { get; set; }
-        new Single Unknown3 { get; set; }
-        new Single Unknown4 { get; set; }
-        new Single Unknown5 { get; set; }
-        new Single Unknown6 { get; set; }
+        new Single LevelingSoftAngle { get; set; }
+        new Single LevelingSoftStrength { get; set; }
+        new Single LevelingSoftDamp { get; set; }
+        new Single LevelingHardAngle { get; set; }
+        new Single LevelingHardStrength { get; set; }
+        new Single LevelingHardDamp { get; set; }
         new Single CameraBaseZoomFirstPerson { get; set; }
         new Single CameraBaseZoomThirdPersonNear { get; set; }
         new Single CameraBaseZoomThirdPersonFar { get; set; }
@@ -5425,12 +5425,12 @@ namespace Mutagen.Bethesda.Starfield
         Single ControlsSteeringPidFirstPersonPValue { get; }
         Single ControlsSteeringPidFirstPersonIValue { get; }
         Single ControlsSteeringPidFirstPersonDValue { get; }
-        Single Unknown1 { get; }
-        Single Unknown2 { get; }
-        Single Unknown3 { get; }
-        Single Unknown4 { get; }
-        Single Unknown5 { get; }
-        Single Unknown6 { get; }
+        Single LevelingSoftAngle { get; }
+        Single LevelingSoftStrength { get; }
+        Single LevelingSoftDamp { get; }
+        Single LevelingHardAngle { get; }
+        Single LevelingHardStrength { get; }
+        Single LevelingHardDamp { get; }
         Single CameraBaseZoomFirstPerson { get; }
         Single CameraBaseZoomThirdPersonNear { get; }
         Single CameraBaseZoomThirdPersonFar { get; }
@@ -5739,12 +5739,12 @@ namespace Mutagen.Bethesda.Starfield
         ControlsSteeringPidFirstPersonPValue = 97,
         ControlsSteeringPidFirstPersonIValue = 98,
         ControlsSteeringPidFirstPersonDValue = 99,
-        Unknown1 = 100,
-        Unknown2 = 101,
-        Unknown3 = 102,
-        Unknown4 = 103,
-        Unknown5 = 104,
-        Unknown6 = 105,
+        LevelingSoftAngle = 100,
+        LevelingSoftStrength = 101,
+        LevelingSoftDamp = 102,
+        LevelingHardAngle = 103,
+        LevelingHardStrength = 104,
+        LevelingHardDamp = 105,
         CameraBaseZoomFirstPerson = 106,
         CameraBaseZoomThirdPersonNear = 107,
         CameraBaseZoomThirdPersonFar = 108,
@@ -5969,12 +5969,12 @@ namespace Mutagen.Bethesda.Starfield
             item.ControlsSteeringPidFirstPersonPValue = default(Single);
             item.ControlsSteeringPidFirstPersonIValue = default(Single);
             item.ControlsSteeringPidFirstPersonDValue = default(Single);
-            item.Unknown1 = default(Single);
-            item.Unknown2 = default(Single);
-            item.Unknown3 = default(Single);
-            item.Unknown4 = default(Single);
-            item.Unknown5 = default(Single);
-            item.Unknown6 = default(Single);
+            item.LevelingSoftAngle = default(Single);
+            item.LevelingSoftStrength = default(Single);
+            item.LevelingSoftDamp = default(Single);
+            item.LevelingHardAngle = default(Single);
+            item.LevelingHardStrength = default(Single);
+            item.LevelingHardDamp = default(Single);
             item.CameraBaseZoomFirstPerson = default(Single);
             item.CameraBaseZoomThirdPersonNear = default(Single);
             item.CameraBaseZoomThirdPersonFar = default(Single);
@@ -6167,12 +6167,12 @@ namespace Mutagen.Bethesda.Starfield
             ret.ControlsSteeringPidFirstPersonPValue = item.ControlsSteeringPidFirstPersonPValue.EqualsWithin(rhs.ControlsSteeringPidFirstPersonPValue);
             ret.ControlsSteeringPidFirstPersonIValue = item.ControlsSteeringPidFirstPersonIValue.EqualsWithin(rhs.ControlsSteeringPidFirstPersonIValue);
             ret.ControlsSteeringPidFirstPersonDValue = item.ControlsSteeringPidFirstPersonDValue.EqualsWithin(rhs.ControlsSteeringPidFirstPersonDValue);
-            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
-            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
-            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
-            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
-            ret.Unknown5 = item.Unknown5.EqualsWithin(rhs.Unknown5);
-            ret.Unknown6 = item.Unknown6.EqualsWithin(rhs.Unknown6);
+            ret.LevelingSoftAngle = item.LevelingSoftAngle.EqualsWithin(rhs.LevelingSoftAngle);
+            ret.LevelingSoftStrength = item.LevelingSoftStrength.EqualsWithin(rhs.LevelingSoftStrength);
+            ret.LevelingSoftDamp = item.LevelingSoftDamp.EqualsWithin(rhs.LevelingSoftDamp);
+            ret.LevelingHardAngle = item.LevelingHardAngle.EqualsWithin(rhs.LevelingHardAngle);
+            ret.LevelingHardStrength = item.LevelingHardStrength.EqualsWithin(rhs.LevelingHardStrength);
+            ret.LevelingHardDamp = item.LevelingHardDamp.EqualsWithin(rhs.LevelingHardDamp);
             ret.CameraBaseZoomFirstPerson = item.CameraBaseZoomFirstPerson.EqualsWithin(rhs.CameraBaseZoomFirstPerson);
             ret.CameraBaseZoomThirdPersonNear = item.CameraBaseZoomThirdPersonNear.EqualsWithin(rhs.CameraBaseZoomThirdPersonNear);
             ret.CameraBaseZoomThirdPersonFar = item.CameraBaseZoomThirdPersonFar.EqualsWithin(rhs.CameraBaseZoomThirdPersonFar);
@@ -6656,29 +6656,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ControlsSteeringPidFirstPersonDValue, "ControlsSteeringPidFirstPersonDValue");
             }
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.LevelingSoftAngle ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.LevelingSoftAngle, "LevelingSoftAngle");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.LevelingSoftStrength ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.LevelingSoftStrength, "LevelingSoftStrength");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.LevelingSoftDamp ?? true)
             {
-                sb.AppendItem(item.Unknown3, "Unknown3");
+                sb.AppendItem(item.LevelingSoftDamp, "LevelingSoftDamp");
             }
-            if (printMask?.Unknown4 ?? true)
+            if (printMask?.LevelingHardAngle ?? true)
             {
-                sb.AppendItem(item.Unknown4, "Unknown4");
+                sb.AppendItem(item.LevelingHardAngle, "LevelingHardAngle");
             }
-            if (printMask?.Unknown5 ?? true)
+            if (printMask?.LevelingHardStrength ?? true)
             {
-                sb.AppendItem(item.Unknown5, "Unknown5");
+                sb.AppendItem(item.LevelingHardStrength, "LevelingHardStrength");
             }
-            if (printMask?.Unknown6 ?? true)
+            if (printMask?.LevelingHardDamp ?? true)
             {
-                sb.AppendItem(item.Unknown6, "Unknown6");
+                sb.AppendItem(item.LevelingHardDamp, "LevelingHardDamp");
             }
             if (printMask?.CameraBaseZoomFirstPerson ?? true)
             {
@@ -7245,29 +7245,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ControlsSteeringPidFirstPersonDValue.EqualsWithin(rhs.ControlsSteeringPidFirstPersonDValue)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingSoftAngle) ?? true))
             {
-                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
+                if (!lhs.LevelingSoftAngle.EqualsWithin(rhs.LevelingSoftAngle)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingSoftStrength) ?? true))
             {
-                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+                if (!lhs.LevelingSoftStrength.EqualsWithin(rhs.LevelingSoftStrength)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingSoftDamp) ?? true))
             {
-                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+                if (!lhs.LevelingSoftDamp.EqualsWithin(rhs.LevelingSoftDamp)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingHardAngle) ?? true))
             {
-                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
+                if (!lhs.LevelingHardAngle.EqualsWithin(rhs.LevelingHardAngle)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown5) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingHardStrength) ?? true))
             {
-                if (!lhs.Unknown5.EqualsWithin(rhs.Unknown5)) return false;
+                if (!lhs.LevelingHardStrength.EqualsWithin(rhs.LevelingHardStrength)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown6) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingHardDamp) ?? true))
             {
-                if (!lhs.Unknown6.EqualsWithin(rhs.Unknown6)) return false;
+                if (!lhs.LevelingHardDamp.EqualsWithin(rhs.LevelingHardDamp)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.CameraBaseZoomFirstPerson) ?? true))
             {
@@ -7531,12 +7531,12 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ControlsSteeringPidFirstPersonPValue);
             hash.Add(item.ControlsSteeringPidFirstPersonIValue);
             hash.Add(item.ControlsSteeringPidFirstPersonDValue);
-            hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
-            hash.Add(item.Unknown3);
-            hash.Add(item.Unknown4);
-            hash.Add(item.Unknown5);
-            hash.Add(item.Unknown6);
+            hash.Add(item.LevelingSoftAngle);
+            hash.Add(item.LevelingSoftStrength);
+            hash.Add(item.LevelingSoftDamp);
+            hash.Add(item.LevelingHardAngle);
+            hash.Add(item.LevelingHardStrength);
+            hash.Add(item.LevelingHardDamp);
             hash.Add(item.CameraBaseZoomFirstPerson);
             hash.Add(item.CameraBaseZoomThirdPersonNear);
             hash.Add(item.CameraBaseZoomThirdPersonFar);
@@ -8008,29 +8008,29 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ControlsSteeringPidFirstPersonDValue = rhs.ControlsSteeringPidFirstPersonDValue;
             }
-            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingSoftAngle) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.LevelingSoftAngle = rhs.LevelingSoftAngle;
             }
-            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingSoftStrength) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.LevelingSoftStrength = rhs.LevelingSoftStrength;
             }
-            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingSoftDamp) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3;
+                item.LevelingSoftDamp = rhs.LevelingSoftDamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingHardAngle) ?? true))
             {
-                item.Unknown4 = rhs.Unknown4;
+                item.LevelingHardAngle = rhs.LevelingHardAngle;
             }
-            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown5) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingHardStrength) ?? true))
             {
-                item.Unknown5 = rhs.Unknown5;
+                item.LevelingHardStrength = rhs.LevelingHardStrength;
             }
-            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.Unknown6) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.LevelingHardDamp) ?? true))
             {
-                item.Unknown6 = rhs.Unknown6;
+                item.LevelingHardDamp = rhs.LevelingHardDamp;
             }
             if ((copyMask?.GetShouldTranslate((int)VehicleConfigData_FieldIndex.CameraBaseZoomFirstPerson) ?? true))
             {
@@ -8598,22 +8598,22 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ControlsSteeringPidFirstPersonDValue);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown1);
+                item: item.LevelingSoftAngle);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown2);
+                item: item.LevelingSoftStrength);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown3);
+                item: item.LevelingSoftDamp);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown4);
+                item: item.LevelingHardAngle);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown5);
+                item: item.LevelingHardStrength);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown6);
+                item: item.LevelingHardDamp);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.CameraBaseZoomFirstPerson);
@@ -9095,23 +9095,23 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ControlsSteeringPidFirstPersonDValue");
             item.ControlsSteeringPidFirstPersonDValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelingSoftAngle");
+            item.LevelingSoftAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelingSoftStrength");
+            item.LevelingSoftStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
-            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelingSoftDamp");
+            item.LevelingSoftDamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
-            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelingHardAngle");
+            item.LevelingHardAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
-            item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelingHardStrength");
+            item.LevelingHardStrength = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
-            item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelingHardDamp");
+            item.LevelingHardDamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CameraBaseZoomFirstPerson");
             item.CameraBaseZoomFirstPerson = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -9419,12 +9419,12 @@ namespace Mutagen.Bethesda.Starfield
         public Single ControlsSteeringPidFirstPersonPValue => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x161, 0x4).Float();
         public Single ControlsSteeringPidFirstPersonIValue => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x165, 0x4).Float();
         public Single ControlsSteeringPidFirstPersonDValue => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x169, 0x4).Float();
-        public Single Unknown1 => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x16D, 0x4).Float();
-        public Single Unknown2 => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x171, 0x4).Float();
-        public Single Unknown3 => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x175, 0x4).Float();
-        public Single Unknown4 => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x179, 0x4).Float();
-        public Single Unknown5 => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x17D, 0x4).Float();
-        public Single Unknown6 => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x181, 0x4).Float();
+        public Single LevelingSoftAngle => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x16D, 0x4).Float();
+        public Single LevelingSoftStrength => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x171, 0x4).Float();
+        public Single LevelingSoftDamp => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x175, 0x4).Float();
+        public Single LevelingHardAngle => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x179, 0x4).Float();
+        public Single LevelingHardStrength => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x17D, 0x4).Float();
+        public Single LevelingHardDamp => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x181, 0x4).Float();
         public Single CameraBaseZoomFirstPerson => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x185, 0x4).Float();
         public Single CameraBaseZoomThirdPersonNear => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x189, 0x4).Float();
         public Single CameraBaseZoomThirdPersonFar => _structData.Slice(NodeNamesWheelRearRightEndingPos + 0x18D, 0x4).Float();

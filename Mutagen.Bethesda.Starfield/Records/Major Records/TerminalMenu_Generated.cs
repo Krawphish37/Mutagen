@@ -126,10 +126,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         TerminalMenu.StyleOption? ITerminalMenuGetter.Style => this.Style;
         #endregion
-        #region INAM
-        public TranslatedString? INAM { get; set; }
+        #region ItemText
+        public TranslatedString? ItemText { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter? ITerminalMenuGetter.INAM => this.INAM;
+        ITranslatedStringGetter? ITerminalMenuGetter.ItemText => this.ItemText;
         #endregion
         #region BodyTexts
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -189,7 +189,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ShowBodyText = initialValue;
                 this.MenuButtonStyle = initialValue;
                 this.Style = initialValue;
-                this.INAM = initialValue;
+                this.ItemText = initialValue;
                 this.BodyTexts = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TerminalMenuBodyText.Mask<TItem>?>>?>(initialValue, []);
                 this.MenuItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TerminalMenuItem.Mask<TItem>?>>?>(initialValue, []);
             }
@@ -209,7 +209,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ShowBodyText,
                 TItem MenuButtonStyle,
                 TItem Style,
-                TItem INAM,
+                TItem ItemText,
                 TItem BodyTexts,
                 TItem MenuItems)
             : base(
@@ -228,7 +228,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ShowBodyText = ShowBodyText;
                 this.MenuButtonStyle = MenuButtonStyle;
                 this.Style = Style;
-                this.INAM = INAM;
+                this.ItemText = ItemText;
                 this.BodyTexts = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TerminalMenuBodyText.Mask<TItem>?>>?>(BodyTexts, []);
                 this.MenuItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TerminalMenuItem.Mask<TItem>?>>?>(MenuItems, []);
             }
@@ -247,7 +247,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ShowBodyText;
             public TItem MenuButtonStyle;
             public TItem Style;
-            public TItem INAM;
+            public TItem ItemText;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TerminalMenuBodyText.Mask<TItem>?>>?>? BodyTexts;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TerminalMenuItem.Mask<TItem>?>>?>? MenuItems;
             #endregion
@@ -268,7 +268,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ShowBodyText, rhs.ShowBodyText)) return false;
                 if (!object.Equals(this.MenuButtonStyle, rhs.MenuButtonStyle)) return false;
                 if (!object.Equals(this.Style, rhs.Style)) return false;
-                if (!object.Equals(this.INAM, rhs.INAM)) return false;
+                if (!object.Equals(this.ItemText, rhs.ItemText)) return false;
                 if (!object.Equals(this.BodyTexts, rhs.BodyTexts)) return false;
                 if (!object.Equals(this.MenuItems, rhs.MenuItems)) return false;
                 return true;
@@ -281,7 +281,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ShowBodyText);
                 hash.Add(this.MenuButtonStyle);
                 hash.Add(this.Style);
-                hash.Add(this.INAM);
+                hash.Add(this.ItemText);
                 hash.Add(this.BodyTexts);
                 hash.Add(this.MenuItems);
                 hash.Add(base.GetHashCode());
@@ -303,7 +303,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ShowBodyText)) return false;
                 if (!eval(this.MenuButtonStyle)) return false;
                 if (!eval(this.Style)) return false;
-                if (!eval(this.INAM)) return false;
+                if (!eval(this.ItemText)) return false;
                 if (this.BodyTexts != null)
                 {
                     if (!eval(this.BodyTexts.Overall)) return false;
@@ -345,7 +345,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ShowBodyText)) return true;
                 if (eval(this.MenuButtonStyle)) return true;
                 if (eval(this.Style)) return true;
-                if (eval(this.INAM)) return true;
+                if (eval(this.ItemText)) return true;
                 if (this.BodyTexts != null)
                 {
                     if (eval(this.BodyTexts.Overall)) return true;
@@ -390,7 +390,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ShowBodyText = eval(this.ShowBodyText);
                 obj.MenuButtonStyle = eval(this.MenuButtonStyle);
                 obj.Style = eval(this.Style);
-                obj.INAM = eval(this.INAM);
+                obj.ItemText = eval(this.ItemText);
                 if (BodyTexts != null)
                 {
                     obj.BodyTexts = new MaskItem<R, IEnumerable<MaskItemIndexed<R, TerminalMenuBodyText.Mask<R>?>>?>(eval(this.BodyTexts.Overall), []);
@@ -459,9 +459,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Style, "Style");
                     }
-                    if (printMask?.INAM ?? true)
+                    if (printMask?.ItemText ?? true)
                     {
-                        sb.AppendItem(INAM, "INAM");
+                        sb.AppendItem(ItemText, "ItemText");
                     }
                     if ((printMask?.BodyTexts?.Overall ?? true)
                         && BodyTexts is {} BodyTextsItem)
@@ -517,7 +517,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ShowBodyText;
             public Exception? MenuButtonStyle;
             public Exception? Style;
-            public Exception? INAM;
+            public Exception? ItemText;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TerminalMenuBodyText.ErrorMask?>>?>? BodyTexts;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TerminalMenuItem.ErrorMask?>>?>? MenuItems;
             #endregion
@@ -538,8 +538,8 @@ namespace Mutagen.Bethesda.Starfield
                         return MenuButtonStyle;
                     case TerminalMenu_FieldIndex.Style:
                         return Style;
-                    case TerminalMenu_FieldIndex.INAM:
-                        return INAM;
+                    case TerminalMenu_FieldIndex.ItemText:
+                        return ItemText;
                     case TerminalMenu_FieldIndex.BodyTexts:
                         return BodyTexts;
                     case TerminalMenu_FieldIndex.MenuItems:
@@ -569,8 +569,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TerminalMenu_FieldIndex.Style:
                         this.Style = ex;
                         break;
-                    case TerminalMenu_FieldIndex.INAM:
-                        this.INAM = ex;
+                    case TerminalMenu_FieldIndex.ItemText:
+                        this.ItemText = ex;
                         break;
                     case TerminalMenu_FieldIndex.BodyTexts:
                         this.BodyTexts = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TerminalMenuBodyText.ErrorMask?>>?>(ex, null);
@@ -604,8 +604,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TerminalMenu_FieldIndex.Style:
                         this.Style = (Exception?)obj;
                         break;
-                    case TerminalMenu_FieldIndex.INAM:
-                        this.INAM = (Exception?)obj;
+                    case TerminalMenu_FieldIndex.ItemText:
+                        this.ItemText = (Exception?)obj;
                         break;
                     case TerminalMenu_FieldIndex.BodyTexts:
                         this.BodyTexts = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TerminalMenuBodyText.ErrorMask?>>?>)obj;
@@ -627,7 +627,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ShowBodyText != null) return true;
                 if (MenuButtonStyle != null) return true;
                 if (Style != null) return true;
-                if (INAM != null) return true;
+                if (ItemText != null) return true;
                 if (BodyTexts != null) return true;
                 if (MenuItems != null) return true;
                 return false;
@@ -670,7 +670,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Style, "Style");
                 }
                 {
-                    sb.AppendItem(INAM, "INAM");
+                    sb.AppendItem(ItemText, "ItemText");
                 }
                 if (BodyTexts is {} BodyTextsItem)
                 {
@@ -721,7 +721,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ShowBodyText = this.ShowBodyText.Combine(rhs.ShowBodyText);
                 ret.MenuButtonStyle = this.MenuButtonStyle.Combine(rhs.MenuButtonStyle);
                 ret.Style = this.Style.Combine(rhs.Style);
-                ret.INAM = this.INAM.Combine(rhs.INAM);
+                ret.ItemText = this.ItemText.Combine(rhs.ItemText);
                 ret.BodyTexts = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TerminalMenuBodyText.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.BodyTexts?.Overall, rhs.BodyTexts?.Overall), Noggog.ExceptionExt.Combine(this.BodyTexts?.Specific, rhs.BodyTexts?.Specific));
                 ret.MenuItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TerminalMenuItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MenuItems?.Overall, rhs.MenuItems?.Overall), Noggog.ExceptionExt.Combine(this.MenuItems?.Specific, rhs.MenuItems?.Specific));
                 return ret;
@@ -751,7 +751,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ShowBodyText;
             public bool MenuButtonStyle;
             public bool Style;
-            public bool INAM;
+            public bool ItemText;
             public TerminalMenuBodyText.TranslationMask? BodyTexts;
             public TerminalMenuItem.TranslationMask? MenuItems;
             #endregion
@@ -766,7 +766,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ShowBodyText = defaultOn;
                 this.MenuButtonStyle = defaultOn;
                 this.Style = defaultOn;
-                this.INAM = defaultOn;
+                this.ItemText = defaultOn;
             }
 
             #endregion
@@ -779,7 +779,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ShowBodyText, null));
                 ret.Add((MenuButtonStyle, null));
                 ret.Add((Style, null));
-                ret.Add((INAM, null));
+                ret.Add((ItemText, null));
                 ret.Add((BodyTexts == null ? DefaultOn : !BodyTexts.GetCrystal().CopyNothing, BodyTexts?.GetCrystal()));
                 ret.Add((MenuItems == null ? DefaultOn : !MenuItems.GetCrystal().CopyNothing, MenuItems?.GetCrystal()));
             }
@@ -945,7 +945,7 @@ namespace Mutagen.Bethesda.Starfield
         new TerminalMenu.ShowBodyTextOption? ShowBodyText { get; set; }
         new TerminalMenu.MenuButtonStyleOption? MenuButtonStyle { get; set; }
         new TerminalMenu.StyleOption? Style { get; set; }
-        new TranslatedString? INAM { get; set; }
+        new TranslatedString? ItemText { get; set; }
         new ExtendedList<TerminalMenuBodyText>? BodyTexts { get; set; }
         new ExtendedList<TerminalMenuItem>? MenuItems { get; set; }
     }
@@ -986,7 +986,7 @@ namespace Mutagen.Bethesda.Starfield
         TerminalMenu.ShowBodyTextOption? ShowBodyText { get; }
         TerminalMenu.MenuButtonStyleOption? MenuButtonStyle { get; }
         TerminalMenu.StyleOption? Style { get; }
-        ITranslatedStringGetter? INAM { get; }
+        ITranslatedStringGetter? ItemText { get; }
         IReadOnlyList<ITerminalMenuBodyTextGetter>? BodyTexts { get; }
         IReadOnlyList<ITerminalMenuItemGetter>? MenuItems { get; }
 
@@ -1172,7 +1172,7 @@ namespace Mutagen.Bethesda.Starfield
         ShowBodyText = 11,
         MenuButtonStyle = 12,
         Style = 13,
-        INAM = 14,
+        ItemText = 14,
         BodyTexts = 15,
         MenuItems = 16,
     }
@@ -1292,7 +1292,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ShowBodyText = default;
             item.MenuButtonStyle = default;
             item.Style = default;
-            item.INAM = default;
+            item.ItemText = default;
             item.BodyTexts = null;
             item.MenuItems = null;
             base.Clear(item);
@@ -1391,7 +1391,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.ShowBodyText = item.ShowBodyText == rhs.ShowBodyText;
             ret.MenuButtonStyle = item.MenuButtonStyle == rhs.MenuButtonStyle;
             ret.Style = item.Style == rhs.Style;
-            ret.INAM = object.Equals(item.INAM, rhs.INAM);
+            ret.ItemText = object.Equals(item.ItemText, rhs.ItemText);
             ret.BodyTexts = item.BodyTexts.CollectionEqualsHelper(
                 rhs.BodyTexts,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1474,10 +1474,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(StyleItem, "Style");
             }
-            if ((printMask?.INAM ?? true)
-                && item.INAM is {} INAMItem)
+            if ((printMask?.ItemText ?? true)
+                && item.ItemText is {} ItemTextItem)
             {
-                sb.AppendItem(INAMItem, "INAM");
+                sb.AppendItem(ItemTextItem, "ItemText");
             }
             if ((printMask?.BodyTexts?.Overall ?? true)
                 && item.BodyTexts is {} BodyTextsItem)
@@ -1591,9 +1591,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Style != rhs.Style) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TerminalMenu_FieldIndex.INAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TerminalMenu_FieldIndex.ItemText) ?? true))
             {
-                if (!object.Equals(lhs.INAM, rhs.INAM)) return false;
+                if (!object.Equals(lhs.ItemText, rhs.ItemText)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TerminalMenu_FieldIndex.BodyTexts) ?? true))
             {
@@ -1651,9 +1651,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Styleitem);
             }
-            if (item.INAM is {} INAMitem)
+            if (item.ItemText is {} ItemTextitem)
             {
-                hash.Add(INAMitem);
+                hash.Add(ItemTextitem);
             }
             if (item.BodyTexts is {} BodyTextsitem)
             {
@@ -1858,9 +1858,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Style = rhs.Style;
             }
-            if ((copyMask?.GetShouldTranslate((int)TerminalMenu_FieldIndex.INAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TerminalMenu_FieldIndex.ItemText) ?? true))
             {
-                item.INAM = rhs.INAM?.DeepCopy();
+                item.ItemText = rhs.ItemText?.DeepCopy();
             }
             if ((copyMask?.GetShouldTranslate((int)TerminalMenu_FieldIndex.BodyTexts) ?? true))
             {
@@ -2125,7 +2125,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.INAM,
+                item: item.ItemText,
                 header: translationParams.ConvertToCustom(RecordTypes.INAM),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
@@ -2277,16 +2277,16 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.INAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ItemText");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.INAM = StringBinaryTranslation.Instance.Parse(
+                    item.ItemText = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         eager: true,
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TerminalMenu_FieldIndex.INAM;
+                    return (int)TerminalMenu_FieldIndex.ItemText;
                 }
                 case RecordTypeInts.BSIZ:
                 {
@@ -2412,9 +2412,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _StyleLocation;
         public TerminalMenu.StyleOption? Style => EnumBinaryTranslation<TerminalMenu.StyleOption, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_StyleLocation, _recordData, _package, 4);
         #endregion
-        #region INAM
-        private int? _INAMLocation;
-        public ITranslatedStringGetter? INAM => _INAMLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _INAMLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region ItemText
+        private int? _ItemTextLocation;
+        public ITranslatedStringGetter? ItemText => _ItemTextLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ItemTextLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
         public IReadOnlyList<ITerminalMenuBodyTextGetter>? BodyTexts { get; private set; }
         public IReadOnlyList<ITerminalMenuItemGetter>? MenuItems { get; private set; }
@@ -2519,8 +2519,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.INAM:
                 {
-                    _INAMLocation = (stream.Position - offset);
-                    return (int)TerminalMenu_FieldIndex.INAM;
+                    _ItemTextLocation = (stream.Position - offset);
+                    return (int)TerminalMenu_FieldIndex.ItemText;
                 }
                 case RecordTypeInts.BSIZ:
                 {

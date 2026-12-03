@@ -75,8 +75,8 @@ namespace Mutagen.Bethesda.Starfield
         #region ChanceNone
         public Percent ChanceNone { get; set; } = default(Percent);
         #endregion
-        #region Unused2
-        public SByte Unused2 { get; set; } = default(SByte);
+        #region LegendaryItemListRank
+        public Byte LegendaryItemListRank { get; set; } = default(Byte);
         #endregion
         #region Data
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -147,7 +147,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Reference = initialValue;
                 this.Count = initialValue;
                 this.ChanceNone = initialValue;
-                this.Unused2 = initialValue;
+                this.LegendaryItemListRank = initialValue;
                 this.Data = new MaskItem<TItem, ExtraData.Mask<TItem>?>(initialValue, new ExtraData.Mask<TItem>(initialValue));
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
             }
@@ -158,7 +158,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Reference,
                 TItem Count,
                 TItem ChanceNone,
-                TItem Unused2,
+                TItem LegendaryItemListRank,
                 TItem Data,
                 TItem Conditions)
             {
@@ -167,7 +167,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Reference = Reference;
                 this.Count = Count;
                 this.ChanceNone = ChanceNone;
-                this.Unused2 = Unused2;
+                this.LegendaryItemListRank = LegendaryItemListRank;
                 this.Data = new MaskItem<TItem, ExtraData.Mask<TItem>?>(Data, new ExtraData.Mask<TItem>(Data));
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
             }
@@ -186,7 +186,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Reference;
             public TItem Count;
             public TItem ChanceNone;
-            public TItem Unused2;
+            public TItem LegendaryItemListRank;
             public MaskItem<TItem, ExtraData.Mask<TItem>?>? Data { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             #endregion
@@ -206,7 +206,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Reference, rhs.Reference)) return false;
                 if (!object.Equals(this.Count, rhs.Count)) return false;
                 if (!object.Equals(this.ChanceNone, rhs.ChanceNone)) return false;
-                if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
+                if (!object.Equals(this.LegendaryItemListRank, rhs.LegendaryItemListRank)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 return true;
@@ -219,7 +219,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Reference);
                 hash.Add(this.Count);
                 hash.Add(this.ChanceNone);
-                hash.Add(this.Unused2);
+                hash.Add(this.LegendaryItemListRank);
                 hash.Add(this.Data);
                 hash.Add(this.Conditions);
                 return hash.ToHashCode();
@@ -235,7 +235,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Reference)) return false;
                 if (!eval(this.Count)) return false;
                 if (!eval(this.ChanceNone)) return false;
-                if (!eval(this.Unused2)) return false;
+                if (!eval(this.LegendaryItemListRank)) return false;
                 if (Data != null)
                 {
                     if (!eval(this.Data.Overall)) return false;
@@ -265,7 +265,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Reference)) return true;
                 if (eval(this.Count)) return true;
                 if (eval(this.ChanceNone)) return true;
-                if (eval(this.Unused2)) return true;
+                if (eval(this.LegendaryItemListRank)) return true;
                 if (Data != null)
                 {
                     if (eval(this.Data.Overall)) return true;
@@ -302,7 +302,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Reference = eval(this.Reference);
                 obj.Count = eval(this.Count);
                 obj.ChanceNone = eval(this.ChanceNone);
-                obj.Unused2 = eval(this.Unused2);
+                obj.LegendaryItemListRank = eval(this.LegendaryItemListRank);
                 obj.Data = this.Data == null ? null : new MaskItem<R, ExtraData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
                 if (Conditions != null)
                 {
@@ -357,9 +357,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ChanceNone, "ChanceNone");
                     }
-                    if (printMask?.Unused2 ?? true)
+                    if (printMask?.LegendaryItemListRank ?? true)
                     {
-                        sb.AppendItem(Unused2, "Unused2");
+                        sb.AppendItem(LegendaryItemListRank, "LegendaryItemListRank");
                     }
                     if (printMask?.Data?.Overall ?? true)
                     {
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Reference;
             public Exception? Count;
             public Exception? ChanceNone;
-            public Exception? Unused2;
+            public Exception? LegendaryItemListRank;
             public MaskItem<Exception?, ExtraData.ErrorMask?>? Data;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             #endregion
@@ -434,8 +434,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Count;
                     case LeveledBaseFormEntry_FieldIndex.ChanceNone:
                         return ChanceNone;
-                    case LeveledBaseFormEntry_FieldIndex.Unused2:
-                        return Unused2;
+                    case LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank:
+                        return LegendaryItemListRank;
                     case LeveledBaseFormEntry_FieldIndex.Data:
                         return Data;
                     case LeveledBaseFormEntry_FieldIndex.Conditions:
@@ -465,8 +465,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LeveledBaseFormEntry_FieldIndex.ChanceNone:
                         this.ChanceNone = ex;
                         break;
-                    case LeveledBaseFormEntry_FieldIndex.Unused2:
-                        this.Unused2 = ex;
+                    case LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank:
+                        this.LegendaryItemListRank = ex;
                         break;
                     case LeveledBaseFormEntry_FieldIndex.Data:
                         this.Data = new MaskItem<Exception?, ExtraData.ErrorMask?>(ex, null);
@@ -499,8 +499,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LeveledBaseFormEntry_FieldIndex.ChanceNone:
                         this.ChanceNone = (Exception?)obj;
                         break;
-                    case LeveledBaseFormEntry_FieldIndex.Unused2:
-                        this.Unused2 = (Exception?)obj;
+                    case LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank:
+                        this.LegendaryItemListRank = (Exception?)obj;
                         break;
                     case LeveledBaseFormEntry_FieldIndex.Data:
                         this.Data = (MaskItem<Exception?, ExtraData.ErrorMask?>?)obj;
@@ -521,7 +521,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Reference != null) return true;
                 if (Count != null) return true;
                 if (ChanceNone != null) return true;
-                if (Unused2 != null) return true;
+                if (LegendaryItemListRank != null) return true;
                 if (Data != null) return true;
                 if (Conditions != null) return true;
                 return false;
@@ -565,7 +565,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ChanceNone, "ChanceNone");
                 }
                 {
-                    sb.AppendItem(Unused2, "Unused2");
+                    sb.AppendItem(LegendaryItemListRank, "LegendaryItemListRank");
                 }
                 Data?.Print(sb);
                 if (Conditions is {} ConditionsItem)
@@ -599,7 +599,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Reference = this.Reference.Combine(rhs.Reference);
                 ret.Count = this.Count.Combine(rhs.Count);
                 ret.ChanceNone = this.ChanceNone.Combine(rhs.ChanceNone);
-                ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
+                ret.LegendaryItemListRank = this.LegendaryItemListRank.Combine(rhs.LegendaryItemListRank);
                 ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 return ret;
@@ -630,7 +630,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Reference;
             public bool Count;
             public bool ChanceNone;
-            public bool Unused2;
+            public bool LegendaryItemListRank;
             public ExtraData.TranslationMask? Data;
             public Condition.TranslationMask? Conditions;
             #endregion
@@ -647,7 +647,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Reference = defaultOn;
                 this.Count = defaultOn;
                 this.ChanceNone = defaultOn;
-                this.Unused2 = defaultOn;
+                this.LegendaryItemListRank = defaultOn;
             }
 
             #endregion
@@ -668,7 +668,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Reference, null));
                 ret.Add((Count, null));
                 ret.Add((ChanceNone, null));
-                ret.Add((Unused2, null));
+                ret.Add((LegendaryItemListRank, null));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
             }
@@ -754,7 +754,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<ILeveledBaseFormTargetGetter> Reference { get; set; }
         new UInt16 Count { get; set; }
         new Percent ChanceNone { get; set; }
-        new SByte Unused2 { get; set; }
+        new Byte LegendaryItemListRank { get; set; }
         new ExtraData? Data { get; set; }
         new ExtendedList<Condition> Conditions { get; }
     }
@@ -777,7 +777,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<ILeveledBaseFormTargetGetter> Reference { get; }
         UInt16 Count { get; }
         Percent ChanceNone { get; }
-        SByte Unused2 { get; }
+        Byte LegendaryItemListRank { get; }
         IExtraDataGetter? Data { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
 
@@ -954,7 +954,7 @@ namespace Mutagen.Bethesda.Starfield
         Reference = 2,
         Count = 3,
         ChanceNone = 4,
-        Unused2 = 5,
+        LegendaryItemListRank = 5,
         Data = 6,
         Conditions = 7,
     }
@@ -1056,7 +1056,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Reference.Clear();
             item.Count = default(UInt16);
             item.ChanceNone = default(Percent);
-            item.Unused2 = default(SByte);
+            item.LegendaryItemListRank = default(Byte);
             item.Data = null;
             item.Conditions.Clear();
         }
@@ -1116,7 +1116,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Reference = item.Reference.Equals(rhs.Reference);
             ret.Count = item.Count == rhs.Count;
             ret.ChanceNone = item.ChanceNone.Equals(rhs.ChanceNone);
-            ret.Unused2 = item.Unused2 == rhs.Unused2;
+            ret.LegendaryItemListRank = item.LegendaryItemListRank == rhs.LegendaryItemListRank;
             ret.Data = EqualsMaskHelper.EqualsHelper(
                 item.Data,
                 rhs.Data,
@@ -1190,9 +1190,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ChanceNone, "ChanceNone");
             }
-            if (printMask?.Unused2 ?? true)
+            if (printMask?.LegendaryItemListRank ?? true)
             {
-                sb.AppendItem(item.Unused2, "Unused2");
+                sb.AppendItem(item.LegendaryItemListRank, "LegendaryItemListRank");
             }
             if ((printMask?.Data?.Overall ?? true)
                 && item.Data is {} DataItem)
@@ -1242,9 +1242,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ChanceNone.Equals(rhs.ChanceNone)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LeveledBaseFormEntry_FieldIndex.Unused2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank) ?? true))
             {
-                if (lhs.Unused2 != rhs.Unused2) return false;
+                if (lhs.LegendaryItemListRank != rhs.LegendaryItemListRank) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LeveledBaseFormEntry_FieldIndex.Data) ?? true))
             {
@@ -1269,7 +1269,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Reference);
             hash.Add(item.Count);
             hash.Add(item.ChanceNone);
-            hash.Add(item.Unused2);
+            hash.Add(item.LegendaryItemListRank);
             if (item.Data is {} Dataitem)
             {
                 hash.Add(Dataitem);
@@ -1342,9 +1342,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ChanceNone = rhs.ChanceNone;
             }
-            if ((copyMask?.GetShouldTranslate((int)LeveledBaseFormEntry_FieldIndex.Unused2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank) ?? true))
             {
-                item.Unused2 = rhs.Unused2;
+                item.LegendaryItemListRank = rhs.LegendaryItemListRank;
             }
             if ((copyMask?.GetShouldTranslate((int)LeveledBaseFormEntry_FieldIndex.Data) ?? true))
             {
@@ -1517,7 +1517,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.ChanceNone,
                     integerType: FloatIntegerType.ByteHundred);
-                writer.Write(item.Unused2);
+                writer.Write(item.LegendaryItemListRank);
             }
             if (item.Data is {} DataItem)
             {
@@ -1581,7 +1581,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.LVLO:
                 {
-                    if (lastParsed.ShortCircuit((int)LeveledBaseFormEntry_FieldIndex.Unused2, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank, translationParams)) return ParseResult.Stop;
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 2) return null;
@@ -1607,10 +1607,10 @@ namespace Mutagen.Bethesda.Starfield
                         integerType: FloatIntegerType.ByteHundred);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused2");
-                    item.Unused2 = dataFrame.ReadInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LegendaryItemListRank");
+                    item.LegendaryItemListRank = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)LeveledBaseFormEntry_FieldIndex.Unused2;
+                    return (int)LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank;
                 }
                 case RecordTypeInts.COED:
                 {
@@ -1726,10 +1726,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _ChanceNone_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _ChanceNoneLocation + 1 >= 1;
         public Percent ChanceNone => _ChanceNone_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ChanceNoneLocation, 1), FloatIntegerType.ByteHundred) : default(Percent);
         #endregion
-        #region Unused2
-        private int _Unused2Location => _LVLOLocation!.Value.Min + 0xB;
-        private bool _Unused2_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _Unused2Location + 1 >= 1;
-        public SByte Unused2 => _Unused2_IsSet ? (sbyte)_recordData.Slice(_Unused2Location, 1)[0] : default(SByte);
+        #region LegendaryItemListRank
+        private int _LegendaryItemListRankLocation => _LVLOLocation!.Value.Min + 0xB;
+        private bool _LegendaryItemListRank_IsSet => _LVLOLocation.HasValue && _LVLOLocation!.Value.Max - _LegendaryItemListRankLocation + 1 >= 1;
+        public Byte LegendaryItemListRank => _LegendaryItemListRank_IsSet ? _recordData.Span[_LegendaryItemListRankLocation] : default(Byte);
         #endregion
         #region Data
         private RangeInt32? _DataLocation;
@@ -1801,9 +1801,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.LVLO:
                 {
-                    if (lastParsed.ShortCircuit((int)LeveledBaseFormEntry_FieldIndex.Unused2, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank, translationParams)) return ParseResult.Stop;
                     _LVLOLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)LeveledBaseFormEntry_FieldIndex.Unused2;
+                    return (int)LeveledBaseFormEntry_FieldIndex.LegendaryItemListRank;
                 }
                 case RecordTypeInts.COED:
                 {

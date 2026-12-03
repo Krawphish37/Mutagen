@@ -107,18 +107,7 @@ namespace Mutagen.Bethesda.Starfield
         String? IMorphableObjectGetter.TargetChargenMorphPath => this.TargetChargenMorphPath;
         #endregion
         #region BaseVertexColor
-        public Byte BaseVertexColor { get; set; } = default(Byte);
-        #endregion
-        #region BaseVertexColorUnknown
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _BaseVertexColorUnknown = new byte[3];
-        public MemorySlice<Byte> BaseVertexColorUnknown
-        {
-            get => _BaseVertexColorUnknown;
-            set => this._BaseVertexColorUnknown = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IMorphableObjectGetter.BaseVertexColorUnknown => this.BaseVertexColorUnknown;
+        public UInt32 BaseVertexColor { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -150,7 +139,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.TargetMorphPath = initialValue;
                 this.TargetChargenMorphPath = initialValue;
                 this.BaseVertexColor = initialValue;
-                this.BaseVertexColorUnknown = initialValue;
             }
 
             public Mask(
@@ -167,8 +155,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Model,
                 TItem TargetMorphPath,
                 TItem TargetChargenMorphPath,
-                TItem BaseVertexColor,
-                TItem BaseVertexColorUnknown)
+                TItem BaseVertexColor)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -185,7 +172,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.TargetMorphPath = TargetMorphPath;
                 this.TargetChargenMorphPath = TargetChargenMorphPath;
                 this.BaseVertexColor = BaseVertexColor;
-                this.BaseVertexColorUnknown = BaseVertexColorUnknown;
             }
 
             #pragma warning disable CS8618
@@ -202,7 +188,6 @@ namespace Mutagen.Bethesda.Starfield
             public TItem TargetMorphPath;
             public TItem TargetChargenMorphPath;
             public TItem BaseVertexColor;
-            public TItem BaseVertexColorUnknown;
             #endregion
 
             #region Equals
@@ -221,7 +206,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.TargetMorphPath, rhs.TargetMorphPath)) return false;
                 if (!object.Equals(this.TargetChargenMorphPath, rhs.TargetChargenMorphPath)) return false;
                 if (!object.Equals(this.BaseVertexColor, rhs.BaseVertexColor)) return false;
-                if (!object.Equals(this.BaseVertexColorUnknown, rhs.BaseVertexColorUnknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -232,7 +216,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.TargetMorphPath);
                 hash.Add(this.TargetChargenMorphPath);
                 hash.Add(this.BaseVertexColor);
-                hash.Add(this.BaseVertexColorUnknown);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -256,7 +239,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.TargetMorphPath)) return false;
                 if (!eval(this.TargetChargenMorphPath)) return false;
                 if (!eval(this.BaseVertexColor)) return false;
-                if (!eval(this.BaseVertexColorUnknown)) return false;
                 return true;
             }
             #endregion
@@ -278,7 +260,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.TargetMorphPath)) return true;
                 if (eval(this.TargetChargenMorphPath)) return true;
                 if (eval(this.BaseVertexColor)) return true;
-                if (eval(this.BaseVertexColorUnknown)) return true;
                 return false;
             }
             #endregion
@@ -299,7 +280,6 @@ namespace Mutagen.Bethesda.Starfield
                 obj.TargetMorphPath = eval(this.TargetMorphPath);
                 obj.TargetChargenMorphPath = eval(this.TargetChargenMorphPath);
                 obj.BaseVertexColor = eval(this.BaseVertexColor);
-                obj.BaseVertexColorUnknown = eval(this.BaseVertexColorUnknown);
             }
             #endregion
 
@@ -338,10 +318,6 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(BaseVertexColor, "BaseVertexColor");
                     }
-                    if (printMask?.BaseVertexColorUnknown ?? true)
-                    {
-                        sb.AppendItem(BaseVertexColorUnknown, "BaseVertexColorUnknown");
-                    }
                 }
             }
             #endregion
@@ -358,7 +334,6 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? TargetMorphPath;
             public Exception? TargetChargenMorphPath;
             public Exception? BaseVertexColor;
-            public Exception? BaseVertexColorUnknown;
             #endregion
 
             #region IErrorMask
@@ -377,8 +352,6 @@ namespace Mutagen.Bethesda.Starfield
                         return TargetChargenMorphPath;
                     case MorphableObject_FieldIndex.BaseVertexColor:
                         return BaseVertexColor;
-                    case MorphableObject_FieldIndex.BaseVertexColorUnknown:
-                        return BaseVertexColorUnknown;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -403,9 +376,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case MorphableObject_FieldIndex.BaseVertexColor:
                         this.BaseVertexColor = ex;
-                        break;
-                    case MorphableObject_FieldIndex.BaseVertexColorUnknown:
-                        this.BaseVertexColorUnknown = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -433,9 +403,6 @@ namespace Mutagen.Bethesda.Starfield
                     case MorphableObject_FieldIndex.BaseVertexColor:
                         this.BaseVertexColor = (Exception?)obj;
                         break;
-                    case MorphableObject_FieldIndex.BaseVertexColorUnknown:
-                        this.BaseVertexColorUnknown = (Exception?)obj;
-                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -450,7 +417,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (TargetMorphPath != null) return true;
                 if (TargetChargenMorphPath != null) return true;
                 if (BaseVertexColor != null) return true;
-                if (BaseVertexColorUnknown != null) return true;
                 return false;
             }
             #endregion
@@ -488,9 +454,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(BaseVertexColor, "BaseVertexColor");
                 }
-                {
-                    sb.AppendItem(BaseVertexColorUnknown, "BaseVertexColorUnknown");
-                }
             }
             #endregion
 
@@ -504,7 +467,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.TargetMorphPath = this.TargetMorphPath.Combine(rhs.TargetMorphPath);
                 ret.TargetChargenMorphPath = this.TargetChargenMorphPath.Combine(rhs.TargetChargenMorphPath);
                 ret.BaseVertexColor = this.BaseVertexColor.Combine(rhs.BaseVertexColor);
-                ret.BaseVertexColorUnknown = this.BaseVertexColorUnknown.Combine(rhs.BaseVertexColorUnknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -532,7 +494,6 @@ namespace Mutagen.Bethesda.Starfield
             public bool TargetMorphPath;
             public bool TargetChargenMorphPath;
             public bool BaseVertexColor;
-            public bool BaseVertexColorUnknown;
             #endregion
 
             #region Ctors
@@ -544,7 +505,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.TargetMorphPath = defaultOn;
                 this.TargetChargenMorphPath = defaultOn;
                 this.BaseVertexColor = defaultOn;
-                this.BaseVertexColorUnknown = defaultOn;
             }
 
             #endregion
@@ -557,7 +517,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((TargetMorphPath, null));
                 ret.Add((TargetChargenMorphPath, null));
                 ret.Add((BaseVertexColor, null));
-                ret.Add((BaseVertexColorUnknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -723,8 +682,7 @@ namespace Mutagen.Bethesda.Starfield
         new Model? Model { get; set; }
         new String? TargetMorphPath { get; set; }
         new String? TargetChargenMorphPath { get; set; }
-        new Byte BaseVertexColor { get; set; }
-        new MemorySlice<Byte> BaseVertexColorUnknown { get; set; }
+        new UInt32 BaseVertexColor { get; set; }
     }
 
     public partial interface IMorphableObjectInternal :
@@ -761,8 +719,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         String? TargetMorphPath { get; }
         String? TargetChargenMorphPath { get; }
-        Byte BaseVertexColor { get; }
-        ReadOnlyMemorySlice<Byte> BaseVertexColorUnknown { get; }
+        UInt32 BaseVertexColor { get; }
 
     }
 
@@ -946,7 +903,6 @@ namespace Mutagen.Bethesda.Starfield
         TargetMorphPath = 11,
         TargetChargenMorphPath = 12,
         BaseVertexColor = 13,
-        BaseVertexColorUnknown = 14,
     }
     #endregion
 
@@ -957,9 +913,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 6;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(MorphableObject.Mask<>);
 
@@ -1052,8 +1008,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Model = null;
             item.TargetMorphPath = default;
             item.TargetChargenMorphPath = default;
-            item.BaseVertexColor = default(Byte);
-            item.BaseVertexColorUnknown = new byte[3];
+            item.BaseVertexColor = default(UInt32);
             base.Clear(item);
         }
         
@@ -1179,7 +1134,6 @@ namespace Mutagen.Bethesda.Starfield
             ret.TargetMorphPath = string.Equals(item.TargetMorphPath, rhs.TargetMorphPath);
             ret.TargetChargenMorphPath = string.Equals(item.TargetChargenMorphPath, rhs.TargetChargenMorphPath);
             ret.BaseVertexColor = item.BaseVertexColor == rhs.BaseVertexColor;
-            ret.BaseVertexColorUnknown = MemoryExtensions.SequenceEqual(item.BaseVertexColorUnknown.Span, rhs.BaseVertexColorUnknown.Span);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1252,10 +1206,6 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.BaseVertexColor ?? true)
             {
                 sb.AppendItem(item.BaseVertexColor, "BaseVertexColor");
-            }
-            if (printMask?.BaseVertexColorUnknown ?? true)
-            {
-                sb.AppendLine($"BaseVertexColorUnknown => {SpanExt.ToHexString(item.BaseVertexColorUnknown)}");
             }
         }
         
@@ -1343,10 +1293,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.BaseVertexColor != rhs.BaseVertexColor) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.BaseVertexColorUnknown) ?? true))
-            {
-                if (!MemoryExtensions.SequenceEqual(lhs.BaseVertexColorUnknown.Span, rhs.BaseVertexColorUnknown.Span)) return false;
-            }
             return true;
         }
         
@@ -1392,7 +1338,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(TargetChargenMorphPathitem);
             }
             hash.Add(item.BaseVertexColor);
-            hash.AddBytes(item.BaseVertexColorUnknown);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1612,10 +1557,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.BaseVertexColor = rhs.BaseVertexColor;
             }
-            if ((copyMask?.GetShouldTranslate((int)MorphableObject_FieldIndex.BaseVertexColorUnknown) ?? true))
-            {
-                item.BaseVertexColorUnknown = rhs.BaseVertexColorUnknown.ToArray();
-            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -1812,9 +1753,6 @@ namespace Mutagen.Bethesda.Starfield
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.MOBC)))
             {
                 writer.Write(item.BaseVertexColor);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.BaseVertexColorUnknown);
             }
         }
 
@@ -1934,14 +1872,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 1) return null;
+                    if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseVertexColor");
-                    item.BaseVertexColor = dataFrame.ReadUInt8();
+                    item.BaseVertexColor = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseVertexColorUnknown");
-                    item.BaseVertexColorUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)MorphableObject_FieldIndex.BaseVertexColorUnknown;
+                    return (int)MorphableObject_FieldIndex.BaseVertexColor;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -2026,13 +1961,8 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _MOBCLocation;
         #region BaseVertexColor
         private int _BaseVertexColorLocation => _MOBCLocation!.Value.Min;
-        private bool _BaseVertexColor_IsSet => _MOBCLocation.HasValue && _MOBCLocation!.Value.Max - _BaseVertexColorLocation + 1 >= 1;
-        public Byte BaseVertexColor => _BaseVertexColor_IsSet ? _recordData.Span[_BaseVertexColorLocation] : default(Byte);
-        #endregion
-        #region BaseVertexColorUnknown
-        private int _BaseVertexColorUnknownLocation => _MOBCLocation!.Value.Min + 0x1;
-        private bool _BaseVertexColorUnknown_IsSet => _MOBCLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> BaseVertexColorUnknown => _BaseVertexColorUnknown_IsSet ? _recordData.Span.Slice(_BaseVertexColorUnknownLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
+        private bool _BaseVertexColor_IsSet => _MOBCLocation.HasValue && _MOBCLocation!.Value.Max - _BaseVertexColorLocation + 1 >= 4;
+        public UInt32 BaseVertexColor => _BaseVertexColor_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_BaseVertexColorLocation, 4)) : default(UInt32);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2140,7 +2070,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MOBC:
                 {
                     _MOBCLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)MorphableObject_FieldIndex.BaseVertexColorUnknown;
+                    return (int)MorphableObject_FieldIndex.BaseVertexColor;
                 }
                 case RecordTypeInts.XXXX:
                 {

@@ -379,8 +379,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Timestamp
         public Int32 Timestamp { get; set; } = default(Int32);
         #endregion
-        #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
+        #region UnusedGroupData
+        public Int32 UnusedGroupData { get; set; } = default(Int32);
         #endregion
         #region DialogBranches
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -477,7 +477,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.ScriptComment = initialValue;
                 this.Timestamp = initialValue;
-                this.Unknown = initialValue;
+                this.UnusedGroupData = initialValue;
                 this.DialogBranches = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogBranch.Mask<TItem>?>>?>(initialValue, []);
                 this.DialogTopics = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogTopic.Mask<TItem>?>>?>(initialValue, []);
                 this.Scenes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Scene.Mask<TItem>?>>?>(initialValue, []);
@@ -521,7 +521,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Keywords,
                 TItem ScriptComment,
                 TItem Timestamp,
-                TItem Unknown,
+                TItem UnusedGroupData,
                 TItem DialogBranches,
                 TItem DialogTopics,
                 TItem Scenes)
@@ -564,7 +564,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.ScriptComment = ScriptComment;
                 this.Timestamp = Timestamp;
-                this.Unknown = Unknown;
+                this.UnusedGroupData = UnusedGroupData;
                 this.DialogBranches = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogBranch.Mask<TItem>?>>?>(DialogBranches, []);
                 this.DialogTopics = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogTopic.Mask<TItem>?>>?>(DialogTopics, []);
                 this.Scenes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Scene.Mask<TItem>?>>?>(Scenes, []);
@@ -607,7 +607,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public TItem ScriptComment;
             public TItem Timestamp;
-            public TItem Unknown;
+            public TItem UnusedGroupData;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogBranch.Mask<TItem>?>>?>? DialogBranches;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DialogTopic.Mask<TItem>?>>?>? DialogTopics;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Scene.Mask<TItem>?>>?>? Scenes;
@@ -652,7 +652,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.ScriptComment, rhs.ScriptComment)) return false;
                 if (!object.Equals(this.Timestamp, rhs.Timestamp)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.UnusedGroupData, rhs.UnusedGroupData)) return false;
                 if (!object.Equals(this.DialogBranches, rhs.DialogBranches)) return false;
                 if (!object.Equals(this.DialogTopics, rhs.DialogTopics)) return false;
                 if (!object.Equals(this.Scenes, rhs.Scenes)) return false;
@@ -689,7 +689,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Keywords);
                 hash.Add(this.ScriptComment);
                 hash.Add(this.Timestamp);
-                hash.Add(this.Unknown);
+                hash.Add(this.UnusedGroupData);
                 hash.Add(this.DialogBranches);
                 hash.Add(this.DialogTopics);
                 hash.Add(this.Scenes);
@@ -846,7 +846,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.ScriptComment)) return false;
                 if (!eval(this.Timestamp)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.UnusedGroupData)) return false;
                 if (this.DialogBranches != null)
                 {
                     if (!eval(this.DialogBranches.Overall)) return false;
@@ -1034,7 +1034,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.ScriptComment)) return true;
                 if (eval(this.Timestamp)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.UnusedGroupData)) return true;
                 if (this.DialogBranches != null)
                 {
                     if (eval(this.DialogBranches.Overall)) return true;
@@ -1251,7 +1251,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.ScriptComment = eval(this.ScriptComment);
                 obj.Timestamp = eval(this.Timestamp);
-                obj.Unknown = eval(this.Unknown);
+                obj.UnusedGroupData = eval(this.UnusedGroupData);
                 if (DialogBranches != null)
                 {
                     obj.DialogBranches = new MaskItem<R, IEnumerable<MaskItemIndexed<R, DialogBranch.Mask<R>?>>?>(eval(this.DialogBranches.Overall), []);
@@ -1583,9 +1583,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Timestamp, "Timestamp");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.UnusedGroupData ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(UnusedGroupData, "UnusedGroupData");
                     }
                     if ((printMask?.DialogBranches?.Overall ?? true)
                         && DialogBranches is {} DialogBranchesItem)
@@ -1683,7 +1683,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public Exception? ScriptComment;
             public Exception? Timestamp;
-            public Exception? Unknown;
+            public Exception? UnusedGroupData;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogBranch.ErrorMask?>>?>? DialogBranches;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogTopic.ErrorMask?>>?>? DialogTopics;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Scene.ErrorMask?>>?>? Scenes;
@@ -1751,8 +1751,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ScriptComment;
                     case Quest_FieldIndex.Timestamp:
                         return Timestamp;
-                    case Quest_FieldIndex.Unknown:
-                        return Unknown;
+                    case Quest_FieldIndex.UnusedGroupData:
+                        return UnusedGroupData;
                     case Quest_FieldIndex.DialogBranches:
                         return DialogBranches;
                     case Quest_FieldIndex.DialogTopics:
@@ -1853,8 +1853,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Quest_FieldIndex.Timestamp:
                         this.Timestamp = ex;
                         break;
-                    case Quest_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case Quest_FieldIndex.UnusedGroupData:
+                        this.UnusedGroupData = ex;
                         break;
                     case Quest_FieldIndex.DialogBranches:
                         this.DialogBranches = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogBranch.ErrorMask?>>?>(ex, null);
@@ -1960,8 +1960,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Quest_FieldIndex.Timestamp:
                         this.Timestamp = (Exception?)obj;
                         break;
-                    case Quest_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case Quest_FieldIndex.UnusedGroupData:
+                        this.UnusedGroupData = (Exception?)obj;
                         break;
                     case Quest_FieldIndex.DialogBranches:
                         this.DialogBranches = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogBranch.ErrorMask?>>?>)obj;
@@ -2009,7 +2009,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Keywords != null) return true;
                 if (ScriptComment != null) return true;
                 if (Timestamp != null) return true;
-                if (Unknown != null) return true;
+                if (UnusedGroupData != null) return true;
                 if (DialogBranches != null) return true;
                 if (DialogTopics != null) return true;
                 if (Scenes != null) return true;
@@ -2276,7 +2276,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Timestamp, "Timestamp");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(UnusedGroupData, "UnusedGroupData");
                 }
                 if (DialogBranches is {} DialogBranchesItem)
                 {
@@ -2368,7 +2368,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.ScriptComment = this.ScriptComment.Combine(rhs.ScriptComment);
                 ret.Timestamp = this.Timestamp.Combine(rhs.Timestamp);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.UnusedGroupData = this.UnusedGroupData.Combine(rhs.UnusedGroupData);
                 ret.DialogBranches = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogBranch.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DialogBranches?.Overall, rhs.DialogBranches?.Overall), Noggog.ExceptionExt.Combine(this.DialogBranches?.Specific, rhs.DialogBranches?.Specific));
                 ret.DialogTopics = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DialogTopic.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DialogTopics?.Overall, rhs.DialogTopics?.Overall), Noggog.ExceptionExt.Combine(this.DialogTopics?.Specific, rhs.DialogTopics?.Specific));
                 ret.Scenes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Scene.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Scenes?.Overall, rhs.Scenes?.Overall), Noggog.ExceptionExt.Combine(this.Scenes?.Specific, rhs.Scenes?.Specific));
@@ -2422,7 +2422,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Keywords;
             public bool ScriptComment;
             public bool Timestamp;
-            public bool Unknown;
+            public bool UnusedGroupData;
             public DialogBranch.TranslationMask? DialogBranches;
             public DialogTopic.TranslationMask? DialogTopics;
             public Scene.TranslationMask? Scenes;
@@ -2453,7 +2453,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = defaultOn;
                 this.ScriptComment = defaultOn;
                 this.Timestamp = defaultOn;
-                this.Unknown = defaultOn;
+                this.UnusedGroupData = defaultOn;
             }
 
             #endregion
@@ -2489,7 +2489,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Keywords, null));
                 ret.Add((ScriptComment, null));
                 ret.Add((Timestamp, null));
-                ret.Add((Unknown, null));
+                ret.Add((UnusedGroupData, null));
                 ret.Add((DialogBranches == null ? DefaultOn : !DialogBranches.GetCrystal().CopyNothing, DialogBranches?.GetCrystal()));
                 ret.Add((DialogTopics == null ? DefaultOn : !DialogTopics.GetCrystal().CopyNothing, DialogTopics?.GetCrystal()));
                 ret.Add((Scenes == null ? DefaultOn : !Scenes.GetCrystal().CopyNothing, Scenes?.GetCrystal()));
@@ -2732,7 +2732,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new String? ScriptComment { get; set; }
         new Int32 Timestamp { get; set; }
-        new Int32 Unknown { get; set; }
+        new Int32 UnusedGroupData { get; set; }
         new ExtendedList<DialogBranch> DialogBranches { get; }
         new ExtendedList<DialogTopic> DialogTopics { get; }
         new ExtendedList<Scene> Scenes { get; }
@@ -2809,7 +2809,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         String? ScriptComment { get; }
         Int32 Timestamp { get; }
-        Int32 Unknown { get; }
+        Int32 UnusedGroupData { get; }
         IReadOnlyList<IDialogBranchGetter> DialogBranches { get; }
         IReadOnlyList<IDialogTopicGetter> DialogTopics { get; }
         IReadOnlyList<ISceneGetter> Scenes { get; }
@@ -3249,7 +3249,7 @@ namespace Mutagen.Bethesda.Starfield
         Keywords = 34,
         ScriptComment = 35,
         Timestamp = 36,
-        Unknown = 37,
+        UnusedGroupData = 37,
         DialogBranches = 38,
         DialogTopics = 39,
         Scenes = 40,
@@ -3659,7 +3659,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Keywords = null;
             item.ScriptComment = default;
             item.Timestamp = default(Int32);
-            item.Unknown = default(Int32);
+            item.UnusedGroupData = default(Int32);
             item.DialogBranches.Clear();
             item.DialogTopics.Clear();
             item.Scenes.Clear();
@@ -4229,7 +4229,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.ScriptComment = string.Equals(item.ScriptComment, rhs.ScriptComment);
             ret.Timestamp = item.Timestamp == rhs.Timestamp;
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.UnusedGroupData = item.UnusedGroupData == rhs.UnusedGroupData;
             ret.DialogBranches = item.DialogBranches.CollectionEqualsHelper(
                 rhs.DialogBranches,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -4517,9 +4517,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Timestamp, "Timestamp");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.UnusedGroupData ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.UnusedGroupData, "UnusedGroupData");
             }
             if (printMask?.DialogBranches?.Overall ?? true)
             {
@@ -4741,9 +4741,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Timestamp != rhs.Timestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.UnusedGroupData) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.UnusedGroupData != rhs.UnusedGroupData) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.DialogBranches) ?? true))
             {
@@ -4885,7 +4885,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(ScriptCommentitem);
             }
             hash.Add(item.Timestamp);
-            hash.Add(item.Unknown);
+            hash.Add(item.UnusedGroupData);
             foreach (var subItem in item.DialogBranches)
             {
                 hash.Add(subItem);
@@ -6089,9 +6089,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Timestamp = rhs.Timestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.UnusedGroupData) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.UnusedGroupData = rhs.UnusedGroupData;
             }
             if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.DialogBranches) ?? true))
             {

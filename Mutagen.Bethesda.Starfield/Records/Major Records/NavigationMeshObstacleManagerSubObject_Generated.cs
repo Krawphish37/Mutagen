@@ -20,6 +20,7 @@ using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Internals;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
+using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Starfield.Internals;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
@@ -56,30 +57,24 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt32? INavigationMeshObstacleManagerSubObjectGetter.Index => this.Index;
         #endregion
-        #region DATAs
+        #region CoverSegments
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private SliceList<byte> _DATAs = new SliceList<byte>();
-        public SliceList<byte> DATAs
+        private ExtendedList<NavigationMeshObstacleCoverSegment> _CoverSegments = new ExtendedList<NavigationMeshObstacleCoverSegment>();
+        public ExtendedList<NavigationMeshObstacleCoverSegment> CoverSegments
         {
-            get => this._DATAs;
-            init => this._DATAs = value;
+            get => this._CoverSegments;
+            init => this._CoverSegments = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<ReadOnlyMemorySlice<Byte>> INavigationMeshObstacleManagerSubObjectGetter.DATAs => _DATAs;
+        IReadOnlyList<INavigationMeshObstacleCoverSegmentGetter> INavigationMeshObstacleManagerSubObjectGetter.CoverSegments => _CoverSegments;
         #endregion
 
         #endregion
-        #region INTV
+        #region CoverSides
+        public NavigationMeshObstacleManagerSubObject.CoverSide? CoverSides { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _INTV;
-        public MemorySlice<Byte>? INTV
-        {
-            get => this._INTV;
-            set => this._INTV = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? INavigationMeshObstacleManagerSubObjectGetter.INTV => this.INTV;
+        NavigationMeshObstacleManagerSubObject.CoverSide? INavigationMeshObstacleManagerSubObjectGetter.CoverSides => this.CoverSides;
         #endregion
         #region Model
         public String? Model { get; set; }
@@ -126,20 +121,20 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Index = initialValue;
-                this.DATAs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.INTV = initialValue;
+                this.CoverSegments = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMeshObstacleCoverSegment.Mask<TItem>?>>?>(initialValue, []);
+                this.CoverSides = initialValue;
                 this.Model = initialValue;
             }
 
             public Mask(
                 TItem Index,
-                TItem DATAs,
-                TItem INTV,
+                TItem CoverSegments,
+                TItem CoverSides,
                 TItem Model)
             {
                 this.Index = Index;
-                this.DATAs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(DATAs, []);
-                this.INTV = INTV;
+                this.CoverSegments = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMeshObstacleCoverSegment.Mask<TItem>?>>?>(CoverSegments, []);
+                this.CoverSides = CoverSides;
                 this.Model = Model;
             }
 
@@ -153,8 +148,8 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Index;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? DATAs;
-            public TItem INTV;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMeshObstacleCoverSegment.Mask<TItem>?>>?>? CoverSegments;
+            public TItem CoverSides;
             public TItem Model;
             #endregion
 
@@ -169,8 +164,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Index, rhs.Index)) return false;
-                if (!object.Equals(this.DATAs, rhs.DATAs)) return false;
-                if (!object.Equals(this.INTV, rhs.INTV)) return false;
+                if (!object.Equals(this.CoverSegments, rhs.CoverSegments)) return false;
+                if (!object.Equals(this.CoverSides, rhs.CoverSides)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
                 return true;
             }
@@ -178,8 +173,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Index);
-                hash.Add(this.DATAs);
-                hash.Add(this.INTV);
+                hash.Add(this.CoverSegments);
+                hash.Add(this.CoverSides);
                 hash.Add(this.Model);
                 return hash.ToHashCode();
             }
@@ -190,18 +185,19 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Index)) return false;
-                if (this.DATAs != null)
+                if (this.CoverSegments != null)
                 {
-                    if (!eval(this.DATAs.Overall)) return false;
-                    if (this.DATAs.Specific != null)
+                    if (!eval(this.CoverSegments.Overall)) return false;
+                    if (this.CoverSegments.Specific != null)
                     {
-                        foreach (var item in this.DATAs.Specific)
+                        foreach (var item in this.CoverSegments.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
-                if (!eval(this.INTV)) return false;
+                if (!eval(this.CoverSides)) return false;
                 if (!eval(this.Model)) return false;
                 return true;
             }
@@ -211,18 +207,19 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Index)) return true;
-                if (this.DATAs != null)
+                if (this.CoverSegments != null)
                 {
-                    if (eval(this.DATAs.Overall)) return true;
-                    if (this.DATAs.Specific != null)
+                    if (eval(this.CoverSegments.Overall)) return true;
+                    if (this.CoverSegments.Specific != null)
                     {
-                        foreach (var item in this.DATAs.Specific)
+                        foreach (var item in this.CoverSegments.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
-                if (eval(this.INTV)) return true;
+                if (eval(this.CoverSides)) return true;
                 if (eval(this.Model)) return true;
                 return false;
             }
@@ -239,21 +236,22 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Index = eval(this.Index);
-                if (DATAs != null)
+                if (CoverSegments != null)
                 {
-                    obj.DATAs = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.DATAs.Overall), []);
-                    if (DATAs.Specific != null)
+                    obj.CoverSegments = new MaskItem<R, IEnumerable<MaskItemIndexed<R, NavigationMeshObstacleCoverSegment.Mask<R>?>>?>(eval(this.CoverSegments.Overall), []);
+                    if (CoverSegments.Specific != null)
                     {
-                        var l = new List<(int Index, R Item)>();
-                        obj.DATAs.Specific = l;
-                        foreach (var item in DATAs.Specific)
+                        var l = new List<MaskItemIndexed<R, NavigationMeshObstacleCoverSegment.Mask<R>?>>();
+                        obj.CoverSegments.Specific = l;
+                        foreach (var item in CoverSegments.Specific)
                         {
-                            R mask = eval(item.Value);
-                            l.Add((item.Index, mask));
+                            MaskItemIndexed<R, NavigationMeshObstacleCoverSegment.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, NavigationMeshObstacleCoverSegment.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
                         }
                     }
                 }
-                obj.INTV = eval(this.INTV);
+                obj.CoverSides = eval(this.CoverSides);
                 obj.Model = eval(this.Model);
             }
             #endregion
@@ -277,30 +275,28 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Index, "Index");
                     }
-                    if ((printMask?.DATAs?.Overall ?? true)
-                        && DATAs is {} DATAsItem)
+                    if ((printMask?.CoverSegments?.Overall ?? true)
+                        && CoverSegments is {} CoverSegmentsItem)
                     {
-                        sb.AppendLine("DATAs =>");
+                        sb.AppendLine("CoverSegments =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(DATAsItem.Overall);
-                            if (DATAsItem.Specific != null)
+                            sb.AppendItem(CoverSegmentsItem.Overall);
+                            if (CoverSegmentsItem.Specific != null)
                             {
-                                foreach (var subItem in DATAsItem.Specific)
+                                foreach (var subItem in CoverSegmentsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
-                                        {
-                                            sb.AppendItem(subItem);
-                                        }
+                                        subItem?.Print(sb);
                                     }
                                 }
                             }
                         }
                     }
-                    if (printMask?.INTV ?? true)
+                    if (printMask?.CoverSides ?? true)
                     {
-                        sb.AppendItem(INTV, "INTV");
+                        sb.AppendItem(CoverSides, "CoverSides");
                     }
                     if (printMask?.Model ?? true)
                     {
@@ -331,8 +327,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Index;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? DATAs;
-            public Exception? INTV;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMeshObstacleCoverSegment.ErrorMask?>>?>? CoverSegments;
+            public Exception? CoverSides;
             public Exception? Model;
             #endregion
 
@@ -344,10 +340,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case NavigationMeshObstacleManagerSubObject_FieldIndex.Index:
                         return Index;
-                    case NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs:
-                        return DATAs;
-                    case NavigationMeshObstacleManagerSubObject_FieldIndex.INTV:
-                        return INTV;
+                    case NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments:
+                        return CoverSegments;
+                    case NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides:
+                        return CoverSides;
                     case NavigationMeshObstacleManagerSubObject_FieldIndex.Model:
                         return Model;
                     default:
@@ -363,11 +359,11 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMeshObstacleManagerSubObject_FieldIndex.Index:
                         this.Index = ex;
                         break;
-                    case NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs:
-                        this.DATAs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments:
+                        this.CoverSegments = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMeshObstacleCoverSegment.ErrorMask?>>?>(ex, null);
                         break;
-                    case NavigationMeshObstacleManagerSubObject_FieldIndex.INTV:
-                        this.INTV = ex;
+                    case NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides:
+                        this.CoverSides = ex;
                         break;
                     case NavigationMeshObstacleManagerSubObject_FieldIndex.Model:
                         this.Model = ex;
@@ -385,11 +381,11 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMeshObstacleManagerSubObject_FieldIndex.Index:
                         this.Index = (Exception?)obj;
                         break;
-                    case NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs:
-                        this.DATAs = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments:
+                        this.CoverSegments = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMeshObstacleCoverSegment.ErrorMask?>>?>)obj;
                         break;
-                    case NavigationMeshObstacleManagerSubObject_FieldIndex.INTV:
-                        this.INTV = (Exception?)obj;
+                    case NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides:
+                        this.CoverSides = (Exception?)obj;
                         break;
                     case NavigationMeshObstacleManagerSubObject_FieldIndex.Model:
                         this.Model = (Exception?)obj;
@@ -403,8 +399,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Index != null) return true;
-                if (DATAs != null) return true;
-                if (INTV != null) return true;
+                if (CoverSegments != null) return true;
+                if (CoverSides != null) return true;
                 if (Model != null) return true;
                 return false;
             }
@@ -434,28 +430,26 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Index, "Index");
                 }
-                if (DATAs is {} DATAsItem)
+                if (CoverSegments is {} CoverSegmentsItem)
                 {
-                    sb.AppendLine("DATAs =>");
+                    sb.AppendLine("CoverSegments =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(DATAsItem.Overall);
-                        if (DATAsItem.Specific != null)
+                        sb.AppendItem(CoverSegmentsItem.Overall);
+                        if (CoverSegmentsItem.Specific != null)
                         {
-                            foreach (var subItem in DATAsItem.Specific)
+                            foreach (var subItem in CoverSegmentsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
-                                    {
-                                        sb.AppendItem(subItem);
-                                    }
+                                    subItem?.Print(sb);
                                 }
                             }
                         }
                     }
                 }
                 {
-                    sb.AppendItem(INTV, "INTV");
+                    sb.AppendItem(CoverSides, "CoverSides");
                 }
                 {
                     sb.AppendItem(Model, "Model");
@@ -469,8 +463,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Index = this.Index.Combine(rhs.Index);
-                ret.DATAs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.DATAs?.Overall, rhs.DATAs?.Overall), Noggog.ExceptionExt.Combine(this.DATAs?.Specific, rhs.DATAs?.Specific));
-                ret.INTV = this.INTV.Combine(rhs.INTV);
+                ret.CoverSegments = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMeshObstacleCoverSegment.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.CoverSegments?.Overall, rhs.CoverSegments?.Overall), Noggog.ExceptionExt.Combine(this.CoverSegments?.Specific, rhs.CoverSegments?.Specific));
+                ret.CoverSides = this.CoverSides.Combine(rhs.CoverSides);
                 ret.Model = this.Model.Combine(rhs.Model);
                 return ret;
             }
@@ -496,8 +490,8 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Index;
-            public bool DATAs;
-            public bool INTV;
+            public NavigationMeshObstacleCoverSegment.TranslationMask? CoverSegments;
+            public bool CoverSides;
             public bool Model;
             #endregion
 
@@ -509,8 +503,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Index = defaultOn;
-                this.DATAs = defaultOn;
-                this.INTV = defaultOn;
+                this.CoverSides = defaultOn;
                 this.Model = defaultOn;
             }
 
@@ -528,8 +521,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Index, null));
-                ret.Add((DATAs, null));
-                ret.Add((INTV, null));
+                ret.Add((CoverSegments == null ? DefaultOn : !CoverSegments.GetCrystal().CopyNothing, CoverSegments?.GetCrystal()));
+                ret.Add((CoverSides, null));
                 ret.Add((Model, null));
             }
 
@@ -604,8 +597,8 @@ namespace Mutagen.Bethesda.Starfield
         INavigationMeshObstacleManagerSubObjectGetter
     {
         new UInt32? Index { get; set; }
-        new SliceList<byte> DATAs { get; }
-        new MemorySlice<Byte>? INTV { get; set; }
+        new ExtendedList<NavigationMeshObstacleCoverSegment> CoverSegments { get; }
+        new NavigationMeshObstacleManagerSubObject.CoverSide? CoverSides { get; set; }
         new String? Model { get; set; }
     }
 
@@ -622,8 +615,8 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NavigationMeshObstacleManagerSubObject_Registration.Instance;
         UInt32? Index { get; }
-        IReadOnlyList<ReadOnlyMemorySlice<Byte>> DATAs { get; }
-        ReadOnlyMemorySlice<Byte>? INTV { get; }
+        IReadOnlyList<INavigationMeshObstacleCoverSegmentGetter> CoverSegments { get; }
+        NavigationMeshObstacleManagerSubObject.CoverSide? CoverSides { get; }
         String? Model { get; }
 
     }
@@ -795,8 +788,8 @@ namespace Mutagen.Bethesda.Starfield
     internal enum NavigationMeshObstacleManagerSubObject_FieldIndex
     {
         Index = 0,
-        DATAs = 1,
-        INTV = 2,
+        CoverSegments = 1,
+        CoverSides = 2,
         Model = 3,
     }
     #endregion
@@ -887,8 +880,8 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Index = default;
-            item.DATAs.Clear();
-            item.INTV = default;
+            item.CoverSegments.Clear();
+            item.CoverSides = default;
             item.Model = default;
         }
         
@@ -940,11 +933,11 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Index = item.Index == rhs.Index;
-            ret.DATAs = item.DATAs.CollectionEqualsHelper(
-                rhs.DATAs,
-                (l, r) => MemoryExtensions.SequenceEqual(l.Span, r.Span),
+            ret.CoverSegments = item.CoverSegments.CollectionEqualsHelper(
+                rhs.CoverSegments,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.INTV = MemorySliceExt.SequenceEqual(item.INTV, rhs.INTV);
+            ret.CoverSides = item.CoverSides == rhs.CoverSides;
             ret.Model = string.Equals(item.Model, rhs.Model);
         }
         
@@ -995,24 +988,24 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(IndexItem, "Index");
             }
-            if (printMask?.DATAs?.Overall ?? true)
+            if (printMask?.CoverSegments?.Overall ?? true)
             {
-                sb.AppendLine("DATAs =>");
+                sb.AppendLine("CoverSegments =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.DATAs)
+                    foreach (var subItem in item.CoverSegments)
                     {
                         using (sb.Brace())
                         {
-                            sb.AppendLine($"Item => {SpanExt.ToHexString(subItem)}");
+                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
             }
-            if ((printMask?.INTV ?? true)
-                && item.INTV is {} INTVItem)
+            if ((printMask?.CoverSides ?? true)
+                && item.CoverSides is {} CoverSidesItem)
             {
-                sb.AppendLine($"INTV => {SpanExt.ToHexString(INTVItem)}");
+                sb.AppendItem(CoverSidesItem, "CoverSides");
             }
             if ((printMask?.Model ?? true)
                 && item.Model is {} ModelItem)
@@ -1032,13 +1025,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Index != rhs.Index) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments) ?? true))
             {
-                if (!lhs.DATAs.SequenceEqual(rhs.DATAs, (l, r) => MemoryExtensions.SequenceEqual(l.Span, r.Span))) return false;
+                if (!lhs.CoverSegments.SequenceEqual(rhs.CoverSegments, (l, r) => ((NavigationMeshObstacleCoverSegmentCommon)((INavigationMeshObstacleCoverSegmentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.INTV) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.INTV, rhs.INTV)) return false;
+                if (lhs.CoverSides != rhs.CoverSides) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.Model) ?? true))
             {
@@ -1054,13 +1047,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Indexitem);
             }
-            foreach (var subItem in item.DATAs)
+            foreach (var subItem in item.CoverSegments)
             {
-                hash.AddBytes(subItem);
+                hash.Add(subItem);
             }
-            if (item.INTV is {} INTVItem)
+            if (item.CoverSides is {} CoverSidesitem)
             {
-                hash.AddBytes(INTVItem);
+                hash.Add(CoverSidesitem);
             }
             if (item.Model is {} Modelitem)
             {
@@ -1102,14 +1095,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Index = rhs.Index;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments) ?? true))
             {
-                errorMask?.PushIndex((int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs);
+                errorMask?.PushIndex((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments);
                 try
                 {
-                    item.DATAs.SetTo(
-                        rhs.DATAs
-                            .Select(b => new MemorySlice<byte>(b.ToArray())));
+                    item.CoverSegments.SetTo(
+                        rhs.CoverSegments
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1121,16 +1119,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.INTV) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides) ?? true))
             {
-                if(rhs.INTV is {} INTVrhs)
-                {
-                    item.INTV = INTVrhs.ToArray();
-                }
-                else
-                {
-                    item.INTV = default;
-                }
+                item.CoverSides = rhs.CoverSides;
             }
             if ((copyMask?.GetShouldTranslate((int)NavigationMeshObstacleManagerSubObject_FieldIndex.Model) ?? true))
             {
@@ -1249,14 +1240,21 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Index,
                 header: translationParams.ConvertToCustom(RecordTypes.INDX));
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ReadOnlyMemorySlice<Byte>>.Instance.WritePerItem(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INavigationMeshObstacleCoverSegmentGetter>.Instance.Write(
                 writer: writer,
-                items: item.DATAs,
-                recordType: translationParams.ConvertToCustom(RecordTypes.DATA),
-                transl: ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.INTV,
+                items: item.CoverSegments,
+                transl: (MutagenWriter subWriter, INavigationMeshObstacleCoverSegmentGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((NavigationMeshObstacleCoverSegmentBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
+            EnumBinaryTranslation<NavigationMeshObstacleManagerSubObject.CoverSide, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer,
+                item.CoverSides,
+                length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.INTV));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -1316,24 +1314,27 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DATA:
                 {
-                    if (lastParsed.ShortCircuit((int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DATAs");
-                    item.DATAs.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MemorySlice<Byte>>.Instance.Parse(
+                    if (lastParsed.ShortCircuit((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "CoverSegments");
+                    item.CoverSegments.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<NavigationMeshObstacleCoverSegment>.Instance.Parse(
                             reader: frame,
-                            triggeringRecord: translationParams.ConvertToCustom(RecordTypes.DATA),
-                            transl: ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
+                            triggeringRecord: NavigationMeshObstacleCoverSegment_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: NavigationMeshObstacleCoverSegment.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs;
+                    return (int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments;
                 }
                 case RecordTypeInts.INTV:
                 {
-                    if (lastParsed.ShortCircuit((int)NavigationMeshObstacleManagerSubObject_FieldIndex.INTV, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INTV");
+                    if (lastParsed.ShortCircuit((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CoverSides");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.INTV = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.CoverSides = EnumBinaryTranslation<NavigationMeshObstacleManagerSubObject.CoverSide, MutagenFrame, MutagenWriter>.Instance.Parse(
+                        reader: frame,
+                        length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)NavigationMeshObstacleManagerSubObject_FieldIndex.INTV;
+                    return (int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides;
                 }
                 case RecordTypeInts.NAM1:
                 {
@@ -1419,10 +1420,10 @@ namespace Mutagen.Bethesda.Starfield
         private int? _IndexLocation;
         public UInt32? Index => _IndexLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IndexLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        public IReadOnlyList<ReadOnlyMemorySlice<Byte>> DATAs { get; private set; } = [];
-        #region INTV
-        private int? _INTVLocation;
-        public ReadOnlyMemorySlice<Byte>? INTV => _INTVLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _INTVLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public IReadOnlyList<INavigationMeshObstacleCoverSegmentGetter> CoverSegments { get; private set; } = [];
+        #region CoverSides
+        private int? _CoverSidesLocation;
+        public NavigationMeshObstacleManagerSubObject.CoverSide? CoverSides => EnumBinaryTranslation<NavigationMeshObstacleManagerSubObject.CoverSide, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_CoverSidesLocation, _recordData, _package, 4);
         #endregion
         #region Model
         private int? _ModelLocation;
@@ -1499,24 +1500,25 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.DATA:
                 {
-                    if (lastParsed.ShortCircuit((int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs, translationParams)) return ParseResult.Stop;
-                    this.DATAs = BinaryOverlayList.FactoryByArray<ReadOnlyMemorySlice<Byte>>(
+                    if (lastParsed.ShortCircuit((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments, translationParams)) return ParseResult.Stop;
+                    this.CoverSegments = BinaryOverlayList.FactoryByArray<INavigationMeshObstacleCoverSegmentGetter>(
                         mem: stream.RemainingMemory,
                         package: _package,
-                        getter: (s, p) => p.MetaData.Constants.Subrecord(s).Content,
+                        translationParams: translationParams,
+                        getter: (s, p, recConv) => NavigationMeshObstacleCoverSegmentBinaryOverlay.NavigationMeshObstacleCoverSegmentFactory(new OverlayStream(s, p), p, recConv),
                         locs: ParseRecordLocations(
                             stream: stream,
+                            trigger: NavigationMeshObstacleCoverSegment_Registration.TriggerSpecs,
+                            triggersAlwaysAreNewRecords: true,
                             constants: _package.MetaData.Constants.SubConstants,
-                            trigger: RecordTypes.DATA,
-                            skipHeader: false,
-                            translationParams: translationParams));
-                    return (int)NavigationMeshObstacleManagerSubObject_FieldIndex.DATAs;
+                            skipHeader: false));
+                    return (int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSegments;
                 }
                 case RecordTypeInts.INTV:
                 {
-                    if (lastParsed.ShortCircuit((int)NavigationMeshObstacleManagerSubObject_FieldIndex.INTV, translationParams)) return ParseResult.Stop;
-                    _INTVLocation = (stream.Position - offset);
-                    return (int)NavigationMeshObstacleManagerSubObject_FieldIndex.INTV;
+                    if (lastParsed.ShortCircuit((int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides, translationParams)) return ParseResult.Stop;
+                    _CoverSidesLocation = (stream.Position - offset);
+                    return (int)NavigationMeshObstacleManagerSubObject_FieldIndex.CoverSides;
                 }
                 case RecordTypeInts.NAM1:
                 {

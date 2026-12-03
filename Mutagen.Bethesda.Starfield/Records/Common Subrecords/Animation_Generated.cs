@@ -156,8 +156,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Int32? IAnimationGetter.DTGT => this.DTGT;
         #endregion
-        #region ACEP
-        public Boolean ACEP { get; set; } = default(Boolean);
+        #region OnlySetAnimationDrivenMovement
+        public Boolean OnlySetAnimationDrivenMovement { get; set; } = default(Boolean);
         #endregion
 
         #region To String
@@ -215,7 +215,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.UseActorAnimationAction = initialValue;
                 this.AnimationHoldEvent = initialValue;
                 this.DTGT = initialValue;
-                this.ACEP = initialValue;
+                this.OnlySetAnimationDrivenMovement = initialValue;
             }
 
             public Mask(
@@ -236,7 +236,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem UseActorAnimationAction,
                 TItem AnimationHoldEvent,
                 TItem DTGT,
-                TItem ACEP)
+                TItem OnlySetAnimationDrivenMovement)
             {
                 this.NpcAnimation = NpcAnimation;
                 this.Subgraph = Subgraph;
@@ -255,7 +255,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.UseActorAnimationAction = UseActorAnimationAction;
                 this.AnimationHoldEvent = AnimationHoldEvent;
                 this.DTGT = DTGT;
-                this.ACEP = ACEP;
+                this.OnlySetAnimationDrivenMovement = OnlySetAnimationDrivenMovement;
             }
 
             #pragma warning disable CS8618
@@ -284,7 +284,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem UseActorAnimationAction;
             public TItem AnimationHoldEvent;
             public TItem DTGT;
-            public TItem ACEP;
+            public TItem OnlySetAnimationDrivenMovement;
             #endregion
 
             #region Equals
@@ -314,7 +314,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.UseActorAnimationAction, rhs.UseActorAnimationAction)) return false;
                 if (!object.Equals(this.AnimationHoldEvent, rhs.AnimationHoldEvent)) return false;
                 if (!object.Equals(this.DTGT, rhs.DTGT)) return false;
-                if (!object.Equals(this.ACEP, rhs.ACEP)) return false;
+                if (!object.Equals(this.OnlySetAnimationDrivenMovement, rhs.OnlySetAnimationDrivenMovement)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -337,7 +337,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.UseActorAnimationAction);
                 hash.Add(this.AnimationHoldEvent);
                 hash.Add(this.DTGT);
-                hash.Add(this.ACEP);
+                hash.Add(this.OnlySetAnimationDrivenMovement);
                 return hash.ToHashCode();
             }
 
@@ -374,7 +374,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.UseActorAnimationAction)) return false;
                 if (!eval(this.AnimationHoldEvent)) return false;
                 if (!eval(this.DTGT)) return false;
-                if (!eval(this.ACEP)) return false;
+                if (!eval(this.OnlySetAnimationDrivenMovement)) return false;
                 return true;
             }
             #endregion
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.UseActorAnimationAction)) return true;
                 if (eval(this.AnimationHoldEvent)) return true;
                 if (eval(this.DTGT)) return true;
-                if (eval(this.ACEP)) return true;
+                if (eval(this.OnlySetAnimationDrivenMovement)) return true;
                 return false;
             }
             #endregion
@@ -456,7 +456,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.UseActorAnimationAction = eval(this.UseActorAnimationAction);
                 obj.AnimationHoldEvent = eval(this.AnimationHoldEvent);
                 obj.DTGT = eval(this.DTGT);
-                obj.ACEP = eval(this.ACEP);
+                obj.OnlySetAnimationDrivenMovement = eval(this.OnlySetAnimationDrivenMovement);
             }
             #endregion
 
@@ -558,9 +558,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DTGT, "DTGT");
                     }
-                    if (printMask?.ACEP ?? true)
+                    if (printMask?.OnlySetAnimationDrivenMovement ?? true)
                     {
-                        sb.AppendItem(ACEP, "ACEP");
+                        sb.AppendItem(OnlySetAnimationDrivenMovement, "OnlySetAnimationDrivenMovement");
                     }
                 }
             }
@@ -603,7 +603,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? UseActorAnimationAction;
             public Exception? AnimationHoldEvent;
             public Exception? DTGT;
-            public Exception? ACEP;
+            public Exception? OnlySetAnimationDrivenMovement;
             #endregion
 
             #region IErrorMask
@@ -646,8 +646,8 @@ namespace Mutagen.Bethesda.Starfield
                         return AnimationHoldEvent;
                     case Animation_FieldIndex.DTGT:
                         return DTGT;
-                    case Animation_FieldIndex.ACEP:
-                        return ACEP;
+                    case Animation_FieldIndex.OnlySetAnimationDrivenMovement:
+                        return OnlySetAnimationDrivenMovement;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -709,8 +709,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Animation_FieldIndex.DTGT:
                         this.DTGT = ex;
                         break;
-                    case Animation_FieldIndex.ACEP:
-                        this.ACEP = ex;
+                    case Animation_FieldIndex.OnlySetAnimationDrivenMovement:
+                        this.OnlySetAnimationDrivenMovement = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -773,8 +773,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Animation_FieldIndex.DTGT:
                         this.DTGT = (Exception?)obj;
                         break;
-                    case Animation_FieldIndex.ACEP:
-                        this.ACEP = (Exception?)obj;
+                    case Animation_FieldIndex.OnlySetAnimationDrivenMovement:
+                        this.OnlySetAnimationDrivenMovement = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -801,7 +801,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (UseActorAnimationAction != null) return true;
                 if (AnimationHoldEvent != null) return true;
                 if (DTGT != null) return true;
-                if (ACEP != null) return true;
+                if (OnlySetAnimationDrivenMovement != null) return true;
                 return false;
             }
             #endregion
@@ -894,7 +894,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DTGT, "DTGT");
                 }
                 {
-                    sb.AppendItem(ACEP, "ACEP");
+                    sb.AppendItem(OnlySetAnimationDrivenMovement, "OnlySetAnimationDrivenMovement");
                 }
             }
             #endregion
@@ -921,7 +921,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.UseActorAnimationAction = this.UseActorAnimationAction.Combine(rhs.UseActorAnimationAction);
                 ret.AnimationHoldEvent = this.AnimationHoldEvent.Combine(rhs.AnimationHoldEvent);
                 ret.DTGT = this.DTGT.Combine(rhs.DTGT);
-                ret.ACEP = this.ACEP.Combine(rhs.ACEP);
+                ret.OnlySetAnimationDrivenMovement = this.OnlySetAnimationDrivenMovement.Combine(rhs.OnlySetAnimationDrivenMovement);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -962,7 +962,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool UseActorAnimationAction;
             public bool AnimationHoldEvent;
             public bool DTGT;
-            public bool ACEP;
+            public bool OnlySetAnimationDrivenMovement;
             #endregion
 
             #region Ctors
@@ -988,7 +988,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.UseActorAnimationAction = defaultOn;
                 this.AnimationHoldEvent = defaultOn;
                 this.DTGT = defaultOn;
-                this.ACEP = defaultOn;
+                this.OnlySetAnimationDrivenMovement = defaultOn;
             }
 
             #endregion
@@ -1021,7 +1021,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((UseActorAnimationAction, null));
                 ret.Add((AnimationHoldEvent, null));
                 ret.Add((DTGT, null));
-                ret.Add((ACEP, null));
+                ret.Add((OnlySetAnimationDrivenMovement, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1117,7 +1117,7 @@ namespace Mutagen.Bethesda.Starfield
         new Boolean UseActorAnimationAction { get; set; }
         new Boolean AnimationHoldEvent { get; set; }
         new Int32? DTGT { get; set; }
-        new Boolean ACEP { get; set; }
+        new Boolean OnlySetAnimationDrivenMovement { get; set; }
     }
 
     public partial interface IAnimationGetter :
@@ -1150,7 +1150,7 @@ namespace Mutagen.Bethesda.Starfield
         Boolean UseActorAnimationAction { get; }
         Boolean AnimationHoldEvent { get; }
         Int32? DTGT { get; }
-        Boolean ACEP { get; }
+        Boolean OnlySetAnimationDrivenMovement { get; }
 
     }
 
@@ -1337,7 +1337,7 @@ namespace Mutagen.Bethesda.Starfield
         UseActorAnimationAction = 14,
         AnimationHoldEvent = 15,
         DTGT = 16,
-        ACEP = 17,
+        OnlySetAnimationDrivenMovement = 17,
     }
     #endregion
 
@@ -1467,7 +1467,7 @@ namespace Mutagen.Bethesda.Starfield
             item.UseActorAnimationAction = default(Boolean);
             item.AnimationHoldEvent = default(Boolean);
             item.DTGT = default;
-            item.ACEP = default(Boolean);
+            item.OnlySetAnimationDrivenMovement = default(Boolean);
         }
         
         #region Mutagen
@@ -1543,7 +1543,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.UseActorAnimationAction = item.UseActorAnimationAction == rhs.UseActorAnimationAction;
             ret.AnimationHoldEvent = item.AnimationHoldEvent == rhs.AnimationHoldEvent;
             ret.DTGT = item.DTGT == rhs.DTGT;
-            ret.ACEP = item.ACEP == rhs.ACEP;
+            ret.OnlySetAnimationDrivenMovement = item.OnlySetAnimationDrivenMovement == rhs.OnlySetAnimationDrivenMovement;
         }
         
         public string Print(
@@ -1669,9 +1669,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(DTGTItem, "DTGT");
             }
-            if (printMask?.ACEP ?? true)
+            if (printMask?.OnlySetAnimationDrivenMovement ?? true)
             {
-                sb.AppendItem(item.ACEP, "ACEP");
+                sb.AppendItem(item.OnlySetAnimationDrivenMovement, "OnlySetAnimationDrivenMovement");
             }
         }
         
@@ -1750,9 +1750,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.DTGT != rhs.DTGT) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Animation_FieldIndex.ACEP) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Animation_FieldIndex.OnlySetAnimationDrivenMovement) ?? true))
             {
-                if (lhs.ACEP != rhs.ACEP) return false;
+                if (lhs.OnlySetAnimationDrivenMovement != rhs.OnlySetAnimationDrivenMovement) return false;
             }
             return true;
         }
@@ -1789,7 +1789,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(DTGTitem);
             }
-            hash.Add(item.ACEP);
+            hash.Add(item.OnlySetAnimationDrivenMovement);
             return hash.ToHashCode();
         }
         
@@ -1931,9 +1931,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DTGT = rhs.DTGT;
             }
-            if ((copyMask?.GetShouldTranslate((int)Animation_FieldIndex.ACEP) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Animation_FieldIndex.OnlySetAnimationDrivenMovement) ?? true))
             {
-                item.ACEP = rhs.ACEP;
+                item.OnlySetAnimationDrivenMovement = rhs.OnlySetAnimationDrivenMovement;
             }
             DeepCopyInCustom(
                 item: item,
@@ -2122,7 +2122,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.DTGT));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.ACEP,
+                item: item.OnlySetAnimationDrivenMovement,
                 header: translationParams.ConvertToCustom(RecordTypes.ACEP));
         }
 
@@ -2305,10 +2305,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ACEP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ACEP");
-                    item.ACEP = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OnlySetAnimationDrivenMovement");
+                    item.OnlySetAnimationDrivenMovement = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Animation_FieldIndex.ACEP;
+                    return (int)Animation_FieldIndex.OnlySetAnimationDrivenMovement;
                 }
                 case RecordTypeInts.XNAM: // End Marker
                 {
@@ -2449,9 +2449,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DTGTLocation;
         public Int32? DTGT => _DTGTLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DTGTLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region ACEP
-        private int? _ACEPLocation;
-        public Boolean ACEP => _ACEPLocation.HasValue ? true : default(Boolean);
+        #region OnlySetAnimationDrivenMovement
+        private int? _OnlySetAnimationDrivenMovementLocation;
+        public Boolean OnlySetAnimationDrivenMovement => _OnlySetAnimationDrivenMovementLocation.HasValue ? true : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2614,8 +2614,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ACEP:
                 {
-                    _ACEPLocation = (stream.Position - offset);
-                    return (int)Animation_FieldIndex.ACEP;
+                    _OnlySetAnimationDrivenMovementLocation = (stream.Position - offset);
+                    return (int)Animation_FieldIndex.OnlySetAnimationDrivenMovement;
                 }
                 case RecordTypeInts.XNAM: // End Marker
                 {

@@ -582,10 +582,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ILocationGetter> IPlacedObjectGetter.Location => this.Location;
         #endregion
-        #region XTRI
-        public UInt32? XTRI { get; set; }
+        #region CollisionLayer
+        public UInt32? CollisionLayer { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IPlacedObjectGetter.XTRI => this.XTRI;
+        UInt32? IPlacedObjectGetter.CollisionLayer => this.CollisionLayer;
         #endregion
         #region LightRoundedness
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -921,7 +921,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.WaterReflection = initialValue;
                 this.WaterCurrentVelocities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WaterCurrentVelocity.Mask<TItem>?>>?>(initialValue, []);
                 this.Location = initialValue;
-                this.XTRI = initialValue;
+                this.CollisionLayer = initialValue;
                 this.LightRoundedness = new MaskItem<TItem, LightRoundness.Mask<TItem>?>(initialValue, new LightRoundness.Mask<TItem>(initialValue));
                 this.ReferenceGroup = initialValue;
                 this.LinkedReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>(initialValue, []);
@@ -1018,7 +1018,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem WaterReflection,
                 TItem WaterCurrentVelocities,
                 TItem Location,
-                TItem XTRI,
+                TItem CollisionLayer,
                 TItem LightRoundedness,
                 TItem ReferenceGroup,
                 TItem LinkedReferences,
@@ -1114,7 +1114,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.WaterReflection = WaterReflection;
                 this.WaterCurrentVelocities = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WaterCurrentVelocity.Mask<TItem>?>>?>(WaterCurrentVelocities, []);
                 this.Location = Location;
-                this.XTRI = XTRI;
+                this.CollisionLayer = CollisionLayer;
                 this.LightRoundedness = new MaskItem<TItem, LightRoundness.Mask<TItem>?>(LightRoundedness, new LightRoundness.Mask<TItem>(LightRoundedness));
                 this.ReferenceGroup = ReferenceGroup;
                 this.LinkedReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>(LinkedReferences, []);
@@ -1210,7 +1210,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem WaterReflection;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WaterCurrentVelocity.Mask<TItem>?>>?>? WaterCurrentVelocities;
             public TItem Location;
-            public TItem XTRI;
+            public TItem CollisionLayer;
             public MaskItem<TItem, LightRoundness.Mask<TItem>?>? LightRoundedness { get; set; }
             public TItem ReferenceGroup;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedReferences.Mask<TItem>?>>?>? LinkedReferences;
@@ -1308,7 +1308,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.WaterReflection, rhs.WaterReflection)) return false;
                 if (!object.Equals(this.WaterCurrentVelocities, rhs.WaterCurrentVelocities)) return false;
                 if (!object.Equals(this.Location, rhs.Location)) return false;
-                if (!object.Equals(this.XTRI, rhs.XTRI)) return false;
+                if (!object.Equals(this.CollisionLayer, rhs.CollisionLayer)) return false;
                 if (!object.Equals(this.LightRoundedness, rhs.LightRoundedness)) return false;
                 if (!object.Equals(this.ReferenceGroup, rhs.ReferenceGroup)) return false;
                 if (!object.Equals(this.LinkedReferences, rhs.LinkedReferences)) return false;
@@ -1398,7 +1398,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.WaterReflection);
                 hash.Add(this.WaterCurrentVelocities);
                 hash.Add(this.Location);
-                hash.Add(this.XTRI);
+                hash.Add(this.CollisionLayer);
                 hash.Add(this.LightRoundedness);
                 hash.Add(this.ReferenceGroup);
                 hash.Add(this.LinkedReferences);
@@ -1681,7 +1681,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Location)) return false;
-                if (!eval(this.XTRI)) return false;
+                if (!eval(this.CollisionLayer)) return false;
                 if (LightRoundedness != null)
                 {
                     if (!eval(this.LightRoundedness.Overall)) return false;
@@ -2042,7 +2042,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Location)) return true;
-                if (eval(this.XTRI)) return true;
+                if (eval(this.CollisionLayer)) return true;
                 if (LightRoundedness != null)
                 {
                     if (eval(this.LightRoundedness.Overall)) return true;
@@ -2371,7 +2371,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Location = eval(this.Location);
-                obj.XTRI = eval(this.XTRI);
+                obj.CollisionLayer = eval(this.CollisionLayer);
                 obj.LightRoundedness = this.LightRoundedness == null ? null : new MaskItem<R, LightRoundness.Mask<R>?>(eval(this.LightRoundedness.Overall), this.LightRoundedness.Specific?.Translate(eval));
                 obj.ReferenceGroup = eval(this.ReferenceGroup);
                 if (LinkedReferences != null)
@@ -2864,9 +2864,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Location, "Location");
                     }
-                    if (printMask?.XTRI ?? true)
+                    if (printMask?.CollisionLayer ?? true)
                     {
-                        sb.AppendItem(XTRI, "XTRI");
+                        sb.AppendItem(CollisionLayer, "CollisionLayer");
                     }
                     if (printMask?.LightRoundedness?.Overall ?? true)
                     {
@@ -3116,7 +3116,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? WaterReflection;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WaterCurrentVelocity.ErrorMask?>>?>? WaterCurrentVelocities;
             public Exception? Location;
-            public Exception? XTRI;
+            public Exception? CollisionLayer;
             public MaskItem<Exception?, LightRoundness.ErrorMask?>? LightRoundedness;
             public Exception? ReferenceGroup;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedReferences.ErrorMask?>>?>? LinkedReferences;
@@ -3262,8 +3262,8 @@ namespace Mutagen.Bethesda.Starfield
                         return WaterCurrentVelocities;
                     case PlacedObject_FieldIndex.Location:
                         return Location;
-                    case PlacedObject_FieldIndex.XTRI:
-                        return XTRI;
+                    case PlacedObject_FieldIndex.CollisionLayer:
+                        return CollisionLayer;
                     case PlacedObject_FieldIndex.LightRoundedness:
                         return LightRoundedness;
                     case PlacedObject_FieldIndex.ReferenceGroup:
@@ -3495,8 +3495,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.Location:
                         this.Location = ex;
                         break;
-                    case PlacedObject_FieldIndex.XTRI:
-                        this.XTRI = ex;
+                    case PlacedObject_FieldIndex.CollisionLayer:
+                        this.CollisionLayer = ex;
                         break;
                     case PlacedObject_FieldIndex.LightRoundedness:
                         this.LightRoundedness = new MaskItem<Exception?, LightRoundness.ErrorMask?>(ex, null);
@@ -3761,8 +3761,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.Location:
                         this.Location = (Exception?)obj;
                         break;
-                    case PlacedObject_FieldIndex.XTRI:
-                        this.XTRI = (Exception?)obj;
+                    case PlacedObject_FieldIndex.CollisionLayer:
+                        this.CollisionLayer = (Exception?)obj;
                         break;
                     case PlacedObject_FieldIndex.LightRoundedness:
                         this.LightRoundedness = (MaskItem<Exception?, LightRoundness.ErrorMask?>?)obj;
@@ -3919,7 +3919,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (WaterReflection != null) return true;
                 if (WaterCurrentVelocities != null) return true;
                 if (Location != null) return true;
-                if (XTRI != null) return true;
+                if (CollisionLayer != null) return true;
                 if (LightRoundedness != null) return true;
                 if (ReferenceGroup != null) return true;
                 if (LinkedReferences != null) return true;
@@ -4276,7 +4276,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Location, "Location");
                 }
                 {
-                    sb.AppendItem(XTRI, "XTRI");
+                    sb.AppendItem(CollisionLayer, "CollisionLayer");
                 }
                 LightRoundedness?.Print(sb);
                 {
@@ -4474,7 +4474,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.WaterReflection = this.WaterReflection.Combine(rhs.WaterReflection);
                 ret.WaterCurrentVelocities = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WaterCurrentVelocity.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.WaterCurrentVelocities?.Overall, rhs.WaterCurrentVelocities?.Overall), Noggog.ExceptionExt.Combine(this.WaterCurrentVelocities?.Specific, rhs.WaterCurrentVelocities?.Specific));
                 ret.Location = this.Location.Combine(rhs.Location);
-                ret.XTRI = this.XTRI.Combine(rhs.XTRI);
+                ret.CollisionLayer = this.CollisionLayer.Combine(rhs.CollisionLayer);
                 ret.LightRoundedness = this.LightRoundedness.Combine(rhs.LightRoundedness, (l, r) => l.Combine(r));
                 ret.ReferenceGroup = this.ReferenceGroup.Combine(rhs.ReferenceGroup);
                 ret.LinkedReferences = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedReferences.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LinkedReferences?.Overall, rhs.LinkedReferences?.Overall), Noggog.ExceptionExt.Combine(this.LinkedReferences?.Specific, rhs.LinkedReferences?.Specific));
@@ -4581,7 +4581,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool WaterReflection;
             public WaterCurrentVelocity.TranslationMask? WaterCurrentVelocities;
             public bool Location;
-            public bool XTRI;
+            public bool CollisionLayer;
             public LightRoundness.TranslationMask? LightRoundedness;
             public bool ReferenceGroup;
             public LinkedReferences.TranslationMask? LinkedReferences;
@@ -4650,7 +4650,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Layer = defaultOn;
                 this.WaterReflection = defaultOn;
                 this.Location = defaultOn;
-                this.XTRI = defaultOn;
+                this.CollisionLayer = defaultOn;
                 this.ReferenceGroup = defaultOn;
                 this.IsLinkedRefTransient = defaultOn;
                 this.LeveledItemBaseObject = defaultOn;
@@ -4729,7 +4729,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((WaterReflection, null));
                 ret.Add((WaterCurrentVelocities == null ? DefaultOn : !WaterCurrentVelocities.GetCrystal().CopyNothing, WaterCurrentVelocities?.GetCrystal()));
                 ret.Add((Location, null));
-                ret.Add((XTRI, null));
+                ret.Add((CollisionLayer, null));
                 ret.Add((LightRoundedness != null ? LightRoundedness.OnOverall : DefaultOn, LightRoundedness?.GetCrystal()));
                 ret.Add((ReferenceGroup, null));
                 ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal()));
@@ -4979,7 +4979,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt16? WaterReflection { get; set; }
         new ExtendedList<WaterCurrentVelocity>? WaterCurrentVelocities { get; set; }
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
-        new UInt32? XTRI { get; set; }
+        new UInt32? CollisionLayer { get; set; }
         new LightRoundness? LightRoundedness { get; set; }
         new IFormLinkNullable<IReferenceGroupGetter> ReferenceGroup { get; set; }
         new ExtendedList<LinkedReferences> LinkedReferences { get; }
@@ -5098,7 +5098,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt16? WaterReflection { get; }
         IReadOnlyList<IWaterCurrentVelocityGetter>? WaterCurrentVelocities { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
-        UInt32? XTRI { get; }
+        UInt32? CollisionLayer { get; }
         ILightRoundnessGetter? LightRoundedness { get; }
         IFormLinkNullableGetter<IReferenceGroupGetter> ReferenceGroup { get; }
         IReadOnlyList<ILinkedReferencesGetter> LinkedReferences { get; }
@@ -5361,7 +5361,7 @@ namespace Mutagen.Bethesda.Starfield
         WaterReflection = 59,
         WaterCurrentVelocities = 60,
         Location = 61,
-        XTRI = 62,
+        CollisionLayer = 62,
         LightRoundedness = 63,
         ReferenceGroup = 64,
         LinkedReferences = 65,
@@ -5627,7 +5627,7 @@ namespace Mutagen.Bethesda.Starfield
             item.WaterReflection = default;
             item.WaterCurrentVelocities = null;
             item.Location.Clear();
-            item.XTRI = default;
+            item.CollisionLayer = default;
             item.LightRoundedness = null;
             item.ReferenceGroup.Clear();
             item.LinkedReferences.Clear();
@@ -5966,7 +5966,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Location = item.Location.Equals(rhs.Location);
-            ret.XTRI = item.XTRI == rhs.XTRI;
+            ret.CollisionLayer = item.CollisionLayer == rhs.CollisionLayer;
             ret.LightRoundedness = EqualsMaskHelper.EqualsHelper(
                 item.LightRoundedness,
                 rhs.LightRoundedness,
@@ -6454,10 +6454,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Location.FormKeyNullable, "Location");
             }
-            if ((printMask?.XTRI ?? true)
-                && item.XTRI is {} XTRIItem)
+            if ((printMask?.CollisionLayer ?? true)
+                && item.CollisionLayer is {} CollisionLayerItem)
             {
-                sb.AppendItem(XTRIItem, "XTRI");
+                sb.AppendItem(CollisionLayerItem, "CollisionLayer");
             }
             if ((printMask?.LightRoundedness?.Overall ?? true)
                 && item.LightRoundedness is {} LightRoundednessItem)
@@ -6983,9 +6983,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Location.Equals(rhs.Location)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XTRI) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.CollisionLayer) ?? true))
             {
-                if (lhs.XTRI != rhs.XTRI) return false;
+                if (lhs.CollisionLayer != rhs.CollisionLayer) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LightRoundedness) ?? true))
             {
@@ -7372,9 +7372,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             hash.Add(item.Location);
-            if (item.XTRI is {} XTRIitem)
+            if (item.CollisionLayer is {} CollisionLayeritem)
             {
-                hash.Add(XTRIitem);
+                hash.Add(CollisionLayeritem);
             }
             if (item.LightRoundedness is {} LightRoundednessitem)
             {
@@ -8673,9 +8673,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Location.SetTo(rhs.Location.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XTRI) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.CollisionLayer) ?? true))
             {
-                item.XTRI = rhs.XTRI;
+                item.CollisionLayer = rhs.CollisionLayer;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LightRoundedness) ?? true))
             {
@@ -9635,7 +9635,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.XLRL));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.XTRI,
+                item: item.CollisionLayer,
                 header: translationParams.ConvertToCustom(RecordTypes.XTRI));
             if (item.LightRoundedness is {} LightRoundednessItem)
             {
@@ -10386,11 +10386,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XTRI:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XTRI");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CollisionLayer");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XTRI = frame.ReadUInt32();
+                    item.CollisionLayer = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.XTRI;
+                    return (int)PlacedObject_FieldIndex.CollisionLayer;
                 }
                 case RecordTypeInts.XLRD:
                 {
@@ -10868,9 +10868,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _LocationLocation;
         public IFormLinkNullableGetter<ILocationGetter> Location => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILocationGetter>(_package, _recordData, _LocationLocation);
         #endregion
-        #region XTRI
-        private int? _XTRILocation;
-        public UInt32? XTRI => _XTRILocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _XTRILocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region CollisionLayer
+        private int? _CollisionLayerLocation;
+        public UInt32? CollisionLayer => _CollisionLayerLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CollisionLayerLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         public ILightRoundnessGetter? LightRoundedness { get; private set; }
         #region ReferenceGroup
@@ -11415,8 +11415,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XTRI:
                 {
-                    _XTRILocation = (stream.Position - offset);
-                    return (int)PlacedObject_FieldIndex.XTRI;
+                    _CollisionLayerLocation = (stream.Position - offset);
+                    return (int)PlacedObject_FieldIndex.CollisionLayer;
                 }
                 case RecordTypeInts.XLRD:
                 {

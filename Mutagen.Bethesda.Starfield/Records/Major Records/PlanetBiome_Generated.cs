@@ -67,8 +67,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Chance
         public Single Chance { get; set; } = default(Single);
         #endregion
-        #region Unknown2
-        public Int32 Unknown2 { get; set; } = default(Int32);
+        #region ResourceCreationSeed
+        public Int32 ResourceCreationSeed { get; set; } = default(Int32);
         #endregion
         #region ResourceGeneration
         private readonly IFormLink<IResourceGenerationDataGetter> _ResourceGeneration = new FormLink<IResourceGenerationDataGetter>();
@@ -189,7 +189,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Biome = initialValue;
                 this.Chance = initialValue;
-                this.Unknown2 = initialValue;
+                this.ResourceCreationSeed = initialValue;
                 this.ResourceGeneration = initialValue;
                 this.Fauna = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -200,7 +200,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(
                 TItem Biome,
                 TItem Chance,
-                TItem Unknown2,
+                TItem ResourceCreationSeed,
                 TItem ResourceGeneration,
                 TItem Fauna,
                 TItem Keywords,
@@ -209,7 +209,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Biome = Biome;
                 this.Chance = Chance;
-                this.Unknown2 = Unknown2;
+                this.ResourceCreationSeed = ResourceCreationSeed;
                 this.ResourceGeneration = ResourceGeneration;
                 this.Fauna = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Fauna, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
@@ -228,7 +228,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Biome;
             public TItem Chance;
-            public TItem Unknown2;
+            public TItem ResourceCreationSeed;
             public TItem ResourceGeneration;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Fauna;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
@@ -248,7 +248,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Biome, rhs.Biome)) return false;
                 if (!object.Equals(this.Chance, rhs.Chance)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.ResourceCreationSeed, rhs.ResourceCreationSeed)) return false;
                 if (!object.Equals(this.ResourceGeneration, rhs.ResourceGeneration)) return false;
                 if (!object.Equals(this.Fauna, rhs.Fauna)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
@@ -261,7 +261,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Biome);
                 hash.Add(this.Chance);
-                hash.Add(this.Unknown2);
+                hash.Add(this.ResourceCreationSeed);
                 hash.Add(this.ResourceGeneration);
                 hash.Add(this.Fauna);
                 hash.Add(this.Keywords);
@@ -277,7 +277,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.Biome)) return false;
                 if (!eval(this.Chance)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.ResourceCreationSeed)) return false;
                 if (!eval(this.ResourceGeneration)) return false;
                 if (this.Fauna != null)
                 {
@@ -334,7 +334,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.Biome)) return true;
                 if (eval(this.Chance)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.ResourceCreationSeed)) return true;
                 if (eval(this.ResourceGeneration)) return true;
                 if (this.Fauna != null)
                 {
@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.Biome = eval(this.Biome);
                 obj.Chance = eval(this.Chance);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.ResourceCreationSeed = eval(this.ResourceCreationSeed);
                 obj.ResourceGeneration = eval(this.ResourceGeneration);
                 if (Fauna != null)
                 {
@@ -484,9 +484,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Chance, "Chance");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.ResourceCreationSeed ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(ResourceCreationSeed, "ResourceCreationSeed");
                     }
                     if (printMask?.ResourceGeneration ?? true)
                     {
@@ -598,7 +598,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Biome;
             public Exception? Chance;
-            public Exception? Unknown2;
+            public Exception? ResourceCreationSeed;
             public Exception? ResourceGeneration;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Fauna;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
@@ -616,8 +616,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Biome;
                     case PlanetBiome_FieldIndex.Chance:
                         return Chance;
-                    case PlanetBiome_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case PlanetBiome_FieldIndex.ResourceCreationSeed:
+                        return ResourceCreationSeed;
                     case PlanetBiome_FieldIndex.ResourceGeneration:
                         return ResourceGeneration;
                     case PlanetBiome_FieldIndex.Fauna:
@@ -644,8 +644,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetBiome_FieldIndex.Chance:
                         this.Chance = ex;
                         break;
-                    case PlanetBiome_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case PlanetBiome_FieldIndex.ResourceCreationSeed:
+                        this.ResourceCreationSeed = ex;
                         break;
                     case PlanetBiome_FieldIndex.ResourceGeneration:
                         this.ResourceGeneration = ex;
@@ -678,8 +678,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetBiome_FieldIndex.Chance:
                         this.Chance = (Exception?)obj;
                         break;
-                    case PlanetBiome_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case PlanetBiome_FieldIndex.ResourceCreationSeed:
+                        this.ResourceCreationSeed = (Exception?)obj;
                         break;
                     case PlanetBiome_FieldIndex.ResourceGeneration:
                         this.ResourceGeneration = (Exception?)obj;
@@ -706,7 +706,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Biome != null) return true;
                 if (Chance != null) return true;
-                if (Unknown2 != null) return true;
+                if (ResourceCreationSeed != null) return true;
                 if (ResourceGeneration != null) return true;
                 if (Fauna != null) return true;
                 if (Keywords != null) return true;
@@ -744,7 +744,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Chance, "Chance");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(ResourceCreationSeed, "ResourceCreationSeed");
                 }
                 {
                     sb.AppendItem(ResourceGeneration, "ResourceGeneration");
@@ -835,7 +835,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Biome = this.Biome.Combine(rhs.Biome);
                 ret.Chance = this.Chance.Combine(rhs.Chance);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.ResourceCreationSeed = this.ResourceCreationSeed.Combine(rhs.ResourceCreationSeed);
                 ret.ResourceGeneration = this.ResourceGeneration.Combine(rhs.ResourceGeneration);
                 ret.Fauna = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Fauna?.Overall, rhs.Fauna?.Overall), Noggog.ExceptionExt.Combine(this.Fauna?.Specific, rhs.Fauna?.Specific));
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
@@ -866,7 +866,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Biome;
             public bool Chance;
-            public bool Unknown2;
+            public bool ResourceCreationSeed;
             public bool ResourceGeneration;
             public bool Fauna;
             public bool Keywords;
@@ -883,7 +883,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Biome = defaultOn;
                 this.Chance = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.ResourceCreationSeed = defaultOn;
                 this.ResourceGeneration = defaultOn;
                 this.Fauna = defaultOn;
                 this.Keywords = defaultOn;
@@ -904,7 +904,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Biome, null));
                 ret.Add((Chance, null));
-                ret.Add((Unknown2, null));
+                ret.Add((ResourceCreationSeed, null));
                 ret.Add((ResourceGeneration, null));
                 ret.Add((Fauna, null));
                 ret.Add((Keywords, null));
@@ -991,7 +991,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new IFormLink<IBiomeGetter> Biome { get; set; }
         new Single Chance { get; set; }
-        new Int32 Unknown2 { get; set; }
+        new Int32 ResourceCreationSeed { get; set; }
         new IFormLink<IResourceGenerationDataGetter> ResourceGeneration { get; set; }
         new ExtendedList<IFormLinkGetter<INpcGetter>> Fauna { get; }
         /// <summary>
@@ -1018,7 +1018,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => PlanetBiome_Registration.Instance;
         IFormLinkGetter<IBiomeGetter> Biome { get; }
         Single Chance { get; }
-        Int32 Unknown2 { get; }
+        Int32 ResourceCreationSeed { get; }
         IFormLinkGetter<IResourceGenerationDataGetter> ResourceGeneration { get; }
         IReadOnlyList<IFormLinkGetter<INpcGetter>> Fauna { get; }
         #region Keywords
@@ -1200,7 +1200,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Biome = 0,
         Chance = 1,
-        Unknown2 = 2,
+        ResourceCreationSeed = 2,
         ResourceGeneration = 3,
         Fauna = 4,
         Keywords = 5,
@@ -1293,7 +1293,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Biome.Clear();
             item.Chance = default(Single);
-            item.Unknown2 = default(Int32);
+            item.ResourceCreationSeed = default(Int32);
             item.ResourceGeneration.Clear();
             item.Fauna.Clear();
             item.Keywords.Clear();
@@ -1359,7 +1359,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Biome = item.Biome.Equals(rhs.Biome);
             ret.Chance = item.Chance.EqualsWithin(rhs.Chance);
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.ResourceCreationSeed = item.ResourceCreationSeed == rhs.ResourceCreationSeed;
             ret.ResourceGeneration = item.ResourceGeneration.Equals(rhs.ResourceGeneration);
             ret.Fauna = item.Fauna.CollectionEqualsHelper(
                 rhs.Fauna,
@@ -1429,9 +1429,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Chance, "Chance");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.ResourceCreationSeed ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.ResourceCreationSeed, "ResourceCreationSeed");
             }
             if (printMask?.ResourceGeneration ?? true)
             {
@@ -1510,9 +1510,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Chance.EqualsWithin(rhs.Chance)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.ResourceCreationSeed) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (lhs.ResourceCreationSeed != rhs.ResourceCreationSeed) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.ResourceGeneration) ?? true))
             {
@@ -1542,7 +1542,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Biome);
             hash.Add(item.Chance);
-            hash.Add(item.Unknown2);
+            hash.Add(item.ResourceCreationSeed);
             hash.Add(item.ResourceGeneration);
             foreach (var subItem in item.Fauna)
             {
@@ -1614,9 +1614,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Chance = rhs.Chance;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.ResourceCreationSeed) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.ResourceCreationSeed = rhs.ResourceCreationSeed;
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.ResourceGeneration) ?? true))
             {
@@ -1822,7 +1822,7 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Chance);
-            writer.Write(item.Unknown2);
+            writer.Write(item.ResourceCreationSeed);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.ResourceGeneration);
@@ -1918,8 +1918,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Chance");
             item.Chance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResourceCreationSeed");
+            item.ResourceCreationSeed = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ResourceGeneration");
             item.ResourceGeneration.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -2022,7 +2022,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public IFormLinkGetter<IBiomeGetter> Biome => FormLinkBinaryTranslation.Instance.OverlayFactory<IBiomeGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public Single Chance => _structData.Slice(0x4, 0x4).Float();
-        public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x8, 0x4));
+        public Int32 ResourceCreationSeed => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x8, 0x4));
         public IFormLinkGetter<IResourceGenerationDataGetter> ResourceGeneration => FormLinkBinaryTranslation.Instance.OverlayFactory<IResourceGenerationDataGetter>(_package, _structData.Span.Slice(0xC, 0x4));
         #region Fauna
         public IReadOnlyList<IFormLinkGetter<INpcGetter>> Fauna => BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<INpcGetter>>(_structData.Slice(0x10), _package, 4, countLength: 4, (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INpcGetter>(p, s));

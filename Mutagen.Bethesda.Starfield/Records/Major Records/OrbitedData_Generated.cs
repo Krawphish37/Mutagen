@@ -63,8 +63,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Gravity
         public Single Gravity { get; set; } = default(Single);
         #endregion
-        #region Unknown2
-        public Int32 Unknown2 { get; set; } = default(Int32);
+        #region Unused
+        public Int32 Unused { get; set; } = default(Int32);
         #endregion
 
         #region To String
@@ -109,7 +109,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MassInKg = initialValue;
                 this.RadiusInKilometers = initialValue;
                 this.Gravity = initialValue;
-                this.Unknown2 = initialValue;
+                this.Unused = initialValue;
             }
 
             public Mask(
@@ -117,13 +117,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MassInKg,
                 TItem RadiusInKilometers,
                 TItem Gravity,
-                TItem Unknown2)
+                TItem Unused)
             {
                 this.GravityWell = GravityWell;
                 this.MassInKg = MassInKg;
                 this.RadiusInKilometers = RadiusInKilometers;
                 this.Gravity = Gravity;
-                this.Unknown2 = Unknown2;
+                this.Unused = Unused;
             }
 
             #pragma warning disable CS8618
@@ -139,7 +139,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem MassInKg;
             public TItem RadiusInKilometers;
             public TItem Gravity;
-            public TItem Unknown2;
+            public TItem Unused;
             #endregion
 
             #region Equals
@@ -156,7 +156,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MassInKg, rhs.MassInKg)) return false;
                 if (!object.Equals(this.RadiusInKilometers, rhs.RadiusInKilometers)) return false;
                 if (!object.Equals(this.Gravity, rhs.Gravity)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MassInKg);
                 hash.Add(this.RadiusInKilometers);
                 hash.Add(this.Gravity);
-                hash.Add(this.Unknown2);
+                hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
 
@@ -179,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.MassInKg)) return false;
                 if (!eval(this.RadiusInKilometers)) return false;
                 if (!eval(this.Gravity)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unused)) return false;
                 return true;
             }
             #endregion
@@ -191,7 +191,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.MassInKg)) return true;
                 if (eval(this.RadiusInKilometers)) return true;
                 if (eval(this.Gravity)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unused)) return true;
                 return false;
             }
             #endregion
@@ -210,7 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.MassInKg = eval(this.MassInKg);
                 obj.RadiusInKilometers = eval(this.RadiusInKilometers);
                 obj.Gravity = eval(this.Gravity);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unused = eval(this.Unused);
             }
             #endregion
 
@@ -245,9 +245,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Gravity, "Gravity");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(Unused, "Unused");
                     }
                 }
             }
@@ -277,7 +277,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? MassInKg;
             public Exception? RadiusInKilometers;
             public Exception? Gravity;
-            public Exception? Unknown2;
+            public Exception? Unused;
             #endregion
 
             #region IErrorMask
@@ -294,8 +294,8 @@ namespace Mutagen.Bethesda.Starfield
                         return RadiusInKilometers;
                     case OrbitedData_FieldIndex.Gravity:
                         return Gravity;
-                    case OrbitedData_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case OrbitedData_FieldIndex.Unused:
+                        return Unused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -318,8 +318,8 @@ namespace Mutagen.Bethesda.Starfield
                     case OrbitedData_FieldIndex.Gravity:
                         this.Gravity = ex;
                         break;
-                    case OrbitedData_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case OrbitedData_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -343,8 +343,8 @@ namespace Mutagen.Bethesda.Starfield
                     case OrbitedData_FieldIndex.Gravity:
                         this.Gravity = (Exception?)obj;
                         break;
-                    case OrbitedData_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case OrbitedData_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -358,7 +358,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (MassInKg != null) return true;
                 if (RadiusInKilometers != null) return true;
                 if (Gravity != null) return true;
-                if (Unknown2 != null) return true;
+                if (Unused != null) return true;
                 return false;
             }
             #endregion
@@ -397,7 +397,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Gravity, "Gravity");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(Unused, "Unused");
                 }
             }
             #endregion
@@ -411,7 +411,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MassInKg = this.MassInKg.Combine(rhs.MassInKg);
                 ret.RadiusInKilometers = this.RadiusInKilometers.Combine(rhs.RadiusInKilometers);
                 ret.Gravity = this.Gravity.Combine(rhs.Gravity);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -439,7 +439,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool MassInKg;
             public bool RadiusInKilometers;
             public bool Gravity;
-            public bool Unknown2;
+            public bool Unused;
             #endregion
 
             #region Ctors
@@ -453,7 +453,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MassInKg = defaultOn;
                 this.RadiusInKilometers = defaultOn;
                 this.Gravity = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.Unused = defaultOn;
             }
 
             #endregion
@@ -473,7 +473,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MassInKg, null));
                 ret.Add((RadiusInKilometers, null));
                 ret.Add((Gravity, null));
-                ret.Add((Unknown2, null));
+                ret.Add((Unused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -550,7 +550,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single MassInKg { get; set; }
         new Single RadiusInKilometers { get; set; }
         new Single Gravity { get; set; }
-        new Int32 Unknown2 { get; set; }
+        new Int32 Unused { get; set; }
     }
 
     public partial interface IOrbitedDataGetter :
@@ -569,7 +569,7 @@ namespace Mutagen.Bethesda.Starfield
         Single MassInKg { get; }
         Single RadiusInKilometers { get; }
         Single Gravity { get; }
-        Int32 Unknown2 { get; }
+        Int32 Unused { get; }
 
     }
 
@@ -743,7 +743,7 @@ namespace Mutagen.Bethesda.Starfield
         MassInKg = 1,
         RadiusInKilometers = 2,
         Gravity = 3,
-        Unknown2 = 4,
+        Unused = 4,
     }
     #endregion
 
@@ -833,7 +833,7 @@ namespace Mutagen.Bethesda.Starfield
             item.MassInKg = default(Single);
             item.RadiusInKilometers = default(Single);
             item.Gravity = default(Single);
-            item.Unknown2 = default(Int32);
+            item.Unused = default(Int32);
         }
         
         #region Mutagen
@@ -891,7 +891,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.MassInKg = item.MassInKg.EqualsWithin(rhs.MassInKg);
             ret.RadiusInKilometers = item.RadiusInKilometers.EqualsWithin(rhs.RadiusInKilometers);
             ret.Gravity = item.Gravity.EqualsWithin(rhs.Gravity);
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unused = item.Unused == rhs.Unused;
         }
         
         public string Print(
@@ -952,9 +952,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Gravity, "Gravity");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.Unused, "Unused");
             }
         }
         
@@ -981,9 +981,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Gravity.EqualsWithin(rhs.Gravity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)OrbitedData_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)OrbitedData_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             return true;
         }
@@ -995,7 +995,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.MassInKg);
             hash.Add(item.RadiusInKilometers);
             hash.Add(item.Gravity);
-            hash.Add(item.Unknown2);
+            hash.Add(item.Unused);
             return hash.ToHashCode();
         }
         
@@ -1044,9 +1044,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Gravity = rhs.Gravity;
             }
-            if ((copyMask?.GetShouldTranslate((int)OrbitedData_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)OrbitedData_FieldIndex.Unused) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.Unused = rhs.Unused;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1166,7 +1166,7 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Gravity);
-            writer.Write(item.Unknown2);
+            writer.Write(item.Unused);
         }
 
         public void Write(
@@ -1219,8 +1219,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Gravity");
             item.Gravity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1291,7 +1291,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single MassInKg => _structData.Slice(0x8, 0x4).Float();
         public Single RadiusInKilometers => _structData.Slice(0xC, 0x4).Float();
         public Single Gravity => _structData.Slice(0x10, 0x4).Float();
-        public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
+        public Int32 Unused => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

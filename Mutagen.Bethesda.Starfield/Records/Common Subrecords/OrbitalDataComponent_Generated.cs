@@ -53,16 +53,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region DATA
+        #region Data
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _DATA;
-        public MemorySlice<Byte>? DATA
+        private StarOrbitalData? _Data;
+        public StarOrbitalData? Data
         {
-            get => this._DATA;
-            set => this._DATA = value;
+            get => _Data;
+            set => _Data = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IOrbitalDataComponentGetter.DATA => this.DATA;
+        IStarOrbitalDataGetter? IOrbitalDataComponentGetter.Data => this.Data;
         #endregion
 
         #region To String
@@ -102,10 +102,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem DATA)
+            public Mask(TItem Data)
             : base()
             {
-                this.DATA = DATA;
+                this.Data = new MaskItem<TItem, StarOrbitalData.Mask<TItem>?>(Data, new StarOrbitalData.Mask<TItem>(Data));
             }
 
             #pragma warning disable CS8618
@@ -117,7 +117,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem DATA;
+            public MaskItem<TItem, StarOrbitalData.Mask<TItem>?>? Data { get; set; }
             #endregion
 
             #region Equals
@@ -131,13 +131,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.DATA, rhs.DATA)) return false;
+                if (!object.Equals(this.Data, rhs.Data)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.DATA);
+                hash.Add(this.Data);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -148,7 +148,11 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.DATA)) return false;
+                if (Data != null)
+                {
+                    if (!eval(this.Data.Overall)) return false;
+                    if (this.Data.Specific != null && !this.Data.Specific.All(eval)) return false;
+                }
                 return true;
             }
             #endregion
@@ -157,7 +161,11 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.DATA)) return true;
+                if (Data != null)
+                {
+                    if (eval(this.Data.Overall)) return true;
+                    if (this.Data.Specific != null && this.Data.Specific.Any(eval)) return true;
+                }
                 return false;
             }
             #endregion
@@ -173,7 +181,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.DATA = eval(this.DATA);
+                obj.Data = this.Data == null ? null : new MaskItem<R, StarOrbitalData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
             }
             #endregion
 
@@ -192,9 +200,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(OrbitalDataComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.DATA ?? true)
+                    if (printMask?.Data?.Overall ?? true)
                     {
-                        sb.AppendItem(DATA, "DATA");
+                        Data?.Print(sb);
                     }
                 }
             }
@@ -207,7 +215,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? DATA;
+            public MaskItem<Exception?, StarOrbitalData.ErrorMask?>? Data;
             #endregion
 
             #region IErrorMask
@@ -216,8 +224,8 @@ namespace Mutagen.Bethesda.Starfield
                 OrbitalDataComponent_FieldIndex enu = (OrbitalDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case OrbitalDataComponent_FieldIndex.DATA:
-                        return DATA;
+                    case OrbitalDataComponent_FieldIndex.Data:
+                        return Data;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -228,8 +236,8 @@ namespace Mutagen.Bethesda.Starfield
                 OrbitalDataComponent_FieldIndex enu = (OrbitalDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case OrbitalDataComponent_FieldIndex.DATA:
-                        this.DATA = ex;
+                    case OrbitalDataComponent_FieldIndex.Data:
+                        this.Data = new MaskItem<Exception?, StarOrbitalData.ErrorMask?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -242,8 +250,8 @@ namespace Mutagen.Bethesda.Starfield
                 OrbitalDataComponent_FieldIndex enu = (OrbitalDataComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case OrbitalDataComponent_FieldIndex.DATA:
-                        this.DATA = (Exception?)obj;
+                    case OrbitalDataComponent_FieldIndex.Data:
+                        this.Data = (MaskItem<Exception?, StarOrbitalData.ErrorMask?>?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -254,7 +262,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (DATA != null) return true;
+                if (Data != null) return true;
                 return false;
             }
             #endregion
@@ -281,9 +289,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
-                {
-                    sb.AppendItem(DATA, "DATA");
-                }
+                Data?.Print(sb);
             }
             #endregion
 
@@ -292,7 +298,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.DATA = this.DATA.Combine(rhs.DATA);
+                ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -315,7 +321,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool DATA;
+            public StarOrbitalData.TranslationMask? Data;
             #endregion
 
             #region Ctors
@@ -324,7 +330,6 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.DATA = defaultOn;
             }
 
             #endregion
@@ -332,7 +337,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((DATA, null));
+                ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -404,7 +409,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IOrbitalDataComponent>,
         IOrbitalDataComponentGetter
     {
-        new MemorySlice<Byte>? DATA { get; set; }
+        new StarOrbitalData? Data { get; set; }
     }
 
     public partial interface IOrbitalDataComponentGetter :
@@ -413,7 +418,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IOrbitalDataComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => OrbitalDataComponent_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? DATA { get; }
+        IStarOrbitalDataGetter? Data { get; }
 
     }
 
@@ -558,7 +563,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum OrbitalDataComponent_FieldIndex
     {
-        DATA = 0,
+        Data = 0,
     }
     #endregion
 
@@ -649,7 +654,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IOrbitalDataComponent item)
         {
             ClearPartial();
-            item.DATA = default;
+            item.Data = null;
             base.Clear(item);
         }
         
@@ -717,7 +722,11 @@ namespace Mutagen.Bethesda.Starfield
             OrbitalDataComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.DATA = MemorySliceExt.SequenceEqual(item.DATA, rhs.DATA);
+            ret.Data = EqualsMaskHelper.EqualsHelper(
+                item.Data,
+                rhs.Data,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -767,10 +776,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.DATA ?? true)
-                && item.DATA is {} DATAItem)
+            if ((printMask?.Data?.Overall ?? true)
+                && item.Data is {} DataItem)
             {
-                sb.AppendLine($"DATA => {SpanExt.ToHexString(DATAItem)}");
+                DataItem?.Print(sb, "Data");
             }
         }
         
@@ -791,9 +800,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)OrbitalDataComponent_FieldIndex.DATA) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)OrbitalDataComponent_FieldIndex.Data) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.DATA, rhs.DATA)) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.Data, rhs.Data, out var lhsData, out var rhsData, out var isDataEqual))
+                {
+                    if (!((StarOrbitalDataCommon)((IStarOrbitalDataGetter)lhsData).CommonInstance()!).Equals(lhsData, rhsData, equalsMask?.GetSubCrystal((int)OrbitalDataComponent_FieldIndex.Data))) return false;
+                }
+                else if (!isDataEqual) return false;
             }
             return true;
         }
@@ -812,9 +825,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IOrbitalDataComponentGetter item)
         {
             var hash = new HashCode();
-            if (item.DATA is {} DATAItem)
+            if (item.Data is {} Dataitem)
             {
-                hash.AddBytes(DATAItem);
+                hash.Add(Dataitem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -864,15 +877,30 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)OrbitalDataComponent_FieldIndex.DATA) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)OrbitalDataComponent_FieldIndex.Data) ?? true))
             {
-                if(rhs.DATA is {} DATArhs)
+                errorMask?.PushIndex((int)OrbitalDataComponent_FieldIndex.Data);
+                try
                 {
-                    item.DATA = DATArhs.ToArray();
+                    if(rhs.Data is {} rhsData)
+                    {
+                        item.Data = rhsData.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)OrbitalDataComponent_FieldIndex.Data));
+                    }
+                    else
+                    {
+                        item.Data = default;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.DATA = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             DeepCopyInCustom(
@@ -1000,10 +1028,16 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.DATA,
-                header: translationParams.ConvertToCustom(RecordTypes.DATA));
+            if (item.Data is {} DataItem)
+            {
+                using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
+                {
+                    ((StarOrbitalDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
+                        item: DataItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
+            }
         }
 
         public void Write(
@@ -1060,11 +1094,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DATA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DATA");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DATA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
+                    item.Data = Mutagen.Bethesda.Starfield.StarOrbitalData.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)OrbitalDataComponent_FieldIndex.DATA;
+                    return (int)OrbitalDataComponent_FieldIndex.Data;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1122,10 +1156,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region DATA
-        private int? _DATALocation;
-        public ReadOnlyMemorySlice<Byte>? DATA => _DATALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DATALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
+        public IStarOrbitalDataGetter? Data { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1191,8 +1222,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.DATA:
                 {
-                    _DATALocation = (stream.Position - offset);
-                    return (int)OrbitalDataComponent_FieldIndex.DATA;
+                    stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
+                    this.Data = StarOrbitalDataBinaryOverlay.StarOrbitalDataFactory(
+                        stream: stream,
+                        package: _package,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    return (int)OrbitalDataComponent_FieldIndex.Data;
                 }
                 default:
                     return base.FillRecordType(

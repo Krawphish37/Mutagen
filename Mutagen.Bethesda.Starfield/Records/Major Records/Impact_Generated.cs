@@ -111,8 +111,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Result
         public Impact.ResultType Result { get; set; } = default(Impact.ResultType);
         #endregion
-        #region Unknown
-        public Int16 Unknown { get; set; } = default(Int16);
+        #region Unused
+        public Int16 Unused { get; set; } = default(Int16);
         #endregion
         #region ProjectedDecals
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -240,7 +240,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SoundLevel = initialValue;
                 this.NoDecalData = initialValue;
                 this.Result = initialValue;
-                this.Unknown = initialValue;
+                this.Unused = initialValue;
                 this.ProjectedDecals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.ScatterProjectedDecals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(initialValue, new Decal.Mask<TItem>(initialValue));
@@ -271,7 +271,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SoundLevel,
                 TItem NoDecalData,
                 TItem Result,
-                TItem Unknown,
+                TItem Unused,
                 TItem ProjectedDecals,
                 TItem ScatterProjectedDecals,
                 TItem Decal,
@@ -301,7 +301,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SoundLevel = SoundLevel;
                 this.NoDecalData = NoDecalData;
                 this.Result = Result;
-                this.Unknown = Unknown;
+                this.Unused = Unused;
                 this.ProjectedDecals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ProjectedDecals, []);
                 this.ScatterProjectedDecals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ScatterProjectedDecals, []);
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(Decal, new Decal.Mask<TItem>(Decal));
@@ -331,7 +331,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem SoundLevel;
             public TItem NoDecalData;
             public TItem Result;
-            public TItem Unknown;
+            public TItem Unused;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ProjectedDecals;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ScatterProjectedDecals;
             public MaskItem<TItem, Decal.Mask<TItem>?>? Decal { get; set; }
@@ -363,7 +363,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SoundLevel, rhs.SoundLevel)) return false;
                 if (!object.Equals(this.NoDecalData, rhs.NoDecalData)) return false;
                 if (!object.Equals(this.Result, rhs.Result)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.ProjectedDecals, rhs.ProjectedDecals)) return false;
                 if (!object.Equals(this.ScatterProjectedDecals, rhs.ScatterProjectedDecals)) return false;
                 if (!object.Equals(this.Decal, rhs.Decal)) return false;
@@ -387,7 +387,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SoundLevel);
                 hash.Add(this.NoDecalData);
                 hash.Add(this.Result);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unused);
                 hash.Add(this.ProjectedDecals);
                 hash.Add(this.ScatterProjectedDecals);
                 hash.Add(this.Decal);
@@ -431,7 +431,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.SoundLevel)) return false;
                 if (!eval(this.NoDecalData)) return false;
                 if (!eval(this.Result)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unused)) return false;
                 if (this.ProjectedDecals != null)
                 {
                     if (!eval(this.ProjectedDecals.Overall)) return false;
@@ -509,7 +509,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.SoundLevel)) return true;
                 if (eval(this.NoDecalData)) return true;
                 if (eval(this.Result)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unused)) return true;
                 if (this.ProjectedDecals != null)
                 {
                     if (eval(this.ProjectedDecals.Overall)) return true;
@@ -593,7 +593,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.SoundLevel = eval(this.SoundLevel);
                 obj.NoDecalData = eval(this.NoDecalData);
                 obj.Result = eval(this.Result);
-                obj.Unknown = eval(this.Unknown);
+                obj.Unused = eval(this.Unused);
                 if (ProjectedDecals != null)
                 {
                     obj.ProjectedDecals = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ProjectedDecals.Overall), []);
@@ -698,9 +698,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Result, "Result");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                     if ((printMask?.ProjectedDecals?.Overall ?? true)
                         && ProjectedDecals is {} ProjectedDecalsItem)
@@ -792,7 +792,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? SoundLevel;
             public Exception? NoDecalData;
             public Exception? Result;
-            public Exception? Unknown;
+            public Exception? Unused;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ProjectedDecals;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ScatterProjectedDecals;
             public MaskItem<Exception?, Decal.ErrorMask?>? Decal;
@@ -828,8 +828,8 @@ namespace Mutagen.Bethesda.Starfield
                         return NoDecalData;
                     case Impact_FieldIndex.Result:
                         return Result;
-                    case Impact_FieldIndex.Unknown:
-                        return Unknown;
+                    case Impact_FieldIndex.Unused:
+                        return Unused;
                     case Impact_FieldIndex.ProjectedDecals:
                         return ProjectedDecals;
                     case Impact_FieldIndex.ScatterProjectedDecals:
@@ -885,8 +885,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Impact_FieldIndex.Result:
                         this.Result = ex;
                         break;
-                    case Impact_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case Impact_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     case Impact_FieldIndex.ProjectedDecals:
                         this.ProjectedDecals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -953,8 +953,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Impact_FieldIndex.Result:
                         this.Result = (Exception?)obj;
                         break;
-                    case Impact_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case Impact_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     case Impact_FieldIndex.ProjectedDecals:
                         this.ProjectedDecals = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -1001,7 +1001,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (SoundLevel != null) return true;
                 if (NoDecalData != null) return true;
                 if (Result != null) return true;
-                if (Unknown != null) return true;
+                if (Unused != null) return true;
                 if (ProjectedDecals != null) return true;
                 if (ScatterProjectedDecals != null) return true;
                 if (Decal != null) return true;
@@ -1078,7 +1078,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Result, "Result");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 if (ProjectedDecals is {} ProjectedDecalsItem)
                 {
@@ -1150,7 +1150,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SoundLevel = this.SoundLevel.Combine(rhs.SoundLevel);
                 ret.NoDecalData = this.NoDecalData.Combine(rhs.NoDecalData);
                 ret.Result = this.Result.Combine(rhs.Result);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.ProjectedDecals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ProjectedDecals?.Overall, rhs.ProjectedDecals?.Overall), Noggog.ExceptionExt.Combine(this.ProjectedDecals?.Specific, rhs.ProjectedDecals?.Specific));
                 ret.ScatterProjectedDecals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ScatterProjectedDecals?.Overall, rhs.ScatterProjectedDecals?.Overall), Noggog.ExceptionExt.Combine(this.ScatterProjectedDecals?.Specific, rhs.ScatterProjectedDecals?.Specific));
                 ret.Decal = this.Decal.Combine(rhs.Decal, (l, r) => l.Combine(r));
@@ -1191,7 +1191,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool SoundLevel;
             public bool NoDecalData;
             public bool Result;
-            public bool Unknown;
+            public bool Unused;
             public bool ProjectedDecals;
             public bool ScatterProjectedDecals;
             public Decal.TranslationMask? Decal;
@@ -1216,7 +1216,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SoundLevel = defaultOn;
                 this.NoDecalData = defaultOn;
                 this.Result = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unused = defaultOn;
                 this.ProjectedDecals = defaultOn;
                 this.ScatterProjectedDecals = defaultOn;
                 this.FootstepExplosion = defaultOn;
@@ -1238,7 +1238,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SoundLevel, null));
                 ret.Add((NoDecalData, null));
                 ret.Add((Result, null));
-                ret.Add((Unknown, null));
+                ret.Add((Unused, null));
                 ret.Add((ProjectedDecals, null));
                 ret.Add((ScatterProjectedDecals, null));
                 ret.Add((Decal != null ? Decal.OnOverall : DefaultOn, Decal?.GetCrystal()));
@@ -1413,7 +1413,7 @@ namespace Mutagen.Bethesda.Starfield
         new SoundLevel SoundLevel { get; set; }
         new Boolean NoDecalData { get; set; }
         new Impact.ResultType Result { get; set; }
-        new Int16 Unknown { get; set; }
+        new Int16 Unused { get; set; }
         new ExtendedList<IFormLinkGetter<IProjectedDecalGetter>>? ProjectedDecals { get; set; }
         new ExtendedList<IFormLinkGetter<IProjectedDecalGetter>>? ScatterProjectedDecals { get; set; }
         new Decal? Decal { get; set; }
@@ -1457,7 +1457,7 @@ namespace Mutagen.Bethesda.Starfield
         SoundLevel SoundLevel { get; }
         Boolean NoDecalData { get; }
         Impact.ResultType Result { get; }
-        Int16 Unknown { get; }
+        Int16 Unused { get; }
         IReadOnlyList<IFormLinkGetter<IProjectedDecalGetter>>? ProjectedDecals { get; }
         IReadOnlyList<IFormLinkGetter<IProjectedDecalGetter>>? ScatterProjectedDecals { get; }
         IDecalGetter? Decal { get; }
@@ -1654,7 +1654,7 @@ namespace Mutagen.Bethesda.Starfield
         SoundLevel = 15,
         NoDecalData = 16,
         Result = 17,
-        Unknown = 18,
+        Unused = 18,
         ProjectedDecals = 19,
         ScatterProjectedDecals = 20,
         Decal = 21,
@@ -1781,7 +1781,7 @@ namespace Mutagen.Bethesda.Starfield
             item.SoundLevel = default(SoundLevel);
             item.NoDecalData = default(Boolean);
             item.Result = default(Impact.ResultType);
-            item.Unknown = default(Int16);
+            item.Unused = default(Int16);
             item.ProjectedDecals = null;
             item.ScatterProjectedDecals = null;
             item.Decal = null;
@@ -1931,7 +1931,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.SoundLevel = item.SoundLevel == rhs.SoundLevel;
             ret.NoDecalData = item.NoDecalData == rhs.NoDecalData;
             ret.Result = item.Result == rhs.Result;
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unused = item.Unused == rhs.Unused;
             ret.ProjectedDecals = item.ProjectedDecals.CollectionEqualsHelper(
                 rhs.ProjectedDecals,
                 (l, r) => object.Equals(l, r),
@@ -2059,9 +2059,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Result, "Result");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Unused, "Unused");
             }
             if ((printMask?.ProjectedDecals?.Overall ?? true)
                 && item.ProjectedDecals is {} ProjectedDecalsItem)
@@ -2225,9 +2225,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Result != rhs.Result) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Impact_FieldIndex.ProjectedDecals) ?? true))
             {
@@ -2324,7 +2324,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.SoundLevel);
             hash.Add(item.NoDecalData);
             hash.Add(item.Result);
-            hash.Add(item.Unknown);
+            hash.Add(item.Unused);
             if (item.ProjectedDecals is {} ProjectedDecalsitem)
             {
                 foreach (var subItem in ProjectedDecalsitem)
@@ -2639,9 +2639,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Result = rhs.Result;
             }
-            if ((copyMask?.GetShouldTranslate((int)Impact_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Impact_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)Impact_FieldIndex.ProjectedDecals) ?? true))
             {
@@ -3024,7 +3024,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Result,
                     length: 1);
-                writer.Write(item.Unknown);
+                writer.Write(item.Unused);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IProjectedDecalGetter>>.Instance.Write(
                 writer: writer,
@@ -3229,10 +3229,10 @@ namespace Mutagen.Bethesda.Starfield
                         length: 1);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
+                    item.Unused = dataFrame.ReadInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Impact_FieldIndex.Unknown;
+                    return (int)Impact_FieldIndex.Unused;
                 }
                 case RecordTypeInts.GNAM:
                 {
@@ -3411,10 +3411,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Result_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ResultLocation + 1 >= 1;
         public Impact.ResultType Result => _Result_IsSet ? (Impact.ResultType)_recordData.Span.Slice(_ResultLocation, 0x1)[0] : default(Impact.ResultType);
         #endregion
-        #region Unknown
-        private int _UnknownLocation => _DATALocation!.Value.Min + 0x16;
-        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 2;
-        public Int16 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnknownLocation, 2)) : default(Int16);
+        #region Unused
+        private int _UnusedLocation => _DATALocation!.Value.Min + 0x16;
+        private bool _Unused_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnusedLocation + 1 >= 2;
+        public Int16 Unused => _Unused_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnusedLocation, 2)) : default(Int16);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IProjectedDecalGetter>>? ProjectedDecals { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IProjectedDecalGetter>>? ScatterProjectedDecals { get; private set; }
@@ -3532,7 +3532,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DATA:
                 {
                     _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Impact_FieldIndex.Unknown;
+                    return (int)Impact_FieldIndex.Unused;
                 }
                 case RecordTypeInts.GNAM:
                 {

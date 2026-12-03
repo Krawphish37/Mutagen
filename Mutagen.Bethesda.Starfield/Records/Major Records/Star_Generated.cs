@@ -117,16 +117,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         P3Float? IStarGetter.SystemParsecLocation => this.SystemParsecLocation;
         #endregion
-        #region ONAM
+        #region OrbitalData
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _ONAM;
-        public MemorySlice<Byte>? ONAM
+        private StarOrbitalData? _OrbitalData;
+        public StarOrbitalData? OrbitalData
         {
-            get => this._ONAM;
-            set => this._ONAM = value;
+            get => _OrbitalData;
+            set => _OrbitalData = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IStarGetter.ONAM => this.ONAM;
+        IStarOrbitalDataGetter? IStarGetter.OrbitalData => this.OrbitalData;
         #endregion
         #region ID
         public UInt32? ID { get; set; }
@@ -177,7 +177,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Name = initialValue;
                 this.SystemParsecLocation = initialValue;
-                this.ONAM = initialValue;
+                this.OrbitalData = new MaskItem<TItem, StarOrbitalData.Mask<TItem>?>(initialValue, new StarOrbitalData.Mask<TItem>(initialValue));
                 this.ID = initialValue;
                 this.Color = initialValue;
                 this.SunPreset = initialValue;
@@ -197,7 +197,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Keywords,
                 TItem Name,
                 TItem SystemParsecLocation,
-                TItem ONAM,
+                TItem OrbitalData,
                 TItem ID,
                 TItem Color,
                 TItem SunPreset)
@@ -216,7 +216,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.Name = Name;
                 this.SystemParsecLocation = SystemParsecLocation;
-                this.ONAM = ONAM;
+                this.OrbitalData = new MaskItem<TItem, StarOrbitalData.Mask<TItem>?>(OrbitalData, new StarOrbitalData.Mask<TItem>(OrbitalData));
                 this.ID = ID;
                 this.Color = Color;
                 this.SunPreset = SunPreset;
@@ -235,7 +235,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public TItem Name;
             public TItem SystemParsecLocation;
-            public TItem ONAM;
+            public MaskItem<TItem, StarOrbitalData.Mask<TItem>?>? OrbitalData { get; set; }
             public TItem ID;
             public TItem Color;
             public TItem SunPreset;
@@ -256,7 +256,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.SystemParsecLocation, rhs.SystemParsecLocation)) return false;
-                if (!object.Equals(this.ONAM, rhs.ONAM)) return false;
+                if (!object.Equals(this.OrbitalData, rhs.OrbitalData)) return false;
                 if (!object.Equals(this.ID, rhs.ID)) return false;
                 if (!object.Equals(this.Color, rhs.Color)) return false;
                 if (!object.Equals(this.SunPreset, rhs.SunPreset)) return false;
@@ -269,7 +269,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Keywords);
                 hash.Add(this.Name);
                 hash.Add(this.SystemParsecLocation);
-                hash.Add(this.ONAM);
+                hash.Add(this.OrbitalData);
                 hash.Add(this.ID);
                 hash.Add(this.Color);
                 hash.Add(this.SunPreset);
@@ -308,7 +308,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Name)) return false;
                 if (!eval(this.SystemParsecLocation)) return false;
-                if (!eval(this.ONAM)) return false;
+                if (OrbitalData != null)
+                {
+                    if (!eval(this.OrbitalData.Overall)) return false;
+                    if (this.OrbitalData.Specific != null && !this.OrbitalData.Specific.All(eval)) return false;
+                }
                 if (!eval(this.ID)) return false;
                 if (!eval(this.Color)) return false;
                 if (!eval(this.SunPreset)) return false;
@@ -345,7 +349,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Name)) return true;
                 if (eval(this.SystemParsecLocation)) return true;
-                if (eval(this.ONAM)) return true;
+                if (OrbitalData != null)
+                {
+                    if (eval(this.OrbitalData.Overall)) return true;
+                    if (this.OrbitalData.Specific != null && this.OrbitalData.Specific.Any(eval)) return true;
+                }
                 if (eval(this.ID)) return true;
                 if (eval(this.Color)) return true;
                 if (eval(this.SunPreset)) return true;
@@ -395,7 +403,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.Name = eval(this.Name);
                 obj.SystemParsecLocation = eval(this.SystemParsecLocation);
-                obj.ONAM = eval(this.ONAM);
+                obj.OrbitalData = this.OrbitalData == null ? null : new MaskItem<R, StarOrbitalData.Mask<R>?>(eval(this.OrbitalData.Overall), this.OrbitalData.Specific?.Translate(eval));
                 obj.ID = eval(this.ID);
                 obj.Color = eval(this.Color);
                 obj.SunPreset = eval(this.SunPreset);
@@ -465,9 +473,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SystemParsecLocation, "SystemParsecLocation");
                     }
-                    if (printMask?.ONAM ?? true)
+                    if (printMask?.OrbitalData?.Overall ?? true)
                     {
-                        sb.AppendItem(ONAM, "ONAM");
+                        OrbitalData?.Print(sb);
                     }
                     if (printMask?.ID ?? true)
                     {
@@ -496,7 +504,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public Exception? Name;
             public Exception? SystemParsecLocation;
-            public Exception? ONAM;
+            public MaskItem<Exception?, StarOrbitalData.ErrorMask?>? OrbitalData;
             public Exception? ID;
             public Exception? Color;
             public Exception? SunPreset;
@@ -516,8 +524,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Name;
                     case Star_FieldIndex.SystemParsecLocation:
                         return SystemParsecLocation;
-                    case Star_FieldIndex.ONAM:
-                        return ONAM;
+                    case Star_FieldIndex.OrbitalData:
+                        return OrbitalData;
                     case Star_FieldIndex.ID:
                         return ID;
                     case Star_FieldIndex.Color:
@@ -546,8 +554,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Star_FieldIndex.SystemParsecLocation:
                         this.SystemParsecLocation = ex;
                         break;
-                    case Star_FieldIndex.ONAM:
-                        this.ONAM = ex;
+                    case Star_FieldIndex.OrbitalData:
+                        this.OrbitalData = new MaskItem<Exception?, StarOrbitalData.ErrorMask?>(ex, null);
                         break;
                     case Star_FieldIndex.ID:
                         this.ID = ex;
@@ -581,8 +589,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Star_FieldIndex.SystemParsecLocation:
                         this.SystemParsecLocation = (Exception?)obj;
                         break;
-                    case Star_FieldIndex.ONAM:
-                        this.ONAM = (Exception?)obj;
+                    case Star_FieldIndex.OrbitalData:
+                        this.OrbitalData = (MaskItem<Exception?, StarOrbitalData.ErrorMask?>?)obj;
                         break;
                     case Star_FieldIndex.ID:
                         this.ID = (Exception?)obj;
@@ -606,7 +614,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Keywords != null) return true;
                 if (Name != null) return true;
                 if (SystemParsecLocation != null) return true;
-                if (ONAM != null) return true;
+                if (OrbitalData != null) return true;
                 if (ID != null) return true;
                 if (Color != null) return true;
                 if (SunPreset != null) return true;
@@ -680,9 +688,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(SystemParsecLocation, "SystemParsecLocation");
                 }
-                {
-                    sb.AppendItem(ONAM, "ONAM");
-                }
+                OrbitalData?.Print(sb);
                 {
                     sb.AppendItem(ID, "ID");
                 }
@@ -704,7 +710,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.SystemParsecLocation = this.SystemParsecLocation.Combine(rhs.SystemParsecLocation);
-                ret.ONAM = this.ONAM.Combine(rhs.ONAM);
+                ret.OrbitalData = this.OrbitalData.Combine(rhs.OrbitalData, (l, r) => l.Combine(r));
                 ret.ID = this.ID.Combine(rhs.ID);
                 ret.Color = this.Color.Combine(rhs.Color);
                 ret.SunPreset = this.SunPreset.Combine(rhs.SunPreset);
@@ -734,7 +740,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Keywords;
             public bool Name;
             public bool SystemParsecLocation;
-            public bool ONAM;
+            public StarOrbitalData.TranslationMask? OrbitalData;
             public bool ID;
             public bool Color;
             public bool SunPreset;
@@ -749,7 +755,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Keywords = defaultOn;
                 this.Name = defaultOn;
                 this.SystemParsecLocation = defaultOn;
-                this.ONAM = defaultOn;
                 this.ID = defaultOn;
                 this.Color = defaultOn;
                 this.SunPreset = defaultOn;
@@ -764,7 +769,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Keywords, null));
                 ret.Add((Name, null));
                 ret.Add((SystemParsecLocation, null));
-                ret.Add((ONAM, null));
+                ret.Add((OrbitalData != null ? OrbitalData.OnOverall : DefaultOn, OrbitalData?.GetCrystal()));
                 ret.Add((ID, null));
                 ret.Add((Color, null));
                 ret.Add((SunPreset, null));
@@ -938,7 +943,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new String? Name { get; set; }
         new P3Float? SystemParsecLocation { get; set; }
-        new MemorySlice<Byte>? ONAM { get; set; }
+        new StarOrbitalData? OrbitalData { get; set; }
         new UInt32? ID { get; set; }
         new Color? Color { get; set; }
         new IFormLinkNullable<ISunPresetGetter> SunPreset { get; set; }
@@ -982,7 +987,7 @@ namespace Mutagen.Bethesda.Starfield
         String? Name { get; }
         #endregion
         P3Float? SystemParsecLocation { get; }
-        ReadOnlyMemorySlice<Byte>? ONAM { get; }
+        IStarOrbitalDataGetter? OrbitalData { get; }
         UInt32? ID { get; }
         Color? Color { get; }
         IFormLinkNullableGetter<ISunPresetGetter> SunPreset { get; }
@@ -1172,7 +1177,7 @@ namespace Mutagen.Bethesda.Starfield
         Keywords = 10,
         Name = 11,
         SystemParsecLocation = 12,
-        ONAM = 13,
+        OrbitalData = 13,
         ID = 14,
         Color = 15,
         SunPreset = 16,
@@ -1279,7 +1284,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Keywords = null;
             item.Name = default;
             item.SystemParsecLocation = default;
-            item.ONAM = default;
+            item.OrbitalData = null;
             item.ID = default;
             item.Color = default;
             item.SunPreset.Clear();
@@ -1404,7 +1409,11 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Name = string.Equals(item.Name, rhs.Name);
             ret.SystemParsecLocation = item.SystemParsecLocation.Equals(rhs.SystemParsecLocation);
-            ret.ONAM = MemorySliceExt.SequenceEqual(item.ONAM, rhs.ONAM);
+            ret.OrbitalData = EqualsMaskHelper.EqualsHelper(
+                item.OrbitalData,
+                rhs.OrbitalData,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
             ret.ID = item.ID == rhs.ID;
             ret.Color = item.Color.ColorOnlyEquals(rhs.Color);
             ret.SunPreset = item.SunPreset.Equals(rhs.SunPreset);
@@ -1496,10 +1505,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(SystemParsecLocationItem, "SystemParsecLocation");
             }
-            if ((printMask?.ONAM ?? true)
-                && item.ONAM is {} ONAMItem)
+            if ((printMask?.OrbitalData?.Overall ?? true)
+                && item.OrbitalData is {} OrbitalDataItem)
             {
-                sb.AppendLine($"ONAM => {SpanExt.ToHexString(ONAMItem)}");
+                OrbitalDataItem?.Print(sb, "OrbitalData");
             }
             if ((printMask?.ID ?? true)
                 && item.ID is {} IDItem)
@@ -1589,9 +1598,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.SystemParsecLocation.Equals(rhs.SystemParsecLocation)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.ONAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.OrbitalData) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.ONAM, rhs.ONAM)) return false;
+                if (EqualsMaskHelper.RefEquality(lhs.OrbitalData, rhs.OrbitalData, out var lhsOrbitalData, out var rhsOrbitalData, out var isOrbitalDataEqual))
+                {
+                    if (!((StarOrbitalDataCommon)((IStarOrbitalDataGetter)lhsOrbitalData).CommonInstance()!).Equals(lhsOrbitalData, rhsOrbitalData, equalsMask?.GetSubCrystal((int)Star_FieldIndex.OrbitalData))) return false;
+                }
+                else if (!isOrbitalDataEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Star_FieldIndex.ID) ?? true))
             {
@@ -1652,9 +1665,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(SystemParsecLocationitem);
             }
-            if (item.ONAM is {} ONAMItem)
+            if (item.OrbitalData is {} OrbitalDataitem)
             {
-                hash.AddBytes(ONAMItem);
+                hash.Add(OrbitalDataitem);
             }
             if (item.ID is {} IDitem)
             {
@@ -1879,15 +1892,30 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SystemParsecLocation = rhs.SystemParsecLocation;
             }
-            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.ONAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.OrbitalData) ?? true))
             {
-                if(rhs.ONAM is {} ONAMrhs)
+                errorMask?.PushIndex((int)Star_FieldIndex.OrbitalData);
+                try
                 {
-                    item.ONAM = ONAMrhs.ToArray();
+                    if(rhs.OrbitalData is {} rhsOrbitalData)
+                    {
+                        item.OrbitalData = rhsOrbitalData.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Star_FieldIndex.OrbitalData));
+                    }
+                    else
+                    {
+                        item.OrbitalData = default;
+                    }
                 }
-                else
+                catch (Exception ex)
+                when (errorMask != null)
                 {
-                    item.ONAM = default;
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)Star_FieldIndex.ID) ?? true))
@@ -2103,10 +2131,16 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.SystemParsecLocation,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.ONAM,
-                header: translationParams.ConvertToCustom(RecordTypes.ONAM));
+            if (item.OrbitalData is {} OrbitalDataItem)
+            {
+                using (HeaderExport.Subrecord(writer, RecordTypes.ONAM))
+                {
+                    ((StarOrbitalDataBinaryWriteTranslation)((IBinaryItem)OrbitalDataItem).BinaryWriteTranslator).Write(
+                        item: OrbitalDataItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
+            }
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.ID,
@@ -2235,11 +2269,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ONAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ONAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OrbitalData");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
+                    item.OrbitalData = Mutagen.Bethesda.Starfield.StarOrbitalData.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Star_FieldIndex.ONAM;
+                    return (int)Star_FieldIndex.OrbitalData;
                 }
                 case RecordTypeInts.DNAM:
                 {
@@ -2343,10 +2377,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _SystemParsecLocationLocation;
         public P3Float? SystemParsecLocation => _SystemParsecLocationLocation.HasValue ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SystemParsecLocationLocation.Value, _package.MetaData.Constants)) : default(P3Float?);
         #endregion
-        #region ONAM
-        private int? _ONAMLocation;
-        public ReadOnlyMemorySlice<Byte>? ONAM => _ONAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ONAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
+        public IStarOrbitalDataGetter? OrbitalData { get; private set; }
         #region ID
         private int? _IDLocation;
         public UInt32? ID => _IDLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IDLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
@@ -2462,8 +2493,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    _ONAMLocation = (stream.Position - offset);
-                    return (int)Star_FieldIndex.ONAM;
+                    stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
+                    this.OrbitalData = StarOrbitalDataBinaryOverlay.StarOrbitalDataFactory(
+                        stream: stream,
+                        package: _package,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    return (int)Star_FieldIndex.OrbitalData;
                 }
                 case RecordTypeInts.DNAM:
                 {

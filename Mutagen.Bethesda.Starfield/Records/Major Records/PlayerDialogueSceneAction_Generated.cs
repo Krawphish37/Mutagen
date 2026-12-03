@@ -98,8 +98,8 @@ namespace Mutagen.Bethesda.Starfield
         #region NpcReaction
         public Boolean NpcReaction { get; set; } = default(Boolean);
         #endregion
-        #region JAIL
-        public Boolean JAIL { get; set; } = default(Boolean);
+        #region UnusedJAIL
+        public Boolean UnusedJAIL { get; set; } = default(Boolean);
         #endregion
 
         #region To String
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DialogueList = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlayerDialogueSceneActionItem.Mask<TItem>?>>?>(initialValue, []);
                 this.ReactToAction = initialValue;
                 this.NpcReaction = initialValue;
-                this.JAIL = initialValue;
+                this.UnusedJAIL = initialValue;
             }
 
             public Mask(
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DialogueList,
                 TItem ReactToAction,
                 TItem NpcReaction,
-                TItem JAIL)
+                TItem UnusedJAIL)
             : base(
                 Name: Name,
                 SceneNotes: SceneNotes,
@@ -181,7 +181,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DialogueList = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlayerDialogueSceneActionItem.Mask<TItem>?>>?>(DialogueList, []);
                 this.ReactToAction = ReactToAction;
                 this.NpcReaction = NpcReaction;
-                this.JAIL = JAIL;
+                this.UnusedJAIL = UnusedJAIL;
             }
 
             #pragma warning disable CS8618
@@ -199,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlayerDialogueSceneActionItem.Mask<TItem>?>>?>? DialogueList;
             public TItem ReactToAction;
             public TItem NpcReaction;
-            public TItem JAIL;
+            public TItem UnusedJAIL;
             #endregion
 
             #region Equals
@@ -219,7 +219,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DialogueList, rhs.DialogueList)) return false;
                 if (!object.Equals(this.ReactToAction, rhs.ReactToAction)) return false;
                 if (!object.Equals(this.NpcReaction, rhs.NpcReaction)) return false;
-                if (!object.Equals(this.JAIL, rhs.JAIL)) return false;
+                if (!object.Equals(this.UnusedJAIL, rhs.UnusedJAIL)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -231,7 +231,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DialogueList);
                 hash.Add(this.ReactToAction);
                 hash.Add(this.NpcReaction);
-                hash.Add(this.JAIL);
+                hash.Add(this.UnusedJAIL);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -267,7 +267,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.ReactToAction)) return false;
                 if (!eval(this.NpcReaction)) return false;
-                if (!eval(this.JAIL)) return false;
+                if (!eval(this.UnusedJAIL)) return false;
                 return true;
             }
             #endregion
@@ -301,7 +301,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.ReactToAction)) return true;
                 if (eval(this.NpcReaction)) return true;
-                if (eval(this.JAIL)) return true;
+                if (eval(this.UnusedJAIL)) return true;
                 return false;
             }
             #endregion
@@ -337,7 +337,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.ReactToAction = eval(this.ReactToAction);
                 obj.NpcReaction = eval(this.NpcReaction);
-                obj.JAIL = eval(this.JAIL);
+                obj.UnusedJAIL = eval(this.UnusedJAIL);
             }
             #endregion
 
@@ -395,9 +395,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NpcReaction, "NpcReaction");
                     }
-                    if (printMask?.JAIL ?? true)
+                    if (printMask?.UnusedJAIL ?? true)
                     {
-                        sb.AppendItem(JAIL, "JAIL");
+                        sb.AppendItem(UnusedJAIL, "UnusedJAIL");
                     }
                 }
             }
@@ -416,7 +416,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlayerDialogueSceneActionItem.ErrorMask?>>?>? DialogueList;
             public Exception? ReactToAction;
             public Exception? NpcReaction;
-            public Exception? JAIL;
+            public Exception? UnusedJAIL;
             #endregion
 
             #region IErrorMask
@@ -437,8 +437,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ReactToAction;
                     case PlayerDialogueSceneAction_FieldIndex.NpcReaction:
                         return NpcReaction;
-                    case PlayerDialogueSceneAction_FieldIndex.JAIL:
-                        return JAIL;
+                    case PlayerDialogueSceneAction_FieldIndex.UnusedJAIL:
+                        return UnusedJAIL;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -467,8 +467,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlayerDialogueSceneAction_FieldIndex.NpcReaction:
                         this.NpcReaction = ex;
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.JAIL:
-                        this.JAIL = ex;
+                    case PlayerDialogueSceneAction_FieldIndex.UnusedJAIL:
+                        this.UnusedJAIL = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -499,8 +499,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlayerDialogueSceneAction_FieldIndex.NpcReaction:
                         this.NpcReaction = (Exception?)obj;
                         break;
-                    case PlayerDialogueSceneAction_FieldIndex.JAIL:
-                        this.JAIL = (Exception?)obj;
+                    case PlayerDialogueSceneAction_FieldIndex.UnusedJAIL:
+                        this.UnusedJAIL = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -517,7 +517,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (DialogueList != null) return true;
                 if (ReactToAction != null) return true;
                 if (NpcReaction != null) return true;
-                if (JAIL != null) return true;
+                if (UnusedJAIL != null) return true;
                 return false;
             }
             #endregion
@@ -574,7 +574,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NpcReaction, "NpcReaction");
                 }
                 {
-                    sb.AppendItem(JAIL, "JAIL");
+                    sb.AppendItem(UnusedJAIL, "UnusedJAIL");
                 }
             }
             #endregion
@@ -590,7 +590,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DialogueList = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlayerDialogueSceneActionItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DialogueList?.Overall, rhs.DialogueList?.Overall), Noggog.ExceptionExt.Combine(this.DialogueList?.Specific, rhs.DialogueList?.Specific));
                 ret.ReactToAction = this.ReactToAction.Combine(rhs.ReactToAction);
                 ret.NpcReaction = this.NpcReaction.Combine(rhs.NpcReaction);
-                ret.JAIL = this.JAIL.Combine(rhs.JAIL);
+                ret.UnusedJAIL = this.UnusedJAIL.Combine(rhs.UnusedJAIL);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -619,7 +619,7 @@ namespace Mutagen.Bethesda.Starfield
             public PlayerDialogueSceneActionItem.TranslationMask? DialogueList;
             public bool ReactToAction;
             public bool NpcReaction;
-            public bool JAIL;
+            public bool UnusedJAIL;
             #endregion
 
             #region Ctors
@@ -631,7 +631,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DialogueTargetActor = defaultOn;
                 this.ReactToAction = defaultOn;
                 this.NpcReaction = defaultOn;
-                this.JAIL = defaultOn;
+                this.UnusedJAIL = defaultOn;
             }
 
             #endregion
@@ -645,7 +645,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DialogueList == null ? DefaultOn : !DialogueList.GetCrystal().CopyNothing, DialogueList?.GetCrystal()));
                 ret.Add((ReactToAction, null));
                 ret.Add((NpcReaction, null));
-                ret.Add((JAIL, null));
+                ret.Add((UnusedJAIL, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -730,7 +730,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<PlayerDialogueSceneActionItem> DialogueList { get; }
         new UInt32? ReactToAction { get; set; }
         new Boolean NpcReaction { get; set; }
-        new Boolean JAIL { get; set; }
+        new Boolean UnusedJAIL { get; set; }
     }
 
     public partial interface IPlayerDialogueSceneActionGetter :
@@ -747,7 +747,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IPlayerDialogueSceneActionItemGetter> DialogueList { get; }
         UInt32? ReactToAction { get; }
         Boolean NpcReaction { get; }
-        Boolean JAIL { get; }
+        Boolean UnusedJAIL { get; }
 
     }
 
@@ -905,7 +905,7 @@ namespace Mutagen.Bethesda.Starfield
         DialogueList = 10,
         ReactToAction = 11,
         NpcReaction = 12,
-        JAIL = 13,
+        UnusedJAIL = 13,
     }
     #endregion
 
@@ -1014,7 +1014,7 @@ namespace Mutagen.Bethesda.Starfield
             item.DialogueList.Clear();
             item.ReactToAction = default;
             item.NpcReaction = default(Boolean);
-            item.JAIL = default(Boolean);
+            item.UnusedJAIL = default(Boolean);
             base.Clear(item);
         }
         
@@ -1097,7 +1097,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.ReactToAction = item.ReactToAction == rhs.ReactToAction;
             ret.NpcReaction = item.NpcReaction == rhs.NpcReaction;
-            ret.JAIL = item.JAIL == rhs.JAIL;
+            ret.UnusedJAIL = item.UnusedJAIL == rhs.UnusedJAIL;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1184,9 +1184,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.NpcReaction, "NpcReaction");
             }
-            if (printMask?.JAIL ?? true)
+            if (printMask?.UnusedJAIL ?? true)
             {
-                sb.AppendItem(item.JAIL, "JAIL");
+                sb.AppendItem(item.UnusedJAIL, "UnusedJAIL");
             }
         }
         
@@ -1253,9 +1253,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.NpcReaction != rhs.NpcReaction) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.JAIL) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.UnusedJAIL) ?? true))
             {
-                if (lhs.JAIL != rhs.JAIL) return false;
+                if (lhs.UnusedJAIL != rhs.UnusedJAIL) return false;
             }
             return true;
         }
@@ -1292,7 +1292,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(ReactToActionitem);
             }
             hash.Add(item.NpcReaction);
-            hash.Add(item.JAIL);
+            hash.Add(item.UnusedJAIL);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1436,9 +1436,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NpcReaction = rhs.NpcReaction;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.JAIL) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.UnusedJAIL) ?? true))
             {
-                item.JAIL = rhs.JAIL;
+                item.UnusedJAIL = rhs.UnusedJAIL;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1605,7 +1605,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.ACBS));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.JAIL,
+                item: item.UnusedJAIL,
                 header: translationParams.ConvertToCustom(RecordTypes.JAIL));
         }
 
@@ -1720,10 +1720,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.JAIL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "JAIL");
-                    item.JAIL = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedJAIL");
+                    item.UnusedJAIL = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.JAIL;
+                    return (int)PlayerDialogueSceneAction_FieldIndex.UnusedJAIL;
                 }
                 default:
                     return ASceneActionBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1800,9 +1800,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _NpcReactionLocation;
         public Boolean NpcReaction => _NpcReactionLocation.HasValue ? true : default(Boolean);
         #endregion
-        #region JAIL
-        private int? _JAILLocation;
-        public Boolean JAIL => _JAILLocation.HasValue ? true : default(Boolean);
+        #region UnusedJAIL
+        private int? _UnusedJAILLocation;
+        public Boolean UnusedJAIL => _UnusedJAILLocation.HasValue ? true : default(Boolean);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1916,8 +1916,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.JAIL:
                 {
-                    _JAILLocation = (stream.Position - offset);
-                    return (int)PlayerDialogueSceneAction_FieldIndex.JAIL;
+                    _UnusedJAILLocation = (stream.Position - offset);
+                    return (int)PlayerDialogueSceneAction_FieldIndex.UnusedJAIL;
                 }
                 default:
                     return base.FillRecordType(

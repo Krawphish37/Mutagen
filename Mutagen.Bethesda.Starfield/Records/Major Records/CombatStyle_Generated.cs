@@ -363,8 +363,8 @@ namespace Mutagen.Bethesda.Starfield
         #region SpaceGeneralRollsDuringBoost
         public Boolean SpaceGeneralRollsDuringBoost { get; set; } = default(Boolean);
         #endregion
-        #region UnknownCSSG
-        public Int16 UnknownCSSG { get; set; } = default(Int16);
+        #region UnusedCSSG
+        public Int16 UnusedCSSG { get; set; } = default(Int16);
         #endregion
         #region SpaceGeneralPowerWeighting
         public CombatStylePowerWeighting SpaceGeneralPowerWeighting { get; set; } = new CombatStylePowerWeighting();
@@ -566,7 +566,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceGeneralMinTimeBetweenBoosts = initialValue;
                 this.SpaceGeneralCombatStrafing = initialValue;
                 this.SpaceGeneralRollsDuringBoost = initialValue;
-                this.UnknownCSSG = initialValue;
+                this.UnusedCSSG = initialValue;
                 this.SpaceGeneralPowerWeighting = new MaskItem<TItem, CombatStylePowerWeighting.Mask<TItem>?>(initialValue, new CombatStylePowerWeighting.Mask<TItem>(initialValue));
                 this.SpaceManeuverTypesMaxTime = new MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>(initialValue, new CombatStyleManeuverTiming.Mask<TItem>(initialValue));
                 this.SpaceManeuverTypesReentryDelays = new MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>(initialValue, new CombatStyleManeuverTiming.Mask<TItem>(initialValue));
@@ -689,7 +689,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SpaceGeneralMinTimeBetweenBoosts,
                 TItem SpaceGeneralCombatStrafing,
                 TItem SpaceGeneralRollsDuringBoost,
-                TItem UnknownCSSG,
+                TItem UnusedCSSG,
                 TItem SpaceGeneralPowerWeighting,
                 TItem SpaceManeuverTypesMaxTime,
                 TItem SpaceManeuverTypesReentryDelays,
@@ -811,7 +811,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceGeneralMinTimeBetweenBoosts = SpaceGeneralMinTimeBetweenBoosts;
                 this.SpaceGeneralCombatStrafing = SpaceGeneralCombatStrafing;
                 this.SpaceGeneralRollsDuringBoost = SpaceGeneralRollsDuringBoost;
-                this.UnknownCSSG = UnknownCSSG;
+                this.UnusedCSSG = UnusedCSSG;
                 this.SpaceGeneralPowerWeighting = new MaskItem<TItem, CombatStylePowerWeighting.Mask<TItem>?>(SpaceGeneralPowerWeighting, new CombatStylePowerWeighting.Mask<TItem>(SpaceGeneralPowerWeighting));
                 this.SpaceManeuverTypesMaxTime = new MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>(SpaceManeuverTypesMaxTime, new CombatStyleManeuverTiming.Mask<TItem>(SpaceManeuverTypesMaxTime));
                 this.SpaceManeuverTypesReentryDelays = new MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>(SpaceManeuverTypesReentryDelays, new CombatStyleManeuverTiming.Mask<TItem>(SpaceManeuverTypesReentryDelays));
@@ -933,7 +933,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem SpaceGeneralMinTimeBetweenBoosts;
             public TItem SpaceGeneralCombatStrafing;
             public TItem SpaceGeneralRollsDuringBoost;
-            public TItem UnknownCSSG;
+            public TItem UnusedCSSG;
             public MaskItem<TItem, CombatStylePowerWeighting.Mask<TItem>?>? SpaceGeneralPowerWeighting { get; set; }
             public MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>? SpaceManeuverTypesMaxTime { get; set; }
             public MaskItem<TItem, CombatStyleManeuverTiming.Mask<TItem>?>? SpaceManeuverTypesReentryDelays { get; set; }
@@ -1057,7 +1057,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SpaceGeneralMinTimeBetweenBoosts, rhs.SpaceGeneralMinTimeBetweenBoosts)) return false;
                 if (!object.Equals(this.SpaceGeneralCombatStrafing, rhs.SpaceGeneralCombatStrafing)) return false;
                 if (!object.Equals(this.SpaceGeneralRollsDuringBoost, rhs.SpaceGeneralRollsDuringBoost)) return false;
-                if (!object.Equals(this.UnknownCSSG, rhs.UnknownCSSG)) return false;
+                if (!object.Equals(this.UnusedCSSG, rhs.UnusedCSSG)) return false;
                 if (!object.Equals(this.SpaceGeneralPowerWeighting, rhs.SpaceGeneralPowerWeighting)) return false;
                 if (!object.Equals(this.SpaceManeuverTypesMaxTime, rhs.SpaceManeuverTypesMaxTime)) return false;
                 if (!object.Equals(this.SpaceManeuverTypesReentryDelays, rhs.SpaceManeuverTypesReentryDelays)) return false;
@@ -1173,7 +1173,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SpaceGeneralMinTimeBetweenBoosts);
                 hash.Add(this.SpaceGeneralCombatStrafing);
                 hash.Add(this.SpaceGeneralRollsDuringBoost);
-                hash.Add(this.UnknownCSSG);
+                hash.Add(this.UnusedCSSG);
                 hash.Add(this.SpaceGeneralPowerWeighting);
                 hash.Add(this.SpaceManeuverTypesMaxTime);
                 hash.Add(this.SpaceManeuverTypesReentryDelays);
@@ -1294,7 +1294,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.SpaceGeneralMinTimeBetweenBoosts)) return false;
                 if (!eval(this.SpaceGeneralCombatStrafing)) return false;
                 if (!eval(this.SpaceGeneralRollsDuringBoost)) return false;
-                if (!eval(this.UnknownCSSG)) return false;
+                if (!eval(this.UnusedCSSG)) return false;
                 if (SpaceGeneralPowerWeighting != null)
                 {
                     if (!eval(this.SpaceGeneralPowerWeighting.Overall)) return false;
@@ -1441,7 +1441,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.SpaceGeneralMinTimeBetweenBoosts)) return true;
                 if (eval(this.SpaceGeneralCombatStrafing)) return true;
                 if (eval(this.SpaceGeneralRollsDuringBoost)) return true;
-                if (eval(this.UnknownCSSG)) return true;
+                if (eval(this.UnusedCSSG)) return true;
                 if (SpaceGeneralPowerWeighting != null)
                 {
                     if (eval(this.SpaceGeneralPowerWeighting.Overall)) return true;
@@ -1595,7 +1595,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.SpaceGeneralMinTimeBetweenBoosts = eval(this.SpaceGeneralMinTimeBetweenBoosts);
                 obj.SpaceGeneralCombatStrafing = eval(this.SpaceGeneralCombatStrafing);
                 obj.SpaceGeneralRollsDuringBoost = eval(this.SpaceGeneralRollsDuringBoost);
-                obj.UnknownCSSG = eval(this.UnknownCSSG);
+                obj.UnusedCSSG = eval(this.UnusedCSSG);
                 obj.SpaceGeneralPowerWeighting = this.SpaceGeneralPowerWeighting == null ? null : new MaskItem<R, CombatStylePowerWeighting.Mask<R>?>(eval(this.SpaceGeneralPowerWeighting.Overall), this.SpaceGeneralPowerWeighting.Specific?.Translate(eval));
                 obj.SpaceManeuverTypesMaxTime = this.SpaceManeuverTypesMaxTime == null ? null : new MaskItem<R, CombatStyleManeuverTiming.Mask<R>?>(eval(this.SpaceManeuverTypesMaxTime.Overall), this.SpaceManeuverTypesMaxTime.Specific?.Translate(eval));
                 obj.SpaceManeuverTypesReentryDelays = this.SpaceManeuverTypesReentryDelays == null ? null : new MaskItem<R, CombatStyleManeuverTiming.Mask<R>?>(eval(this.SpaceManeuverTypesReentryDelays.Overall), this.SpaceManeuverTypesReentryDelays.Specific?.Translate(eval));
@@ -2003,9 +2003,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SpaceGeneralRollsDuringBoost, "SpaceGeneralRollsDuringBoost");
                     }
-                    if (printMask?.UnknownCSSG ?? true)
+                    if (printMask?.UnusedCSSG ?? true)
                     {
-                        sb.AppendItem(UnknownCSSG, "UnknownCSSG");
+                        sb.AppendItem(UnusedCSSG, "UnusedCSSG");
                     }
                     if (printMask?.SpaceGeneralPowerWeighting?.Overall ?? true)
                     {
@@ -2179,7 +2179,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? SpaceGeneralMinTimeBetweenBoosts;
             public Exception? SpaceGeneralCombatStrafing;
             public Exception? SpaceGeneralRollsDuringBoost;
-            public Exception? UnknownCSSG;
+            public Exception? UnusedCSSG;
             public MaskItem<Exception?, CombatStylePowerWeighting.ErrorMask?>? SpaceGeneralPowerWeighting;
             public MaskItem<Exception?, CombatStyleManeuverTiming.ErrorMask?>? SpaceManeuverTypesMaxTime;
             public MaskItem<Exception?, CombatStyleManeuverTiming.ErrorMask?>? SpaceManeuverTypesReentryDelays;
@@ -2391,8 +2391,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SpaceGeneralCombatStrafing;
                     case CombatStyle_FieldIndex.SpaceGeneralRollsDuringBoost:
                         return SpaceGeneralRollsDuringBoost;
-                    case CombatStyle_FieldIndex.UnknownCSSG:
-                        return UnknownCSSG;
+                    case CombatStyle_FieldIndex.UnusedCSSG:
+                        return UnusedCSSG;
                     case CombatStyle_FieldIndex.SpaceGeneralPowerWeighting:
                         return SpaceGeneralPowerWeighting;
                     case CombatStyle_FieldIndex.SpaceManeuverTypesMaxTime:
@@ -2716,8 +2716,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.SpaceGeneralRollsDuringBoost:
                         this.SpaceGeneralRollsDuringBoost = ex;
                         break;
-                    case CombatStyle_FieldIndex.UnknownCSSG:
-                        this.UnknownCSSG = ex;
+                    case CombatStyle_FieldIndex.UnusedCSSG:
+                        this.UnusedCSSG = ex;
                         break;
                     case CombatStyle_FieldIndex.SpaceGeneralPowerWeighting:
                         this.SpaceGeneralPowerWeighting = new MaskItem<Exception?, CombatStylePowerWeighting.ErrorMask?>(ex, null);
@@ -3060,8 +3060,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyle_FieldIndex.SpaceGeneralRollsDuringBoost:
                         this.SpaceGeneralRollsDuringBoost = (Exception?)obj;
                         break;
-                    case CombatStyle_FieldIndex.UnknownCSSG:
-                        this.UnknownCSSG = (Exception?)obj;
+                    case CombatStyle_FieldIndex.UnusedCSSG:
+                        this.UnusedCSSG = (Exception?)obj;
                         break;
                     case CombatStyle_FieldIndex.SpaceGeneralPowerWeighting:
                         this.SpaceGeneralPowerWeighting = (MaskItem<Exception?, CombatStylePowerWeighting.ErrorMask?>?)obj;
@@ -3216,7 +3216,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (SpaceGeneralMinTimeBetweenBoosts != null) return true;
                 if (SpaceGeneralCombatStrafing != null) return true;
                 if (SpaceGeneralRollsDuringBoost != null) return true;
-                if (UnknownCSSG != null) return true;
+                if (UnusedCSSG != null) return true;
                 if (SpaceGeneralPowerWeighting != null) return true;
                 if (SpaceManeuverTypesMaxTime != null) return true;
                 if (SpaceManeuverTypesReentryDelays != null) return true;
@@ -3540,7 +3540,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(SpaceGeneralRollsDuringBoost, "SpaceGeneralRollsDuringBoost");
                 }
                 {
-                    sb.AppendItem(UnknownCSSG, "UnknownCSSG");
+                    sb.AppendItem(UnusedCSSG, "UnusedCSSG");
                 }
                 SpaceGeneralPowerWeighting?.Print(sb);
                 SpaceManeuverTypesMaxTime?.Print(sb);
@@ -3680,7 +3680,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SpaceGeneralMinTimeBetweenBoosts = this.SpaceGeneralMinTimeBetweenBoosts.Combine(rhs.SpaceGeneralMinTimeBetweenBoosts);
                 ret.SpaceGeneralCombatStrafing = this.SpaceGeneralCombatStrafing.Combine(rhs.SpaceGeneralCombatStrafing);
                 ret.SpaceGeneralRollsDuringBoost = this.SpaceGeneralRollsDuringBoost.Combine(rhs.SpaceGeneralRollsDuringBoost);
-                ret.UnknownCSSG = this.UnknownCSSG.Combine(rhs.UnknownCSSG);
+                ret.UnusedCSSG = this.UnusedCSSG.Combine(rhs.UnusedCSSG);
                 ret.SpaceGeneralPowerWeighting = this.SpaceGeneralPowerWeighting.Combine(rhs.SpaceGeneralPowerWeighting, (l, r) => l.Combine(r));
                 ret.SpaceManeuverTypesMaxTime = this.SpaceManeuverTypesMaxTime.Combine(rhs.SpaceManeuverTypesMaxTime, (l, r) => l.Combine(r));
                 ret.SpaceManeuverTypesReentryDelays = this.SpaceManeuverTypesReentryDelays.Combine(rhs.SpaceManeuverTypesReentryDelays, (l, r) => l.Combine(r));
@@ -3813,7 +3813,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool SpaceGeneralMinTimeBetweenBoosts;
             public bool SpaceGeneralCombatStrafing;
             public bool SpaceGeneralRollsDuringBoost;
-            public bool UnknownCSSG;
+            public bool UnusedCSSG;
             public CombatStylePowerWeighting.TranslationMask? SpaceGeneralPowerWeighting;
             public CombatStyleManeuverTiming.TranslationMask? SpaceManeuverTypesMaxTime;
             public CombatStyleManeuverTiming.TranslationMask? SpaceManeuverTypesReentryDelays;
@@ -3932,7 +3932,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SpaceGeneralMinTimeBetweenBoosts = defaultOn;
                 this.SpaceGeneralCombatStrafing = defaultOn;
                 this.SpaceGeneralRollsDuringBoost = defaultOn;
-                this.UnknownCSSG = defaultOn;
+                this.UnusedCSSG = defaultOn;
                 this.SpaceRepairDamageThreshold = defaultOn;
                 this.SpaceRepairFarawayDistance = defaultOn;
                 this.SpaceRepairPowerToUse = defaultOn;
@@ -4043,7 +4043,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SpaceGeneralMinTimeBetweenBoosts, null));
                 ret.Add((SpaceGeneralCombatStrafing, null));
                 ret.Add((SpaceGeneralRollsDuringBoost, null));
-                ret.Add((UnknownCSSG, null));
+                ret.Add((UnusedCSSG, null));
                 ret.Add((SpaceGeneralPowerWeighting != null ? SpaceGeneralPowerWeighting.OnOverall : DefaultOn, SpaceGeneralPowerWeighting?.GetCrystal()));
                 ret.Add((SpaceManeuverTypesMaxTime != null ? SpaceManeuverTypesMaxTime.OnOverall : DefaultOn, SpaceManeuverTypesMaxTime?.GetCrystal()));
                 ret.Add((SpaceManeuverTypesReentryDelays != null ? SpaceManeuverTypesReentryDelays.OnOverall : DefaultOn, SpaceManeuverTypesReentryDelays?.GetCrystal()));
@@ -4306,7 +4306,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single SpaceGeneralMinTimeBetweenBoosts { get; set; }
         new Boolean SpaceGeneralCombatStrafing { get; set; }
         new Boolean SpaceGeneralRollsDuringBoost { get; set; }
-        new Int16 UnknownCSSG { get; set; }
+        new Int16 UnusedCSSG { get; set; }
         new CombatStylePowerWeighting SpaceGeneralPowerWeighting { get; set; }
         new CombatStyleManeuverTiming SpaceManeuverTypesMaxTime { get; set; }
         new CombatStyleManeuverTiming SpaceManeuverTypesReentryDelays { get; set; }
@@ -4439,7 +4439,7 @@ namespace Mutagen.Bethesda.Starfield
         Single SpaceGeneralMinTimeBetweenBoosts { get; }
         Boolean SpaceGeneralCombatStrafing { get; }
         Boolean SpaceGeneralRollsDuringBoost { get; }
-        Int16 UnknownCSSG { get; }
+        Int16 UnusedCSSG { get; }
         ICombatStylePowerWeightingGetter SpaceGeneralPowerWeighting { get; }
         ICombatStyleManeuverTimingGetter SpaceManeuverTypesMaxTime { get; }
         ICombatStyleManeuverTimingGetter SpaceManeuverTypesReentryDelays { get; }
@@ -4732,7 +4732,7 @@ namespace Mutagen.Bethesda.Starfield
         SpaceGeneralMinTimeBetweenBoosts = 99,
         SpaceGeneralCombatStrafing = 100,
         SpaceGeneralRollsDuringBoost = 101,
-        UnknownCSSG = 102,
+        UnusedCSSG = 102,
         SpaceGeneralPowerWeighting = 103,
         SpaceManeuverTypesMaxTime = 104,
         SpaceManeuverTypesReentryDelays = 105,
@@ -4949,7 +4949,7 @@ namespace Mutagen.Bethesda.Starfield
             item.SpaceGeneralMinTimeBetweenBoosts = default(Single);
             item.SpaceGeneralCombatStrafing = default(Boolean);
             item.SpaceGeneralRollsDuringBoost = default(Boolean);
-            item.UnknownCSSG = default(Int16);
+            item.UnusedCSSG = default(Int16);
             item.SpaceGeneralPowerWeighting.Clear();
             item.SpaceManeuverTypesMaxTime.Clear();
             item.SpaceManeuverTypesReentryDelays.Clear();
@@ -5146,7 +5146,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.SpaceGeneralMinTimeBetweenBoosts = item.SpaceGeneralMinTimeBetweenBoosts.EqualsWithin(rhs.SpaceGeneralMinTimeBetweenBoosts);
             ret.SpaceGeneralCombatStrafing = item.SpaceGeneralCombatStrafing == rhs.SpaceGeneralCombatStrafing;
             ret.SpaceGeneralRollsDuringBoost = item.SpaceGeneralRollsDuringBoost == rhs.SpaceGeneralRollsDuringBoost;
-            ret.UnknownCSSG = item.UnknownCSSG == rhs.UnknownCSSG;
+            ret.UnusedCSSG = item.UnusedCSSG == rhs.UnusedCSSG;
             ret.SpaceGeneralPowerWeighting = MaskItemExt.Factory(item.SpaceGeneralPowerWeighting.GetEqualsMask(rhs.SpaceGeneralPowerWeighting, include), include);
             ret.SpaceManeuverTypesMaxTime = MaskItemExt.Factory(item.SpaceManeuverTypesMaxTime.GetEqualsMask(rhs.SpaceManeuverTypesMaxTime, include), include);
             ret.SpaceManeuverTypesReentryDelays = MaskItemExt.Factory(item.SpaceManeuverTypesReentryDelays.GetEqualsMask(rhs.SpaceManeuverTypesReentryDelays, include), include);
@@ -5589,9 +5589,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.SpaceGeneralRollsDuringBoost, "SpaceGeneralRollsDuringBoost");
             }
-            if (printMask?.UnknownCSSG ?? true)
+            if (printMask?.UnusedCSSG ?? true)
             {
-                sb.AppendItem(item.UnknownCSSG, "UnknownCSSG");
+                sb.AppendItem(item.UnusedCSSG, "UnusedCSSG");
             }
             if (printMask?.SpaceGeneralPowerWeighting?.Overall ?? true)
             {
@@ -6094,9 +6094,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.SpaceGeneralRollsDuringBoost != rhs.SpaceGeneralRollsDuringBoost) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.UnknownCSSG) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.UnusedCSSG) ?? true))
             {
-                if (lhs.UnknownCSSG != rhs.UnknownCSSG) return false;
+                if (lhs.UnusedCSSG != rhs.UnusedCSSG) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting) ?? true))
             {
@@ -6315,7 +6315,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.SpaceGeneralMinTimeBetweenBoosts);
             hash.Add(item.SpaceGeneralCombatStrafing);
             hash.Add(item.SpaceGeneralRollsDuringBoost);
-            hash.Add(item.UnknownCSSG);
+            hash.Add(item.UnusedCSSG);
             hash.Add(item.SpaceGeneralPowerWeighting);
             hash.Add(item.SpaceManeuverTypesMaxTime);
             hash.Add(item.SpaceManeuverTypesReentryDelays);
@@ -6850,9 +6850,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SpaceGeneralRollsDuringBoost = rhs.SpaceGeneralRollsDuringBoost;
             }
-            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.UnknownCSSG) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.UnusedCSSG) ?? true))
             {
-                item.UnknownCSSG = rhs.UnknownCSSG;
+                item.UnusedCSSG = rhs.UnusedCSSG;
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting) ?? true))
             {
@@ -7520,7 +7520,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.SpaceGeneralMinTimeBetweenBoosts);
                 writer.Write(item.SpaceGeneralCombatStrafing);
                 writer.Write(item.SpaceGeneralRollsDuringBoost);
-                writer.Write(item.UnknownCSSG);
+                writer.Write(item.UnusedCSSG);
                 var SpaceGeneralPowerWeightingItem = item.SpaceGeneralPowerWeighting;
                 ((CombatStylePowerWeightingBinaryWriteTranslation)((IBinaryItem)SpaceGeneralPowerWeightingItem).BinaryWriteTranslator).Write(
                     item: SpaceGeneralPowerWeightingItem,
@@ -8099,8 +8099,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.SpaceGeneralRollsDuringBoost = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownCSSG");
-                    item.UnknownCSSG = dataFrame.ReadInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnusedCSSG");
+                    item.UnusedCSSG = dataFrame.ReadInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SpaceGeneralPowerWeighting");
@@ -8749,10 +8749,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _SpaceGeneralRollsDuringBoost_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _SpaceGeneralRollsDuringBoostLocation + 1 >= 1;
         public Boolean SpaceGeneralRollsDuringBoost => _SpaceGeneralRollsDuringBoost_IsSet ? _recordData.Slice(_SpaceGeneralRollsDuringBoostLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region UnknownCSSG
-        private int _UnknownCSSGLocation => _CSSGLocation!.Value.Min + 0x52;
-        private bool _UnknownCSSG_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _UnknownCSSGLocation + 1 >= 2;
-        public Int16 UnknownCSSG => _UnknownCSSG_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnknownCSSGLocation, 2)) : default(Int16);
+        #region UnusedCSSG
+        private int _UnusedCSSGLocation => _CSSGLocation!.Value.Min + 0x52;
+        private bool _UnusedCSSG_IsSet => _CSSGLocation.HasValue && _CSSGLocation!.Value.Max - _UnusedCSSGLocation + 1 >= 2;
+        public Int16 UnusedCSSG => _UnusedCSSG_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_UnusedCSSGLocation, 2)) : default(Int16);
         #endregion
         #region SpaceGeneralPowerWeighting
         private int _SpaceGeneralPowerWeightingLocation => _CSSGLocation!.Value.Min + 0x54;

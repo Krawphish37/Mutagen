@@ -53,8 +53,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unknown1
-        public UInt32 Unknown1 { get; set; } = default(UInt32);
+        #region Unused
+        public UInt32 Unused { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -94,10 +94,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem Unknown1)
+            public Mask(TItem Unused)
             : base()
             {
-                this.Unknown1 = Unknown1;
+                this.Unused = Unused;
             }
 
             #pragma warning disable CS8618
@@ -109,7 +109,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown1;
+            public TItem Unused;
             #endregion
 
             #region Equals
@@ -123,13 +123,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown1);
+                hash.Add(this.Unused);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -140,7 +140,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Unused)) return false;
                 return true;
             }
             #endregion
@@ -149,7 +149,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.Unknown1)) return true;
+                if (eval(this.Unused)) return true;
                 return false;
             }
             #endregion
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.Unknown1 = eval(this.Unknown1);
+                obj.Unused = eval(this.Unused);
             }
             #endregion
 
@@ -184,9 +184,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(VolumesUnknownEnderEmptyPadded.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(Unused, "Unused");
                     }
                 }
             }
@@ -199,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? Unknown1;
+            public Exception? Unused;
             #endregion
 
             #region IErrorMask
@@ -208,8 +208,8 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderEmptyPadded_FieldIndex enu = (VolumesUnknownEnderEmptyPadded_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderEmptyPadded_FieldIndex.Unknown1:
-                        return Unknown1;
+                    case VolumesUnknownEnderEmptyPadded_FieldIndex.Unused:
+                        return Unused;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -220,8 +220,8 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderEmptyPadded_FieldIndex enu = (VolumesUnknownEnderEmptyPadded_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderEmptyPadded_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case VolumesUnknownEnderEmptyPadded_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -234,8 +234,8 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderEmptyPadded_FieldIndex enu = (VolumesUnknownEnderEmptyPadded_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderEmptyPadded_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case VolumesUnknownEnderEmptyPadded_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -246,7 +246,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown1 != null) return true;
+                if (Unused != null) return true;
                 return false;
             }
             #endregion
@@ -274,7 +274,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(Unused, "Unused");
                 }
             }
             #endregion
@@ -284,7 +284,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -307,7 +307,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool Unknown1;
+            public bool Unused;
             #endregion
 
             #region Ctors
@@ -316,7 +316,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Unknown1 = defaultOn;
+                this.Unused = defaultOn;
             }
 
             #endregion
@@ -324,7 +324,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Unknown1, null));
+                ret.Add((Unused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -396,7 +396,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IVolumesUnknownEnderEmptyPadded>,
         IVolumesUnknownEnderEmptyPaddedGetter
     {
-        new UInt32 Unknown1 { get; set; }
+        new UInt32 Unused { get; set; }
     }
 
     public partial interface IVolumesUnknownEnderEmptyPaddedGetter :
@@ -405,7 +405,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IVolumesUnknownEnderEmptyPaddedGetter>
     {
         static new ILoquiRegistration StaticRegistration => VolumesUnknownEnderEmptyPadded_Registration.Instance;
-        UInt32 Unknown1 { get; }
+        UInt32 Unused { get; }
 
     }
 
@@ -550,7 +550,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum VolumesUnknownEnderEmptyPadded_FieldIndex
     {
-        Unknown1 = 0,
+        Unused = 0,
     }
     #endregion
 
@@ -629,7 +629,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IVolumesUnknownEnderEmptyPadded item)
         {
             ClearPartial();
-            item.Unknown1 = default(UInt32);
+            item.Unused = default(UInt32);
             base.Clear(item);
         }
         
@@ -696,7 +696,7 @@ namespace Mutagen.Bethesda.Starfield
             VolumesUnknownEnderEmptyPadded.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
+            ret.Unused = item.Unused == rhs.Unused;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -746,9 +746,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.Unused, "Unused");
             }
         }
         
@@ -769,9 +769,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAVolumesUnknownEnderGetter)lhs, (IAVolumesUnknownEnderGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderEmptyPadded_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderEmptyPadded_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown1 != rhs.Unknown1) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             return true;
         }
@@ -790,7 +790,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IVolumesUnknownEnderEmptyPaddedGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown1);
+            hash.Add(item.Unused);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -835,9 +835,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderEmptyPadded_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderEmptyPadded_FieldIndex.Unused) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.Unused = rhs.Unused;
             }
             DeepCopyInCustom(
                 item: item,
@@ -959,7 +959,7 @@ namespace Mutagen.Bethesda.Starfield
             IVolumesUnknownEnderEmptyPaddedGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Unknown1);
+            writer.Write(item.Unused);
         }
 
         public void Write(
@@ -1004,8 +1004,8 @@ namespace Mutagen.Bethesda.Starfield
             IVolumesUnknownEnderEmptyPadded item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1053,7 +1053,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        public UInt32 Unused => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

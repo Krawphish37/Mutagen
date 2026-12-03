@@ -136,8 +136,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
+        #region ServiceFlags
+        public UInt32 ServiceFlags { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -169,7 +169,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = initialValue;
                 this.InventoryImage = initialValue;
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(initialValue, []);
-                this.Unknown = initialValue;
+                this.ServiceFlags = initialValue;
             }
 
             public Mask(
@@ -187,7 +187,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Description,
                 TItem InventoryImage,
                 TItem Properties,
-                TItem Unknown)
+                TItem ServiceFlags)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -204,7 +204,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = Description;
                 this.InventoryImage = InventoryImage;
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(Properties, []);
-                this.Unknown = Unknown;
+                this.ServiceFlags = ServiceFlags;
             }
 
             #pragma warning disable CS8618
@@ -221,7 +221,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Description;
             public TItem InventoryImage;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>? Properties;
-            public TItem Unknown;
+            public TItem ServiceFlags;
             #endregion
 
             #region Equals
@@ -240,7 +240,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.InventoryImage, rhs.InventoryImage)) return false;
                 if (!object.Equals(this.Properties, rhs.Properties)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.ServiceFlags, rhs.ServiceFlags)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -251,7 +251,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Description);
                 hash.Add(this.InventoryImage);
                 hash.Add(this.Properties);
-                hash.Add(this.Unknown);
+                hash.Add(this.ServiceFlags);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -282,7 +282,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.ServiceFlags)) return false;
                 return true;
             }
             #endregion
@@ -311,7 +311,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Unknown)) return true;
+                if (eval(this.ServiceFlags)) return true;
                 return false;
             }
             #endregion
@@ -346,7 +346,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Unknown = eval(this.Unknown);
+                obj.ServiceFlags = eval(this.ServiceFlags);
             }
             #endregion
 
@@ -400,9 +400,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.ServiceFlags ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(ServiceFlags, "ServiceFlags");
                     }
                 }
             }
@@ -420,7 +420,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Description;
             public Exception? InventoryImage;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>? Properties;
-            public Exception? Unknown;
+            public Exception? ServiceFlags;
             #endregion
 
             #region IErrorMask
@@ -439,8 +439,8 @@ namespace Mutagen.Bethesda.Starfield
                         return InventoryImage;
                     case Class_FieldIndex.Properties:
                         return Properties;
-                    case Class_FieldIndex.Unknown:
-                        return Unknown;
+                    case Class_FieldIndex.ServiceFlags:
+                        return ServiceFlags;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -466,8 +466,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Class_FieldIndex.Properties:
                         this.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(ex, null);
                         break;
-                    case Class_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case Class_FieldIndex.ServiceFlags:
+                        this.ServiceFlags = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -495,8 +495,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Class_FieldIndex.Properties:
                         this.Properties = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>)obj;
                         break;
-                    case Class_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case Class_FieldIndex.ServiceFlags:
+                        this.ServiceFlags = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -512,7 +512,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Description != null) return true;
                 if (InventoryImage != null) return true;
                 if (Properties != null) return true;
-                if (Unknown != null) return true;
+                if (ServiceFlags != null) return true;
                 return false;
             }
             #endregion
@@ -568,7 +568,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(ServiceFlags, "ServiceFlags");
                 }
             }
             #endregion
@@ -583,7 +583,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.InventoryImage = this.InventoryImage.Combine(rhs.InventoryImage);
                 ret.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Properties?.Overall, rhs.Properties?.Overall), Noggog.ExceptionExt.Combine(this.Properties?.Specific, rhs.Properties?.Specific));
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.ServiceFlags = this.ServiceFlags.Combine(rhs.ServiceFlags);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -611,7 +611,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Description;
             public bool InventoryImage;
             public ObjectProperty.TranslationMask? Properties;
-            public bool Unknown;
+            public bool ServiceFlags;
             #endregion
 
             #region Ctors
@@ -623,7 +623,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = defaultOn;
                 this.Description = defaultOn;
                 this.InventoryImage = defaultOn;
-                this.Unknown = defaultOn;
+                this.ServiceFlags = defaultOn;
             }
 
             #endregion
@@ -636,7 +636,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Description, null));
                 ret.Add((InventoryImage, null));
                 ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
-                ret.Add((Unknown, null));
+                ret.Add((ServiceFlags, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -801,7 +801,7 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString Description { get; set; }
         new String? InventoryImage { get; set; }
         new ExtendedList<ObjectProperty>? Properties { get; set; }
-        new Int32 Unknown { get; set; }
+        new UInt32 ServiceFlags { get; set; }
     }
 
     public partial interface IClassInternal :
@@ -841,7 +841,7 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter Description { get; }
         String? InventoryImage { get; }
         IReadOnlyList<IObjectPropertyGetter>? Properties { get; }
-        Int32 Unknown { get; }
+        UInt32 ServiceFlags { get; }
 
     }
 
@@ -1025,7 +1025,7 @@ namespace Mutagen.Bethesda.Starfield
         Description = 11,
         InventoryImage = 12,
         Properties = 13,
-        Unknown = 14,
+        ServiceFlags = 14,
     }
     #endregion
 
@@ -1127,7 +1127,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Description.Clear();
             item.InventoryImage = default;
             item.Properties = null;
-            item.Unknown = default(Int32);
+            item.ServiceFlags = default(UInt32);
             base.Clear(item);
         }
         
@@ -1226,7 +1226,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Properties,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.ServiceFlags = item.ServiceFlags == rhs.ServiceFlags;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1310,9 +1310,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.ServiceFlags ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.ServiceFlags, "ServiceFlags");
             }
         }
         
@@ -1396,9 +1396,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Properties.SequenceEqualNullable(rhs.Properties, (l, r) => ((ObjectPropertyCommon)((IObjectPropertyGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Class_FieldIndex.Properties)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Class_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Class_FieldIndex.ServiceFlags) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.ServiceFlags != rhs.ServiceFlags) return false;
             }
             return true;
         }
@@ -1448,7 +1448,7 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            hash.Add(item.Unknown);
+            hash.Add(item.ServiceFlags);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1658,9 +1658,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Class_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Class_FieldIndex.ServiceFlags) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.ServiceFlags = rhs.ServiceFlags;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1869,7 +1869,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
-                writer.Write(item.Unknown);
+                writer.Write(item.ServiceFlags);
             }
         }
 
@@ -2002,10 +2002,10 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ServiceFlags");
+                    item.ServiceFlags = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Class_FieldIndex.Unknown;
+                    return (int)Class_FieldIndex.ServiceFlags;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -2099,10 +2099,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         public IReadOnlyList<IObjectPropertyGetter>? Properties { get; private set; }
         private RangeInt32? _DATALocation;
-        #region Unknown
-        private int _UnknownLocation => _DATALocation!.Value.Min;
-        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 4;
-        public Int32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(Int32);
+        #region ServiceFlags
+        private int _ServiceFlagsLocation => _DATALocation!.Value.Min;
+        private bool _ServiceFlags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ServiceFlagsLocation + 1 >= 4;
+        public UInt32 ServiceFlags => _ServiceFlags_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_ServiceFlagsLocation, 4)) : default(UInt32);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2211,7 +2211,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DATA:
                 {
                     _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Class_FieldIndex.Unknown;
+                    return (int)Class_FieldIndex.ServiceFlags;
                 }
                 case RecordTypeInts.XXXX:
                 {

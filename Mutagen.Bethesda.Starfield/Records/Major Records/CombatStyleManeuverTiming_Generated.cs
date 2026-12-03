@@ -75,8 +75,8 @@ namespace Mutagen.Bethesda.Starfield
         public Single Surround { get; set; } = default(Single);
         public static RangeFloat Surround_Range = new RangeFloat(0f, 600f);
         #endregion
-        #region Unknown
-        public Single Unknown { get; set; } = default(Single);
+        #region Orbit
+        public Single Orbit { get; set; } = default(Single);
         #endregion
         #region BreakStalemate
         public Single BreakStalemate { get; set; } = default(Single);
@@ -127,7 +127,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Persue = initialValue;
                 this.Disengage = initialValue;
                 this.Surround = initialValue;
-                this.Unknown = initialValue;
+                this.Orbit = initialValue;
                 this.BreakStalemate = initialValue;
             }
 
@@ -138,7 +138,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Persue,
                 TItem Disengage,
                 TItem Surround,
-                TItem Unknown,
+                TItem Orbit,
                 TItem BreakStalemate)
             {
                 this.Engage = Engage;
@@ -147,7 +147,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Persue = Persue;
                 this.Disengage = Disengage;
                 this.Surround = Surround;
-                this.Unknown = Unknown;
+                this.Orbit = Orbit;
                 this.BreakStalemate = BreakStalemate;
             }
 
@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Persue;
             public TItem Disengage;
             public TItem Surround;
-            public TItem Unknown;
+            public TItem Orbit;
             public TItem BreakStalemate;
             #endregion
 
@@ -186,7 +186,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Persue, rhs.Persue)) return false;
                 if (!object.Equals(this.Disengage, rhs.Disengage)) return false;
                 if (!object.Equals(this.Surround, rhs.Surround)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Orbit, rhs.Orbit)) return false;
                 if (!object.Equals(this.BreakStalemate, rhs.BreakStalemate)) return false;
                 return true;
             }
@@ -199,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Persue);
                 hash.Add(this.Disengage);
                 hash.Add(this.Surround);
-                hash.Add(this.Unknown);
+                hash.Add(this.Orbit);
                 hash.Add(this.BreakStalemate);
                 return hash.ToHashCode();
             }
@@ -215,7 +215,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Persue)) return false;
                 if (!eval(this.Disengage)) return false;
                 if (!eval(this.Surround)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Orbit)) return false;
                 if (!eval(this.BreakStalemate)) return false;
                 return true;
             }
@@ -230,7 +230,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Persue)) return true;
                 if (eval(this.Disengage)) return true;
                 if (eval(this.Surround)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Orbit)) return true;
                 if (eval(this.BreakStalemate)) return true;
                 return false;
             }
@@ -252,7 +252,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Persue = eval(this.Persue);
                 obj.Disengage = eval(this.Disengage);
                 obj.Surround = eval(this.Surround);
-                obj.Unknown = eval(this.Unknown);
+                obj.Orbit = eval(this.Orbit);
                 obj.BreakStalemate = eval(this.BreakStalemate);
             }
             #endregion
@@ -296,9 +296,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Surround, "Surround");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Orbit ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Orbit, "Orbit");
                     }
                     if (printMask?.BreakStalemate ?? true)
                     {
@@ -334,7 +334,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Persue;
             public Exception? Disengage;
             public Exception? Surround;
-            public Exception? Unknown;
+            public Exception? Orbit;
             public Exception? BreakStalemate;
             #endregion
 
@@ -356,8 +356,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Disengage;
                     case CombatStyleManeuverTiming_FieldIndex.Surround:
                         return Surround;
-                    case CombatStyleManeuverTiming_FieldIndex.Unknown:
-                        return Unknown;
+                    case CombatStyleManeuverTiming_FieldIndex.Orbit:
+                        return Orbit;
                     case CombatStyleManeuverTiming_FieldIndex.BreakStalemate:
                         return BreakStalemate;
                     default:
@@ -388,8 +388,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyleManeuverTiming_FieldIndex.Surround:
                         this.Surround = ex;
                         break;
-                    case CombatStyleManeuverTiming_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case CombatStyleManeuverTiming_FieldIndex.Orbit:
+                        this.Orbit = ex;
                         break;
                     case CombatStyleManeuverTiming_FieldIndex.BreakStalemate:
                         this.BreakStalemate = ex;
@@ -422,8 +422,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CombatStyleManeuverTiming_FieldIndex.Surround:
                         this.Surround = (Exception?)obj;
                         break;
-                    case CombatStyleManeuverTiming_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case CombatStyleManeuverTiming_FieldIndex.Orbit:
+                        this.Orbit = (Exception?)obj;
                         break;
                     case CombatStyleManeuverTiming_FieldIndex.BreakStalemate:
                         this.BreakStalemate = (Exception?)obj;
@@ -442,7 +442,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Persue != null) return true;
                 if (Disengage != null) return true;
                 if (Surround != null) return true;
-                if (Unknown != null) return true;
+                if (Orbit != null) return true;
                 if (BreakStalemate != null) return true;
                 return false;
             }
@@ -488,7 +488,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Surround, "Surround");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Orbit, "Orbit");
                 }
                 {
                     sb.AppendItem(BreakStalemate, "BreakStalemate");
@@ -507,7 +507,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Persue = this.Persue.Combine(rhs.Persue);
                 ret.Disengage = this.Disengage.Combine(rhs.Disengage);
                 ret.Surround = this.Surround.Combine(rhs.Surround);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Orbit = this.Orbit.Combine(rhs.Orbit);
                 ret.BreakStalemate = this.BreakStalemate.Combine(rhs.BreakStalemate);
                 return ret;
             }
@@ -538,7 +538,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Persue;
             public bool Disengage;
             public bool Surround;
-            public bool Unknown;
+            public bool Orbit;
             public bool BreakStalemate;
             #endregion
 
@@ -555,7 +555,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Persue = defaultOn;
                 this.Disengage = defaultOn;
                 this.Surround = defaultOn;
-                this.Unknown = defaultOn;
+                this.Orbit = defaultOn;
                 this.BreakStalemate = defaultOn;
             }
 
@@ -578,7 +578,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Persue, null));
                 ret.Add((Disengage, null));
                 ret.Add((Surround, null));
-                ret.Add((Unknown, null));
+                ret.Add((Orbit, null));
                 ret.Add((BreakStalemate, null));
             }
 
@@ -658,7 +658,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single Persue { get; set; }
         new Single Disengage { get; set; }
         new Single Surround { get; set; }
-        new Single Unknown { get; set; }
+        new Single Orbit { get; set; }
         new Single BreakStalemate { get; set; }
     }
 
@@ -680,7 +680,7 @@ namespace Mutagen.Bethesda.Starfield
         Single Persue { get; }
         Single Disengage { get; }
         Single Surround { get; }
-        Single Unknown { get; }
+        Single Orbit { get; }
         Single BreakStalemate { get; }
 
     }
@@ -857,7 +857,7 @@ namespace Mutagen.Bethesda.Starfield
         Persue = 3,
         Disengage = 4,
         Surround = 5,
-        Unknown = 6,
+        Orbit = 6,
         BreakStalemate = 7,
     }
     #endregion
@@ -943,7 +943,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Persue = default(Single);
             item.Disengage = default(Single);
             item.Surround = default(Single);
-            item.Unknown = default(Single);
+            item.Orbit = default(Single);
             item.BreakStalemate = default(Single);
         }
         
@@ -1000,7 +1000,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Persue = item.Persue.EqualsWithin(rhs.Persue);
             ret.Disengage = item.Disengage.EqualsWithin(rhs.Disengage);
             ret.Surround = item.Surround.EqualsWithin(rhs.Surround);
-            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
+            ret.Orbit = item.Orbit.EqualsWithin(rhs.Orbit);
             ret.BreakStalemate = item.BreakStalemate.EqualsWithin(rhs.BreakStalemate);
         }
         
@@ -1070,9 +1070,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Surround, "Surround");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Orbit ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Orbit, "Orbit");
             }
             if (printMask?.BreakStalemate ?? true)
             {
@@ -1111,9 +1111,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Surround.EqualsWithin(rhs.Surround)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CombatStyleManeuverTiming_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CombatStyleManeuverTiming_FieldIndex.Orbit) ?? true))
             {
-                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
+                if (!lhs.Orbit.EqualsWithin(rhs.Orbit)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CombatStyleManeuverTiming_FieldIndex.BreakStalemate) ?? true))
             {
@@ -1131,7 +1131,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Persue);
             hash.Add(item.Disengage);
             hash.Add(item.Surround);
-            hash.Add(item.Unknown);
+            hash.Add(item.Orbit);
             hash.Add(item.BreakStalemate);
             return hash.ToHashCode();
         }
@@ -1189,9 +1189,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Surround = rhs.Surround;
             }
-            if ((copyMask?.GetShouldTranslate((int)CombatStyleManeuverTiming_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CombatStyleManeuverTiming_FieldIndex.Orbit) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Orbit = rhs.Orbit;
             }
             if ((copyMask?.GetShouldTranslate((int)CombatStyleManeuverTiming_FieldIndex.BreakStalemate) ?? true))
             {
@@ -1325,7 +1325,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Surround);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown);
+                item: item.Orbit);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.BreakStalemate);
@@ -1380,8 +1380,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Surround");
             item.Surround = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Orbit");
+            item.Orbit = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BreakStalemate");
             item.BreakStalemate = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1457,7 +1457,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single Persue => _structData.Slice(0xC, 0x4).Float();
         public Single Disengage => _structData.Slice(0x10, 0x4).Float();
         public Single Surround => _structData.Slice(0x14, 0x4).Float();
-        public Single Unknown => _structData.Slice(0x18, 0x4).Float();
+        public Single Orbit => _structData.Slice(0x18, 0x4).Float();
         public Single BreakStalemate => _structData.Slice(0x1C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,

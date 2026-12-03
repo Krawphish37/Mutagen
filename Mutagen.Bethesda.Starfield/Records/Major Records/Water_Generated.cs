@@ -316,30 +316,30 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         P3Float? IWaterGetter.AngularVelocity => this.AngularVelocity;
         #endregion
-        #region NAM2
-        public String? NAM2 { get; set; }
+        #region UnusedNAM2
+        public String? UnusedNAM2 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IWaterGetter.NAM2 => this.NAM2;
+        String? IWaterGetter.UnusedNAM2 => this.UnusedNAM2;
         #endregion
-        #region NAM3
-        public String? NAM3 { get; set; }
+        #region UnusedNAM3
+        public String? UnusedNAM3 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IWaterGetter.NAM3 => this.NAM3;
+        String? IWaterGetter.UnusedNAM3 => this.UnusedNAM3;
         #endregion
-        #region NAM4
-        public String? NAM4 { get; set; }
+        #region UnusedNAM4
+        public String? UnusedNAM4 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IWaterGetter.NAM4 => this.NAM4;
+        String? IWaterGetter.UnusedNAM4 => this.UnusedNAM4;
         #endregion
-        #region NAM5
-        public Byte? NAM5 { get; set; }
+        #region UnusedNAM5
+        public Byte? UnusedNAM5 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IWaterGetter.NAM5 => this.NAM5;
+        Byte? IWaterGetter.UnusedNAM5 => this.UnusedNAM5;
         #endregion
-        #region NAM6
-        public Byte? NAM6 { get; set; }
+        #region UnusedNAM6
+        public Byte? UnusedNAM6 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IWaterGetter.NAM6 => this.NAM6;
+        Byte? IWaterGetter.UnusedNAM6 => this.UnusedNAM6;
         #endregion
         #region RiverAbsorptionCurve
         private readonly IFormLinkNullable<ICurve3DGetter> _RiverAbsorptionCurve = new FormLinkNullable<ICurve3DGetter>();
@@ -487,11 +487,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.RelatedWaterUnderwater = initialValue;
                 this.LinearVelocity = initialValue;
                 this.AngularVelocity = initialValue;
-                this.NAM2 = initialValue;
-                this.NAM3 = initialValue;
-                this.NAM4 = initialValue;
-                this.NAM5 = initialValue;
-                this.NAM6 = initialValue;
+                this.UnusedNAM2 = initialValue;
+                this.UnusedNAM3 = initialValue;
+                this.UnusedNAM4 = initialValue;
+                this.UnusedNAM5 = initialValue;
+                this.UnusedNAM6 = initialValue;
                 this.RiverAbsorptionCurve = initialValue;
                 this.OceanAbsorptionCurve = initialValue;
                 this.RiverScatteringCurve = initialValue;
@@ -562,11 +562,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem RelatedWaterUnderwater,
                 TItem LinearVelocity,
                 TItem AngularVelocity,
-                TItem NAM2,
-                TItem NAM3,
-                TItem NAM4,
-                TItem NAM5,
-                TItem NAM6,
+                TItem UnusedNAM2,
+                TItem UnusedNAM3,
+                TItem UnusedNAM4,
+                TItem UnusedNAM5,
+                TItem UnusedNAM6,
                 TItem RiverAbsorptionCurve,
                 TItem OceanAbsorptionCurve,
                 TItem RiverScatteringCurve,
@@ -636,11 +636,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.RelatedWaterUnderwater = RelatedWaterUnderwater;
                 this.LinearVelocity = LinearVelocity;
                 this.AngularVelocity = AngularVelocity;
-                this.NAM2 = NAM2;
-                this.NAM3 = NAM3;
-                this.NAM4 = NAM4;
-                this.NAM5 = NAM5;
-                this.NAM6 = NAM6;
+                this.UnusedNAM2 = UnusedNAM2;
+                this.UnusedNAM3 = UnusedNAM3;
+                this.UnusedNAM4 = UnusedNAM4;
+                this.UnusedNAM5 = UnusedNAM5;
+                this.UnusedNAM6 = UnusedNAM6;
                 this.RiverAbsorptionCurve = RiverAbsorptionCurve;
                 this.OceanAbsorptionCurve = OceanAbsorptionCurve;
                 this.RiverScatteringCurve = RiverScatteringCurve;
@@ -710,11 +710,11 @@ namespace Mutagen.Bethesda.Starfield
             public TItem RelatedWaterUnderwater;
             public TItem LinearVelocity;
             public TItem AngularVelocity;
-            public TItem NAM2;
-            public TItem NAM3;
-            public TItem NAM4;
-            public TItem NAM5;
-            public TItem NAM6;
+            public TItem UnusedNAM2;
+            public TItem UnusedNAM3;
+            public TItem UnusedNAM4;
+            public TItem UnusedNAM5;
+            public TItem UnusedNAM6;
             public TItem RiverAbsorptionCurve;
             public TItem OceanAbsorptionCurve;
             public TItem RiverScatteringCurve;
@@ -786,11 +786,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.RelatedWaterUnderwater, rhs.RelatedWaterUnderwater)) return false;
                 if (!object.Equals(this.LinearVelocity, rhs.LinearVelocity)) return false;
                 if (!object.Equals(this.AngularVelocity, rhs.AngularVelocity)) return false;
-                if (!object.Equals(this.NAM2, rhs.NAM2)) return false;
-                if (!object.Equals(this.NAM3, rhs.NAM3)) return false;
-                if (!object.Equals(this.NAM4, rhs.NAM4)) return false;
-                if (!object.Equals(this.NAM5, rhs.NAM5)) return false;
-                if (!object.Equals(this.NAM6, rhs.NAM6)) return false;
+                if (!object.Equals(this.UnusedNAM2, rhs.UnusedNAM2)) return false;
+                if (!object.Equals(this.UnusedNAM3, rhs.UnusedNAM3)) return false;
+                if (!object.Equals(this.UnusedNAM4, rhs.UnusedNAM4)) return false;
+                if (!object.Equals(this.UnusedNAM5, rhs.UnusedNAM5)) return false;
+                if (!object.Equals(this.UnusedNAM6, rhs.UnusedNAM6)) return false;
                 if (!object.Equals(this.RiverAbsorptionCurve, rhs.RiverAbsorptionCurve)) return false;
                 if (!object.Equals(this.OceanAbsorptionCurve, rhs.OceanAbsorptionCurve)) return false;
                 if (!object.Equals(this.RiverScatteringCurve, rhs.RiverScatteringCurve)) return false;
@@ -854,11 +854,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.RelatedWaterUnderwater);
                 hash.Add(this.LinearVelocity);
                 hash.Add(this.AngularVelocity);
-                hash.Add(this.NAM2);
-                hash.Add(this.NAM3);
-                hash.Add(this.NAM4);
-                hash.Add(this.NAM5);
-                hash.Add(this.NAM6);
+                hash.Add(this.UnusedNAM2);
+                hash.Add(this.UnusedNAM3);
+                hash.Add(this.UnusedNAM4);
+                hash.Add(this.UnusedNAM5);
+                hash.Add(this.UnusedNAM6);
                 hash.Add(this.RiverAbsorptionCurve);
                 hash.Add(this.OceanAbsorptionCurve);
                 hash.Add(this.RiverScatteringCurve);
@@ -935,11 +935,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.RelatedWaterUnderwater)) return false;
                 if (!eval(this.LinearVelocity)) return false;
                 if (!eval(this.AngularVelocity)) return false;
-                if (!eval(this.NAM2)) return false;
-                if (!eval(this.NAM3)) return false;
-                if (!eval(this.NAM4)) return false;
-                if (!eval(this.NAM5)) return false;
-                if (!eval(this.NAM6)) return false;
+                if (!eval(this.UnusedNAM2)) return false;
+                if (!eval(this.UnusedNAM3)) return false;
+                if (!eval(this.UnusedNAM4)) return false;
+                if (!eval(this.UnusedNAM5)) return false;
+                if (!eval(this.UnusedNAM6)) return false;
                 if (!eval(this.RiverAbsorptionCurve)) return false;
                 if (!eval(this.OceanAbsorptionCurve)) return false;
                 if (!eval(this.RiverScatteringCurve)) return false;
@@ -1014,11 +1014,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.RelatedWaterUnderwater)) return true;
                 if (eval(this.LinearVelocity)) return true;
                 if (eval(this.AngularVelocity)) return true;
-                if (eval(this.NAM2)) return true;
-                if (eval(this.NAM3)) return true;
-                if (eval(this.NAM4)) return true;
-                if (eval(this.NAM5)) return true;
-                if (eval(this.NAM6)) return true;
+                if (eval(this.UnusedNAM2)) return true;
+                if (eval(this.UnusedNAM3)) return true;
+                if (eval(this.UnusedNAM4)) return true;
+                if (eval(this.UnusedNAM5)) return true;
+                if (eval(this.UnusedNAM6)) return true;
                 if (eval(this.RiverAbsorptionCurve)) return true;
                 if (eval(this.OceanAbsorptionCurve)) return true;
                 if (eval(this.RiverScatteringCurve)) return true;
@@ -1092,11 +1092,11 @@ namespace Mutagen.Bethesda.Starfield
                 obj.RelatedWaterUnderwater = eval(this.RelatedWaterUnderwater);
                 obj.LinearVelocity = eval(this.LinearVelocity);
                 obj.AngularVelocity = eval(this.AngularVelocity);
-                obj.NAM2 = eval(this.NAM2);
-                obj.NAM3 = eval(this.NAM3);
-                obj.NAM4 = eval(this.NAM4);
-                obj.NAM5 = eval(this.NAM5);
-                obj.NAM6 = eval(this.NAM6);
+                obj.UnusedNAM2 = eval(this.UnusedNAM2);
+                obj.UnusedNAM3 = eval(this.UnusedNAM3);
+                obj.UnusedNAM4 = eval(this.UnusedNAM4);
+                obj.UnusedNAM5 = eval(this.UnusedNAM5);
+                obj.UnusedNAM6 = eval(this.UnusedNAM6);
                 obj.RiverAbsorptionCurve = eval(this.RiverAbsorptionCurve);
                 obj.OceanAbsorptionCurve = eval(this.OceanAbsorptionCurve);
                 obj.RiverScatteringCurve = eval(this.RiverScatteringCurve);
@@ -1326,25 +1326,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(AngularVelocity, "AngularVelocity");
                     }
-                    if (printMask?.NAM2 ?? true)
+                    if (printMask?.UnusedNAM2 ?? true)
                     {
-                        sb.AppendItem(NAM2, "NAM2");
+                        sb.AppendItem(UnusedNAM2, "UnusedNAM2");
                     }
-                    if (printMask?.NAM3 ?? true)
+                    if (printMask?.UnusedNAM3 ?? true)
                     {
-                        sb.AppendItem(NAM3, "NAM3");
+                        sb.AppendItem(UnusedNAM3, "UnusedNAM3");
                     }
-                    if (printMask?.NAM4 ?? true)
+                    if (printMask?.UnusedNAM4 ?? true)
                     {
-                        sb.AppendItem(NAM4, "NAM4");
+                        sb.AppendItem(UnusedNAM4, "UnusedNAM4");
                     }
-                    if (printMask?.NAM5 ?? true)
+                    if (printMask?.UnusedNAM5 ?? true)
                     {
-                        sb.AppendItem(NAM5, "NAM5");
+                        sb.AppendItem(UnusedNAM5, "UnusedNAM5");
                     }
-                    if (printMask?.NAM6 ?? true)
+                    if (printMask?.UnusedNAM6 ?? true)
                     {
-                        sb.AppendItem(NAM6, "NAM6");
+                        sb.AppendItem(UnusedNAM6, "UnusedNAM6");
                     }
                     if (printMask?.RiverAbsorptionCurve ?? true)
                     {
@@ -1436,11 +1436,11 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? RelatedWaterUnderwater;
             public Exception? LinearVelocity;
             public Exception? AngularVelocity;
-            public Exception? NAM2;
-            public Exception? NAM3;
-            public Exception? NAM4;
-            public Exception? NAM5;
-            public Exception? NAM6;
+            public Exception? UnusedNAM2;
+            public Exception? UnusedNAM3;
+            public Exception? UnusedNAM4;
+            public Exception? UnusedNAM5;
+            public Exception? UnusedNAM6;
             public Exception? RiverAbsorptionCurve;
             public Exception? OceanAbsorptionCurve;
             public Exception? RiverScatteringCurve;
@@ -1558,16 +1558,16 @@ namespace Mutagen.Bethesda.Starfield
                         return LinearVelocity;
                     case Water_FieldIndex.AngularVelocity:
                         return AngularVelocity;
-                    case Water_FieldIndex.NAM2:
-                        return NAM2;
-                    case Water_FieldIndex.NAM3:
-                        return NAM3;
-                    case Water_FieldIndex.NAM4:
-                        return NAM4;
-                    case Water_FieldIndex.NAM5:
-                        return NAM5;
-                    case Water_FieldIndex.NAM6:
-                        return NAM6;
+                    case Water_FieldIndex.UnusedNAM2:
+                        return UnusedNAM2;
+                    case Water_FieldIndex.UnusedNAM3:
+                        return UnusedNAM3;
+                    case Water_FieldIndex.UnusedNAM4:
+                        return UnusedNAM4;
+                    case Water_FieldIndex.UnusedNAM5:
+                        return UnusedNAM5;
+                    case Water_FieldIndex.UnusedNAM6:
+                        return UnusedNAM6;
                     case Water_FieldIndex.RiverAbsorptionCurve:
                         return RiverAbsorptionCurve;
                     case Water_FieldIndex.OceanAbsorptionCurve:
@@ -1745,20 +1745,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.AngularVelocity:
                         this.AngularVelocity = ex;
                         break;
-                    case Water_FieldIndex.NAM2:
-                        this.NAM2 = ex;
+                    case Water_FieldIndex.UnusedNAM2:
+                        this.UnusedNAM2 = ex;
                         break;
-                    case Water_FieldIndex.NAM3:
-                        this.NAM3 = ex;
+                    case Water_FieldIndex.UnusedNAM3:
+                        this.UnusedNAM3 = ex;
                         break;
-                    case Water_FieldIndex.NAM4:
-                        this.NAM4 = ex;
+                    case Water_FieldIndex.UnusedNAM4:
+                        this.UnusedNAM4 = ex;
                         break;
-                    case Water_FieldIndex.NAM5:
-                        this.NAM5 = ex;
+                    case Water_FieldIndex.UnusedNAM5:
+                        this.UnusedNAM5 = ex;
                         break;
-                    case Water_FieldIndex.NAM6:
-                        this.NAM6 = ex;
+                    case Water_FieldIndex.UnusedNAM6:
+                        this.UnusedNAM6 = ex;
                         break;
                     case Water_FieldIndex.RiverAbsorptionCurve:
                         this.RiverAbsorptionCurve = ex;
@@ -1945,20 +1945,20 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.AngularVelocity:
                         this.AngularVelocity = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.NAM2:
-                        this.NAM2 = (Exception?)obj;
+                    case Water_FieldIndex.UnusedNAM2:
+                        this.UnusedNAM2 = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.NAM3:
-                        this.NAM3 = (Exception?)obj;
+                    case Water_FieldIndex.UnusedNAM3:
+                        this.UnusedNAM3 = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.NAM4:
-                        this.NAM4 = (Exception?)obj;
+                    case Water_FieldIndex.UnusedNAM4:
+                        this.UnusedNAM4 = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.NAM5:
-                        this.NAM5 = (Exception?)obj;
+                    case Water_FieldIndex.UnusedNAM5:
+                        this.UnusedNAM5 = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.NAM6:
-                        this.NAM6 = (Exception?)obj;
+                    case Water_FieldIndex.UnusedNAM6:
+                        this.UnusedNAM6 = (Exception?)obj;
                         break;
                     case Water_FieldIndex.RiverAbsorptionCurve:
                         this.RiverAbsorptionCurve = (Exception?)obj;
@@ -2041,11 +2041,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (RelatedWaterUnderwater != null) return true;
                 if (LinearVelocity != null) return true;
                 if (AngularVelocity != null) return true;
-                if (NAM2 != null) return true;
-                if (NAM3 != null) return true;
-                if (NAM4 != null) return true;
-                if (NAM5 != null) return true;
-                if (NAM6 != null) return true;
+                if (UnusedNAM2 != null) return true;
+                if (UnusedNAM3 != null) return true;
+                if (UnusedNAM4 != null) return true;
+                if (UnusedNAM5 != null) return true;
+                if (UnusedNAM6 != null) return true;
                 if (RiverAbsorptionCurve != null) return true;
                 if (OceanAbsorptionCurve != null) return true;
                 if (RiverScatteringCurve != null) return true;
@@ -2229,19 +2229,19 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(AngularVelocity, "AngularVelocity");
                 }
                 {
-                    sb.AppendItem(NAM2, "NAM2");
+                    sb.AppendItem(UnusedNAM2, "UnusedNAM2");
                 }
                 {
-                    sb.AppendItem(NAM3, "NAM3");
+                    sb.AppendItem(UnusedNAM3, "UnusedNAM3");
                 }
                 {
-                    sb.AppendItem(NAM4, "NAM4");
+                    sb.AppendItem(UnusedNAM4, "UnusedNAM4");
                 }
                 {
-                    sb.AppendItem(NAM5, "NAM5");
+                    sb.AppendItem(UnusedNAM5, "UnusedNAM5");
                 }
                 {
-                    sb.AppendItem(NAM6, "NAM6");
+                    sb.AppendItem(UnusedNAM6, "UnusedNAM6");
                 }
                 {
                     sb.AppendItem(RiverAbsorptionCurve, "RiverAbsorptionCurve");
@@ -2323,11 +2323,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.RelatedWaterUnderwater = this.RelatedWaterUnderwater.Combine(rhs.RelatedWaterUnderwater);
                 ret.LinearVelocity = this.LinearVelocity.Combine(rhs.LinearVelocity);
                 ret.AngularVelocity = this.AngularVelocity.Combine(rhs.AngularVelocity);
-                ret.NAM2 = this.NAM2.Combine(rhs.NAM2);
-                ret.NAM3 = this.NAM3.Combine(rhs.NAM3);
-                ret.NAM4 = this.NAM4.Combine(rhs.NAM4);
-                ret.NAM5 = this.NAM5.Combine(rhs.NAM5);
-                ret.NAM6 = this.NAM6.Combine(rhs.NAM6);
+                ret.UnusedNAM2 = this.UnusedNAM2.Combine(rhs.UnusedNAM2);
+                ret.UnusedNAM3 = this.UnusedNAM3.Combine(rhs.UnusedNAM3);
+                ret.UnusedNAM4 = this.UnusedNAM4.Combine(rhs.UnusedNAM4);
+                ret.UnusedNAM5 = this.UnusedNAM5.Combine(rhs.UnusedNAM5);
+                ret.UnusedNAM6 = this.UnusedNAM6.Combine(rhs.UnusedNAM6);
                 ret.RiverAbsorptionCurve = this.RiverAbsorptionCurve.Combine(rhs.RiverAbsorptionCurve);
                 ret.OceanAbsorptionCurve = this.OceanAbsorptionCurve.Combine(rhs.OceanAbsorptionCurve);
                 ret.RiverScatteringCurve = this.RiverScatteringCurve.Combine(rhs.RiverScatteringCurve);
@@ -2408,11 +2408,11 @@ namespace Mutagen.Bethesda.Starfield
             public bool RelatedWaterUnderwater;
             public bool LinearVelocity;
             public bool AngularVelocity;
-            public bool NAM2;
-            public bool NAM3;
-            public bool NAM4;
-            public bool NAM5;
-            public bool NAM6;
+            public bool UnusedNAM2;
+            public bool UnusedNAM3;
+            public bool UnusedNAM4;
+            public bool UnusedNAM5;
+            public bool UnusedNAM6;
             public bool RiverAbsorptionCurve;
             public bool OceanAbsorptionCurve;
             public bool RiverScatteringCurve;
@@ -2477,11 +2477,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.RelatedWaterUnderwater = defaultOn;
                 this.LinearVelocity = defaultOn;
                 this.AngularVelocity = defaultOn;
-                this.NAM2 = defaultOn;
-                this.NAM3 = defaultOn;
-                this.NAM4 = defaultOn;
-                this.NAM5 = defaultOn;
-                this.NAM6 = defaultOn;
+                this.UnusedNAM2 = defaultOn;
+                this.UnusedNAM3 = defaultOn;
+                this.UnusedNAM4 = defaultOn;
+                this.UnusedNAM5 = defaultOn;
+                this.UnusedNAM6 = defaultOn;
                 this.RiverAbsorptionCurve = defaultOn;
                 this.OceanAbsorptionCurve = defaultOn;
                 this.RiverScatteringCurve = defaultOn;
@@ -2547,11 +2547,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((RelatedWaterUnderwater, null));
                 ret.Add((LinearVelocity, null));
                 ret.Add((AngularVelocity, null));
-                ret.Add((NAM2, null));
-                ret.Add((NAM3, null));
-                ret.Add((NAM4, null));
-                ret.Add((NAM5, null));
-                ret.Add((NAM6, null));
+                ret.Add((UnusedNAM2, null));
+                ret.Add((UnusedNAM3, null));
+                ret.Add((UnusedNAM4, null));
+                ret.Add((UnusedNAM5, null));
+                ret.Add((UnusedNAM6, null));
                 ret.Add((RiverAbsorptionCurve, null));
                 ret.Add((OceanAbsorptionCurve, null));
                 ret.Add((RiverScatteringCurve, null));
@@ -2772,11 +2772,11 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IWaterGetter> RelatedWaterUnderwater { get; set; }
         new P3Float? LinearVelocity { get; set; }
         new P3Float? AngularVelocity { get; set; }
-        new String? NAM2 { get; set; }
-        new String? NAM3 { get; set; }
-        new String? NAM4 { get; set; }
-        new Byte? NAM5 { get; set; }
-        new Byte? NAM6 { get; set; }
+        new String? UnusedNAM2 { get; set; }
+        new String? UnusedNAM3 { get; set; }
+        new String? UnusedNAM4 { get; set; }
+        new Byte? UnusedNAM5 { get; set; }
+        new Byte? UnusedNAM6 { get; set; }
         new IFormLinkNullable<ICurve3DGetter> RiverAbsorptionCurve { get; set; }
         new IFormLinkNullable<ICurve3DGetter> OceanAbsorptionCurve { get; set; }
         new IFormLinkNullable<ICurve3DGetter> RiverScatteringCurve { get; set; }
@@ -2872,11 +2872,11 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IWaterGetter> RelatedWaterUnderwater { get; }
         P3Float? LinearVelocity { get; }
         P3Float? AngularVelocity { get; }
-        String? NAM2 { get; }
-        String? NAM3 { get; }
-        String? NAM4 { get; }
-        Byte? NAM5 { get; }
-        Byte? NAM6 { get; }
+        String? UnusedNAM2 { get; }
+        String? UnusedNAM3 { get; }
+        String? UnusedNAM4 { get; }
+        Byte? UnusedNAM5 { get; }
+        Byte? UnusedNAM6 { get; }
         IFormLinkNullableGetter<ICurve3DGetter> RiverAbsorptionCurve { get; }
         IFormLinkNullableGetter<ICurve3DGetter> OceanAbsorptionCurve { get; }
         IFormLinkNullableGetter<ICurve3DGetter> RiverScatteringCurve { get; }
@@ -3113,11 +3113,11 @@ namespace Mutagen.Bethesda.Starfield
         RelatedWaterUnderwater = 57,
         LinearVelocity = 58,
         AngularVelocity = 59,
-        NAM2 = 60,
-        NAM3 = 61,
-        NAM4 = 62,
-        NAM5 = 63,
-        NAM6 = 64,
+        UnusedNAM2 = 60,
+        UnusedNAM3 = 61,
+        UnusedNAM4 = 62,
+        UnusedNAM5 = 63,
+        UnusedNAM6 = 64,
         RiverAbsorptionCurve = 65,
         OceanAbsorptionCurve = 66,
         RiverScatteringCurve = 67,
@@ -3290,11 +3290,11 @@ namespace Mutagen.Bethesda.Starfield
             item.RelatedWaterUnderwater.Clear();
             item.LinearVelocity = default;
             item.AngularVelocity = default;
-            item.NAM2 = default;
-            item.NAM3 = default;
-            item.NAM4 = default;
-            item.NAM5 = default;
-            item.NAM6 = default;
+            item.UnusedNAM2 = default;
+            item.UnusedNAM3 = default;
+            item.UnusedNAM4 = default;
+            item.UnusedNAM5 = default;
+            item.UnusedNAM6 = default;
             item.RiverAbsorptionCurve.Clear();
             item.OceanAbsorptionCurve.Clear();
             item.RiverScatteringCurve.Clear();
@@ -3459,11 +3459,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.RelatedWaterUnderwater = item.RelatedWaterUnderwater.Equals(rhs.RelatedWaterUnderwater);
             ret.LinearVelocity = item.LinearVelocity.Equals(rhs.LinearVelocity);
             ret.AngularVelocity = item.AngularVelocity.Equals(rhs.AngularVelocity);
-            ret.NAM2 = string.Equals(item.NAM2, rhs.NAM2);
-            ret.NAM3 = string.Equals(item.NAM3, rhs.NAM3);
-            ret.NAM4 = string.Equals(item.NAM4, rhs.NAM4);
-            ret.NAM5 = item.NAM5 == rhs.NAM5;
-            ret.NAM6 = item.NAM6 == rhs.NAM6;
+            ret.UnusedNAM2 = string.Equals(item.UnusedNAM2, rhs.UnusedNAM2);
+            ret.UnusedNAM3 = string.Equals(item.UnusedNAM3, rhs.UnusedNAM3);
+            ret.UnusedNAM4 = string.Equals(item.UnusedNAM4, rhs.UnusedNAM4);
+            ret.UnusedNAM5 = item.UnusedNAM5 == rhs.UnusedNAM5;
+            ret.UnusedNAM6 = item.UnusedNAM6 == rhs.UnusedNAM6;
             ret.RiverAbsorptionCurve = item.RiverAbsorptionCurve.Equals(rhs.RiverAbsorptionCurve);
             ret.OceanAbsorptionCurve = item.OceanAbsorptionCurve.Equals(rhs.OceanAbsorptionCurve);
             ret.RiverScatteringCurve = item.RiverScatteringCurve.Equals(rhs.RiverScatteringCurve);
@@ -3730,30 +3730,30 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(AngularVelocityItem, "AngularVelocity");
             }
-            if ((printMask?.NAM2 ?? true)
-                && item.NAM2 is {} NAM2Item)
+            if ((printMask?.UnusedNAM2 ?? true)
+                && item.UnusedNAM2 is {} UnusedNAM2Item)
             {
-                sb.AppendItem(NAM2Item, "NAM2");
+                sb.AppendItem(UnusedNAM2Item, "UnusedNAM2");
             }
-            if ((printMask?.NAM3 ?? true)
-                && item.NAM3 is {} NAM3Item)
+            if ((printMask?.UnusedNAM3 ?? true)
+                && item.UnusedNAM3 is {} UnusedNAM3Item)
             {
-                sb.AppendItem(NAM3Item, "NAM3");
+                sb.AppendItem(UnusedNAM3Item, "UnusedNAM3");
             }
-            if ((printMask?.NAM4 ?? true)
-                && item.NAM4 is {} NAM4Item)
+            if ((printMask?.UnusedNAM4 ?? true)
+                && item.UnusedNAM4 is {} UnusedNAM4Item)
             {
-                sb.AppendItem(NAM4Item, "NAM4");
+                sb.AppendItem(UnusedNAM4Item, "UnusedNAM4");
             }
-            if ((printMask?.NAM5 ?? true)
-                && item.NAM5 is {} NAM5Item)
+            if ((printMask?.UnusedNAM5 ?? true)
+                && item.UnusedNAM5 is {} UnusedNAM5Item)
             {
-                sb.AppendItem(NAM5Item, "NAM5");
+                sb.AppendItem(UnusedNAM5Item, "UnusedNAM5");
             }
-            if ((printMask?.NAM6 ?? true)
-                && item.NAM6 is {} NAM6Item)
+            if ((printMask?.UnusedNAM6 ?? true)
+                && item.UnusedNAM6 is {} UnusedNAM6Item)
             {
-                sb.AppendItem(NAM6Item, "NAM6");
+                sb.AppendItem(UnusedNAM6Item, "UnusedNAM6");
             }
             if (printMask?.RiverAbsorptionCurve ?? true)
             {
@@ -4053,25 +4053,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AngularVelocity.Equals(rhs.AngularVelocity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM2) ?? true))
             {
-                if (!string.Equals(lhs.NAM2, rhs.NAM2)) return false;
+                if (!string.Equals(lhs.UnusedNAM2, rhs.UnusedNAM2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM3) ?? true))
             {
-                if (!string.Equals(lhs.NAM3, rhs.NAM3)) return false;
+                if (!string.Equals(lhs.UnusedNAM3, rhs.UnusedNAM3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM4) ?? true))
             {
-                if (!string.Equals(lhs.NAM4, rhs.NAM4)) return false;
+                if (!string.Equals(lhs.UnusedNAM4, rhs.UnusedNAM4)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM5) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM5) ?? true))
             {
-                if (lhs.NAM5 != rhs.NAM5) return false;
+                if (lhs.UnusedNAM5 != rhs.UnusedNAM5) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.NAM6) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM6) ?? true))
             {
-                if (lhs.NAM6 != rhs.NAM6) return false;
+                if (lhs.UnusedNAM6 != rhs.UnusedNAM6) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.RiverAbsorptionCurve) ?? true))
             {
@@ -4198,25 +4198,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(AngularVelocityitem);
             }
-            if (item.NAM2 is {} NAM2item)
+            if (item.UnusedNAM2 is {} UnusedNAM2item)
             {
-                hash.Add(NAM2item);
+                hash.Add(UnusedNAM2item);
             }
-            if (item.NAM3 is {} NAM3item)
+            if (item.UnusedNAM3 is {} UnusedNAM3item)
             {
-                hash.Add(NAM3item);
+                hash.Add(UnusedNAM3item);
             }
-            if (item.NAM4 is {} NAM4item)
+            if (item.UnusedNAM4 is {} UnusedNAM4item)
             {
-                hash.Add(NAM4item);
+                hash.Add(UnusedNAM4item);
             }
-            if (item.NAM5 is {} NAM5item)
+            if (item.UnusedNAM5 is {} UnusedNAM5item)
             {
-                hash.Add(NAM5item);
+                hash.Add(UnusedNAM5item);
             }
-            if (item.NAM6 is {} NAM6item)
+            if (item.UnusedNAM6 is {} UnusedNAM6item)
             {
-                hash.Add(NAM6item);
+                hash.Add(UnusedNAM6item);
             }
             hash.Add(item.RiverAbsorptionCurve);
             hash.Add(item.OceanAbsorptionCurve);
@@ -4658,25 +4658,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.AngularVelocity = rhs.AngularVelocity;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM2) ?? true))
             {
-                item.NAM2 = rhs.NAM2;
+                item.UnusedNAM2 = rhs.UnusedNAM2;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM3) ?? true))
             {
-                item.NAM3 = rhs.NAM3;
+                item.UnusedNAM3 = rhs.UnusedNAM3;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM4) ?? true))
             {
-                item.NAM4 = rhs.NAM4;
+                item.UnusedNAM4 = rhs.UnusedNAM4;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM5) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM5) ?? true))
             {
-                item.NAM5 = rhs.NAM5;
+                item.UnusedNAM5 = rhs.UnusedNAM5;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NAM6) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNAM6) ?? true))
             {
-                item.NAM6 = rhs.NAM6;
+                item.UnusedNAM6 = rhs.UnusedNAM6;
             }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.RiverAbsorptionCurve) ?? true))
             {
@@ -5058,26 +5058,26 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.NAM2,
+                item: item.UnusedNAM2,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM2),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.NAM3,
+                item: item.UnusedNAM3,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM3),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.NAM4,
+                item: item.UnusedNAM4,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM4),
                 binaryType: StringBinaryType.NullTerminate);
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.NAM5,
+                item: item.UnusedNAM5,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.NAM6,
+                item: item.UnusedNAM6,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM6));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -5441,52 +5441,52 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM2");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM2");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM2 = StringBinaryTranslation.Instance.Parse(
+                    item.UnusedNAM2 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.NAM2;
+                    return (int)Water_FieldIndex.UnusedNAM2;
                 }
                 case RecordTypeInts.NAM3:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM3");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM3");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM3 = StringBinaryTranslation.Instance.Parse(
+                    item.UnusedNAM3 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.NAM3;
+                    return (int)Water_FieldIndex.UnusedNAM3;
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM4");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM4");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM4 = StringBinaryTranslation.Instance.Parse(
+                    item.UnusedNAM4 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.NAM4;
+                    return (int)Water_FieldIndex.UnusedNAM4;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM5");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM5");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM5 = frame.ReadUInt8();
+                    item.UnusedNAM5 = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.NAM5;
+                    return (int)Water_FieldIndex.UnusedNAM5;
                 }
                 case RecordTypeInts.NAM6:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM6");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedNAM6");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM6 = frame.ReadUInt8();
+                    item.UnusedNAM6 = frame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.NAM6;
+                    return (int)Water_FieldIndex.UnusedNAM6;
                 }
                 case RecordTypeInts.ENAM:
                 {
@@ -5862,25 +5862,25 @@ namespace Mutagen.Bethesda.Starfield
         private int? _AngularVelocityLocation;
         public P3Float? AngularVelocity => _AngularVelocityLocation.HasValue ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AngularVelocityLocation.Value, _package.MetaData.Constants)) : default(P3Float?);
         #endregion
-        #region NAM2
-        private int? _NAM2Location;
-        public String? NAM2 => _NAM2Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM2Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region UnusedNAM2
+        private int? _UnusedNAM2Location;
+        public String? UnusedNAM2 => _UnusedNAM2Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM2Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region NAM3
-        private int? _NAM3Location;
-        public String? NAM3 => _NAM3Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM3Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region UnusedNAM3
+        private int? _UnusedNAM3Location;
+        public String? UnusedNAM3 => _UnusedNAM3Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM3Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region NAM4
-        private int? _NAM4Location;
-        public String? NAM4 => _NAM4Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM4Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region UnusedNAM4
+        private int? _UnusedNAM4Location;
+        public String? UnusedNAM4 => _UnusedNAM4Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM4Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region NAM5
-        private int? _NAM5Location;
-        public Byte? NAM5 => _NAM5Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM5Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region UnusedNAM5
+        private int? _UnusedNAM5Location;
+        public Byte? UnusedNAM5 => _UnusedNAM5Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM5Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
-        #region NAM6
-        private int? _NAM6Location;
-        public Byte? NAM6 => _NAM6Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM6Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region UnusedNAM6
+        private int? _UnusedNAM6Location;
+        public Byte? UnusedNAM6 => _UnusedNAM6Location.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM6Location.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
         #region RiverAbsorptionCurve
         private int? _RiverAbsorptionCurveLocation;
@@ -6050,28 +6050,28 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM2:
                 {
-                    _NAM2Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.NAM2;
+                    _UnusedNAM2Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.UnusedNAM2;
                 }
                 case RecordTypeInts.NAM3:
                 {
-                    _NAM3Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.NAM3;
+                    _UnusedNAM3Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.UnusedNAM3;
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    _NAM4Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.NAM4;
+                    _UnusedNAM4Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.UnusedNAM4;
                 }
                 case RecordTypeInts.NAM5:
                 {
-                    _NAM5Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.NAM5;
+                    _UnusedNAM5Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.UnusedNAM5;
                 }
                 case RecordTypeInts.NAM6:
                 {
-                    _NAM6Location = (stream.Position - offset);
-                    return (int)Water_FieldIndex.NAM6;
+                    _UnusedNAM6Location = (stream.Position - offset);
+                    return (int)Water_FieldIndex.UnusedNAM6;
                 }
                 case RecordTypeInts.ENAM:
                 {

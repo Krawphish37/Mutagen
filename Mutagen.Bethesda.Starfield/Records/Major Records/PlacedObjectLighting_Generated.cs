@@ -72,30 +72,30 @@ namespace Mutagen.Bethesda.Starfield
         #region ShadowOffset
         public Single ShadowOffset { get; set; } = default(Single);
         #endregion
-        #region ShadowOffsetUnknown
+        #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _ShadowOffsetUnknown = new byte[4];
-        public MemorySlice<Byte> ShadowOffsetUnknown
+        private MemorySlice<Byte> _Unused = new byte[4];
+        public MemorySlice<Byte> Unused
         {
-            get => _ShadowOffsetUnknown;
-            set => this._ShadowOffsetUnknown = value;
+            get => _Unused;
+            set => this._Unused = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IPlacedObjectLightingGetter.ShadowOffsetUnknown => this.ShadowOffsetUnknown;
+        ReadOnlyMemorySlice<Byte> IPlacedObjectLightingGetter.Unused => this.Unused;
         #endregion
-        #region Unknown2
-        public Byte Unknown2 { get; set; } = default(Byte);
+        #region DisableSpecular
+        public Boolean DisableSpecular { get; set; } = default(Boolean);
         #endregion
-        #region Unknown3
+        #region Unused2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown3 = new byte[3];
-        public MemorySlice<Byte> Unknown3
+        private MemorySlice<Byte> _Unused2 = new byte[3];
+        public MemorySlice<Byte> Unused2
         {
-            get => _Unknown3;
-            set => this._Unknown3 = value;
+            get => _Unused2;
+            set => this._Unused2 = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IPlacedObjectLightingGetter.Unknown3 => this.Unknown3;
+        ReadOnlyMemorySlice<Byte> IPlacedObjectLightingGetter.Unused2 => this.Unused2;
         #endregion
 
         #region To String
@@ -143,9 +143,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearClipCutOn = initialValue;
                 this.InnerFov = initialValue;
                 this.ShadowOffset = initialValue;
-                this.ShadowOffsetUnknown = initialValue;
-                this.Unknown2 = initialValue;
-                this.Unknown3 = initialValue;
+                this.Unused = initialValue;
+                this.DisableSpecular = initialValue;
+                this.Unused2 = initialValue;
             }
 
             public Mask(
@@ -156,9 +156,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NearClipCutOn,
                 TItem InnerFov,
                 TItem ShadowOffset,
-                TItem ShadowOffsetUnknown,
-                TItem Unknown2,
-                TItem Unknown3)
+                TItem Unused,
+                TItem DisableSpecular,
+                TItem Unused2)
             {
                 this.Versioning = Versioning;
                 this.Fov90PlusMinus = Fov90PlusMinus;
@@ -167,9 +167,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearClipCutOn = NearClipCutOn;
                 this.InnerFov = InnerFov;
                 this.ShadowOffset = ShadowOffset;
-                this.ShadowOffsetUnknown = ShadowOffsetUnknown;
-                this.Unknown2 = Unknown2;
-                this.Unknown3 = Unknown3;
+                this.Unused = Unused;
+                this.DisableSpecular = DisableSpecular;
+                this.Unused2 = Unused2;
             }
 
             #pragma warning disable CS8618
@@ -188,9 +188,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NearClipCutOn;
             public TItem InnerFov;
             public TItem ShadowOffset;
-            public TItem ShadowOffsetUnknown;
-            public TItem Unknown2;
-            public TItem Unknown3;
+            public TItem Unused;
+            public TItem DisableSpecular;
+            public TItem Unused2;
             #endregion
 
             #region Equals
@@ -210,9 +210,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NearClipCutOn, rhs.NearClipCutOn)) return false;
                 if (!object.Equals(this.InnerFov, rhs.InnerFov)) return false;
                 if (!object.Equals(this.ShadowOffset, rhs.ShadowOffset)) return false;
-                if (!object.Equals(this.ShadowOffsetUnknown, rhs.ShadowOffsetUnknown)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.DisableSpecular, rhs.DisableSpecular)) return false;
+                if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -225,9 +225,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NearClipCutOn);
                 hash.Add(this.InnerFov);
                 hash.Add(this.ShadowOffset);
-                hash.Add(this.ShadowOffsetUnknown);
-                hash.Add(this.Unknown2);
-                hash.Add(this.Unknown3);
+                hash.Add(this.Unused);
+                hash.Add(this.DisableSpecular);
+                hash.Add(this.Unused2);
                 return hash.ToHashCode();
             }
 
@@ -243,9 +243,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.NearClipCutOn)) return false;
                 if (!eval(this.InnerFov)) return false;
                 if (!eval(this.ShadowOffset)) return false;
-                if (!eval(this.ShadowOffsetUnknown)) return false;
-                if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.Unused)) return false;
+                if (!eval(this.DisableSpecular)) return false;
+                if (!eval(this.Unused2)) return false;
                 return true;
             }
             #endregion
@@ -260,9 +260,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.NearClipCutOn)) return true;
                 if (eval(this.InnerFov)) return true;
                 if (eval(this.ShadowOffset)) return true;
-                if (eval(this.ShadowOffsetUnknown)) return true;
-                if (eval(this.Unknown2)) return true;
-                if (eval(this.Unknown3)) return true;
+                if (eval(this.Unused)) return true;
+                if (eval(this.DisableSpecular)) return true;
+                if (eval(this.Unused2)) return true;
                 return false;
             }
             #endregion
@@ -284,9 +284,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.NearClipCutOn = eval(this.NearClipCutOn);
                 obj.InnerFov = eval(this.InnerFov);
                 obj.ShadowOffset = eval(this.ShadowOffset);
-                obj.ShadowOffsetUnknown = eval(this.ShadowOffsetUnknown);
-                obj.Unknown2 = eval(this.Unknown2);
-                obj.Unknown3 = eval(this.Unknown3);
+                obj.Unused = eval(this.Unused);
+                obj.DisableSpecular = eval(this.DisableSpecular);
+                obj.Unused2 = eval(this.Unused2);
             }
             #endregion
 
@@ -333,17 +333,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ShadowOffset, "ShadowOffset");
                     }
-                    if (printMask?.ShadowOffsetUnknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(ShadowOffsetUnknown, "ShadowOffsetUnknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.DisableSpecular ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(DisableSpecular, "DisableSpecular");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.Unused2 ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(Unused2, "Unused2");
                     }
                 }
             }
@@ -376,9 +376,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NearClipCutOn;
             public Exception? InnerFov;
             public Exception? ShadowOffset;
-            public Exception? ShadowOffsetUnknown;
-            public Exception? Unknown2;
-            public Exception? Unknown3;
+            public Exception? Unused;
+            public Exception? DisableSpecular;
+            public Exception? Unused2;
             #endregion
 
             #region IErrorMask
@@ -401,12 +401,12 @@ namespace Mutagen.Bethesda.Starfield
                         return InnerFov;
                     case PlacedObjectLighting_FieldIndex.ShadowOffset:
                         return ShadowOffset;
-                    case PlacedObjectLighting_FieldIndex.ShadowOffsetUnknown:
-                        return ShadowOffsetUnknown;
-                    case PlacedObjectLighting_FieldIndex.Unknown2:
-                        return Unknown2;
-                    case PlacedObjectLighting_FieldIndex.Unknown3:
-                        return Unknown3;
+                    case PlacedObjectLighting_FieldIndex.Unused:
+                        return Unused;
+                    case PlacedObjectLighting_FieldIndex.DisableSpecular:
+                        return DisableSpecular;
+                    case PlacedObjectLighting_FieldIndex.Unused2:
+                        return Unused2;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -438,14 +438,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectLighting_FieldIndex.ShadowOffset:
                         this.ShadowOffset = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.ShadowOffsetUnknown:
-                        this.ShadowOffsetUnknown = ex;
+                    case PlacedObjectLighting_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case PlacedObjectLighting_FieldIndex.DisableSpecular:
+                        this.DisableSpecular = ex;
                         break;
-                    case PlacedObjectLighting_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case PlacedObjectLighting_FieldIndex.Unused2:
+                        this.Unused2 = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -478,14 +478,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectLighting_FieldIndex.ShadowOffset:
                         this.ShadowOffset = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.ShadowOffsetUnknown:
-                        this.ShadowOffsetUnknown = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.DisableSpecular:
+                        this.DisableSpecular = (Exception?)obj;
                         break;
-                    case PlacedObjectLighting_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case PlacedObjectLighting_FieldIndex.Unused2:
+                        this.Unused2 = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -502,9 +502,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (NearClipCutOn != null) return true;
                 if (InnerFov != null) return true;
                 if (ShadowOffset != null) return true;
-                if (ShadowOffsetUnknown != null) return true;
-                if (Unknown2 != null) return true;
-                if (Unknown3 != null) return true;
+                if (Unused != null) return true;
+                if (DisableSpecular != null) return true;
+                if (Unused2 != null) return true;
                 return false;
             }
             #endregion
@@ -552,13 +552,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ShadowOffset, "ShadowOffset");
                 }
                 {
-                    sb.AppendItem(ShadowOffsetUnknown, "ShadowOffsetUnknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(DisableSpecular, "DisableSpecular");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(Unused2, "Unused2");
                 }
             }
             #endregion
@@ -575,9 +575,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NearClipCutOn = this.NearClipCutOn.Combine(rhs.NearClipCutOn);
                 ret.InnerFov = this.InnerFov.Combine(rhs.InnerFov);
                 ret.ShadowOffset = this.ShadowOffset.Combine(rhs.ShadowOffset);
-                ret.ShadowOffsetUnknown = this.ShadowOffsetUnknown.Combine(rhs.ShadowOffsetUnknown);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.DisableSpecular = this.DisableSpecular.Combine(rhs.DisableSpecular);
+                ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -608,9 +608,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool NearClipCutOn;
             public bool InnerFov;
             public bool ShadowOffset;
-            public bool ShadowOffsetUnknown;
-            public bool Unknown2;
-            public bool Unknown3;
+            public bool Unused;
+            public bool DisableSpecular;
+            public bool Unused2;
             #endregion
 
             #region Ctors
@@ -627,9 +627,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.NearClipCutOn = defaultOn;
                 this.InnerFov = defaultOn;
                 this.ShadowOffset = defaultOn;
-                this.ShadowOffsetUnknown = defaultOn;
-                this.Unknown2 = defaultOn;
-                this.Unknown3 = defaultOn;
+                this.Unused = defaultOn;
+                this.DisableSpecular = defaultOn;
+                this.Unused2 = defaultOn;
             }
 
             #endregion
@@ -652,9 +652,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NearClipCutOn, null));
                 ret.Add((InnerFov, null));
                 ret.Add((ShadowOffset, null));
-                ret.Add((ShadowOffsetUnknown, null));
-                ret.Add((Unknown2, null));
-                ret.Add((Unknown3, null));
+                ret.Add((Unused, null));
+                ret.Add((DisableSpecular, null));
+                ret.Add((Unused2, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -742,9 +742,9 @@ namespace Mutagen.Bethesda.Starfield
         new Single NearClipCutOn { get; set; }
         new Single InnerFov { get; set; }
         new Single ShadowOffset { get; set; }
-        new MemorySlice<Byte> ShadowOffsetUnknown { get; set; }
-        new Byte Unknown2 { get; set; }
-        new MemorySlice<Byte> Unknown3 { get; set; }
+        new MemorySlice<Byte> Unused { get; set; }
+        new Boolean DisableSpecular { get; set; }
+        new MemorySlice<Byte> Unused2 { get; set; }
     }
 
     public partial interface IPlacedObjectLightingGetter :
@@ -766,9 +766,9 @@ namespace Mutagen.Bethesda.Starfield
         Single NearClipCutOn { get; }
         Single InnerFov { get; }
         Single ShadowOffset { get; }
-        ReadOnlyMemorySlice<Byte> ShadowOffsetUnknown { get; }
-        Byte Unknown2 { get; }
-        ReadOnlyMemorySlice<Byte> Unknown3 { get; }
+        ReadOnlyMemorySlice<Byte> Unused { get; }
+        Boolean DisableSpecular { get; }
+        ReadOnlyMemorySlice<Byte> Unused2 { get; }
 
     }
 
@@ -945,9 +945,9 @@ namespace Mutagen.Bethesda.Starfield
         NearClipCutOn = 4,
         InnerFov = 5,
         ShadowOffset = 6,
-        ShadowOffsetUnknown = 7,
-        Unknown2 = 8,
-        Unknown3 = 9,
+        Unused = 7,
+        DisableSpecular = 8,
+        Unused2 = 9,
     }
     #endregion
 
@@ -1040,9 +1040,9 @@ namespace Mutagen.Bethesda.Starfield
             item.NearClipCutOn = default(Single);
             item.InnerFov = default(Single);
             item.ShadowOffset = default(Single);
-            item.ShadowOffsetUnknown = new byte[4];
-            item.Unknown2 = default(Byte);
-            item.Unknown3 = new byte[3];
+            item.Unused = new byte[4];
+            item.DisableSpecular = default(Boolean);
+            item.Unused2 = new byte[3];
         }
         
         #region Mutagen
@@ -1103,9 +1103,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.NearClipCutOn = item.NearClipCutOn.EqualsWithin(rhs.NearClipCutOn);
             ret.InnerFov = item.InnerFov.EqualsWithin(rhs.InnerFov);
             ret.ShadowOffset = item.ShadowOffset.EqualsWithin(rhs.ShadowOffset);
-            ret.ShadowOffsetUnknown = MemoryExtensions.SequenceEqual(item.ShadowOffsetUnknown.Span, rhs.ShadowOffsetUnknown.Span);
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
-            ret.Unknown3 = MemoryExtensions.SequenceEqual(item.Unknown3.Span, rhs.Unknown3.Span);
+            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
+            ret.DisableSpecular = item.DisableSpecular == rhs.DisableSpecular;
+            ret.Unused2 = MemoryExtensions.SequenceEqual(item.Unused2.Span, rhs.Unused2.Span);
         }
         
         public string Print(
@@ -1178,17 +1178,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ShadowOffset, "ShadowOffset");
             }
-            if (printMask?.ShadowOffsetUnknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendLine($"ShadowOffsetUnknown => {SpanExt.ToHexString(item.ShadowOffsetUnknown)}");
+                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.DisableSpecular ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.DisableSpecular, "DisableSpecular");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.Unused2 ?? true)
             {
-                sb.AppendLine($"Unknown3 => {SpanExt.ToHexString(item.Unknown3)}");
+                sb.AppendLine($"Unused2 => {SpanExt.ToHexString(item.Unused2)}");
             }
         }
         
@@ -1227,17 +1227,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ShadowOffset.EqualsWithin(rhs.ShadowOffset)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.ShadowOffsetUnknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.ShadowOffsetUnknown.Span, rhs.ShadowOffsetUnknown.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.DisableSpecular) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (lhs.DisableSpecular != rhs.DisableSpecular) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unused2) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown3.Span, rhs.Unknown3.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.Unused2.Span, rhs.Unused2.Span)) return false;
             }
             return true;
         }
@@ -1252,9 +1252,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.NearClipCutOn);
             hash.Add(item.InnerFov);
             hash.Add(item.ShadowOffset);
-            hash.AddBytes(item.ShadowOffsetUnknown);
-            hash.Add(item.Unknown2);
-            hash.AddBytes(item.Unknown3);
+            hash.AddBytes(item.Unused);
+            hash.Add(item.DisableSpecular);
+            hash.AddBytes(item.Unused2);
             return hash.ToHashCode();
         }
         
@@ -1315,18 +1315,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ShadowOffset = rhs.ShadowOffset;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.ShadowOffsetUnknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unused) ?? true))
             {
-                item.ShadowOffsetUnknown = rhs.ShadowOffsetUnknown.ToArray();
+                item.Unused = rhs.Unused.ToArray();
             }
             if (rhs.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break0)) return;
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.DisableSpecular) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.DisableSpecular = rhs.DisableSpecular;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectLighting_FieldIndex.Unused2) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3.ToArray();
+                item.Unused2 = rhs.Unused2.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1456,13 +1456,13 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ShadowOffset);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.ShadowOffsetUnknown);
+                item: item.Unused);
             if (!item.Versioning.HasFlag(PlacedObjectLighting.VersioningBreaks.Break0))
             {
-                writer.Write(item.Unknown2);
+                writer.Write(item.DisableSpecular);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unknown3);
+                    item: item.Unused2);
             }
         }
 
@@ -1522,19 +1522,19 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShadowOffset");
             item.ShadowOffset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ShadowOffsetUnknown");
-            item.ShadowOffsetUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(4));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(4));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= PlacedObjectLighting.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisableSpecular");
+            item.DisableSpecular = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
-            item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
+            item.Unused2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1608,9 +1608,9 @@ namespace Mutagen.Bethesda.Starfield
         public Single NearClipCutOn => _structData.Slice(0xC, 0x4).Float();
         public Single InnerFov => _structData.Slice(0x10, 0x4).Float();
         public Single ShadowOffset => _structData.Slice(0x14, 0x4).Float();
-        public ReadOnlyMemorySlice<Byte> ShadowOffsetUnknown => _structData.Span.Slice(0x18, 0x4).ToArray();
-        public Byte Unknown2 => _structData.Length <= 0x1C ? default(Byte) : _structData.Span[0x1C];
-        public ReadOnlyMemorySlice<Byte> Unknown3 => _structData.Span.Length <= 0x1D ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x1D, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x18, 0x4).ToArray();
+        public Boolean DisableSpecular => _structData.Length <= 0x1C ? default(Boolean) : _structData.Slice(0x1C, 0x1)[0] >= 1;
+        public ReadOnlyMemorySlice<Byte> Unused2 => _structData.Span.Length <= 0x1D ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x1D, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

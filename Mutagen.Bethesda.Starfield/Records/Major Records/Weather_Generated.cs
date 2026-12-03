@@ -139,10 +139,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IWeatherColorGetter IWeatherGetter.FogNearColor => FogNearColor;
         #endregion
-        #region UnknownColor
-        public WeatherColor UnknownColor { get; set; } = new WeatherColor();
+        #region UnusedColor
+        public WeatherColor UnusedColor { get; set; } = new WeatherColor();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IWeatherColorGetter IWeatherGetter.UnknownColor => UnknownColor;
+        IWeatherColorGetter IWeatherGetter.UnusedColor => UnusedColor;
         #endregion
         #region AmbientColor
         public WeatherColor AmbientColor { get; set; } = new WeatherColor();
@@ -224,17 +224,17 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IWeatherColorGetter IWeatherGetter.FogFarHigh => FogFarHigh;
         #endregion
-        #region NAM4
+        #region UnusedNAM4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single[]? _NAM4;
-        public Single[]? NAM4
+        private Single[]? _UnusedNAM4;
+        public Single[]? UnusedNAM4
         {
-            get => this._NAM4;
-            set => this._NAM4 = value;
+            get => this._UnusedNAM4;
+            set => this._UnusedNAM4 = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Single>? IWeatherGetter.NAM4 => _NAM4;
+        ReadOnlyMemorySlice<Single>? IWeatherGetter.UnusedNAM4 => _UnusedNAM4;
         #endregion
 
         #endregion
@@ -305,8 +305,8 @@ namespace Mutagen.Bethesda.Starfield
         #region WindSpeed
         public Percent WindSpeed { get; set; } = default(Percent);
         #endregion
-        #region Unknown
-        public UInt16 Unknown { get; set; } = default(UInt16);
+        #region Unused
+        public UInt16 Unused { get; set; } = default(UInt16);
         #endregion
         #region TransDelta
         public Single TransDelta { get; set; } = default(Single);
@@ -561,7 +561,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Clouds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CloudLayer.Mask<TItem>?>>?>(initialValue, []);
                 this.SkyUpperColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
                 this.FogNearColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
-                this.UnknownColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
+                this.UnusedColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
                 this.AmbientColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
                 this.SunlightColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
                 this.SunColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
@@ -578,7 +578,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MoonGlareColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
                 this.FogNearHigh = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
                 this.FogFarHigh = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
-                this.NAM4 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.UnusedNAM4 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.FogDistanceDayNear = initialValue;
                 this.FogDistanceDayFar = initialValue;
                 this.FogDistanceNightNear = initialValue;
@@ -598,7 +598,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogDistanceNightFarHeightMid = initialValue;
                 this.FogDistanceNightFarHeightRange = initialValue;
                 this.WindSpeed = initialValue;
-                this.Unknown = initialValue;
+                this.Unused = initialValue;
                 this.TransDelta = initialValue;
                 this.SunGlare = initialValue;
                 this.SunDamage = initialValue;
@@ -651,7 +651,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Clouds,
                 TItem SkyUpperColor,
                 TItem FogNearColor,
-                TItem UnknownColor,
+                TItem UnusedColor,
                 TItem AmbientColor,
                 TItem SunlightColor,
                 TItem SunColor,
@@ -668,7 +668,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MoonGlareColor,
                 TItem FogNearHigh,
                 TItem FogFarHigh,
-                TItem NAM4,
+                TItem UnusedNAM4,
                 TItem FogDistanceDayNear,
                 TItem FogDistanceDayFar,
                 TItem FogDistanceNightNear,
@@ -688,7 +688,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FogDistanceNightFarHeightMid,
                 TItem FogDistanceNightFarHeightRange,
                 TItem WindSpeed,
-                TItem Unknown,
+                TItem Unused,
                 TItem TransDelta,
                 TItem SunGlare,
                 TItem SunDamage,
@@ -740,7 +740,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Clouds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CloudLayer.Mask<TItem>?>>?>(Clouds, []);
                 this.SkyUpperColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(SkyUpperColor, new WeatherColor.Mask<TItem>(SkyUpperColor));
                 this.FogNearColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(FogNearColor, new WeatherColor.Mask<TItem>(FogNearColor));
-                this.UnknownColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(UnknownColor, new WeatherColor.Mask<TItem>(UnknownColor));
+                this.UnusedColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(UnusedColor, new WeatherColor.Mask<TItem>(UnusedColor));
                 this.AmbientColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(AmbientColor, new WeatherColor.Mask<TItem>(AmbientColor));
                 this.SunlightColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(SunlightColor, new WeatherColor.Mask<TItem>(SunlightColor));
                 this.SunColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(SunColor, new WeatherColor.Mask<TItem>(SunColor));
@@ -757,7 +757,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MoonGlareColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(MoonGlareColor, new WeatherColor.Mask<TItem>(MoonGlareColor));
                 this.FogNearHigh = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(FogNearHigh, new WeatherColor.Mask<TItem>(FogNearHigh));
                 this.FogFarHigh = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(FogFarHigh, new WeatherColor.Mask<TItem>(FogFarHigh));
-                this.NAM4 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(NAM4, []);
+                this.UnusedNAM4 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(UnusedNAM4, []);
                 this.FogDistanceDayNear = FogDistanceDayNear;
                 this.FogDistanceDayFar = FogDistanceDayFar;
                 this.FogDistanceNightNear = FogDistanceNightNear;
@@ -777,7 +777,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogDistanceNightFarHeightMid = FogDistanceNightFarHeightMid;
                 this.FogDistanceNightFarHeightRange = FogDistanceNightFarHeightRange;
                 this.WindSpeed = WindSpeed;
-                this.Unknown = Unknown;
+                this.Unused = Unused;
                 this.TransDelta = TransDelta;
                 this.SunGlare = SunGlare;
                 this.SunDamage = SunDamage;
@@ -829,7 +829,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CloudLayer.Mask<TItem>?>>?>? Clouds;
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? SkyUpperColor { get; set; }
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? FogNearColor { get; set; }
-            public MaskItem<TItem, WeatherColor.Mask<TItem>?>? UnknownColor { get; set; }
+            public MaskItem<TItem, WeatherColor.Mask<TItem>?>? UnusedColor { get; set; }
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? AmbientColor { get; set; }
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? SunlightColor { get; set; }
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? SunColor { get; set; }
@@ -846,7 +846,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? MoonGlareColor { get; set; }
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? FogNearHigh { get; set; }
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? FogFarHigh { get; set; }
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? NAM4;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? UnusedNAM4;
             public TItem FogDistanceDayNear;
             public TItem FogDistanceDayFar;
             public TItem FogDistanceNightNear;
@@ -866,7 +866,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem FogDistanceNightFarHeightMid;
             public TItem FogDistanceNightFarHeightRange;
             public TItem WindSpeed;
-            public TItem Unknown;
+            public TItem Unused;
             public TItem TransDelta;
             public TItem SunGlare;
             public TItem SunDamage;
@@ -920,7 +920,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Clouds, rhs.Clouds)) return false;
                 if (!object.Equals(this.SkyUpperColor, rhs.SkyUpperColor)) return false;
                 if (!object.Equals(this.FogNearColor, rhs.FogNearColor)) return false;
-                if (!object.Equals(this.UnknownColor, rhs.UnknownColor)) return false;
+                if (!object.Equals(this.UnusedColor, rhs.UnusedColor)) return false;
                 if (!object.Equals(this.AmbientColor, rhs.AmbientColor)) return false;
                 if (!object.Equals(this.SunlightColor, rhs.SunlightColor)) return false;
                 if (!object.Equals(this.SunColor, rhs.SunColor)) return false;
@@ -937,7 +937,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MoonGlareColor, rhs.MoonGlareColor)) return false;
                 if (!object.Equals(this.FogNearHigh, rhs.FogNearHigh)) return false;
                 if (!object.Equals(this.FogFarHigh, rhs.FogFarHigh)) return false;
-                if (!object.Equals(this.NAM4, rhs.NAM4)) return false;
+                if (!object.Equals(this.UnusedNAM4, rhs.UnusedNAM4)) return false;
                 if (!object.Equals(this.FogDistanceDayNear, rhs.FogDistanceDayNear)) return false;
                 if (!object.Equals(this.FogDistanceDayFar, rhs.FogDistanceDayFar)) return false;
                 if (!object.Equals(this.FogDistanceNightNear, rhs.FogDistanceNightNear)) return false;
@@ -957,7 +957,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FogDistanceNightFarHeightMid, rhs.FogDistanceNightFarHeightMid)) return false;
                 if (!object.Equals(this.FogDistanceNightFarHeightRange, rhs.FogDistanceNightFarHeightRange)) return false;
                 if (!object.Equals(this.WindSpeed, rhs.WindSpeed)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.TransDelta, rhs.TransDelta)) return false;
                 if (!object.Equals(this.SunGlare, rhs.SunGlare)) return false;
                 if (!object.Equals(this.SunDamage, rhs.SunDamage)) return false;
@@ -1003,7 +1003,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Clouds);
                 hash.Add(this.SkyUpperColor);
                 hash.Add(this.FogNearColor);
-                hash.Add(this.UnknownColor);
+                hash.Add(this.UnusedColor);
                 hash.Add(this.AmbientColor);
                 hash.Add(this.SunlightColor);
                 hash.Add(this.SunColor);
@@ -1020,7 +1020,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MoonGlareColor);
                 hash.Add(this.FogNearHigh);
                 hash.Add(this.FogFarHigh);
-                hash.Add(this.NAM4);
+                hash.Add(this.UnusedNAM4);
                 hash.Add(this.FogDistanceDayNear);
                 hash.Add(this.FogDistanceDayFar);
                 hash.Add(this.FogDistanceNightNear);
@@ -1040,7 +1040,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FogDistanceNightFarHeightMid);
                 hash.Add(this.FogDistanceNightFarHeightRange);
                 hash.Add(this.WindSpeed);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unused);
                 hash.Add(this.TransDelta);
                 hash.Add(this.SunGlare);
                 hash.Add(this.SunDamage);
@@ -1120,10 +1120,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.FogNearColor.Overall)) return false;
                     if (this.FogNearColor.Specific != null && !this.FogNearColor.Specific.All(eval)) return false;
                 }
-                if (UnknownColor != null)
+                if (UnusedColor != null)
                 {
-                    if (!eval(this.UnknownColor.Overall)) return false;
-                    if (this.UnknownColor.Specific != null && !this.UnknownColor.Specific.All(eval)) return false;
+                    if (!eval(this.UnusedColor.Overall)) return false;
+                    if (this.UnusedColor.Specific != null && !this.UnusedColor.Specific.All(eval)) return false;
                 }
                 if (AmbientColor != null)
                 {
@@ -1205,12 +1205,12 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.FogFarHigh.Overall)) return false;
                     if (this.FogFarHigh.Specific != null && !this.FogFarHigh.Specific.All(eval)) return false;
                 }
-                if (this.NAM4 != null)
+                if (this.UnusedNAM4 != null)
                 {
-                    if (!eval(this.NAM4.Overall)) return false;
-                    if (this.NAM4.Specific != null)
+                    if (!eval(this.UnusedNAM4.Overall)) return false;
+                    if (this.UnusedNAM4.Specific != null)
                     {
-                        foreach (var item in this.NAM4.Specific)
+                        foreach (var item in this.UnusedNAM4.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -1235,7 +1235,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.FogDistanceNightFarHeightMid)) return false;
                 if (!eval(this.FogDistanceNightFarHeightRange)) return false;
                 if (!eval(this.WindSpeed)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unused)) return false;
                 if (!eval(this.TransDelta)) return false;
                 if (!eval(this.SunGlare)) return false;
                 if (!eval(this.SunDamage)) return false;
@@ -1350,10 +1350,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.FogNearColor.Overall)) return true;
                     if (this.FogNearColor.Specific != null && this.FogNearColor.Specific.Any(eval)) return true;
                 }
-                if (UnknownColor != null)
+                if (UnusedColor != null)
                 {
-                    if (eval(this.UnknownColor.Overall)) return true;
-                    if (this.UnknownColor.Specific != null && this.UnknownColor.Specific.Any(eval)) return true;
+                    if (eval(this.UnusedColor.Overall)) return true;
+                    if (this.UnusedColor.Specific != null && this.UnusedColor.Specific.Any(eval)) return true;
                 }
                 if (AmbientColor != null)
                 {
@@ -1435,12 +1435,12 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.FogFarHigh.Overall)) return true;
                     if (this.FogFarHigh.Specific != null && this.FogFarHigh.Specific.Any(eval)) return true;
                 }
-                if (this.NAM4 != null)
+                if (this.UnusedNAM4 != null)
                 {
-                    if (eval(this.NAM4.Overall)) return true;
-                    if (this.NAM4.Specific != null)
+                    if (eval(this.UnusedNAM4.Overall)) return true;
+                    if (this.UnusedNAM4.Specific != null)
                     {
-                        foreach (var item in this.NAM4.Specific)
+                        foreach (var item in this.UnusedNAM4.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -1465,7 +1465,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.FogDistanceNightFarHeightMid)) return true;
                 if (eval(this.FogDistanceNightFarHeightRange)) return true;
                 if (eval(this.WindSpeed)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unused)) return true;
                 if (eval(this.TransDelta)) return true;
                 if (eval(this.SunGlare)) return true;
                 if (eval(this.SunDamage)) return true;
@@ -1585,7 +1585,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.SkyUpperColor = this.SkyUpperColor == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.SkyUpperColor.Overall), this.SkyUpperColor.Specific?.Translate(eval));
                 obj.FogNearColor = this.FogNearColor == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.FogNearColor.Overall), this.FogNearColor.Specific?.Translate(eval));
-                obj.UnknownColor = this.UnknownColor == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.UnknownColor.Overall), this.UnknownColor.Specific?.Translate(eval));
+                obj.UnusedColor = this.UnusedColor == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.UnusedColor.Overall), this.UnusedColor.Specific?.Translate(eval));
                 obj.AmbientColor = this.AmbientColor == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.AmbientColor.Overall), this.AmbientColor.Specific?.Translate(eval));
                 obj.SunlightColor = this.SunlightColor == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.SunlightColor.Overall), this.SunlightColor.Specific?.Translate(eval));
                 obj.SunColor = this.SunColor == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.SunColor.Overall), this.SunColor.Specific?.Translate(eval));
@@ -1602,14 +1602,14 @@ namespace Mutagen.Bethesda.Starfield
                 obj.MoonGlareColor = this.MoonGlareColor == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.MoonGlareColor.Overall), this.MoonGlareColor.Specific?.Translate(eval));
                 obj.FogNearHigh = this.FogNearHigh == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.FogNearHigh.Overall), this.FogNearHigh.Specific?.Translate(eval));
                 obj.FogFarHigh = this.FogFarHigh == null ? null : new MaskItem<R, WeatherColor.Mask<R>?>(eval(this.FogFarHigh.Overall), this.FogFarHigh.Specific?.Translate(eval));
-                if (NAM4 != null)
+                if (UnusedNAM4 != null)
                 {
-                    obj.NAM4 = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.NAM4.Overall), []);
-                    if (NAM4.Specific != null)
+                    obj.UnusedNAM4 = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.UnusedNAM4.Overall), []);
+                    if (UnusedNAM4.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.NAM4.Specific = l;
-                        foreach (var item in NAM4.Specific)
+                        obj.UnusedNAM4.Specific = l;
+                        foreach (var item in UnusedNAM4.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -1635,7 +1635,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.FogDistanceNightFarHeightMid = eval(this.FogDistanceNightFarHeightMid);
                 obj.FogDistanceNightFarHeightRange = eval(this.FogDistanceNightFarHeightRange);
                 obj.WindSpeed = eval(this.WindSpeed);
-                obj.Unknown = eval(this.Unknown);
+                obj.Unused = eval(this.Unused);
                 obj.TransDelta = eval(this.TransDelta);
                 obj.SunGlare = eval(this.SunGlare);
                 obj.SunDamage = eval(this.SunDamage);
@@ -1777,9 +1777,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         FogNearColor?.Print(sb);
                     }
-                    if (printMask?.UnknownColor?.Overall ?? true)
+                    if (printMask?.UnusedColor?.Overall ?? true)
                     {
-                        UnknownColor?.Print(sb);
+                        UnusedColor?.Print(sb);
                     }
                     if (printMask?.AmbientColor?.Overall ?? true)
                     {
@@ -1845,16 +1845,16 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         FogFarHigh?.Print(sb);
                     }
-                    if ((printMask?.NAM4?.Overall ?? true)
-                        && NAM4 is {} NAM4Item)
+                    if ((printMask?.UnusedNAM4?.Overall ?? true)
+                        && UnusedNAM4 is {} UnusedNAM4Item)
                     {
-                        sb.AppendLine("NAM4 =>");
+                        sb.AppendLine("UnusedNAM4 =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(NAM4Item.Overall);
-                            if (NAM4Item.Specific != null)
+                            sb.AppendItem(UnusedNAM4Item.Overall);
+                            if (UnusedNAM4Item.Specific != null)
                             {
-                                foreach (var subItem in NAM4Item.Specific)
+                                foreach (var subItem in UnusedNAM4Item.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1942,9 +1942,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(WindSpeed, "WindSpeed");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                     if (printMask?.TransDelta ?? true)
                     {
@@ -2125,7 +2125,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CloudLayer.ErrorMask?>>?>? Clouds;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? SkyUpperColor;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? FogNearColor;
-            public MaskItem<Exception?, WeatherColor.ErrorMask?>? UnknownColor;
+            public MaskItem<Exception?, WeatherColor.ErrorMask?>? UnusedColor;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? AmbientColor;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? SunlightColor;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? SunColor;
@@ -2142,7 +2142,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? MoonGlareColor;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? FogNearHigh;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? FogFarHigh;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? NAM4;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? UnusedNAM4;
             public Exception? FogDistanceDayNear;
             public Exception? FogDistanceDayFar;
             public Exception? FogDistanceNightNear;
@@ -2162,7 +2162,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? FogDistanceNightFarHeightMid;
             public Exception? FogDistanceNightFarHeightRange;
             public Exception? WindSpeed;
-            public Exception? Unknown;
+            public Exception? Unused;
             public Exception? TransDelta;
             public Exception? SunGlare;
             public Exception? SunDamage;
@@ -2219,8 +2219,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SkyUpperColor;
                     case Weather_FieldIndex.FogNearColor:
                         return FogNearColor;
-                    case Weather_FieldIndex.UnknownColor:
-                        return UnknownColor;
+                    case Weather_FieldIndex.UnusedColor:
+                        return UnusedColor;
                     case Weather_FieldIndex.AmbientColor:
                         return AmbientColor;
                     case Weather_FieldIndex.SunlightColor:
@@ -2253,8 +2253,8 @@ namespace Mutagen.Bethesda.Starfield
                         return FogNearHigh;
                     case Weather_FieldIndex.FogFarHigh:
                         return FogFarHigh;
-                    case Weather_FieldIndex.NAM4:
-                        return NAM4;
+                    case Weather_FieldIndex.UnusedNAM4:
+                        return UnusedNAM4;
                     case Weather_FieldIndex.FogDistanceDayNear:
                         return FogDistanceDayNear;
                     case Weather_FieldIndex.FogDistanceDayFar:
@@ -2293,8 +2293,8 @@ namespace Mutagen.Bethesda.Starfield
                         return FogDistanceNightFarHeightRange;
                     case Weather_FieldIndex.WindSpeed:
                         return WindSpeed;
-                    case Weather_FieldIndex.Unknown:
-                        return Unknown;
+                    case Weather_FieldIndex.Unused:
+                        return Unused;
                     case Weather_FieldIndex.TransDelta:
                         return TransDelta;
                     case Weather_FieldIndex.SunGlare:
@@ -2393,8 +2393,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weather_FieldIndex.FogNearColor:
                         this.FogNearColor = new MaskItem<Exception?, WeatherColor.ErrorMask?>(ex, null);
                         break;
-                    case Weather_FieldIndex.UnknownColor:
-                        this.UnknownColor = new MaskItem<Exception?, WeatherColor.ErrorMask?>(ex, null);
+                    case Weather_FieldIndex.UnusedColor:
+                        this.UnusedColor = new MaskItem<Exception?, WeatherColor.ErrorMask?>(ex, null);
                         break;
                     case Weather_FieldIndex.AmbientColor:
                         this.AmbientColor = new MaskItem<Exception?, WeatherColor.ErrorMask?>(ex, null);
@@ -2444,8 +2444,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weather_FieldIndex.FogFarHigh:
                         this.FogFarHigh = new MaskItem<Exception?, WeatherColor.ErrorMask?>(ex, null);
                         break;
-                    case Weather_FieldIndex.NAM4:
-                        this.NAM4 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Weather_FieldIndex.UnusedNAM4:
+                        this.UnusedNAM4 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     case Weather_FieldIndex.FogDistanceDayNear:
                         this.FogDistanceDayNear = ex;
@@ -2504,8 +2504,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weather_FieldIndex.WindSpeed:
                         this.WindSpeed = ex;
                         break;
-                    case Weather_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case Weather_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     case Weather_FieldIndex.TransDelta:
                         this.TransDelta = ex;
@@ -2638,8 +2638,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weather_FieldIndex.FogNearColor:
                         this.FogNearColor = (MaskItem<Exception?, WeatherColor.ErrorMask?>?)obj;
                         break;
-                    case Weather_FieldIndex.UnknownColor:
-                        this.UnknownColor = (MaskItem<Exception?, WeatherColor.ErrorMask?>?)obj;
+                    case Weather_FieldIndex.UnusedColor:
+                        this.UnusedColor = (MaskItem<Exception?, WeatherColor.ErrorMask?>?)obj;
                         break;
                     case Weather_FieldIndex.AmbientColor:
                         this.AmbientColor = (MaskItem<Exception?, WeatherColor.ErrorMask?>?)obj;
@@ -2689,8 +2689,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weather_FieldIndex.FogFarHigh:
                         this.FogFarHigh = (MaskItem<Exception?, WeatherColor.ErrorMask?>?)obj;
                         break;
-                    case Weather_FieldIndex.NAM4:
-                        this.NAM4 = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Weather_FieldIndex.UnusedNAM4:
+                        this.UnusedNAM4 = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     case Weather_FieldIndex.FogDistanceDayNear:
                         this.FogDistanceDayNear = (Exception?)obj;
@@ -2749,8 +2749,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weather_FieldIndex.WindSpeed:
                         this.WindSpeed = (Exception?)obj;
                         break;
-                    case Weather_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case Weather_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     case Weather_FieldIndex.TransDelta:
                         this.TransDelta = (Exception?)obj;
@@ -2865,7 +2865,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Clouds != null) return true;
                 if (SkyUpperColor != null) return true;
                 if (FogNearColor != null) return true;
-                if (UnknownColor != null) return true;
+                if (UnusedColor != null) return true;
                 if (AmbientColor != null) return true;
                 if (SunlightColor != null) return true;
                 if (SunColor != null) return true;
@@ -2882,7 +2882,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (MoonGlareColor != null) return true;
                 if (FogNearHigh != null) return true;
                 if (FogFarHigh != null) return true;
-                if (NAM4 != null) return true;
+                if (UnusedNAM4 != null) return true;
                 if (FogDistanceDayNear != null) return true;
                 if (FogDistanceDayFar != null) return true;
                 if (FogDistanceNightNear != null) return true;
@@ -2902,7 +2902,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (FogDistanceNightFarHeightMid != null) return true;
                 if (FogDistanceNightFarHeightRange != null) return true;
                 if (WindSpeed != null) return true;
-                if (Unknown != null) return true;
+                if (Unused != null) return true;
                 if (TransDelta != null) return true;
                 if (SunGlare != null) return true;
                 if (SunDamage != null) return true;
@@ -3013,7 +3013,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 SkyUpperColor?.Print(sb);
                 FogNearColor?.Print(sb);
-                UnknownColor?.Print(sb);
+                UnusedColor?.Print(sb);
                 AmbientColor?.Print(sb);
                 SunlightColor?.Print(sb);
                 SunColor?.Print(sb);
@@ -3030,15 +3030,15 @@ namespace Mutagen.Bethesda.Starfield
                 MoonGlareColor?.Print(sb);
                 FogNearHigh?.Print(sb);
                 FogFarHigh?.Print(sb);
-                if (NAM4 is {} NAM4Item)
+                if (UnusedNAM4 is {} UnusedNAM4Item)
                 {
-                    sb.AppendLine("NAM4 =>");
+                    sb.AppendLine("UnusedNAM4 =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(NAM4Item.Overall);
-                        if (NAM4Item.Specific != null)
+                        sb.AppendItem(UnusedNAM4Item.Overall);
+                        if (UnusedNAM4Item.Specific != null)
                         {
-                            foreach (var subItem in NAM4Item.Specific)
+                            foreach (var subItem in UnusedNAM4Item.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -3108,7 +3108,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(WindSpeed, "WindSpeed");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 {
                     sb.AppendItem(TransDelta, "TransDelta");
@@ -3246,7 +3246,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Clouds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CloudLayer.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Clouds?.Overall, rhs.Clouds?.Overall), Noggog.ExceptionExt.Combine(this.Clouds?.Specific, rhs.Clouds?.Specific));
                 ret.SkyUpperColor = this.SkyUpperColor.Combine(rhs.SkyUpperColor, (l, r) => l.Combine(r));
                 ret.FogNearColor = this.FogNearColor.Combine(rhs.FogNearColor, (l, r) => l.Combine(r));
-                ret.UnknownColor = this.UnknownColor.Combine(rhs.UnknownColor, (l, r) => l.Combine(r));
+                ret.UnusedColor = this.UnusedColor.Combine(rhs.UnusedColor, (l, r) => l.Combine(r));
                 ret.AmbientColor = this.AmbientColor.Combine(rhs.AmbientColor, (l, r) => l.Combine(r));
                 ret.SunlightColor = this.SunlightColor.Combine(rhs.SunlightColor, (l, r) => l.Combine(r));
                 ret.SunColor = this.SunColor.Combine(rhs.SunColor, (l, r) => l.Combine(r));
@@ -3263,7 +3263,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MoonGlareColor = this.MoonGlareColor.Combine(rhs.MoonGlareColor, (l, r) => l.Combine(r));
                 ret.FogNearHigh = this.FogNearHigh.Combine(rhs.FogNearHigh, (l, r) => l.Combine(r));
                 ret.FogFarHigh = this.FogFarHigh.Combine(rhs.FogFarHigh, (l, r) => l.Combine(r));
-                ret.NAM4 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.NAM4?.Overall, rhs.NAM4?.Overall), Noggog.ExceptionExt.Combine(this.NAM4?.Specific, rhs.NAM4?.Specific));
+                ret.UnusedNAM4 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.UnusedNAM4?.Overall, rhs.UnusedNAM4?.Overall), Noggog.ExceptionExt.Combine(this.UnusedNAM4?.Specific, rhs.UnusedNAM4?.Specific));
                 ret.FogDistanceDayNear = this.FogDistanceDayNear.Combine(rhs.FogDistanceDayNear);
                 ret.FogDistanceDayFar = this.FogDistanceDayFar.Combine(rhs.FogDistanceDayFar);
                 ret.FogDistanceNightNear = this.FogDistanceNightNear.Combine(rhs.FogDistanceNightNear);
@@ -3283,7 +3283,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FogDistanceNightFarHeightMid = this.FogDistanceNightFarHeightMid.Combine(rhs.FogDistanceNightFarHeightMid);
                 ret.FogDistanceNightFarHeightRange = this.FogDistanceNightFarHeightRange.Combine(rhs.FogDistanceNightFarHeightRange);
                 ret.WindSpeed = this.WindSpeed.Combine(rhs.WindSpeed);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.TransDelta = this.TransDelta.Combine(rhs.TransDelta);
                 ret.SunGlare = this.SunGlare.Combine(rhs.SunGlare);
                 ret.SunDamage = this.SunDamage.Combine(rhs.SunDamage);
@@ -3346,7 +3346,7 @@ namespace Mutagen.Bethesda.Starfield
             public CloudLayer.TranslationMask? Clouds;
             public WeatherColor.TranslationMask? SkyUpperColor;
             public WeatherColor.TranslationMask? FogNearColor;
-            public WeatherColor.TranslationMask? UnknownColor;
+            public WeatherColor.TranslationMask? UnusedColor;
             public WeatherColor.TranslationMask? AmbientColor;
             public WeatherColor.TranslationMask? SunlightColor;
             public WeatherColor.TranslationMask? SunColor;
@@ -3363,7 +3363,7 @@ namespace Mutagen.Bethesda.Starfield
             public WeatherColor.TranslationMask? MoonGlareColor;
             public WeatherColor.TranslationMask? FogNearHigh;
             public WeatherColor.TranslationMask? FogFarHigh;
-            public bool NAM4;
+            public bool UnusedNAM4;
             public bool FogDistanceDayNear;
             public bool FogDistanceDayFar;
             public bool FogDistanceNightNear;
@@ -3383,7 +3383,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool FogDistanceNightFarHeightMid;
             public bool FogDistanceNightFarHeightRange;
             public bool WindSpeed;
-            public bool Unknown;
+            public bool Unused;
             public bool TransDelta;
             public bool SunGlare;
             public bool SunDamage;
@@ -3429,7 +3429,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Precipitation = defaultOn;
                 this.CameraEffect = defaultOn;
                 this.CloudType = defaultOn;
-                this.NAM4 = defaultOn;
+                this.UnusedNAM4 = defaultOn;
                 this.FogDistanceDayNear = defaultOn;
                 this.FogDistanceDayFar = defaultOn;
                 this.FogDistanceNightNear = defaultOn;
@@ -3449,7 +3449,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogDistanceNightFarHeightMid = defaultOn;
                 this.FogDistanceNightFarHeightRange = defaultOn;
                 this.WindSpeed = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unused = defaultOn;
                 this.TransDelta = defaultOn;
                 this.SunGlare = defaultOn;
                 this.SunDamage = defaultOn;
@@ -3492,7 +3492,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Clouds == null ? DefaultOn : !Clouds.GetCrystal().CopyNothing, Clouds?.GetCrystal()));
                 ret.Add((SkyUpperColor != null ? SkyUpperColor.OnOverall : DefaultOn, SkyUpperColor?.GetCrystal()));
                 ret.Add((FogNearColor != null ? FogNearColor.OnOverall : DefaultOn, FogNearColor?.GetCrystal()));
-                ret.Add((UnknownColor != null ? UnknownColor.OnOverall : DefaultOn, UnknownColor?.GetCrystal()));
+                ret.Add((UnusedColor != null ? UnusedColor.OnOverall : DefaultOn, UnusedColor?.GetCrystal()));
                 ret.Add((AmbientColor != null ? AmbientColor.OnOverall : DefaultOn, AmbientColor?.GetCrystal()));
                 ret.Add((SunlightColor != null ? SunlightColor.OnOverall : DefaultOn, SunlightColor?.GetCrystal()));
                 ret.Add((SunColor != null ? SunColor.OnOverall : DefaultOn, SunColor?.GetCrystal()));
@@ -3509,7 +3509,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MoonGlareColor != null ? MoonGlareColor.OnOverall : DefaultOn, MoonGlareColor?.GetCrystal()));
                 ret.Add((FogNearHigh != null ? FogNearHigh.OnOverall : DefaultOn, FogNearHigh?.GetCrystal()));
                 ret.Add((FogFarHigh != null ? FogFarHigh.OnOverall : DefaultOn, FogFarHigh?.GetCrystal()));
-                ret.Add((NAM4, null));
+                ret.Add((UnusedNAM4, null));
                 ret.Add((FogDistanceDayNear, null));
                 ret.Add((FogDistanceDayFar, null));
                 ret.Add((FogDistanceNightNear, null));
@@ -3529,7 +3529,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FogDistanceNightFarHeightMid, null));
                 ret.Add((FogDistanceNightFarHeightRange, null));
                 ret.Add((WindSpeed, null));
-                ret.Add((Unknown, null));
+                ret.Add((Unused, null));
                 ret.Add((TransDelta, null));
                 ret.Add((SunGlare, null));
                 ret.Add((SunDamage, null));
@@ -3726,7 +3726,7 @@ namespace Mutagen.Bethesda.Starfield
         new CloudLayer[] Clouds { get; }
         new WeatherColor SkyUpperColor { get; set; }
         new WeatherColor FogNearColor { get; set; }
-        new WeatherColor UnknownColor { get; set; }
+        new WeatherColor UnusedColor { get; set; }
         new WeatherColor AmbientColor { get; set; }
         new WeatherColor SunlightColor { get; set; }
         new WeatherColor SunColor { get; set; }
@@ -3743,7 +3743,7 @@ namespace Mutagen.Bethesda.Starfield
         new WeatherColor MoonGlareColor { get; set; }
         new WeatherColor FogNearHigh { get; set; }
         new WeatherColor FogFarHigh { get; set; }
-        new Single[]? NAM4 { get; set; }
+        new Single[]? UnusedNAM4 { get; set; }
         new Single FogDistanceDayNear { get; set; }
         new Single FogDistanceDayFar { get; set; }
         new Single FogDistanceNightNear { get; set; }
@@ -3763,7 +3763,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single FogDistanceNightFarHeightMid { get; set; }
         new Single FogDistanceNightFarHeightRange { get; set; }
         new Percent WindSpeed { get; set; }
-        new UInt16 Unknown { get; set; }
+        new UInt16 Unused { get; set; }
         new Single TransDelta { get; set; }
         new Percent SunGlare { get; set; }
         new Percent SunDamage { get; set; }
@@ -3829,7 +3829,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<ICloudLayerGetter> Clouds { get; }
         IWeatherColorGetter SkyUpperColor { get; }
         IWeatherColorGetter FogNearColor { get; }
-        IWeatherColorGetter UnknownColor { get; }
+        IWeatherColorGetter UnusedColor { get; }
         IWeatherColorGetter AmbientColor { get; }
         IWeatherColorGetter SunlightColor { get; }
         IWeatherColorGetter SunColor { get; }
@@ -3846,7 +3846,7 @@ namespace Mutagen.Bethesda.Starfield
         IWeatherColorGetter MoonGlareColor { get; }
         IWeatherColorGetter FogNearHigh { get; }
         IWeatherColorGetter FogFarHigh { get; }
-        ReadOnlyMemorySlice<Single>? NAM4 { get; }
+        ReadOnlyMemorySlice<Single>? UnusedNAM4 { get; }
         Single FogDistanceDayNear { get; }
         Single FogDistanceDayFar { get; }
         Single FogDistanceNightNear { get; }
@@ -3866,7 +3866,7 @@ namespace Mutagen.Bethesda.Starfield
         Single FogDistanceNightFarHeightMid { get; }
         Single FogDistanceNightFarHeightRange { get; }
         Percent WindSpeed { get; }
-        UInt16 Unknown { get; }
+        UInt16 Unused { get; }
         Single TransDelta { get; }
         Percent SunGlare { get; }
         Percent SunDamage { get; }
@@ -4085,7 +4085,7 @@ namespace Mutagen.Bethesda.Starfield
         Clouds = 14,
         SkyUpperColor = 15,
         FogNearColor = 16,
-        UnknownColor = 17,
+        UnusedColor = 17,
         AmbientColor = 18,
         SunlightColor = 19,
         SunColor = 20,
@@ -4102,7 +4102,7 @@ namespace Mutagen.Bethesda.Starfield
         MoonGlareColor = 31,
         FogNearHigh = 32,
         FogFarHigh = 33,
-        NAM4 = 34,
+        UnusedNAM4 = 34,
         FogDistanceDayNear = 35,
         FogDistanceDayFar = 36,
         FogDistanceNightNear = 37,
@@ -4122,7 +4122,7 @@ namespace Mutagen.Bethesda.Starfield
         FogDistanceNightFarHeightMid = 51,
         FogDistanceNightFarHeightRange = 52,
         WindSpeed = 53,
-        Unknown = 54,
+        Unused = 54,
         TransDelta = 55,
         SunGlare = 56,
         SunDamage = 57,
@@ -4284,7 +4284,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Clouds.Fill(() => new CloudLayer());
             item.SkyUpperColor.Clear();
             item.FogNearColor.Clear();
-            item.UnknownColor.Clear();
+            item.UnusedColor.Clear();
             item.AmbientColor.Clear();
             item.SunlightColor.Clear();
             item.SunColor.Clear();
@@ -4301,7 +4301,7 @@ namespace Mutagen.Bethesda.Starfield
             item.MoonGlareColor.Clear();
             item.FogNearHigh.Clear();
             item.FogFarHigh.Clear();
-            item.NAM4 = null;
+            item.UnusedNAM4 = null;
             item.FogDistanceDayNear = default(Single);
             item.FogDistanceDayFar = default(Single);
             item.FogDistanceNightNear = default(Single);
@@ -4321,7 +4321,7 @@ namespace Mutagen.Bethesda.Starfield
             item.FogDistanceNightFarHeightMid = Weather.FogDistanceNightFarHeightMidDefault;
             item.FogDistanceNightFarHeightRange = Weather.FogDistanceNightFarHeightRangeDefault;
             item.WindSpeed = default(Percent);
-            item.Unknown = default(UInt16);
+            item.Unused = default(UInt16);
             item.TransDelta = default(Single);
             item.SunGlare = default(Percent);
             item.SunDamage = default(Percent);
@@ -4496,7 +4496,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.SkyUpperColor = MaskItemExt.Factory(item.SkyUpperColor.GetEqualsMask(rhs.SkyUpperColor, include), include);
             ret.FogNearColor = MaskItemExt.Factory(item.FogNearColor.GetEqualsMask(rhs.FogNearColor, include), include);
-            ret.UnknownColor = MaskItemExt.Factory(item.UnknownColor.GetEqualsMask(rhs.UnknownColor, include), include);
+            ret.UnusedColor = MaskItemExt.Factory(item.UnusedColor.GetEqualsMask(rhs.UnusedColor, include), include);
             ret.AmbientColor = MaskItemExt.Factory(item.AmbientColor.GetEqualsMask(rhs.AmbientColor, include), include);
             ret.SunlightColor = MaskItemExt.Factory(item.SunlightColor.GetEqualsMask(rhs.SunlightColor, include), include);
             ret.SunColor = MaskItemExt.Factory(item.SunColor.GetEqualsMask(rhs.SunColor, include), include);
@@ -4513,9 +4513,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.MoonGlareColor = MaskItemExt.Factory(item.MoonGlareColor.GetEqualsMask(rhs.MoonGlareColor, include), include);
             ret.FogNearHigh = MaskItemExt.Factory(item.FogNearHigh.GetEqualsMask(rhs.FogNearHigh, include), include);
             ret.FogFarHigh = MaskItemExt.Factory(item.FogFarHigh.GetEqualsMask(rhs.FogFarHigh, include), include);
-            ret.NAM4 = EqualsMaskHelper.SpanEqualsHelper<Single>(
-                item.NAM4,
-                rhs.NAM4,
+            ret.UnusedNAM4 = EqualsMaskHelper.SpanEqualsHelper<Single>(
+                item.UnusedNAM4,
+                rhs.UnusedNAM4,
                 (l, r) => l.EqualsWithin(r),
                 include);
             ret.FogDistanceDayNear = item.FogDistanceDayNear.EqualsWithin(rhs.FogDistanceDayNear);
@@ -4537,7 +4537,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.FogDistanceNightFarHeightMid = item.FogDistanceNightFarHeightMid.EqualsWithin(rhs.FogDistanceNightFarHeightMid);
             ret.FogDistanceNightFarHeightRange = item.FogDistanceNightFarHeightRange.EqualsWithin(rhs.FogDistanceNightFarHeightRange);
             ret.WindSpeed = item.WindSpeed.Equals(rhs.WindSpeed);
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unused = item.Unused == rhs.Unused;
             ret.TransDelta = item.TransDelta.EqualsWithin(rhs.TransDelta);
             ret.SunGlare = item.SunGlare.Equals(rhs.SunGlare);
             ret.SunDamage = item.SunDamage.Equals(rhs.SunDamage);
@@ -4695,9 +4695,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FogNearColor?.Print(sb, "FogNearColor");
             }
-            if (printMask?.UnknownColor?.Overall ?? true)
+            if (printMask?.UnusedColor?.Overall ?? true)
             {
-                item.UnknownColor?.Print(sb, "UnknownColor");
+                item.UnusedColor?.Print(sb, "UnusedColor");
             }
             if (printMask?.AmbientColor?.Overall ?? true)
             {
@@ -4763,13 +4763,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FogFarHigh?.Print(sb, "FogFarHigh");
             }
-            if ((printMask?.NAM4?.Overall ?? true)
-                && item.NAM4 is {} NAM4Item)
+            if ((printMask?.UnusedNAM4?.Overall ?? true)
+                && item.UnusedNAM4 is {} UnusedNAM4Item)
             {
-                sb.AppendLine("NAM4 =>");
+                sb.AppendLine("UnusedNAM4 =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in NAM4Item)
+                    foreach (var subItem in UnusedNAM4Item)
                     {
                         using (sb.Brace())
                         {
@@ -4854,9 +4854,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.WindSpeed, "WindSpeed");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Unused, "Unused");
             }
             if (printMask?.TransDelta ?? true)
             {
@@ -5111,13 +5111,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isFogNearColorEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.UnknownColor) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.UnusedColor) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.UnknownColor, rhs.UnknownColor, out var lhsUnknownColor, out var rhsUnknownColor, out var isUnknownColorEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.UnusedColor, rhs.UnusedColor, out var lhsUnusedColor, out var rhsUnusedColor, out var isUnusedColorEqual))
                 {
-                    if (!((WeatherColorCommon)((IWeatherColorGetter)lhsUnknownColor).CommonInstance()!).Equals(lhsUnknownColor, rhsUnknownColor, equalsMask?.GetSubCrystal((int)Weather_FieldIndex.UnknownColor))) return false;
+                    if (!((WeatherColorCommon)((IWeatherColorGetter)lhsUnusedColor).CommonInstance()!).Equals(lhsUnusedColor, rhsUnusedColor, equalsMask?.GetSubCrystal((int)Weather_FieldIndex.UnusedColor))) return false;
                 }
-                else if (!isUnknownColorEqual) return false;
+                else if (!isUnusedColorEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.AmbientColor) ?? true))
             {
@@ -5247,9 +5247,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isFogFarHighEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.NAM4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.UnusedNAM4) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.NAM4, rhs.NAM4)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.UnusedNAM4, rhs.UnusedNAM4)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.FogDistanceDayNear) ?? true))
             {
@@ -5327,9 +5327,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.WindSpeed.Equals(rhs.WindSpeed)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.TransDelta) ?? true))
             {
@@ -5523,7 +5523,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.SkyUpperColor);
             hash.Add(item.FogNearColor);
-            hash.Add(item.UnknownColor);
+            hash.Add(item.UnusedColor);
             hash.Add(item.AmbientColor);
             hash.Add(item.SunlightColor);
             hash.Add(item.SunColor);
@@ -5540,9 +5540,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.MoonGlareColor);
             hash.Add(item.FogNearHigh);
             hash.Add(item.FogFarHigh);
-            if (item.NAM4 is {} NAM4item)
+            if (item.UnusedNAM4 is {} UnusedNAM4item)
             {
-                foreach (var subItem in NAM4item)
+                foreach (var subItem in UnusedNAM4item)
                 {
                     hash.Add(subItem);
                 }
@@ -5566,7 +5566,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.FogDistanceNightFarHeightMid);
             hash.Add(item.FogDistanceNightFarHeightRange);
             hash.Add(item.WindSpeed);
-            hash.Add(item.Unknown);
+            hash.Add(item.Unused);
             hash.Add(item.TransDelta);
             hash.Add(item.SunGlare);
             hash.Add(item.SunDamage);
@@ -5928,15 +5928,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.UnknownColor) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.UnusedColor) ?? true))
             {
-                errorMask?.PushIndex((int)Weather_FieldIndex.UnknownColor);
+                errorMask?.PushIndex((int)Weather_FieldIndex.UnusedColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.UnknownColor) ?? true))
+                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.UnusedColor) ?? true))
                     {
-                        item.UnknownColor = rhs.UnknownColor.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.UnknownColor),
+                        item.UnusedColor = rhs.UnusedColor.DeepCopy(
+                            copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.UnusedColor),
                             errorMask: errorMask);
                     }
                 }
@@ -6302,9 +6302,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.NAM4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.UnusedNAM4) ?? true))
             {
-                item.NAM4 = rhs.NAM4?.ToArray();
+                item.UnusedNAM4 = rhs.UnusedNAM4?.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.FogDistanceDayNear) ?? true))
             {
@@ -6382,9 +6382,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.WindSpeed = rhs.WindSpeed;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.TransDelta) ?? true))
             {
@@ -6866,9 +6866,9 @@ namespace Mutagen.Bethesda.Starfield
                     item: FogNearColorItem,
                     writer: writer,
                     translationParams: translationParams);
-                var UnknownColorItem = item.UnknownColor;
-                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)UnknownColorItem).BinaryWriteTranslator).Write(
-                    item: UnknownColorItem,
+                var UnusedColorItem = item.UnusedColor;
+                ((WeatherColorBinaryWriteTranslation)((IBinaryItem)UnusedColorItem).BinaryWriteTranslator).Write(
+                    item: UnusedColorItem,
                     writer: writer,
                     translationParams: translationParams);
                 var AmbientColorItem = item.AmbientColor;
@@ -6954,7 +6954,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Single>.Instance.Write(
                 writer: writer,
-                items: item.NAM4,
+                items: item.UnusedNAM4,
                 recordType: translationParams.ConvertToCustom(RecordTypes.NAM4),
                 transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.FNAM)))
@@ -7020,7 +7020,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.WindSpeed,
                     integerType: FloatIntegerType.Byte);
-                writer.Write(item.Unknown);
+                writer.Write(item.Unused);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.TransDelta,
@@ -7420,8 +7420,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.FogNearColor = Mutagen.Bethesda.Starfield.WeatherColor.CreateFromBinary(frame: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownColor");
-                    item.UnknownColor = Mutagen.Bethesda.Starfield.WeatherColor.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnusedColor");
+                    item.UnusedColor = Mutagen.Bethesda.Starfield.WeatherColor.CreateFromBinary(frame: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AmbientColor");
@@ -7491,12 +7491,12 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "NAM4");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UnusedNAM4");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM4 = BinaryOverlayArrayHelper.FloatSliceFromFixedSize(frame.ReadBytes(4 * 32), 32).ToArray();
+                    item.UnusedNAM4 = BinaryOverlayArrayHelper.FloatSliceFromFixedSize(frame.ReadBytes(4 * 32), 32).ToArray();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.ItemsBefore(frame, 32, 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weather_FieldIndex.NAM4;
+                    return (int)Weather_FieldIndex.UnusedNAM4;
                 }
                 case RecordTypeInts.FNAM:
                 {
@@ -7587,8 +7587,8 @@ namespace Mutagen.Bethesda.Starfield
                         integerType: FloatIntegerType.Byte);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
+                    item.Unused = dataFrame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TransDelta", true);
@@ -7972,11 +7972,11 @@ namespace Mutagen.Bethesda.Starfield
         private IWeatherColorGetter? _FogNearColor => _FogNearColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogNearColorLocation).Slice(0, _NAM0Location!.Value.Width - 32), _package) : default;
         public IWeatherColorGetter FogNearColor => _FogNearColor ?? new WeatherColor();
         #endregion
-        #region UnknownColor
-        private int _UnknownColorLocation => _NAM0Location!.Value.Min + 0x40;
-        private bool _UnknownColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _UnknownColorLocation + 1 >= 1;
-        private IWeatherColorGetter? _UnknownColor => _UnknownColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_UnknownColorLocation).Slice(0, _NAM0Location!.Value.Width - 64), _package) : default;
-        public IWeatherColorGetter UnknownColor => _UnknownColor ?? new WeatherColor();
+        #region UnusedColor
+        private int _UnusedColorLocation => _NAM0Location!.Value.Min + 0x40;
+        private bool _UnusedColor_IsSet => _NAM0Location.HasValue && _NAM0Location!.Value.Max - _UnusedColorLocation + 1 >= 1;
+        private IWeatherColorGetter? _UnusedColor => _UnusedColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_UnusedColorLocation).Slice(0, _NAM0Location!.Value.Width - 64), _package) : default;
+        public IWeatherColorGetter UnusedColor => _UnusedColor ?? new WeatherColor();
         #endregion
         #region AmbientColor
         private int _AmbientColorLocation => _NAM0Location!.Value.Min + 0x60;
@@ -8074,9 +8074,9 @@ namespace Mutagen.Bethesda.Starfield
         private IWeatherColorGetter? _FogFarHigh => _FogFarHigh_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_FogFarHighLocation).Slice(0, _NAM0Location!.Value.Width - 576), _package) : default;
         public IWeatherColorGetter FogFarHigh => _FogFarHigh ?? new WeatherColor();
         #endregion
-        #region NAM4
-        private int? _NAM4Location;
-        public ReadOnlyMemorySlice<Single>? NAM4 => _NAM4Location.HasValue ? BinaryOverlayArrayHelper.FloatSliceFromFixedSize(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM4Location.Value, _package.MetaData.Constants), amount: 32) : default(ReadOnlyMemorySlice<Single>?);
+        #region UnusedNAM4
+        private int? _UnusedNAM4Location;
+        public ReadOnlyMemorySlice<Single>? UnusedNAM4 => _UnusedNAM4Location.HasValue ? BinaryOverlayArrayHelper.FloatSliceFromFixedSize(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedNAM4Location.Value, _package.MetaData.Constants), amount: 32) : default(ReadOnlyMemorySlice<Single>?);
         #endregion
         private RangeInt32? _FNAMLocation;
         #region FogDistanceDayNear
@@ -8175,10 +8175,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _WindSpeed_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WindSpeedLocation + 1 >= 1;
         public Percent WindSpeed => _WindSpeed_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_WindSpeedLocation, 1), FloatIntegerType.Byte) : default(Percent);
         #endregion
-        #region Unknown
-        private int _UnknownLocation => _DATALocation!.Value.Min + 0x1;
-        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 2;
-        public UInt16 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnknownLocation, 2)) : default(UInt16);
+        #region Unused
+        private int _UnusedLocation => _DATALocation!.Value.Min + 0x1;
+        private bool _Unused_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnusedLocation + 1 >= 2;
+        public UInt16 Unused => _Unused_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnusedLocation, 2)) : default(UInt16);
         #endregion
         #region TransDelta
         private int _TransDeltaLocation => _DATALocation!.Value.Min + 0x3;
@@ -8473,8 +8473,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM4:
                 {
-                    _NAM4Location = (stream.Position - offset);
-                    return (int)Weather_FieldIndex.NAM4;
+                    _UnusedNAM4Location = (stream.Position - offset);
+                    return (int)Weather_FieldIndex.UnusedNAM4;
                 }
                 case RecordTypeInts.FNAM:
                 {

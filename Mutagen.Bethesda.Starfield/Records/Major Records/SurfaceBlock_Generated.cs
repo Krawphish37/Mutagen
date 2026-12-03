@@ -125,10 +125,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ISurfaceBlockGetter.SourceFile => this.SourceFile;
         #endregion
-        #region NAM1
-        public String? NAM1 { get; set; }
+        #region SourceName
+        public String? SourceName { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ISurfaceBlockGetter.NAM1 => this.NAM1;
+        String? ISurfaceBlockGetter.SourceName => this.SourceName;
         #endregion
         #region CellMin
         public P2Int? CellMin { get; set; }
@@ -198,7 +198,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.GridSamplingOverride = initialValue;
                 this.WaterHeight = initialValue;
                 this.SourceFile = initialValue;
-                this.NAM1 = initialValue;
+                this.SourceName = initialValue;
                 this.CellMin = initialValue;
                 this.CellMax = initialValue;
                 this.HeightRange = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(initialValue, new SurfaceBlockFloatItem.Mask<TItem>(initialValue));
@@ -227,7 +227,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem GridSamplingOverride,
                 TItem WaterHeight,
                 TItem SourceFile,
-                TItem NAM1,
+                TItem SourceName,
                 TItem CellMin,
                 TItem CellMax,
                 TItem HeightRange,
@@ -255,7 +255,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.GridSamplingOverride = GridSamplingOverride;
                 this.WaterHeight = WaterHeight;
                 this.SourceFile = SourceFile;
-                this.NAM1 = NAM1;
+                this.SourceName = SourceName;
                 this.CellMin = CellMin;
                 this.CellMax = CellMax;
                 this.HeightRange = new MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>(HeightRange, new SurfaceBlockFloatItem.Mask<TItem>(HeightRange));
@@ -283,7 +283,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem GridSamplingOverride;
             public TItem WaterHeight;
             public TItem SourceFile;
-            public TItem NAM1;
+            public TItem SourceName;
             public TItem CellMin;
             public TItem CellMax;
             public MaskItem<TItem, SurfaceBlockFloatItem.Mask<TItem>?>? HeightRange { get; set; }
@@ -313,7 +313,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.GridSamplingOverride, rhs.GridSamplingOverride)) return false;
                 if (!object.Equals(this.WaterHeight, rhs.WaterHeight)) return false;
                 if (!object.Equals(this.SourceFile, rhs.SourceFile)) return false;
-                if (!object.Equals(this.NAM1, rhs.NAM1)) return false;
+                if (!object.Equals(this.SourceName, rhs.SourceName)) return false;
                 if (!object.Equals(this.CellMin, rhs.CellMin)) return false;
                 if (!object.Equals(this.CellMax, rhs.CellMax)) return false;
                 if (!object.Equals(this.HeightRange, rhs.HeightRange)) return false;
@@ -335,7 +335,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.GridSamplingOverride);
                 hash.Add(this.WaterHeight);
                 hash.Add(this.SourceFile);
-                hash.Add(this.NAM1);
+                hash.Add(this.SourceName);
                 hash.Add(this.CellMin);
                 hash.Add(this.CellMax);
                 hash.Add(this.HeightRange);
@@ -391,7 +391,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.GridSamplingOverride)) return false;
                 if (!eval(this.WaterHeight)) return false;
                 if (!eval(this.SourceFile)) return false;
-                if (!eval(this.NAM1)) return false;
+                if (!eval(this.SourceName)) return false;
                 if (!eval(this.CellMin)) return false;
                 if (!eval(this.CellMax)) return false;
                 if (HeightRange != null)
@@ -449,7 +449,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.GridSamplingOverride)) return true;
                 if (eval(this.WaterHeight)) return true;
                 if (eval(this.SourceFile)) return true;
-                if (eval(this.NAM1)) return true;
+                if (eval(this.SourceName)) return true;
                 if (eval(this.CellMin)) return true;
                 if (eval(this.CellMax)) return true;
                 if (HeightRange != null)
@@ -512,7 +512,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.GridSamplingOverride = eval(this.GridSamplingOverride);
                 obj.WaterHeight = eval(this.WaterHeight);
                 obj.SourceFile = eval(this.SourceFile);
-                obj.NAM1 = eval(this.NAM1);
+                obj.SourceName = eval(this.SourceName);
                 obj.CellMin = eval(this.CellMin);
                 obj.CellMax = eval(this.CellMax);
                 obj.HeightRange = this.HeightRange == null ? null : new MaskItem<R, SurfaceBlockFloatItem.Mask<R>?>(eval(this.HeightRange.Overall), this.HeightRange.Specific?.Translate(eval));
@@ -615,9 +615,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SourceFile, "SourceFile");
                     }
-                    if (printMask?.NAM1 ?? true)
+                    if (printMask?.SourceName ?? true)
                     {
-                        sb.AppendItem(NAM1, "NAM1");
+                        sb.AppendItem(SourceName, "SourceName");
                     }
                     if (printMask?.CellMin ?? true)
                     {
@@ -658,7 +658,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? GridSamplingOverride;
             public Exception? WaterHeight;
             public Exception? SourceFile;
-            public Exception? NAM1;
+            public Exception? SourceName;
             public Exception? CellMin;
             public Exception? CellMax;
             public MaskItem<Exception?, SurfaceBlockFloatItem.ErrorMask?>? HeightRange;
@@ -695,8 +695,8 @@ namespace Mutagen.Bethesda.Starfield
                         return WaterHeight;
                     case SurfaceBlock_FieldIndex.SourceFile:
                         return SourceFile;
-                    case SurfaceBlock_FieldIndex.NAM1:
-                        return NAM1;
+                    case SurfaceBlock_FieldIndex.SourceName:
+                        return SourceName;
                     case SurfaceBlock_FieldIndex.CellMin:
                         return CellMin;
                     case SurfaceBlock_FieldIndex.CellMax:
@@ -751,8 +751,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SurfaceBlock_FieldIndex.SourceFile:
                         this.SourceFile = ex;
                         break;
-                    case SurfaceBlock_FieldIndex.NAM1:
-                        this.NAM1 = ex;
+                    case SurfaceBlock_FieldIndex.SourceName:
+                        this.SourceName = ex;
                         break;
                     case SurfaceBlock_FieldIndex.CellMin:
                         this.CellMin = ex;
@@ -813,8 +813,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SurfaceBlock_FieldIndex.SourceFile:
                         this.SourceFile = (Exception?)obj;
                         break;
-                    case SurfaceBlock_FieldIndex.NAM1:
-                        this.NAM1 = (Exception?)obj;
+                    case SurfaceBlock_FieldIndex.SourceName:
+                        this.SourceName = (Exception?)obj;
                         break;
                     case SurfaceBlock_FieldIndex.CellMin:
                         this.CellMin = (Exception?)obj;
@@ -849,7 +849,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (GridSamplingOverride != null) return true;
                 if (WaterHeight != null) return true;
                 if (SourceFile != null) return true;
-                if (NAM1 != null) return true;
+                if (SourceName != null) return true;
                 if (CellMin != null) return true;
                 if (CellMax != null) return true;
                 if (HeightRange != null) return true;
@@ -945,7 +945,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(SourceFile, "SourceFile");
                 }
                 {
-                    sb.AppendItem(NAM1, "NAM1");
+                    sb.AppendItem(SourceName, "SourceName");
                 }
                 {
                     sb.AppendItem(CellMin, "CellMin");
@@ -977,7 +977,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.GridSamplingOverride = this.GridSamplingOverride.Combine(rhs.GridSamplingOverride);
                 ret.WaterHeight = this.WaterHeight.Combine(rhs.WaterHeight);
                 ret.SourceFile = this.SourceFile.Combine(rhs.SourceFile);
-                ret.NAM1 = this.NAM1.Combine(rhs.NAM1);
+                ret.SourceName = this.SourceName.Combine(rhs.SourceName);
                 ret.CellMin = this.CellMin.Combine(rhs.CellMin);
                 ret.CellMax = this.CellMax.Combine(rhs.CellMax);
                 ret.HeightRange = this.HeightRange.Combine(rhs.HeightRange, (l, r) => l.Combine(r));
@@ -1016,7 +1016,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool GridSamplingOverride;
             public bool WaterHeight;
             public bool SourceFile;
-            public bool NAM1;
+            public bool SourceName;
             public bool CellMin;
             public bool CellMax;
             public SurfaceBlockFloatItem.TranslationMask? HeightRange;
@@ -1038,7 +1038,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.GridSamplingOverride = defaultOn;
                 this.WaterHeight = defaultOn;
                 this.SourceFile = defaultOn;
-                this.NAM1 = defaultOn;
+                this.SourceName = defaultOn;
                 this.CellMin = defaultOn;
                 this.CellMax = defaultOn;
                 this.SourceBlock = defaultOn;
@@ -1061,7 +1061,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((GridSamplingOverride, null));
                 ret.Add((WaterHeight, null));
                 ret.Add((SourceFile, null));
-                ret.Add((NAM1, null));
+                ret.Add((SourceName, null));
                 ret.Add((CellMin, null));
                 ret.Add((CellMax, null));
                 ret.Add((HeightRange != null ? HeightRange.OnOverall : DefaultOn, HeightRange?.GetCrystal()));
@@ -1230,7 +1230,7 @@ namespace Mutagen.Bethesda.Starfield
         new SurfaceBlock.GridSampling GridSamplingOverride { get; set; }
         new Single WaterHeight { get; set; }
         new String? SourceFile { get; set; }
-        new String? NAM1 { get; set; }
+        new String? SourceName { get; set; }
         new P2Int? CellMin { get; set; }
         new P2Int? CellMax { get; set; }
         new SurfaceBlockFloatItem? HeightRange { get; set; }
@@ -1266,7 +1266,7 @@ namespace Mutagen.Bethesda.Starfield
         SurfaceBlock.GridSampling GridSamplingOverride { get; }
         Single WaterHeight { get; }
         String? SourceFile { get; }
-        String? NAM1 { get; }
+        String? SourceName { get; }
         P2Int? CellMin { get; }
         P2Int? CellMax { get; }
         ISurfaceBlockFloatItemGetter? HeightRange { get; }
@@ -1461,7 +1461,7 @@ namespace Mutagen.Bethesda.Starfield
         GridSamplingOverride = 18,
         WaterHeight = 19,
         SourceFile = 20,
-        NAM1 = 21,
+        SourceName = 21,
         CellMin = 22,
         CellMax = 23,
         HeightRange = 24,
@@ -1585,7 +1585,7 @@ namespace Mutagen.Bethesda.Starfield
             item.GridSamplingOverride = default(SurfaceBlock.GridSampling);
             item.WaterHeight = default(Single);
             item.SourceFile = default;
-            item.NAM1 = default;
+            item.SourceName = default;
             item.CellMin = default;
             item.CellMax = default;
             item.HeightRange = null;
@@ -1718,7 +1718,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.GridSamplingOverride = item.GridSamplingOverride == rhs.GridSamplingOverride;
             ret.WaterHeight = item.WaterHeight.EqualsWithin(rhs.WaterHeight);
             ret.SourceFile = string.Equals(item.SourceFile, rhs.SourceFile);
-            ret.NAM1 = string.Equals(item.NAM1, rhs.NAM1);
+            ret.SourceName = string.Equals(item.SourceName, rhs.SourceName);
             ret.CellMin = item.CellMin.Equals(rhs.CellMin);
             ret.CellMax = item.CellMax.Equals(rhs.CellMax);
             ret.HeightRange = EqualsMaskHelper.EqualsHelper(
@@ -1848,10 +1848,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(SourceFileItem, "SourceFile");
             }
-            if ((printMask?.NAM1 ?? true)
-                && item.NAM1 is {} NAM1Item)
+            if ((printMask?.SourceName ?? true)
+                && item.SourceName is {} SourceNameItem)
             {
-                sb.AppendItem(NAM1Item, "NAM1");
+                sb.AppendItem(SourceNameItem, "SourceName");
             }
             if ((printMask?.CellMin ?? true)
                 && item.CellMin is {} CellMinItem)
@@ -1986,9 +1986,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.SourceFile, rhs.SourceFile)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.SourceName) ?? true))
             {
-                if (!string.Equals(lhs.NAM1, rhs.NAM1)) return false;
+                if (!string.Equals(lhs.SourceName, rhs.SourceName)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.CellMin) ?? true))
             {
@@ -2068,9 +2068,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(SourceFileitem);
             }
-            if (item.NAM1 is {} NAM1item)
+            if (item.SourceName is {} SourceNameitem)
             {
-                hash.Add(NAM1item);
+                hash.Add(SourceNameitem);
             }
             if (item.CellMin is {} CellMinitem)
             {
@@ -2359,9 +2359,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SourceFile = rhs.SourceFile;
             }
-            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.NAM1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.SourceName) ?? true))
             {
-                item.NAM1 = rhs.NAM1;
+                item.SourceName = rhs.SourceName;
             }
             if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.CellMin) ?? true))
             {
@@ -2642,7 +2642,7 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.NAM1,
+                item: item.SourceName,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1),
                 binaryType: StringBinaryType.NullTerminate);
             P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
@@ -2855,14 +2855,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM1:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM1");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SourceName");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NAM1 = StringBinaryTranslation.Instance.Parse(
+                    item.SourceName = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SurfaceBlock_FieldIndex.NAM1;
+                    return (int)SurfaceBlock_FieldIndex.SourceName;
                 }
                 case RecordTypeInts.NAM2:
                 {
@@ -2998,9 +2998,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _SourceFileLocation;
         public String? SourceFile => _SourceFileLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SourceFileLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region NAM1
-        private int? _NAM1Location;
-        public String? NAM1 => _NAM1Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM1Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region SourceName
+        private int? _SourceNameLocation;
+        public String? SourceName => _SourceNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SourceNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region CellMin
         private int? _CellMinLocation;
@@ -3163,8 +3163,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM1:
                 {
-                    _NAM1Location = (stream.Position - offset);
-                    return (int)SurfaceBlock_FieldIndex.NAM1;
+                    _SourceNameLocation = (stream.Position - offset);
+                    return (int)SurfaceBlock_FieldIndex.SourceName;
                 }
                 case RecordTypeInts.NAM2:
                 {

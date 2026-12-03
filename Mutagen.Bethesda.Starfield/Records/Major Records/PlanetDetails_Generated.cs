@@ -102,8 +102,8 @@ namespace Mutagen.Bethesda.Starfield
         #region PerihelionAngle
         public Single PerihelionAngle { get; set; } = default(Single);
         #endregion
-        #region Unknown2
-        public Int32 Unknown2 { get; set; } = default(Int32);
+        #region Unused
+        public Int32 Unused { get; set; } = default(Int32);
         #endregion
         #region StartAngleInDegrees
         public Single StartAngleInDegrees { get; set; } = default(Single);
@@ -179,7 +179,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.InnerHz = initialValue;
                 this.OuterHz = initialValue;
                 this.PerihelionAngle = initialValue;
-                this.Unknown2 = initialValue;
+                this.Unused = initialValue;
                 this.StartAngleInDegrees = initialValue;
                 this.YearLengthInDays = initialValue;
                 this.Asteroids = initialValue;
@@ -206,7 +206,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem InnerHz,
                 TItem OuterHz,
                 TItem PerihelionAngle,
-                TItem Unknown2,
+                TItem Unused,
                 TItem StartAngleInDegrees,
                 TItem YearLengthInDays,
                 TItem Asteroids,
@@ -231,7 +231,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.InnerHz = InnerHz;
                 this.OuterHz = OuterHz;
                 this.PerihelionAngle = PerihelionAngle;
-                this.Unknown2 = Unknown2;
+                this.Unused = Unused;
                 this.StartAngleInDegrees = StartAngleInDegrees;
                 this.YearLengthInDays = YearLengthInDays;
                 this.Asteroids = Asteroids;
@@ -266,7 +266,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem InnerHz;
             public TItem OuterHz;
             public TItem PerihelionAngle;
-            public TItem Unknown2;
+            public TItem Unused;
             public TItem StartAngleInDegrees;
             public TItem YearLengthInDays;
             public TItem Asteroids;
@@ -302,7 +302,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.InnerHz, rhs.InnerHz)) return false;
                 if (!object.Equals(this.OuterHz, rhs.OuterHz)) return false;
                 if (!object.Equals(this.PerihelionAngle, rhs.PerihelionAngle)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.StartAngleInDegrees, rhs.StartAngleInDegrees)) return false;
                 if (!object.Equals(this.YearLengthInDays, rhs.YearLengthInDays)) return false;
                 if (!object.Equals(this.Asteroids, rhs.Asteroids)) return false;
@@ -331,7 +331,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.InnerHz);
                 hash.Add(this.OuterHz);
                 hash.Add(this.PerihelionAngle);
-                hash.Add(this.Unknown2);
+                hash.Add(this.Unused);
                 hash.Add(this.StartAngleInDegrees);
                 hash.Add(this.YearLengthInDays);
                 hash.Add(this.Asteroids);
@@ -363,7 +363,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.InnerHz)) return false;
                 if (!eval(this.OuterHz)) return false;
                 if (!eval(this.PerihelionAngle)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unused)) return false;
                 if (!eval(this.StartAngleInDegrees)) return false;
                 if (!eval(this.YearLengthInDays)) return false;
                 if (!eval(this.Asteroids)) return false;
@@ -394,7 +394,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.InnerHz)) return true;
                 if (eval(this.OuterHz)) return true;
                 if (eval(this.PerihelionAngle)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unused)) return true;
                 if (eval(this.StartAngleInDegrees)) return true;
                 if (eval(this.YearLengthInDays)) return true;
                 if (eval(this.Asteroids)) return true;
@@ -432,7 +432,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.InnerHz = eval(this.InnerHz);
                 obj.OuterHz = eval(this.OuterHz);
                 obj.PerihelionAngle = eval(this.PerihelionAngle);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unused = eval(this.Unused);
                 obj.StartAngleInDegrees = eval(this.StartAngleInDegrees);
                 obj.YearLengthInDays = eval(this.YearLengthInDays);
                 obj.Asteroids = eval(this.Asteroids);
@@ -525,9 +525,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PerihelionAngle, "PerihelionAngle");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(Unused, "Unused");
                     }
                     if (printMask?.StartAngleInDegrees ?? true)
                     {
@@ -594,7 +594,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? InnerHz;
             public Exception? OuterHz;
             public Exception? PerihelionAngle;
-            public Exception? Unknown2;
+            public Exception? Unused;
             public Exception? StartAngleInDegrees;
             public Exception? YearLengthInDays;
             public Exception? Asteroids;
@@ -643,8 +643,8 @@ namespace Mutagen.Bethesda.Starfield
                         return OuterHz;
                     case PlanetDetails_FieldIndex.PerihelionAngle:
                         return PerihelionAngle;
-                    case PlanetDetails_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case PlanetDetails_FieldIndex.Unused:
+                        return Unused;
                     case PlanetDetails_FieldIndex.StartAngleInDegrees:
                         return StartAngleInDegrees;
                     case PlanetDetails_FieldIndex.YearLengthInDays:
@@ -718,8 +718,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetDetails_FieldIndex.PerihelionAngle:
                         this.PerihelionAngle = ex;
                         break;
-                    case PlanetDetails_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case PlanetDetails_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     case PlanetDetails_FieldIndex.StartAngleInDegrees:
                         this.StartAngleInDegrees = ex;
@@ -800,8 +800,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetDetails_FieldIndex.PerihelionAngle:
                         this.PerihelionAngle = (Exception?)obj;
                         break;
-                    case PlanetDetails_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case PlanetDetails_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     case PlanetDetails_FieldIndex.StartAngleInDegrees:
                         this.StartAngleInDegrees = (Exception?)obj;
@@ -846,7 +846,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (InnerHz != null) return true;
                 if (OuterHz != null) return true;
                 if (PerihelionAngle != null) return true;
-                if (Unknown2 != null) return true;
+                if (Unused != null) return true;
                 if (StartAngleInDegrees != null) return true;
                 if (YearLengthInDays != null) return true;
                 if (Asteroids != null) return true;
@@ -930,7 +930,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(PerihelionAngle, "PerihelionAngle");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 {
                     sb.AppendItem(StartAngleInDegrees, "StartAngleInDegrees");
@@ -975,7 +975,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.InnerHz = this.InnerHz.Combine(rhs.InnerHz);
                 ret.OuterHz = this.OuterHz.Combine(rhs.OuterHz);
                 ret.PerihelionAngle = this.PerihelionAngle.Combine(rhs.PerihelionAngle);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.StartAngleInDegrees = this.StartAngleInDegrees.Combine(rhs.StartAngleInDegrees);
                 ret.YearLengthInDays = this.YearLengthInDays.Combine(rhs.YearLengthInDays);
                 ret.Asteroids = this.Asteroids.Combine(rhs.Asteroids);
@@ -1022,7 +1022,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool InnerHz;
             public bool OuterHz;
             public bool PerihelionAngle;
-            public bool Unknown2;
+            public bool Unused;
             public bool StartAngleInDegrees;
             public bool YearLengthInDays;
             public bool Asteroids;
@@ -1055,7 +1055,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.InnerHz = defaultOn;
                 this.OuterHz = defaultOn;
                 this.PerihelionAngle = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.Unused = defaultOn;
                 this.StartAngleInDegrees = defaultOn;
                 this.YearLengthInDays = defaultOn;
                 this.Asteroids = defaultOn;
@@ -1094,7 +1094,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((InnerHz, null));
                 ret.Add((OuterHz, null));
                 ret.Add((PerihelionAngle, null));
-                ret.Add((Unknown2, null));
+                ret.Add((Unused, null));
                 ret.Add((StartAngleInDegrees, null));
                 ret.Add((YearLengthInDays, null));
                 ret.Add((Asteroids, null));
@@ -1190,7 +1190,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single InnerHz { get; set; }
         new Single OuterHz { get; set; }
         new Single PerihelionAngle { get; set; }
-        new Int32 Unknown2 { get; set; }
+        new Int32 Unused { get; set; }
         new Single StartAngleInDegrees { get; set; }
         new Single YearLengthInDays { get; set; }
         new UInt32 Asteroids { get; set; }
@@ -1228,7 +1228,7 @@ namespace Mutagen.Bethesda.Starfield
         Single InnerHz { get; }
         Single OuterHz { get; }
         Single PerihelionAngle { get; }
-        Int32 Unknown2 { get; }
+        Int32 Unused { get; }
         Single StartAngleInDegrees { get; }
         Single YearLengthInDays { get; }
         UInt32 Asteroids { get; }
@@ -1421,7 +1421,7 @@ namespace Mutagen.Bethesda.Starfield
         InnerHz = 14,
         OuterHz = 15,
         PerihelionAngle = 16,
-        Unknown2 = 17,
+        Unused = 17,
         StartAngleInDegrees = 18,
         YearLengthInDays = 19,
         Asteroids = 20,
@@ -1530,7 +1530,7 @@ namespace Mutagen.Bethesda.Starfield
             item.InnerHz = default(Single);
             item.OuterHz = default(Single);
             item.PerihelionAngle = default(Single);
-            item.Unknown2 = default(Int32);
+            item.Unused = default(Int32);
             item.StartAngleInDegrees = default(Single);
             item.YearLengthInDays = default(Single);
             item.Asteroids = default(UInt32);
@@ -1607,7 +1607,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.InnerHz = item.InnerHz.EqualsWithin(rhs.InnerHz);
             ret.OuterHz = item.OuterHz.EqualsWithin(rhs.OuterHz);
             ret.PerihelionAngle = item.PerihelionAngle.EqualsWithin(rhs.PerihelionAngle);
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unused = item.Unused == rhs.Unused;
             ret.StartAngleInDegrees = item.StartAngleInDegrees.EqualsWithin(rhs.StartAngleInDegrees);
             ret.YearLengthInDays = item.YearLengthInDays.EqualsWithin(rhs.YearLengthInDays);
             ret.Asteroids = item.Asteroids == rhs.Asteroids;
@@ -1726,9 +1726,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.PerihelionAngle, "PerihelionAngle");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.Unused, "Unused");
             }
             if (printMask?.StartAngleInDegrees ?? true)
             {
@@ -1831,9 +1831,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.PerihelionAngle.EqualsWithin(rhs.PerihelionAngle)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.StartAngleInDegrees) ?? true))
             {
@@ -1882,7 +1882,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.InnerHz);
             hash.Add(item.OuterHz);
             hash.Add(item.PerihelionAngle);
-            hash.Add(item.Unknown2);
+            hash.Add(item.Unused);
             hash.Add(item.StartAngleInDegrees);
             hash.Add(item.YearLengthInDays);
             hash.Add(item.Asteroids);
@@ -1989,9 +1989,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.PerihelionAngle = rhs.PerihelionAngle;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.Unused) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.StartAngleInDegrees) ?? true))
             {
@@ -2178,7 +2178,7 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.PerihelionAngle);
-            writer.Write(item.Unknown2);
+            writer.Write(item.Unused);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.StartAngleInDegrees);
@@ -2304,8 +2304,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PerihelionAngle");
             item.PerihelionAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartAngleInDegrees");
             item.StartAngleInDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -2435,7 +2435,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single InnerHz => _structData.Slice(SpecialEndingPos + 0x1C, 0x4).Float();
         public Single OuterHz => _structData.Slice(SpecialEndingPos + 0x20, 0x4).Float();
         public Single PerihelionAngle => _structData.Slice(SpecialEndingPos + 0x24, 0x4).Float();
-        public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(SpecialEndingPos + 0x28, 0x4));
+        public Int32 Unused => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(SpecialEndingPos + 0x28, 0x4));
         public Single StartAngleInDegrees => _structData.Slice(SpecialEndingPos + 0x2C, 0x4).Float();
         public Single YearLengthInDays => _structData.Slice(SpecialEndingPos + 0x30, 0x4).Float();
         public UInt32 Asteroids => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(SpecialEndingPos + 0x34, 0x4));

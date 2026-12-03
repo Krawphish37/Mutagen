@@ -376,14 +376,14 @@ namespace Mutagen.Bethesda.Starfield
         #region Timestamp
         public Int32 Timestamp { get; set; } = default(Int32);
         #endregion
-        #region UnknownGroupData
-        public Int32 UnknownGroupData { get; set; } = default(Int32);
+        #region UnusedGroupData
+        public Int32 UnusedGroupData { get; set; } = default(Int32);
         #endregion
         #region PersistentTimestamp
         public Int32 PersistentTimestamp { get; set; } = default(Int32);
         #endregion
-        #region PersistentUnknownGroupData
-        public Int32 PersistentUnknownGroupData { get; set; } = default(Int32);
+        #region PersistentUnusedGroupData
+        public Int32 PersistentUnusedGroupData { get; set; } = default(Int32);
         #endregion
         #region Persistent
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -402,8 +402,8 @@ namespace Mutagen.Bethesda.Starfield
         #region TemporaryTimestamp
         public Int32 TemporaryTimestamp { get; set; } = default(Int32);
         #endregion
-        #region TemporaryUnknownGroupData
-        public Int32 TemporaryUnknownGroupData { get; set; } = default(Int32);
+        #region TemporaryUnusedGroupData
+        public Int32 TemporaryUnusedGroupData { get; set; } = default(Int32);
         #endregion
         #region Temporary
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -476,12 +476,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.NumTraversalFluffBytes = initialValue;
                 this.NavigationMeshes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>(initialValue, []);
                 this.Timestamp = initialValue;
-                this.UnknownGroupData = initialValue;
+                this.UnusedGroupData = initialValue;
                 this.PersistentTimestamp = initialValue;
-                this.PersistentUnknownGroupData = initialValue;
+                this.PersistentUnusedGroupData = initialValue;
                 this.Persistent = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>(initialValue, []);
                 this.TemporaryTimestamp = initialValue;
-                this.TemporaryUnknownGroupData = initialValue;
+                this.TemporaryUnusedGroupData = initialValue;
                 this.Temporary = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>(initialValue, []);
             }
 
@@ -527,12 +527,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NumTraversalFluffBytes,
                 TItem NavigationMeshes,
                 TItem Timestamp,
-                TItem UnknownGroupData,
+                TItem UnusedGroupData,
                 TItem PersistentTimestamp,
-                TItem PersistentUnknownGroupData,
+                TItem PersistentUnusedGroupData,
                 TItem Persistent,
                 TItem TemporaryTimestamp,
-                TItem TemporaryUnknownGroupData,
+                TItem TemporaryUnusedGroupData,
                 TItem Temporary)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -577,12 +577,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.NumTraversalFluffBytes = NumTraversalFluffBytes;
                 this.NavigationMeshes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>(NavigationMeshes, []);
                 this.Timestamp = Timestamp;
-                this.UnknownGroupData = UnknownGroupData;
+                this.UnusedGroupData = UnusedGroupData;
                 this.PersistentTimestamp = PersistentTimestamp;
-                this.PersistentUnknownGroupData = PersistentUnknownGroupData;
+                this.PersistentUnusedGroupData = PersistentUnusedGroupData;
                 this.Persistent = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>(Persistent, []);
                 this.TemporaryTimestamp = TemporaryTimestamp;
-                this.TemporaryUnknownGroupData = TemporaryUnknownGroupData;
+                this.TemporaryUnusedGroupData = TemporaryUnusedGroupData;
                 this.Temporary = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>(Temporary, []);
             }
 
@@ -627,12 +627,12 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NumTraversalFluffBytes;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavigationMesh.Mask<TItem>?>>?>? NavigationMeshes;
             public TItem Timestamp;
-            public TItem UnknownGroupData;
+            public TItem UnusedGroupData;
             public TItem PersistentTimestamp;
-            public TItem PersistentUnknownGroupData;
+            public TItem PersistentUnusedGroupData;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>? Persistent;
             public TItem TemporaryTimestamp;
-            public TItem TemporaryUnknownGroupData;
+            public TItem TemporaryUnusedGroupData;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, IMask<TItem>?>>?>? Temporary;
             #endregion
 
@@ -679,12 +679,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NumTraversalFluffBytes, rhs.NumTraversalFluffBytes)) return false;
                 if (!object.Equals(this.NavigationMeshes, rhs.NavigationMeshes)) return false;
                 if (!object.Equals(this.Timestamp, rhs.Timestamp)) return false;
-                if (!object.Equals(this.UnknownGroupData, rhs.UnknownGroupData)) return false;
+                if (!object.Equals(this.UnusedGroupData, rhs.UnusedGroupData)) return false;
                 if (!object.Equals(this.PersistentTimestamp, rhs.PersistentTimestamp)) return false;
-                if (!object.Equals(this.PersistentUnknownGroupData, rhs.PersistentUnknownGroupData)) return false;
+                if (!object.Equals(this.PersistentUnusedGroupData, rhs.PersistentUnusedGroupData)) return false;
                 if (!object.Equals(this.Persistent, rhs.Persistent)) return false;
                 if (!object.Equals(this.TemporaryTimestamp, rhs.TemporaryTimestamp)) return false;
-                if (!object.Equals(this.TemporaryUnknownGroupData, rhs.TemporaryUnknownGroupData)) return false;
+                if (!object.Equals(this.TemporaryUnusedGroupData, rhs.TemporaryUnusedGroupData)) return false;
                 if (!object.Equals(this.Temporary, rhs.Temporary)) return false;
                 return true;
             }
@@ -723,12 +723,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NumTraversalFluffBytes);
                 hash.Add(this.NavigationMeshes);
                 hash.Add(this.Timestamp);
-                hash.Add(this.UnknownGroupData);
+                hash.Add(this.UnusedGroupData);
                 hash.Add(this.PersistentTimestamp);
-                hash.Add(this.PersistentUnknownGroupData);
+                hash.Add(this.PersistentUnusedGroupData);
                 hash.Add(this.Persistent);
                 hash.Add(this.TemporaryTimestamp);
-                hash.Add(this.TemporaryUnknownGroupData);
+                hash.Add(this.TemporaryUnusedGroupData);
                 hash.Add(this.Temporary);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -865,9 +865,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Timestamp)) return false;
-                if (!eval(this.UnknownGroupData)) return false;
+                if (!eval(this.UnusedGroupData)) return false;
                 if (!eval(this.PersistentTimestamp)) return false;
-                if (!eval(this.PersistentUnknownGroupData)) return false;
+                if (!eval(this.PersistentUnusedGroupData)) return false;
                 if (this.Persistent != null)
                 {
                     if (!eval(this.Persistent.Overall)) return false;
@@ -881,7 +881,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.TemporaryTimestamp)) return false;
-                if (!eval(this.TemporaryUnknownGroupData)) return false;
+                if (!eval(this.TemporaryUnusedGroupData)) return false;
                 if (this.Temporary != null)
                 {
                     if (!eval(this.Temporary.Overall)) return false;
@@ -1027,9 +1027,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Timestamp)) return true;
-                if (eval(this.UnknownGroupData)) return true;
+                if (eval(this.UnusedGroupData)) return true;
                 if (eval(this.PersistentTimestamp)) return true;
-                if (eval(this.PersistentUnknownGroupData)) return true;
+                if (eval(this.PersistentUnusedGroupData)) return true;
                 if (this.Persistent != null)
                 {
                     if (eval(this.Persistent.Overall)) return true;
@@ -1043,7 +1043,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.TemporaryTimestamp)) return true;
-                if (eval(this.TemporaryUnknownGroupData)) return true;
+                if (eval(this.TemporaryUnusedGroupData)) return true;
                 if (this.Temporary != null)
                 {
                     if (eval(this.Temporary.Overall)) return true;
@@ -1201,9 +1201,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Timestamp = eval(this.Timestamp);
-                obj.UnknownGroupData = eval(this.UnknownGroupData);
+                obj.UnusedGroupData = eval(this.UnusedGroupData);
                 obj.PersistentTimestamp = eval(this.PersistentTimestamp);
-                obj.PersistentUnknownGroupData = eval(this.PersistentUnknownGroupData);
+                obj.PersistentUnusedGroupData = eval(this.PersistentUnusedGroupData);
                 if (Persistent != null)
                 {
                     obj.Persistent = new MaskItem<R, IEnumerable<MaskItemIndexed<R, IMask<R>?>>?>(eval(this.Persistent.Overall), []);
@@ -1221,7 +1221,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.TemporaryTimestamp = eval(this.TemporaryTimestamp);
-                obj.TemporaryUnknownGroupData = eval(this.TemporaryUnknownGroupData);
+                obj.TemporaryUnusedGroupData = eval(this.TemporaryUnusedGroupData);
                 if (Temporary != null)
                 {
                     obj.Temporary = new MaskItem<R, IEnumerable<MaskItemIndexed<R, IMask<R>?>>?>(eval(this.Temporary.Overall), []);
@@ -1489,17 +1489,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Timestamp, "Timestamp");
                     }
-                    if (printMask?.UnknownGroupData ?? true)
+                    if (printMask?.UnusedGroupData ?? true)
                     {
-                        sb.AppendItem(UnknownGroupData, "UnknownGroupData");
+                        sb.AppendItem(UnusedGroupData, "UnusedGroupData");
                     }
                     if (printMask?.PersistentTimestamp ?? true)
                     {
                         sb.AppendItem(PersistentTimestamp, "PersistentTimestamp");
                     }
-                    if (printMask?.PersistentUnknownGroupData ?? true)
+                    if (printMask?.PersistentUnusedGroupData ?? true)
                     {
-                        sb.AppendItem(PersistentUnknownGroupData, "PersistentUnknownGroupData");
+                        sb.AppendItem(PersistentUnusedGroupData, "PersistentUnusedGroupData");
                     }
                     if ((printMask?.Persistent?.Overall ?? true)
                         && Persistent is {} PersistentItem)
@@ -1524,9 +1524,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(TemporaryTimestamp, "TemporaryTimestamp");
                     }
-                    if (printMask?.TemporaryUnknownGroupData ?? true)
+                    if (printMask?.TemporaryUnusedGroupData ?? true)
                     {
-                        sb.AppendItem(TemporaryUnknownGroupData, "TemporaryUnknownGroupData");
+                        sb.AppendItem(TemporaryUnusedGroupData, "TemporaryUnusedGroupData");
                     }
                     if ((printMask?.Temporary?.Overall ?? true)
                         && Temporary is {} TemporaryItem)
@@ -1590,12 +1590,12 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NumTraversalFluffBytes;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMesh.ErrorMask?>>?>? NavigationMeshes;
             public Exception? Timestamp;
-            public Exception? UnknownGroupData;
+            public Exception? UnusedGroupData;
             public Exception? PersistentTimestamp;
-            public Exception? PersistentUnknownGroupData;
+            public Exception? PersistentUnusedGroupData;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>? Persistent;
             public Exception? TemporaryTimestamp;
-            public Exception? TemporaryUnknownGroupData;
+            public Exception? TemporaryUnusedGroupData;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>? Temporary;
             #endregion
 
@@ -1669,18 +1669,18 @@ namespace Mutagen.Bethesda.Starfield
                         return NavigationMeshes;
                     case Cell_FieldIndex.Timestamp:
                         return Timestamp;
-                    case Cell_FieldIndex.UnknownGroupData:
-                        return UnknownGroupData;
+                    case Cell_FieldIndex.UnusedGroupData:
+                        return UnusedGroupData;
                     case Cell_FieldIndex.PersistentTimestamp:
                         return PersistentTimestamp;
-                    case Cell_FieldIndex.PersistentUnknownGroupData:
-                        return PersistentUnknownGroupData;
+                    case Cell_FieldIndex.PersistentUnusedGroupData:
+                        return PersistentUnusedGroupData;
                     case Cell_FieldIndex.Persistent:
                         return Persistent;
                     case Cell_FieldIndex.TemporaryTimestamp:
                         return TemporaryTimestamp;
-                    case Cell_FieldIndex.TemporaryUnknownGroupData:
-                        return TemporaryUnknownGroupData;
+                    case Cell_FieldIndex.TemporaryUnusedGroupData:
+                        return TemporaryUnusedGroupData;
                     case Cell_FieldIndex.Temporary:
                         return Temporary;
                     default:
@@ -1789,14 +1789,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.Timestamp:
                         this.Timestamp = ex;
                         break;
-                    case Cell_FieldIndex.UnknownGroupData:
-                        this.UnknownGroupData = ex;
+                    case Cell_FieldIndex.UnusedGroupData:
+                        this.UnusedGroupData = ex;
                         break;
                     case Cell_FieldIndex.PersistentTimestamp:
                         this.PersistentTimestamp = ex;
                         break;
-                    case Cell_FieldIndex.PersistentUnknownGroupData:
-                        this.PersistentUnknownGroupData = ex;
+                    case Cell_FieldIndex.PersistentUnusedGroupData:
+                        this.PersistentUnusedGroupData = ex;
                         break;
                     case Cell_FieldIndex.Persistent:
                         this.Persistent = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>(ex, null);
@@ -1804,8 +1804,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.TemporaryTimestamp:
                         this.TemporaryTimestamp = ex;
                         break;
-                    case Cell_FieldIndex.TemporaryUnknownGroupData:
-                        this.TemporaryUnknownGroupData = ex;
+                    case Cell_FieldIndex.TemporaryUnusedGroupData:
+                        this.TemporaryUnusedGroupData = ex;
                         break;
                     case Cell_FieldIndex.Temporary:
                         this.Temporary = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>(ex, null);
@@ -1917,14 +1917,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.Timestamp:
                         this.Timestamp = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.UnknownGroupData:
-                        this.UnknownGroupData = (Exception?)obj;
+                    case Cell_FieldIndex.UnusedGroupData:
+                        this.UnusedGroupData = (Exception?)obj;
                         break;
                     case Cell_FieldIndex.PersistentTimestamp:
                         this.PersistentTimestamp = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.PersistentUnknownGroupData:
-                        this.PersistentUnknownGroupData = (Exception?)obj;
+                    case Cell_FieldIndex.PersistentUnusedGroupData:
+                        this.PersistentUnusedGroupData = (Exception?)obj;
                         break;
                     case Cell_FieldIndex.Persistent:
                         this.Persistent = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>)obj;
@@ -1932,8 +1932,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.TemporaryTimestamp:
                         this.TemporaryTimestamp = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.TemporaryUnknownGroupData:
-                        this.TemporaryUnknownGroupData = (Exception?)obj;
+                    case Cell_FieldIndex.TemporaryUnusedGroupData:
+                        this.TemporaryUnusedGroupData = (Exception?)obj;
                         break;
                     case Cell_FieldIndex.Temporary:
                         this.Temporary = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>)obj;
@@ -1979,12 +1979,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (NumTraversalFluffBytes != null) return true;
                 if (NavigationMeshes != null) return true;
                 if (Timestamp != null) return true;
-                if (UnknownGroupData != null) return true;
+                if (UnusedGroupData != null) return true;
                 if (PersistentTimestamp != null) return true;
-                if (PersistentUnknownGroupData != null) return true;
+                if (PersistentUnusedGroupData != null) return true;
                 if (Persistent != null) return true;
                 if (TemporaryTimestamp != null) return true;
-                if (TemporaryUnknownGroupData != null) return true;
+                if (TemporaryUnusedGroupData != null) return true;
                 if (Temporary != null) return true;
                 return false;
             }
@@ -2206,13 +2206,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Timestamp, "Timestamp");
                 }
                 {
-                    sb.AppendItem(UnknownGroupData, "UnknownGroupData");
+                    sb.AppendItem(UnusedGroupData, "UnusedGroupData");
                 }
                 {
                     sb.AppendItem(PersistentTimestamp, "PersistentTimestamp");
                 }
                 {
-                    sb.AppendItem(PersistentUnknownGroupData, "PersistentUnknownGroupData");
+                    sb.AppendItem(PersistentUnusedGroupData, "PersistentUnusedGroupData");
                 }
                 if (Persistent is {} PersistentItem)
                 {
@@ -2236,7 +2236,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(TemporaryTimestamp, "TemporaryTimestamp");
                 }
                 {
-                    sb.AppendItem(TemporaryUnknownGroupData, "TemporaryUnknownGroupData");
+                    sb.AppendItem(TemporaryUnusedGroupData, "TemporaryUnusedGroupData");
                 }
                 if (Temporary is {} TemporaryItem)
                 {
@@ -2296,12 +2296,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NumTraversalFluffBytes = this.NumTraversalFluffBytes.Combine(rhs.NumTraversalFluffBytes);
                 ret.NavigationMeshes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavigationMesh.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.NavigationMeshes?.Overall, rhs.NavigationMeshes?.Overall), Noggog.ExceptionExt.Combine(this.NavigationMeshes?.Specific, rhs.NavigationMeshes?.Specific));
                 ret.Timestamp = this.Timestamp.Combine(rhs.Timestamp);
-                ret.UnknownGroupData = this.UnknownGroupData.Combine(rhs.UnknownGroupData);
+                ret.UnusedGroupData = this.UnusedGroupData.Combine(rhs.UnusedGroupData);
                 ret.PersistentTimestamp = this.PersistentTimestamp.Combine(rhs.PersistentTimestamp);
-                ret.PersistentUnknownGroupData = this.PersistentUnknownGroupData.Combine(rhs.PersistentUnknownGroupData);
+                ret.PersistentUnusedGroupData = this.PersistentUnusedGroupData.Combine(rhs.PersistentUnusedGroupData);
                 ret.Persistent = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Persistent?.Overall, rhs.Persistent?.Overall), Noggog.ExceptionExt.Combine(this.Persistent?.Specific, rhs.Persistent?.Specific));
                 ret.TemporaryTimestamp = this.TemporaryTimestamp.Combine(rhs.TemporaryTimestamp);
-                ret.TemporaryUnknownGroupData = this.TemporaryUnknownGroupData.Combine(rhs.TemporaryUnknownGroupData);
+                ret.TemporaryUnusedGroupData = this.TemporaryUnusedGroupData.Combine(rhs.TemporaryUnusedGroupData);
                 ret.Temporary = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, IErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Temporary?.Overall, rhs.Temporary?.Overall), Noggog.ExceptionExt.Combine(this.Temporary?.Specific, rhs.Temporary?.Specific));
                 return ret;
             }
@@ -2357,12 +2357,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool NumTraversalFluffBytes;
             public NavigationMesh.TranslationMask? NavigationMeshes;
             public bool Timestamp;
-            public bool UnknownGroupData;
+            public bool UnusedGroupData;
             public bool PersistentTimestamp;
-            public bool PersistentUnknownGroupData;
+            public bool PersistentUnusedGroupData;
             public bool Persistent;
             public bool TemporaryTimestamp;
-            public bool TemporaryUnknownGroupData;
+            public bool TemporaryUnusedGroupData;
             public bool Temporary;
             #endregion
 
@@ -2393,12 +2393,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.EnvironmentMap = defaultOn;
                 this.NumTraversalFluffBytes = defaultOn;
                 this.Timestamp = defaultOn;
-                this.UnknownGroupData = defaultOn;
+                this.UnusedGroupData = defaultOn;
                 this.PersistentTimestamp = defaultOn;
-                this.PersistentUnknownGroupData = defaultOn;
+                this.PersistentUnusedGroupData = defaultOn;
                 this.Persistent = defaultOn;
                 this.TemporaryTimestamp = defaultOn;
-                this.TemporaryUnknownGroupData = defaultOn;
+                this.TemporaryUnusedGroupData = defaultOn;
                 this.Temporary = defaultOn;
             }
 
@@ -2439,12 +2439,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NumTraversalFluffBytes, null));
                 ret.Add((NavigationMeshes == null ? DefaultOn : !NavigationMeshes.GetCrystal().CopyNothing, NavigationMeshes?.GetCrystal()));
                 ret.Add((Timestamp, null));
-                ret.Add((UnknownGroupData, null));
+                ret.Add((UnusedGroupData, null));
                 ret.Add((PersistentTimestamp, null));
-                ret.Add((PersistentUnknownGroupData, null));
+                ret.Add((PersistentUnusedGroupData, null));
                 ret.Add((Persistent, null));
                 ret.Add((TemporaryTimestamp, null));
-                ret.Add((TemporaryUnknownGroupData, null));
+                ret.Add((TemporaryUnusedGroupData, null));
                 ret.Add((Temporary, null));
             }
 
@@ -2684,12 +2684,12 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32 NumTraversalFluffBytes { get; set; }
         new ExtendedList<NavigationMesh> NavigationMeshes { get; }
         new Int32 Timestamp { get; set; }
-        new Int32 UnknownGroupData { get; set; }
+        new Int32 UnusedGroupData { get; set; }
         new Int32 PersistentTimestamp { get; set; }
-        new Int32 PersistentUnknownGroupData { get; set; }
+        new Int32 PersistentUnusedGroupData { get; set; }
         new ExtendedList<IPlaced> Persistent { get; }
         new Int32 TemporaryTimestamp { get; set; }
-        new Int32 TemporaryUnknownGroupData { get; set; }
+        new Int32 TemporaryUnusedGroupData { get; set; }
         new ExtendedList<IPlaced> Temporary { get; }
         #region Mutagen
         new Cell.MajorFlag MajorFlags { get; set; }
@@ -2759,12 +2759,12 @@ namespace Mutagen.Bethesda.Starfield
         UInt32 NumTraversalFluffBytes { get; }
         IReadOnlyList<INavigationMeshGetter> NavigationMeshes { get; }
         Int32 Timestamp { get; }
-        Int32 UnknownGroupData { get; }
+        Int32 UnusedGroupData { get; }
         Int32 PersistentTimestamp { get; }
-        Int32 PersistentUnknownGroupData { get; }
+        Int32 PersistentUnusedGroupData { get; }
         IReadOnlyList<IPlacedGetter> Persistent { get; }
         Int32 TemporaryTimestamp { get; }
-        Int32 TemporaryUnknownGroupData { get; }
+        Int32 TemporaryUnusedGroupData { get; }
         IReadOnlyList<IPlacedGetter> Temporary { get; }
 
         #region Mutagen
@@ -3206,12 +3206,12 @@ namespace Mutagen.Bethesda.Starfield
         NumTraversalFluffBytes = 38,
         NavigationMeshes = 39,
         Timestamp = 40,
-        UnknownGroupData = 41,
+        UnusedGroupData = 41,
         PersistentTimestamp = 42,
-        PersistentUnknownGroupData = 43,
+        PersistentUnusedGroupData = 43,
         Persistent = 44,
         TemporaryTimestamp = 45,
-        TemporaryUnknownGroupData = 46,
+        TemporaryUnusedGroupData = 46,
         Temporary = 47,
     }
     #endregion
@@ -3389,12 +3389,12 @@ namespace Mutagen.Bethesda.Starfield
             item.NumTraversalFluffBytes = default(UInt32);
             item.NavigationMeshes.Clear();
             item.Timestamp = default(Int32);
-            item.UnknownGroupData = default(Int32);
+            item.UnusedGroupData = default(Int32);
             item.PersistentTimestamp = default(Int32);
-            item.PersistentUnknownGroupData = default(Int32);
+            item.PersistentUnusedGroupData = default(Int32);
             item.Persistent.Clear();
             item.TemporaryTimestamp = default(Int32);
-            item.TemporaryUnknownGroupData = default(Int32);
+            item.TemporaryUnusedGroupData = default(Int32);
             item.Temporary.Clear();
             base.Clear(item);
         }
@@ -4034,15 +4034,15 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Timestamp = item.Timestamp == rhs.Timestamp;
-            ret.UnknownGroupData = item.UnknownGroupData == rhs.UnknownGroupData;
+            ret.UnusedGroupData = item.UnusedGroupData == rhs.UnusedGroupData;
             ret.PersistentTimestamp = item.PersistentTimestamp == rhs.PersistentTimestamp;
-            ret.PersistentUnknownGroupData = item.PersistentUnknownGroupData == rhs.PersistentUnknownGroupData;
+            ret.PersistentUnusedGroupData = item.PersistentUnusedGroupData == rhs.PersistentUnusedGroupData;
             ret.Persistent = item.Persistent.CollectionEqualsHelper(
                 rhs.Persistent,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.TemporaryTimestamp = item.TemporaryTimestamp == rhs.TemporaryTimestamp;
-            ret.TemporaryUnknownGroupData = item.TemporaryUnknownGroupData == rhs.TemporaryUnknownGroupData;
+            ret.TemporaryUnusedGroupData = item.TemporaryUnusedGroupData == rhs.TemporaryUnusedGroupData;
             ret.Temporary = item.Temporary.CollectionEqualsHelper(
                 rhs.Temporary,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
@@ -4310,17 +4310,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Timestamp, "Timestamp");
             }
-            if (printMask?.UnknownGroupData ?? true)
+            if (printMask?.UnusedGroupData ?? true)
             {
-                sb.AppendItem(item.UnknownGroupData, "UnknownGroupData");
+                sb.AppendItem(item.UnusedGroupData, "UnusedGroupData");
             }
             if (printMask?.PersistentTimestamp ?? true)
             {
                 sb.AppendItem(item.PersistentTimestamp, "PersistentTimestamp");
             }
-            if (printMask?.PersistentUnknownGroupData ?? true)
+            if (printMask?.PersistentUnusedGroupData ?? true)
             {
-                sb.AppendItem(item.PersistentUnknownGroupData, "PersistentUnknownGroupData");
+                sb.AppendItem(item.PersistentUnusedGroupData, "PersistentUnusedGroupData");
             }
             if (printMask?.Persistent?.Overall ?? true)
             {
@@ -4340,9 +4340,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.TemporaryTimestamp, "TemporaryTimestamp");
             }
-            if (printMask?.TemporaryUnknownGroupData ?? true)
+            if (printMask?.TemporaryUnusedGroupData ?? true)
             {
-                sb.AppendItem(item.TemporaryUnknownGroupData, "TemporaryUnknownGroupData");
+                sb.AppendItem(item.TemporaryUnusedGroupData, "TemporaryUnusedGroupData");
             }
             if (printMask?.Temporary?.Overall ?? true)
             {
@@ -4560,17 +4560,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Timestamp != rhs.Timestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.UnknownGroupData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.UnusedGroupData) ?? true))
             {
-                if (lhs.UnknownGroupData != rhs.UnknownGroupData) return false;
+                if (lhs.UnusedGroupData != rhs.UnusedGroupData) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentTimestamp) ?? true))
             {
                 if (lhs.PersistentTimestamp != rhs.PersistentTimestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentUnknownGroupData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentUnusedGroupData) ?? true))
             {
-                if (lhs.PersistentUnknownGroupData != rhs.PersistentUnknownGroupData) return false;
+                if (lhs.PersistentUnusedGroupData != rhs.PersistentUnusedGroupData) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Persistent) ?? true))
             {
@@ -4580,9 +4580,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.TemporaryTimestamp != rhs.TemporaryTimestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.TemporaryUnknownGroupData) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.TemporaryUnusedGroupData) ?? true))
             {
-                if (lhs.TemporaryUnknownGroupData != rhs.TemporaryUnknownGroupData) return false;
+                if (lhs.TemporaryUnusedGroupData != rhs.TemporaryUnusedGroupData) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.Temporary) ?? true))
             {
@@ -4717,15 +4717,15 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(subItem);
             }
             hash.Add(item.Timestamp);
-            hash.Add(item.UnknownGroupData);
+            hash.Add(item.UnusedGroupData);
             hash.Add(item.PersistentTimestamp);
-            hash.Add(item.PersistentUnknownGroupData);
+            hash.Add(item.PersistentUnusedGroupData);
             foreach (var subItem in item.Persistent)
             {
                 hash.Add(subItem);
             }
             hash.Add(item.TemporaryTimestamp);
-            hash.Add(item.TemporaryUnknownGroupData);
+            hash.Add(item.TemporaryUnusedGroupData);
             foreach (var subItem in item.Temporary)
             {
                 hash.Add(subItem);
@@ -5969,17 +5969,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Timestamp = rhs.Timestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.UnknownGroupData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.UnusedGroupData) ?? true))
             {
-                item.UnknownGroupData = rhs.UnknownGroupData;
+                item.UnusedGroupData = rhs.UnusedGroupData;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentTimestamp) ?? true))
             {
                 item.PersistentTimestamp = rhs.PersistentTimestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentUnknownGroupData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.PersistentUnusedGroupData) ?? true))
             {
-                item.PersistentUnknownGroupData = rhs.PersistentUnknownGroupData;
+                item.PersistentUnusedGroupData = rhs.PersistentUnusedGroupData;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.Persistent) ?? true))
             {
@@ -6007,9 +6007,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.TemporaryTimestamp = rhs.TemporaryTimestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.TemporaryUnknownGroupData) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.TemporaryUnusedGroupData) ?? true))
             {
-                item.TemporaryUnknownGroupData = rhs.TemporaryUnknownGroupData;
+                item.TemporaryUnusedGroupData = rhs.TemporaryUnusedGroupData;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.Temporary) ?? true))
             {

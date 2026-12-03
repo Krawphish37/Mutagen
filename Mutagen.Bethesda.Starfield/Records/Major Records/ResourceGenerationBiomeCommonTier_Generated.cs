@@ -63,11 +63,11 @@ namespace Mutagen.Bethesda.Starfield
         #region NodeSizeMax
         public Single NodeSizeMax { get; set; } = default(Single);
         #endregion
-        #region Unknown1
-        public Single Unknown1 { get; set; } = default(Single);
+        #region SegmentLengthMin
+        public Single SegmentLengthMin { get; set; } = default(Single);
         #endregion
-        #region Unknown2
-        public Single Unknown2 { get; set; } = default(Single);
+        #region SegmentLengthMax
+        public Single SegmentLengthMax { get; set; } = default(Single);
         #endregion
         #region MaxAngleOffset
         public Single MaxAngleOffset { get; set; } = default(Single);
@@ -75,8 +75,8 @@ namespace Mutagen.Bethesda.Starfield
         #region ChanceToAppear
         public Single ChanceToAppear { get; set; } = default(Single);
         #endregion
-        #region Unknown3
-        public Single Unknown3 { get; set; } = default(Single);
+        #region SurfaceItemChanceNone
+        public Single SurfaceItemChanceNone { get; set; } = default(Single);
         #endregion
         #region Blobbiness
         public Single Blobbiness { get; set; } = default(Single);
@@ -124,11 +124,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.VeinNodesMax = initialValue;
                 this.NodeSizeMin = initialValue;
                 this.NodeSizeMax = initialValue;
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
+                this.SegmentLengthMin = initialValue;
+                this.SegmentLengthMax = initialValue;
                 this.MaxAngleOffset = initialValue;
                 this.ChanceToAppear = initialValue;
-                this.Unknown3 = initialValue;
+                this.SurfaceItemChanceNone = initialValue;
                 this.Blobbiness = initialValue;
             }
 
@@ -137,22 +137,22 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VeinNodesMax,
                 TItem NodeSizeMin,
                 TItem NodeSizeMax,
-                TItem Unknown1,
-                TItem Unknown2,
+                TItem SegmentLengthMin,
+                TItem SegmentLengthMax,
                 TItem MaxAngleOffset,
                 TItem ChanceToAppear,
-                TItem Unknown3,
+                TItem SurfaceItemChanceNone,
                 TItem Blobbiness)
             {
                 this.VeinNodesMin = VeinNodesMin;
                 this.VeinNodesMax = VeinNodesMax;
                 this.NodeSizeMin = NodeSizeMin;
                 this.NodeSizeMax = NodeSizeMax;
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
+                this.SegmentLengthMin = SegmentLengthMin;
+                this.SegmentLengthMax = SegmentLengthMax;
                 this.MaxAngleOffset = MaxAngleOffset;
                 this.ChanceToAppear = ChanceToAppear;
-                this.Unknown3 = Unknown3;
+                this.SurfaceItemChanceNone = SurfaceItemChanceNone;
                 this.Blobbiness = Blobbiness;
             }
 
@@ -169,11 +169,11 @@ namespace Mutagen.Bethesda.Starfield
             public TItem VeinNodesMax;
             public TItem NodeSizeMin;
             public TItem NodeSizeMax;
-            public TItem Unknown1;
-            public TItem Unknown2;
+            public TItem SegmentLengthMin;
+            public TItem SegmentLengthMax;
             public TItem MaxAngleOffset;
             public TItem ChanceToAppear;
-            public TItem Unknown3;
+            public TItem SurfaceItemChanceNone;
             public TItem Blobbiness;
             #endregion
 
@@ -191,11 +191,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.VeinNodesMax, rhs.VeinNodesMax)) return false;
                 if (!object.Equals(this.NodeSizeMin, rhs.NodeSizeMin)) return false;
                 if (!object.Equals(this.NodeSizeMax, rhs.NodeSizeMax)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.SegmentLengthMin, rhs.SegmentLengthMin)) return false;
+                if (!object.Equals(this.SegmentLengthMax, rhs.SegmentLengthMax)) return false;
                 if (!object.Equals(this.MaxAngleOffset, rhs.MaxAngleOffset)) return false;
                 if (!object.Equals(this.ChanceToAppear, rhs.ChanceToAppear)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.SurfaceItemChanceNone, rhs.SurfaceItemChanceNone)) return false;
                 if (!object.Equals(this.Blobbiness, rhs.Blobbiness)) return false;
                 return true;
             }
@@ -206,11 +206,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.VeinNodesMax);
                 hash.Add(this.NodeSizeMin);
                 hash.Add(this.NodeSizeMax);
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
+                hash.Add(this.SegmentLengthMin);
+                hash.Add(this.SegmentLengthMax);
                 hash.Add(this.MaxAngleOffset);
                 hash.Add(this.ChanceToAppear);
-                hash.Add(this.Unknown3);
+                hash.Add(this.SurfaceItemChanceNone);
                 hash.Add(this.Blobbiness);
                 return hash.ToHashCode();
             }
@@ -224,11 +224,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.VeinNodesMax)) return false;
                 if (!eval(this.NodeSizeMin)) return false;
                 if (!eval(this.NodeSizeMax)) return false;
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.SegmentLengthMin)) return false;
+                if (!eval(this.SegmentLengthMax)) return false;
                 if (!eval(this.MaxAngleOffset)) return false;
                 if (!eval(this.ChanceToAppear)) return false;
-                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.SurfaceItemChanceNone)) return false;
                 if (!eval(this.Blobbiness)) return false;
                 return true;
             }
@@ -241,11 +241,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.VeinNodesMax)) return true;
                 if (eval(this.NodeSizeMin)) return true;
                 if (eval(this.NodeSizeMax)) return true;
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.SegmentLengthMin)) return true;
+                if (eval(this.SegmentLengthMax)) return true;
                 if (eval(this.MaxAngleOffset)) return true;
                 if (eval(this.ChanceToAppear)) return true;
-                if (eval(this.Unknown3)) return true;
+                if (eval(this.SurfaceItemChanceNone)) return true;
                 if (eval(this.Blobbiness)) return true;
                 return false;
             }
@@ -265,11 +265,11 @@ namespace Mutagen.Bethesda.Starfield
                 obj.VeinNodesMax = eval(this.VeinNodesMax);
                 obj.NodeSizeMin = eval(this.NodeSizeMin);
                 obj.NodeSizeMax = eval(this.NodeSizeMax);
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.SegmentLengthMin = eval(this.SegmentLengthMin);
+                obj.SegmentLengthMax = eval(this.SegmentLengthMax);
                 obj.MaxAngleOffset = eval(this.MaxAngleOffset);
                 obj.ChanceToAppear = eval(this.ChanceToAppear);
-                obj.Unknown3 = eval(this.Unknown3);
+                obj.SurfaceItemChanceNone = eval(this.SurfaceItemChanceNone);
                 obj.Blobbiness = eval(this.Blobbiness);
             }
             #endregion
@@ -305,13 +305,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NodeSizeMax, "NodeSizeMax");
                     }
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.SegmentLengthMin ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(SegmentLengthMin, "SegmentLengthMin");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.SegmentLengthMax ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(SegmentLengthMax, "SegmentLengthMax");
                     }
                     if (printMask?.MaxAngleOffset ?? true)
                     {
@@ -321,9 +321,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ChanceToAppear, "ChanceToAppear");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.SurfaceItemChanceNone ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(SurfaceItemChanceNone, "SurfaceItemChanceNone");
                     }
                     if (printMask?.Blobbiness ?? true)
                     {
@@ -357,11 +357,11 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? VeinNodesMax;
             public Exception? NodeSizeMin;
             public Exception? NodeSizeMax;
-            public Exception? Unknown1;
-            public Exception? Unknown2;
+            public Exception? SegmentLengthMin;
+            public Exception? SegmentLengthMax;
             public Exception? MaxAngleOffset;
             public Exception? ChanceToAppear;
-            public Exception? Unknown3;
+            public Exception? SurfaceItemChanceNone;
             public Exception? Blobbiness;
             #endregion
 
@@ -379,16 +379,16 @@ namespace Mutagen.Bethesda.Starfield
                         return NodeSizeMin;
                     case ResourceGenerationBiomeCommonTier_FieldIndex.NodeSizeMax:
                         return NodeSizeMax;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMin:
+                        return SegmentLengthMin;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMax:
+                        return SegmentLengthMax;
                     case ResourceGenerationBiomeCommonTier_FieldIndex.MaxAngleOffset:
                         return MaxAngleOffset;
                     case ResourceGenerationBiomeCommonTier_FieldIndex.ChanceToAppear:
                         return ChanceToAppear;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown3:
-                        return Unknown3;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SurfaceItemChanceNone:
+                        return SurfaceItemChanceNone;
                     case ResourceGenerationBiomeCommonTier_FieldIndex.Blobbiness:
                         return Blobbiness;
                     default:
@@ -413,11 +413,11 @@ namespace Mutagen.Bethesda.Starfield
                     case ResourceGenerationBiomeCommonTier_FieldIndex.NodeSizeMax:
                         this.NodeSizeMax = ex;
                         break;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMin:
+                        this.SegmentLengthMin = ex;
                         break;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMax:
+                        this.SegmentLengthMax = ex;
                         break;
                     case ResourceGenerationBiomeCommonTier_FieldIndex.MaxAngleOffset:
                         this.MaxAngleOffset = ex;
@@ -425,8 +425,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ResourceGenerationBiomeCommonTier_FieldIndex.ChanceToAppear:
                         this.ChanceToAppear = ex;
                         break;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SurfaceItemChanceNone:
+                        this.SurfaceItemChanceNone = ex;
                         break;
                     case ResourceGenerationBiomeCommonTier_FieldIndex.Blobbiness:
                         this.Blobbiness = ex;
@@ -453,11 +453,11 @@ namespace Mutagen.Bethesda.Starfield
                     case ResourceGenerationBiomeCommonTier_FieldIndex.NodeSizeMax:
                         this.NodeSizeMax = (Exception?)obj;
                         break;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMin:
+                        this.SegmentLengthMin = (Exception?)obj;
                         break;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMax:
+                        this.SegmentLengthMax = (Exception?)obj;
                         break;
                     case ResourceGenerationBiomeCommonTier_FieldIndex.MaxAngleOffset:
                         this.MaxAngleOffset = (Exception?)obj;
@@ -465,8 +465,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ResourceGenerationBiomeCommonTier_FieldIndex.ChanceToAppear:
                         this.ChanceToAppear = (Exception?)obj;
                         break;
-                    case ResourceGenerationBiomeCommonTier_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case ResourceGenerationBiomeCommonTier_FieldIndex.SurfaceItemChanceNone:
+                        this.SurfaceItemChanceNone = (Exception?)obj;
                         break;
                     case ResourceGenerationBiomeCommonTier_FieldIndex.Blobbiness:
                         this.Blobbiness = (Exception?)obj;
@@ -483,11 +483,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (VeinNodesMax != null) return true;
                 if (NodeSizeMin != null) return true;
                 if (NodeSizeMax != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
+                if (SegmentLengthMin != null) return true;
+                if (SegmentLengthMax != null) return true;
                 if (MaxAngleOffset != null) return true;
                 if (ChanceToAppear != null) return true;
-                if (Unknown3 != null) return true;
+                if (SurfaceItemChanceNone != null) return true;
                 if (Blobbiness != null) return true;
                 return false;
             }
@@ -527,10 +527,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NodeSizeMax, "NodeSizeMax");
                 }
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(SegmentLengthMin, "SegmentLengthMin");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(SegmentLengthMax, "SegmentLengthMax");
                 }
                 {
                     sb.AppendItem(MaxAngleOffset, "MaxAngleOffset");
@@ -539,7 +539,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ChanceToAppear, "ChanceToAppear");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(SurfaceItemChanceNone, "SurfaceItemChanceNone");
                 }
                 {
                     sb.AppendItem(Blobbiness, "Blobbiness");
@@ -556,11 +556,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.VeinNodesMax = this.VeinNodesMax.Combine(rhs.VeinNodesMax);
                 ret.NodeSizeMin = this.NodeSizeMin.Combine(rhs.NodeSizeMin);
                 ret.NodeSizeMax = this.NodeSizeMax.Combine(rhs.NodeSizeMax);
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.SegmentLengthMin = this.SegmentLengthMin.Combine(rhs.SegmentLengthMin);
+                ret.SegmentLengthMax = this.SegmentLengthMax.Combine(rhs.SegmentLengthMax);
                 ret.MaxAngleOffset = this.MaxAngleOffset.Combine(rhs.MaxAngleOffset);
                 ret.ChanceToAppear = this.ChanceToAppear.Combine(rhs.ChanceToAppear);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.SurfaceItemChanceNone = this.SurfaceItemChanceNone.Combine(rhs.SurfaceItemChanceNone);
                 ret.Blobbiness = this.Blobbiness.Combine(rhs.Blobbiness);
                 return ret;
             }
@@ -589,11 +589,11 @@ namespace Mutagen.Bethesda.Starfield
             public bool VeinNodesMax;
             public bool NodeSizeMin;
             public bool NodeSizeMax;
-            public bool Unknown1;
-            public bool Unknown2;
+            public bool SegmentLengthMin;
+            public bool SegmentLengthMax;
             public bool MaxAngleOffset;
             public bool ChanceToAppear;
-            public bool Unknown3;
+            public bool SurfaceItemChanceNone;
             public bool Blobbiness;
             #endregion
 
@@ -608,11 +608,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.VeinNodesMax = defaultOn;
                 this.NodeSizeMin = defaultOn;
                 this.NodeSizeMax = defaultOn;
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.SegmentLengthMin = defaultOn;
+                this.SegmentLengthMax = defaultOn;
                 this.MaxAngleOffset = defaultOn;
                 this.ChanceToAppear = defaultOn;
-                this.Unknown3 = defaultOn;
+                this.SurfaceItemChanceNone = defaultOn;
                 this.Blobbiness = defaultOn;
             }
 
@@ -633,11 +633,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VeinNodesMax, null));
                 ret.Add((NodeSizeMin, null));
                 ret.Add((NodeSizeMax, null));
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
+                ret.Add((SegmentLengthMin, null));
+                ret.Add((SegmentLengthMax, null));
                 ret.Add((MaxAngleOffset, null));
                 ret.Add((ChanceToAppear, null));
-                ret.Add((Unknown3, null));
+                ret.Add((SurfaceItemChanceNone, null));
                 ret.Add((Blobbiness, null));
             }
 
@@ -715,11 +715,11 @@ namespace Mutagen.Bethesda.Starfield
         new Single VeinNodesMax { get; set; }
         new Single NodeSizeMin { get; set; }
         new Single NodeSizeMax { get; set; }
-        new Single Unknown1 { get; set; }
-        new Single Unknown2 { get; set; }
+        new Single SegmentLengthMin { get; set; }
+        new Single SegmentLengthMax { get; set; }
         new Single MaxAngleOffset { get; set; }
         new Single ChanceToAppear { get; set; }
-        new Single Unknown3 { get; set; }
+        new Single SurfaceItemChanceNone { get; set; }
         new Single Blobbiness { get; set; }
     }
 
@@ -739,11 +739,11 @@ namespace Mutagen.Bethesda.Starfield
         Single VeinNodesMax { get; }
         Single NodeSizeMin { get; }
         Single NodeSizeMax { get; }
-        Single Unknown1 { get; }
-        Single Unknown2 { get; }
+        Single SegmentLengthMin { get; }
+        Single SegmentLengthMax { get; }
         Single MaxAngleOffset { get; }
         Single ChanceToAppear { get; }
-        Single Unknown3 { get; }
+        Single SurfaceItemChanceNone { get; }
         Single Blobbiness { get; }
 
     }
@@ -918,11 +918,11 @@ namespace Mutagen.Bethesda.Starfield
         VeinNodesMax = 1,
         NodeSizeMin = 2,
         NodeSizeMax = 3,
-        Unknown1 = 4,
-        Unknown2 = 5,
+        SegmentLengthMin = 4,
+        SegmentLengthMax = 5,
         MaxAngleOffset = 6,
         ChanceToAppear = 7,
-        Unknown3 = 8,
+        SurfaceItemChanceNone = 8,
         Blobbiness = 9,
     }
     #endregion
@@ -1006,11 +1006,11 @@ namespace Mutagen.Bethesda.Starfield
             item.VeinNodesMax = default(Single);
             item.NodeSizeMin = default(Single);
             item.NodeSizeMax = default(Single);
-            item.Unknown1 = default(Single);
-            item.Unknown2 = default(Single);
+            item.SegmentLengthMin = default(Single);
+            item.SegmentLengthMax = default(Single);
             item.MaxAngleOffset = default(Single);
             item.ChanceToAppear = default(Single);
-            item.Unknown3 = default(Single);
+            item.SurfaceItemChanceNone = default(Single);
             item.Blobbiness = default(Single);
         }
         
@@ -1065,11 +1065,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.VeinNodesMax = item.VeinNodesMax.EqualsWithin(rhs.VeinNodesMax);
             ret.NodeSizeMin = item.NodeSizeMin.EqualsWithin(rhs.NodeSizeMin);
             ret.NodeSizeMax = item.NodeSizeMax.EqualsWithin(rhs.NodeSizeMax);
-            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
-            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
+            ret.SegmentLengthMin = item.SegmentLengthMin.EqualsWithin(rhs.SegmentLengthMin);
+            ret.SegmentLengthMax = item.SegmentLengthMax.EqualsWithin(rhs.SegmentLengthMax);
             ret.MaxAngleOffset = item.MaxAngleOffset.EqualsWithin(rhs.MaxAngleOffset);
             ret.ChanceToAppear = item.ChanceToAppear.EqualsWithin(rhs.ChanceToAppear);
-            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.SurfaceItemChanceNone = item.SurfaceItemChanceNone.EqualsWithin(rhs.SurfaceItemChanceNone);
             ret.Blobbiness = item.Blobbiness.EqualsWithin(rhs.Blobbiness);
         }
         
@@ -1131,13 +1131,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.NodeSizeMax, "NodeSizeMax");
             }
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.SegmentLengthMin ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.SegmentLengthMin, "SegmentLengthMin");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.SegmentLengthMax ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.SegmentLengthMax, "SegmentLengthMax");
             }
             if (printMask?.MaxAngleOffset ?? true)
             {
@@ -1147,9 +1147,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ChanceToAppear, "ChanceToAppear");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.SurfaceItemChanceNone ?? true)
             {
-                sb.AppendItem(item.Unknown3, "Unknown3");
+                sb.AppendItem(item.SurfaceItemChanceNone, "SurfaceItemChanceNone");
             }
             if (printMask?.Blobbiness ?? true)
             {
@@ -1180,13 +1180,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.NodeSizeMax.EqualsWithin(rhs.NodeSizeMax)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMin) ?? true))
             {
-                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
+                if (!lhs.SegmentLengthMin.EqualsWithin(rhs.SegmentLengthMin)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMax) ?? true))
             {
-                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+                if (!lhs.SegmentLengthMax.EqualsWithin(rhs.SegmentLengthMax)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.MaxAngleOffset) ?? true))
             {
@@ -1196,9 +1196,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ChanceToAppear.EqualsWithin(rhs.ChanceToAppear)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.SurfaceItemChanceNone) ?? true))
             {
-                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+                if (!lhs.SurfaceItemChanceNone.EqualsWithin(rhs.SurfaceItemChanceNone)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.Blobbiness) ?? true))
             {
@@ -1214,11 +1214,11 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.VeinNodesMax);
             hash.Add(item.NodeSizeMin);
             hash.Add(item.NodeSizeMax);
-            hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
+            hash.Add(item.SegmentLengthMin);
+            hash.Add(item.SegmentLengthMax);
             hash.Add(item.MaxAngleOffset);
             hash.Add(item.ChanceToAppear);
-            hash.Add(item.Unknown3);
+            hash.Add(item.SurfaceItemChanceNone);
             hash.Add(item.Blobbiness);
             return hash.ToHashCode();
         }
@@ -1268,13 +1268,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NodeSizeMax = rhs.NodeSizeMax;
             }
-            if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMin) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.SegmentLengthMin = rhs.SegmentLengthMin;
             }
-            if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.SegmentLengthMax) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.SegmentLengthMax = rhs.SegmentLengthMax;
             }
             if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.MaxAngleOffset) ?? true))
             {
@@ -1284,9 +1284,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ChanceToAppear = rhs.ChanceToAppear;
             }
-            if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.SurfaceItemChanceNone) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3;
+                item.SurfaceItemChanceNone = rhs.SurfaceItemChanceNone;
             }
             if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeCommonTier_FieldIndex.Blobbiness) ?? true))
             {
@@ -1414,10 +1414,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.NodeSizeMax);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown1);
+                item: item.SegmentLengthMin);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown2);
+                item: item.SegmentLengthMax);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.MaxAngleOffset);
@@ -1426,7 +1426,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ChanceToAppear);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown3);
+                item: item.SurfaceItemChanceNone);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Blobbiness);
@@ -1475,11 +1475,11 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NodeSizeMax");
             item.NodeSizeMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SegmentLengthMin");
+            item.SegmentLengthMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SegmentLengthMax");
+            item.SegmentLengthMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxAngleOffset");
             item.MaxAngleOffset = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1487,8 +1487,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChanceToAppear");
             item.ChanceToAppear = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
-            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SurfaceItemChanceNone");
+            item.SurfaceItemChanceNone = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Blobbiness");
             item.Blobbiness = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1562,11 +1562,11 @@ namespace Mutagen.Bethesda.Starfield
         public Single VeinNodesMax => _structData.Slice(0x4, 0x4).Float();
         public Single NodeSizeMin => _structData.Slice(0x8, 0x4).Float();
         public Single NodeSizeMax => _structData.Slice(0xC, 0x4).Float();
-        public Single Unknown1 => _structData.Slice(0x10, 0x4).Float();
-        public Single Unknown2 => _structData.Slice(0x14, 0x4).Float();
+        public Single SegmentLengthMin => _structData.Slice(0x10, 0x4).Float();
+        public Single SegmentLengthMax => _structData.Slice(0x14, 0x4).Float();
         public Single MaxAngleOffset => _structData.Slice(0x18, 0x4).Float();
         public Single ChanceToAppear => _structData.Slice(0x1C, 0x4).Float();
-        public Single Unknown3 => _structData.Slice(0x20, 0x4).Float();
+        public Single SurfaceItemChanceNone => _structData.Slice(0x20, 0x4).Float();
         public Single Blobbiness => _structData.Slice(0x24, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,

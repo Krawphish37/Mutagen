@@ -72,8 +72,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Pickpocket
         public UInt16 Pickpocket { get; set; } = default(UInt16);
         #endregion
-        #region Unknown
-        public UInt16 Unknown { get; set; } = default(UInt16);
+        #region Unused
+        public UInt16 Unused { get; set; } = default(UInt16);
         #endregion
         #region StealMultiplier
         public Single StealMultiplier { get; set; } = default(Single);
@@ -133,7 +133,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Assault = initialValue;
                 this.Trespass = initialValue;
                 this.Pickpocket = initialValue;
-                this.Unknown = initialValue;
+                this.Unused = initialValue;
                 this.StealMultiplier = initialValue;
                 this.Escape = initialValue;
                 this.Piracy = initialValue;
@@ -148,7 +148,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Assault,
                 TItem Trespass,
                 TItem Pickpocket,
-                TItem Unknown,
+                TItem Unused,
                 TItem StealMultiplier,
                 TItem Escape,
                 TItem Piracy,
@@ -161,7 +161,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Assault = Assault;
                 this.Trespass = Trespass;
                 this.Pickpocket = Pickpocket;
-                this.Unknown = Unknown;
+                this.Unused = Unused;
                 this.StealMultiplier = StealMultiplier;
                 this.Escape = Escape;
                 this.Piracy = Piracy;
@@ -184,7 +184,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Assault;
             public TItem Trespass;
             public TItem Pickpocket;
-            public TItem Unknown;
+            public TItem Unused;
             public TItem StealMultiplier;
             public TItem Escape;
             public TItem Piracy;
@@ -208,7 +208,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Assault, rhs.Assault)) return false;
                 if (!object.Equals(this.Trespass, rhs.Trespass)) return false;
                 if (!object.Equals(this.Pickpocket, rhs.Pickpocket)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.StealMultiplier, rhs.StealMultiplier)) return false;
                 if (!object.Equals(this.Escape, rhs.Escape)) return false;
                 if (!object.Equals(this.Piracy, rhs.Piracy)) return false;
@@ -225,7 +225,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Assault);
                 hash.Add(this.Trespass);
                 hash.Add(this.Pickpocket);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unused);
                 hash.Add(this.StealMultiplier);
                 hash.Add(this.Escape);
                 hash.Add(this.Piracy);
@@ -245,7 +245,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Assault)) return false;
                 if (!eval(this.Trespass)) return false;
                 if (!eval(this.Pickpocket)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unused)) return false;
                 if (!eval(this.StealMultiplier)) return false;
                 if (!eval(this.Escape)) return false;
                 if (!eval(this.Piracy)) return false;
@@ -264,7 +264,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Assault)) return true;
                 if (eval(this.Trespass)) return true;
                 if (eval(this.Pickpocket)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unused)) return true;
                 if (eval(this.StealMultiplier)) return true;
                 if (eval(this.Escape)) return true;
                 if (eval(this.Piracy)) return true;
@@ -290,7 +290,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Assault = eval(this.Assault);
                 obj.Trespass = eval(this.Trespass);
                 obj.Pickpocket = eval(this.Pickpocket);
-                obj.Unknown = eval(this.Unknown);
+                obj.Unused = eval(this.Unused);
                 obj.StealMultiplier = eval(this.StealMultiplier);
                 obj.Escape = eval(this.Escape);
                 obj.Piracy = eval(this.Piracy);
@@ -341,9 +341,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Pickpocket, "Pickpocket");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                     if (printMask?.StealMultiplier ?? true)
                     {
@@ -392,7 +392,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Assault;
             public Exception? Trespass;
             public Exception? Pickpocket;
-            public Exception? Unknown;
+            public Exception? Unused;
             public Exception? StealMultiplier;
             public Exception? Escape;
             public Exception? Piracy;
@@ -419,8 +419,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Trespass;
                     case CrimeValues_FieldIndex.Pickpocket:
                         return Pickpocket;
-                    case CrimeValues_FieldIndex.Unknown:
-                        return Unknown;
+                    case CrimeValues_FieldIndex.Unused:
+                        return Unused;
                     case CrimeValues_FieldIndex.StealMultiplier:
                         return StealMultiplier;
                     case CrimeValues_FieldIndex.Escape:
@@ -460,8 +460,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CrimeValues_FieldIndex.Pickpocket:
                         this.Pickpocket = ex;
                         break;
-                    case CrimeValues_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case CrimeValues_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     case CrimeValues_FieldIndex.StealMultiplier:
                         this.StealMultiplier = ex;
@@ -506,8 +506,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CrimeValues_FieldIndex.Pickpocket:
                         this.Pickpocket = (Exception?)obj;
                         break;
-                    case CrimeValues_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case CrimeValues_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     case CrimeValues_FieldIndex.StealMultiplier:
                         this.StealMultiplier = (Exception?)obj;
@@ -536,7 +536,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Assault != null) return true;
                 if (Trespass != null) return true;
                 if (Pickpocket != null) return true;
-                if (Unknown != null) return true;
+                if (Unused != null) return true;
                 if (StealMultiplier != null) return true;
                 if (Escape != null) return true;
                 if (Piracy != null) return true;
@@ -588,7 +588,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Pickpocket, "Pickpocket");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 {
                     sb.AppendItem(StealMultiplier, "StealMultiplier");
@@ -617,7 +617,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Assault = this.Assault.Combine(rhs.Assault);
                 ret.Trespass = this.Trespass.Combine(rhs.Trespass);
                 ret.Pickpocket = this.Pickpocket.Combine(rhs.Pickpocket);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.StealMultiplier = this.StealMultiplier.Combine(rhs.StealMultiplier);
                 ret.Escape = this.Escape.Combine(rhs.Escape);
                 ret.Piracy = this.Piracy.Combine(rhs.Piracy);
@@ -652,7 +652,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Assault;
             public bool Trespass;
             public bool Pickpocket;
-            public bool Unknown;
+            public bool Unused;
             public bool StealMultiplier;
             public bool Escape;
             public bool Piracy;
@@ -673,7 +673,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Assault = defaultOn;
                 this.Trespass = defaultOn;
                 this.Pickpocket = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unused = defaultOn;
                 this.StealMultiplier = defaultOn;
                 this.Escape = defaultOn;
                 this.Piracy = defaultOn;
@@ -700,7 +700,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Assault, null));
                 ret.Add((Trespass, null));
                 ret.Add((Pickpocket, null));
-                ret.Add((Unknown, null));
+                ret.Add((Unused, null));
                 ret.Add((StealMultiplier, null));
                 ret.Add((Escape, null));
                 ret.Add((Piracy, null));
@@ -792,7 +792,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt16 Assault { get; set; }
         new UInt16 Trespass { get; set; }
         new UInt16 Pickpocket { get; set; }
-        new UInt16 Unknown { get; set; }
+        new UInt16 Unused { get; set; }
         new Single StealMultiplier { get; set; }
         new UInt16 Escape { get; set; }
         new UInt16 Piracy { get; set; }
@@ -818,7 +818,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt16 Assault { get; }
         UInt16 Trespass { get; }
         UInt16 Pickpocket { get; }
-        UInt16 Unknown { get; }
+        UInt16 Unused { get; }
         Single StealMultiplier { get; }
         UInt16 Escape { get; }
         UInt16 Piracy { get; }
@@ -999,7 +999,7 @@ namespace Mutagen.Bethesda.Starfield
         Assault = 4,
         Trespass = 5,
         Pickpocket = 6,
-        Unknown = 7,
+        Unused = 7,
         StealMultiplier = 8,
         Escape = 9,
         Piracy = 10,
@@ -1096,7 +1096,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Assault = default(UInt16);
             item.Trespass = default(UInt16);
             item.Pickpocket = default(UInt16);
-            item.Unknown = default(UInt16);
+            item.Unused = default(UInt16);
             item.StealMultiplier = default(Single);
             item.Escape = default(UInt16);
             item.Piracy = default(UInt16);
@@ -1161,7 +1161,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Assault = item.Assault == rhs.Assault;
             ret.Trespass = item.Trespass == rhs.Trespass;
             ret.Pickpocket = item.Pickpocket == rhs.Pickpocket;
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unused = item.Unused == rhs.Unused;
             ret.StealMultiplier = item.StealMultiplier.EqualsWithin(rhs.StealMultiplier);
             ret.Escape = item.Escape == rhs.Escape;
             ret.Piracy = item.Piracy == rhs.Piracy;
@@ -1238,9 +1238,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Pickpocket, "Pickpocket");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Unused, "Unused");
             }
             if (printMask?.StealMultiplier ?? true)
             {
@@ -1295,9 +1295,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Pickpocket != rhs.Pickpocket) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.StealMultiplier) ?? true))
             {
@@ -1328,7 +1328,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Assault);
             hash.Add(item.Trespass);
             hash.Add(item.Pickpocket);
-            hash.Add(item.Unknown);
+            hash.Add(item.Unused);
             hash.Add(item.StealMultiplier);
             hash.Add(item.Escape);
             hash.Add(item.Piracy);
@@ -1393,9 +1393,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Pickpocket = rhs.Pickpocket;
             }
-            if ((copyMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)CrimeValues_FieldIndex.StealMultiplier) ?? true))
             {
@@ -1528,7 +1528,7 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.Assault);
             writer.Write(item.Trespass);
             writer.Write(item.Pickpocket);
-            writer.Write(item.Unknown);
+            writer.Write(item.Unused);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.StealMultiplier);
@@ -1598,8 +1598,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Pickpocket");
             item.Pickpocket = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StealMultiplier");
             item.StealMultiplier = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1690,7 +1690,7 @@ namespace Mutagen.Bethesda.Starfield
         public UInt16 Assault => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x4, 0x2));
         public UInt16 Trespass => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
         public UInt16 Pickpocket => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x8, 0x2));
-        public UInt16 Unknown => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0xA, 0x2));
+        public UInt16 Unused => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0xA, 0x2));
         public Single StealMultiplier => _structData.Slice(0xC, 0x4).Float();
         public UInt16 Escape => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x10, 0x2));
         public UInt16 Piracy => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x12, 0x2));

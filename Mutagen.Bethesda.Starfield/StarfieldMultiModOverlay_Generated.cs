@@ -1638,12 +1638,12 @@ internal class MergedWorldspace : IWorldspaceGetter
     public IReadOnlyList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures => _primary.LandscapeTextures;
     public IReadOnlyList<P2Int16>? CellWaterHeightLocations => _primary.CellWaterHeightLocations;
     public IReadOnlyList<Single>? WaterHeights => _primary.WaterHeights;
-    public Byte? HNAM => _primary.HNAM;
+    public Worldspace.NavmeshToolFlag? NavmeshToolFlags => _primary.NavmeshToolFlags;
     public IReadOnlyList<UInt32>? OffsetData => _primary.OffsetData;
     public IReadOnlyList<UInt32>? CellSizeData => _primary.CellSizeData;
     public ICellGetter? TopCell => _primary.TopCell;
     public Int32 SubCellsTimestamp => _primary.SubCellsTimestamp;
-    public Int32 SubCellsUnknown => _primary.SubCellsUnknown;
+    public Int32 SubCellsUnusedGroupData => _primary.SubCellsUnusedGroupData;
 
     ITranslatedStringGetter? ITranslatedNamedGetter.Name => _primary.Name;
     ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => _primary.Name ?? TranslatedString.Empty;
@@ -1875,11 +1875,11 @@ internal class MergedWorldspaceCell : ICellGetter
     public UInt32 NumTraversalFluffBytes => _primary.NumTraversalFluffBytes;
     public IReadOnlyList<INavigationMeshGetter> NavigationMeshes => _primary.NavigationMeshes;
     public Int32 Timestamp => _primary.Timestamp;
-    public Int32 UnknownGroupData => _primary.UnknownGroupData;
+    public Int32 UnusedGroupData => _primary.UnusedGroupData;
     public Int32 PersistentTimestamp => _primary.PersistentTimestamp;
-    public Int32 PersistentUnknownGroupData => _primary.PersistentUnknownGroupData;
+    public Int32 PersistentUnusedGroupData => _primary.PersistentUnusedGroupData;
     public Int32 TemporaryTimestamp => _primary.TemporaryTimestamp;
-    public Int32 TemporaryUnknownGroupData => _primary.TemporaryUnknownGroupData;
+    public Int32 TemporaryUnusedGroupData => _primary.TemporaryUnusedGroupData;
 
     ITranslatedStringGetter? ITranslatedNamedGetter.Name => _primary.Name;
     ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => _primary.Name ?? TranslatedString.Empty;

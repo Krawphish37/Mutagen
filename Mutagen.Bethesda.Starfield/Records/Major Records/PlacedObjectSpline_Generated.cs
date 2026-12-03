@@ -63,16 +63,16 @@ namespace Mutagen.Bethesda.Starfield
         #region IsWindDetachedEnd
         public Boolean IsWindDetachedEnd { get; set; } = default(Boolean);
         #endregion
-        #region IsWindDetachedEndUnknown
+        #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _IsWindDetachedEndUnknown = new byte[3];
-        public MemorySlice<Byte> IsWindDetachedEndUnknown
+        private MemorySlice<Byte> _Unused = new byte[3];
+        public MemorySlice<Byte> Unused
         {
-            get => _IsWindDetachedEndUnknown;
-            set => this._IsWindDetachedEndUnknown = value;
+            get => _Unused;
+            set => this._Unused = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IPlacedObjectSplineGetter.IsWindDetachedEndUnknown => this.IsWindDetachedEndUnknown;
+        ReadOnlyMemorySlice<Byte> IPlacedObjectSplineGetter.Unused => this.Unused;
         #endregion
 
         #region To String
@@ -117,7 +117,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SplineRadius = initialValue;
                 this.HalfExtents = initialValue;
                 this.IsWindDetachedEnd = initialValue;
-                this.IsWindDetachedEndUnknown = initialValue;
+                this.Unused = initialValue;
             }
 
             public Mask(
@@ -125,13 +125,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem SplineRadius,
                 TItem HalfExtents,
                 TItem IsWindDetachedEnd,
-                TItem IsWindDetachedEndUnknown)
+                TItem Unused)
             {
                 this.Slack = Slack;
                 this.SplineRadius = SplineRadius;
                 this.HalfExtents = HalfExtents;
                 this.IsWindDetachedEnd = IsWindDetachedEnd;
-                this.IsWindDetachedEndUnknown = IsWindDetachedEndUnknown;
+                this.Unused = Unused;
             }
 
             #pragma warning disable CS8618
@@ -147,7 +147,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem SplineRadius;
             public TItem HalfExtents;
             public TItem IsWindDetachedEnd;
-            public TItem IsWindDetachedEndUnknown;
+            public TItem Unused;
             #endregion
 
             #region Equals
@@ -164,7 +164,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.SplineRadius, rhs.SplineRadius)) return false;
                 if (!object.Equals(this.HalfExtents, rhs.HalfExtents)) return false;
                 if (!object.Equals(this.IsWindDetachedEnd, rhs.IsWindDetachedEnd)) return false;
-                if (!object.Equals(this.IsWindDetachedEndUnknown, rhs.IsWindDetachedEndUnknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -174,7 +174,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.SplineRadius);
                 hash.Add(this.HalfExtents);
                 hash.Add(this.IsWindDetachedEnd);
-                hash.Add(this.IsWindDetachedEndUnknown);
+                hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
 
@@ -187,7 +187,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.SplineRadius)) return false;
                 if (!eval(this.HalfExtents)) return false;
                 if (!eval(this.IsWindDetachedEnd)) return false;
-                if (!eval(this.IsWindDetachedEndUnknown)) return false;
+                if (!eval(this.Unused)) return false;
                 return true;
             }
             #endregion
@@ -199,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.SplineRadius)) return true;
                 if (eval(this.HalfExtents)) return true;
                 if (eval(this.IsWindDetachedEnd)) return true;
-                if (eval(this.IsWindDetachedEndUnknown)) return true;
+                if (eval(this.Unused)) return true;
                 return false;
             }
             #endregion
@@ -218,7 +218,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.SplineRadius = eval(this.SplineRadius);
                 obj.HalfExtents = eval(this.HalfExtents);
                 obj.IsWindDetachedEnd = eval(this.IsWindDetachedEnd);
-                obj.IsWindDetachedEndUnknown = eval(this.IsWindDetachedEndUnknown);
+                obj.Unused = eval(this.Unused);
             }
             #endregion
 
@@ -253,9 +253,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(IsWindDetachedEnd, "IsWindDetachedEnd");
                     }
-                    if (printMask?.IsWindDetachedEndUnknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(IsWindDetachedEndUnknown, "IsWindDetachedEndUnknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                 }
             }
@@ -285,7 +285,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? SplineRadius;
             public Exception? HalfExtents;
             public Exception? IsWindDetachedEnd;
-            public Exception? IsWindDetachedEndUnknown;
+            public Exception? Unused;
             #endregion
 
             #region IErrorMask
@@ -302,8 +302,8 @@ namespace Mutagen.Bethesda.Starfield
                         return HalfExtents;
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         return IsWindDetachedEnd;
-                    case PlacedObjectSpline_FieldIndex.IsWindDetachedEndUnknown:
-                        return IsWindDetachedEndUnknown;
+                    case PlacedObjectSpline_FieldIndex.Unused:
+                        return Unused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -326,8 +326,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         this.IsWindDetachedEnd = ex;
                         break;
-                    case PlacedObjectSpline_FieldIndex.IsWindDetachedEndUnknown:
-                        this.IsWindDetachedEndUnknown = ex;
+                    case PlacedObjectSpline_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -351,8 +351,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObjectSpline_FieldIndex.IsWindDetachedEnd:
                         this.IsWindDetachedEnd = (Exception?)obj;
                         break;
-                    case PlacedObjectSpline_FieldIndex.IsWindDetachedEndUnknown:
-                        this.IsWindDetachedEndUnknown = (Exception?)obj;
+                    case PlacedObjectSpline_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -366,7 +366,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (SplineRadius != null) return true;
                 if (HalfExtents != null) return true;
                 if (IsWindDetachedEnd != null) return true;
-                if (IsWindDetachedEndUnknown != null) return true;
+                if (Unused != null) return true;
                 return false;
             }
             #endregion
@@ -405,7 +405,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(IsWindDetachedEnd, "IsWindDetachedEnd");
                 }
                 {
-                    sb.AppendItem(IsWindDetachedEndUnknown, "IsWindDetachedEndUnknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
             }
             #endregion
@@ -419,7 +419,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.SplineRadius = this.SplineRadius.Combine(rhs.SplineRadius);
                 ret.HalfExtents = this.HalfExtents.Combine(rhs.HalfExtents);
                 ret.IsWindDetachedEnd = this.IsWindDetachedEnd.Combine(rhs.IsWindDetachedEnd);
-                ret.IsWindDetachedEndUnknown = this.IsWindDetachedEndUnknown.Combine(rhs.IsWindDetachedEndUnknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -447,7 +447,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool SplineRadius;
             public bool HalfExtents;
             public bool IsWindDetachedEnd;
-            public bool IsWindDetachedEndUnknown;
+            public bool Unused;
             #endregion
 
             #region Ctors
@@ -461,7 +461,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.SplineRadius = defaultOn;
                 this.HalfExtents = defaultOn;
                 this.IsWindDetachedEnd = defaultOn;
-                this.IsWindDetachedEndUnknown = defaultOn;
+                this.Unused = defaultOn;
             }
 
             #endregion
@@ -481,7 +481,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SplineRadius, null));
                 ret.Add((HalfExtents, null));
                 ret.Add((IsWindDetachedEnd, null));
-                ret.Add((IsWindDetachedEndUnknown, null));
+                ret.Add((Unused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -558,7 +558,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single SplineRadius { get; set; }
         new P3Float HalfExtents { get; set; }
         new Boolean IsWindDetachedEnd { get; set; }
-        new MemorySlice<Byte> IsWindDetachedEndUnknown { get; set; }
+        new MemorySlice<Byte> Unused { get; set; }
     }
 
     public partial interface IPlacedObjectSplineGetter :
@@ -577,7 +577,7 @@ namespace Mutagen.Bethesda.Starfield
         Single SplineRadius { get; }
         P3Float HalfExtents { get; }
         Boolean IsWindDetachedEnd { get; }
-        ReadOnlyMemorySlice<Byte> IsWindDetachedEndUnknown { get; }
+        ReadOnlyMemorySlice<Byte> Unused { get; }
 
     }
 
@@ -751,7 +751,7 @@ namespace Mutagen.Bethesda.Starfield
         SplineRadius = 1,
         HalfExtents = 2,
         IsWindDetachedEnd = 3,
-        IsWindDetachedEndUnknown = 4,
+        Unused = 4,
     }
     #endregion
 
@@ -841,7 +841,7 @@ namespace Mutagen.Bethesda.Starfield
             item.SplineRadius = default(Single);
             item.HalfExtents = default(P3Float);
             item.IsWindDetachedEnd = default(Boolean);
-            item.IsWindDetachedEndUnknown = new byte[3];
+            item.Unused = new byte[3];
         }
         
         #region Mutagen
@@ -899,7 +899,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.SplineRadius = item.SplineRadius.EqualsWithin(rhs.SplineRadius);
             ret.HalfExtents = item.HalfExtents.Equals(rhs.HalfExtents);
             ret.IsWindDetachedEnd = item.IsWindDetachedEnd == rhs.IsWindDetachedEnd;
-            ret.IsWindDetachedEndUnknown = MemoryExtensions.SequenceEqual(item.IsWindDetachedEndUnknown.Span, rhs.IsWindDetachedEndUnknown.Span);
+            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
         }
         
         public string Print(
@@ -960,9 +960,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.IsWindDetachedEnd, "IsWindDetachedEnd");
             }
-            if (printMask?.IsWindDetachedEndUnknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendLine($"IsWindDetachedEndUnknown => {SpanExt.ToHexString(item.IsWindDetachedEndUnknown)}");
+                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
             }
         }
         
@@ -989,9 +989,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.IsWindDetachedEnd != rhs.IsWindDetachedEnd) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.IsWindDetachedEndUnknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.Unused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.IsWindDetachedEndUnknown.Span, rhs.IsWindDetachedEndUnknown.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
             }
             return true;
         }
@@ -1003,7 +1003,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.SplineRadius);
             hash.Add(item.HalfExtents);
             hash.Add(item.IsWindDetachedEnd);
-            hash.AddBytes(item.IsWindDetachedEndUnknown);
+            hash.AddBytes(item.Unused);
             return hash.ToHashCode();
         }
         
@@ -1052,9 +1052,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.IsWindDetachedEnd = rhs.IsWindDetachedEnd;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.IsWindDetachedEndUnknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObjectSpline_FieldIndex.Unused) ?? true))
             {
-                item.IsWindDetachedEndUnknown = rhs.IsWindDetachedEndUnknown.ToArray();
+                item.Unused = rhs.Unused.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1176,7 +1176,7 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.IsWindDetachedEnd);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.IsWindDetachedEndUnknown);
+                item: item.Unused);
         }
 
         public void Write(
@@ -1229,8 +1229,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsWindDetachedEnd");
             item.IsWindDetachedEnd = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsWindDetachedEndUnknown");
-            item.IsWindDetachedEndUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1301,7 +1301,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single SplineRadius => _structData.Slice(0x4, 0x4).Float();
         public P3Float HalfExtents => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0xC));
         public Boolean IsWindDetachedEnd => _structData.Slice(0x14, 0x1)[0] >= 1;
-        public ReadOnlyMemorySlice<Byte> IsWindDetachedEndUnknown => _structData.Span.Slice(0x15, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x15, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

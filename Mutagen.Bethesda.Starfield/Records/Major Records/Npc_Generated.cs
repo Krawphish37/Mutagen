@@ -648,18 +648,18 @@ namespace Mutagen.Bethesda.Starfield
         #region GearedUpWeapons
         public Byte GearedUpWeapons { get; set; } = default(Byte);
         #endregion
-        #region Unknown
-        public Byte Unknown { get; set; } = default(Byte);
+        #region Unused
+        public Byte Unused { get; set; } = default(Byte);
         #endregion
-        #region HCLR
-        public Int32? HCLR { get; set; }
+        #region UnusedHCLR
+        public Int32? UnusedHCLR { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? INpcGetter.HCLR => this.HCLR;
+        Int32? INpcGetter.UnusedHCLR => this.UnusedHCLR;
         #endregion
-        #region BCLR
-        public Int32? BCLR { get; set; }
+        #region UnusedBCLR
+        public Int32? UnusedBCLR { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? INpcGetter.BCLR => this.BCLR;
+        Int32? INpcGetter.UnusedBCLR => this.UnusedBCLR;
         #endregion
         #region HeadParts
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -884,10 +884,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Byte? INpcGetter.SkinToneIndex => this.SkinToneIndex;
         #endregion
-        #region EYEC
-        public UInt32? EYEC { get; set; }
+        #region UnusedEYEC
+        public UInt32? UnusedEYEC { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? INpcGetter.EYEC => this.EYEC;
+        UInt32? INpcGetter.UnusedEYEC => this.UnusedEYEC;
         #endregion
         #region HairColor
         public String? HairColor { get; set; }
@@ -1023,9 +1023,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.CalculatedActionPoints = initialValue;
                 this.FarAwayModelDistance = initialValue;
                 this.GearedUpWeapons = initialValue;
-                this.Unknown = initialValue;
-                this.HCLR = initialValue;
-                this.BCLR = initialValue;
+                this.Unused = initialValue;
+                this.UnusedHCLR = initialValue;
+                this.UnusedBCLR = initialValue;
                 this.HeadParts = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.CombatStyle = initialValue;
                 this.NAM5 = initialValue;
@@ -1048,7 +1048,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MorphBlends = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcMorphBlend.Mask<TItem>?>>?>(initialValue, []);
                 this.ActivateTextOverride = initialValue;
                 this.SkinToneIndex = initialValue;
-                this.EYEC = initialValue;
+                this.UnusedEYEC = initialValue;
                 this.HairColor = initialValue;
                 this.FacialHairColor = initialValue;
                 this.EyebrowColor = initialValue;
@@ -1132,9 +1132,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem CalculatedActionPoints,
                 TItem FarAwayModelDistance,
                 TItem GearedUpWeapons,
-                TItem Unknown,
-                TItem HCLR,
-                TItem BCLR,
+                TItem Unused,
+                TItem UnusedHCLR,
+                TItem UnusedBCLR,
                 TItem HeadParts,
                 TItem CombatStyle,
                 TItem NAM5,
@@ -1157,7 +1157,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MorphBlends,
                 TItem ActivateTextOverride,
                 TItem SkinToneIndex,
-                TItem EYEC,
+                TItem UnusedEYEC,
                 TItem HairColor,
                 TItem FacialHairColor,
                 TItem EyebrowColor,
@@ -1240,9 +1240,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.CalculatedActionPoints = CalculatedActionPoints;
                 this.FarAwayModelDistance = FarAwayModelDistance;
                 this.GearedUpWeapons = GearedUpWeapons;
-                this.Unknown = Unknown;
-                this.HCLR = HCLR;
-                this.BCLR = BCLR;
+                this.Unused = Unused;
+                this.UnusedHCLR = UnusedHCLR;
+                this.UnusedBCLR = UnusedBCLR;
                 this.HeadParts = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(HeadParts, []);
                 this.CombatStyle = CombatStyle;
                 this.NAM5 = NAM5;
@@ -1265,7 +1265,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MorphBlends = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcMorphBlend.Mask<TItem>?>>?>(MorphBlends, []);
                 this.ActivateTextOverride = ActivateTextOverride;
                 this.SkinToneIndex = SkinToneIndex;
-                this.EYEC = EYEC;
+                this.UnusedEYEC = UnusedEYEC;
                 this.HairColor = HairColor;
                 this.FacialHairColor = FacialHairColor;
                 this.EyebrowColor = EyebrowColor;
@@ -1348,9 +1348,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem CalculatedActionPoints;
             public TItem FarAwayModelDistance;
             public TItem GearedUpWeapons;
-            public TItem Unknown;
-            public TItem HCLR;
-            public TItem BCLR;
+            public TItem Unused;
+            public TItem UnusedHCLR;
+            public TItem UnusedBCLR;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? HeadParts;
             public TItem CombatStyle;
             public TItem NAM5;
@@ -1373,7 +1373,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcMorphBlend.Mask<TItem>?>>?>? MorphBlends;
             public TItem ActivateTextOverride;
             public TItem SkinToneIndex;
-            public TItem EYEC;
+            public TItem UnusedEYEC;
             public TItem HairColor;
             public TItem FacialHairColor;
             public TItem EyebrowColor;
@@ -1458,9 +1458,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.CalculatedActionPoints, rhs.CalculatedActionPoints)) return false;
                 if (!object.Equals(this.FarAwayModelDistance, rhs.FarAwayModelDistance)) return false;
                 if (!object.Equals(this.GearedUpWeapons, rhs.GearedUpWeapons)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
-                if (!object.Equals(this.HCLR, rhs.HCLR)) return false;
-                if (!object.Equals(this.BCLR, rhs.BCLR)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.UnusedHCLR, rhs.UnusedHCLR)) return false;
+                if (!object.Equals(this.UnusedBCLR, rhs.UnusedBCLR)) return false;
                 if (!object.Equals(this.HeadParts, rhs.HeadParts)) return false;
                 if (!object.Equals(this.CombatStyle, rhs.CombatStyle)) return false;
                 if (!object.Equals(this.NAM5, rhs.NAM5)) return false;
@@ -1483,7 +1483,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MorphBlends, rhs.MorphBlends)) return false;
                 if (!object.Equals(this.ActivateTextOverride, rhs.ActivateTextOverride)) return false;
                 if (!object.Equals(this.SkinToneIndex, rhs.SkinToneIndex)) return false;
-                if (!object.Equals(this.EYEC, rhs.EYEC)) return false;
+                if (!object.Equals(this.UnusedEYEC, rhs.UnusedEYEC)) return false;
                 if (!object.Equals(this.HairColor, rhs.HairColor)) return false;
                 if (!object.Equals(this.FacialHairColor, rhs.FacialHairColor)) return false;
                 if (!object.Equals(this.EyebrowColor, rhs.EyebrowColor)) return false;
@@ -1560,9 +1560,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.CalculatedActionPoints);
                 hash.Add(this.FarAwayModelDistance);
                 hash.Add(this.GearedUpWeapons);
-                hash.Add(this.Unknown);
-                hash.Add(this.HCLR);
-                hash.Add(this.BCLR);
+                hash.Add(this.Unused);
+                hash.Add(this.UnusedHCLR);
+                hash.Add(this.UnusedBCLR);
                 hash.Add(this.HeadParts);
                 hash.Add(this.CombatStyle);
                 hash.Add(this.NAM5);
@@ -1585,7 +1585,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MorphBlends);
                 hash.Add(this.ActivateTextOverride);
                 hash.Add(this.SkinToneIndex);
-                hash.Add(this.EYEC);
+                hash.Add(this.UnusedEYEC);
                 hash.Add(this.HairColor);
                 hash.Add(this.FacialHairColor);
                 hash.Add(this.EyebrowColor);
@@ -1837,9 +1837,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.CalculatedActionPoints)) return false;
                 if (!eval(this.FarAwayModelDistance)) return false;
                 if (!eval(this.GearedUpWeapons)) return false;
-                if (!eval(this.Unknown)) return false;
-                if (!eval(this.HCLR)) return false;
-                if (!eval(this.BCLR)) return false;
+                if (!eval(this.Unused)) return false;
+                if (!eval(this.UnusedHCLR)) return false;
+                if (!eval(this.UnusedBCLR)) return false;
                 if (this.HeadParts != null)
                 {
                     if (!eval(this.HeadParts.Overall)) return false;
@@ -1935,7 +1935,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.ActivateTextOverride)) return false;
                 if (!eval(this.SkinToneIndex)) return false;
-                if (!eval(this.EYEC)) return false;
+                if (!eval(this.UnusedEYEC)) return false;
                 if (!eval(this.HairColor)) return false;
                 if (!eval(this.FacialHairColor)) return false;
                 if (!eval(this.EyebrowColor)) return false;
@@ -2189,9 +2189,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.CalculatedActionPoints)) return true;
                 if (eval(this.FarAwayModelDistance)) return true;
                 if (eval(this.GearedUpWeapons)) return true;
-                if (eval(this.Unknown)) return true;
-                if (eval(this.HCLR)) return true;
-                if (eval(this.BCLR)) return true;
+                if (eval(this.Unused)) return true;
+                if (eval(this.UnusedHCLR)) return true;
+                if (eval(this.UnusedBCLR)) return true;
                 if (this.HeadParts != null)
                 {
                     if (eval(this.HeadParts.Overall)) return true;
@@ -2287,7 +2287,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.ActivateTextOverride)) return true;
                 if (eval(this.SkinToneIndex)) return true;
-                if (eval(this.EYEC)) return true;
+                if (eval(this.UnusedEYEC)) return true;
                 if (eval(this.HairColor)) return true;
                 if (eval(this.FacialHairColor)) return true;
                 if (eval(this.EyebrowColor)) return true;
@@ -2555,9 +2555,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.CalculatedActionPoints = eval(this.CalculatedActionPoints);
                 obj.FarAwayModelDistance = eval(this.FarAwayModelDistance);
                 obj.GearedUpWeapons = eval(this.GearedUpWeapons);
-                obj.Unknown = eval(this.Unknown);
-                obj.HCLR = eval(this.HCLR);
-                obj.BCLR = eval(this.BCLR);
+                obj.Unused = eval(this.Unused);
+                obj.UnusedHCLR = eval(this.UnusedHCLR);
+                obj.UnusedBCLR = eval(this.UnusedBCLR);
                 if (HeadParts != null)
                 {
                     obj.HeadParts = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.HeadParts.Overall), []);
@@ -2663,7 +2663,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.ActivateTextOverride = eval(this.ActivateTextOverride);
                 obj.SkinToneIndex = eval(this.SkinToneIndex);
-                obj.EYEC = eval(this.EYEC);
+                obj.UnusedEYEC = eval(this.UnusedEYEC);
                 obj.HairColor = eval(this.HairColor);
                 obj.FacialHairColor = eval(this.FacialHairColor);
                 obj.EyebrowColor = eval(this.EyebrowColor);
@@ -3147,17 +3147,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(GearedUpWeapons, "GearedUpWeapons");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
-                    if (printMask?.HCLR ?? true)
+                    if (printMask?.UnusedHCLR ?? true)
                     {
-                        sb.AppendItem(HCLR, "HCLR");
+                        sb.AppendItem(UnusedHCLR, "UnusedHCLR");
                     }
-                    if (printMask?.BCLR ?? true)
+                    if (printMask?.UnusedBCLR ?? true)
                     {
-                        sb.AppendItem(BCLR, "BCLR");
+                        sb.AppendItem(UnusedBCLR, "UnusedBCLR");
                     }
                     if ((printMask?.HeadParts?.Overall ?? true)
                         && HeadParts is {} HeadPartsItem)
@@ -3339,9 +3339,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SkinToneIndex, "SkinToneIndex");
                     }
-                    if (printMask?.EYEC ?? true)
+                    if (printMask?.UnusedEYEC ?? true)
                     {
-                        sb.AppendItem(EYEC, "EYEC");
+                        sb.AppendItem(UnusedEYEC, "UnusedEYEC");
                     }
                     if (printMask?.HairColor ?? true)
                     {
@@ -3449,9 +3449,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? CalculatedActionPoints;
             public Exception? FarAwayModelDistance;
             public Exception? GearedUpWeapons;
-            public Exception? Unknown;
-            public Exception? HCLR;
-            public Exception? BCLR;
+            public Exception? Unused;
+            public Exception? UnusedHCLR;
+            public Exception? UnusedBCLR;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? HeadParts;
             public Exception? CombatStyle;
             public Exception? NAM5;
@@ -3474,7 +3474,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcMorphBlend.ErrorMask?>>?>? MorphBlends;
             public Exception? ActivateTextOverride;
             public Exception? SkinToneIndex;
-            public Exception? EYEC;
+            public Exception? UnusedEYEC;
             public Exception? HairColor;
             public Exception? FacialHairColor;
             public Exception? EyebrowColor;
@@ -3617,12 +3617,12 @@ namespace Mutagen.Bethesda.Starfield
                         return FarAwayModelDistance;
                     case Npc_FieldIndex.GearedUpWeapons:
                         return GearedUpWeapons;
-                    case Npc_FieldIndex.Unknown:
-                        return Unknown;
-                    case Npc_FieldIndex.HCLR:
-                        return HCLR;
-                    case Npc_FieldIndex.BCLR:
-                        return BCLR;
+                    case Npc_FieldIndex.Unused:
+                        return Unused;
+                    case Npc_FieldIndex.UnusedHCLR:
+                        return UnusedHCLR;
+                    case Npc_FieldIndex.UnusedBCLR:
+                        return UnusedBCLR;
                     case Npc_FieldIndex.HeadParts:
                         return HeadParts;
                     case Npc_FieldIndex.CombatStyle:
@@ -3667,8 +3667,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ActivateTextOverride;
                     case Npc_FieldIndex.SkinToneIndex:
                         return SkinToneIndex;
-                    case Npc_FieldIndex.EYEC:
-                        return EYEC;
+                    case Npc_FieldIndex.UnusedEYEC:
+                        return UnusedEYEC;
                     case Npc_FieldIndex.HairColor:
                         return HairColor;
                     case Npc_FieldIndex.FacialHairColor:
@@ -3884,14 +3884,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.GearedUpWeapons:
                         this.GearedUpWeapons = ex;
                         break;
-                    case Npc_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case Npc_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
-                    case Npc_FieldIndex.HCLR:
-                        this.HCLR = ex;
+                    case Npc_FieldIndex.UnusedHCLR:
+                        this.UnusedHCLR = ex;
                         break;
-                    case Npc_FieldIndex.BCLR:
-                        this.BCLR = ex;
+                    case Npc_FieldIndex.UnusedBCLR:
+                        this.UnusedBCLR = ex;
                         break;
                     case Npc_FieldIndex.HeadParts:
                         this.HeadParts = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -3959,8 +3959,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.SkinToneIndex:
                         this.SkinToneIndex = ex;
                         break;
-                    case Npc_FieldIndex.EYEC:
-                        this.EYEC = ex;
+                    case Npc_FieldIndex.UnusedEYEC:
+                        this.UnusedEYEC = ex;
                         break;
                     case Npc_FieldIndex.HairColor:
                         this.HairColor = ex;
@@ -4186,14 +4186,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.GearedUpWeapons:
                         this.GearedUpWeapons = (Exception?)obj;
                         break;
-                    case Npc_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case Npc_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
-                    case Npc_FieldIndex.HCLR:
-                        this.HCLR = (Exception?)obj;
+                    case Npc_FieldIndex.UnusedHCLR:
+                        this.UnusedHCLR = (Exception?)obj;
                         break;
-                    case Npc_FieldIndex.BCLR:
-                        this.BCLR = (Exception?)obj;
+                    case Npc_FieldIndex.UnusedBCLR:
+                        this.UnusedBCLR = (Exception?)obj;
                         break;
                     case Npc_FieldIndex.HeadParts:
                         this.HeadParts = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -4261,8 +4261,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.SkinToneIndex:
                         this.SkinToneIndex = (Exception?)obj;
                         break;
-                    case Npc_FieldIndex.EYEC:
-                        this.EYEC = (Exception?)obj;
+                    case Npc_FieldIndex.UnusedEYEC:
+                        this.UnusedEYEC = (Exception?)obj;
                         break;
                     case Npc_FieldIndex.HairColor:
                         this.HairColor = (Exception?)obj;
@@ -4360,9 +4360,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (CalculatedActionPoints != null) return true;
                 if (FarAwayModelDistance != null) return true;
                 if (GearedUpWeapons != null) return true;
-                if (Unknown != null) return true;
-                if (HCLR != null) return true;
-                if (BCLR != null) return true;
+                if (Unused != null) return true;
+                if (UnusedHCLR != null) return true;
+                if (UnusedBCLR != null) return true;
                 if (HeadParts != null) return true;
                 if (CombatStyle != null) return true;
                 if (NAM5 != null) return true;
@@ -4385,7 +4385,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (MorphBlends != null) return true;
                 if (ActivateTextOverride != null) return true;
                 if (SkinToneIndex != null) return true;
-                if (EYEC != null) return true;
+                if (UnusedEYEC != null) return true;
                 if (HairColor != null) return true;
                 if (FacialHairColor != null) return true;
                 if (EyebrowColor != null) return true;
@@ -4799,13 +4799,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(GearedUpWeapons, "GearedUpWeapons");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 {
-                    sb.AppendItem(HCLR, "HCLR");
+                    sb.AppendItem(UnusedHCLR, "UnusedHCLR");
                 }
                 {
-                    sb.AppendItem(BCLR, "BCLR");
+                    sb.AppendItem(UnusedBCLR, "UnusedBCLR");
                 }
                 if (HeadParts is {} HeadPartsItem)
                 {
@@ -4962,7 +4962,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(SkinToneIndex, "SkinToneIndex");
                 }
                 {
-                    sb.AppendItem(EYEC, "EYEC");
+                    sb.AppendItem(UnusedEYEC, "UnusedEYEC");
                 }
                 {
                     sb.AppendItem(HairColor, "HairColor");
@@ -5057,9 +5057,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.CalculatedActionPoints = this.CalculatedActionPoints.Combine(rhs.CalculatedActionPoints);
                 ret.FarAwayModelDistance = this.FarAwayModelDistance.Combine(rhs.FarAwayModelDistance);
                 ret.GearedUpWeapons = this.GearedUpWeapons.Combine(rhs.GearedUpWeapons);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
-                ret.HCLR = this.HCLR.Combine(rhs.HCLR);
-                ret.BCLR = this.BCLR.Combine(rhs.BCLR);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.UnusedHCLR = this.UnusedHCLR.Combine(rhs.UnusedHCLR);
+                ret.UnusedBCLR = this.UnusedBCLR.Combine(rhs.UnusedBCLR);
                 ret.HeadParts = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.HeadParts?.Overall, rhs.HeadParts?.Overall), Noggog.ExceptionExt.Combine(this.HeadParts?.Specific, rhs.HeadParts?.Specific));
                 ret.CombatStyle = this.CombatStyle.Combine(rhs.CombatStyle);
                 ret.NAM5 = this.NAM5.Combine(rhs.NAM5);
@@ -5082,7 +5082,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MorphBlends = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcMorphBlend.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MorphBlends?.Overall, rhs.MorphBlends?.Overall), Noggog.ExceptionExt.Combine(this.MorphBlends?.Specific, rhs.MorphBlends?.Specific));
                 ret.ActivateTextOverride = this.ActivateTextOverride.Combine(rhs.ActivateTextOverride);
                 ret.SkinToneIndex = this.SkinToneIndex.Combine(rhs.SkinToneIndex);
-                ret.EYEC = this.EYEC.Combine(rhs.EYEC);
+                ret.UnusedEYEC = this.UnusedEYEC.Combine(rhs.UnusedEYEC);
                 ret.HairColor = this.HairColor.Combine(rhs.HairColor);
                 ret.FacialHairColor = this.FacialHairColor.Combine(rhs.FacialHairColor);
                 ret.EyebrowColor = this.EyebrowColor.Combine(rhs.EyebrowColor);
@@ -5176,9 +5176,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool CalculatedActionPoints;
             public bool FarAwayModelDistance;
             public bool GearedUpWeapons;
-            public bool Unknown;
-            public bool HCLR;
-            public bool BCLR;
+            public bool Unused;
+            public bool UnusedHCLR;
+            public bool UnusedBCLR;
             public bool HeadParts;
             public bool CombatStyle;
             public bool NAM5;
@@ -5201,7 +5201,7 @@ namespace Mutagen.Bethesda.Starfield
             public NpcMorphBlend.TranslationMask? MorphBlends;
             public bool ActivateTextOverride;
             public bool SkinToneIndex;
-            public bool EYEC;
+            public bool UnusedEYEC;
             public bool HairColor;
             public bool FacialHairColor;
             public bool EyebrowColor;
@@ -5265,9 +5265,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.CalculatedActionPoints = defaultOn;
                 this.FarAwayModelDistance = defaultOn;
                 this.GearedUpWeapons = defaultOn;
-                this.Unknown = defaultOn;
-                this.HCLR = defaultOn;
-                this.BCLR = defaultOn;
+                this.Unused = defaultOn;
+                this.UnusedHCLR = defaultOn;
+                this.UnusedBCLR = defaultOn;
                 this.HeadParts = defaultOn;
                 this.CombatStyle = defaultOn;
                 this.NAM5 = defaultOn;
@@ -5283,7 +5283,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FormationFaction = defaultOn;
                 this.ActivateTextOverride = defaultOn;
                 this.SkinToneIndex = defaultOn;
-                this.EYEC = defaultOn;
+                this.UnusedEYEC = defaultOn;
                 this.HairColor = defaultOn;
                 this.FacialHairColor = defaultOn;
                 this.EyebrowColor = defaultOn;
@@ -5361,9 +5361,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((CalculatedActionPoints, null));
                 ret.Add((FarAwayModelDistance, null));
                 ret.Add((GearedUpWeapons, null));
-                ret.Add((Unknown, null));
-                ret.Add((HCLR, null));
-                ret.Add((BCLR, null));
+                ret.Add((Unused, null));
+                ret.Add((UnusedHCLR, null));
+                ret.Add((UnusedBCLR, null));
                 ret.Add((HeadParts, null));
                 ret.Add((CombatStyle, null));
                 ret.Add((NAM5, null));
@@ -5386,7 +5386,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MorphBlends == null ? DefaultOn : !MorphBlends.GetCrystal().CopyNothing, MorphBlends?.GetCrystal()));
                 ret.Add((ActivateTextOverride, null));
                 ret.Add((SkinToneIndex, null));
-                ret.Add((EYEC, null));
+                ret.Add((UnusedEYEC, null));
                 ret.Add((HairColor, null));
                 ret.Add((FacialHairColor, null));
                 ret.Add((EyebrowColor, null));
@@ -5649,9 +5649,9 @@ namespace Mutagen.Bethesda.Starfield
         new UInt16 CalculatedActionPoints { get; set; }
         new UInt16 FarAwayModelDistance { get; set; }
         new Byte GearedUpWeapons { get; set; }
-        new Byte Unknown { get; set; }
-        new Int32? HCLR { get; set; }
-        new Int32? BCLR { get; set; }
+        new Byte Unused { get; set; }
+        new Int32? UnusedHCLR { get; set; }
+        new Int32? UnusedBCLR { get; set; }
         new ExtendedList<IFormLinkGetter<IHeadPartGetter>> HeadParts { get; }
         new IFormLinkNullable<ICombatStyleGetter> CombatStyle { get; set; }
         new MemorySlice<Byte>? NAM5 { get; set; }
@@ -5674,7 +5674,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<NpcMorphBlend> MorphBlends { get; }
         new TranslatedString? ActivateTextOverride { get; set; }
         new Byte? SkinToneIndex { get; set; }
-        new UInt32? EYEC { get; set; }
+        new UInt32? UnusedEYEC { get; set; }
         new String? HairColor { get; set; }
         new String? FacialHairColor { get; set; }
         new String? EyebrowColor { get; set; }
@@ -5813,9 +5813,9 @@ namespace Mutagen.Bethesda.Starfield
         UInt16 CalculatedActionPoints { get; }
         UInt16 FarAwayModelDistance { get; }
         Byte GearedUpWeapons { get; }
-        Byte Unknown { get; }
-        Int32? HCLR { get; }
-        Int32? BCLR { get; }
+        Byte Unused { get; }
+        Int32? UnusedHCLR { get; }
+        Int32? UnusedBCLR { get; }
         IReadOnlyList<IFormLinkGetter<IHeadPartGetter>> HeadParts { get; }
         IFormLinkNullableGetter<ICombatStyleGetter> CombatStyle { get; }
         ReadOnlyMemorySlice<Byte>? NAM5 { get; }
@@ -5838,7 +5838,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<INpcMorphBlendGetter> MorphBlends { get; }
         ITranslatedStringGetter? ActivateTextOverride { get; }
         Byte? SkinToneIndex { get; }
-        UInt32? EYEC { get; }
+        UInt32? UnusedEYEC { get; }
         String? HairColor { get; }
         String? FacialHairColor { get; }
         String? EyebrowColor { get; }
@@ -6092,9 +6092,9 @@ namespace Mutagen.Bethesda.Starfield
         CalculatedActionPoints = 69,
         FarAwayModelDistance = 70,
         GearedUpWeapons = 71,
-        Unknown = 72,
-        HCLR = 73,
-        BCLR = 74,
+        Unused = 72,
+        UnusedHCLR = 73,
+        UnusedBCLR = 74,
         HeadParts = 75,
         CombatStyle = 76,
         NAM5 = 77,
@@ -6117,7 +6117,7 @@ namespace Mutagen.Bethesda.Starfield
         MorphBlends = 94,
         ActivateTextOverride = 95,
         SkinToneIndex = 96,
-        EYEC = 97,
+        UnusedEYEC = 97,
         HairColor = 98,
         FacialHairColor = 99,
         EyebrowColor = 100,
@@ -6387,9 +6387,9 @@ namespace Mutagen.Bethesda.Starfield
             item.CalculatedActionPoints = default(UInt16);
             item.FarAwayModelDistance = default(UInt16);
             item.GearedUpWeapons = default(Byte);
-            item.Unknown = default(Byte);
-            item.HCLR = default;
-            item.BCLR = default;
+            item.Unused = default(Byte);
+            item.UnusedHCLR = default;
+            item.UnusedBCLR = default;
             item.HeadParts.Clear();
             item.CombatStyle.Clear();
             item.NAM5 = default;
@@ -6412,7 +6412,7 @@ namespace Mutagen.Bethesda.Starfield
             item.MorphBlends.Clear();
             item.ActivateTextOverride = default;
             item.SkinToneIndex = default;
-            item.EYEC = default;
+            item.UnusedEYEC = default;
             item.HairColor = default;
             item.FacialHairColor = default;
             item.EyebrowColor = default;
@@ -6712,9 +6712,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.CalculatedActionPoints = item.CalculatedActionPoints == rhs.CalculatedActionPoints;
             ret.FarAwayModelDistance = item.FarAwayModelDistance == rhs.FarAwayModelDistance;
             ret.GearedUpWeapons = item.GearedUpWeapons == rhs.GearedUpWeapons;
-            ret.Unknown = item.Unknown == rhs.Unknown;
-            ret.HCLR = item.HCLR == rhs.HCLR;
-            ret.BCLR = item.BCLR == rhs.BCLR;
+            ret.Unused = item.Unused == rhs.Unused;
+            ret.UnusedHCLR = item.UnusedHCLR == rhs.UnusedHCLR;
+            ret.UnusedBCLR = item.UnusedBCLR == rhs.UnusedBCLR;
             ret.HeadParts = item.HeadParts.CollectionEqualsHelper(
                 rhs.HeadParts,
                 (l, r) => object.Equals(l, r),
@@ -6763,7 +6763,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.ActivateTextOverride = object.Equals(item.ActivateTextOverride, rhs.ActivateTextOverride);
             ret.SkinToneIndex = item.SkinToneIndex == rhs.SkinToneIndex;
-            ret.EYEC = item.EYEC == rhs.EYEC;
+            ret.UnusedEYEC = item.UnusedEYEC == rhs.UnusedEYEC;
             ret.HairColor = string.Equals(item.HairColor, rhs.HairColor);
             ret.FacialHairColor = string.Equals(item.FacialHairColor, rhs.FacialHairColor);
             ret.EyebrowColor = string.Equals(item.EyebrowColor, rhs.EyebrowColor);
@@ -7225,19 +7225,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.GearedUpWeapons, "GearedUpWeapons");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Unused, "Unused");
             }
-            if ((printMask?.HCLR ?? true)
-                && item.HCLR is {} HCLRItem)
+            if ((printMask?.UnusedHCLR ?? true)
+                && item.UnusedHCLR is {} UnusedHCLRItem)
             {
-                sb.AppendItem(HCLRItem, "HCLR");
+                sb.AppendItem(UnusedHCLRItem, "UnusedHCLR");
             }
-            if ((printMask?.BCLR ?? true)
-                && item.BCLR is {} BCLRItem)
+            if ((printMask?.UnusedBCLR ?? true)
+                && item.UnusedBCLR is {} UnusedBCLRItem)
             {
-                sb.AppendItem(BCLRItem, "BCLR");
+                sb.AppendItem(UnusedBCLRItem, "UnusedBCLR");
             }
             if (printMask?.HeadParts?.Overall ?? true)
             {
@@ -7394,10 +7394,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(SkinToneIndexItem, "SkinToneIndex");
             }
-            if ((printMask?.EYEC ?? true)
-                && item.EYEC is {} EYECItem)
+            if ((printMask?.UnusedEYEC ?? true)
+                && item.UnusedEYEC is {} UnusedEYECItem)
             {
-                sb.AppendItem(EYECItem, "EYEC");
+                sb.AppendItem(UnusedEYECItem, "UnusedEYEC");
             }
             if ((printMask?.HairColor ?? true)
                 && item.HairColor is {} HairColorItem)
@@ -7781,17 +7781,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.GearedUpWeapons != rhs.GearedUpWeapons) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.HCLR) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.UnusedHCLR) ?? true))
             {
-                if (lhs.HCLR != rhs.HCLR) return false;
+                if (lhs.UnusedHCLR != rhs.UnusedHCLR) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.BCLR) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.UnusedBCLR) ?? true))
             {
-                if (lhs.BCLR != rhs.BCLR) return false;
+                if (lhs.UnusedBCLR != rhs.UnusedBCLR) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.HeadParts) ?? true))
             {
@@ -7889,9 +7889,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.SkinToneIndex != rhs.SkinToneIndex) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.EYEC) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.UnusedEYEC) ?? true))
             {
-                if (lhs.EYEC != rhs.EYEC) return false;
+                if (lhs.UnusedEYEC != rhs.UnusedEYEC) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.HairColor) ?? true))
             {
@@ -8113,14 +8113,14 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.CalculatedActionPoints);
             hash.Add(item.FarAwayModelDistance);
             hash.Add(item.GearedUpWeapons);
-            hash.Add(item.Unknown);
-            if (item.HCLR is {} HCLRitem)
+            hash.Add(item.Unused);
+            if (item.UnusedHCLR is {} UnusedHCLRitem)
             {
-                hash.Add(HCLRitem);
+                hash.Add(UnusedHCLRitem);
             }
-            if (item.BCLR is {} BCLRitem)
+            if (item.UnusedBCLR is {} UnusedBCLRitem)
             {
-                hash.Add(BCLRitem);
+                hash.Add(UnusedBCLRitem);
             }
             foreach (var subItem in item.HeadParts)
             {
@@ -8183,9 +8183,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(SkinToneIndexitem);
             }
-            if (item.EYEC is {} EYECitem)
+            if (item.UnusedEYEC is {} UnusedEYECitem)
             {
-                hash.Add(EYECitem);
+                hash.Add(UnusedEYECitem);
             }
             if (item.HairColor is {} HairColoritem)
             {
@@ -9324,17 +9324,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.GearedUpWeapons = rhs.GearedUpWeapons;
             }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Unused = rhs.Unused;
             }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.HCLR) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.UnusedHCLR) ?? true))
             {
-                item.HCLR = rhs.HCLR;
+                item.UnusedHCLR = rhs.UnusedHCLR;
             }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.BCLR) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.UnusedBCLR) ?? true))
             {
-                item.BCLR = rhs.BCLR;
+                item.UnusedBCLR = rhs.UnusedBCLR;
             }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.HeadParts) ?? true))
             {
@@ -9606,9 +9606,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SkinToneIndex = rhs.SkinToneIndex;
             }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.EYEC) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.UnusedEYEC) ?? true))
             {
-                item.EYEC = rhs.EYEC;
+                item.UnusedEYEC = rhs.UnusedEYEC;
             }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.HairColor) ?? true))
             {
@@ -10184,15 +10184,15 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.CalculatedActionPoints);
                 writer.Write(item.FarAwayModelDistance);
                 writer.Write(item.GearedUpWeapons);
-                writer.Write(item.Unknown);
+                writer.Write(item.Unused);
             }
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.HCLR,
+                item: item.UnusedHCLR,
                 header: translationParams.ConvertToCustom(RecordTypes.HCLR));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.BCLR,
+                item: item.UnusedBCLR,
                 header: translationParams.ConvertToCustom(RecordTypes.BCLR));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IHeadPartGetter>>.Instance.Write(
                 writer: writer,
@@ -10341,7 +10341,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.STON));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.EYEC,
+                item: item.UnusedEYEC,
                 header: translationParams.ConvertToCustom(RecordTypes.EYEC));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -11031,26 +11031,26 @@ namespace Mutagen.Bethesda.Starfield
                     item.GearedUpWeapons = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
+                    item.Unused = dataFrame.ReadUInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Npc_FieldIndex.Unknown;
+                    return (int)Npc_FieldIndex.Unused;
                 }
                 case RecordTypeInts.HCLR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HCLR");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedHCLR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.HCLR = frame.ReadInt32();
+                    item.UnusedHCLR = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Npc_FieldIndex.HCLR;
+                    return (int)Npc_FieldIndex.UnusedHCLR;
                 }
                 case RecordTypeInts.BCLR:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BCLR");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedBCLR");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BCLR = frame.ReadInt32();
+                    item.UnusedBCLR = frame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Npc_FieldIndex.BCLR;
+                    return (int)Npc_FieldIndex.UnusedBCLR;
                 }
                 case RecordTypeInts.PNAM:
                 {
@@ -11268,11 +11268,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.EYEC:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EYEC");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedEYEC");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.EYEC = frame.ReadUInt32();
+                    item.UnusedEYEC = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Npc_FieldIndex.EYEC;
+                    return (int)Npc_FieldIndex.UnusedEYEC;
                 }
                 case RecordTypeInts.HCOL:
                 {
@@ -11671,18 +11671,18 @@ namespace Mutagen.Bethesda.Starfield
         private bool _GearedUpWeapons_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _GearedUpWeaponsLocation + 1 >= 1;
         public Byte GearedUpWeapons => _GearedUpWeapons_IsSet ? _recordData.Span[_GearedUpWeaponsLocation] : default(Byte);
         #endregion
-        #region Unknown
-        private int _UnknownLocation => _DNAMLocation!.Value.Min + 0x7;
-        private bool _Unknown_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 1;
-        public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
+        #region Unused
+        private int _UnusedLocation => _DNAMLocation!.Value.Min + 0x7;
+        private bool _Unused_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _UnusedLocation + 1 >= 1;
+        public Byte Unused => _Unused_IsSet ? _recordData.Span[_UnusedLocation] : default(Byte);
         #endregion
-        #region HCLR
-        private int? _HCLRLocation;
-        public Int32? HCLR => _HCLRLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _HCLRLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region UnusedHCLR
+        private int? _UnusedHCLRLocation;
+        public Int32? UnusedHCLR => _UnusedHCLRLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedHCLRLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
-        #region BCLR
-        private int? _BCLRLocation;
-        public Int32? BCLR => _BCLRLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BCLRLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region UnusedBCLR
+        private int? _UnusedBCLRLocation;
+        public Int32? UnusedBCLR => _UnusedBCLRLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedBCLRLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IHeadPartGetter>> HeadParts { get; private set; } = [];
         #region CombatStyle
@@ -11751,9 +11751,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _SkinToneIndexLocation;
         public Byte? SkinToneIndex => _SkinToneIndexLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _SkinToneIndexLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
         #endregion
-        #region EYEC
-        private int? _EYECLocation;
-        public UInt32? EYEC => _EYECLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EYECLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region UnusedEYEC
+        private int? _UnusedEYECLocation;
+        public UInt32? UnusedEYEC => _UnusedEYECLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedEYECLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         #region HairColor
         private int? _HairColorLocation;
@@ -12204,17 +12204,17 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.DNAM:
                 {
                     _DNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Npc_FieldIndex.Unknown;
+                    return (int)Npc_FieldIndex.Unused;
                 }
                 case RecordTypeInts.HCLR:
                 {
-                    _HCLRLocation = (stream.Position - offset);
-                    return (int)Npc_FieldIndex.HCLR;
+                    _UnusedHCLRLocation = (stream.Position - offset);
+                    return (int)Npc_FieldIndex.UnusedHCLR;
                 }
                 case RecordTypeInts.BCLR:
                 {
-                    _BCLRLocation = (stream.Position - offset);
-                    return (int)Npc_FieldIndex.BCLR;
+                    _UnusedBCLRLocation = (stream.Position - offset);
+                    return (int)Npc_FieldIndex.UnusedBCLR;
                 }
                 case RecordTypeInts.PNAM:
                 {
@@ -12374,8 +12374,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.EYEC:
                 {
-                    _EYECLocation = (stream.Position - offset);
-                    return (int)Npc_FieldIndex.EYEC;
+                    _UnusedEYECLocation = (stream.Position - offset);
+                    return (int)Npc_FieldIndex.UnusedEYEC;
                 }
                 case RecordTypeInts.HCOL:
                 {

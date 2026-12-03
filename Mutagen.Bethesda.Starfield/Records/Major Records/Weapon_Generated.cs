@@ -855,16 +855,16 @@ namespace Mutagen.Bethesda.Starfield
         #region ReloadSingle
         public Boolean ReloadSingle { get; set; } = default(Boolean);
         #endregion
-        #region WRUM
+        #region UnusedWRUM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _WRUM;
-        public MemorySlice<Byte>? WRUM
+        protected MemorySlice<Byte>? _UnusedWRUM;
+        public MemorySlice<Byte>? UnusedWRUM
         {
-            get => this._WRUM;
-            set => this._WRUM = value;
+            get => this._UnusedWRUM;
+            set => this._UnusedWRUM = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeaponGetter.WRUM => this.WRUM;
+        ReadOnlyMemorySlice<Byte>? IWeaponGetter.UnusedWRUM => this.UnusedWRUM;
         #endregion
         #region ApertureValueMin
         public Single ApertureValueMin { get; set; } = default(Single);
@@ -1125,7 +1125,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ReloadSpeed = initialValue;
                 this.ReloadCharging = initialValue;
                 this.ReloadSingle = initialValue;
-                this.WRUM = initialValue;
+                this.UnusedWRUM = initialValue;
                 this.ApertureValueMin = initialValue;
                 this.ApertureValueMax = initialValue;
                 this.ApertureInputMin = initialValue;
@@ -1304,7 +1304,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ReloadSpeed,
                 TItem ReloadCharging,
                 TItem ReloadSingle,
-                TItem WRUM,
+                TItem UnusedWRUM,
                 TItem ApertureValueMin,
                 TItem ApertureValueMax,
                 TItem ApertureInputMin,
@@ -1482,7 +1482,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ReloadSpeed = ReloadSpeed;
                 this.ReloadCharging = ReloadCharging;
                 this.ReloadSingle = ReloadSingle;
-                this.WRUM = WRUM;
+                this.UnusedWRUM = UnusedWRUM;
                 this.ApertureValueMin = ApertureValueMin;
                 this.ApertureValueMax = ApertureValueMax;
                 this.ApertureInputMin = ApertureInputMin;
@@ -1660,7 +1660,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ReloadSpeed;
             public TItem ReloadCharging;
             public TItem ReloadSingle;
-            public TItem WRUM;
+            public TItem UnusedWRUM;
             public TItem ApertureValueMin;
             public TItem ApertureValueMax;
             public TItem ApertureInputMin;
@@ -1840,7 +1840,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ReloadSpeed, rhs.ReloadSpeed)) return false;
                 if (!object.Equals(this.ReloadCharging, rhs.ReloadCharging)) return false;
                 if (!object.Equals(this.ReloadSingle, rhs.ReloadSingle)) return false;
-                if (!object.Equals(this.WRUM, rhs.WRUM)) return false;
+                if (!object.Equals(this.UnusedWRUM, rhs.UnusedWRUM)) return false;
                 if (!object.Equals(this.ApertureValueMin, rhs.ApertureValueMin)) return false;
                 if (!object.Equals(this.ApertureValueMax, rhs.ApertureValueMax)) return false;
                 if (!object.Equals(this.ApertureInputMin, rhs.ApertureInputMin)) return false;
@@ -2012,7 +2012,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ReloadSpeed);
                 hash.Add(this.ReloadCharging);
                 hash.Add(this.ReloadSingle);
-                hash.Add(this.WRUM);
+                hash.Add(this.UnusedWRUM);
                 hash.Add(this.ApertureValueMin);
                 hash.Add(this.ApertureValueMax);
                 hash.Add(this.ApertureInputMin);
@@ -2298,7 +2298,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ReloadSpeed)) return false;
                 if (!eval(this.ReloadCharging)) return false;
                 if (!eval(this.ReloadSingle)) return false;
-                if (!eval(this.WRUM)) return false;
+                if (!eval(this.UnusedWRUM)) return false;
                 if (!eval(this.ApertureValueMin)) return false;
                 if (!eval(this.ApertureValueMax)) return false;
                 if (!eval(this.ApertureInputMin)) return false;
@@ -2586,7 +2586,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ReloadSpeed)) return true;
                 if (eval(this.ReloadCharging)) return true;
                 if (eval(this.ReloadSingle)) return true;
-                if (eval(this.WRUM)) return true;
+                if (eval(this.UnusedWRUM)) return true;
                 if (eval(this.ApertureValueMin)) return true;
                 if (eval(this.ApertureValueMax)) return true;
                 if (eval(this.ApertureInputMin)) return true;
@@ -2840,7 +2840,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ReloadSpeed = eval(this.ReloadSpeed);
                 obj.ReloadCharging = eval(this.ReloadCharging);
                 obj.ReloadSingle = eval(this.ReloadSingle);
-                obj.WRUM = eval(this.WRUM);
+                obj.UnusedWRUM = eval(this.UnusedWRUM);
                 obj.ApertureValueMin = eval(this.ApertureValueMin);
                 obj.ApertureValueMax = eval(this.ApertureValueMax);
                 obj.ApertureInputMin = eval(this.ApertureInputMin);
@@ -3533,9 +3533,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ReloadSingle, "ReloadSingle");
                     }
-                    if (printMask?.WRUM ?? true)
+                    if (printMask?.UnusedWRUM ?? true)
                     {
-                        sb.AppendItem(WRUM, "WRUM");
+                        sb.AppendItem(UnusedWRUM, "UnusedWRUM");
                     }
                     if (printMask?.ApertureValueMin ?? true)
                     {
@@ -3783,7 +3783,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ReloadSpeed;
             public Exception? ReloadCharging;
             public Exception? ReloadSingle;
-            public Exception? WRUM;
+            public Exception? UnusedWRUM;
             public Exception? ApertureValueMin;
             public Exception? ApertureValueMax;
             public Exception? ApertureInputMin;
@@ -4101,8 +4101,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ReloadCharging;
                     case Weapon_FieldIndex.ReloadSingle:
                         return ReloadSingle;
-                    case Weapon_FieldIndex.WRUM:
-                        return WRUM;
+                    case Weapon_FieldIndex.UnusedWRUM:
+                        return UnusedWRUM;
                     case Weapon_FieldIndex.ApertureValueMin:
                         return ApertureValueMin;
                     case Weapon_FieldIndex.ApertureValueMax:
@@ -4588,8 +4588,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ReloadSingle:
                         this.ReloadSingle = ex;
                         break;
-                    case Weapon_FieldIndex.WRUM:
-                        this.WRUM = ex;
+                    case Weapon_FieldIndex.UnusedWRUM:
+                        this.UnusedWRUM = ex;
                         break;
                     case Weapon_FieldIndex.ApertureValueMin:
                         this.ApertureValueMin = ex;
@@ -5100,8 +5100,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.ReloadSingle:
                         this.ReloadSingle = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.WRUM:
-                        this.WRUM = (Exception?)obj;
+                    case Weapon_FieldIndex.UnusedWRUM:
+                        this.UnusedWRUM = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.ApertureValueMin:
                         this.ApertureValueMin = (Exception?)obj;
@@ -5324,7 +5324,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ReloadSpeed != null) return true;
                 if (ReloadCharging != null) return true;
                 if (ReloadSingle != null) return true;
-                if (WRUM != null) return true;
+                if (UnusedWRUM != null) return true;
                 if (ApertureValueMin != null) return true;
                 if (ApertureValueMax != null) return true;
                 if (ApertureInputMin != null) return true;
@@ -5855,7 +5855,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ReloadSingle, "ReloadSingle");
                 }
                 {
-                    sb.AppendItem(WRUM, "WRUM");
+                    sb.AppendItem(UnusedWRUM, "UnusedWRUM");
                 }
                 {
                     sb.AppendItem(ApertureValueMin, "ApertureValueMin");
@@ -6075,7 +6075,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ReloadSpeed = this.ReloadSpeed.Combine(rhs.ReloadSpeed);
                 ret.ReloadCharging = this.ReloadCharging.Combine(rhs.ReloadCharging);
                 ret.ReloadSingle = this.ReloadSingle.Combine(rhs.ReloadSingle);
-                ret.WRUM = this.WRUM.Combine(rhs.WRUM);
+                ret.UnusedWRUM = this.UnusedWRUM.Combine(rhs.UnusedWRUM);
                 ret.ApertureValueMin = this.ApertureValueMin.Combine(rhs.ApertureValueMin);
                 ret.ApertureValueMax = this.ApertureValueMax.Combine(rhs.ApertureValueMax);
                 ret.ApertureInputMin = this.ApertureInputMin.Combine(rhs.ApertureInputMin);
@@ -6264,7 +6264,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ReloadSpeed;
             public bool ReloadCharging;
             public bool ReloadSingle;
-            public bool WRUM;
+            public bool UnusedWRUM;
             public bool ApertureValueMin;
             public bool ApertureValueMax;
             public bool ApertureInputMin;
@@ -6422,7 +6422,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ReloadSpeed = defaultOn;
                 this.ReloadCharging = defaultOn;
                 this.ReloadSingle = defaultOn;
-                this.WRUM = defaultOn;
+                this.UnusedWRUM = defaultOn;
                 this.ApertureValueMin = defaultOn;
                 this.ApertureValueMax = defaultOn;
                 this.ApertureInputMin = defaultOn;
@@ -6595,7 +6595,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ReloadSpeed, null));
                 ret.Add((ReloadCharging, null));
                 ret.Add((ReloadSingle, null));
-                ret.Add((WRUM, null));
+                ret.Add((UnusedWRUM, null));
                 ret.Add((ApertureValueMin, null));
                 ret.Add((ApertureValueMax, null));
                 ret.Add((ApertureInputMin, null));
@@ -6952,7 +6952,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single ReloadSpeed { get; set; }
         new Boolean ReloadCharging { get; set; }
         new Boolean ReloadSingle { get; set; }
-        new MemorySlice<Byte>? WRUM { get; set; }
+        new MemorySlice<Byte>? UnusedWRUM { get; set; }
         new Single ApertureValueMin { get; set; }
         new Single ApertureValueMax { get; set; }
         new Single ApertureInputMin { get; set; }
@@ -7185,7 +7185,7 @@ namespace Mutagen.Bethesda.Starfield
         Single ReloadSpeed { get; }
         Boolean ReloadCharging { get; }
         Boolean ReloadSingle { get; }
-        ReadOnlyMemorySlice<Byte>? WRUM { get; }
+        ReadOnlyMemorySlice<Byte>? UnusedWRUM { get; }
         Single ApertureValueMin { get; }
         Single ApertureValueMax { get; }
         Single ApertureInputMin { get; }
@@ -7534,7 +7534,7 @@ namespace Mutagen.Bethesda.Starfield
         ReloadSpeed = 149,
         ReloadCharging = 150,
         ReloadSingle = 151,
-        WRUM = 152,
+        UnusedWRUM = 152,
         ApertureValueMin = 153,
         ApertureValueMax = 154,
         ApertureInputMin = 155,
@@ -7847,7 +7847,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ReloadSpeed = default(Single);
             item.ReloadCharging = default(Boolean);
             item.ReloadSingle = default(Boolean);
-            item.WRUM = default;
+            item.UnusedWRUM = default;
             item.ApertureValueMin = default(Single);
             item.ApertureValueMax = default(Single);
             item.ApertureInputMin = default(Single);
@@ -8220,7 +8220,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.ReloadSpeed = item.ReloadSpeed.EqualsWithin(rhs.ReloadSpeed);
             ret.ReloadCharging = item.ReloadCharging == rhs.ReloadCharging;
             ret.ReloadSingle = item.ReloadSingle == rhs.ReloadSingle;
-            ret.WRUM = MemorySliceExt.SequenceEqual(item.WRUM, rhs.WRUM);
+            ret.UnusedWRUM = MemorySliceExt.SequenceEqual(item.UnusedWRUM, rhs.UnusedWRUM);
             ret.ApertureValueMin = item.ApertureValueMin.EqualsWithin(rhs.ApertureValueMin);
             ret.ApertureValueMax = item.ApertureValueMax.EqualsWithin(rhs.ApertureValueMax);
             ret.ApertureInputMin = item.ApertureInputMin.EqualsWithin(rhs.ApertureInputMin);
@@ -8935,10 +8935,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.ReloadSingle, "ReloadSingle");
             }
-            if ((printMask?.WRUM ?? true)
-                && item.WRUM is {} WRUMItem)
+            if ((printMask?.UnusedWRUM ?? true)
+                && item.UnusedWRUM is {} UnusedWRUMItem)
             {
-                sb.AppendLine($"WRUM => {SpanExt.ToHexString(WRUMItem)}");
+                sb.AppendLine($"UnusedWRUM => {SpanExt.ToHexString(UnusedWRUMItem)}");
             }
             if (printMask?.ApertureValueMin ?? true)
             {
@@ -9719,9 +9719,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.ReloadSingle != rhs.ReloadSingle) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.WRUM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.UnusedWRUM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.WRUM, rhs.WRUM)) return false;
+                if (!MemorySliceExt.SequenceEqual(lhs.UnusedWRUM, rhs.UnusedWRUM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ApertureValueMin) ?? true))
             {
@@ -10053,9 +10053,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ReloadSpeed);
             hash.Add(item.ReloadCharging);
             hash.Add(item.ReloadSingle);
-            if (item.WRUM is {} WRUMItem)
+            if (item.UnusedWRUM is {} UnusedWRUMItem)
             {
-                hash.AddBytes(WRUMItem);
+                hash.AddBytes(UnusedWRUMItem);
             }
             hash.Add(item.ApertureValueMin);
             hash.Add(item.ApertureValueMax);
@@ -11359,15 +11359,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ReloadSingle = rhs.ReloadSingle;
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.WRUM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.UnusedWRUM) ?? true))
             {
-                if(rhs.WRUM is {} WRUMrhs)
+                if(rhs.UnusedWRUM is {} UnusedWRUMrhs)
                 {
-                    item.WRUM = WRUMrhs.ToArray();
+                    item.UnusedWRUM = UnusedWRUMrhs.ToArray();
                 }
                 else
                 {
-                    item.WRUM = default;
+                    item.UnusedWRUM = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ApertureValueMin) ?? true))
@@ -12155,7 +12155,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.WRUM,
+                item: item.UnusedWRUM,
                 header: translationParams.ConvertToCustom(RecordTypes.WRUM));
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WVAR)))
             {
@@ -13164,11 +13164,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WRUM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "WRUM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedWRUM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.WRUM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.UnusedWRUM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.WRUM;
+                    return (int)Weapon_FieldIndex.UnusedWRUM;
                 }
                 case RecordTypeInts.WVAR:
                 {
@@ -14051,9 +14051,9 @@ namespace Mutagen.Bethesda.Starfield
         private bool _ReloadSingle_IsSet => _WRLOLocation.HasValue && _WRLOLocation!.Value.Max - _ReloadSingleLocation + 1 >= 1;
         public Boolean ReloadSingle => _ReloadSingle_IsSet ? _recordData.Slice(_ReloadSingleLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region WRUM
-        private int? _WRUMLocation;
-        public ReadOnlyMemorySlice<Byte>? WRUM => _WRUMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _WRUMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region UnusedWRUM
+        private int? _UnusedWRUMLocation;
+        public ReadOnlyMemorySlice<Byte>? UnusedWRUM => _UnusedWRUMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedWRUMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         private RangeInt32? _WVARLocation;
         #region ApertureValueMin
@@ -14530,8 +14530,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WRUM:
                 {
-                    _WRUMLocation = (stream.Position - offset);
-                    return (int)Weapon_FieldIndex.WRUM;
+                    _UnusedWRUMLocation = (stream.Position - offset);
+                    return (int)Weapon_FieldIndex.UnusedWRUM;
                 }
                 case RecordTypeInts.WVAR:
                 {

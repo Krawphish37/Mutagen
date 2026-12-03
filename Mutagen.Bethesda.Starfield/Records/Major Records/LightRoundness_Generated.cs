@@ -66,16 +66,16 @@ namespace Mutagen.Bethesda.Starfield
         #region UsesRoundness
         public Boolean UsesRoundness { get; set; } = default(Boolean);
         #endregion
-        #region UsesRoundnessUnknown
+        #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _UsesRoundnessUnknown = new byte[3];
-        public MemorySlice<Byte> UsesRoundnessUnknown
+        private MemorySlice<Byte> _Unused = new byte[3];
+        public MemorySlice<Byte> Unused
         {
-            get => _UsesRoundnessUnknown;
-            set => this._UsesRoundnessUnknown = value;
+            get => _Unused;
+            set => this._Unused = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> ILightRoundnessGetter.UsesRoundnessUnknown => this.UsesRoundnessUnknown;
+        ReadOnlyMemorySlice<Byte> ILightRoundnessGetter.Unused => this.Unused;
         #endregion
 
         #region To String
@@ -121,7 +121,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Roundness = initialValue;
                 this.Falloff = initialValue;
                 this.UsesRoundness = initialValue;
-                this.UsesRoundnessUnknown = initialValue;
+                this.Unused = initialValue;
             }
 
             public Mask(
@@ -130,14 +130,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Roundness,
                 TItem Falloff,
                 TItem UsesRoundness,
-                TItem UsesRoundnessUnknown)
+                TItem Unused)
             {
                 this.Width = Width;
                 this.Height = Height;
                 this.Roundness = Roundness;
                 this.Falloff = Falloff;
                 this.UsesRoundness = UsesRoundness;
-                this.UsesRoundnessUnknown = UsesRoundnessUnknown;
+                this.Unused = Unused;
             }
 
             #pragma warning disable CS8618
@@ -154,7 +154,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Roundness;
             public TItem Falloff;
             public TItem UsesRoundness;
-            public TItem UsesRoundnessUnknown;
+            public TItem Unused;
             #endregion
 
             #region Equals
@@ -172,7 +172,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Roundness, rhs.Roundness)) return false;
                 if (!object.Equals(this.Falloff, rhs.Falloff)) return false;
                 if (!object.Equals(this.UsesRoundness, rhs.UsesRoundness)) return false;
-                if (!object.Equals(this.UsesRoundnessUnknown, rhs.UsesRoundnessUnknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -183,7 +183,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Roundness);
                 hash.Add(this.Falloff);
                 hash.Add(this.UsesRoundness);
-                hash.Add(this.UsesRoundnessUnknown);
+                hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
 
@@ -197,7 +197,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Roundness)) return false;
                 if (!eval(this.Falloff)) return false;
                 if (!eval(this.UsesRoundness)) return false;
-                if (!eval(this.UsesRoundnessUnknown)) return false;
+                if (!eval(this.Unused)) return false;
                 return true;
             }
             #endregion
@@ -210,7 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Roundness)) return true;
                 if (eval(this.Falloff)) return true;
                 if (eval(this.UsesRoundness)) return true;
-                if (eval(this.UsesRoundnessUnknown)) return true;
+                if (eval(this.Unused)) return true;
                 return false;
             }
             #endregion
@@ -230,7 +230,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Roundness = eval(this.Roundness);
                 obj.Falloff = eval(this.Falloff);
                 obj.UsesRoundness = eval(this.UsesRoundness);
-                obj.UsesRoundnessUnknown = eval(this.UsesRoundnessUnknown);
+                obj.Unused = eval(this.Unused);
             }
             #endregion
 
@@ -269,9 +269,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UsesRoundness, "UsesRoundness");
                     }
-                    if (printMask?.UsesRoundnessUnknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(UsesRoundnessUnknown, "UsesRoundnessUnknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                 }
             }
@@ -302,7 +302,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Roundness;
             public Exception? Falloff;
             public Exception? UsesRoundness;
-            public Exception? UsesRoundnessUnknown;
+            public Exception? Unused;
             #endregion
 
             #region IErrorMask
@@ -321,8 +321,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Falloff;
                     case LightRoundness_FieldIndex.UsesRoundness:
                         return UsesRoundness;
-                    case LightRoundness_FieldIndex.UsesRoundnessUnknown:
-                        return UsesRoundnessUnknown;
+                    case LightRoundness_FieldIndex.Unused:
+                        return Unused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -348,8 +348,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LightRoundness_FieldIndex.UsesRoundness:
                         this.UsesRoundness = ex;
                         break;
-                    case LightRoundness_FieldIndex.UsesRoundnessUnknown:
-                        this.UsesRoundnessUnknown = ex;
+                    case LightRoundness_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -376,8 +376,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LightRoundness_FieldIndex.UsesRoundness:
                         this.UsesRoundness = (Exception?)obj;
                         break;
-                    case LightRoundness_FieldIndex.UsesRoundnessUnknown:
-                        this.UsesRoundnessUnknown = (Exception?)obj;
+                    case LightRoundness_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -392,7 +392,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Roundness != null) return true;
                 if (Falloff != null) return true;
                 if (UsesRoundness != null) return true;
-                if (UsesRoundnessUnknown != null) return true;
+                if (Unused != null) return true;
                 return false;
             }
             #endregion
@@ -434,7 +434,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(UsesRoundness, "UsesRoundness");
                 }
                 {
-                    sb.AppendItem(UsesRoundnessUnknown, "UsesRoundnessUnknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
             }
             #endregion
@@ -449,7 +449,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Roundness = this.Roundness.Combine(rhs.Roundness);
                 ret.Falloff = this.Falloff.Combine(rhs.Falloff);
                 ret.UsesRoundness = this.UsesRoundness.Combine(rhs.UsesRoundness);
-                ret.UsesRoundnessUnknown = this.UsesRoundnessUnknown.Combine(rhs.UsesRoundnessUnknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -478,7 +478,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Roundness;
             public bool Falloff;
             public bool UsesRoundness;
-            public bool UsesRoundnessUnknown;
+            public bool Unused;
             #endregion
 
             #region Ctors
@@ -493,7 +493,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Roundness = defaultOn;
                 this.Falloff = defaultOn;
                 this.UsesRoundness = defaultOn;
-                this.UsesRoundnessUnknown = defaultOn;
+                this.Unused = defaultOn;
             }
 
             #endregion
@@ -514,7 +514,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Roundness, null));
                 ret.Add((Falloff, null));
                 ret.Add((UsesRoundness, null));
-                ret.Add((UsesRoundnessUnknown, null));
+                ret.Add((Unused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -592,7 +592,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single Roundness { get; set; }
         new Single Falloff { get; set; }
         new Boolean UsesRoundness { get; set; }
-        new MemorySlice<Byte> UsesRoundnessUnknown { get; set; }
+        new MemorySlice<Byte> Unused { get; set; }
     }
 
     public partial interface ILightRoundnessGetter :
@@ -612,7 +612,7 @@ namespace Mutagen.Bethesda.Starfield
         Single Roundness { get; }
         Single Falloff { get; }
         Boolean UsesRoundness { get; }
-        ReadOnlyMemorySlice<Byte> UsesRoundnessUnknown { get; }
+        ReadOnlyMemorySlice<Byte> Unused { get; }
 
     }
 
@@ -787,7 +787,7 @@ namespace Mutagen.Bethesda.Starfield
         Roundness = 2,
         Falloff = 3,
         UsesRoundness = 4,
-        UsesRoundnessUnknown = 5,
+        Unused = 5,
     }
     #endregion
 
@@ -871,7 +871,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Roundness = default(Single);
             item.Falloff = default(Single);
             item.UsesRoundness = default(Boolean);
-            item.UsesRoundnessUnknown = new byte[3];
+            item.Unused = new byte[3];
         }
         
         #region Mutagen
@@ -926,7 +926,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Roundness = item.Roundness.EqualsWithin(rhs.Roundness);
             ret.Falloff = item.Falloff.EqualsWithin(rhs.Falloff);
             ret.UsesRoundness = item.UsesRoundness == rhs.UsesRoundness;
-            ret.UsesRoundnessUnknown = MemoryExtensions.SequenceEqual(item.UsesRoundnessUnknown.Span, rhs.UsesRoundnessUnknown.Span);
+            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
         }
         
         public string Print(
@@ -991,9 +991,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.UsesRoundness, "UsesRoundness");
             }
-            if (printMask?.UsesRoundnessUnknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendLine($"UsesRoundnessUnknown => {SpanExt.ToHexString(item.UsesRoundnessUnknown)}");
+                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
             }
         }
         
@@ -1024,9 +1024,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.UsesRoundness != rhs.UsesRoundness) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightRoundness_FieldIndex.UsesRoundnessUnknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightRoundness_FieldIndex.Unused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.UsesRoundnessUnknown.Span, rhs.UsesRoundnessUnknown.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
             }
             return true;
         }
@@ -1039,7 +1039,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Roundness);
             hash.Add(item.Falloff);
             hash.Add(item.UsesRoundness);
-            hash.AddBytes(item.UsesRoundnessUnknown);
+            hash.AddBytes(item.Unused);
             return hash.ToHashCode();
         }
         
@@ -1092,9 +1092,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UsesRoundness = rhs.UsesRoundness;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightRoundness_FieldIndex.UsesRoundnessUnknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightRoundness_FieldIndex.Unused) ?? true))
             {
-                item.UsesRoundnessUnknown = rhs.UsesRoundnessUnknown.ToArray();
+                item.Unused = rhs.Unused.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1219,7 +1219,7 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.UsesRoundness);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.UsesRoundnessUnknown);
+                item: item.Unused);
         }
 
         public void Write(
@@ -1268,8 +1268,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UsesRoundness");
             item.UsesRoundness = frame.ReadBoolean();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UsesRoundnessUnknown");
-            item.UsesRoundnessUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1341,7 +1341,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single Roundness => _structData.Slice(0x8, 0x4).Float();
         public Single Falloff => _structData.Slice(0xC, 0x4).Float();
         public Boolean UsesRoundness => _structData.Slice(0x10, 0x1)[0] >= 1;
-        public ReadOnlyMemorySlice<Byte> UsesRoundnessUnknown => _structData.Span.Slice(0x11, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x11, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

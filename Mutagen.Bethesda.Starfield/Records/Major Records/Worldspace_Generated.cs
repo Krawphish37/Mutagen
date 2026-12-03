@@ -349,10 +349,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region HNAM
-        public Byte? HNAM { get; set; }
+        #region NavmeshToolFlags
+        public Worldspace.NavmeshToolFlag? NavmeshToolFlags { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IWorldspaceGetter.HNAM => this.HNAM;
+        Worldspace.NavmeshToolFlag? IWorldspaceGetter.NavmeshToolFlags => this.NavmeshToolFlags;
         #endregion
         #region OffsetData
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -396,8 +396,8 @@ namespace Mutagen.Bethesda.Starfield
         #region SubCellsTimestamp
         public Int32 SubCellsTimestamp { get; set; } = default(Int32);
         #endregion
-        #region SubCellsUnknown
-        public Int32 SubCellsUnknown { get; set; } = default(Int32);
+        #region SubCellsUnusedGroupData
+        public Int32 SubCellsUnusedGroupData { get; set; } = default(Int32);
         #endregion
         #region SubCells
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -467,12 +467,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.LandscapeTextures = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.CellWaterHeightLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.WaterHeights = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.HNAM = initialValue;
+                this.NavmeshToolFlags = initialValue;
                 this.OffsetData = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.CellSizeData = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.TopCell = new MaskItem<TItem, Cell.Mask<TItem>?>(initialValue, new Cell.Mask<TItem>(initialValue));
                 this.SubCellsTimestamp = initialValue;
-                this.SubCellsUnknown = initialValue;
+                this.SubCellsUnusedGroupData = initialValue;
                 this.SubCells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WorldspaceBlock.Mask<TItem>?>>?>(initialValue, []);
             }
 
@@ -515,12 +515,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem LandscapeTextures,
                 TItem CellWaterHeightLocations,
                 TItem WaterHeights,
-                TItem HNAM,
+                TItem NavmeshToolFlags,
                 TItem OffsetData,
                 TItem CellSizeData,
                 TItem TopCell,
                 TItem SubCellsTimestamp,
-                TItem SubCellsUnknown,
+                TItem SubCellsUnusedGroupData,
                 TItem SubCells)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -562,12 +562,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.LandscapeTextures = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(LandscapeTextures, []);
                 this.CellWaterHeightLocations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(CellWaterHeightLocations, []);
                 this.WaterHeights = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(WaterHeights, []);
-                this.HNAM = HNAM;
+                this.NavmeshToolFlags = NavmeshToolFlags;
                 this.OffsetData = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(OffsetData, []);
                 this.CellSizeData = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(CellSizeData, []);
                 this.TopCell = new MaskItem<TItem, Cell.Mask<TItem>?>(TopCell, new Cell.Mask<TItem>(TopCell));
                 this.SubCellsTimestamp = SubCellsTimestamp;
-                this.SubCellsUnknown = SubCellsUnknown;
+                this.SubCellsUnusedGroupData = SubCellsUnusedGroupData;
                 this.SubCells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WorldspaceBlock.Mask<TItem>?>>?>(SubCells, []);
             }
 
@@ -609,12 +609,12 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? LandscapeTextures;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? CellWaterHeightLocations;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? WaterHeights;
-            public TItem HNAM;
+            public TItem NavmeshToolFlags;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? OffsetData;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? CellSizeData;
             public MaskItem<TItem, Cell.Mask<TItem>?>? TopCell { get; set; }
             public TItem SubCellsTimestamp;
-            public TItem SubCellsUnknown;
+            public TItem SubCellsUnusedGroupData;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WorldspaceBlock.Mask<TItem>?>>?>? SubCells;
             #endregion
 
@@ -658,12 +658,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.LandscapeTextures, rhs.LandscapeTextures)) return false;
                 if (!object.Equals(this.CellWaterHeightLocations, rhs.CellWaterHeightLocations)) return false;
                 if (!object.Equals(this.WaterHeights, rhs.WaterHeights)) return false;
-                if (!object.Equals(this.HNAM, rhs.HNAM)) return false;
+                if (!object.Equals(this.NavmeshToolFlags, rhs.NavmeshToolFlags)) return false;
                 if (!object.Equals(this.OffsetData, rhs.OffsetData)) return false;
                 if (!object.Equals(this.CellSizeData, rhs.CellSizeData)) return false;
                 if (!object.Equals(this.TopCell, rhs.TopCell)) return false;
                 if (!object.Equals(this.SubCellsTimestamp, rhs.SubCellsTimestamp)) return false;
-                if (!object.Equals(this.SubCellsUnknown, rhs.SubCellsUnknown)) return false;
+                if (!object.Equals(this.SubCellsUnusedGroupData, rhs.SubCellsUnusedGroupData)) return false;
                 if (!object.Equals(this.SubCells, rhs.SubCells)) return false;
                 return true;
             }
@@ -699,12 +699,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.LandscapeTextures);
                 hash.Add(this.CellWaterHeightLocations);
                 hash.Add(this.WaterHeights);
-                hash.Add(this.HNAM);
+                hash.Add(this.NavmeshToolFlags);
                 hash.Add(this.OffsetData);
                 hash.Add(this.CellSizeData);
                 hash.Add(this.TopCell);
                 hash.Add(this.SubCellsTimestamp);
-                hash.Add(this.SubCellsUnknown);
+                hash.Add(this.SubCellsUnusedGroupData);
                 hash.Add(this.SubCells);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -824,7 +824,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.HNAM)) return false;
+                if (!eval(this.NavmeshToolFlags)) return false;
                 if (this.OffsetData != null)
                 {
                     if (!eval(this.OffsetData.Overall)) return false;
@@ -853,7 +853,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.TopCell.Specific != null && !this.TopCell.Specific.All(eval)) return false;
                 }
                 if (!eval(this.SubCellsTimestamp)) return false;
-                if (!eval(this.SubCellsUnknown)) return false;
+                if (!eval(this.SubCellsUnusedGroupData)) return false;
                 if (this.SubCells != null)
                 {
                     if (!eval(this.SubCells.Overall)) return false;
@@ -982,7 +982,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.HNAM)) return true;
+                if (eval(this.NavmeshToolFlags)) return true;
                 if (this.OffsetData != null)
                 {
                     if (eval(this.OffsetData.Overall)) return true;
@@ -1011,7 +1011,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.TopCell.Specific != null && this.TopCell.Specific.Any(eval)) return true;
                 }
                 if (eval(this.SubCellsTimestamp)) return true;
-                if (eval(this.SubCellsUnknown)) return true;
+                if (eval(this.SubCellsUnusedGroupData)) return true;
                 if (this.SubCells != null)
                 {
                     if (eval(this.SubCells.Overall)) return true;
@@ -1149,7 +1149,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.HNAM = eval(this.HNAM);
+                obj.NavmeshToolFlags = eval(this.NavmeshToolFlags);
                 if (OffsetData != null)
                 {
                     obj.OffsetData = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.OffsetData.Overall), []);
@@ -1180,7 +1180,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.TopCell = this.TopCell == null ? null : new MaskItem<R, Cell.Mask<R>?>(eval(this.TopCell.Overall), this.TopCell.Specific?.Translate(eval));
                 obj.SubCellsTimestamp = eval(this.SubCellsTimestamp);
-                obj.SubCellsUnknown = eval(this.SubCellsUnknown);
+                obj.SubCellsUnusedGroupData = eval(this.SubCellsUnusedGroupData);
                 if (SubCells != null)
                 {
                     obj.SubCells = new MaskItem<R, IEnumerable<MaskItemIndexed<R, WorldspaceBlock.Mask<R>?>>?>(eval(this.SubCells.Overall), []);
@@ -1426,9 +1426,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.HNAM ?? true)
+                    if (printMask?.NavmeshToolFlags ?? true)
                     {
-                        sb.AppendItem(HNAM, "HNAM");
+                        sb.AppendItem(NavmeshToolFlags, "NavmeshToolFlags");
                     }
                     if ((printMask?.OffsetData?.Overall ?? true)
                         && OffsetData is {} OffsetDataItem)
@@ -1480,9 +1480,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SubCellsTimestamp, "SubCellsTimestamp");
                     }
-                    if (printMask?.SubCellsUnknown ?? true)
+                    if (printMask?.SubCellsUnusedGroupData ?? true)
                     {
-                        sb.AppendItem(SubCellsUnknown, "SubCellsUnknown");
+                        sb.AppendItem(SubCellsUnusedGroupData, "SubCellsUnusedGroupData");
                     }
                     if ((printMask?.SubCells?.Overall ?? true)
                         && SubCells is {} SubCellsItem)
@@ -1543,12 +1543,12 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? LandscapeTextures;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? CellWaterHeightLocations;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? WaterHeights;
-            public Exception? HNAM;
+            public Exception? NavmeshToolFlags;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? OffsetData;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? CellSizeData;
             public MaskItem<Exception?, Cell.ErrorMask?>? TopCell;
             public Exception? SubCellsTimestamp;
-            public Exception? SubCellsUnknown;
+            public Exception? SubCellsUnusedGroupData;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WorldspaceBlock.ErrorMask?>>?>? SubCells;
             #endregion
 
@@ -1616,8 +1616,8 @@ namespace Mutagen.Bethesda.Starfield
                         return CellWaterHeightLocations;
                     case Worldspace_FieldIndex.WaterHeights:
                         return WaterHeights;
-                    case Worldspace_FieldIndex.HNAM:
-                        return HNAM;
+                    case Worldspace_FieldIndex.NavmeshToolFlags:
+                        return NavmeshToolFlags;
                     case Worldspace_FieldIndex.OffsetData:
                         return OffsetData;
                     case Worldspace_FieldIndex.CellSizeData:
@@ -1626,8 +1626,8 @@ namespace Mutagen.Bethesda.Starfield
                         return TopCell;
                     case Worldspace_FieldIndex.SubCellsTimestamp:
                         return SubCellsTimestamp;
-                    case Worldspace_FieldIndex.SubCellsUnknown:
-                        return SubCellsUnknown;
+                    case Worldspace_FieldIndex.SubCellsUnusedGroupData:
+                        return SubCellsUnusedGroupData;
                     case Worldspace_FieldIndex.SubCells:
                         return SubCells;
                     default:
@@ -1727,8 +1727,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Worldspace_FieldIndex.WaterHeights:
                         this.WaterHeights = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Worldspace_FieldIndex.HNAM:
-                        this.HNAM = ex;
+                    case Worldspace_FieldIndex.NavmeshToolFlags:
+                        this.NavmeshToolFlags = ex;
                         break;
                     case Worldspace_FieldIndex.OffsetData:
                         this.OffsetData = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -1742,8 +1742,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Worldspace_FieldIndex.SubCellsTimestamp:
                         this.SubCellsTimestamp = ex;
                         break;
-                    case Worldspace_FieldIndex.SubCellsUnknown:
-                        this.SubCellsUnknown = ex;
+                    case Worldspace_FieldIndex.SubCellsUnusedGroupData:
+                        this.SubCellsUnusedGroupData = ex;
                         break;
                     case Worldspace_FieldIndex.SubCells:
                         this.SubCells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WorldspaceBlock.ErrorMask?>>?>(ex, null);
@@ -1846,8 +1846,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Worldspace_FieldIndex.WaterHeights:
                         this.WaterHeights = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Worldspace_FieldIndex.HNAM:
-                        this.HNAM = (Exception?)obj;
+                    case Worldspace_FieldIndex.NavmeshToolFlags:
+                        this.NavmeshToolFlags = (Exception?)obj;
                         break;
                     case Worldspace_FieldIndex.OffsetData:
                         this.OffsetData = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -1861,8 +1861,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Worldspace_FieldIndex.SubCellsTimestamp:
                         this.SubCellsTimestamp = (Exception?)obj;
                         break;
-                    case Worldspace_FieldIndex.SubCellsUnknown:
-                        this.SubCellsUnknown = (Exception?)obj;
+                    case Worldspace_FieldIndex.SubCellsUnusedGroupData:
+                        this.SubCellsUnusedGroupData = (Exception?)obj;
                         break;
                     case Worldspace_FieldIndex.SubCells:
                         this.SubCells = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WorldspaceBlock.ErrorMask?>>?>)obj;
@@ -1905,12 +1905,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (LandscapeTextures != null) return true;
                 if (CellWaterHeightLocations != null) return true;
                 if (WaterHeights != null) return true;
-                if (HNAM != null) return true;
+                if (NavmeshToolFlags != null) return true;
                 if (OffsetData != null) return true;
                 if (CellSizeData != null) return true;
                 if (TopCell != null) return true;
                 if (SubCellsTimestamp != null) return true;
-                if (SubCellsUnknown != null) return true;
+                if (SubCellsUnusedGroupData != null) return true;
                 if (SubCells != null) return true;
                 return false;
             }
@@ -2114,7 +2114,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(HNAM, "HNAM");
+                    sb.AppendItem(NavmeshToolFlags, "NavmeshToolFlags");
                 }
                 if (OffsetData is {} OffsetDataItem)
                 {
@@ -2161,7 +2161,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(SubCellsTimestamp, "SubCellsTimestamp");
                 }
                 {
-                    sb.AppendItem(SubCellsUnknown, "SubCellsUnknown");
+                    sb.AppendItem(SubCellsUnusedGroupData, "SubCellsUnusedGroupData");
                 }
                 if (SubCells is {} SubCellsItem)
                 {
@@ -2218,12 +2218,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.LandscapeTextures = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.LandscapeTextures?.Overall, rhs.LandscapeTextures?.Overall), Noggog.ExceptionExt.Combine(this.LandscapeTextures?.Specific, rhs.LandscapeTextures?.Specific));
                 ret.CellWaterHeightLocations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.CellWaterHeightLocations?.Overall, rhs.CellWaterHeightLocations?.Overall), Noggog.ExceptionExt.Combine(this.CellWaterHeightLocations?.Specific, rhs.CellWaterHeightLocations?.Specific));
                 ret.WaterHeights = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.WaterHeights?.Overall, rhs.WaterHeights?.Overall), Noggog.ExceptionExt.Combine(this.WaterHeights?.Specific, rhs.WaterHeights?.Specific));
-                ret.HNAM = this.HNAM.Combine(rhs.HNAM);
+                ret.NavmeshToolFlags = this.NavmeshToolFlags.Combine(rhs.NavmeshToolFlags);
                 ret.OffsetData = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.OffsetData?.Overall, rhs.OffsetData?.Overall), Noggog.ExceptionExt.Combine(this.OffsetData?.Specific, rhs.OffsetData?.Specific));
                 ret.CellSizeData = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.CellSizeData?.Overall, rhs.CellSizeData?.Overall), Noggog.ExceptionExt.Combine(this.CellSizeData?.Specific, rhs.CellSizeData?.Specific));
                 ret.TopCell = this.TopCell.Combine(rhs.TopCell, (l, r) => l.Combine(r));
                 ret.SubCellsTimestamp = this.SubCellsTimestamp.Combine(rhs.SubCellsTimestamp);
-                ret.SubCellsUnknown = this.SubCellsUnknown.Combine(rhs.SubCellsUnknown);
+                ret.SubCellsUnusedGroupData = this.SubCellsUnusedGroupData.Combine(rhs.SubCellsUnusedGroupData);
                 ret.SubCells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WorldspaceBlock.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.SubCells?.Overall, rhs.SubCells?.Overall), Noggog.ExceptionExt.Combine(this.SubCells?.Specific, rhs.SubCells?.Specific));
                 return ret;
             }
@@ -2276,12 +2276,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool LandscapeTextures;
             public bool CellWaterHeightLocations;
             public bool WaterHeights;
-            public bool HNAM;
+            public bool NavmeshToolFlags;
             public bool OffsetData;
             public bool CellSizeData;
             public Cell.TranslationMask? TopCell;
             public bool SubCellsTimestamp;
-            public bool SubCellsUnknown;
+            public bool SubCellsUnusedGroupData;
             public WorldspaceBlock.TranslationMask? SubCells;
             #endregion
 
@@ -2313,11 +2313,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.LandscapeTextures = defaultOn;
                 this.CellWaterHeightLocations = defaultOn;
                 this.WaterHeights = defaultOn;
-                this.HNAM = defaultOn;
+                this.NavmeshToolFlags = defaultOn;
                 this.OffsetData = defaultOn;
                 this.CellSizeData = defaultOn;
                 this.SubCellsTimestamp = defaultOn;
-                this.SubCellsUnknown = defaultOn;
+                this.SubCellsUnusedGroupData = defaultOn;
             }
 
             #endregion
@@ -2354,12 +2354,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((LandscapeTextures, null));
                 ret.Add((CellWaterHeightLocations, null));
                 ret.Add((WaterHeights, null));
-                ret.Add((HNAM, null));
+                ret.Add((NavmeshToolFlags, null));
                 ret.Add((OffsetData, null));
                 ret.Add((CellSizeData, null));
                 ret.Add((TopCell != null ? TopCell.OnOverall : DefaultOn, TopCell?.GetCrystal()));
                 ret.Add((SubCellsTimestamp, null));
-                ret.Add((SubCellsUnknown, null));
+                ret.Add((SubCellsUnusedGroupData, null));
                 ret.Add((SubCells == null ? DefaultOn : !SubCells.GetCrystal().CopyNothing, SubCells?.GetCrystal()));
             }
 
@@ -2595,12 +2595,12 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures { get; }
         new ExtendedList<P2Int16>? CellWaterHeightLocations { get; set; }
         new ExtendedList<Single>? WaterHeights { get; set; }
-        new Byte? HNAM { get; set; }
+        new Worldspace.NavmeshToolFlag? NavmeshToolFlags { get; set; }
         new ExtendedList<UInt32>? OffsetData { get; set; }
         new ExtendedList<UInt32>? CellSizeData { get; set; }
         new Cell? TopCell { get; set; }
         new Int32 SubCellsTimestamp { get; set; }
-        new Int32 SubCellsUnknown { get; set; }
+        new Int32 SubCellsUnusedGroupData { get; set; }
         new ExtendedList<WorldspaceBlock> SubCells { get; }
         #region Mutagen
         new Worldspace.MajorFlag MajorFlags { get; set; }
@@ -2666,12 +2666,12 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures { get; }
         IReadOnlyList<P2Int16>? CellWaterHeightLocations { get; }
         IReadOnlyList<Single>? WaterHeights { get; }
-        Byte? HNAM { get; }
+        Worldspace.NavmeshToolFlag? NavmeshToolFlags { get; }
         IReadOnlyList<UInt32>? OffsetData { get; }
         IReadOnlyList<UInt32>? CellSizeData { get; }
         ICellGetter? TopCell { get; }
         Int32 SubCellsTimestamp { get; }
-        Int32 SubCellsUnknown { get; }
+        Int32 SubCellsUnusedGroupData { get; }
         IReadOnlyList<IWorldspaceBlockGetter> SubCells { get; }
 
         #region Mutagen
@@ -3110,12 +3110,12 @@ namespace Mutagen.Bethesda.Starfield
         LandscapeTextures = 35,
         CellWaterHeightLocations = 36,
         WaterHeights = 37,
-        HNAM = 38,
+        NavmeshToolFlags = 38,
         OffsetData = 39,
         CellSizeData = 40,
         TopCell = 41,
         SubCellsTimestamp = 42,
-        SubCellsUnknown = 43,
+        SubCellsUnusedGroupData = 43,
         SubCells = 44,
     }
     #endregion
@@ -3314,12 +3314,12 @@ namespace Mutagen.Bethesda.Starfield
             item.LandscapeTextures.Clear();
             item.CellWaterHeightLocations = null;
             item.WaterHeights = null;
-            item.HNAM = default;
+            item.NavmeshToolFlags = default;
             item.OffsetData = null;
             item.CellSizeData = null;
             item.TopCell = null;
             item.SubCellsTimestamp = default(Int32);
-            item.SubCellsUnknown = default(Int32);
+            item.SubCellsUnusedGroupData = default(Int32);
             item.SubCells.Clear();
             base.Clear(item);
         }
@@ -4092,7 +4092,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.WaterHeights,
                 (l, r) => l.EqualsWithin(r),
                 include);
-            ret.HNAM = item.HNAM == rhs.HNAM;
+            ret.NavmeshToolFlags = item.NavmeshToolFlags == rhs.NavmeshToolFlags;
             ret.OffsetData = item.OffsetData.CollectionEqualsHelper(
                 rhs.OffsetData,
                 (l, r) => l == r,
@@ -4107,7 +4107,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.SubCellsTimestamp = item.SubCellsTimestamp == rhs.SubCellsTimestamp;
-            ret.SubCellsUnknown = item.SubCellsUnknown == rhs.SubCellsUnknown;
+            ret.SubCellsUnusedGroupData = item.SubCellsUnusedGroupData == rhs.SubCellsUnusedGroupData;
             ret.SubCells = item.SubCells.CollectionEqualsHelper(
                 rhs.SubCells,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -4352,10 +4352,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.HNAM ?? true)
-                && item.HNAM is {} HNAMItem)
+            if ((printMask?.NavmeshToolFlags ?? true)
+                && item.NavmeshToolFlags is {} NavmeshToolFlagsItem)
             {
-                sb.AppendItem(HNAMItem, "HNAM");
+                sb.AppendItem(NavmeshToolFlagsItem, "NavmeshToolFlags");
             }
             if ((printMask?.OffsetData?.Overall ?? true)
                 && item.OffsetData is {} OffsetDataItem)
@@ -4396,9 +4396,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.SubCellsTimestamp, "SubCellsTimestamp");
             }
-            if (printMask?.SubCellsUnknown ?? true)
+            if (printMask?.SubCellsUnusedGroupData ?? true)
             {
-                sb.AppendItem(item.SubCellsUnknown, "SubCellsUnknown");
+                sb.AppendItem(item.SubCellsUnusedGroupData, "SubCellsUnusedGroupData");
             }
             if (printMask?.SubCells?.Overall ?? true)
             {
@@ -4604,9 +4604,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.WaterHeights.SequenceEqualNullable(rhs.WaterHeights)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.HNAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.NavmeshToolFlags) ?? true))
             {
-                if (lhs.HNAM != rhs.HNAM) return false;
+                if (lhs.NavmeshToolFlags != rhs.NavmeshToolFlags) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.OffsetData) ?? true))
             {
@@ -4628,9 +4628,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.SubCellsTimestamp != rhs.SubCellsTimestamp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.SubCellsUnknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.SubCellsUnusedGroupData) ?? true))
             {
-                if (lhs.SubCellsUnknown != rhs.SubCellsUnknown) return false;
+                if (lhs.SubCellsUnusedGroupData != rhs.SubCellsUnusedGroupData) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.SubCells) ?? true))
             {
@@ -4756,9 +4756,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.HNAM is {} HNAMitem)
+            if (item.NavmeshToolFlags is {} NavmeshToolFlagsitem)
             {
-                hash.Add(HNAMitem);
+                hash.Add(NavmeshToolFlagsitem);
             }
             if (item.OffsetData is {} OffsetDataitem)
             {
@@ -4779,7 +4779,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(TopCellitem);
             }
             hash.Add(item.SubCellsTimestamp);
-            hash.Add(item.SubCellsUnknown);
+            hash.Add(item.SubCellsUnusedGroupData);
             foreach (var subItem in item.SubCells)
             {
                 hash.Add(subItem);
@@ -5989,9 +5989,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.HNAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.NavmeshToolFlags) ?? true))
             {
-                item.HNAM = rhs.HNAM;
+                item.NavmeshToolFlags = rhs.NavmeshToolFlags;
             }
             if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.OffsetData) ?? true))
             {
@@ -6075,9 +6075,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SubCellsTimestamp = rhs.SubCellsTimestamp;
             }
-            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.SubCellsUnknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.SubCellsUnusedGroupData) ?? true))
             {
-                item.SubCellsUnknown = rhs.SubCellsUnknown;
+                item.SubCellsUnusedGroupData = rhs.SubCellsUnusedGroupData;
             }
             if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.SubCells) ?? true))
             {
@@ -6449,9 +6449,10 @@ namespace Mutagen.Bethesda.Starfield
                 items: item.WaterHeights,
                 recordType: translationParams.ConvertToCustom(RecordTypes.WHGT),
                 transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.HNAM,
+            EnumBinaryTranslation<Worldspace.NavmeshToolFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer,
+                item.NavmeshToolFlags,
+                length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.HNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<UInt32>.Instance.Write(
                 writer: writer,
@@ -6862,11 +6863,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HNAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NavmeshToolFlags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.HNAM = frame.ReadUInt8();
+                    item.NavmeshToolFlags = EnumBinaryTranslation<Worldspace.NavmeshToolFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                        reader: frame,
+                        length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Worldspace_FieldIndex.HNAM;
+                    return (int)Worldspace_FieldIndex.NavmeshToolFlags;
                 }
                 case RecordTypeInts.OFST:
                 {
@@ -7092,9 +7095,9 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures { get; private set; } = [];
         public IReadOnlyList<P2Int16>? CellWaterHeightLocations { get; private set; }
         public IReadOnlyList<Single>? WaterHeights { get; private set; }
-        #region HNAM
-        private int? _HNAMLocation;
-        public Byte? HNAM => _HNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HNAMLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        #region NavmeshToolFlags
+        private int? _NavmeshToolFlagsLocation;
+        public Worldspace.NavmeshToolFlag? NavmeshToolFlags => EnumBinaryTranslation<Worldspace.NavmeshToolFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_NavmeshToolFlagsLocation, _recordData, _package, 1);
         #endregion
         public IReadOnlyList<UInt32>? OffsetData { get; private set; }
         public IReadOnlyList<UInt32>? CellSizeData { get; private set; }
@@ -7364,8 +7367,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    _HNAMLocation = (stream.Position - offset);
-                    return (int)Worldspace_FieldIndex.HNAM;
+                    _NavmeshToolFlagsLocation = (stream.Position - offset);
+                    return (int)Worldspace_FieldIndex.NavmeshToolFlags;
                 }
                 case RecordTypeInts.OFST:
                 {

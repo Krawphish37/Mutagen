@@ -62,11 +62,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IStarfieldMajorRecordGetter> IPERSItemGetter.Record => this.Record;
         #endregion
-        #region Unknown1
-        public UInt32 Unknown1 { get; set; } = default(UInt32);
-        #endregion
-        #region Unknown2
-        public UInt32 Unknown2 { get; set; } = default(UInt32);
+        #region PersistentId
+        public UInt64 PersistentId { get; set; } = default(UInt64);
         #endregion
 
         #region To String
@@ -108,18 +105,15 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Record = initialValue;
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
+                this.PersistentId = initialValue;
             }
 
             public Mask(
                 TItem Record,
-                TItem Unknown1,
-                TItem Unknown2)
+                TItem PersistentId)
             {
                 this.Record = Record;
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
+                this.PersistentId = PersistentId;
             }
 
             #pragma warning disable CS8618
@@ -132,8 +126,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Record;
-            public TItem Unknown1;
-            public TItem Unknown2;
+            public TItem PersistentId;
             #endregion
 
             #region Equals
@@ -147,16 +140,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Record, rhs.Record)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.PersistentId, rhs.PersistentId)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Record);
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
+                hash.Add(this.PersistentId);
                 return hash.ToHashCode();
             }
 
@@ -166,8 +157,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Record)) return false;
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.PersistentId)) return false;
                 return true;
             }
             #endregion
@@ -176,8 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Record)) return true;
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.PersistentId)) return true;
                 return false;
             }
             #endregion
@@ -193,8 +182,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Record = eval(this.Record);
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.PersistentId = eval(this.PersistentId);
             }
             #endregion
 
@@ -217,13 +205,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Record, "Record");
                     }
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.PersistentId ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
-                    }
-                    if (printMask?.Unknown2 ?? true)
-                    {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(PersistentId, "PersistentId");
                     }
                 }
             }
@@ -250,8 +234,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Record;
-            public Exception? Unknown1;
-            public Exception? Unknown2;
+            public Exception? PersistentId;
             #endregion
 
             #region IErrorMask
@@ -262,10 +245,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case PERSItem_FieldIndex.Record:
                         return Record;
-                    case PERSItem_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case PERSItem_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case PERSItem_FieldIndex.PersistentId:
+                        return PersistentId;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -279,11 +260,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PERSItem_FieldIndex.Record:
                         this.Record = ex;
                         break;
-                    case PERSItem_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
-                        break;
-                    case PERSItem_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case PERSItem_FieldIndex.PersistentId:
+                        this.PersistentId = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -298,11 +276,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PERSItem_FieldIndex.Record:
                         this.Record = (Exception?)obj;
                         break;
-                    case PERSItem_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
-                        break;
-                    case PERSItem_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case PERSItem_FieldIndex.PersistentId:
+                        this.PersistentId = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -313,8 +288,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Record != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
+                if (PersistentId != null) return true;
                 return false;
             }
             #endregion
@@ -344,10 +318,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Record, "Record");
                 }
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
-                }
-                {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(PersistentId, "PersistentId");
                 }
             }
             #endregion
@@ -358,8 +329,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Record = this.Record.Combine(rhs.Record);
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.PersistentId = this.PersistentId.Combine(rhs.PersistentId);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -384,8 +354,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Record;
-            public bool Unknown1;
-            public bool Unknown2;
+            public bool PersistentId;
             #endregion
 
             #region Ctors
@@ -396,8 +365,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Record = defaultOn;
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.PersistentId = defaultOn;
             }
 
             #endregion
@@ -414,8 +382,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Record, null));
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
+                ret.Add((PersistentId, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -495,8 +462,7 @@ namespace Mutagen.Bethesda.Starfield
         IPERSItemGetter
     {
         new IFormLink<IStarfieldMajorRecordGetter> Record { get; set; }
-        new UInt32 Unknown1 { get; set; }
-        new UInt32 Unknown2 { get; set; }
+        new UInt64 PersistentId { get; set; }
     }
 
     public partial interface IPERSItemGetter :
@@ -513,8 +479,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PERSItem_Registration.Instance;
         IFormLinkGetter<IStarfieldMajorRecordGetter> Record { get; }
-        UInt32 Unknown1 { get; }
-        UInt32 Unknown2 { get; }
+        UInt64 PersistentId { get; }
 
     }
 
@@ -685,8 +650,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum PERSItem_FieldIndex
     {
         Record = 0,
-        Unknown1 = 1,
-        Unknown2 = 2,
+        PersistentId = 1,
     }
     #endregion
 
@@ -697,9 +661,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 3;
+        public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 3;
+        public const ushort FieldCount = 2;
 
         public static readonly Type MaskType = typeof(PERSItem.Mask<>);
 
@@ -766,8 +730,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Record.Clear();
-            item.Unknown1 = default(UInt32);
-            item.Unknown2 = default(UInt32);
+            item.PersistentId = default(UInt64);
         }
         
         #region Mutagen
@@ -819,8 +782,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Record = item.Record.Equals(rhs.Record);
-            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.PersistentId = item.PersistentId == rhs.PersistentId;
         }
         
         public string Print(
@@ -869,13 +831,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Record.FormKey, "Record");
             }
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.PersistentId ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
-            }
-            if (printMask?.Unknown2 ?? true)
-            {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.PersistentId, "PersistentId");
             }
         }
         
@@ -890,13 +848,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Record.Equals(rhs.Record)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PERSItem_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PERSItem_FieldIndex.PersistentId) ?? true))
             {
-                if (lhs.Unknown1 != rhs.Unknown1) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)PERSItem_FieldIndex.Unknown2) ?? true))
-            {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (lhs.PersistentId != rhs.PersistentId) return false;
             }
             return true;
         }
@@ -905,8 +859,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Record);
-            hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
+            hash.Add(item.PersistentId);
             return hash.ToHashCode();
         }
         
@@ -944,13 +897,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Record.SetTo(rhs.Record.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PERSItem_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PERSItem_FieldIndex.PersistentId) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
-            }
-            if ((copyMask?.GetShouldTranslate((int)PERSItem_FieldIndex.Unknown2) ?? true))
-            {
-                item.Unknown2 = rhs.Unknown2;
+                item.PersistentId = rhs.PersistentId;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1063,8 +1012,7 @@ namespace Mutagen.Bethesda.Starfield
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Record);
-            writer.Write(item.Unknown1);
-            writer.Write(item.Unknown2);
+            writer.Write(item.PersistentId);
         }
 
         public void Write(
@@ -1101,11 +1049,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Record");
             item.Record.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = frame.ReadUInt32();
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PersistentId");
+            item.PersistentId = frame.ReadUInt64();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1174,8 +1119,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IStarfieldMajorRecordGetter> Record => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public UInt32 Unknown2 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
+        public UInt64 PersistentId => BinaryPrimitives.ReadUInt64LittleEndian(_structData.Slice(0x4, 0x8));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
