@@ -162,22 +162,22 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Single? ICellGetter.WaterHeight => this.WaterHeight;
         #endregion
-        #region XILS
-        public Single? XILS { get; set; }
+        #region IndirectLightingIntensityScale
+        public Single? IndirectLightingIntensityScale { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? ICellGetter.XILS => this.XILS;
+        Single? ICellGetter.IndirectLightingIntensityScale => this.IndirectLightingIntensityScale;
         #endregion
-        #region XCLAs
+        #region LightLayers
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<CellXCLAItem> _XCLAs = new ExtendedList<CellXCLAItem>();
-        public ExtendedList<CellXCLAItem> XCLAs
+        private ExtendedList<CellLightLayer> _LightLayers = new ExtendedList<CellLightLayer>();
+        public ExtendedList<CellLightLayer> LightLayers
         {
-            get => this._XCLAs;
-            init => this._XCLAs = value;
+            get => this._LightLayers;
+            init => this._LightLayers = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<ICellXCLAItemGetter> ICellGetter.XCLAs => _XCLAs;
+        IReadOnlyList<ICellLightLayerGetter> ICellGetter.LightLayers => _LightLayers;
         #endregion
 
         #endregion
@@ -452,8 +452,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.MaxHeightData = new MaskItem<TItem, CellMaxHeightData.Mask<TItem>?>(initialValue, new CellMaxHeightData.Mask<TItem>(initialValue));
                 this.LightingTemplate = initialValue;
                 this.WaterHeight = initialValue;
-                this.XILS = initialValue;
-                this.XCLAs = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellXCLAItem.Mask<TItem>?>>?>(initialValue, []);
+                this.IndirectLightingIntensityScale = initialValue;
+                this.LightLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>(initialValue, []);
                 this.ImageSpace = initialValue;
                 this.CellSkyRegion = initialValue;
                 this.Location = initialValue;
@@ -503,8 +503,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MaxHeightData,
                 TItem LightingTemplate,
                 TItem WaterHeight,
-                TItem XILS,
-                TItem XCLAs,
+                TItem IndirectLightingIntensityScale,
+                TItem LightLayers,
                 TItem ImageSpace,
                 TItem CellSkyRegion,
                 TItem Location,
@@ -553,8 +553,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.MaxHeightData = new MaskItem<TItem, CellMaxHeightData.Mask<TItem>?>(MaxHeightData, new CellMaxHeightData.Mask<TItem>(MaxHeightData));
                 this.LightingTemplate = LightingTemplate;
                 this.WaterHeight = WaterHeight;
-                this.XILS = XILS;
-                this.XCLAs = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellXCLAItem.Mask<TItem>?>>?>(XCLAs, []);
+                this.IndirectLightingIntensityScale = IndirectLightingIntensityScale;
+                this.LightLayers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>(LightLayers, []);
                 this.ImageSpace = ImageSpace;
                 this.CellSkyRegion = CellSkyRegion;
                 this.Location = Location;
@@ -603,8 +603,8 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, CellMaxHeightData.Mask<TItem>?>? MaxHeightData { get; set; }
             public TItem LightingTemplate;
             public TItem WaterHeight;
-            public TItem XILS;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellXCLAItem.Mask<TItem>?>>?>? XCLAs;
+            public TItem IndirectLightingIntensityScale;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellLightLayer.Mask<TItem>?>>?>? LightLayers;
             public TItem ImageSpace;
             public TItem CellSkyRegion;
             public TItem Location;
@@ -655,8 +655,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MaxHeightData, rhs.MaxHeightData)) return false;
                 if (!object.Equals(this.LightingTemplate, rhs.LightingTemplate)) return false;
                 if (!object.Equals(this.WaterHeight, rhs.WaterHeight)) return false;
-                if (!object.Equals(this.XILS, rhs.XILS)) return false;
-                if (!object.Equals(this.XCLAs, rhs.XCLAs)) return false;
+                if (!object.Equals(this.IndirectLightingIntensityScale, rhs.IndirectLightingIntensityScale)) return false;
+                if (!object.Equals(this.LightLayers, rhs.LightLayers)) return false;
                 if (!object.Equals(this.ImageSpace, rhs.ImageSpace)) return false;
                 if (!object.Equals(this.CellSkyRegion, rhs.CellSkyRegion)) return false;
                 if (!object.Equals(this.Location, rhs.Location)) return false;
@@ -699,8 +699,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MaxHeightData);
                 hash.Add(this.LightingTemplate);
                 hash.Add(this.WaterHeight);
-                hash.Add(this.XILS);
-                hash.Add(this.XCLAs);
+                hash.Add(this.IndirectLightingIntensityScale);
+                hash.Add(this.LightLayers);
                 hash.Add(this.ImageSpace);
                 hash.Add(this.CellSkyRegion);
                 hash.Add(this.Location);
@@ -771,13 +771,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.LightingTemplate)) return false;
                 if (!eval(this.WaterHeight)) return false;
-                if (!eval(this.XILS)) return false;
-                if (this.XCLAs != null)
+                if (!eval(this.IndirectLightingIntensityScale)) return false;
+                if (this.LightLayers != null)
                 {
-                    if (!eval(this.XCLAs.Overall)) return false;
-                    if (this.XCLAs.Specific != null)
+                    if (!eval(this.LightLayers.Overall)) return false;
+                    if (this.LightLayers.Specific != null)
                     {
-                        foreach (var item in this.XCLAs.Specific)
+                        foreach (var item in this.LightLayers.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -933,13 +933,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.LightingTemplate)) return true;
                 if (eval(this.WaterHeight)) return true;
-                if (eval(this.XILS)) return true;
-                if (this.XCLAs != null)
+                if (eval(this.IndirectLightingIntensityScale)) return true;
+                if (this.LightLayers != null)
                 {
-                    if (eval(this.XCLAs.Overall)) return true;
-                    if (this.XCLAs.Specific != null)
+                    if (eval(this.LightLayers.Overall)) return true;
+                    if (this.LightLayers.Specific != null)
                     {
-                        foreach (var item in this.XCLAs.Specific)
+                        foreach (var item in this.LightLayers.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1093,17 +1093,17 @@ namespace Mutagen.Bethesda.Starfield
                 obj.MaxHeightData = this.MaxHeightData == null ? null : new MaskItem<R, CellMaxHeightData.Mask<R>?>(eval(this.MaxHeightData.Overall), this.MaxHeightData.Specific?.Translate(eval));
                 obj.LightingTemplate = eval(this.LightingTemplate);
                 obj.WaterHeight = eval(this.WaterHeight);
-                obj.XILS = eval(this.XILS);
-                if (XCLAs != null)
+                obj.IndirectLightingIntensityScale = eval(this.IndirectLightingIntensityScale);
+                if (LightLayers != null)
                 {
-                    obj.XCLAs = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CellXCLAItem.Mask<R>?>>?>(eval(this.XCLAs.Overall), []);
-                    if (XCLAs.Specific != null)
+                    obj.LightLayers = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CellLightLayer.Mask<R>?>>?>(eval(this.LightLayers.Overall), []);
+                    if (LightLayers.Specific != null)
                     {
-                        var l = new List<MaskItemIndexed<R, CellXCLAItem.Mask<R>?>>();
-                        obj.XCLAs.Specific = l;
-                        foreach (var item in XCLAs.Specific)
+                        var l = new List<MaskItemIndexed<R, CellLightLayer.Mask<R>?>>();
+                        obj.LightLayers.Specific = l;
+                        foreach (var item in LightLayers.Specific)
                         {
-                            MaskItemIndexed<R, CellXCLAItem.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, CellXCLAItem.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            MaskItemIndexed<R, CellLightLayer.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, CellLightLayer.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -1303,20 +1303,20 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(WaterHeight, "WaterHeight");
                     }
-                    if (printMask?.XILS ?? true)
+                    if (printMask?.IndirectLightingIntensityScale ?? true)
                     {
-                        sb.AppendItem(XILS, "XILS");
+                        sb.AppendItem(IndirectLightingIntensityScale, "IndirectLightingIntensityScale");
                     }
-                    if ((printMask?.XCLAs?.Overall ?? true)
-                        && XCLAs is {} XCLAsItem)
+                    if ((printMask?.LightLayers?.Overall ?? true)
+                        && LightLayers is {} LightLayersItem)
                     {
-                        sb.AppendLine("XCLAs =>");
+                        sb.AppendLine("LightLayers =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(XCLAsItem.Overall);
-                            if (XCLAsItem.Specific != null)
+                            sb.AppendItem(LightLayersItem.Overall);
+                            if (LightLayersItem.Specific != null)
                             {
-                                foreach (var subItem in XCLAsItem.Specific)
+                                foreach (var subItem in LightLayersItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1566,8 +1566,8 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, CellMaxHeightData.ErrorMask?>? MaxHeightData;
             public Exception? LightingTemplate;
             public Exception? WaterHeight;
-            public Exception? XILS;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellXCLAItem.ErrorMask?>>?>? XCLAs;
+            public Exception? IndirectLightingIntensityScale;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>? LightLayers;
             public Exception? ImageSpace;
             public Exception? CellSkyRegion;
             public Exception? Location;
@@ -1621,10 +1621,10 @@ namespace Mutagen.Bethesda.Starfield
                         return LightingTemplate;
                     case Cell_FieldIndex.WaterHeight:
                         return WaterHeight;
-                    case Cell_FieldIndex.XILS:
-                        return XILS;
-                    case Cell_FieldIndex.XCLAs:
-                        return XCLAs;
+                    case Cell_FieldIndex.IndirectLightingIntensityScale:
+                        return IndirectLightingIntensityScale;
+                    case Cell_FieldIndex.LightLayers:
+                        return LightLayers;
                     case Cell_FieldIndex.ImageSpace:
                         return ImageSpace;
                     case Cell_FieldIndex.CellSkyRegion:
@@ -1717,11 +1717,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.WaterHeight:
                         this.WaterHeight = ex;
                         break;
-                    case Cell_FieldIndex.XILS:
-                        this.XILS = ex;
+                    case Cell_FieldIndex.IndirectLightingIntensityScale:
+                        this.IndirectLightingIntensityScale = ex;
                         break;
-                    case Cell_FieldIndex.XCLAs:
-                        this.XCLAs = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellXCLAItem.ErrorMask?>>?>(ex, null);
+                    case Cell_FieldIndex.LightLayers:
+                        this.LightLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>(ex, null);
                         break;
                     case Cell_FieldIndex.ImageSpace:
                         this.ImageSpace = ex;
@@ -1845,11 +1845,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Cell_FieldIndex.WaterHeight:
                         this.WaterHeight = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.XILS:
-                        this.XILS = (Exception?)obj;
+                    case Cell_FieldIndex.IndirectLightingIntensityScale:
+                        this.IndirectLightingIntensityScale = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.XCLAs:
-                        this.XCLAs = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellXCLAItem.ErrorMask?>>?>)obj;
+                    case Cell_FieldIndex.LightLayers:
+                        this.LightLayers = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>)obj;
                         break;
                     case Cell_FieldIndex.ImageSpace:
                         this.ImageSpace = (Exception?)obj;
@@ -1955,8 +1955,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (MaxHeightData != null) return true;
                 if (LightingTemplate != null) return true;
                 if (WaterHeight != null) return true;
-                if (XILS != null) return true;
-                if (XCLAs != null) return true;
+                if (IndirectLightingIntensityScale != null) return true;
+                if (LightLayers != null) return true;
                 if (ImageSpace != null) return true;
                 if (CellSkyRegion != null) return true;
                 if (Location != null) return true;
@@ -2046,17 +2046,17 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(WaterHeight, "WaterHeight");
                 }
                 {
-                    sb.AppendItem(XILS, "XILS");
+                    sb.AppendItem(IndirectLightingIntensityScale, "IndirectLightingIntensityScale");
                 }
-                if (XCLAs is {} XCLAsItem)
+                if (LightLayers is {} LightLayersItem)
                 {
-                    sb.AppendLine("XCLAs =>");
+                    sb.AppendLine("LightLayers =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(XCLAsItem.Overall);
-                        if (XCLAsItem.Specific != null)
+                        sb.AppendItem(LightLayersItem.Overall);
+                        if (LightLayersItem.Specific != null)
                         {
-                            foreach (var subItem in XCLAsItem.Specific)
+                            foreach (var subItem in LightLayersItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -2272,8 +2272,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MaxHeightData = this.MaxHeightData.Combine(rhs.MaxHeightData, (l, r) => l.Combine(r));
                 ret.LightingTemplate = this.LightingTemplate.Combine(rhs.LightingTemplate);
                 ret.WaterHeight = this.WaterHeight.Combine(rhs.WaterHeight);
-                ret.XILS = this.XILS.Combine(rhs.XILS);
-                ret.XCLAs = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellXCLAItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.XCLAs?.Overall, rhs.XCLAs?.Overall), Noggog.ExceptionExt.Combine(this.XCLAs?.Specific, rhs.XCLAs?.Specific));
+                ret.IndirectLightingIntensityScale = this.IndirectLightingIntensityScale.Combine(rhs.IndirectLightingIntensityScale);
+                ret.LightLayers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellLightLayer.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LightLayers?.Overall, rhs.LightLayers?.Overall), Noggog.ExceptionExt.Combine(this.LightLayers?.Specific, rhs.LightLayers?.Specific));
                 ret.ImageSpace = this.ImageSpace.Combine(rhs.ImageSpace);
                 ret.CellSkyRegion = this.CellSkyRegion.Combine(rhs.CellSkyRegion);
                 ret.Location = this.Location.Combine(rhs.Location);
@@ -2333,8 +2333,8 @@ namespace Mutagen.Bethesda.Starfield
             public CellMaxHeightData.TranslationMask? MaxHeightData;
             public bool LightingTemplate;
             public bool WaterHeight;
-            public bool XILS;
-            public CellXCLAItem.TranslationMask? XCLAs;
+            public bool IndirectLightingIntensityScale;
+            public CellLightLayer.TranslationMask? LightLayers;
             public bool ImageSpace;
             public bool CellSkyRegion;
             public bool Location;
@@ -2376,7 +2376,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = defaultOn;
                 this.LightingTemplate = defaultOn;
                 this.WaterHeight = defaultOn;
-                this.XILS = defaultOn;
+                this.IndirectLightingIntensityScale = defaultOn;
                 this.ImageSpace = defaultOn;
                 this.CellSkyRegion = defaultOn;
                 this.Location = defaultOn;
@@ -2415,8 +2415,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MaxHeightData != null ? MaxHeightData.OnOverall : DefaultOn, MaxHeightData?.GetCrystal()));
                 ret.Add((LightingTemplate, null));
                 ret.Add((WaterHeight, null));
-                ret.Add((XILS, null));
-                ret.Add((XCLAs == null ? DefaultOn : !XCLAs.GetCrystal().CopyNothing, XCLAs?.GetCrystal()));
+                ret.Add((IndirectLightingIntensityScale, null));
+                ret.Add((LightLayers == null ? DefaultOn : !LightLayers.GetCrystal().CopyNothing, LightLayers?.GetCrystal()));
                 ret.Add((ImageSpace, null));
                 ret.Add((CellSkyRegion, null));
                 ret.Add((Location, null));
@@ -2660,8 +2660,8 @@ namespace Mutagen.Bethesda.Starfield
         new CellMaxHeightData? MaxHeightData { get; set; }
         new IFormLinkNullable<ILightingTemplateGetter> LightingTemplate { get; set; }
         new Single? WaterHeight { get; set; }
-        new Single? XILS { get; set; }
-        new ExtendedList<CellXCLAItem> XCLAs { get; }
+        new Single? IndirectLightingIntensityScale { get; set; }
+        new ExtendedList<CellLightLayer> LightLayers { get; }
         new IFormLinkNullable<IImageSpaceGetter> ImageSpace { get; set; }
         new IFormLinkNullable<IRegionGetter> CellSkyRegion { get; set; }
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
@@ -2735,8 +2735,8 @@ namespace Mutagen.Bethesda.Starfield
         ICellMaxHeightDataGetter? MaxHeightData { get; }
         IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate { get; }
         Single? WaterHeight { get; }
-        Single? XILS { get; }
-        IReadOnlyList<ICellXCLAItemGetter> XCLAs { get; }
+        Single? IndirectLightingIntensityScale { get; }
+        IReadOnlyList<ICellLightLayerGetter> LightLayers { get; }
         IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace { get; }
         IFormLinkNullableGetter<IRegionGetter> CellSkyRegion { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
@@ -3182,8 +3182,8 @@ namespace Mutagen.Bethesda.Starfield
         MaxHeightData = 14,
         LightingTemplate = 15,
         WaterHeight = 16,
-        XILS = 17,
-        XCLAs = 18,
+        IndirectLightingIntensityScale = 17,
+        LightLayers = 18,
         ImageSpace = 19,
         CellSkyRegion = 20,
         Location = 21,
@@ -3365,8 +3365,8 @@ namespace Mutagen.Bethesda.Starfield
             item.MaxHeightData = null;
             item.LightingTemplate.Clear();
             item.WaterHeight = default;
-            item.XILS = default;
-            item.XCLAs.Clear();
+            item.IndirectLightingIntensityScale = default;
+            item.LightLayers.Clear();
             item.ImageSpace.Clear();
             item.CellSkyRegion.Clear();
             item.Location.Clear();
@@ -3747,13 +3747,13 @@ namespace Mutagen.Bethesda.Starfield
                     obj.Persistent.RemoveWhere(i => keys.Contains(i.FormKey));
                     obj.Temporary.RemoveWhere(i => keys.Contains(i.FormKey));
                     break;
+                case "CellLightLayer":
+                case "ICellLightLayerGetter":
+                case "ICellLightLayer":
+                    break;
                 case "CellShipBlueprintSnapLink":
                 case "ICellShipBlueprintSnapLinkGetter":
                 case "ICellShipBlueprintSnapLink":
-                    break;
-                case "CellXCLAItem":
-                case "ICellXCLAItemGetter":
-                case "ICellXCLAItem":
                     break;
                 case "IBiomeObjectPackInTarget":
                 case "IBiomeObjectPackInTargetGetter":
@@ -3988,9 +3988,9 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.LightingTemplate = item.LightingTemplate.Equals(rhs.LightingTemplate);
             ret.WaterHeight = item.WaterHeight.EqualsWithin(rhs.WaterHeight);
-            ret.XILS = item.XILS.EqualsWithin(rhs.XILS);
-            ret.XCLAs = item.XCLAs.CollectionEqualsHelper(
-                rhs.XCLAs,
+            ret.IndirectLightingIntensityScale = item.IndirectLightingIntensityScale.EqualsWithin(rhs.IndirectLightingIntensityScale);
+            ret.LightLayers = item.LightLayers.CollectionEqualsHelper(
+                rhs.LightLayers,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.ImageSpace = item.ImageSpace.Equals(rhs.ImageSpace);
@@ -4144,17 +4144,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(WaterHeightItem, "WaterHeight");
             }
-            if ((printMask?.XILS ?? true)
-                && item.XILS is {} XILSItem)
+            if ((printMask?.IndirectLightingIntensityScale ?? true)
+                && item.IndirectLightingIntensityScale is {} IndirectLightingIntensityScaleItem)
             {
-                sb.AppendItem(XILSItem, "XILS");
+                sb.AppendItem(IndirectLightingIntensityScaleItem, "IndirectLightingIntensityScale");
             }
-            if (printMask?.XCLAs?.Overall ?? true)
+            if (printMask?.LightLayers?.Overall ?? true)
             {
-                sb.AppendLine("XCLAs =>");
+                sb.AppendLine("LightLayers =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.XCLAs)
+                    foreach (var subItem in item.LightLayers)
                     {
                         using (sb.Brace())
                         {
@@ -4460,13 +4460,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.WaterHeight.EqualsWithin(rhs.WaterHeight)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.XILS) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.IndirectLightingIntensityScale) ?? true))
             {
-                if (!lhs.XILS.EqualsWithin(rhs.XILS)) return false;
+                if (!lhs.IndirectLightingIntensityScale.EqualsWithin(rhs.IndirectLightingIntensityScale)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.XCLAs) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.LightLayers) ?? true))
             {
-                if (!lhs.XCLAs.SequenceEqual(rhs.XCLAs, (l, r) => ((CellXCLAItemCommon)((ICellXCLAItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Cell_FieldIndex.XCLAs)))) return false;
+                if (!lhs.LightLayers.SequenceEqual(rhs.LightLayers, (l, r) => ((CellLightLayerCommon)((ICellLightLayerGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Cell_FieldIndex.LightLayers)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.ImageSpace) ?? true))
             {
@@ -4645,11 +4645,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(WaterHeightitem);
             }
-            if (item.XILS is {} XILSitem)
+            if (item.IndirectLightingIntensityScale is {} IndirectLightingIntensityScaleitem)
             {
-                hash.Add(XILSitem);
+                hash.Add(IndirectLightingIntensityScaleitem);
             }
-            foreach (var subItem in item.XCLAs)
+            foreach (var subItem in item.LightLayers)
             {
                 hash.Add(subItem);
             }
@@ -4946,13 +4946,13 @@ namespace Mutagen.Bethesda.Starfield
                         yield return subItem;
                     }
                     yield break;
+                case "CellLightLayer":
+                case "ICellLightLayerGetter":
+                case "ICellLightLayer":
+                    yield break;
                 case "CellShipBlueprintSnapLink":
                 case "ICellShipBlueprintSnapLinkGetter":
                 case "ICellShipBlueprintSnapLink":
-                    yield break;
-                case "CellXCLAItem":
-                case "ICellXCLAItemGetter":
-                case "ICellXCLAItem":
                     yield break;
                 case "IPlacedGetter":
                 case "IPlaced":
@@ -5229,13 +5229,13 @@ namespace Mutagen.Bethesda.Starfield
                             });
                     }
                     yield break;
+                case "CellLightLayer":
+                case "ICellLightLayerGetter":
+                case "ICellLightLayer":
+                    yield break;
                 case "CellShipBlueprintSnapLink":
                 case "ICellShipBlueprintSnapLinkGetter":
                 case "ICellShipBlueprintSnapLink":
-                    yield break;
-                case "CellXCLAItem":
-                case "ICellXCLAItemGetter":
-                case "ICellXCLAItem":
                     yield break;
                 case "IPlacedGetter":
                 case "IPlaced":
@@ -5707,17 +5707,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.WaterHeight = rhs.WaterHeight;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.XILS) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.IndirectLightingIntensityScale) ?? true))
             {
-                item.XILS = rhs.XILS;
+                item.IndirectLightingIntensityScale = rhs.IndirectLightingIntensityScale;
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.XCLAs) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.LightLayers) ?? true))
             {
-                errorMask?.PushIndex((int)Cell_FieldIndex.XCLAs);
+                errorMask?.PushIndex((int)Cell_FieldIndex.LightLayers);
                 try
                 {
-                    item.XCLAs.SetTo(
-                        rhs.XCLAs
+                    item.LightLayers.SetTo(
+                        rhs.LightLayers
                         .Select(r =>
                         {
                             return r.DeepCopy(
@@ -6264,15 +6264,15 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.XCLW));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.XILS,
+                item: item.IndirectLightingIntensityScale,
                 header: translationParams.ConvertToCustom(RecordTypes.XILS));
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ICellXCLAItemGetter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ICellLightLayerGetter>.Instance.Write(
                 writer: writer,
-                items: item.XCLAs,
-                transl: (MutagenWriter subWriter, ICellXCLAItemGetter subItem, TypedWriteParams conv) =>
+                items: item.LightLayers,
+                transl: (MutagenWriter subWriter, ICellLightLayerGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((CellXCLAItemBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                    ((CellLightLayerBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -6562,24 +6562,24 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XILS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XILS");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IndirectLightingIntensityScale");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XILS = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.IndirectLightingIntensityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Cell_FieldIndex.XILS;
+                    return (int)Cell_FieldIndex.IndirectLightingIntensityScale;
                 }
                 case RecordTypeInts.XCLA:
                 case RecordTypeInts.XCLD:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "XCLAs");
-                    item.XCLAs.SetTo(
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<CellXCLAItem>.Instance.Parse(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "LightLayers");
+                    item.LightLayers.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<CellLightLayer>.Instance.Parse(
                             reader: frame,
-                            triggeringRecord: CellXCLAItem_Registration.TriggerSpecs,
+                            triggeringRecord: CellLightLayer_Registration.TriggerSpecs,
                             translationParams: translationParams,
-                            transl: CellXCLAItem.TryCreateFromBinary));
+                            transl: CellLightLayer.TryCreateFromBinary));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Cell_FieldIndex.XCLAs;
+                    return (int)Cell_FieldIndex.LightLayers;
                 }
                 case RecordTypeInts.XCIM:
                 {
@@ -6886,11 +6886,11 @@ namespace Mutagen.Bethesda.Starfield
         private int? _WaterHeightLocation;
         public Single? WaterHeight => _WaterHeightLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _WaterHeightLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        #region XILS
-        private int? _XILSLocation;
-        public Single? XILS => _XILSLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XILSLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
+        #region IndirectLightingIntensityScale
+        private int? _IndirectLightingIntensityScaleLocation;
+        public Single? IndirectLightingIntensityScale => _IndirectLightingIntensityScaleLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _IndirectLightingIntensityScaleLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
-        public IReadOnlyList<ICellXCLAItemGetter> XCLAs { get; private set; } = [];
+        public IReadOnlyList<ICellLightLayerGetter> LightLayers { get; private set; } = [];
         #region ImageSpace
         private int? _ImageSpaceLocation;
         public IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IImageSpaceGetter>(_package, _recordData, _ImageSpaceLocation);
@@ -7083,18 +7083,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XILS:
                 {
-                    _XILSLocation = (stream.Position - offset);
-                    return (int)Cell_FieldIndex.XILS;
+                    _IndirectLightingIntensityScaleLocation = (stream.Position - offset);
+                    return (int)Cell_FieldIndex.IndirectLightingIntensityScale;
                 }
                 case RecordTypeInts.XCLA:
                 case RecordTypeInts.XCLD:
                 {
-                    this.XCLAs = this.ParseRepeatedTypelessSubrecord<ICellXCLAItemGetter>(
+                    this.LightLayers = this.ParseRepeatedTypelessSubrecord<ICellLightLayerGetter>(
                         stream: stream,
                         translationParams: translationParams,
-                        trigger: CellXCLAItem_Registration.TriggerSpecs,
-                        factory: CellXCLAItemBinaryOverlay.CellXCLAItemFactory);
-                    return (int)Cell_FieldIndex.XCLAs;
+                        trigger: CellLightLayer_Registration.TriggerSpecs,
+                        factory: CellLightLayerBinaryOverlay.CellLightLayerFactory);
+                    return (int)Cell_FieldIndex.LightLayers;
                 }
                 case RecordTypeInts.XCIM:
                 {

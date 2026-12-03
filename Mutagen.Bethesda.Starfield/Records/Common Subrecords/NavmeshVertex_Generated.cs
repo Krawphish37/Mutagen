@@ -54,8 +54,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Point
         public P3Float Point { get; set; } = default(P3Float);
         #endregion
-        #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
+        #region IsOnEdge
+        public Boolean IsOnEdge { get; set; } = default(Boolean);
         #endregion
 
         #region To String
@@ -97,15 +97,15 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Point = initialValue;
-                this.Unknown = initialValue;
+                this.IsOnEdge = initialValue;
             }
 
             public Mask(
                 TItem Point,
-                TItem Unknown)
+                TItem IsOnEdge)
             {
                 this.Point = Point;
-                this.Unknown = Unknown;
+                this.IsOnEdge = IsOnEdge;
             }
 
             #pragma warning disable CS8618
@@ -118,7 +118,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Point;
-            public TItem Unknown;
+            public TItem IsOnEdge;
             #endregion
 
             #region Equals
@@ -132,14 +132,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Point, rhs.Point)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.IsOnEdge, rhs.IsOnEdge)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Point);
-                hash.Add(this.Unknown);
+                hash.Add(this.IsOnEdge);
                 return hash.ToHashCode();
             }
 
@@ -149,7 +149,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Point)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.IsOnEdge)) return false;
                 return true;
             }
             #endregion
@@ -158,7 +158,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Point)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.IsOnEdge)) return true;
                 return false;
             }
             #endregion
@@ -174,7 +174,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Point = eval(this.Point);
-                obj.Unknown = eval(this.Unknown);
+                obj.IsOnEdge = eval(this.IsOnEdge);
             }
             #endregion
 
@@ -197,9 +197,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Point, "Point");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.IsOnEdge ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(IsOnEdge, "IsOnEdge");
                     }
                 }
             }
@@ -226,7 +226,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Point;
-            public Exception? Unknown;
+            public Exception? IsOnEdge;
             #endregion
 
             #region IErrorMask
@@ -237,8 +237,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case NavmeshVertex_FieldIndex.Point:
                         return Point;
-                    case NavmeshVertex_FieldIndex.Unknown:
-                        return Unknown;
+                    case NavmeshVertex_FieldIndex.IsOnEdge:
+                        return IsOnEdge;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -252,8 +252,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavmeshVertex_FieldIndex.Point:
                         this.Point = ex;
                         break;
-                    case NavmeshVertex_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case NavmeshVertex_FieldIndex.IsOnEdge:
+                        this.IsOnEdge = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -268,8 +268,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavmeshVertex_FieldIndex.Point:
                         this.Point = (Exception?)obj;
                         break;
-                    case NavmeshVertex_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case NavmeshVertex_FieldIndex.IsOnEdge:
+                        this.IsOnEdge = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -280,7 +280,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Point != null) return true;
-                if (Unknown != null) return true;
+                if (IsOnEdge != null) return true;
                 return false;
             }
             #endregion
@@ -310,7 +310,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Point, "Point");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(IsOnEdge, "IsOnEdge");
                 }
             }
             #endregion
@@ -321,7 +321,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Point = this.Point.Combine(rhs.Point);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.IsOnEdge = this.IsOnEdge.Combine(rhs.IsOnEdge);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -346,7 +346,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Point;
-            public bool Unknown;
+            public bool IsOnEdge;
             #endregion
 
             #region Ctors
@@ -357,7 +357,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Point = defaultOn;
-                this.Unknown = defaultOn;
+                this.IsOnEdge = defaultOn;
             }
 
             #endregion
@@ -374,7 +374,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Point, null));
-                ret.Add((Unknown, null));
+                ret.Add((IsOnEdge, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -448,7 +448,7 @@ namespace Mutagen.Bethesda.Starfield
         INavmeshVertexGetter
     {
         new P3Float Point { get; set; }
-        new Int32 Unknown { get; set; }
+        new Boolean IsOnEdge { get; set; }
     }
 
     public partial interface INavmeshVertexGetter :
@@ -464,7 +464,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NavmeshVertex_Registration.Instance;
         P3Float Point { get; }
-        Int32 Unknown { get; }
+        Boolean IsOnEdge { get; }
 
     }
 
@@ -635,7 +635,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum NavmeshVertex_FieldIndex
     {
         Point = 0,
-        Unknown = 1,
+        IsOnEdge = 1,
     }
     #endregion
 
@@ -715,7 +715,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Point = default(P3Float);
-            item.Unknown = default(Int32);
+            item.IsOnEdge = default(Boolean);
         }
         
         #region Mutagen
@@ -766,7 +766,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Point = item.Point.Equals(rhs.Point);
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.IsOnEdge = item.IsOnEdge == rhs.IsOnEdge;
         }
         
         public string Print(
@@ -815,9 +815,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Point, "Point");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.IsOnEdge ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.IsOnEdge, "IsOnEdge");
             }
         }
         
@@ -832,9 +832,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Point.Equals(rhs.Point)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshVertex_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshVertex_FieldIndex.IsOnEdge) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.IsOnEdge != rhs.IsOnEdge) return false;
             }
             return true;
         }
@@ -843,7 +843,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Point);
-            hash.Add(item.Unknown);
+            hash.Add(item.IsOnEdge);
             return hash.ToHashCode();
         }
         
@@ -880,9 +880,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Point = rhs.Point;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavmeshVertex_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshVertex_FieldIndex.IsOnEdge) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.IsOnEdge = rhs.IsOnEdge;
             }
             DeepCopyInCustom(
                 item: item,
@@ -995,9 +995,9 @@ namespace Mutagen.Bethesda.Starfield
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Point);
-            if (writer.MetaData.FormVersion!.Value >= 493)
+            if (writer.MetaData.FormVersion!.Value >= 485)
             {
-                writer.Write(item.Unknown);
+                writer.Write(item.IsOnEdge, length: 4);
             }
         }
 
@@ -1035,12 +1035,14 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Point");
             item.Point = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 493)) ValuePositionRecorder.Field(frame, "Unknown");
-            if (frame.MetaData.FormVersion!.Value >= 493)
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 485)) ValuePositionRecorder.Field(frame, "IsOnEdge");
+            if (frame.MetaData.FormVersion!.Value >= 485)
             {
-                item.Unknown = frame.ReadInt32();
+                item.IsOnEdge = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
+                    reader: frame,
+                    byteLength: 4);
             }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 493)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 485)) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1107,9 +1109,9 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public P3Float Point => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
-        #region Unknown
-        public Int32 Unknown => _package.FormVersion!.FormVersion!.Value >= 493 ? BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4)) : default(Int32);
-        int UnknownVersioningOffset => _package.FormVersion!.FormVersion!.Value < 493 ? -4 : 0;
+        #region IsOnEdge
+        public Boolean IsOnEdge => _package.FormVersion!.FormVersion!.Value >= 485 ? BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4)) >= 1 : default(Boolean);
+        int IsOnEdgeVersioningOffset => _package.FormVersion!.FormVersion!.Value < 485 ? -4 : 0;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1142,7 +1144,7 @@ namespace Mutagen.Bethesda.Starfield
             var ret = new NavmeshVertexBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += ret.UnknownVersioningOffset + 0x10;
+            stream.Position += ret.IsOnEdgeVersioningOffset + 0x10;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

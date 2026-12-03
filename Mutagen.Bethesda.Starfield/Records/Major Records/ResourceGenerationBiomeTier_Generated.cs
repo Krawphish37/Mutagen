@@ -78,8 +78,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Unknown3
         public Single Unknown3 { get; set; } = default(Single);
         #endregion
-        #region Unknown4
-        public Single Unknown4 { get; set; } = default(Single);
+        #region Blobbiness
+        public Single Blobbiness { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -129,7 +129,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MaxNodeOffset = initialValue;
                 this.ChancePerNode = initialValue;
                 this.Unknown3 = initialValue;
-                this.Unknown4 = initialValue;
+                this.Blobbiness = initialValue;
             }
 
             public Mask(
@@ -142,7 +142,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MaxNodeOffset,
                 TItem ChancePerNode,
                 TItem Unknown3,
-                TItem Unknown4)
+                TItem Blobbiness)
             {
                 this.VeinNodesMin = VeinNodesMin;
                 this.VeinNodesMax = VeinNodesMax;
@@ -153,7 +153,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MaxNodeOffset = MaxNodeOffset;
                 this.ChancePerNode = ChancePerNode;
                 this.Unknown3 = Unknown3;
-                this.Unknown4 = Unknown4;
+                this.Blobbiness = Blobbiness;
             }
 
             #pragma warning disable CS8618
@@ -174,7 +174,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem MaxNodeOffset;
             public TItem ChancePerNode;
             public TItem Unknown3;
-            public TItem Unknown4;
+            public TItem Blobbiness;
             #endregion
 
             #region Equals
@@ -196,7 +196,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MaxNodeOffset, rhs.MaxNodeOffset)) return false;
                 if (!object.Equals(this.ChancePerNode, rhs.ChancePerNode)) return false;
                 if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
-                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Blobbiness, rhs.Blobbiness)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -211,7 +211,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MaxNodeOffset);
                 hash.Add(this.ChancePerNode);
                 hash.Add(this.Unknown3);
-                hash.Add(this.Unknown4);
+                hash.Add(this.Blobbiness);
                 return hash.ToHashCode();
             }
 
@@ -229,7 +229,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.MaxNodeOffset)) return false;
                 if (!eval(this.ChancePerNode)) return false;
                 if (!eval(this.Unknown3)) return false;
-                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Blobbiness)) return false;
                 return true;
             }
             #endregion
@@ -246,7 +246,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.MaxNodeOffset)) return true;
                 if (eval(this.ChancePerNode)) return true;
                 if (eval(this.Unknown3)) return true;
-                if (eval(this.Unknown4)) return true;
+                if (eval(this.Blobbiness)) return true;
                 return false;
             }
             #endregion
@@ -270,7 +270,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.MaxNodeOffset = eval(this.MaxNodeOffset);
                 obj.ChancePerNode = eval(this.ChancePerNode);
                 obj.Unknown3 = eval(this.Unknown3);
-                obj.Unknown4 = eval(this.Unknown4);
+                obj.Blobbiness = eval(this.Blobbiness);
             }
             #endregion
 
@@ -325,9 +325,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Unknown3, "Unknown3");
                     }
-                    if (printMask?.Unknown4 ?? true)
+                    if (printMask?.Blobbiness ?? true)
                     {
-                        sb.AppendItem(Unknown4, "Unknown4");
+                        sb.AppendItem(Blobbiness, "Blobbiness");
                     }
                 }
             }
@@ -362,7 +362,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? MaxNodeOffset;
             public Exception? ChancePerNode;
             public Exception? Unknown3;
-            public Exception? Unknown4;
+            public Exception? Blobbiness;
             #endregion
 
             #region IErrorMask
@@ -389,8 +389,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ChancePerNode;
                     case ResourceGenerationBiomeTier_FieldIndex.Unknown3:
                         return Unknown3;
-                    case ResourceGenerationBiomeTier_FieldIndex.Unknown4:
-                        return Unknown4;
+                    case ResourceGenerationBiomeTier_FieldIndex.Blobbiness:
+                        return Blobbiness;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -428,8 +428,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ResourceGenerationBiomeTier_FieldIndex.Unknown3:
                         this.Unknown3 = ex;
                         break;
-                    case ResourceGenerationBiomeTier_FieldIndex.Unknown4:
-                        this.Unknown4 = ex;
+                    case ResourceGenerationBiomeTier_FieldIndex.Blobbiness:
+                        this.Blobbiness = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -468,8 +468,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ResourceGenerationBiomeTier_FieldIndex.Unknown3:
                         this.Unknown3 = (Exception?)obj;
                         break;
-                    case ResourceGenerationBiomeTier_FieldIndex.Unknown4:
-                        this.Unknown4 = (Exception?)obj;
+                    case ResourceGenerationBiomeTier_FieldIndex.Blobbiness:
+                        this.Blobbiness = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -488,7 +488,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (MaxNodeOffset != null) return true;
                 if (ChancePerNode != null) return true;
                 if (Unknown3 != null) return true;
-                if (Unknown4 != null) return true;
+                if (Blobbiness != null) return true;
                 return false;
             }
             #endregion
@@ -542,7 +542,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Unknown3, "Unknown3");
                 }
                 {
-                    sb.AppendItem(Unknown4, "Unknown4");
+                    sb.AppendItem(Blobbiness, "Blobbiness");
                 }
             }
             #endregion
@@ -561,7 +561,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MaxNodeOffset = this.MaxNodeOffset.Combine(rhs.MaxNodeOffset);
                 ret.ChancePerNode = this.ChancePerNode.Combine(rhs.ChancePerNode);
                 ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
-                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Blobbiness = this.Blobbiness.Combine(rhs.Blobbiness);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -594,7 +594,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool MaxNodeOffset;
             public bool ChancePerNode;
             public bool Unknown3;
-            public bool Unknown4;
+            public bool Blobbiness;
             #endregion
 
             #region Ctors
@@ -613,7 +613,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MaxNodeOffset = defaultOn;
                 this.ChancePerNode = defaultOn;
                 this.Unknown3 = defaultOn;
-                this.Unknown4 = defaultOn;
+                this.Blobbiness = defaultOn;
             }
 
             #endregion
@@ -638,7 +638,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MaxNodeOffset, null));
                 ret.Add((ChancePerNode, null));
                 ret.Add((Unknown3, null));
-                ret.Add((Unknown4, null));
+                ret.Add((Blobbiness, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -720,7 +720,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single MaxNodeOffset { get; set; }
         new Single ChancePerNode { get; set; }
         new Single Unknown3 { get; set; }
-        new Single Unknown4 { get; set; }
+        new Single Blobbiness { get; set; }
     }
 
     public partial interface IResourceGenerationBiomeTierGetter :
@@ -744,7 +744,7 @@ namespace Mutagen.Bethesda.Starfield
         Single MaxNodeOffset { get; }
         Single ChancePerNode { get; }
         Single Unknown3 { get; }
-        Single Unknown4 { get; }
+        Single Blobbiness { get; }
 
     }
 
@@ -923,7 +923,7 @@ namespace Mutagen.Bethesda.Starfield
         MaxNodeOffset = 6,
         ChancePerNode = 7,
         Unknown3 = 8,
-        Unknown4 = 9,
+        Blobbiness = 9,
     }
     #endregion
 
@@ -1011,7 +1011,7 @@ namespace Mutagen.Bethesda.Starfield
             item.MaxNodeOffset = default(Single);
             item.ChancePerNode = default(Single);
             item.Unknown3 = default(Single);
-            item.Unknown4 = default(Single);
+            item.Blobbiness = default(Single);
         }
         
         #region Mutagen
@@ -1070,7 +1070,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.MaxNodeOffset = item.MaxNodeOffset.EqualsWithin(rhs.MaxNodeOffset);
             ret.ChancePerNode = item.ChancePerNode.EqualsWithin(rhs.ChancePerNode);
             ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
-            ret.Unknown4 = item.Unknown4.EqualsWithin(rhs.Unknown4);
+            ret.Blobbiness = item.Blobbiness.EqualsWithin(rhs.Blobbiness);
         }
         
         public string Print(
@@ -1151,9 +1151,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Unknown3, "Unknown3");
             }
-            if (printMask?.Unknown4 ?? true)
+            if (printMask?.Blobbiness ?? true)
             {
-                sb.AppendItem(item.Unknown4, "Unknown4");
+                sb.AppendItem(item.Blobbiness, "Blobbiness");
             }
         }
         
@@ -1200,9 +1200,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeTier_FieldIndex.Unknown4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ResourceGenerationBiomeTier_FieldIndex.Blobbiness) ?? true))
             {
-                if (!lhs.Unknown4.EqualsWithin(rhs.Unknown4)) return false;
+                if (!lhs.Blobbiness.EqualsWithin(rhs.Blobbiness)) return false;
             }
             return true;
         }
@@ -1219,7 +1219,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.MaxNodeOffset);
             hash.Add(item.ChancePerNode);
             hash.Add(item.Unknown3);
-            hash.Add(item.Unknown4);
+            hash.Add(item.Blobbiness);
             return hash.ToHashCode();
         }
         
@@ -1288,9 +1288,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Unknown3 = rhs.Unknown3;
             }
-            if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeTier_FieldIndex.Unknown4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ResourceGenerationBiomeTier_FieldIndex.Blobbiness) ?? true))
             {
-                item.Unknown4 = rhs.Unknown4;
+                item.Blobbiness = rhs.Blobbiness;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1429,7 +1429,7 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Unknown3);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown4);
+                item: item.Blobbiness);
         }
 
         public void Write(
@@ -1490,8 +1490,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
             item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
-            item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Blobbiness");
+            item.Blobbiness = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1567,7 +1567,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single MaxNodeOffset => _structData.Slice(0x18, 0x4).Float();
         public Single ChancePerNode => _structData.Slice(0x1C, 0x4).Float();
         public Single Unknown3 => _structData.Slice(0x20, 0x4).Float();
-        public Single Unknown4 => _structData.Slice(0x24, 0x4).Float();
+        public Single Blobbiness => _structData.Slice(0x24, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

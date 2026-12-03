@@ -58,10 +58,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IBiomeProceduralObjectGenerationGetter.ProceduralObjectGenerationMaskName => this.ProceduralObjectGenerationMaskName;
         #endregion
-        #region BNAM
-        public Int32? BNAM { get; set; }
+        #region ObjectsEnabled
+        public Boolean? ObjectsEnabled { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IBiomeProceduralObjectGenerationGetter.BNAM => this.BNAM;
+        Boolean? IBiomeProceduralObjectGenerationGetter.ObjectsEnabled => this.ObjectsEnabled;
         #endregion
         #region Objects
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -122,19 +122,19 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.ProceduralObjectGenerationMaskName = initialValue;
-                this.BNAM = initialValue;
+                this.ObjectsEnabled = initialValue;
                 this.Objects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeObject.Mask<TItem>?>>?>(initialValue, []);
                 this.Footprints = new MaskItem<TItem, BiomeFootprints.Mask<TItem>?>(initialValue, new BiomeFootprints.Mask<TItem>(initialValue));
             }
 
             public Mask(
                 TItem ProceduralObjectGenerationMaskName,
-                TItem BNAM,
+                TItem ObjectsEnabled,
                 TItem Objects,
                 TItem Footprints)
             {
                 this.ProceduralObjectGenerationMaskName = ProceduralObjectGenerationMaskName;
-                this.BNAM = BNAM;
+                this.ObjectsEnabled = ObjectsEnabled;
                 this.Objects = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeObject.Mask<TItem>?>>?>(Objects, []);
                 this.Footprints = new MaskItem<TItem, BiomeFootprints.Mask<TItem>?>(Footprints, new BiomeFootprints.Mask<TItem>(Footprints));
             }
@@ -149,7 +149,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem ProceduralObjectGenerationMaskName;
-            public TItem BNAM;
+            public TItem ObjectsEnabled;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BiomeObject.Mask<TItem>?>>?>? Objects;
             public MaskItem<TItem, BiomeFootprints.Mask<TItem>?>? Footprints { get; set; }
             #endregion
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.ProceduralObjectGenerationMaskName, rhs.ProceduralObjectGenerationMaskName)) return false;
-                if (!object.Equals(this.BNAM, rhs.BNAM)) return false;
+                if (!object.Equals(this.ObjectsEnabled, rhs.ObjectsEnabled)) return false;
                 if (!object.Equals(this.Objects, rhs.Objects)) return false;
                 if (!object.Equals(this.Footprints, rhs.Footprints)) return false;
                 return true;
@@ -174,7 +174,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.ProceduralObjectGenerationMaskName);
-                hash.Add(this.BNAM);
+                hash.Add(this.ObjectsEnabled);
                 hash.Add(this.Objects);
                 hash.Add(this.Footprints);
                 return hash.ToHashCode();
@@ -186,7 +186,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.ProceduralObjectGenerationMaskName)) return false;
-                if (!eval(this.BNAM)) return false;
+                if (!eval(this.ObjectsEnabled)) return false;
                 if (this.Objects != null)
                 {
                     if (!eval(this.Objects.Overall)) return false;
@@ -212,7 +212,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.ProceduralObjectGenerationMaskName)) return true;
-                if (eval(this.BNAM)) return true;
+                if (eval(this.ObjectsEnabled)) return true;
                 if (this.Objects != null)
                 {
                     if (eval(this.Objects.Overall)) return true;
@@ -245,7 +245,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.ProceduralObjectGenerationMaskName = eval(this.ProceduralObjectGenerationMaskName);
-                obj.BNAM = eval(this.BNAM);
+                obj.ObjectsEnabled = eval(this.ObjectsEnabled);
                 if (Objects != null)
                 {
                     obj.Objects = new MaskItem<R, IEnumerable<MaskItemIndexed<R, BiomeObject.Mask<R>?>>?>(eval(this.Objects.Overall), []);
@@ -284,9 +284,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ProceduralObjectGenerationMaskName, "ProceduralObjectGenerationMaskName");
                     }
-                    if (printMask?.BNAM ?? true)
+                    if (printMask?.ObjectsEnabled ?? true)
                     {
-                        sb.AppendItem(BNAM, "BNAM");
+                        sb.AppendItem(ObjectsEnabled, "ObjectsEnabled");
                     }
                     if ((printMask?.Objects?.Overall ?? true)
                         && Objects is {} ObjectsItem)
@@ -336,7 +336,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? ProceduralObjectGenerationMaskName;
-            public Exception? BNAM;
+            public Exception? ObjectsEnabled;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BiomeObject.ErrorMask?>>?>? Objects;
             public MaskItem<Exception?, BiomeFootprints.ErrorMask?>? Footprints;
             #endregion
@@ -349,8 +349,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case BiomeProceduralObjectGeneration_FieldIndex.ProceduralObjectGenerationMaskName:
                         return ProceduralObjectGenerationMaskName;
-                    case BiomeProceduralObjectGeneration_FieldIndex.BNAM:
-                        return BNAM;
+                    case BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled:
+                        return ObjectsEnabled;
                     case BiomeProceduralObjectGeneration_FieldIndex.Objects:
                         return Objects;
                     case BiomeProceduralObjectGeneration_FieldIndex.Footprints:
@@ -368,8 +368,8 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeProceduralObjectGeneration_FieldIndex.ProceduralObjectGenerationMaskName:
                         this.ProceduralObjectGenerationMaskName = ex;
                         break;
-                    case BiomeProceduralObjectGeneration_FieldIndex.BNAM:
-                        this.BNAM = ex;
+                    case BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled:
+                        this.ObjectsEnabled = ex;
                         break;
                     case BiomeProceduralObjectGeneration_FieldIndex.Objects:
                         this.Objects = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BiomeObject.ErrorMask?>>?>(ex, null);
@@ -390,8 +390,8 @@ namespace Mutagen.Bethesda.Starfield
                     case BiomeProceduralObjectGeneration_FieldIndex.ProceduralObjectGenerationMaskName:
                         this.ProceduralObjectGenerationMaskName = (Exception?)obj;
                         break;
-                    case BiomeProceduralObjectGeneration_FieldIndex.BNAM:
-                        this.BNAM = (Exception?)obj;
+                    case BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled:
+                        this.ObjectsEnabled = (Exception?)obj;
                         break;
                     case BiomeProceduralObjectGeneration_FieldIndex.Objects:
                         this.Objects = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BiomeObject.ErrorMask?>>?>)obj;
@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (ProceduralObjectGenerationMaskName != null) return true;
-                if (BNAM != null) return true;
+                if (ObjectsEnabled != null) return true;
                 if (Objects != null) return true;
                 if (Footprints != null) return true;
                 return false;
@@ -440,7 +440,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ProceduralObjectGenerationMaskName, "ProceduralObjectGenerationMaskName");
                 }
                 {
-                    sb.AppendItem(BNAM, "BNAM");
+                    sb.AppendItem(ObjectsEnabled, "ObjectsEnabled");
                 }
                 if (Objects is {} ObjectsItem)
                 {
@@ -470,7 +470,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.ProceduralObjectGenerationMaskName = this.ProceduralObjectGenerationMaskName.Combine(rhs.ProceduralObjectGenerationMaskName);
-                ret.BNAM = this.BNAM.Combine(rhs.BNAM);
+                ret.ObjectsEnabled = this.ObjectsEnabled.Combine(rhs.ObjectsEnabled);
                 ret.Objects = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BiomeObject.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Objects?.Overall, rhs.Objects?.Overall), Noggog.ExceptionExt.Combine(this.Objects?.Specific, rhs.Objects?.Specific));
                 ret.Footprints = this.Footprints.Combine(rhs.Footprints, (l, r) => l.Combine(r));
                 return ret;
@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool ProceduralObjectGenerationMaskName;
-            public bool BNAM;
+            public bool ObjectsEnabled;
             public BiomeObject.TranslationMask? Objects;
             public BiomeFootprints.TranslationMask? Footprints;
             #endregion
@@ -510,7 +510,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.ProceduralObjectGenerationMaskName = defaultOn;
-                this.BNAM = defaultOn;
+                this.ObjectsEnabled = defaultOn;
             }
 
             #endregion
@@ -527,7 +527,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((ProceduralObjectGenerationMaskName, null));
-                ret.Add((BNAM, null));
+                ret.Add((ObjectsEnabled, null));
                 ret.Add((Objects == null ? DefaultOn : !Objects.GetCrystal().CopyNothing, Objects?.GetCrystal()));
                 ret.Add((Footprints != null ? Footprints.OnOverall : DefaultOn, Footprints?.GetCrystal()));
             }
@@ -609,7 +609,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IBiomeProceduralObjectGeneration>
     {
         new String? ProceduralObjectGenerationMaskName { get; set; }
-        new Int32? BNAM { get; set; }
+        new Boolean? ObjectsEnabled { get; set; }
         new ExtendedList<BiomeObject> Objects { get; }
         new BiomeFootprints Footprints { get; set; }
     }
@@ -628,7 +628,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => BiomeProceduralObjectGeneration_Registration.Instance;
         String? ProceduralObjectGenerationMaskName { get; }
-        Int32? BNAM { get; }
+        Boolean? ObjectsEnabled { get; }
         IReadOnlyList<IBiomeObjectGetter> Objects { get; }
         IBiomeFootprintsGetter Footprints { get; }
 
@@ -801,7 +801,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum BiomeProceduralObjectGeneration_FieldIndex
     {
         ProceduralObjectGenerationMaskName = 0,
-        BNAM = 1,
+        ObjectsEnabled = 1,
         Objects = 2,
         Footprints = 3,
     }
@@ -893,7 +893,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.ProceduralObjectGenerationMaskName = default;
-            item.BNAM = default;
+            item.ObjectsEnabled = default;
             item.Objects.Clear();
             item.Footprints.Clear();
         }
@@ -947,7 +947,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.ProceduralObjectGenerationMaskName = string.Equals(item.ProceduralObjectGenerationMaskName, rhs.ProceduralObjectGenerationMaskName);
-            ret.BNAM = item.BNAM == rhs.BNAM;
+            ret.ObjectsEnabled = item.ObjectsEnabled == rhs.ObjectsEnabled;
             ret.Objects = item.Objects.CollectionEqualsHelper(
                 rhs.Objects,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1002,10 +1002,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(ProceduralObjectGenerationMaskNameItem, "ProceduralObjectGenerationMaskName");
             }
-            if ((printMask?.BNAM ?? true)
-                && item.BNAM is {} BNAMItem)
+            if ((printMask?.ObjectsEnabled ?? true)
+                && item.ObjectsEnabled is {} ObjectsEnabledItem)
             {
-                sb.AppendItem(BNAMItem, "BNAM");
+                sb.AppendItem(ObjectsEnabledItem, "ObjectsEnabled");
             }
             if (printMask?.Objects?.Overall ?? true)
             {
@@ -1038,9 +1038,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.ProceduralObjectGenerationMaskName, rhs.ProceduralObjectGenerationMaskName)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BiomeProceduralObjectGeneration_FieldIndex.BNAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled) ?? true))
             {
-                if (lhs.BNAM != rhs.BNAM) return false;
+                if (lhs.ObjectsEnabled != rhs.ObjectsEnabled) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BiomeProceduralObjectGeneration_FieldIndex.Objects) ?? true))
             {
@@ -1064,9 +1064,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ProceduralObjectGenerationMaskNameitem);
             }
-            if (item.BNAM is {} BNAMitem)
+            if (item.ObjectsEnabled is {} ObjectsEnableditem)
             {
-                hash.Add(BNAMitem);
+                hash.Add(ObjectsEnableditem);
             }
             foreach (var subItem in item.Objects)
             {
@@ -1113,9 +1113,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ProceduralObjectGenerationMaskName = rhs.ProceduralObjectGenerationMaskName;
             }
-            if ((copyMask?.GetShouldTranslate((int)BiomeProceduralObjectGeneration_FieldIndex.BNAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled) ?? true))
             {
-                item.BNAM = rhs.BNAM;
+                item.ObjectsEnabled = rhs.ObjectsEnabled;
             }
             if ((copyMask?.GetShouldTranslate((int)BiomeProceduralObjectGeneration_FieldIndex.Objects) ?? true))
             {
@@ -1277,10 +1277,11 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ProceduralObjectGenerationMaskName,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM),
                 binaryType: StringBinaryType.NullTerminate);
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            BooleanBinaryTranslation<MutagenFrame>.Instance.WriteNullable(
                 writer: writer,
-                item: item.BNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.BNAM));
+                item: item.ObjectsEnabled,
+                header: translationParams.ConvertToCustom(RecordTypes.BNAM),
+                byteLength: 4);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IBiomeObjectGetter>.Instance.Write(
                 writer: writer,
                 items: item.Objects,
@@ -1353,12 +1354,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)BiomeProceduralObjectGeneration_FieldIndex.BNAM, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
+                    if (lastParsed.ShortCircuit((int)BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ObjectsEnabled");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BNAM = frame.ReadInt32();
+                    item.ObjectsEnabled = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        byteLength: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)BiomeProceduralObjectGeneration_FieldIndex.BNAM;
+                    return (int)BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled;
                 }
                 case RecordTypeInts.GNAM:
                 {
@@ -1454,9 +1457,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ProceduralObjectGenerationMaskNameLocation;
         public String? ProceduralObjectGenerationMaskName => _ProceduralObjectGenerationMaskNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ProceduralObjectGenerationMaskNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region BNAM
-        private int? _BNAMLocation;
-        public Int32? BNAM => _BNAMLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BNAMLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        #region ObjectsEnabled
+        private int? _ObjectsEnabledLocation;
+        public Boolean? ObjectsEnabled => _ObjectsEnabledLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ObjectsEnabledLocation.Value, _package.MetaData.Constants)) >= 1 : default(Boolean?);
         #endregion
         public IReadOnlyList<IBiomeObjectGetter> Objects { get; private set; } = [];
         #region Footprints
@@ -1535,9 +1538,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (lastParsed.ShortCircuit((int)BiomeProceduralObjectGeneration_FieldIndex.BNAM, translationParams)) return ParseResult.Stop;
-                    _BNAMLocation = (stream.Position - offset);
-                    return (int)BiomeProceduralObjectGeneration_FieldIndex.BNAM;
+                    if (lastParsed.ShortCircuit((int)BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled, translationParams)) return ParseResult.Stop;
+                    _ObjectsEnabledLocation = (stream.Position - offset);
+                    return (int)BiomeProceduralObjectGeneration_FieldIndex.ObjectsEnabled;
                 }
                 case RecordTypeInts.GNAM:
                 {

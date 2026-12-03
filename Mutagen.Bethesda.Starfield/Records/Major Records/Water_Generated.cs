@@ -276,16 +276,35 @@ namespace Mutagen.Bethesda.Starfield
         #region Roughness
         public Single Roughness { get; set; } = default(Single);
         #endregion
-        #region GNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _GNAM;
-        public MemorySlice<Byte>? GNAM
+        #region RelatedWaterDaytime
+        private readonly IFormLink<IWaterGetter> _RelatedWaterDaytime = new FormLink<IWaterGetter>();
+        public IFormLink<IWaterGetter> RelatedWaterDaytime
         {
-            get => this._GNAM;
-            set => this._GNAM = value;
+            get => _RelatedWaterDaytime;
+            set => _RelatedWaterDaytime.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWaterGetter.GNAM => this.GNAM;
+        IFormLinkGetter<IWaterGetter> IWaterGetter.RelatedWaterDaytime => this.RelatedWaterDaytime;
+        #endregion
+        #region RelatedWaterNighttime
+        private readonly IFormLink<IWaterGetter> _RelatedWaterNighttime = new FormLink<IWaterGetter>();
+        public IFormLink<IWaterGetter> RelatedWaterNighttime
+        {
+            get => _RelatedWaterNighttime;
+            set => _RelatedWaterNighttime.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IWaterGetter> IWaterGetter.RelatedWaterNighttime => this.RelatedWaterNighttime;
+        #endregion
+        #region RelatedWaterUnderwater
+        private readonly IFormLink<IWaterGetter> _RelatedWaterUnderwater = new FormLink<IWaterGetter>();
+        public IFormLink<IWaterGetter> RelatedWaterUnderwater
+        {
+            get => _RelatedWaterUnderwater;
+            set => _RelatedWaterUnderwater.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IWaterGetter> IWaterGetter.RelatedWaterUnderwater => this.RelatedWaterUnderwater;
         #endregion
         #region LinearVelocity
         public P3Float? LinearVelocity { get; set; }
@@ -463,7 +482,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.NoiseLayerThreeNoiseFalloff = initialValue;
                 this.FlowmapScale = initialValue;
                 this.Roughness = initialValue;
-                this.GNAM = initialValue;
+                this.RelatedWaterDaytime = initialValue;
+                this.RelatedWaterNighttime = initialValue;
+                this.RelatedWaterUnderwater = initialValue;
                 this.LinearVelocity = initialValue;
                 this.AngularVelocity = initialValue;
                 this.NAM2 = initialValue;
@@ -536,7 +557,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NoiseLayerThreeNoiseFalloff,
                 TItem FlowmapScale,
                 TItem Roughness,
-                TItem GNAM,
+                TItem RelatedWaterDaytime,
+                TItem RelatedWaterNighttime,
+                TItem RelatedWaterUnderwater,
                 TItem LinearVelocity,
                 TItem AngularVelocity,
                 TItem NAM2,
@@ -608,7 +631,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.NoiseLayerThreeNoiseFalloff = NoiseLayerThreeNoiseFalloff;
                 this.FlowmapScale = FlowmapScale;
                 this.Roughness = Roughness;
-                this.GNAM = GNAM;
+                this.RelatedWaterDaytime = RelatedWaterDaytime;
+                this.RelatedWaterNighttime = RelatedWaterNighttime;
+                this.RelatedWaterUnderwater = RelatedWaterUnderwater;
                 this.LinearVelocity = LinearVelocity;
                 this.AngularVelocity = AngularVelocity;
                 this.NAM2 = NAM2;
@@ -680,7 +705,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NoiseLayerThreeNoiseFalloff;
             public TItem FlowmapScale;
             public TItem Roughness;
-            public TItem GNAM;
+            public TItem RelatedWaterDaytime;
+            public TItem RelatedWaterNighttime;
+            public TItem RelatedWaterUnderwater;
             public TItem LinearVelocity;
             public TItem AngularVelocity;
             public TItem NAM2;
@@ -754,7 +781,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NoiseLayerThreeNoiseFalloff, rhs.NoiseLayerThreeNoiseFalloff)) return false;
                 if (!object.Equals(this.FlowmapScale, rhs.FlowmapScale)) return false;
                 if (!object.Equals(this.Roughness, rhs.Roughness)) return false;
-                if (!object.Equals(this.GNAM, rhs.GNAM)) return false;
+                if (!object.Equals(this.RelatedWaterDaytime, rhs.RelatedWaterDaytime)) return false;
+                if (!object.Equals(this.RelatedWaterNighttime, rhs.RelatedWaterNighttime)) return false;
+                if (!object.Equals(this.RelatedWaterUnderwater, rhs.RelatedWaterUnderwater)) return false;
                 if (!object.Equals(this.LinearVelocity, rhs.LinearVelocity)) return false;
                 if (!object.Equals(this.AngularVelocity, rhs.AngularVelocity)) return false;
                 if (!object.Equals(this.NAM2, rhs.NAM2)) return false;
@@ -820,7 +849,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NoiseLayerThreeNoiseFalloff);
                 hash.Add(this.FlowmapScale);
                 hash.Add(this.Roughness);
-                hash.Add(this.GNAM);
+                hash.Add(this.RelatedWaterDaytime);
+                hash.Add(this.RelatedWaterNighttime);
+                hash.Add(this.RelatedWaterUnderwater);
                 hash.Add(this.LinearVelocity);
                 hash.Add(this.AngularVelocity);
                 hash.Add(this.NAM2);
@@ -899,7 +930,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.NoiseLayerThreeNoiseFalloff)) return false;
                 if (!eval(this.FlowmapScale)) return false;
                 if (!eval(this.Roughness)) return false;
-                if (!eval(this.GNAM)) return false;
+                if (!eval(this.RelatedWaterDaytime)) return false;
+                if (!eval(this.RelatedWaterNighttime)) return false;
+                if (!eval(this.RelatedWaterUnderwater)) return false;
                 if (!eval(this.LinearVelocity)) return false;
                 if (!eval(this.AngularVelocity)) return false;
                 if (!eval(this.NAM2)) return false;
@@ -976,7 +1009,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.NoiseLayerThreeNoiseFalloff)) return true;
                 if (eval(this.FlowmapScale)) return true;
                 if (eval(this.Roughness)) return true;
-                if (eval(this.GNAM)) return true;
+                if (eval(this.RelatedWaterDaytime)) return true;
+                if (eval(this.RelatedWaterNighttime)) return true;
+                if (eval(this.RelatedWaterUnderwater)) return true;
                 if (eval(this.LinearVelocity)) return true;
                 if (eval(this.AngularVelocity)) return true;
                 if (eval(this.NAM2)) return true;
@@ -1052,7 +1087,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.NoiseLayerThreeNoiseFalloff = eval(this.NoiseLayerThreeNoiseFalloff);
                 obj.FlowmapScale = eval(this.FlowmapScale);
                 obj.Roughness = eval(this.Roughness);
-                obj.GNAM = eval(this.GNAM);
+                obj.RelatedWaterDaytime = eval(this.RelatedWaterDaytime);
+                obj.RelatedWaterNighttime = eval(this.RelatedWaterNighttime);
+                obj.RelatedWaterUnderwater = eval(this.RelatedWaterUnderwater);
                 obj.LinearVelocity = eval(this.LinearVelocity);
                 obj.AngularVelocity = eval(this.AngularVelocity);
                 obj.NAM2 = eval(this.NAM2);
@@ -1269,9 +1306,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Roughness, "Roughness");
                     }
-                    if (printMask?.GNAM ?? true)
+                    if (printMask?.RelatedWaterDaytime ?? true)
                     {
-                        sb.AppendItem(GNAM, "GNAM");
+                        sb.AppendItem(RelatedWaterDaytime, "RelatedWaterDaytime");
+                    }
+                    if (printMask?.RelatedWaterNighttime ?? true)
+                    {
+                        sb.AppendItem(RelatedWaterNighttime, "RelatedWaterNighttime");
+                    }
+                    if (printMask?.RelatedWaterUnderwater ?? true)
+                    {
+                        sb.AppendItem(RelatedWaterUnderwater, "RelatedWaterUnderwater");
                     }
                     if (printMask?.LinearVelocity ?? true)
                     {
@@ -1386,7 +1431,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NoiseLayerThreeNoiseFalloff;
             public Exception? FlowmapScale;
             public Exception? Roughness;
-            public Exception? GNAM;
+            public Exception? RelatedWaterDaytime;
+            public Exception? RelatedWaterNighttime;
+            public Exception? RelatedWaterUnderwater;
             public Exception? LinearVelocity;
             public Exception? AngularVelocity;
             public Exception? NAM2;
@@ -1501,8 +1548,12 @@ namespace Mutagen.Bethesda.Starfield
                         return FlowmapScale;
                     case Water_FieldIndex.Roughness:
                         return Roughness;
-                    case Water_FieldIndex.GNAM:
-                        return GNAM;
+                    case Water_FieldIndex.RelatedWaterDaytime:
+                        return RelatedWaterDaytime;
+                    case Water_FieldIndex.RelatedWaterNighttime:
+                        return RelatedWaterNighttime;
+                    case Water_FieldIndex.RelatedWaterUnderwater:
+                        return RelatedWaterUnderwater;
                     case Water_FieldIndex.LinearVelocity:
                         return LinearVelocity;
                     case Water_FieldIndex.AngularVelocity:
@@ -1679,8 +1730,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.Roughness:
                         this.Roughness = ex;
                         break;
-                    case Water_FieldIndex.GNAM:
-                        this.GNAM = ex;
+                    case Water_FieldIndex.RelatedWaterDaytime:
+                        this.RelatedWaterDaytime = ex;
+                        break;
+                    case Water_FieldIndex.RelatedWaterNighttime:
+                        this.RelatedWaterNighttime = ex;
+                        break;
+                    case Water_FieldIndex.RelatedWaterUnderwater:
+                        this.RelatedWaterUnderwater = ex;
                         break;
                     case Water_FieldIndex.LinearVelocity:
                         this.LinearVelocity = ex;
@@ -1873,8 +1930,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Water_FieldIndex.Roughness:
                         this.Roughness = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.GNAM:
-                        this.GNAM = (Exception?)obj;
+                    case Water_FieldIndex.RelatedWaterDaytime:
+                        this.RelatedWaterDaytime = (Exception?)obj;
+                        break;
+                    case Water_FieldIndex.RelatedWaterNighttime:
+                        this.RelatedWaterNighttime = (Exception?)obj;
+                        break;
+                    case Water_FieldIndex.RelatedWaterUnderwater:
+                        this.RelatedWaterUnderwater = (Exception?)obj;
                         break;
                     case Water_FieldIndex.LinearVelocity:
                         this.LinearVelocity = (Exception?)obj;
@@ -1973,7 +2036,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (NoiseLayerThreeNoiseFalloff != null) return true;
                 if (FlowmapScale != null) return true;
                 if (Roughness != null) return true;
-                if (GNAM != null) return true;
+                if (RelatedWaterDaytime != null) return true;
+                if (RelatedWaterNighttime != null) return true;
+                if (RelatedWaterUnderwater != null) return true;
                 if (LinearVelocity != null) return true;
                 if (AngularVelocity != null) return true;
                 if (NAM2 != null) return true;
@@ -2149,7 +2214,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Roughness, "Roughness");
                 }
                 {
-                    sb.AppendItem(GNAM, "GNAM");
+                    sb.AppendItem(RelatedWaterDaytime, "RelatedWaterDaytime");
+                }
+                {
+                    sb.AppendItem(RelatedWaterNighttime, "RelatedWaterNighttime");
+                }
+                {
+                    sb.AppendItem(RelatedWaterUnderwater, "RelatedWaterUnderwater");
                 }
                 {
                     sb.AppendItem(LinearVelocity, "LinearVelocity");
@@ -2247,7 +2318,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NoiseLayerThreeNoiseFalloff = this.NoiseLayerThreeNoiseFalloff.Combine(rhs.NoiseLayerThreeNoiseFalloff);
                 ret.FlowmapScale = this.FlowmapScale.Combine(rhs.FlowmapScale);
                 ret.Roughness = this.Roughness.Combine(rhs.Roughness);
-                ret.GNAM = this.GNAM.Combine(rhs.GNAM);
+                ret.RelatedWaterDaytime = this.RelatedWaterDaytime.Combine(rhs.RelatedWaterDaytime);
+                ret.RelatedWaterNighttime = this.RelatedWaterNighttime.Combine(rhs.RelatedWaterNighttime);
+                ret.RelatedWaterUnderwater = this.RelatedWaterUnderwater.Combine(rhs.RelatedWaterUnderwater);
                 ret.LinearVelocity = this.LinearVelocity.Combine(rhs.LinearVelocity);
                 ret.AngularVelocity = this.AngularVelocity.Combine(rhs.AngularVelocity);
                 ret.NAM2 = this.NAM2.Combine(rhs.NAM2);
@@ -2330,7 +2403,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool NoiseLayerThreeNoiseFalloff;
             public bool FlowmapScale;
             public bool Roughness;
-            public bool GNAM;
+            public bool RelatedWaterDaytime;
+            public bool RelatedWaterNighttime;
+            public bool RelatedWaterUnderwater;
             public bool LinearVelocity;
             public bool AngularVelocity;
             public bool NAM2;
@@ -2397,7 +2472,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.NoiseLayerThreeNoiseFalloff = defaultOn;
                 this.FlowmapScale = defaultOn;
                 this.Roughness = defaultOn;
-                this.GNAM = defaultOn;
+                this.RelatedWaterDaytime = defaultOn;
+                this.RelatedWaterNighttime = defaultOn;
+                this.RelatedWaterUnderwater = defaultOn;
                 this.LinearVelocity = defaultOn;
                 this.AngularVelocity = defaultOn;
                 this.NAM2 = defaultOn;
@@ -2465,7 +2542,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NoiseLayerThreeNoiseFalloff, null));
                 ret.Add((FlowmapScale, null));
                 ret.Add((Roughness, null));
-                ret.Add((GNAM, null));
+                ret.Add((RelatedWaterDaytime, null));
+                ret.Add((RelatedWaterNighttime, null));
+                ret.Add((RelatedWaterUnderwater, null));
                 ret.Add((LinearVelocity, null));
                 ret.Add((AngularVelocity, null));
                 ret.Add((NAM2, null));
@@ -2688,7 +2767,9 @@ namespace Mutagen.Bethesda.Starfield
         new Single NoiseLayerThreeNoiseFalloff { get; set; }
         new Single FlowmapScale { get; set; }
         new Single Roughness { get; set; }
-        new MemorySlice<Byte>? GNAM { get; set; }
+        new IFormLink<IWaterGetter> RelatedWaterDaytime { get; set; }
+        new IFormLink<IWaterGetter> RelatedWaterNighttime { get; set; }
+        new IFormLink<IWaterGetter> RelatedWaterUnderwater { get; set; }
         new P3Float? LinearVelocity { get; set; }
         new P3Float? AngularVelocity { get; set; }
         new String? NAM2 { get; set; }
@@ -2786,7 +2867,9 @@ namespace Mutagen.Bethesda.Starfield
         Single NoiseLayerThreeNoiseFalloff { get; }
         Single FlowmapScale { get; }
         Single Roughness { get; }
-        ReadOnlyMemorySlice<Byte>? GNAM { get; }
+        IFormLinkGetter<IWaterGetter> RelatedWaterDaytime { get; }
+        IFormLinkGetter<IWaterGetter> RelatedWaterNighttime { get; }
+        IFormLinkGetter<IWaterGetter> RelatedWaterUnderwater { get; }
         P3Float? LinearVelocity { get; }
         P3Float? AngularVelocity { get; }
         String? NAM2 { get; }
@@ -3025,21 +3108,23 @@ namespace Mutagen.Bethesda.Starfield
         NoiseLayerThreeNoiseFalloff = 52,
         FlowmapScale = 53,
         Roughness = 54,
-        GNAM = 55,
-        LinearVelocity = 56,
-        AngularVelocity = 57,
-        NAM2 = 58,
-        NAM3 = 59,
-        NAM4 = 60,
-        NAM5 = 61,
-        NAM6 = 62,
-        RiverAbsorptionCurve = 63,
-        OceanAbsorptionCurve = 64,
-        RiverScatteringCurve = 65,
-        OceanScatteringCurve = 66,
-        PhytoplanktonCurve = 67,
-        SedimentCurve = 68,
-        YelowMatterCurve = 69,
+        RelatedWaterDaytime = 55,
+        RelatedWaterNighttime = 56,
+        RelatedWaterUnderwater = 57,
+        LinearVelocity = 58,
+        AngularVelocity = 59,
+        NAM2 = 60,
+        NAM3 = 61,
+        NAM4 = 62,
+        NAM5 = 63,
+        NAM6 = 64,
+        RiverAbsorptionCurve = 65,
+        OceanAbsorptionCurve = 66,
+        RiverScatteringCurve = 67,
+        OceanScatteringCurve = 68,
+        PhytoplanktonCurve = 69,
+        SedimentCurve = 70,
+        YelowMatterCurve = 71,
     }
     #endregion
 
@@ -3050,9 +3135,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 61;
+        public const ushort AdditionalFieldCount = 63;
 
-        public const ushort FieldCount = 70;
+        public const ushort FieldCount = 72;
 
         public static readonly Type MaskType = typeof(Water.Mask<>);
 
@@ -3200,7 +3285,9 @@ namespace Mutagen.Bethesda.Starfield
             item.NoiseLayerThreeNoiseFalloff = default(Single);
             item.FlowmapScale = default(Single);
             item.Roughness = default(Single);
-            item.GNAM = default;
+            item.RelatedWaterDaytime.Clear();
+            item.RelatedWaterNighttime.Clear();
+            item.RelatedWaterUnderwater.Clear();
             item.LinearVelocity = default;
             item.AngularVelocity = default;
             item.NAM2 = default;
@@ -3236,6 +3323,9 @@ namespace Mutagen.Bethesda.Starfield
             obj.Sound?.RemapLinks(mapping);
             obj.ConsumeSpell.Relink(mapping);
             obj.ContactSpell.Relink(mapping);
+            obj.RelatedWaterDaytime.Relink(mapping);
+            obj.RelatedWaterNighttime.Relink(mapping);
+            obj.RelatedWaterUnderwater.Relink(mapping);
             obj.RiverAbsorptionCurve.Relink(mapping);
             obj.OceanAbsorptionCurve.Relink(mapping);
             obj.RiverScatteringCurve.Relink(mapping);
@@ -3364,7 +3454,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.NoiseLayerThreeNoiseFalloff = item.NoiseLayerThreeNoiseFalloff.EqualsWithin(rhs.NoiseLayerThreeNoiseFalloff);
             ret.FlowmapScale = item.FlowmapScale.EqualsWithin(rhs.FlowmapScale);
             ret.Roughness = item.Roughness.EqualsWithin(rhs.Roughness);
-            ret.GNAM = MemorySliceExt.SequenceEqual(item.GNAM, rhs.GNAM);
+            ret.RelatedWaterDaytime = item.RelatedWaterDaytime.Equals(rhs.RelatedWaterDaytime);
+            ret.RelatedWaterNighttime = item.RelatedWaterNighttime.Equals(rhs.RelatedWaterNighttime);
+            ret.RelatedWaterUnderwater = item.RelatedWaterUnderwater.Equals(rhs.RelatedWaterUnderwater);
             ret.LinearVelocity = item.LinearVelocity.Equals(rhs.LinearVelocity);
             ret.AngularVelocity = item.AngularVelocity.Equals(rhs.AngularVelocity);
             ret.NAM2 = string.Equals(item.NAM2, rhs.NAM2);
@@ -3616,10 +3708,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Roughness, "Roughness");
             }
-            if ((printMask?.GNAM ?? true)
-                && item.GNAM is {} GNAMItem)
+            if (printMask?.RelatedWaterDaytime ?? true)
             {
-                sb.AppendLine($"GNAM => {SpanExt.ToHexString(GNAMItem)}");
+                sb.AppendItem(item.RelatedWaterDaytime.FormKey, "RelatedWaterDaytime");
+            }
+            if (printMask?.RelatedWaterNighttime ?? true)
+            {
+                sb.AppendItem(item.RelatedWaterNighttime.FormKey, "RelatedWaterNighttime");
+            }
+            if (printMask?.RelatedWaterUnderwater ?? true)
+            {
+                sb.AppendItem(item.RelatedWaterUnderwater.FormKey, "RelatedWaterUnderwater");
             }
             if ((printMask?.LinearVelocity ?? true)
                 && item.LinearVelocity is {} LinearVelocityItem)
@@ -3934,9 +4033,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Roughness.EqualsWithin(rhs.Roughness)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.GNAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterDaytime) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.GNAM, rhs.GNAM)) return false;
+                if (!lhs.RelatedWaterDaytime.Equals(rhs.RelatedWaterDaytime)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterNighttime) ?? true))
+            {
+                if (!lhs.RelatedWaterNighttime.Equals(rhs.RelatedWaterNighttime)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterUnderwater) ?? true))
+            {
+                if (!lhs.RelatedWaterUnderwater.Equals(rhs.RelatedWaterUnderwater)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.LinearVelocity) ?? true))
             {
@@ -4080,10 +4187,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.NoiseLayerThreeNoiseFalloff);
             hash.Add(item.FlowmapScale);
             hash.Add(item.Roughness);
-            if (item.GNAM is {} GNAMItem)
-            {
-                hash.AddBytes(GNAMItem);
-            }
+            hash.Add(item.RelatedWaterDaytime);
+            hash.Add(item.RelatedWaterNighttime);
+            hash.Add(item.RelatedWaterUnderwater);
             if (item.LinearVelocity is {} LinearVelocityitem)
             {
                 hash.Add(LinearVelocityitem);
@@ -4170,6 +4276,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return ContactSpellInfo;
             }
+            yield return FormLinkInformation.Factory(obj.RelatedWaterDaytime);
+            yield return FormLinkInformation.Factory(obj.RelatedWaterNighttime);
+            yield return FormLinkInformation.Factory(obj.RelatedWaterUnderwater);
             if (FormLinkInformation.TryFactory(obj.RiverAbsorptionCurve, out var RiverAbsorptionCurveInfo))
             {
                 yield return RiverAbsorptionCurveInfo;
@@ -4529,16 +4638,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Roughness = rhs.Roughness;
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.GNAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterDaytime) ?? true))
             {
-                if(rhs.GNAM is {} GNAMrhs)
-                {
-                    item.GNAM = GNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.GNAM = default;
-                }
+                item.RelatedWaterDaytime.SetTo(rhs.RelatedWaterDaytime.FormKey);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterNighttime) ?? true))
+            {
+                item.RelatedWaterNighttime.SetTo(rhs.RelatedWaterNighttime.FormKey);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.RelatedWaterUnderwater) ?? true))
+            {
+                item.RelatedWaterUnderwater.SetTo(rhs.RelatedWaterUnderwater.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.LinearVelocity) ?? true))
             {
@@ -4926,10 +5036,18 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.Roughness);
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.GNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.GNAM));
+            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.GNAM)))
+            {
+                FormLinkBinaryTranslation.Instance.Write(
+                    writer: writer,
+                    item: item.RelatedWaterDaytime);
+                FormLinkBinaryTranslation.Instance.Write(
+                    writer: writer,
+                    item: item.RelatedWaterNighttime);
+                FormLinkBinaryTranslation.Instance.Write(
+                    writer: writer,
+                    item: item.RelatedWaterUnderwater);
+            }
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.LinearVelocity,
@@ -5289,11 +5407,21 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.GNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.GNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.GNAM;
+                    var dataFrame = frame.SpawnWithLength(contentLength);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RelatedWaterDaytime");
+                    item.RelatedWaterDaytime.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RelatedWaterNighttime");
+                    item.RelatedWaterNighttime.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RelatedWaterUnderwater");
+                    item.RelatedWaterUnderwater.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)Water_FieldIndex.RelatedWaterUnderwater;
                 }
                 case RecordTypeInts.NAM0:
                 {
@@ -5710,9 +5838,21 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Roughness_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RoughnessLocation + 1 >= 4;
         public Single Roughness => _Roughness_IsSet ? _recordData.Slice(_RoughnessLocation, 4).Float() : default(Single);
         #endregion
-        #region GNAM
-        private int? _GNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? GNAM => _GNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _GNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        private RangeInt32? _GNAMLocation;
+        #region RelatedWaterDaytime
+        private int _RelatedWaterDaytimeLocation => _GNAMLocation!.Value.Min;
+        private bool _RelatedWaterDaytime_IsSet => _GNAMLocation.HasValue && _GNAMLocation!.Value.Max - _RelatedWaterDaytimeLocation + 1 >= 4;
+        public IFormLinkGetter<IWaterGetter> RelatedWaterDaytime => _RelatedWaterDaytime_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IWaterGetter>(_package, _recordData.Span.Slice(_RelatedWaterDaytimeLocation, 0x4), isSet: _RelatedWaterDaytime_IsSet) : FormLink<IWaterGetter>.Null;
+        #endregion
+        #region RelatedWaterNighttime
+        private int _RelatedWaterNighttimeLocation => _GNAMLocation!.Value.Min + 0x4;
+        private bool _RelatedWaterNighttime_IsSet => _GNAMLocation.HasValue && _GNAMLocation!.Value.Max - _RelatedWaterNighttimeLocation + 1 >= 4;
+        public IFormLinkGetter<IWaterGetter> RelatedWaterNighttime => _RelatedWaterNighttime_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IWaterGetter>(_package, _recordData.Span.Slice(_RelatedWaterNighttimeLocation, 0x4), isSet: _RelatedWaterNighttime_IsSet) : FormLink<IWaterGetter>.Null;
+        #endregion
+        #region RelatedWaterUnderwater
+        private int _RelatedWaterUnderwaterLocation => _GNAMLocation!.Value.Min + 0x8;
+        private bool _RelatedWaterUnderwater_IsSet => _GNAMLocation.HasValue && _GNAMLocation!.Value.Max - _RelatedWaterUnderwaterLocation + 1 >= 4;
+        public IFormLinkGetter<IWaterGetter> RelatedWaterUnderwater => _RelatedWaterUnderwater_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IWaterGetter>(_package, _recordData.Span.Slice(_RelatedWaterUnderwaterLocation, 0x4), isSet: _RelatedWaterUnderwater_IsSet) : FormLink<IWaterGetter>.Null;
         #endregion
         #region LinearVelocity
         private int? _LinearVelocityLocation;
@@ -5895,8 +6035,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.GNAM:
                 {
-                    _GNAMLocation = (stream.Position - offset);
-                    return (int)Water_FieldIndex.GNAM;
+                    _GNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
+                    return (int)Water_FieldIndex.RelatedWaterUnderwater;
                 }
                 case RecordTypeInts.NAM0:
                 {

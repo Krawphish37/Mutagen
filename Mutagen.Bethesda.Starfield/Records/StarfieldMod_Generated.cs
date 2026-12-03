@@ -236,7 +236,7 @@ namespace Mutagen.Bethesda.Starfield
             _ActorValueModulations_Object = new StarfieldGroup<ActorValueModulation>(this);
             _Challenges_Object = new StarfieldGroup<Challenge>(this);
             _FacialExpressions_Object = new StarfieldGroup<FacialExpression>(this);
-            _PERS_Object = new StarfieldGroup<PERS>(this);
+            _PersistentIds_Object = new StarfieldGroup<PersistentIdsForm>(this);
             _GameplayOptions_Object = new StarfieldGroup<GameplayOption>(this);
             _GameplayOptionsGroups_Object = new StarfieldGroup<GameplayOptionsGroup>(this);
             _GravityWielderEffectDatas_Object = new StarfieldGroup<GravityWielderEffectData>(this);
@@ -1478,12 +1478,12 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IStarfieldGroupGetter<IFacialExpressionGetter> IStarfieldModGetter.FacialExpressions => _FacialExpressions_Object;
         #endregion
-        #region PERS
+        #region PersistentIds
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private StarfieldGroup<PERS> _PERS_Object;
-        public StarfieldGroup<PERS> PERS => _PERS_Object;
+        private StarfieldGroup<PersistentIdsForm> _PersistentIds_Object;
+        public StarfieldGroup<PersistentIdsForm> PersistentIds => _PersistentIds_Object;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IStarfieldGroupGetter<IPERSGetter> IStarfieldModGetter.PERS => _PERS_Object;
+        IStarfieldGroupGetter<IPersistentIdsFormGetter> IStarfieldModGetter.PersistentIds => _PersistentIds_Object;
         #endregion
         #region GameplayOptions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1728,7 +1728,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ActorValueModulations = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.Challenges = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.FacialExpressions = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
-                this.PERS = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
+                this.PersistentIds = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.GameplayOptions = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.GameplayOptionsGroups = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.GravityWielderEffectDatas = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
@@ -1912,7 +1912,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ActorValueModulations,
                 TItem Challenges,
                 TItem FacialExpressions,
-                TItem PERS,
+                TItem PersistentIds,
                 TItem GameplayOptions,
                 TItem GameplayOptionsGroups,
                 TItem GravityWielderEffectDatas,
@@ -2094,7 +2094,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ActorValueModulations = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(ActorValueModulations, new StarfieldGroup.Mask<TItem>(ActorValueModulations));
                 this.Challenges = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(Challenges, new StarfieldGroup.Mask<TItem>(Challenges));
                 this.FacialExpressions = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(FacialExpressions, new StarfieldGroup.Mask<TItem>(FacialExpressions));
-                this.PERS = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(PERS, new StarfieldGroup.Mask<TItem>(PERS));
+                this.PersistentIds = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(PersistentIds, new StarfieldGroup.Mask<TItem>(PersistentIds));
                 this.GameplayOptions = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(GameplayOptions, new StarfieldGroup.Mask<TItem>(GameplayOptions));
                 this.GameplayOptionsGroups = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(GameplayOptionsGroups, new StarfieldGroup.Mask<TItem>(GameplayOptionsGroups));
                 this.GravityWielderEffectDatas = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(GravityWielderEffectDatas, new StarfieldGroup.Mask<TItem>(GravityWielderEffectDatas));
@@ -2286,7 +2286,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? ActorValueModulations { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? Challenges { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? FacialExpressions { get; set; }
-            public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? PERS { get; set; }
+            public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? PersistentIds { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? GameplayOptions { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? GameplayOptionsGroups { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? GravityWielderEffectDatas { get; set; }
@@ -2479,7 +2479,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ActorValueModulations, rhs.ActorValueModulations)) return false;
                 if (!object.Equals(this.Challenges, rhs.Challenges)) return false;
                 if (!object.Equals(this.FacialExpressions, rhs.FacialExpressions)) return false;
-                if (!object.Equals(this.PERS, rhs.PERS)) return false;
+                if (!object.Equals(this.PersistentIds, rhs.PersistentIds)) return false;
                 if (!object.Equals(this.GameplayOptions, rhs.GameplayOptions)) return false;
                 if (!object.Equals(this.GameplayOptionsGroups, rhs.GameplayOptionsGroups)) return false;
                 if (!object.Equals(this.GravityWielderEffectDatas, rhs.GravityWielderEffectDatas)) return false;
@@ -2665,7 +2665,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ActorValueModulations);
                 hash.Add(this.Challenges);
                 hash.Add(this.FacialExpressions);
-                hash.Add(this.PERS);
+                hash.Add(this.PersistentIds);
                 hash.Add(this.GameplayOptions);
                 hash.Add(this.GameplayOptionsGroups);
                 hash.Add(this.GravityWielderEffectDatas);
@@ -3558,10 +3558,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.FacialExpressions.Overall)) return false;
                     if (this.FacialExpressions.Specific != null && !this.FacialExpressions.Specific.All(eval)) return false;
                 }
-                if (PERS != null)
+                if (PersistentIds != null)
                 {
-                    if (!eval(this.PERS.Overall)) return false;
-                    if (this.PERS.Specific != null && !this.PERS.Specific.All(eval)) return false;
+                    if (!eval(this.PersistentIds.Overall)) return false;
+                    if (this.PersistentIds.Specific != null && !this.PersistentIds.Specific.All(eval)) return false;
                 }
                 if (GameplayOptions != null)
                 {
@@ -4470,10 +4470,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.FacialExpressions.Overall)) return true;
                     if (this.FacialExpressions.Specific != null && this.FacialExpressions.Specific.Any(eval)) return true;
                 }
-                if (PERS != null)
+                if (PersistentIds != null)
                 {
-                    if (eval(this.PERS.Overall)) return true;
-                    if (this.PERS.Specific != null && this.PERS.Specific.Any(eval)) return true;
+                    if (eval(this.PersistentIds.Overall)) return true;
+                    if (this.PersistentIds.Specific != null && this.PersistentIds.Specific.Any(eval)) return true;
                 }
                 if (GameplayOptions != null)
                 {
@@ -4685,7 +4685,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ActorValueModulations = this.ActorValueModulations == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.ActorValueModulations.Overall), this.ActorValueModulations.Specific?.Translate(eval));
                 obj.Challenges = this.Challenges == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.Challenges.Overall), this.Challenges.Specific?.Translate(eval));
                 obj.FacialExpressions = this.FacialExpressions == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.FacialExpressions.Overall), this.FacialExpressions.Specific?.Translate(eval));
-                obj.PERS = this.PERS == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.PERS.Overall), this.PERS.Specific?.Translate(eval));
+                obj.PersistentIds = this.PersistentIds == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.PersistentIds.Overall), this.PersistentIds.Specific?.Translate(eval));
                 obj.GameplayOptions = this.GameplayOptions == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.GameplayOptions.Overall), this.GameplayOptions.Specific?.Translate(eval));
                 obj.GameplayOptionsGroups = this.GameplayOptionsGroups == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.GameplayOptionsGroups.Overall), this.GameplayOptionsGroups.Specific?.Translate(eval));
                 obj.GravityWielderEffectDatas = this.GravityWielderEffectDatas == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.GravityWielderEffectDatas.Overall), this.GravityWielderEffectDatas.Specific?.Translate(eval));
@@ -5412,9 +5412,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         FacialExpressions?.Print(sb);
                     }
-                    if (printMask?.PERS?.Overall ?? true)
+                    if (printMask?.PersistentIds?.Overall ?? true)
                     {
-                        PERS?.Print(sb);
+                        PersistentIds?.Print(sb);
                     }
                     if (printMask?.GameplayOptions?.Overall ?? true)
                     {
@@ -5632,7 +5632,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<ActorValueModulation.ErrorMask>?>? ActorValueModulations;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<Challenge.ErrorMask>?>? Challenges;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<FacialExpression.ErrorMask>?>? FacialExpressions;
-            public MaskItem<Exception?, StarfieldGroup.ErrorMask<PERS.ErrorMask>?>? PERS;
+            public MaskItem<Exception?, StarfieldGroup.ErrorMask<PersistentIdsForm.ErrorMask>?>? PersistentIds;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<GameplayOption.ErrorMask>?>? GameplayOptions;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<GameplayOptionsGroup.ErrorMask>?>? GameplayOptionsGroups;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<GravityWielderEffectData.ErrorMask>?>? GravityWielderEffectDatas;
@@ -5997,8 +5997,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Challenges;
                     case StarfieldMod_FieldIndex.FacialExpressions:
                         return FacialExpressions;
-                    case StarfieldMod_FieldIndex.PERS:
-                        return PERS;
+                    case StarfieldMod_FieldIndex.PersistentIds:
+                        return PersistentIds;
                     case StarfieldMod_FieldIndex.GameplayOptions:
                         return GameplayOptions;
                     case StarfieldMod_FieldIndex.GameplayOptionsGroups:
@@ -6545,8 +6545,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StarfieldMod_FieldIndex.FacialExpressions:
                         this.FacialExpressions = new MaskItem<Exception?, StarfieldGroup.ErrorMask<FacialExpression.ErrorMask>?>(ex, null);
                         break;
-                    case StarfieldMod_FieldIndex.PERS:
-                        this.PERS = new MaskItem<Exception?, StarfieldGroup.ErrorMask<PERS.ErrorMask>?>(ex, null);
+                    case StarfieldMod_FieldIndex.PersistentIds:
+                        this.PersistentIds = new MaskItem<Exception?, StarfieldGroup.ErrorMask<PersistentIdsForm.ErrorMask>?>(ex, null);
                         break;
                     case StarfieldMod_FieldIndex.GameplayOptions:
                         this.GameplayOptions = new MaskItem<Exception?, StarfieldGroup.ErrorMask<GameplayOption.ErrorMask>?>(ex, null);
@@ -7098,8 +7098,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StarfieldMod_FieldIndex.FacialExpressions:
                         this.FacialExpressions = (MaskItem<Exception?, StarfieldGroup.ErrorMask<FacialExpression.ErrorMask>?>?)obj;
                         break;
-                    case StarfieldMod_FieldIndex.PERS:
-                        this.PERS = (MaskItem<Exception?, StarfieldGroup.ErrorMask<PERS.ErrorMask>?>?)obj;
+                    case StarfieldMod_FieldIndex.PersistentIds:
+                        this.PersistentIds = (MaskItem<Exception?, StarfieldGroup.ErrorMask<PersistentIdsForm.ErrorMask>?>?)obj;
                         break;
                     case StarfieldMod_FieldIndex.GameplayOptions:
                         this.GameplayOptions = (MaskItem<Exception?, StarfieldGroup.ErrorMask<GameplayOption.ErrorMask>?>?)obj;
@@ -7297,7 +7297,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ActorValueModulations != null) return true;
                 if (Challenges != null) return true;
                 if (FacialExpressions != null) return true;
-                if (PERS != null) return true;
+                if (PersistentIds != null) return true;
                 if (GameplayOptions != null) return true;
                 if (GameplayOptionsGroups != null) return true;
                 if (GravityWielderEffectDatas != null) return true;
@@ -7503,7 +7503,7 @@ namespace Mutagen.Bethesda.Starfield
                 ActorValueModulations?.Print(sb);
                 Challenges?.Print(sb);
                 FacialExpressions?.Print(sb);
-                PERS?.Print(sb);
+                PersistentIds?.Print(sb);
                 GameplayOptions?.Print(sb);
                 GameplayOptionsGroups?.Print(sb);
                 GravityWielderEffectDatas?.Print(sb);
@@ -7692,7 +7692,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ActorValueModulations = this.ActorValueModulations.Combine(rhs.ActorValueModulations, (l, r) => l.Combine(r));
                 ret.Challenges = this.Challenges.Combine(rhs.Challenges, (l, r) => l.Combine(r));
                 ret.FacialExpressions = this.FacialExpressions.Combine(rhs.FacialExpressions, (l, r) => l.Combine(r));
-                ret.PERS = this.PERS.Combine(rhs.PERS, (l, r) => l.Combine(r));
+                ret.PersistentIds = this.PersistentIds.Combine(rhs.PersistentIds, (l, r) => l.Combine(r));
                 ret.GameplayOptions = this.GameplayOptions.Combine(rhs.GameplayOptions, (l, r) => l.Combine(r));
                 ret.GameplayOptionsGroups = this.GameplayOptionsGroups.Combine(rhs.GameplayOptionsGroups, (l, r) => l.Combine(r));
                 ret.GravityWielderEffectDatas = this.GravityWielderEffectDatas.Combine(rhs.GravityWielderEffectDatas, (l, r) => l.Combine(r));
@@ -7896,7 +7896,7 @@ namespace Mutagen.Bethesda.Starfield
             public StarfieldGroup.TranslationMask<ActorValueModulation.TranslationMask>? ActorValueModulations;
             public StarfieldGroup.TranslationMask<Challenge.TranslationMask>? Challenges;
             public StarfieldGroup.TranslationMask<FacialExpression.TranslationMask>? FacialExpressions;
-            public StarfieldGroup.TranslationMask<PERS.TranslationMask>? PERS;
+            public StarfieldGroup.TranslationMask<PersistentIdsForm.TranslationMask>? PersistentIds;
             public StarfieldGroup.TranslationMask<GameplayOption.TranslationMask>? GameplayOptions;
             public StarfieldGroup.TranslationMask<GameplayOptionsGroup.TranslationMask>? GameplayOptionsGroups;
             public StarfieldGroup.TranslationMask<GravityWielderEffectData.TranslationMask>? GravityWielderEffectDatas;
@@ -8101,7 +8101,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ActorValueModulations != null ? ActorValueModulations.OnOverall : DefaultOn, ActorValueModulations?.GetCrystal()));
                 ret.Add((Challenges != null ? Challenges.OnOverall : DefaultOn, Challenges?.GetCrystal()));
                 ret.Add((FacialExpressions != null ? FacialExpressions.OnOverall : DefaultOn, FacialExpressions?.GetCrystal()));
-                ret.Add((PERS != null ? PERS.OnOverall : DefaultOn, PERS?.GetCrystal()));
+                ret.Add((PersistentIds != null ? PersistentIds.OnOverall : DefaultOn, PersistentIds?.GetCrystal()));
                 ret.Add((GameplayOptions != null ? GameplayOptions.OnOverall : DefaultOn, GameplayOptions?.GetCrystal()));
                 ret.Add((GameplayOptionsGroups != null ? GameplayOptionsGroups.OnOverall : DefaultOn, GameplayOptionsGroups?.GetCrystal()));
                 ret.Add((GravityWielderEffectDatas != null ? GravityWielderEffectDatas.OnOverall : DefaultOn, GravityWielderEffectDatas?.GetCrystal()));
@@ -8340,7 +8340,7 @@ namespace Mutagen.Bethesda.Starfield
             _ActorValueModulations_Object = new StarfieldGroup<ActorValueModulation>(this);
             _Challenges_Object = new StarfieldGroup<Challenge>(this);
             _FacialExpressions_Object = new StarfieldGroup<FacialExpression>(this);
-            _PERS_Object = new StarfieldGroup<PERS>(this);
+            _PersistentIds_Object = new StarfieldGroup<PersistentIdsForm>(this);
             _GameplayOptions_Object = new StarfieldGroup<GameplayOption>(this);
             _GameplayOptionsGroups_Object = new StarfieldGroup<GameplayOptionsGroup>(this);
             _GravityWielderEffectDatas_Object = new StarfieldGroup<GravityWielderEffectData>(this);
@@ -9054,9 +9054,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.FacialExpressions.RecordCache.Set(rhsMod.FacialExpressions.RecordCache.Items);
             }
-            if (mask?.PERS ?? true)
+            if (mask?.PersistentIds ?? true)
             {
-                this.PERS.RecordCache.Set(rhsMod.PERS.RecordCache.Items);
+                this.PersistentIds.RecordCache.Set(rhsMod.PersistentIds.RecordCache.Items);
             }
             if (mask?.GameplayOptions ?? true)
             {
@@ -9530,7 +9530,7 @@ namespace Mutagen.Bethesda.Starfield
         new StarfieldGroup<ActorValueModulation> ActorValueModulations { get; }
         new StarfieldGroup<Challenge> Challenges { get; }
         new StarfieldGroup<FacialExpression> FacialExpressions { get; }
-        new StarfieldGroup<PERS> PERS { get; }
+        new StarfieldGroup<PersistentIdsForm> PersistentIds { get; }
         new StarfieldGroup<GameplayOption> GameplayOptions { get; }
         new StarfieldGroup<GameplayOptionsGroup> GameplayOptionsGroups { get; }
         new StarfieldGroup<GravityWielderEffectData> GravityWielderEffectDatas { get; }
@@ -9730,7 +9730,7 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldGroupGetter<IActorValueModulationGetter> ActorValueModulations { get; }
         IStarfieldGroupGetter<IChallengeGetter> Challenges { get; }
         IStarfieldGroupGetter<IFacialExpressionGetter> FacialExpressions { get; }
-        IStarfieldGroupGetter<IPERSGetter> PERS { get; }
+        IStarfieldGroupGetter<IPersistentIdsFormGetter> PersistentIds { get; }
         IStarfieldGroupGetter<IGameplayOptionGetter> GameplayOptions { get; }
         IStarfieldGroupGetter<IGameplayOptionsGroupGetter> GameplayOptionsGroups { get; }
         IStarfieldGroupGetter<IGravityWielderEffectDataGetter> GravityWielderEffectDatas { get; }
@@ -10470,7 +10470,7 @@ namespace Mutagen.Bethesda.Starfield
         ActorValueModulations = 173,
         Challenges = 174,
         FacialExpressions = 175,
-        PERS = 176,
+        PersistentIds = 176,
         GameplayOptions = 177,
         GameplayOptionsGroups = 178,
         GravityWielderEffectDatas = 179,
@@ -10728,7 +10728,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ActorValueModulations.Clear();
             item.Challenges.Clear();
             item.FacialExpressions.Clear();
-            item.PERS.Clear();
+            item.PersistentIds.Clear();
             item.GameplayOptions.Clear();
             item.GameplayOptionsGroups.Clear();
             item.GravityWielderEffectDatas.Clear();
@@ -10899,7 +10899,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.TimeOfDays.RemapLinks(mapping);
             obj.ActorValueModulations.RemapLinks(mapping);
             obj.Challenges.RemapLinks(mapping);
-            obj.PERS.RemapLinks(mapping);
+            obj.PersistentIds.RemapLinks(mapping);
             obj.GameplayOptions.RemapLinks(mapping);
             obj.GameplayOptionsGroups.RemapLinks(mapping);
             obj.GravityWielderEffectDatas.RemapLinks(mapping);
@@ -11148,7 +11148,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.ActorValueModulations.Remove(keys);
             obj.Challenges.Remove(keys);
             obj.FacialExpressions.Remove(keys);
-            obj.PERS.Remove(keys);
+            obj.PersistentIds.Remove(keys);
             obj.GameplayOptions.Remove(keys);
             obj.GameplayOptionsGroups.Remove(keys);
             obj.GravityWielderEffectDatas.Remove(keys);
@@ -12710,11 +12710,11 @@ namespace Mutagen.Bethesda.Starfield
                         type: type,
                         keys: keys);
                     break;
-                case "PERS":
-                case "IPERSGetter":
-                case "IPERS":
-                case "IPERSInternal":
-                    obj.PERS.Remove(
+                case "PersistentIdsForm":
+                case "IPersistentIdsFormGetter":
+                case "IPersistentIdsForm":
+                case "IPersistentIdsFormInternal":
+                    obj.PersistentIds.Remove(
                         type: type,
                         keys: keys);
                     break;
@@ -14169,7 +14169,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.ActorValueModulations = MaskItemExt.Factory(item.ActorValueModulations.GetEqualsMask(rhs.ActorValueModulations, include), include);
             ret.Challenges = MaskItemExt.Factory(item.Challenges.GetEqualsMask(rhs.Challenges, include), include);
             ret.FacialExpressions = MaskItemExt.Factory(item.FacialExpressions.GetEqualsMask(rhs.FacialExpressions, include), include);
-            ret.PERS = MaskItemExt.Factory(item.PERS.GetEqualsMask(rhs.PERS, include), include);
+            ret.PersistentIds = MaskItemExt.Factory(item.PersistentIds.GetEqualsMask(rhs.PersistentIds, include), include);
             ret.GameplayOptions = MaskItemExt.Factory(item.GameplayOptions.GetEqualsMask(rhs.GameplayOptions, include), include);
             ret.GameplayOptionsGroups = MaskItemExt.Factory(item.GameplayOptionsGroups.GetEqualsMask(rhs.GameplayOptionsGroups, include), include);
             ret.GravityWielderEffectDatas = MaskItemExt.Factory(item.GravityWielderEffectDatas.GetEqualsMask(rhs.GravityWielderEffectDatas, include), include);
@@ -14922,9 +14922,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FacialExpressions?.Print(sb, "FacialExpressions");
             }
-            if (printMask?.PERS?.Overall ?? true)
+            if (printMask?.PersistentIds?.Overall ?? true)
             {
-                item.PERS?.Print(sb, "PERS");
+                item.PersistentIds?.Print(sb, "PersistentIds");
             }
             if (printMask?.GameplayOptions?.Overall ?? true)
             {
@@ -16359,13 +16359,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isFacialExpressionsEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.PERS) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.PersistentIds) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.PERS, rhs.PERS, out var lhsPERS, out var rhsPERS, out var isPERSEqual))
+                if (EqualsMaskHelper.RefEquality(lhs.PersistentIds, rhs.PersistentIds, out var lhsPersistentIds, out var rhsPersistentIds, out var isPersistentIdsEqual))
                 {
-                    if (!object.Equals(lhsPERS, rhsPERS)) return false;
+                    if (!object.Equals(lhsPersistentIds, rhsPersistentIds)) return false;
                 }
-                else if (!isPERSEqual) return false;
+                else if (!isPersistentIdsEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.GameplayOptions) ?? true))
             {
@@ -16581,7 +16581,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ActorValueModulations);
             hash.Add(item.Challenges);
             hash.Add(item.FacialExpressions);
-            hash.Add(item.PERS);
+            hash.Add(item.PersistentIds);
             hash.Add(item.GameplayOptions);
             hash.Add(item.GameplayOptionsGroups);
             hash.Add(item.GravityWielderEffectDatas);
@@ -17530,11 +17530,11 @@ namespace Mutagen.Bethesda.Starfield
                 case "IFacialExpression":
                 case "IFacialExpressionInternal":
                     return obj.FacialExpressions;
-                case "PERS":
-                case "IPERSGetter":
-                case "IPERS":
-                case "IPERSInternal":
-                    return obj.PERS;
+                case "PersistentIdsForm":
+                case "IPersistentIdsFormGetter":
+                case "IPersistentIdsForm":
+                case "IPersistentIdsFormInternal":
+                    return obj.PersistentIds;
                 case "GameplayOption":
                 case "IGameplayOptionGetter":
                 case "IGameplayOption":
@@ -17925,8 +17925,8 @@ namespace Mutagen.Bethesda.Starfield
             toDo.Add(() => WriteGroupParallel(item.Challenges, 173, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.FacialExpressions ?? true)
             toDo.Add(() => WriteGroupParallel(item.FacialExpressions, 174, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.PERS ?? true)
-            toDo.Add(() => WriteGroupParallel(item.PERS, 175, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.PersistentIds ?? true)
+            toDo.Add(() => WriteGroupParallel(item.PersistentIds, 175, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.GameplayOptions ?? true)
             toDo.Add(() => WriteGroupParallel(item.GameplayOptions, 176, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.GameplayOptionsGroups ?? true)
@@ -18156,7 +18156,7 @@ namespace Mutagen.Bethesda.Starfield
             count += item.ActorValueModulations.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Challenges.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.FacialExpressions.RecordCache.Count > 0 ? 1 : default(uint);
-            count += item.PERS.RecordCache.Count > 0 ? 1 : default(uint);
+            count += item.PersistentIds.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.GameplayOptions.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.GameplayOptionsGroups.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.GravityWielderEffectDatas.RecordCache.Count > 0 ? 1 : default(uint);
@@ -18897,7 +18897,7 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
-            foreach (var item in obj.PERS.EnumerateFormLinks(iterateNestedRecords))
+            foreach (var item in obj.PersistentIds.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
@@ -19635,7 +19635,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var item in obj.PERS.EnumerateMajorRecords())
+            foreach (var item in obj.PersistentIds.EnumerateMajorRecords())
             {
                 yield return item;
             }
@@ -20873,11 +20873,11 @@ namespace Mutagen.Bethesda.Starfield
                         yield return item;
                     }
                     yield break;
-                case "PERS":
-                case "IPERSGetter":
-                case "IPERS":
-                case "IPERSInternal":
-                    foreach (var item in obj.PERS.EnumerateMajorRecords(type, throwIfUnknown: throwIfUnknown))
+                case "PersistentIdsForm":
+                case "IPersistentIdsFormGetter":
+                case "IPersistentIdsForm":
+                case "IPersistentIdsFormInternal":
+                    foreach (var item in obj.PersistentIds.EnumerateMajorRecords(type, throwIfUnknown: throwIfUnknown))
                     {
                         yield return item;
                     }
@@ -22550,12 +22550,12 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, PERS, IPERSGetter>(
-                srcGroup: obj.PERS,
-                type: typeof(IPERSGetter),
+            foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, PersistentIdsForm, IPersistentIdsFormGetter>(
+                srcGroup: obj.PersistentIds,
+                type: typeof(IPersistentIdsFormGetter),
                 modKey: obj.ModKey,
-                group: (m) => m.PERS,
-                groupGetter: (m) => m.PERS))
+                group: (m) => m.PersistentIds,
+                groupGetter: (m) => m.PersistentIds))
             {
                 yield return item;
             }
@@ -24986,16 +24986,16 @@ namespace Mutagen.Bethesda.Starfield
                         yield return item;
                     }
                     yield break;
-                case "PERS":
-                case "IPERSGetter":
-                case "IPERS":
-                case "IPERSInternal":
-                    foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, PERS, IPERSGetter>(
-                        srcGroup: obj.PERS,
+                case "PersistentIdsForm":
+                case "IPersistentIdsFormGetter":
+                case "IPersistentIdsForm":
+                case "IPersistentIdsFormInternal":
+                    foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, PersistentIdsForm, IPersistentIdsFormGetter>(
+                        srcGroup: obj.PersistentIds,
                         type: type,
                         modKey: obj.ModKey,
-                        group: (m) => m.PERS,
-                        groupGetter: (m) => m.PERS))
+                        group: (m) => m.PersistentIds,
+                        groupGetter: (m) => m.PersistentIds))
                     {
                         yield return item;
                     }
@@ -30056,15 +30056,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.PERS) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.PersistentIds) ?? true))
             {
-                errorMask?.PushIndex((int)StarfieldMod_FieldIndex.PERS);
+                errorMask?.PushIndex((int)StarfieldMod_FieldIndex.PersistentIds);
                 try
                 {
-                    item.PERS.DeepCopyIn(
-                        rhs: rhs.PERS,
+                    item.PersistentIds.DeepCopyIn(
+                        rhs: rhs.PersistentIds,
                         errorMask: errorMask,
-                        copyMask: copyMask?.GetSubCrystal((int)StarfieldMod_FieldIndex.PERS));
+                        copyMask: copyMask?.GetSubCrystal((int)StarfieldMod_FieldIndex.PersistentIds));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -30434,7 +30434,7 @@ namespace Mutagen.Bethesda.Starfield
         public bool ActorValueModulations;
         public bool Challenges;
         public bool FacialExpressions;
-        public bool PERS;
+        public bool PersistentIds;
         public bool GameplayOptions;
         public bool GameplayOptionsGroups;
         public bool GravityWielderEffectDatas;
@@ -30619,7 +30619,7 @@ namespace Mutagen.Bethesda.Starfield
             ActorValueModulations = defaultValue;
             Challenges = defaultValue;
             FacialExpressions = defaultValue;
-            PERS = defaultValue;
+            PersistentIds = defaultValue;
             GameplayOptions = defaultValue;
             GameplayOptionsGroups = defaultValue;
             GravityWielderEffectDatas = defaultValue;
@@ -32608,13 +32608,13 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams);
                 }
             }
-            if (importMask?.PERS ?? true)
+            if (importMask?.PersistentIds ?? true)
             {
-                var PERSItem = item.PERS;
-                if (PERSItem.RecordCache.Count > 0)
+                var PersistentIdsItem = item.PersistentIds;
+                if (PersistentIdsItem.RecordCache.Count > 0)
                 {
-                    ((StarfieldGroupBinaryWriteTranslation)((IBinaryItem)PERSItem).BinaryWriteTranslator).Write<IPERSGetter>(
-                        item: PERSItem,
+                    ((StarfieldGroupBinaryWriteTranslation)((IBinaryItem)PersistentIdsItem).BinaryWriteTranslator).Write<IPersistentIdsFormGetter>(
+                        item: PersistentIdsItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -35186,9 +35186,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PERS:
                 {
-                    if (importMask?.PERS ?? true)
+                    if (importMask?.PersistentIds ?? true)
                     {
-                        item.PERS.CopyInFromBinary(
+                        item.PersistentIds.CopyInFromBinary(
                             frame: frame,
                             translationParams: null);
                     }
@@ -35196,7 +35196,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         frame.Position += contentLength;
                     }
-                    return (int)StarfieldMod_FieldIndex.PERS;
+                    return (int)StarfieldMod_FieldIndex.PersistentIds;
                 }
                 case RecordTypeInts.GPOF:
                 {
@@ -36296,10 +36296,10 @@ namespace Mutagen.Bethesda.Starfield
         private IStarfieldGroupGetter<IFacialExpressionGetter>? _FacialExpressions => _FacialExpressionsLocations != null ? StarfieldGroupBinaryOverlay<IFacialExpressionGetter>.StarfieldGroupFactory(_stream, _FacialExpressionsLocations, _package) : default;
         public IStarfieldGroupGetter<IFacialExpressionGetter> FacialExpressions => _FacialExpressions ?? new StarfieldGroup<FacialExpression>(this);
         #endregion
-        #region PERS
-        private List<RangeInt64>? _PERSLocations;
-        private IStarfieldGroupGetter<IPERSGetter>? _PERS => _PERSLocations != null ? StarfieldGroupBinaryOverlay<IPERSGetter>.StarfieldGroupFactory(_stream, _PERSLocations, _package) : default;
-        public IStarfieldGroupGetter<IPERSGetter> PERS => _PERS ?? new StarfieldGroup<PERS>(this);
+        #region PersistentIds
+        private List<RangeInt64>? _PersistentIdsLocations;
+        private IStarfieldGroupGetter<IPersistentIdsFormGetter>? _PersistentIds => _PersistentIdsLocations != null ? StarfieldGroupBinaryOverlay<IPersistentIdsFormGetter>.StarfieldGroupFactory(_stream, _PersistentIdsLocations, _package) : default;
+        public IStarfieldGroupGetter<IPersistentIdsFormGetter> PersistentIds => _PersistentIds ?? new StarfieldGroup<PersistentIdsForm>(this);
         #endregion
         #region GameplayOptions
         private List<RangeInt64>? _GameplayOptionsLocations;
@@ -37456,9 +37456,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PERS:
                 {
-                    _PERSLocations ??= new();
-                    _PERSLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
-                    return (int)StarfieldMod_FieldIndex.PERS;
+                    _PersistentIdsLocations ??= new();
+                    _PersistentIdsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
+                    return (int)StarfieldMod_FieldIndex.PersistentIds;
                 }
                 case RecordTypeInts.GPOF:
                 {

@@ -69,8 +69,8 @@ namespace Mutagen.Bethesda.Starfield
         public static readonly Int16 AliasDefault = -1;
         public Int16 Alias { get; set; } = AliasDefault;
         #endregion
-        #region Unused
-        public UInt16 Unused { get; set; } = default(UInt16);
+        #region HandleKind
+        public ScriptObjectProperty.HandleKindEnum HandleKind { get; set; } = default(ScriptObjectProperty.HandleKindEnum);
         #endregion
 
         #region To String
@@ -115,7 +115,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Object = initialValue;
                 this.Alias = initialValue;
-                this.Unused = initialValue;
+                this.HandleKind = initialValue;
             }
 
             public Mask(
@@ -123,14 +123,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Flags,
                 TItem Object,
                 TItem Alias,
-                TItem Unused)
+                TItem HandleKind)
             : base(
                 Name: Name,
                 Flags: Flags)
             {
                 this.Object = Object;
                 this.Alias = Alias;
-                this.Unused = Unused;
+                this.HandleKind = HandleKind;
             }
 
             #pragma warning disable CS8618
@@ -144,7 +144,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Object;
             public TItem Alias;
-            public TItem Unused;
+            public TItem HandleKind;
             #endregion
 
             #region Equals
@@ -160,7 +160,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Object, rhs.Object)) return false;
                 if (!object.Equals(this.Alias, rhs.Alias)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.HandleKind, rhs.HandleKind)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -168,7 +168,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Object);
                 hash.Add(this.Alias);
-                hash.Add(this.Unused);
+                hash.Add(this.HandleKind);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -181,7 +181,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.All(eval)) return false;
                 if (!eval(this.Object)) return false;
                 if (!eval(this.Alias)) return false;
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.HandleKind)) return false;
                 return true;
             }
             #endregion
@@ -192,7 +192,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (base.Any(eval)) return true;
                 if (eval(this.Object)) return true;
                 if (eval(this.Alias)) return true;
-                if (eval(this.Unused)) return true;
+                if (eval(this.HandleKind)) return true;
                 return false;
             }
             #endregion
@@ -210,7 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.Translate_InternalFill(obj, eval);
                 obj.Object = eval(this.Object);
                 obj.Alias = eval(this.Alias);
-                obj.Unused = eval(this.Unused);
+                obj.HandleKind = eval(this.HandleKind);
             }
             #endregion
 
@@ -237,9 +237,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Alias, "Alias");
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.HandleKind ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(HandleKind, "HandleKind");
                     }
                 }
             }
@@ -254,7 +254,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public Exception? Object;
             public Exception? Alias;
-            public Exception? Unused;
+            public Exception? HandleKind;
             #endregion
 
             #region IErrorMask
@@ -267,8 +267,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Object;
                     case ScriptObjectProperty_FieldIndex.Alias:
                         return Alias;
-                    case ScriptObjectProperty_FieldIndex.Unused:
-                        return Unused;
+                    case ScriptObjectProperty_FieldIndex.HandleKind:
+                        return HandleKind;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -285,8 +285,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ScriptObjectProperty_FieldIndex.Alias:
                         this.Alias = ex;
                         break;
-                    case ScriptObjectProperty_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case ScriptObjectProperty_FieldIndex.HandleKind:
+                        this.HandleKind = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -305,8 +305,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ScriptObjectProperty_FieldIndex.Alias:
                         this.Alias = (Exception?)obj;
                         break;
-                    case ScriptObjectProperty_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case ScriptObjectProperty_FieldIndex.HandleKind:
+                        this.HandleKind = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -319,7 +319,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Object != null) return true;
                 if (Alias != null) return true;
-                if (Unused != null) return true;
+                if (HandleKind != null) return true;
                 return false;
             }
             #endregion
@@ -353,7 +353,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Alias, "Alias");
                 }
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(HandleKind, "HandleKind");
                 }
             }
             #endregion
@@ -365,7 +365,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Object = this.Object.Combine(rhs.Object);
                 ret.Alias = this.Alias.Combine(rhs.Alias);
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.HandleKind = this.HandleKind.Combine(rhs.HandleKind);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -390,7 +390,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public bool Object;
             public bool Alias;
-            public bool Unused;
+            public bool HandleKind;
             #endregion
 
             #region Ctors
@@ -401,7 +401,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Object = defaultOn;
                 this.Alias = defaultOn;
-                this.Unused = defaultOn;
+                this.HandleKind = defaultOn;
             }
 
             #endregion
@@ -411,7 +411,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((Object, null));
                 ret.Add((Alias, null));
-                ret.Add((Unused, null));
+                ret.Add((HandleKind, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -492,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new IFormLink<IStarfieldMajorRecordGetter> Object { get; set; }
         new Int16 Alias { get; set; }
-        new UInt16 Unused { get; set; }
+        new ScriptObjectProperty.HandleKindEnum HandleKind { get; set; }
     }
 
     public partial interface IScriptObjectPropertyGetter :
@@ -505,7 +505,7 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => ScriptObjectProperty_Registration.Instance;
         IFormLinkGetter<IStarfieldMajorRecordGetter> Object { get; }
         Int16 Alias { get; }
-        UInt16 Unused { get; }
+        ScriptObjectProperty.HandleKindEnum HandleKind { get; }
 
     }
 
@@ -654,7 +654,7 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 1,
         Object = 2,
         Alias = 3,
-        Unused = 4,
+        HandleKind = 4,
     }
     #endregion
 
@@ -735,7 +735,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Object.Clear();
             item.Alias = ScriptObjectProperty.AliasDefault;
-            item.Unused = default(UInt16);
+            item.HandleKind = default(ScriptObjectProperty.HandleKindEnum);
             base.Clear(item);
         }
         
@@ -806,7 +806,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Object = item.Object.Equals(rhs.Object);
             ret.Alias = item.Alias == rhs.Alias;
-            ret.Unused = item.Unused == rhs.Unused;
+            ret.HandleKind = item.HandleKind == rhs.HandleKind;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -864,9 +864,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Alias, "Alias");
             }
-            if (printMask?.Unused ?? true)
+            if (printMask?.HandleKind ?? true)
             {
-                sb.AppendItem(item.Unused, "Unused");
+                sb.AppendItem(item.HandleKind, "HandleKind");
             }
         }
         
@@ -899,9 +899,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Alias != rhs.Alias) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ScriptObjectProperty_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ScriptObjectProperty_FieldIndex.HandleKind) ?? true))
             {
-                if (lhs.Unused != rhs.Unused) return false;
+                if (lhs.HandleKind != rhs.HandleKind) return false;
             }
             return true;
         }
@@ -922,7 +922,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Object);
             hash.Add(item.Alias);
-            hash.Add(item.Unused);
+            hash.Add(item.HandleKind);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -980,9 +980,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Alias = rhs.Alias;
             }
-            if ((copyMask?.GetShouldTranslate((int)ScriptObjectProperty_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ScriptObjectProperty_FieldIndex.HandleKind) ?? true))
             {
-                item.Unused = rhs.Unused;
+                item.HandleKind = rhs.HandleKind;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1111,7 +1111,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Object);
             writer.Write(item.Alias);
-            writer.Write(item.Unused);
+            EnumBinaryTranslation<ScriptObjectProperty.HandleKindEnum, MutagenFrame, MutagenWriter>.Instance.Write(
+                writer,
+                item.HandleKind,
+                length: 2);
         }
 
         public void Write(
@@ -1165,8 +1168,10 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Alias");
             item.Alias = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
-            item.Unused = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HandleKind");
+            item.HandleKind = EnumBinaryTranslation<ScriptObjectProperty.HandleKindEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 2);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1217,7 +1222,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public IFormLinkGetter<IStarfieldMajorRecordGetter> Object => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public Int16 Alias => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x4, 0x2));
-        public UInt16 Unused => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
+        public ScriptObjectProperty.HandleKindEnum HandleKind => (ScriptObjectProperty.HandleKindEnum)BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(0x6, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

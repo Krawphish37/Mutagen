@@ -134,17 +134,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region UnknownItems
+        #region PlacementPositions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<PlanetBiomeUnknownItem> _UnknownItems = new ExtendedList<PlanetBiomeUnknownItem>();
-        public ExtendedList<PlanetBiomeUnknownItem> UnknownItems
+        private ExtendedList<PlanetBiomePlacementPosition> _PlacementPositions = new ExtendedList<PlanetBiomePlacementPosition>();
+        public ExtendedList<PlanetBiomePlacementPosition> PlacementPositions
         {
-            get => this._UnknownItems;
-            init => this._UnknownItems = value;
+            get => this._PlacementPositions;
+            init => this._PlacementPositions = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IPlanetBiomeUnknownItemGetter> IPlanetBiomeGetter.UnknownItems => _UnknownItems;
+        IReadOnlyList<IPlanetBiomePlacementPositionGetter> IPlanetBiomeGetter.PlacementPositions => _PlacementPositions;
         #endregion
 
         #endregion
@@ -194,7 +194,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Fauna = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Flora = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetFlora.Mask<TItem>?>>?>(initialValue, []);
-                this.UnknownItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetBiomeUnknownItem.Mask<TItem>?>>?>(initialValue, []);
+                this.PlacementPositions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetBiomePlacementPosition.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
@@ -205,7 +205,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Fauna,
                 TItem Keywords,
                 TItem Flora,
-                TItem UnknownItems)
+                TItem PlacementPositions)
             {
                 this.Biome = Biome;
                 this.Chance = Chance;
@@ -214,7 +214,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Fauna = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Fauna, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.Flora = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetFlora.Mask<TItem>?>>?>(Flora, []);
-                this.UnknownItems = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetBiomeUnknownItem.Mask<TItem>?>>?>(UnknownItems, []);
+                this.PlacementPositions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetBiomePlacementPosition.Mask<TItem>?>>?>(PlacementPositions, []);
             }
 
             #pragma warning disable CS8618
@@ -233,7 +233,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Fauna;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetFlora.Mask<TItem>?>>?>? Flora;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetBiomeUnknownItem.Mask<TItem>?>>?>? UnknownItems;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PlanetBiomePlacementPosition.Mask<TItem>?>>?>? PlacementPositions;
             #endregion
 
             #region Equals
@@ -253,7 +253,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Fauna, rhs.Fauna)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.Flora, rhs.Flora)) return false;
-                if (!object.Equals(this.UnknownItems, rhs.UnknownItems)) return false;
+                if (!object.Equals(this.PlacementPositions, rhs.PlacementPositions)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -266,7 +266,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Fauna);
                 hash.Add(this.Keywords);
                 hash.Add(this.Flora);
-                hash.Add(this.UnknownItems);
+                hash.Add(this.PlacementPositions);
                 return hash.ToHashCode();
             }
 
@@ -313,12 +313,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.UnknownItems != null)
+                if (this.PlacementPositions != null)
                 {
-                    if (!eval(this.UnknownItems.Overall)) return false;
-                    if (this.UnknownItems.Specific != null)
+                    if (!eval(this.PlacementPositions.Overall)) return false;
+                    if (this.PlacementPositions.Specific != null)
                     {
-                        foreach (var item in this.UnknownItems.Specific)
+                        foreach (var item in this.PlacementPositions.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -370,12 +370,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.UnknownItems != null)
+                if (this.PlacementPositions != null)
                 {
-                    if (eval(this.UnknownItems.Overall)) return true;
-                    if (this.UnknownItems.Specific != null)
+                    if (eval(this.PlacementPositions.Overall)) return true;
+                    if (this.PlacementPositions.Specific != null)
                     {
-                        foreach (var item in this.UnknownItems.Specific)
+                        foreach (var item in this.PlacementPositions.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -443,16 +443,16 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (UnknownItems != null)
+                if (PlacementPositions != null)
                 {
-                    obj.UnknownItems = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PlanetBiomeUnknownItem.Mask<R>?>>?>(eval(this.UnknownItems.Overall), []);
-                    if (UnknownItems.Specific != null)
+                    obj.PlacementPositions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PlanetBiomePlacementPosition.Mask<R>?>>?>(eval(this.PlacementPositions.Overall), []);
+                    if (PlacementPositions.Specific != null)
                     {
-                        var l = new List<MaskItemIndexed<R, PlanetBiomeUnknownItem.Mask<R>?>>();
-                        obj.UnknownItems.Specific = l;
-                        foreach (var item in UnknownItems.Specific)
+                        var l = new List<MaskItemIndexed<R, PlanetBiomePlacementPosition.Mask<R>?>>();
+                        obj.PlacementPositions.Specific = l;
+                        foreach (var item in PlacementPositions.Specific)
                         {
-                            MaskItemIndexed<R, PlanetBiomeUnknownItem.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PlanetBiomeUnknownItem.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            MaskItemIndexed<R, PlanetBiomePlacementPosition.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, PlanetBiomePlacementPosition.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -553,16 +553,16 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.UnknownItems?.Overall ?? true)
-                        && UnknownItems is {} UnknownItemsItem)
+                    if ((printMask?.PlacementPositions?.Overall ?? true)
+                        && PlacementPositions is {} PlacementPositionsItem)
                     {
-                        sb.AppendLine("UnknownItems =>");
+                        sb.AppendLine("PlacementPositions =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(UnknownItemsItem.Overall);
-                            if (UnknownItemsItem.Specific != null)
+                            sb.AppendItem(PlacementPositionsItem.Overall);
+                            if (PlacementPositionsItem.Specific != null)
                             {
-                                foreach (var subItem in UnknownItemsItem.Specific)
+                                foreach (var subItem in PlacementPositionsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -603,7 +603,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Fauna;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetFlora.ErrorMask?>>?>? Flora;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetBiomeUnknownItem.ErrorMask?>>?>? UnknownItems;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetBiomePlacementPosition.ErrorMask?>>?>? PlacementPositions;
             #endregion
 
             #region IErrorMask
@@ -626,8 +626,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Keywords;
                     case PlanetBiome_FieldIndex.Flora:
                         return Flora;
-                    case PlanetBiome_FieldIndex.UnknownItems:
-                        return UnknownItems;
+                    case PlanetBiome_FieldIndex.PlacementPositions:
+                        return PlacementPositions;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -659,8 +659,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetBiome_FieldIndex.Flora:
                         this.Flora = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetFlora.ErrorMask?>>?>(ex, null);
                         break;
-                    case PlanetBiome_FieldIndex.UnknownItems:
-                        this.UnknownItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetBiomeUnknownItem.ErrorMask?>>?>(ex, null);
+                    case PlanetBiome_FieldIndex.PlacementPositions:
+                        this.PlacementPositions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetBiomePlacementPosition.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -693,8 +693,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetBiome_FieldIndex.Flora:
                         this.Flora = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetFlora.ErrorMask?>>?>)obj;
                         break;
-                    case PlanetBiome_FieldIndex.UnknownItems:
-                        this.UnknownItems = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetBiomeUnknownItem.ErrorMask?>>?>)obj;
+                    case PlanetBiome_FieldIndex.PlacementPositions:
+                        this.PlacementPositions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetBiomePlacementPosition.ErrorMask?>>?>)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -711,7 +711,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Fauna != null) return true;
                 if (Keywords != null) return true;
                 if (Flora != null) return true;
-                if (UnknownItems != null) return true;
+                if (PlacementPositions != null) return true;
                 return false;
             }
             #endregion
@@ -807,15 +807,15 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (UnknownItems is {} UnknownItemsItem)
+                if (PlacementPositions is {} PlacementPositionsItem)
                 {
-                    sb.AppendLine("UnknownItems =>");
+                    sb.AppendLine("PlacementPositions =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(UnknownItemsItem.Overall);
-                        if (UnknownItemsItem.Specific != null)
+                        sb.AppendItem(PlacementPositionsItem.Overall);
+                        if (PlacementPositionsItem.Specific != null)
                         {
-                            foreach (var subItem in UnknownItemsItem.Specific)
+                            foreach (var subItem in PlacementPositionsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -840,7 +840,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Fauna = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Fauna?.Overall, rhs.Fauna?.Overall), Noggog.ExceptionExt.Combine(this.Fauna?.Specific, rhs.Fauna?.Specific));
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.Flora = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetFlora.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Flora?.Overall, rhs.Flora?.Overall), Noggog.ExceptionExt.Combine(this.Flora?.Specific, rhs.Flora?.Specific));
-                ret.UnknownItems = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetBiomeUnknownItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.UnknownItems?.Overall, rhs.UnknownItems?.Overall), Noggog.ExceptionExt.Combine(this.UnknownItems?.Specific, rhs.UnknownItems?.Specific));
+                ret.PlacementPositions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PlanetBiomePlacementPosition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.PlacementPositions?.Overall, rhs.PlacementPositions?.Overall), Noggog.ExceptionExt.Combine(this.PlacementPositions?.Specific, rhs.PlacementPositions?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -871,7 +871,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Fauna;
             public bool Keywords;
             public PlanetFlora.TranslationMask? Flora;
-            public PlanetBiomeUnknownItem.TranslationMask? UnknownItems;
+            public PlanetBiomePlacementPosition.TranslationMask? PlacementPositions;
             #endregion
 
             #region Ctors
@@ -909,7 +909,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Fauna, null));
                 ret.Add((Keywords, null));
                 ret.Add((Flora == null ? DefaultOn : !Flora.GetCrystal().CopyNothing, Flora?.GetCrystal()));
-                ret.Add((UnknownItems == null ? DefaultOn : !UnknownItems.GetCrystal().CopyNothing, UnknownItems?.GetCrystal()));
+                ret.Add((PlacementPositions == null ? DefaultOn : !PlacementPositions.GetCrystal().CopyNothing, PlacementPositions?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -999,7 +999,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>> Keywords { get; }
         new ExtendedList<PlanetFlora> Flora { get; }
-        new ExtendedList<PlanetBiomeUnknownItem> UnknownItems { get; }
+        new ExtendedList<PlanetBiomePlacementPosition> PlacementPositions { get; }
     }
 
     public partial interface IPlanetBiomeGetter :
@@ -1028,7 +1028,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>> Keywords { get; }
         #endregion
         IReadOnlyList<IPlanetFloraGetter> Flora { get; }
-        IReadOnlyList<IPlanetBiomeUnknownItemGetter> UnknownItems { get; }
+        IReadOnlyList<IPlanetBiomePlacementPositionGetter> PlacementPositions { get; }
 
     }
 
@@ -1205,7 +1205,7 @@ namespace Mutagen.Bethesda.Starfield
         Fauna = 4,
         Keywords = 5,
         Flora = 6,
-        UnknownItems = 7,
+        PlacementPositions = 7,
     }
     #endregion
 
@@ -1298,7 +1298,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Fauna.Clear();
             item.Keywords.Clear();
             item.Flora.Clear();
-            item.UnknownItems.Clear();
+            item.PlacementPositions.Clear();
         }
         
         #region Mutagen
@@ -1373,8 +1373,8 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Flora,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.UnknownItems = item.UnknownItems.CollectionEqualsHelper(
-                rhs.UnknownItems,
+            ret.PlacementPositions = item.PlacementPositions.CollectionEqualsHelper(
+                rhs.PlacementPositions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
         }
@@ -1479,12 +1479,12 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.UnknownItems?.Overall ?? true)
+            if (printMask?.PlacementPositions?.Overall ?? true)
             {
-                sb.AppendLine("UnknownItems =>");
+                sb.AppendLine("PlacementPositions =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.UnknownItems)
+                    foreach (var subItem in item.PlacementPositions)
                     {
                         using (sb.Brace())
                         {
@@ -1530,9 +1530,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Flora.SequenceEqual(rhs.Flora, (l, r) => ((PlanetFloraCommon)((IPlanetFloraGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlanetBiome_FieldIndex.Flora)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.UnknownItems) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.PlacementPositions) ?? true))
             {
-                if (!lhs.UnknownItems.SequenceEqual(rhs.UnknownItems, (l, r) => ((PlanetBiomeUnknownItemCommon)((IPlanetBiomeUnknownItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlanetBiome_FieldIndex.UnknownItems)))) return false;
+                if (!lhs.PlacementPositions.SequenceEqual(rhs.PlacementPositions, (l, r) => ((PlanetBiomePlacementPositionCommon)((IPlanetBiomePlacementPositionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PlanetBiome_FieldIndex.PlacementPositions)))) return false;
             }
             return true;
         }
@@ -1556,7 +1556,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            foreach (var subItem in item.UnknownItems)
+            foreach (var subItem in item.PlacementPositions)
             {
                 hash.Add(subItem);
             }
@@ -1684,13 +1684,13 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.UnknownItems) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.PlacementPositions) ?? true))
             {
-                errorMask?.PushIndex((int)PlanetBiome_FieldIndex.UnknownItems);
+                errorMask?.PushIndex((int)PlanetBiome_FieldIndex.PlacementPositions);
                 try
                 {
-                    item.UnknownItems.SetTo(
-                        rhs.UnknownItems
+                    item.PlacementPositions.SetTo(
+                        rhs.PlacementPositions
                         .Select(r =>
                         {
                             return r.DeepCopy(
@@ -1860,14 +1860,14 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPlanetBiomeUnknownItemGetter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPlanetBiomePlacementPositionGetter>.Instance.Write(
                 writer: writer,
-                items: item.UnknownItems,
+                items: item.PlacementPositions,
                 countLengthLength: 4,
-                transl: (MutagenWriter subWriter, IPlanetBiomeUnknownItemGetter subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IPlanetBiomePlacementPositionGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((PlanetBiomeUnknownItemBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                    ((PlanetBiomePlacementPositionBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -1947,12 +1947,12 @@ namespace Mutagen.Bethesda.Starfield
                     reader: frame,
                     transl: PlanetFlora.TryCreateFromBinary));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UnknownItems");
-            item.UnknownItems.SetTo(
-                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlanetBiomeUnknownItem>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PlacementPositions");
+            item.PlacementPositions.SetTo(
+                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<PlanetBiomePlacementPosition>.Instance.Parse(
                     amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
-                    transl: PlanetBiomeUnknownItem.TryCreateFromBinary));
+                    transl: PlanetBiomePlacementPosition.TryCreateFromBinary));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -2037,9 +2037,9 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IPlanetFloraGetter> Flora => BinaryOverlayList.FactoryByCountLength<IPlanetFloraGetter>(_structData.Slice(KeywordsEndingPos), _package, 9, countLength: 4, expectedLengthLength: 4, (s, p) => PlanetFloraBinaryOverlay.PlanetFloraFactory(s, p));
         protected int FloraEndingPos;
         #endregion
-        #region UnknownItems
-        public IReadOnlyList<IPlanetBiomeUnknownItemGetter> UnknownItems => BinaryOverlayList.FactoryByCountLength<IPlanetBiomeUnknownItemGetter>(_structData.Slice(FloraEndingPos), _package, 16, countLength: 4, (s, p) => PlanetBiomeUnknownItemBinaryOverlay.PlanetBiomeUnknownItemFactory(s, p));
-        protected int UnknownItemsEndingPos;
+        #region PlacementPositions
+        public IReadOnlyList<IPlanetBiomePlacementPositionGetter> PlacementPositions => BinaryOverlayList.FactoryByCountLength<IPlanetBiomePlacementPositionGetter>(_structData.Slice(FloraEndingPos), _package, 16, countLength: 4, (s, p) => PlanetBiomePlacementPositionBinaryOverlay.PlanetBiomePlacementPositionFactory(s, p));
+        protected int PlacementPositionsEndingPos;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2064,7 +2064,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.FaunaEndingPos = 0x10 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x10)) * 4 + 4;
             ret.KeywordsEndingPos = ret.FaunaEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.FaunaEndingPos)) * 4 + 4;
             ret.FloraEndingPos = ret.KeywordsEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.KeywordsEndingPos)) * 9 + 4 + 4;
-            ret.UnknownItemsEndingPos = ret.FloraEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.FloraEndingPos)) * 16 + 4;
+            ret.PlacementPositionsEndingPos = ret.FloraEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.FloraEndingPos)) * 16 + 4;
         }
 
         public static IPlanetBiomeGetter PlanetBiomeFactory(

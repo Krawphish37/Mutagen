@@ -259,15 +259,15 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         DialogResponses.SubtitlePriorityLevel? ISceneGetter.OverrideSubtitlePriority => this.OverrideSubtitlePriority;
         #endregion
-        #region SCPP
-        private readonly IFormLinkNullable<ISceneGetter> _SCPP = new FormLinkNullable<ISceneGetter>();
-        public IFormLinkNullable<ISceneGetter> SCPP
+        #region PreviousGreetingScene
+        private readonly IFormLinkNullable<ISceneGetter> _PreviousGreetingScene = new FormLinkNullable<ISceneGetter>();
+        public IFormLinkNullable<ISceneGetter> PreviousGreetingScene
         {
-            get => _SCPP;
-            set => _SCPP.SetTo(value);
+            get => _PreviousGreetingScene;
+            set => _PreviousGreetingScene.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISceneGetter> ISceneGetter.SCPP => this.SCPP;
+        IFormLinkNullableGetter<ISceneGetter> ISceneGetter.PreviousGreetingScene => this.PreviousGreetingScene;
         #endregion
         #region IsSpeechChallenge
         public Boolean IsSpeechChallenge { get; set; } = default(Boolean);
@@ -412,7 +412,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Index = initialValue;
                 this.Priority = initialValue;
                 this.OverrideSubtitlePriority = initialValue;
-                this.SCPP = initialValue;
+                this.PreviousGreetingScene = initialValue;
                 this.IsSpeechChallenge = initialValue;
                 this.MandatoryNextChallenges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.ExcludedChallenges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -458,7 +458,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Index,
                 TItem Priority,
                 TItem OverrideSubtitlePriority,
-                TItem SCPP,
+                TItem PreviousGreetingScene,
                 TItem IsSpeechChallenge,
                 TItem MandatoryNextChallenges,
                 TItem ExcludedChallenges,
@@ -503,7 +503,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Index = Index;
                 this.Priority = Priority;
                 this.OverrideSubtitlePriority = OverrideSubtitlePriority;
-                this.SCPP = SCPP;
+                this.PreviousGreetingScene = PreviousGreetingScene;
                 this.IsSpeechChallenge = IsSpeechChallenge;
                 this.MandatoryNextChallenges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MandatoryNextChallenges, []);
                 this.ExcludedChallenges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ExcludedChallenges, []);
@@ -548,7 +548,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Index;
             public TItem Priority;
             public TItem OverrideSubtitlePriority;
-            public TItem SCPP;
+            public TItem PreviousGreetingScene;
             public TItem IsSpeechChallenge;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MandatoryNextChallenges;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ExcludedChallenges;
@@ -595,7 +595,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Index, rhs.Index)) return false;
                 if (!object.Equals(this.Priority, rhs.Priority)) return false;
                 if (!object.Equals(this.OverrideSubtitlePriority, rhs.OverrideSubtitlePriority)) return false;
-                if (!object.Equals(this.SCPP, rhs.SCPP)) return false;
+                if (!object.Equals(this.PreviousGreetingScene, rhs.PreviousGreetingScene)) return false;
                 if (!object.Equals(this.IsSpeechChallenge, rhs.IsSpeechChallenge)) return false;
                 if (!object.Equals(this.MandatoryNextChallenges, rhs.MandatoryNextChallenges)) return false;
                 if (!object.Equals(this.ExcludedChallenges, rhs.ExcludedChallenges)) return false;
@@ -634,7 +634,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Index);
                 hash.Add(this.Priority);
                 hash.Add(this.OverrideSubtitlePriority);
-                hash.Add(this.SCPP);
+                hash.Add(this.PreviousGreetingScene);
                 hash.Add(this.IsSpeechChallenge);
                 hash.Add(this.MandatoryNextChallenges);
                 hash.Add(this.ExcludedChallenges);
@@ -730,7 +730,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Index)) return false;
                 if (!eval(this.Priority)) return false;
                 if (!eval(this.OverrideSubtitlePriority)) return false;
-                if (!eval(this.SCPP)) return false;
+                if (!eval(this.PreviousGreetingScene)) return false;
                 if (!eval(this.IsSpeechChallenge)) return false;
                 if (this.MandatoryNextChallenges != null)
                 {
@@ -874,7 +874,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Index)) return true;
                 if (eval(this.Priority)) return true;
                 if (eval(this.OverrideSubtitlePriority)) return true;
-                if (eval(this.SCPP)) return true;
+                if (eval(this.PreviousGreetingScene)) return true;
                 if (eval(this.IsSpeechChallenge)) return true;
                 if (this.MandatoryNextChallenges != null)
                 {
@@ -1029,7 +1029,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Index = eval(this.Index);
                 obj.Priority = eval(this.Priority);
                 obj.OverrideSubtitlePriority = eval(this.OverrideSubtitlePriority);
-                obj.SCPP = eval(this.SCPP);
+                obj.PreviousGreetingScene = eval(this.PreviousGreetingScene);
                 obj.IsSpeechChallenge = eval(this.IsSpeechChallenge);
                 if (MandatoryNextChallenges != null)
                 {
@@ -1266,9 +1266,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(OverrideSubtitlePriority, "OverrideSubtitlePriority");
                     }
-                    if (printMask?.SCPP ?? true)
+                    if (printMask?.PreviousGreetingScene ?? true)
                     {
-                        sb.AppendItem(SCPP, "SCPP");
+                        sb.AppendItem(PreviousGreetingScene, "PreviousGreetingScene");
                     }
                     if (printMask?.IsSpeechChallenge ?? true)
                     {
@@ -1438,7 +1438,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Index;
             public Exception? Priority;
             public Exception? OverrideSubtitlePriority;
-            public Exception? SCPP;
+            public Exception? PreviousGreetingScene;
             public Exception? IsSpeechChallenge;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MandatoryNextChallenges;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ExcludedChallenges;
@@ -1500,8 +1500,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Priority;
                     case Scene_FieldIndex.OverrideSubtitlePriority:
                         return OverrideSubtitlePriority;
-                    case Scene_FieldIndex.SCPP:
-                        return SCPP;
+                    case Scene_FieldIndex.PreviousGreetingScene:
+                        return PreviousGreetingScene;
                     case Scene_FieldIndex.IsSpeechChallenge:
                         return IsSpeechChallenge;
                     case Scene_FieldIndex.MandatoryNextChallenges:
@@ -1598,8 +1598,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.OverrideSubtitlePriority:
                         this.OverrideSubtitlePriority = ex;
                         break;
-                    case Scene_FieldIndex.SCPP:
-                        this.SCPP = ex;
+                    case Scene_FieldIndex.PreviousGreetingScene:
+                        this.PreviousGreetingScene = ex;
                         break;
                     case Scene_FieldIndex.IsSpeechChallenge:
                         this.IsSpeechChallenge = ex;
@@ -1711,8 +1711,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Scene_FieldIndex.OverrideSubtitlePriority:
                         this.OverrideSubtitlePriority = (Exception?)obj;
                         break;
-                    case Scene_FieldIndex.SCPP:
-                        this.SCPP = (Exception?)obj;
+                    case Scene_FieldIndex.PreviousGreetingScene:
+                        this.PreviousGreetingScene = (Exception?)obj;
                         break;
                     case Scene_FieldIndex.IsSpeechChallenge:
                         this.IsSpeechChallenge = (Exception?)obj;
@@ -1782,7 +1782,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Index != null) return true;
                 if (Priority != null) return true;
                 if (OverrideSubtitlePriority != null) return true;
-                if (SCPP != null) return true;
+                if (PreviousGreetingScene != null) return true;
                 if (IsSpeechChallenge != null) return true;
                 if (MandatoryNextChallenges != null) return true;
                 if (ExcludedChallenges != null) return true;
@@ -1939,7 +1939,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(OverrideSubtitlePriority, "OverrideSubtitlePriority");
                 }
                 {
-                    sb.AppendItem(SCPP, "SCPP");
+                    sb.AppendItem(PreviousGreetingScene, "PreviousGreetingScene");
                 }
                 {
                     sb.AppendItem(IsSpeechChallenge, "IsSpeechChallenge");
@@ -2093,7 +2093,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Index = this.Index.Combine(rhs.Index);
                 ret.Priority = this.Priority.Combine(rhs.Priority);
                 ret.OverrideSubtitlePriority = this.OverrideSubtitlePriority.Combine(rhs.OverrideSubtitlePriority);
-                ret.SCPP = this.SCPP.Combine(rhs.SCPP);
+                ret.PreviousGreetingScene = this.PreviousGreetingScene.Combine(rhs.PreviousGreetingScene);
                 ret.IsSpeechChallenge = this.IsSpeechChallenge.Combine(rhs.IsSpeechChallenge);
                 ret.MandatoryNextChallenges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MandatoryNextChallenges?.Overall, rhs.MandatoryNextChallenges?.Overall), Noggog.ExceptionExt.Combine(this.MandatoryNextChallenges?.Specific, rhs.MandatoryNextChallenges?.Specific));
                 ret.ExcludedChallenges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ExcludedChallenges?.Overall, rhs.ExcludedChallenges?.Overall), Noggog.ExceptionExt.Combine(this.ExcludedChallenges?.Specific, rhs.ExcludedChallenges?.Specific));
@@ -2149,7 +2149,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Index;
             public bool Priority;
             public bool OverrideSubtitlePriority;
-            public bool SCPP;
+            public bool PreviousGreetingScene;
             public bool IsSpeechChallenge;
             public bool MandatoryNextChallenges;
             public bool ExcludedChallenges;
@@ -2185,7 +2185,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Index = defaultOn;
                 this.Priority = defaultOn;
                 this.OverrideSubtitlePriority = defaultOn;
-                this.SCPP = defaultOn;
+                this.PreviousGreetingScene = defaultOn;
                 this.IsSpeechChallenge = defaultOn;
                 this.MandatoryNextChallenges = defaultOn;
                 this.ExcludedChallenges = defaultOn;
@@ -2226,7 +2226,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Index, null));
                 ret.Add((Priority, null));
                 ret.Add((OverrideSubtitlePriority, null));
-                ret.Add((SCPP, null));
+                ret.Add((PreviousGreetingScene, null));
                 ret.Add((IsSpeechChallenge, null));
                 ret.Add((MandatoryNextChallenges, null));
                 ret.Add((ExcludedChallenges, null));
@@ -2416,7 +2416,7 @@ namespace Mutagen.Bethesda.Starfield
         new UInt32? Index { get; set; }
         new UInt16? Priority { get; set; }
         new DialogResponses.SubtitlePriorityLevel? OverrideSubtitlePriority { get; set; }
-        new IFormLinkNullable<ISceneGetter> SCPP { get; set; }
+        new IFormLinkNullable<ISceneGetter> PreviousGreetingScene { get; set; }
         new Boolean IsSpeechChallenge { get; set; }
         new ExtendedList<IFormLinkGetter<ISceneGetter>>? MandatoryNextChallenges { get; set; }
         new ExtendedList<IFormLinkGetter<ISceneGetter>>? ExcludedChallenges { get; set; }
@@ -2474,7 +2474,7 @@ namespace Mutagen.Bethesda.Starfield
         UInt32? Index { get; }
         UInt16? Priority { get; }
         DialogResponses.SubtitlePriorityLevel? OverrideSubtitlePriority { get; }
-        IFormLinkNullableGetter<ISceneGetter> SCPP { get; }
+        IFormLinkNullableGetter<ISceneGetter> PreviousGreetingScene { get; }
         Boolean IsSpeechChallenge { get; }
         IReadOnlyList<IFormLinkGetter<ISceneGetter>>? MandatoryNextChallenges { get; }
         IReadOnlyList<IFormLinkGetter<ISceneGetter>>? ExcludedChallenges { get; }
@@ -2686,7 +2686,7 @@ namespace Mutagen.Bethesda.Starfield
         Index = 26,
         Priority = 27,
         OverrideSubtitlePriority = 28,
-        SCPP = 29,
+        PreviousGreetingScene = 29,
         IsSpeechChallenge = 30,
         MandatoryNextChallenges = 31,
         ExcludedChallenges = 32,
@@ -2851,7 +2851,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Index = default;
             item.Priority = default;
             item.OverrideSubtitlePriority = default;
-            item.SCPP.Clear();
+            item.PreviousGreetingScene.Clear();
             item.IsSpeechChallenge = default(Boolean);
             item.MandatoryNextChallenges = null;
             item.ExcludedChallenges = null;
@@ -2888,7 +2888,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Quest.Relink(mapping);
             obj.Conditions.RemapLinks(mapping);
             obj.Template.Relink(mapping);
-            obj.SCPP.Relink(mapping);
+            obj.PreviousGreetingScene.Relink(mapping);
             obj.MandatoryNextChallenges?.RemapLinks(mapping);
             obj.ExcludedChallenges?.RemapLinks(mapping);
             obj.ChallengeAndKeywords?.RemapLinks(mapping);
@@ -3001,7 +3001,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Index = item.Index == rhs.Index;
             ret.Priority = item.Priority == rhs.Priority;
             ret.OverrideSubtitlePriority = item.OverrideSubtitlePriority == rhs.OverrideSubtitlePriority;
-            ret.SCPP = item.SCPP.Equals(rhs.SCPP);
+            ret.PreviousGreetingScene = item.PreviousGreetingScene.Equals(rhs.PreviousGreetingScene);
             ret.IsSpeechChallenge = item.IsSpeechChallenge == rhs.IsSpeechChallenge;
             ret.MandatoryNextChallenges = item.MandatoryNextChallenges.CollectionEqualsHelper(
                 rhs.MandatoryNextChallenges,
@@ -3208,9 +3208,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(OverrideSubtitlePriorityItem, "OverrideSubtitlePriority");
             }
-            if (printMask?.SCPP ?? true)
+            if (printMask?.PreviousGreetingScene ?? true)
             {
-                sb.AppendItem(item.SCPP.FormKeyNullable, "SCPP");
+                sb.AppendItem(item.PreviousGreetingScene.FormKeyNullable, "PreviousGreetingScene");
             }
             if (printMask?.IsSpeechChallenge ?? true)
             {
@@ -3467,9 +3467,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.OverrideSubtitlePriority != rhs.OverrideSubtitlePriority) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.SCPP) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.PreviousGreetingScene) ?? true))
             {
-                if (!lhs.SCPP.Equals(rhs.SCPP)) return false;
+                if (!lhs.PreviousGreetingScene.Equals(rhs.PreviousGreetingScene)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Scene_FieldIndex.IsSpeechChallenge) ?? true))
             {
@@ -3610,7 +3610,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(OverrideSubtitlePriorityitem);
             }
-            hash.Add(item.SCPP);
+            hash.Add(item.PreviousGreetingScene);
             hash.Add(item.IsSpeechChallenge);
             if (item.MandatoryNextChallenges is {} MandatoryNextChallengesitem)
             {
@@ -3720,9 +3720,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return TemplateInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.SCPP, out var SCPPInfo))
+            if (FormLinkInformation.TryFactory(obj.PreviousGreetingScene, out var PreviousGreetingSceneInfo))
             {
-                yield return SCPPInfo;
+                yield return PreviousGreetingSceneInfo;
             }
             if (obj.MandatoryNextChallenges is {} MandatoryNextChallengesItem)
             {
@@ -4067,9 +4067,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.OverrideSubtitlePriority = rhs.OverrideSubtitlePriority;
             }
-            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.SCPP) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.PreviousGreetingScene) ?? true))
             {
-                item.SCPP.SetTo(rhs.SCPP.FormKeyNullable);
+                item.PreviousGreetingScene.SetTo(rhs.PreviousGreetingScene.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Scene_FieldIndex.IsSpeechChallenge) ?? true))
             {
@@ -4533,7 +4533,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.JNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SCPP,
+                item: item.PreviousGreetingScene,
                 header: translationParams.ConvertToCustom(RecordTypes.SCPP));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
@@ -4887,11 +4887,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SCPP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SCPP");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PreviousGreetingScene");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SCPP.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.PreviousGreetingScene.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Scene_FieldIndex.SCPP;
+                    return (int)Scene_FieldIndex.PreviousGreetingScene;
                 }
                 case RecordTypeInts.SCSP:
                 {
@@ -5159,9 +5159,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _OverrideSubtitlePriorityLocation;
         public DialogResponses.SubtitlePriorityLevel? OverrideSubtitlePriority => EnumBinaryTranslation<DialogResponses.SubtitlePriorityLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_OverrideSubtitlePriorityLocation, _recordData, _package, 4);
         #endregion
-        #region SCPP
-        private int? _SCPPLocation;
-        public IFormLinkNullableGetter<ISceneGetter> SCPP => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISceneGetter>(_package, _recordData, _SCPPLocation);
+        #region PreviousGreetingScene
+        private int? _PreviousGreetingSceneLocation;
+        public IFormLinkNullableGetter<ISceneGetter> PreviousGreetingScene => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISceneGetter>(_package, _recordData, _PreviousGreetingSceneLocation);
         #endregion
         #region IsSpeechChallenge
         private int? _IsSpeechChallengeLocation;
@@ -5380,8 +5380,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SCPP:
                 {
-                    _SCPPLocation = (stream.Position - offset);
-                    return (int)Scene_FieldIndex.SCPP;
+                    _PreviousGreetingSceneLocation = (stream.Position - offset);
+                    return (int)Scene_FieldIndex.PreviousGreetingScene;
                 }
                 case RecordTypeInts.SCSP:
                 {

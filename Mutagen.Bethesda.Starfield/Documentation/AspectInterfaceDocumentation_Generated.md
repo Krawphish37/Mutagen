@@ -269,6 +269,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Book
 - CameraSceneAction
 - Cell
+- CellLightLayer
 - Class
 - CollisionLayer
 - ConstructibleObject
@@ -687,6 +688,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IModeled
 - IScripted
 ### Cell
+- INamed
+### CellLightLayer
 - INamed
 ### Class
 - IHaveVirtualMachineAdapter

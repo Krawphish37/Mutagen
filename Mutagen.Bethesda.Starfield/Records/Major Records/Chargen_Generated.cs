@@ -53,16 +53,10 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region NNAM
+        #region NeckFatAdjustmentScales
+        public P3Float? NeckFatAdjustmentScales { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _NNAM;
-        public MemorySlice<Byte>? NNAM
-        {
-            get => this._NNAM;
-            set => this._NNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IChargenGetter.NNAM => this.NNAM;
+        P3Float? IChargenGetter.NeckFatAdjustmentScales => this.NeckFatAdjustmentScales;
         #endregion
         #region RacePresets
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -159,7 +153,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.NNAM = initialValue;
+                this.NeckFatAdjustmentScales = initialValue;
                 this.RacePresets = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.MorphGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MorphGroup.Mask<TItem>?>>?>(initialValue, []);
                 this.FaceMorphs = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FaceMorph.Mask<TItem>?>>?>(initialValue, []);
@@ -167,13 +161,13 @@ namespace Mutagen.Bethesda.Starfield
             }
 
             public Mask(
-                TItem NNAM,
+                TItem NeckFatAdjustmentScales,
                 TItem RacePresets,
                 TItem MorphGroups,
                 TItem FaceMorphs,
                 TItem FaceDials)
             {
-                this.NNAM = NNAM;
+                this.NeckFatAdjustmentScales = NeckFatAdjustmentScales;
                 this.RacePresets = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(RacePresets, []);
                 this.MorphGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MorphGroup.Mask<TItem>?>>?>(MorphGroups, []);
                 this.FaceMorphs = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FaceMorph.Mask<TItem>?>>?>(FaceMorphs, []);
@@ -189,7 +183,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem NNAM;
+            public TItem NeckFatAdjustmentScales;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? RacePresets;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, MorphGroup.Mask<TItem>?>>?>? MorphGroups;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FaceMorph.Mask<TItem>?>>?>? FaceMorphs;
@@ -206,7 +200,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.NNAM, rhs.NNAM)) return false;
+                if (!object.Equals(this.NeckFatAdjustmentScales, rhs.NeckFatAdjustmentScales)) return false;
                 if (!object.Equals(this.RacePresets, rhs.RacePresets)) return false;
                 if (!object.Equals(this.MorphGroups, rhs.MorphGroups)) return false;
                 if (!object.Equals(this.FaceMorphs, rhs.FaceMorphs)) return false;
@@ -216,7 +210,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.NNAM);
+                hash.Add(this.NeckFatAdjustmentScales);
                 hash.Add(this.RacePresets);
                 hash.Add(this.MorphGroups);
                 hash.Add(this.FaceMorphs);
@@ -229,7 +223,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.NNAM)) return false;
+                if (!eval(this.NeckFatAdjustmentScales)) return false;
                 if (this.RacePresets != null)
                 {
                     if (!eval(this.RacePresets.Overall)) return false;
@@ -284,7 +278,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.NNAM)) return true;
+                if (eval(this.NeckFatAdjustmentScales)) return true;
                 if (this.RacePresets != null)
                 {
                     if (eval(this.RacePresets.Overall)) return true;
@@ -346,7 +340,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.NNAM = eval(this.NNAM);
+                obj.NeckFatAdjustmentScales = eval(this.NeckFatAdjustmentScales);
                 if (RacePresets != null)
                 {
                     obj.RacePresets = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.RacePresets.Overall), []);
@@ -424,9 +418,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(Chargen.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.NNAM ?? true)
+                    if (printMask?.NeckFatAdjustmentScales ?? true)
                     {
-                        sb.AppendItem(NNAM, "NNAM");
+                        sb.AppendItem(NeckFatAdjustmentScales, "NeckFatAdjustmentScales");
                     }
                     if ((printMask?.RacePresets?.Overall ?? true)
                         && RacePresets is {} RacePresetsItem)
@@ -530,7 +524,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? NNAM;
+            public Exception? NeckFatAdjustmentScales;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? RacePresets;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MorphGroup.ErrorMask?>>?>? MorphGroups;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FaceMorph.ErrorMask?>>?>? FaceMorphs;
@@ -543,8 +537,8 @@ namespace Mutagen.Bethesda.Starfield
                 Chargen_FieldIndex enu = (Chargen_FieldIndex)index;
                 switch (enu)
                 {
-                    case Chargen_FieldIndex.NNAM:
-                        return NNAM;
+                    case Chargen_FieldIndex.NeckFatAdjustmentScales:
+                        return NeckFatAdjustmentScales;
                     case Chargen_FieldIndex.RacePresets:
                         return RacePresets;
                     case Chargen_FieldIndex.MorphGroups:
@@ -563,8 +557,8 @@ namespace Mutagen.Bethesda.Starfield
                 Chargen_FieldIndex enu = (Chargen_FieldIndex)index;
                 switch (enu)
                 {
-                    case Chargen_FieldIndex.NNAM:
-                        this.NNAM = ex;
+                    case Chargen_FieldIndex.NeckFatAdjustmentScales:
+                        this.NeckFatAdjustmentScales = ex;
                         break;
                     case Chargen_FieldIndex.RacePresets:
                         this.RacePresets = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -588,8 +582,8 @@ namespace Mutagen.Bethesda.Starfield
                 Chargen_FieldIndex enu = (Chargen_FieldIndex)index;
                 switch (enu)
                 {
-                    case Chargen_FieldIndex.NNAM:
-                        this.NNAM = (Exception?)obj;
+                    case Chargen_FieldIndex.NeckFatAdjustmentScales:
+                        this.NeckFatAdjustmentScales = (Exception?)obj;
                         break;
                     case Chargen_FieldIndex.RacePresets:
                         this.RacePresets = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -611,7 +605,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (NNAM != null) return true;
+                if (NeckFatAdjustmentScales != null) return true;
                 if (RacePresets != null) return true;
                 if (MorphGroups != null) return true;
                 if (FaceMorphs != null) return true;
@@ -642,7 +636,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(NNAM, "NNAM");
+                    sb.AppendItem(NeckFatAdjustmentScales, "NeckFatAdjustmentScales");
                 }
                 if (RacePresets is {} RacePresetsItem)
                 {
@@ -726,7 +720,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.NNAM = this.NNAM.Combine(rhs.NNAM);
+                ret.NeckFatAdjustmentScales = this.NeckFatAdjustmentScales.Combine(rhs.NeckFatAdjustmentScales);
                 ret.RacePresets = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.RacePresets?.Overall, rhs.RacePresets?.Overall), Noggog.ExceptionExt.Combine(this.RacePresets?.Specific, rhs.RacePresets?.Specific));
                 ret.MorphGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, MorphGroup.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MorphGroups?.Overall, rhs.MorphGroups?.Overall), Noggog.ExceptionExt.Combine(this.MorphGroups?.Specific, rhs.MorphGroups?.Specific));
                 ret.FaceMorphs = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FaceMorph.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.FaceMorphs?.Overall, rhs.FaceMorphs?.Overall), Noggog.ExceptionExt.Combine(this.FaceMorphs?.Specific, rhs.FaceMorphs?.Specific));
@@ -754,7 +748,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool NNAM;
+            public bool NeckFatAdjustmentScales;
             public bool RacePresets;
             public MorphGroup.TranslationMask? MorphGroups;
             public FaceMorph.TranslationMask? FaceMorphs;
@@ -768,7 +762,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.NNAM = defaultOn;
+                this.NeckFatAdjustmentScales = defaultOn;
                 this.RacePresets = defaultOn;
             }
 
@@ -785,7 +779,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((NNAM, null));
+                ret.Add((NeckFatAdjustmentScales, null));
                 ret.Add((RacePresets, null));
                 ret.Add((MorphGroups == null ? DefaultOn : !MorphGroups.GetCrystal().CopyNothing, MorphGroups?.GetCrystal()));
                 ret.Add((FaceMorphs == null ? DefaultOn : !FaceMorphs.GetCrystal().CopyNothing, FaceMorphs?.GetCrystal()));
@@ -868,7 +862,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<IChargen>
     {
-        new MemorySlice<Byte>? NNAM { get; set; }
+        new P3Float? NeckFatAdjustmentScales { get; set; }
         new ExtendedList<IFormLinkGetter<INpcGetter>> RacePresets { get; }
         new ExtendedList<MorphGroup> MorphGroups { get; }
         new ExtendedList<FaceMorph> FaceMorphs { get; }
@@ -888,7 +882,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => Chargen_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? NNAM { get; }
+        P3Float? NeckFatAdjustmentScales { get; }
         IReadOnlyList<IFormLinkGetter<INpcGetter>> RacePresets { get; }
         IReadOnlyList<IMorphGroupGetter> MorphGroups { get; }
         IReadOnlyList<IFaceMorphGetter> FaceMorphs { get; }
@@ -1062,7 +1056,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum Chargen_FieldIndex
     {
-        NNAM = 0,
+        NeckFatAdjustmentScales = 0,
         RacePresets = 1,
         MorphGroups = 2,
         FaceMorphs = 3,
@@ -1167,7 +1161,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IChargen item)
         {
             ClearPartial();
-            item.NNAM = default;
+            item.NeckFatAdjustmentScales = default;
             item.RacePresets.Clear();
             item.MorphGroups.Clear();
             item.FaceMorphs.Clear();
@@ -1223,7 +1217,7 @@ namespace Mutagen.Bethesda.Starfield
             Chargen.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.NNAM = MemorySliceExt.SequenceEqual(item.NNAM, rhs.NNAM);
+            ret.NeckFatAdjustmentScales = item.NeckFatAdjustmentScales.Equals(rhs.NeckFatAdjustmentScales);
             ret.RacePresets = item.RacePresets.CollectionEqualsHelper(
                 rhs.RacePresets,
                 (l, r) => object.Equals(l, r),
@@ -1284,10 +1278,10 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             Chargen.Mask<bool>? printMask = null)
         {
-            if ((printMask?.NNAM ?? true)
-                && item.NNAM is {} NNAMItem)
+            if ((printMask?.NeckFatAdjustmentScales ?? true)
+                && item.NeckFatAdjustmentScales is {} NeckFatAdjustmentScalesItem)
             {
-                sb.AppendLine($"NNAM => {SpanExt.ToHexString(NNAMItem)}");
+                sb.AppendItem(NeckFatAdjustmentScalesItem, "NeckFatAdjustmentScales");
             }
             if (printMask?.RacePresets?.Overall ?? true)
             {
@@ -1354,9 +1348,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)Chargen_FieldIndex.NNAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Chargen_FieldIndex.NeckFatAdjustmentScales) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.NNAM, rhs.NNAM)) return false;
+                if (!lhs.NeckFatAdjustmentScales.Equals(rhs.NeckFatAdjustmentScales)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Chargen_FieldIndex.RacePresets) ?? true))
             {
@@ -1380,9 +1374,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IChargenGetter item)
         {
             var hash = new HashCode();
-            if (item.NNAM is {} NNAMItem)
+            if (item.NeckFatAdjustmentScales is {} NeckFatAdjustmentScalesitem)
             {
-                hash.AddBytes(NNAMItem);
+                hash.Add(NeckFatAdjustmentScalesitem);
             }
             foreach (var subItem in item.RacePresets)
             {
@@ -1436,16 +1430,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)Chargen_FieldIndex.NNAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Chargen_FieldIndex.NeckFatAdjustmentScales) ?? true))
             {
-                if(rhs.NNAM is {} NNAMrhs)
-                {
-                    item.NNAM = NNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.NNAM = default;
-                }
+                item.NeckFatAdjustmentScales = rhs.NeckFatAdjustmentScales;
             }
             if ((copyMask?.GetShouldTranslate((int)Chargen_FieldIndex.RacePresets) ?? true))
             {
@@ -1647,9 +1634,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.NNAM,
+                item: item.NeckFatAdjustmentScales,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INpcGetter>>.Instance.Write(
                 writer: writer,
@@ -1739,11 +1726,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.NNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NNAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NeckFatAdjustmentScales");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.NeckFatAdjustmentScales = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Chargen_FieldIndex.NNAM;
+                    return (int)Chargen_FieldIndex.NeckFatAdjustmentScales;
                 }
                 case RecordTypeInts.RPRM:
                 {
@@ -1867,9 +1854,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region NNAM
-        private int? _NNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? NNAM => _NNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _NNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region NeckFatAdjustmentScales
+        private int? _NeckFatAdjustmentScalesLocation;
+        public P3Float? NeckFatAdjustmentScales => _NeckFatAdjustmentScalesLocation.HasValue ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NeckFatAdjustmentScalesLocation.Value, _package.MetaData.Constants)) : default(P3Float?);
         #endregion
         public IReadOnlyList<IFormLinkGetter<INpcGetter>> RacePresets { get; private set; } = [];
         public IReadOnlyList<IMorphGroupGetter> MorphGroups { get; private set; } = [];
@@ -1941,8 +1928,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.NNAM:
                 {
-                    _NNAMLocation = (stream.Position - offset);
-                    return (int)Chargen_FieldIndex.NNAM;
+                    _NeckFatAdjustmentScalesLocation = (stream.Position - offset);
+                    return (int)Chargen_FieldIndex.NeckFatAdjustmentScales;
                 }
                 case RecordTypeInts.RPRM:
                 {

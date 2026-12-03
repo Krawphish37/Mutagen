@@ -3057,27 +3057,27 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         /// <summary>
-        /// Scope a load order query to PERS
+        /// Scope a load order query to PersistentIdsForm
         /// </summary>
         /// <param name="listings">ModListings to query</param>
-        /// <returns>A typed object to do further queries on PERS</returns>
-        public static TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IPERS, IPERSGetter> PERS(this IEnumerable<IModListingGetter<IStarfieldModGetter>> listings)
+        /// <returns>A typed object to do further queries on PersistentIdsForm</returns>
+        public static TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IPersistentIdsForm, IPersistentIdsFormGetter> PersistentIdsForm(this IEnumerable<IModListingGetter<IStarfieldModGetter>> listings)
         {
-            return new TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IPERS, IPERSGetter>(
-                (bool includeDeletedRecords) => listings.WinningOverrides<IPERSGetter>(includeDeletedRecords: includeDeletedRecords),
-                (ILinkCache linkCache, bool includeDeletedRecords) => listings.WinningContextOverrides<IStarfieldMod, IStarfieldModGetter, IPERS, IPERSGetter>(linkCache, includeDeletedRecords: includeDeletedRecords));
+            return new TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IPersistentIdsForm, IPersistentIdsFormGetter>(
+                (bool includeDeletedRecords) => listings.WinningOverrides<IPersistentIdsFormGetter>(includeDeletedRecords: includeDeletedRecords),
+                (ILinkCache linkCache, bool includeDeletedRecords) => listings.WinningContextOverrides<IStarfieldMod, IStarfieldModGetter, IPersistentIdsForm, IPersistentIdsFormGetter>(linkCache, includeDeletedRecords: includeDeletedRecords));
         }
 
         /// <summary>
-        /// Scope a load order query to PERS
+        /// Scope a load order query to PersistentIdsForm
         /// </summary>
         /// <param name="mods">Mods to query</param>
-        /// <returns>A typed object to do further queries on PERS</returns>
-        public static TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IPERS, IPERSGetter> PERS(this IEnumerable<IStarfieldModGetter> mods)
+        /// <returns>A typed object to do further queries on PersistentIdsForm</returns>
+        public static TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IPersistentIdsForm, IPersistentIdsFormGetter> PersistentIdsForm(this IEnumerable<IStarfieldModGetter> mods)
         {
-            return new TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IPERS, IPERSGetter>(
-                (bool includeDeletedRecords) => mods.WinningOverrides<IPERSGetter>(includeDeletedRecords: includeDeletedRecords),
-                (ILinkCache linkCache, bool includeDeletedRecords) => mods.WinningContextOverrides<IStarfieldMod, IStarfieldModGetter, IPERS, IPERSGetter>(linkCache, includeDeletedRecords: includeDeletedRecords));
+            return new TopLevelTypedLoadOrderAccess<IStarfieldMod, IStarfieldModGetter, IPersistentIdsForm, IPersistentIdsFormGetter>(
+                (bool includeDeletedRecords) => mods.WinningOverrides<IPersistentIdsFormGetter>(includeDeletedRecords: includeDeletedRecords),
+                (ILinkCache linkCache, bool includeDeletedRecords) => mods.WinningContextOverrides<IStarfieldMod, IStarfieldModGetter, IPersistentIdsForm, IPersistentIdsFormGetter>(linkCache, includeDeletedRecords: includeDeletedRecords));
         }
 
         /// <summary>

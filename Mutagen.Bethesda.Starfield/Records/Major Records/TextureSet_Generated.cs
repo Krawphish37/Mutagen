@@ -109,6 +109,31 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ITextureSetGetter.NormalGloss => this.NormalGloss;
         #endregion
+        #region Wrinkles
+        public String? Wrinkles { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Wrinkles => this.Wrinkles;
+        #endregion
+        #region Glow
+        public String? Glow { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Glow => this.Glow;
+        #endregion
+        #region Height
+        public String? Height { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Height => this.Height;
+        #endregion
+        #region Environment
+        public String? Environment { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Environment => this.Environment;
+        #endregion
+        #region SmoothSpec
+        public String? SmoothSpec { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.SmoothSpec => this.SmoothSpec;
+        #endregion
         #region Metal
         public String? Metal { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -119,10 +144,40 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ITextureSetGetter.Rough => this.Rough;
         #endregion
+        #region Flow
+        public String? Flow { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Flow => this.Flow;
+        #endregion
+        #region DetailSelection
+        public String? DetailSelection { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.DetailSelection => this.DetailSelection;
+        #endregion
+        #region Detail0
+        public String? Detail0 { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Detail0 => this.Detail0;
+        #endregion
+        #region Detail1
+        public String? Detail1 { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Detail1 => this.Detail1;
+        #endregion
+        #region Detail2
+        public String? Detail2 { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Detail2 => this.Detail2;
+        #endregion
         #region Detail3
         public String? Detail3 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ITextureSetGetter.Detail3 => this.Detail3;
+        #endregion
+        #region DistanceFieldAlpha
+        public String? DistanceFieldAlpha { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.DistanceFieldAlpha => this.DistanceFieldAlpha;
         #endregion
         #region AmbientOcclusion
         public String? AmbientOcclusion { get; set; }
@@ -183,9 +238,20 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = initialValue;
                 this.Diffuse = initialValue;
                 this.NormalGloss = initialValue;
+                this.Wrinkles = initialValue;
+                this.Glow = initialValue;
+                this.Height = initialValue;
+                this.Environment = initialValue;
+                this.SmoothSpec = initialValue;
                 this.Metal = initialValue;
                 this.Rough = initialValue;
+                this.Flow = initialValue;
+                this.DetailSelection = initialValue;
+                this.Detail0 = initialValue;
+                this.Detail1 = initialValue;
+                this.Detail2 = initialValue;
                 this.Detail3 = initialValue;
+                this.DistanceFieldAlpha = initialValue;
                 this.AmbientOcclusion = initialValue;
                 this.Opacity = initialValue;
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(initialValue, new Decal.Mask<TItem>(initialValue));
@@ -208,9 +274,20 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DirtinessScale,
                 TItem Diffuse,
                 TItem NormalGloss,
+                TItem Wrinkles,
+                TItem Glow,
+                TItem Height,
+                TItem Environment,
+                TItem SmoothSpec,
                 TItem Metal,
                 TItem Rough,
+                TItem Flow,
+                TItem DetailSelection,
+                TItem Detail0,
+                TItem Detail1,
+                TItem Detail2,
                 TItem Detail3,
+                TItem DistanceFieldAlpha,
                 TItem AmbientOcclusion,
                 TItem Opacity,
                 TItem Decal,
@@ -232,9 +309,20 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = DirtinessScale;
                 this.Diffuse = Diffuse;
                 this.NormalGloss = NormalGloss;
+                this.Wrinkles = Wrinkles;
+                this.Glow = Glow;
+                this.Height = Height;
+                this.Environment = Environment;
+                this.SmoothSpec = SmoothSpec;
                 this.Metal = Metal;
                 this.Rough = Rough;
+                this.Flow = Flow;
+                this.DetailSelection = DetailSelection;
+                this.Detail0 = Detail0;
+                this.Detail1 = Detail1;
+                this.Detail2 = Detail2;
                 this.Detail3 = Detail3;
+                this.DistanceFieldAlpha = DistanceFieldAlpha;
                 this.AmbientOcclusion = AmbientOcclusion;
                 this.Opacity = Opacity;
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(Decal, new Decal.Mask<TItem>(Decal));
@@ -256,9 +344,20 @@ namespace Mutagen.Bethesda.Starfield
             public TItem DirtinessScale;
             public TItem Diffuse;
             public TItem NormalGloss;
+            public TItem Wrinkles;
+            public TItem Glow;
+            public TItem Height;
+            public TItem Environment;
+            public TItem SmoothSpec;
             public TItem Metal;
             public TItem Rough;
+            public TItem Flow;
+            public TItem DetailSelection;
+            public TItem Detail0;
+            public TItem Detail1;
+            public TItem Detail2;
             public TItem Detail3;
+            public TItem DistanceFieldAlpha;
             public TItem AmbientOcclusion;
             public TItem Opacity;
             public MaskItem<TItem, Decal.Mask<TItem>?>? Decal { get; set; }
@@ -282,9 +381,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DirtinessScale, rhs.DirtinessScale)) return false;
                 if (!object.Equals(this.Diffuse, rhs.Diffuse)) return false;
                 if (!object.Equals(this.NormalGloss, rhs.NormalGloss)) return false;
+                if (!object.Equals(this.Wrinkles, rhs.Wrinkles)) return false;
+                if (!object.Equals(this.Glow, rhs.Glow)) return false;
+                if (!object.Equals(this.Height, rhs.Height)) return false;
+                if (!object.Equals(this.Environment, rhs.Environment)) return false;
+                if (!object.Equals(this.SmoothSpec, rhs.SmoothSpec)) return false;
                 if (!object.Equals(this.Metal, rhs.Metal)) return false;
                 if (!object.Equals(this.Rough, rhs.Rough)) return false;
+                if (!object.Equals(this.Flow, rhs.Flow)) return false;
+                if (!object.Equals(this.DetailSelection, rhs.DetailSelection)) return false;
+                if (!object.Equals(this.Detail0, rhs.Detail0)) return false;
+                if (!object.Equals(this.Detail1, rhs.Detail1)) return false;
+                if (!object.Equals(this.Detail2, rhs.Detail2)) return false;
                 if (!object.Equals(this.Detail3, rhs.Detail3)) return false;
+                if (!object.Equals(this.DistanceFieldAlpha, rhs.DistanceFieldAlpha)) return false;
                 if (!object.Equals(this.AmbientOcclusion, rhs.AmbientOcclusion)) return false;
                 if (!object.Equals(this.Opacity, rhs.Opacity)) return false;
                 if (!object.Equals(this.Decal, rhs.Decal)) return false;
@@ -300,9 +410,20 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DirtinessScale);
                 hash.Add(this.Diffuse);
                 hash.Add(this.NormalGloss);
+                hash.Add(this.Wrinkles);
+                hash.Add(this.Glow);
+                hash.Add(this.Height);
+                hash.Add(this.Environment);
+                hash.Add(this.SmoothSpec);
                 hash.Add(this.Metal);
                 hash.Add(this.Rough);
+                hash.Add(this.Flow);
+                hash.Add(this.DetailSelection);
+                hash.Add(this.Detail0);
+                hash.Add(this.Detail1);
+                hash.Add(this.Detail2);
                 hash.Add(this.Detail3);
+                hash.Add(this.DistanceFieldAlpha);
                 hash.Add(this.AmbientOcclusion);
                 hash.Add(this.Opacity);
                 hash.Add(this.Decal);
@@ -331,9 +452,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.DirtinessScale)) return false;
                 if (!eval(this.Diffuse)) return false;
                 if (!eval(this.NormalGloss)) return false;
+                if (!eval(this.Wrinkles)) return false;
+                if (!eval(this.Glow)) return false;
+                if (!eval(this.Height)) return false;
+                if (!eval(this.Environment)) return false;
+                if (!eval(this.SmoothSpec)) return false;
                 if (!eval(this.Metal)) return false;
                 if (!eval(this.Rough)) return false;
+                if (!eval(this.Flow)) return false;
+                if (!eval(this.DetailSelection)) return false;
+                if (!eval(this.Detail0)) return false;
+                if (!eval(this.Detail1)) return false;
+                if (!eval(this.Detail2)) return false;
                 if (!eval(this.Detail3)) return false;
+                if (!eval(this.DistanceFieldAlpha)) return false;
                 if (!eval(this.AmbientOcclusion)) return false;
                 if (!eval(this.Opacity)) return false;
                 if (Decal != null)
@@ -364,9 +496,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.DirtinessScale)) return true;
                 if (eval(this.Diffuse)) return true;
                 if (eval(this.NormalGloss)) return true;
+                if (eval(this.Wrinkles)) return true;
+                if (eval(this.Glow)) return true;
+                if (eval(this.Height)) return true;
+                if (eval(this.Environment)) return true;
+                if (eval(this.SmoothSpec)) return true;
                 if (eval(this.Metal)) return true;
                 if (eval(this.Rough)) return true;
+                if (eval(this.Flow)) return true;
+                if (eval(this.DetailSelection)) return true;
+                if (eval(this.Detail0)) return true;
+                if (eval(this.Detail1)) return true;
+                if (eval(this.Detail2)) return true;
                 if (eval(this.Detail3)) return true;
+                if (eval(this.DistanceFieldAlpha)) return true;
                 if (eval(this.AmbientOcclusion)) return true;
                 if (eval(this.Opacity)) return true;
                 if (Decal != null)
@@ -396,9 +539,20 @@ namespace Mutagen.Bethesda.Starfield
                 obj.DirtinessScale = eval(this.DirtinessScale);
                 obj.Diffuse = eval(this.Diffuse);
                 obj.NormalGloss = eval(this.NormalGloss);
+                obj.Wrinkles = eval(this.Wrinkles);
+                obj.Glow = eval(this.Glow);
+                obj.Height = eval(this.Height);
+                obj.Environment = eval(this.Environment);
+                obj.SmoothSpec = eval(this.SmoothSpec);
                 obj.Metal = eval(this.Metal);
                 obj.Rough = eval(this.Rough);
+                obj.Flow = eval(this.Flow);
+                obj.DetailSelection = eval(this.DetailSelection);
+                obj.Detail0 = eval(this.Detail0);
+                obj.Detail1 = eval(this.Detail1);
+                obj.Detail2 = eval(this.Detail2);
                 obj.Detail3 = eval(this.Detail3);
+                obj.DistanceFieldAlpha = eval(this.DistanceFieldAlpha);
                 obj.AmbientOcclusion = eval(this.AmbientOcclusion);
                 obj.Opacity = eval(this.Opacity);
                 obj.Decal = this.Decal == null ? null : new MaskItem<R, Decal.Mask<R>?>(eval(this.Decal.Overall), this.Decal.Specific?.Translate(eval));
@@ -442,6 +596,26 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NormalGloss, "NormalGloss");
                     }
+                    if (printMask?.Wrinkles ?? true)
+                    {
+                        sb.AppendItem(Wrinkles, "Wrinkles");
+                    }
+                    if (printMask?.Glow ?? true)
+                    {
+                        sb.AppendItem(Glow, "Glow");
+                    }
+                    if (printMask?.Height ?? true)
+                    {
+                        sb.AppendItem(Height, "Height");
+                    }
+                    if (printMask?.Environment ?? true)
+                    {
+                        sb.AppendItem(Environment, "Environment");
+                    }
+                    if (printMask?.SmoothSpec ?? true)
+                    {
+                        sb.AppendItem(SmoothSpec, "SmoothSpec");
+                    }
                     if (printMask?.Metal ?? true)
                     {
                         sb.AppendItem(Metal, "Metal");
@@ -450,9 +624,33 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Rough, "Rough");
                     }
+                    if (printMask?.Flow ?? true)
+                    {
+                        sb.AppendItem(Flow, "Flow");
+                    }
+                    if (printMask?.DetailSelection ?? true)
+                    {
+                        sb.AppendItem(DetailSelection, "DetailSelection");
+                    }
+                    if (printMask?.Detail0 ?? true)
+                    {
+                        sb.AppendItem(Detail0, "Detail0");
+                    }
+                    if (printMask?.Detail1 ?? true)
+                    {
+                        sb.AppendItem(Detail1, "Detail1");
+                    }
+                    if (printMask?.Detail2 ?? true)
+                    {
+                        sb.AppendItem(Detail2, "Detail2");
+                    }
                     if (printMask?.Detail3 ?? true)
                     {
                         sb.AppendItem(Detail3, "Detail3");
+                    }
+                    if (printMask?.DistanceFieldAlpha ?? true)
+                    {
+                        sb.AppendItem(DistanceFieldAlpha, "DistanceFieldAlpha");
                     }
                     if (printMask?.AmbientOcclusion ?? true)
                     {
@@ -490,9 +688,20 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? DirtinessScale;
             public Exception? Diffuse;
             public Exception? NormalGloss;
+            public Exception? Wrinkles;
+            public Exception? Glow;
+            public Exception? Height;
+            public Exception? Environment;
+            public Exception? SmoothSpec;
             public Exception? Metal;
             public Exception? Rough;
+            public Exception? Flow;
+            public Exception? DetailSelection;
+            public Exception? Detail0;
+            public Exception? Detail1;
+            public Exception? Detail2;
             public Exception? Detail3;
+            public Exception? DistanceFieldAlpha;
             public Exception? AmbientOcclusion;
             public Exception? Opacity;
             public MaskItem<Exception?, Decal.ErrorMask?>? Decal;
@@ -516,12 +725,34 @@ namespace Mutagen.Bethesda.Starfield
                         return Diffuse;
                     case TextureSet_FieldIndex.NormalGloss:
                         return NormalGloss;
+                    case TextureSet_FieldIndex.Wrinkles:
+                        return Wrinkles;
+                    case TextureSet_FieldIndex.Glow:
+                        return Glow;
+                    case TextureSet_FieldIndex.Height:
+                        return Height;
+                    case TextureSet_FieldIndex.Environment:
+                        return Environment;
+                    case TextureSet_FieldIndex.SmoothSpec:
+                        return SmoothSpec;
                     case TextureSet_FieldIndex.Metal:
                         return Metal;
                     case TextureSet_FieldIndex.Rough:
                         return Rough;
+                    case TextureSet_FieldIndex.Flow:
+                        return Flow;
+                    case TextureSet_FieldIndex.DetailSelection:
+                        return DetailSelection;
+                    case TextureSet_FieldIndex.Detail0:
+                        return Detail0;
+                    case TextureSet_FieldIndex.Detail1:
+                        return Detail1;
+                    case TextureSet_FieldIndex.Detail2:
+                        return Detail2;
                     case TextureSet_FieldIndex.Detail3:
                         return Detail3;
+                    case TextureSet_FieldIndex.DistanceFieldAlpha:
+                        return DistanceFieldAlpha;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         return AmbientOcclusion;
                     case TextureSet_FieldIndex.Opacity:
@@ -557,14 +788,47 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.NormalGloss:
                         this.NormalGloss = ex;
                         break;
+                    case TextureSet_FieldIndex.Wrinkles:
+                        this.Wrinkles = ex;
+                        break;
+                    case TextureSet_FieldIndex.Glow:
+                        this.Glow = ex;
+                        break;
+                    case TextureSet_FieldIndex.Height:
+                        this.Height = ex;
+                        break;
+                    case TextureSet_FieldIndex.Environment:
+                        this.Environment = ex;
+                        break;
+                    case TextureSet_FieldIndex.SmoothSpec:
+                        this.SmoothSpec = ex;
+                        break;
                     case TextureSet_FieldIndex.Metal:
                         this.Metal = ex;
                         break;
                     case TextureSet_FieldIndex.Rough:
                         this.Rough = ex;
                         break;
+                    case TextureSet_FieldIndex.Flow:
+                        this.Flow = ex;
+                        break;
+                    case TextureSet_FieldIndex.DetailSelection:
+                        this.DetailSelection = ex;
+                        break;
+                    case TextureSet_FieldIndex.Detail0:
+                        this.Detail0 = ex;
+                        break;
+                    case TextureSet_FieldIndex.Detail1:
+                        this.Detail1 = ex;
+                        break;
+                    case TextureSet_FieldIndex.Detail2:
+                        this.Detail2 = ex;
+                        break;
                     case TextureSet_FieldIndex.Detail3:
                         this.Detail3 = ex;
+                        break;
+                    case TextureSet_FieldIndex.DistanceFieldAlpha:
+                        this.DistanceFieldAlpha = ex;
                         break;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         this.AmbientOcclusion = ex;
@@ -607,14 +871,47 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.NormalGloss:
                         this.NormalGloss = (Exception?)obj;
                         break;
+                    case TextureSet_FieldIndex.Wrinkles:
+                        this.Wrinkles = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.Glow:
+                        this.Glow = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.Height:
+                        this.Height = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.Environment:
+                        this.Environment = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.SmoothSpec:
+                        this.SmoothSpec = (Exception?)obj;
+                        break;
                     case TextureSet_FieldIndex.Metal:
                         this.Metal = (Exception?)obj;
                         break;
                     case TextureSet_FieldIndex.Rough:
                         this.Rough = (Exception?)obj;
                         break;
+                    case TextureSet_FieldIndex.Flow:
+                        this.Flow = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.DetailSelection:
+                        this.DetailSelection = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.Detail0:
+                        this.Detail0 = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.Detail1:
+                        this.Detail1 = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.Detail2:
+                        this.Detail2 = (Exception?)obj;
+                        break;
                     case TextureSet_FieldIndex.Detail3:
                         this.Detail3 = (Exception?)obj;
+                        break;
+                    case TextureSet_FieldIndex.DistanceFieldAlpha:
+                        this.DistanceFieldAlpha = (Exception?)obj;
                         break;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         this.AmbientOcclusion = (Exception?)obj;
@@ -645,9 +942,20 @@ namespace Mutagen.Bethesda.Starfield
                 if (DirtinessScale != null) return true;
                 if (Diffuse != null) return true;
                 if (NormalGloss != null) return true;
+                if (Wrinkles != null) return true;
+                if (Glow != null) return true;
+                if (Height != null) return true;
+                if (Environment != null) return true;
+                if (SmoothSpec != null) return true;
                 if (Metal != null) return true;
                 if (Rough != null) return true;
+                if (Flow != null) return true;
+                if (DetailSelection != null) return true;
+                if (Detail0 != null) return true;
+                if (Detail1 != null) return true;
+                if (Detail2 != null) return true;
                 if (Detail3 != null) return true;
+                if (DistanceFieldAlpha != null) return true;
                 if (AmbientOcclusion != null) return true;
                 if (Opacity != null) return true;
                 if (Decal != null) return true;
@@ -691,13 +999,46 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NormalGloss, "NormalGloss");
                 }
                 {
+                    sb.AppendItem(Wrinkles, "Wrinkles");
+                }
+                {
+                    sb.AppendItem(Glow, "Glow");
+                }
+                {
+                    sb.AppendItem(Height, "Height");
+                }
+                {
+                    sb.AppendItem(Environment, "Environment");
+                }
+                {
+                    sb.AppendItem(SmoothSpec, "SmoothSpec");
+                }
+                {
                     sb.AppendItem(Metal, "Metal");
                 }
                 {
                     sb.AppendItem(Rough, "Rough");
                 }
                 {
+                    sb.AppendItem(Flow, "Flow");
+                }
+                {
+                    sb.AppendItem(DetailSelection, "DetailSelection");
+                }
+                {
+                    sb.AppendItem(Detail0, "Detail0");
+                }
+                {
+                    sb.AppendItem(Detail1, "Detail1");
+                }
+                {
+                    sb.AppendItem(Detail2, "Detail2");
+                }
+                {
                     sb.AppendItem(Detail3, "Detail3");
+                }
+                {
+                    sb.AppendItem(DistanceFieldAlpha, "DistanceFieldAlpha");
                 }
                 {
                     sb.AppendItem(AmbientOcclusion, "AmbientOcclusion");
@@ -725,9 +1066,20 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DirtinessScale = this.DirtinessScale.Combine(rhs.DirtinessScale);
                 ret.Diffuse = this.Diffuse.Combine(rhs.Diffuse);
                 ret.NormalGloss = this.NormalGloss.Combine(rhs.NormalGloss);
+                ret.Wrinkles = this.Wrinkles.Combine(rhs.Wrinkles);
+                ret.Glow = this.Glow.Combine(rhs.Glow);
+                ret.Height = this.Height.Combine(rhs.Height);
+                ret.Environment = this.Environment.Combine(rhs.Environment);
+                ret.SmoothSpec = this.SmoothSpec.Combine(rhs.SmoothSpec);
                 ret.Metal = this.Metal.Combine(rhs.Metal);
                 ret.Rough = this.Rough.Combine(rhs.Rough);
+                ret.Flow = this.Flow.Combine(rhs.Flow);
+                ret.DetailSelection = this.DetailSelection.Combine(rhs.DetailSelection);
+                ret.Detail0 = this.Detail0.Combine(rhs.Detail0);
+                ret.Detail1 = this.Detail1.Combine(rhs.Detail1);
+                ret.Detail2 = this.Detail2.Combine(rhs.Detail2);
                 ret.Detail3 = this.Detail3.Combine(rhs.Detail3);
+                ret.DistanceFieldAlpha = this.DistanceFieldAlpha.Combine(rhs.DistanceFieldAlpha);
                 ret.AmbientOcclusion = this.AmbientOcclusion.Combine(rhs.AmbientOcclusion);
                 ret.Opacity = this.Opacity.Combine(rhs.Opacity);
                 ret.Decal = this.Decal.Combine(rhs.Decal, (l, r) => l.Combine(r));
@@ -760,9 +1112,20 @@ namespace Mutagen.Bethesda.Starfield
             public bool DirtinessScale;
             public bool Diffuse;
             public bool NormalGloss;
+            public bool Wrinkles;
+            public bool Glow;
+            public bool Height;
+            public bool Environment;
+            public bool SmoothSpec;
             public bool Metal;
             public bool Rough;
+            public bool Flow;
+            public bool DetailSelection;
+            public bool Detail0;
+            public bool Detail1;
+            public bool Detail2;
             public bool Detail3;
+            public bool DistanceFieldAlpha;
             public bool AmbientOcclusion;
             public bool Opacity;
             public Decal.TranslationMask? Decal;
@@ -779,9 +1142,20 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = defaultOn;
                 this.Diffuse = defaultOn;
                 this.NormalGloss = defaultOn;
+                this.Wrinkles = defaultOn;
+                this.Glow = defaultOn;
+                this.Height = defaultOn;
+                this.Environment = defaultOn;
+                this.SmoothSpec = defaultOn;
                 this.Metal = defaultOn;
                 this.Rough = defaultOn;
+                this.Flow = defaultOn;
+                this.DetailSelection = defaultOn;
+                this.Detail0 = defaultOn;
+                this.Detail1 = defaultOn;
+                this.Detail2 = defaultOn;
                 this.Detail3 = defaultOn;
+                this.DistanceFieldAlpha = defaultOn;
                 this.AmbientOcclusion = defaultOn;
                 this.Opacity = defaultOn;
                 this.Flags = defaultOn;
@@ -798,9 +1172,20 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DirtinessScale, null));
                 ret.Add((Diffuse, null));
                 ret.Add((NormalGloss, null));
+                ret.Add((Wrinkles, null));
+                ret.Add((Glow, null));
+                ret.Add((Height, null));
+                ret.Add((Environment, null));
+                ret.Add((SmoothSpec, null));
                 ret.Add((Metal, null));
                 ret.Add((Rough, null));
+                ret.Add((Flow, null));
+                ret.Add((DetailSelection, null));
+                ret.Add((Detail0, null));
+                ret.Add((Detail1, null));
+                ret.Add((Detail2, null));
                 ret.Add((Detail3, null));
+                ret.Add((DistanceFieldAlpha, null));
                 ret.Add((AmbientOcclusion, null));
                 ret.Add((Opacity, null));
                 ret.Add((Decal != null ? Decal.OnOverall : DefaultOn, Decal?.GetCrystal()));
@@ -972,9 +1357,20 @@ namespace Mutagen.Bethesda.Starfield
         new Single DirtinessScale { get; set; }
         new String? Diffuse { get; set; }
         new String? NormalGloss { get; set; }
+        new String? Wrinkles { get; set; }
+        new String? Glow { get; set; }
+        new String? Height { get; set; }
+        new String? Environment { get; set; }
+        new String? SmoothSpec { get; set; }
         new String? Metal { get; set; }
         new String? Rough { get; set; }
+        new String? Flow { get; set; }
+        new String? DetailSelection { get; set; }
+        new String? Detail0 { get; set; }
+        new String? Detail1 { get; set; }
+        new String? Detail2 { get; set; }
         new String? Detail3 { get; set; }
+        new String? DistanceFieldAlpha { get; set; }
         new String? AmbientOcclusion { get; set; }
         new String? Opacity { get; set; }
         new Decal? Decal { get; set; }
@@ -1021,9 +1417,20 @@ namespace Mutagen.Bethesda.Starfield
         Single DirtinessScale { get; }
         String? Diffuse { get; }
         String? NormalGloss { get; }
+        String? Wrinkles { get; }
+        String? Glow { get; }
+        String? Height { get; }
+        String? Environment { get; }
+        String? SmoothSpec { get; }
         String? Metal { get; }
         String? Rough { get; }
+        String? Flow { get; }
+        String? DetailSelection { get; }
+        String? Detail0 { get; }
+        String? Detail1 { get; }
+        String? Detail2 { get; }
         String? Detail3 { get; }
+        String? DistanceFieldAlpha { get; }
         String? AmbientOcclusion { get; }
         String? Opacity { get; }
         IDecalGetter? Decal { get; }
@@ -1212,14 +1619,25 @@ namespace Mutagen.Bethesda.Starfield
         DirtinessScale = 11,
         Diffuse = 12,
         NormalGloss = 13,
-        Metal = 14,
-        Rough = 15,
-        Detail3 = 16,
-        AmbientOcclusion = 17,
-        Opacity = 18,
-        Decal = 19,
-        Flags = 20,
-        Material = 21,
+        Wrinkles = 14,
+        Glow = 15,
+        Height = 16,
+        Environment = 17,
+        SmoothSpec = 18,
+        Metal = 19,
+        Rough = 20,
+        Flow = 21,
+        DetailSelection = 22,
+        Detail0 = 23,
+        Detail1 = 24,
+        Detail2 = 25,
+        Detail3 = 26,
+        DistanceFieldAlpha = 27,
+        AmbientOcclusion = 28,
+        Opacity = 29,
+        Decal = 30,
+        Flags = 31,
+        Material = 32,
     }
     #endregion
 
@@ -1230,9 +1648,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 13;
+        public const ushort AdditionalFieldCount = 24;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 33;
 
         public static readonly Type MaskType = typeof(TextureSet.Mask<>);
 
@@ -1271,9 +1689,20 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.ODTY,
                 RecordTypes.TX00,
                 RecordTypes.TX01,
+                RecordTypes.TX02,
+                RecordTypes.TX03,
+                RecordTypes.TX04,
+                RecordTypes.TX05,
+                RecordTypes.TX07,
                 RecordTypes.TX08,
                 RecordTypes.TX09,
+                RecordTypes.TX10,
+                RecordTypes.TX11,
+                RecordTypes.TX12,
+                RecordTypes.TX13,
+                RecordTypes.TX14,
                 RecordTypes.TX15,
+                RecordTypes.TX16,
                 RecordTypes.TX17,
                 RecordTypes.TX19,
                 RecordTypes.DODT,
@@ -1328,9 +1757,20 @@ namespace Mutagen.Bethesda.Starfield
             item.DirtinessScale = default(Single);
             item.Diffuse = default;
             item.NormalGloss = default;
+            item.Wrinkles = default;
+            item.Glow = default;
+            item.Height = default;
+            item.Environment = default;
+            item.SmoothSpec = default;
             item.Metal = default;
             item.Rough = default;
+            item.Flow = default;
+            item.DetailSelection = default;
+            item.Detail0 = default;
+            item.Detail1 = default;
+            item.Detail2 = default;
             item.Detail3 = default;
+            item.DistanceFieldAlpha = default;
             item.AmbientOcclusion = default;
             item.Opacity = default;
             item.Decal = null;
@@ -1430,9 +1870,20 @@ namespace Mutagen.Bethesda.Starfield
             ret.DirtinessScale = item.DirtinessScale.EqualsWithin(rhs.DirtinessScale);
             ret.Diffuse = string.Equals(item.Diffuse, rhs.Diffuse);
             ret.NormalGloss = string.Equals(item.NormalGloss, rhs.NormalGloss);
+            ret.Wrinkles = string.Equals(item.Wrinkles, rhs.Wrinkles);
+            ret.Glow = string.Equals(item.Glow, rhs.Glow);
+            ret.Height = string.Equals(item.Height, rhs.Height);
+            ret.Environment = string.Equals(item.Environment, rhs.Environment);
+            ret.SmoothSpec = string.Equals(item.SmoothSpec, rhs.SmoothSpec);
             ret.Metal = string.Equals(item.Metal, rhs.Metal);
             ret.Rough = string.Equals(item.Rough, rhs.Rough);
+            ret.Flow = string.Equals(item.Flow, rhs.Flow);
+            ret.DetailSelection = string.Equals(item.DetailSelection, rhs.DetailSelection);
+            ret.Detail0 = string.Equals(item.Detail0, rhs.Detail0);
+            ret.Detail1 = string.Equals(item.Detail1, rhs.Detail1);
+            ret.Detail2 = string.Equals(item.Detail2, rhs.Detail2);
             ret.Detail3 = string.Equals(item.Detail3, rhs.Detail3);
+            ret.DistanceFieldAlpha = string.Equals(item.DistanceFieldAlpha, rhs.DistanceFieldAlpha);
             ret.AmbientOcclusion = string.Equals(item.AmbientOcclusion, rhs.AmbientOcclusion);
             ret.Opacity = string.Equals(item.Opacity, rhs.Opacity);
             ret.Decal = EqualsMaskHelper.EqualsHelper(
@@ -1514,6 +1965,31 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NormalGlossItem, "NormalGloss");
             }
+            if ((printMask?.Wrinkles ?? true)
+                && item.Wrinkles is {} WrinklesItem)
+            {
+                sb.AppendItem(WrinklesItem, "Wrinkles");
+            }
+            if ((printMask?.Glow ?? true)
+                && item.Glow is {} GlowItem)
+            {
+                sb.AppendItem(GlowItem, "Glow");
+            }
+            if ((printMask?.Height ?? true)
+                && item.Height is {} HeightItem)
+            {
+                sb.AppendItem(HeightItem, "Height");
+            }
+            if ((printMask?.Environment ?? true)
+                && item.Environment is {} EnvironmentItem)
+            {
+                sb.AppendItem(EnvironmentItem, "Environment");
+            }
+            if ((printMask?.SmoothSpec ?? true)
+                && item.SmoothSpec is {} SmoothSpecItem)
+            {
+                sb.AppendItem(SmoothSpecItem, "SmoothSpec");
+            }
             if ((printMask?.Metal ?? true)
                 && item.Metal is {} MetalItem)
             {
@@ -1524,10 +2000,40 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(RoughItem, "Rough");
             }
+            if ((printMask?.Flow ?? true)
+                && item.Flow is {} FlowItem)
+            {
+                sb.AppendItem(FlowItem, "Flow");
+            }
+            if ((printMask?.DetailSelection ?? true)
+                && item.DetailSelection is {} DetailSelectionItem)
+            {
+                sb.AppendItem(DetailSelectionItem, "DetailSelection");
+            }
+            if ((printMask?.Detail0 ?? true)
+                && item.Detail0 is {} Detail0Item)
+            {
+                sb.AppendItem(Detail0Item, "Detail0");
+            }
+            if ((printMask?.Detail1 ?? true)
+                && item.Detail1 is {} Detail1Item)
+            {
+                sb.AppendItem(Detail1Item, "Detail1");
+            }
+            if ((printMask?.Detail2 ?? true)
+                && item.Detail2 is {} Detail2Item)
+            {
+                sb.AppendItem(Detail2Item, "Detail2");
+            }
             if ((printMask?.Detail3 ?? true)
                 && item.Detail3 is {} Detail3Item)
             {
                 sb.AppendItem(Detail3Item, "Detail3");
+            }
+            if ((printMask?.DistanceFieldAlpha ?? true)
+                && item.DistanceFieldAlpha is {} DistanceFieldAlphaItem)
+            {
+                sb.AppendItem(DistanceFieldAlphaItem, "DistanceFieldAlpha");
             }
             if ((printMask?.AmbientOcclusion ?? true)
                 && item.AmbientOcclusion is {} AmbientOcclusionItem)
@@ -1639,6 +2145,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.NormalGloss, rhs.NormalGloss)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Wrinkles) ?? true))
+            {
+                if (!string.Equals(lhs.Wrinkles, rhs.Wrinkles)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Glow) ?? true))
+            {
+                if (!string.Equals(lhs.Glow, rhs.Glow)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Height) ?? true))
+            {
+                if (!string.Equals(lhs.Height, rhs.Height)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Environment) ?? true))
+            {
+                if (!string.Equals(lhs.Environment, rhs.Environment)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.SmoothSpec) ?? true))
+            {
+                if (!string.Equals(lhs.SmoothSpec, rhs.SmoothSpec)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Metal) ?? true))
             {
                 if (!string.Equals(lhs.Metal, rhs.Metal)) return false;
@@ -1647,9 +2173,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Rough, rhs.Rough)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Flow) ?? true))
+            {
+                if (!string.Equals(lhs.Flow, rhs.Flow)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.DetailSelection) ?? true))
+            {
+                if (!string.Equals(lhs.DetailSelection, rhs.DetailSelection)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail0) ?? true))
+            {
+                if (!string.Equals(lhs.Detail0, rhs.Detail0)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail1) ?? true))
+            {
+                if (!string.Equals(lhs.Detail1, rhs.Detail1)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail2) ?? true))
+            {
+                if (!string.Equals(lhs.Detail2, rhs.Detail2)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail3) ?? true))
             {
                 if (!string.Equals(lhs.Detail3, rhs.Detail3)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.DistanceFieldAlpha) ?? true))
+            {
+                if (!string.Equals(lhs.DistanceFieldAlpha, rhs.DistanceFieldAlpha)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.AmbientOcclusion) ?? true))
             {
@@ -1717,6 +2267,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(NormalGlossitem);
             }
+            if (item.Wrinkles is {} Wrinklesitem)
+            {
+                hash.Add(Wrinklesitem);
+            }
+            if (item.Glow is {} Glowitem)
+            {
+                hash.Add(Glowitem);
+            }
+            if (item.Height is {} Heightitem)
+            {
+                hash.Add(Heightitem);
+            }
+            if (item.Environment is {} Environmentitem)
+            {
+                hash.Add(Environmentitem);
+            }
+            if (item.SmoothSpec is {} SmoothSpecitem)
+            {
+                hash.Add(SmoothSpecitem);
+            }
             if (item.Metal is {} Metalitem)
             {
                 hash.Add(Metalitem);
@@ -1725,9 +2295,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Roughitem);
             }
+            if (item.Flow is {} Flowitem)
+            {
+                hash.Add(Flowitem);
+            }
+            if (item.DetailSelection is {} DetailSelectionitem)
+            {
+                hash.Add(DetailSelectionitem);
+            }
+            if (item.Detail0 is {} Detail0item)
+            {
+                hash.Add(Detail0item);
+            }
+            if (item.Detail1 is {} Detail1item)
+            {
+                hash.Add(Detail1item);
+            }
+            if (item.Detail2 is {} Detail2item)
+            {
+                hash.Add(Detail2item);
+            }
             if (item.Detail3 is {} Detail3item)
             {
                 hash.Add(Detail3item);
+            }
+            if (item.DistanceFieldAlpha is {} DistanceFieldAlphaitem)
+            {
+                hash.Add(DistanceFieldAlphaitem);
             }
             if (item.AmbientOcclusion is {} AmbientOcclusionitem)
             {
@@ -1938,6 +2532,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NormalGloss = rhs.NormalGloss;
             }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Wrinkles) ?? true))
+            {
+                item.Wrinkles = rhs.Wrinkles;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Glow) ?? true))
+            {
+                item.Glow = rhs.Glow;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Height) ?? true))
+            {
+                item.Height = rhs.Height;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Environment) ?? true))
+            {
+                item.Environment = rhs.Environment;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.SmoothSpec) ?? true))
+            {
+                item.SmoothSpec = rhs.SmoothSpec;
+            }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Metal) ?? true))
             {
                 item.Metal = rhs.Metal;
@@ -1946,9 +2560,33 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Rough = rhs.Rough;
             }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Flow) ?? true))
+            {
+                item.Flow = rhs.Flow;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.DetailSelection) ?? true))
+            {
+                item.DetailSelection = rhs.DetailSelection;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail0) ?? true))
+            {
+                item.Detail0 = rhs.Detail0;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail1) ?? true))
+            {
+                item.Detail1 = rhs.Detail1;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail2) ?? true))
+            {
+                item.Detail2 = rhs.Detail2;
+            }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail3) ?? true))
             {
                 item.Detail3 = rhs.Detail3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.DistanceFieldAlpha) ?? true))
+            {
+                item.DistanceFieldAlpha = rhs.DistanceFieldAlpha;
             }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.AmbientOcclusion) ?? true))
             {
@@ -2189,6 +2827,31 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
+                item: item.Wrinkles,
+                header: translationParams.ConvertToCustom(RecordTypes.TX02),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Glow,
+                header: translationParams.ConvertToCustom(RecordTypes.TX03),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Height,
+                header: translationParams.ConvertToCustom(RecordTypes.TX04),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Environment,
+                header: translationParams.ConvertToCustom(RecordTypes.TX05),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.SmoothSpec,
+                header: translationParams.ConvertToCustom(RecordTypes.TX07),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
                 item: item.Metal,
                 header: translationParams.ConvertToCustom(RecordTypes.TX08),
                 binaryType: StringBinaryType.NullTerminate);
@@ -2199,8 +2862,38 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
+                item: item.Flow,
+                header: translationParams.ConvertToCustom(RecordTypes.TX10),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.DetailSelection,
+                header: translationParams.ConvertToCustom(RecordTypes.TX11),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Detail0,
+                header: translationParams.ConvertToCustom(RecordTypes.TX12),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Detail1,
+                header: translationParams.ConvertToCustom(RecordTypes.TX13),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Detail2,
+                header: translationParams.ConvertToCustom(RecordTypes.TX14),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
                 item: item.Detail3,
                 header: translationParams.ConvertToCustom(RecordTypes.TX15),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.DistanceFieldAlpha,
+                header: translationParams.ConvertToCustom(RecordTypes.TX16),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -2343,6 +3036,61 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.NormalGloss;
                 }
+                case RecordTypeInts.TX02:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Wrinkles");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Wrinkles = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Wrinkles;
+                }
+                case RecordTypeInts.TX03:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Glow");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Glow = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Glow;
+                }
+                case RecordTypeInts.TX04:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Height");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Height = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Height;
+                }
+                case RecordTypeInts.TX05:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Environment");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Environment = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Environment;
+                }
+                case RecordTypeInts.TX07:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SmoothSpec");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.SmoothSpec = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.SmoothSpec;
+                }
                 case RecordTypeInts.TX08:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Metal");
@@ -2365,6 +3113,61 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Rough;
                 }
+                case RecordTypeInts.TX10:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flow");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Flow = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Flow;
+                }
+                case RecordTypeInts.TX11:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DetailSelection");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.DetailSelection = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.DetailSelection;
+                }
+                case RecordTypeInts.TX12:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Detail0");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Detail0 = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Detail0;
+                }
+                case RecordTypeInts.TX13:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Detail1");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Detail1 = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Detail1;
+                }
+                case RecordTypeInts.TX14:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Detail2");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Detail2 = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Detail2;
+                }
                 case RecordTypeInts.TX15:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Detail3");
@@ -2375,6 +3178,17 @@ namespace Mutagen.Bethesda.Starfield
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)TextureSet_FieldIndex.Detail3;
+                }
+                case RecordTypeInts.TX16:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DistanceFieldAlpha");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.DistanceFieldAlpha = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.DistanceFieldAlpha;
                 }
                 case RecordTypeInts.TX17:
                 {
@@ -2513,6 +3327,26 @@ namespace Mutagen.Bethesda.Starfield
         private int? _NormalGlossLocation;
         public String? NormalGloss => _NormalGlossLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NormalGlossLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
+        #region Wrinkles
+        private int? _WrinklesLocation;
+        public String? Wrinkles => _WrinklesLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _WrinklesLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region Glow
+        private int? _GlowLocation;
+        public String? Glow => _GlowLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _GlowLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region Height
+        private int? _HeightLocation;
+        public String? Height => _HeightLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _HeightLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region Environment
+        private int? _EnvironmentLocation;
+        public String? Environment => _EnvironmentLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EnvironmentLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region SmoothSpec
+        private int? _SmoothSpecLocation;
+        public String? SmoothSpec => _SmoothSpecLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SmoothSpecLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
         #region Metal
         private int? _MetalLocation;
         public String? Metal => _MetalLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MetalLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
@@ -2521,9 +3355,33 @@ namespace Mutagen.Bethesda.Starfield
         private int? _RoughLocation;
         public String? Rough => _RoughLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _RoughLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
+        #region Flow
+        private int? _FlowLocation;
+        public String? Flow => _FlowLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FlowLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region DetailSelection
+        private int? _DetailSelectionLocation;
+        public String? DetailSelection => _DetailSelectionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DetailSelectionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region Detail0
+        private int? _Detail0Location;
+        public String? Detail0 => _Detail0Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _Detail0Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region Detail1
+        private int? _Detail1Location;
+        public String? Detail1 => _Detail1Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _Detail1Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region Detail2
+        private int? _Detail2Location;
+        public String? Detail2 => _Detail2Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _Detail2Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
         #region Detail3
         private int? _Detail3Location;
         public String? Detail3 => _Detail3Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _Detail3Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region DistanceFieldAlpha
+        private int? _DistanceFieldAlphaLocation;
+        public String? DistanceFieldAlpha => _DistanceFieldAlphaLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DistanceFieldAlphaLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region AmbientOcclusion
         private int? _AmbientOcclusionLocation;
@@ -2644,6 +3502,31 @@ namespace Mutagen.Bethesda.Starfield
                     _NormalGlossLocation = (stream.Position - offset);
                     return (int)TextureSet_FieldIndex.NormalGloss;
                 }
+                case RecordTypeInts.TX02:
+                {
+                    _WrinklesLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Wrinkles;
+                }
+                case RecordTypeInts.TX03:
+                {
+                    _GlowLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Glow;
+                }
+                case RecordTypeInts.TX04:
+                {
+                    _HeightLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Height;
+                }
+                case RecordTypeInts.TX05:
+                {
+                    _EnvironmentLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Environment;
+                }
+                case RecordTypeInts.TX07:
+                {
+                    _SmoothSpecLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.SmoothSpec;
+                }
                 case RecordTypeInts.TX08:
                 {
                     _MetalLocation = (stream.Position - offset);
@@ -2654,10 +3537,40 @@ namespace Mutagen.Bethesda.Starfield
                     _RoughLocation = (stream.Position - offset);
                     return (int)TextureSet_FieldIndex.Rough;
                 }
+                case RecordTypeInts.TX10:
+                {
+                    _FlowLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Flow;
+                }
+                case RecordTypeInts.TX11:
+                {
+                    _DetailSelectionLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.DetailSelection;
+                }
+                case RecordTypeInts.TX12:
+                {
+                    _Detail0Location = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Detail0;
+                }
+                case RecordTypeInts.TX13:
+                {
+                    _Detail1Location = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Detail1;
+                }
+                case RecordTypeInts.TX14:
+                {
+                    _Detail2Location = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Detail2;
+                }
                 case RecordTypeInts.TX15:
                 {
                     _Detail3Location = (stream.Position - offset);
                     return (int)TextureSet_FieldIndex.Detail3;
+                }
+                case RecordTypeInts.TX16:
+                {
+                    _DistanceFieldAlphaLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.DistanceFieldAlpha;
                 }
                 case RecordTypeInts.TX17:
                 {

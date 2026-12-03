@@ -206,7 +206,7 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     private MergedGroup<IActorValueModulationGetter>? _actorValueModulations;
     private MergedGroup<IChallengeGetter>? _challenges;
     private MergedGroup<IFacialExpressionGetter>? _facialExpressions;
-    private MergedGroup<IPERSGetter>? _pERS;
+    private MergedGroup<IPersistentIdsFormGetter>? _persistentIds;
     private MergedGroup<IGameplayOptionGetter>? _gameplayOptions;
     private MergedGroup<IGameplayOptionsGroupGetter>? _gameplayOptionsGroups;
     private MergedGroup<IGravityWielderEffectDataGetter>? _gravityWielderEffectDatas;
@@ -773,9 +773,9 @@ internal class StarfieldMultiModOverlay : IStarfieldModDisposableGetter
     public IStarfieldGroupGetter<IFacialExpressionGetter> FacialExpressions =>
         _facialExpressions ??= new MergedGroup<IFacialExpressionGetter>(
             _sourceMods.Select(m => m.FacialExpressions));
-    public IStarfieldGroupGetter<IPERSGetter> PERS =>
-        _pERS ??= new MergedGroup<IPERSGetter>(
-            _sourceMods.Select(m => m.PERS));
+    public IStarfieldGroupGetter<IPersistentIdsFormGetter> PersistentIds =>
+        _persistentIds ??= new MergedGroup<IPersistentIdsFormGetter>(
+            _sourceMods.Select(m => m.PersistentIds));
     public IStarfieldGroupGetter<IGameplayOptionGetter> GameplayOptions =>
         _gameplayOptions ??= new MergedGroup<IGameplayOptionGetter>(
             _sourceMods.Select(m => m.GameplayOptions));
@@ -1633,7 +1633,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     public IFormLinkNullableGetter<IAmbienceSetGetter> AmbienceSet => _primary.AmbienceSet;
     public String? EnvironmentMap => _primary.EnvironmentMap;
     public String? WaterEnvironmentMap => _primary.WaterEnvironmentMap;
-    public IReadOnlyList<ICellXCLAItemGetter> XCLAs => _primary.XCLAs;
+    public IReadOnlyList<ICellLightLayerGetter> LightLayers => _primary.LightLayers;
     public Single? GravityScale => _primary.GravityScale;
     public IReadOnlyList<IFormLinkGetter<ILandscapeTextureGetter>> LandscapeTextures => _primary.LandscapeTextures;
     public IReadOnlyList<P2Int16>? CellWaterHeightLocations => _primary.CellWaterHeightLocations;
@@ -1851,8 +1851,8 @@ internal class MergedWorldspaceCell : ICellGetter
     public ICellMaxHeightDataGetter? MaxHeightData => _primary.MaxHeightData;
     public IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate => _primary.LightingTemplate;
     public Single? WaterHeight => _primary.WaterHeight;
-    public Single? XILS => _primary.XILS;
-    public IReadOnlyList<ICellXCLAItemGetter> XCLAs => _primary.XCLAs;
+    public Single? IndirectLightingIntensityScale => _primary.IndirectLightingIntensityScale;
+    public IReadOnlyList<ICellLightLayerGetter> LightLayers => _primary.LightLayers;
     public IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace => _primary.ImageSpace;
     public IFormLinkNullableGetter<IRegionGetter> CellSkyRegion => _primary.CellSkyRegion;
     public IFormLinkNullableGetter<ILocationGetter> Location => _primary.Location;

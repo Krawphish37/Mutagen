@@ -52,24 +52,45 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
-        #endregion
-        #region Unknown2
-        public Int32 Unknown2 { get; set; } = default(Int32);
-        #endregion
-        #region Transform
-        private readonly IFormLink<ITransformGetter> _Transform = new FormLink<ITransformGetter>();
-        public IFormLink<ITransformGetter> Transform
+        #region InventoryIcon
+        private readonly IFormLink<ITransformGetter> _InventoryIcon = new FormLink<ITransformGetter>();
+        public IFormLink<ITransformGetter> InventoryIcon
         {
-            get => _Transform;
-            set => _Transform.SetTo(value);
+            get => _InventoryIcon;
+            set => _InventoryIcon.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<ITransformGetter> IPTTAGetter.Transform => this.Transform;
+        IFormLinkGetter<ITransformGetter> IPTTAGetter.InventoryIcon => this.InventoryIcon;
         #endregion
-        #region Unknown3
-        public Int32 Unknown3 { get; set; } = default(Int32);
+        #region Outpost
+        private readonly IFormLink<ITransformGetter> _Outpost = new FormLink<ITransformGetter>();
+        public IFormLink<ITransformGetter> Outpost
+        {
+            get => _Outpost;
+            set => _Outpost.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<ITransformGetter> IPTTAGetter.Outpost => this.Outpost;
+        #endregion
+        #region Ship
+        private readonly IFormLink<ITransformGetter> _Ship = new FormLink<ITransformGetter>();
+        public IFormLink<ITransformGetter> Ship
+        {
+            get => _Ship;
+            set => _Ship.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<ITransformGetter> IPTTAGetter.Ship => this.Ship;
+        #endregion
+        #region Preview
+        private readonly IFormLink<ITransformGetter> _Preview = new FormLink<ITransformGetter>();
+        public IFormLink<ITransformGetter> Preview
+        {
+            get => _Preview;
+            set => _Preview.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<ITransformGetter> IPTTAGetter.Preview => this.Preview;
         #endregion
 
         #region To String
@@ -110,22 +131,22 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Unknown = initialValue;
-                this.Unknown2 = initialValue;
-                this.Transform = initialValue;
-                this.Unknown3 = initialValue;
+                this.InventoryIcon = initialValue;
+                this.Outpost = initialValue;
+                this.Ship = initialValue;
+                this.Preview = initialValue;
             }
 
             public Mask(
-                TItem Unknown,
-                TItem Unknown2,
-                TItem Transform,
-                TItem Unknown3)
+                TItem InventoryIcon,
+                TItem Outpost,
+                TItem Ship,
+                TItem Preview)
             {
-                this.Unknown = Unknown;
-                this.Unknown2 = Unknown2;
-                this.Transform = Transform;
-                this.Unknown3 = Unknown3;
+                this.InventoryIcon = InventoryIcon;
+                this.Outpost = Outpost;
+                this.Ship = Ship;
+                this.Preview = Preview;
             }
 
             #pragma warning disable CS8618
@@ -137,10 +158,10 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown;
-            public TItem Unknown2;
-            public TItem Transform;
-            public TItem Unknown3;
+            public TItem InventoryIcon;
+            public TItem Outpost;
+            public TItem Ship;
+            public TItem Preview;
             #endregion
 
             #region Equals
@@ -153,19 +174,19 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Transform, rhs.Transform)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.InventoryIcon, rhs.InventoryIcon)) return false;
+                if (!object.Equals(this.Outpost, rhs.Outpost)) return false;
+                if (!object.Equals(this.Ship, rhs.Ship)) return false;
+                if (!object.Equals(this.Preview, rhs.Preview)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown);
-                hash.Add(this.Unknown2);
-                hash.Add(this.Transform);
-                hash.Add(this.Unknown3);
+                hash.Add(this.InventoryIcon);
+                hash.Add(this.Outpost);
+                hash.Add(this.Ship);
+                hash.Add(this.Preview);
                 return hash.ToHashCode();
             }
 
@@ -174,10 +195,10 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Unknown)) return false;
-                if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Transform)) return false;
-                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.InventoryIcon)) return false;
+                if (!eval(this.Outpost)) return false;
+                if (!eval(this.Ship)) return false;
+                if (!eval(this.Preview)) return false;
                 return true;
             }
             #endregion
@@ -185,10 +206,10 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Unknown)) return true;
-                if (eval(this.Unknown2)) return true;
-                if (eval(this.Transform)) return true;
-                if (eval(this.Unknown3)) return true;
+                if (eval(this.InventoryIcon)) return true;
+                if (eval(this.Outpost)) return true;
+                if (eval(this.Ship)) return true;
+                if (eval(this.Preview)) return true;
                 return false;
             }
             #endregion
@@ -203,10 +224,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Unknown = eval(this.Unknown);
-                obj.Unknown2 = eval(this.Unknown2);
-                obj.Transform = eval(this.Transform);
-                obj.Unknown3 = eval(this.Unknown3);
+                obj.InventoryIcon = eval(this.InventoryIcon);
+                obj.Outpost = eval(this.Outpost);
+                obj.Ship = eval(this.Ship);
+                obj.Preview = eval(this.Preview);
             }
             #endregion
 
@@ -225,21 +246,21 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PTTA.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.InventoryIcon ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(InventoryIcon, "InventoryIcon");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.Outpost ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(Outpost, "Outpost");
                     }
-                    if (printMask?.Transform ?? true)
+                    if (printMask?.Ship ?? true)
                     {
-                        sb.AppendItem(Transform, "Transform");
+                        sb.AppendItem(Ship, "Ship");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.Preview ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(Preview, "Preview");
                     }
                 }
             }
@@ -265,10 +286,10 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Unknown;
-            public Exception? Unknown2;
-            public Exception? Transform;
-            public Exception? Unknown3;
+            public Exception? InventoryIcon;
+            public Exception? Outpost;
+            public Exception? Ship;
+            public Exception? Preview;
             #endregion
 
             #region IErrorMask
@@ -277,14 +298,14 @@ namespace Mutagen.Bethesda.Starfield
                 PTTA_FieldIndex enu = (PTTA_FieldIndex)index;
                 switch (enu)
                 {
-                    case PTTA_FieldIndex.Unknown:
-                        return Unknown;
-                    case PTTA_FieldIndex.Unknown2:
-                        return Unknown2;
-                    case PTTA_FieldIndex.Transform:
-                        return Transform;
-                    case PTTA_FieldIndex.Unknown3:
-                        return Unknown3;
+                    case PTTA_FieldIndex.InventoryIcon:
+                        return InventoryIcon;
+                    case PTTA_FieldIndex.Outpost:
+                        return Outpost;
+                    case PTTA_FieldIndex.Ship:
+                        return Ship;
+                    case PTTA_FieldIndex.Preview:
+                        return Preview;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -295,17 +316,17 @@ namespace Mutagen.Bethesda.Starfield
                 PTTA_FieldIndex enu = (PTTA_FieldIndex)index;
                 switch (enu)
                 {
-                    case PTTA_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case PTTA_FieldIndex.InventoryIcon:
+                        this.InventoryIcon = ex;
                         break;
-                    case PTTA_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case PTTA_FieldIndex.Outpost:
+                        this.Outpost = ex;
                         break;
-                    case PTTA_FieldIndex.Transform:
-                        this.Transform = ex;
+                    case PTTA_FieldIndex.Ship:
+                        this.Ship = ex;
                         break;
-                    case PTTA_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case PTTA_FieldIndex.Preview:
+                        this.Preview = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -317,17 +338,17 @@ namespace Mutagen.Bethesda.Starfield
                 PTTA_FieldIndex enu = (PTTA_FieldIndex)index;
                 switch (enu)
                 {
-                    case PTTA_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case PTTA_FieldIndex.InventoryIcon:
+                        this.InventoryIcon = (Exception?)obj;
                         break;
-                    case PTTA_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case PTTA_FieldIndex.Outpost:
+                        this.Outpost = (Exception?)obj;
                         break;
-                    case PTTA_FieldIndex.Transform:
-                        this.Transform = (Exception?)obj;
+                    case PTTA_FieldIndex.Ship:
+                        this.Ship = (Exception?)obj;
                         break;
-                    case PTTA_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case PTTA_FieldIndex.Preview:
+                        this.Preview = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -337,10 +358,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown != null) return true;
-                if (Unknown2 != null) return true;
-                if (Transform != null) return true;
-                if (Unknown3 != null) return true;
+                if (InventoryIcon != null) return true;
+                if (Outpost != null) return true;
+                if (Ship != null) return true;
+                if (Preview != null) return true;
                 return false;
             }
             #endregion
@@ -367,16 +388,16 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(InventoryIcon, "InventoryIcon");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(Outpost, "Outpost");
                 }
                 {
-                    sb.AppendItem(Transform, "Transform");
+                    sb.AppendItem(Ship, "Ship");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(Preview, "Preview");
                 }
             }
             #endregion
@@ -386,10 +407,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Transform = this.Transform.Combine(rhs.Transform);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.InventoryIcon = this.InventoryIcon.Combine(rhs.InventoryIcon);
+                ret.Outpost = this.Outpost.Combine(rhs.Outpost);
+                ret.Ship = this.Ship.Combine(rhs.Ship);
+                ret.Preview = this.Preview.Combine(rhs.Preview);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -413,10 +434,10 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Unknown;
-            public bool Unknown2;
-            public bool Transform;
-            public bool Unknown3;
+            public bool InventoryIcon;
+            public bool Outpost;
+            public bool Ship;
+            public bool Preview;
             #endregion
 
             #region Ctors
@@ -426,10 +447,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Unknown = defaultOn;
-                this.Unknown2 = defaultOn;
-                this.Transform = defaultOn;
-                this.Unknown3 = defaultOn;
+                this.InventoryIcon = defaultOn;
+                this.Outpost = defaultOn;
+                this.Ship = defaultOn;
+                this.Preview = defaultOn;
             }
 
             #endregion
@@ -445,10 +466,10 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Unknown, null));
-                ret.Add((Unknown2, null));
-                ret.Add((Transform, null));
-                ret.Add((Unknown3, null));
+                ret.Add((InventoryIcon, null));
+                ret.Add((Outpost, null));
+                ret.Add((Ship, null));
+                ret.Add((Preview, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -527,10 +548,10 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPTTA>,
         IPTTAGetter
     {
-        new Int32 Unknown { get; set; }
-        new Int32 Unknown2 { get; set; }
-        new IFormLink<ITransformGetter> Transform { get; set; }
-        new Int32 Unknown3 { get; set; }
+        new IFormLink<ITransformGetter> InventoryIcon { get; set; }
+        new IFormLink<ITransformGetter> Outpost { get; set; }
+        new IFormLink<ITransformGetter> Ship { get; set; }
+        new IFormLink<ITransformGetter> Preview { get; set; }
     }
 
     public partial interface IPTTAGetter :
@@ -546,10 +567,10 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PTTA_Registration.Instance;
-        Int32 Unknown { get; }
-        Int32 Unknown2 { get; }
-        IFormLinkGetter<ITransformGetter> Transform { get; }
-        Int32 Unknown3 { get; }
+        IFormLinkGetter<ITransformGetter> InventoryIcon { get; }
+        IFormLinkGetter<ITransformGetter> Outpost { get; }
+        IFormLinkGetter<ITransformGetter> Ship { get; }
+        IFormLinkGetter<ITransformGetter> Preview { get; }
 
     }
 
@@ -719,10 +740,10 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PTTA_FieldIndex
     {
-        Unknown = 0,
-        Unknown2 = 1,
-        Transform = 2,
-        Unknown3 = 3,
+        InventoryIcon = 0,
+        Outpost = 1,
+        Ship = 2,
+        Preview = 3,
     }
     #endregion
 
@@ -808,16 +829,19 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPTTA item)
         {
             ClearPartial();
-            item.Unknown = default(Int32);
-            item.Unknown2 = default(Int32);
-            item.Transform.Clear();
-            item.Unknown3 = default(Int32);
+            item.InventoryIcon.Clear();
+            item.Outpost.Clear();
+            item.Ship.Clear();
+            item.Preview.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(IPTTA obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Transform.Relink(mapping);
+            obj.InventoryIcon.Relink(mapping);
+            obj.Outpost.Relink(mapping);
+            obj.Ship.Relink(mapping);
+            obj.Preview.Relink(mapping);
         }
         
         #endregion
@@ -866,10 +890,10 @@ namespace Mutagen.Bethesda.Starfield
             PTTA.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown = item.Unknown == rhs.Unknown;
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
-            ret.Transform = item.Transform.Equals(rhs.Transform);
-            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
+            ret.InventoryIcon = item.InventoryIcon.Equals(rhs.InventoryIcon);
+            ret.Outpost = item.Outpost.Equals(rhs.Outpost);
+            ret.Ship = item.Ship.Equals(rhs.Ship);
+            ret.Preview = item.Preview.Equals(rhs.Preview);
         }
         
         public string Print(
@@ -914,21 +938,21 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PTTA.Mask<bool>? printMask = null)
         {
-            if (printMask?.Unknown ?? true)
+            if (printMask?.InventoryIcon ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.InventoryIcon.FormKey, "InventoryIcon");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.Outpost ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.Outpost.FormKey, "Outpost");
             }
-            if (printMask?.Transform ?? true)
+            if (printMask?.Ship ?? true)
             {
-                sb.AppendItem(item.Transform.FormKey, "Transform");
+                sb.AppendItem(item.Ship.FormKey, "Ship");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.Preview ?? true)
             {
-                sb.AppendItem(item.Unknown3, "Unknown3");
+                sb.AppendItem(item.Preview.FormKey, "Preview");
             }
         }
         
@@ -939,21 +963,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PTTA_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PTTA_FieldIndex.InventoryIcon) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (!lhs.InventoryIcon.Equals(rhs.InventoryIcon)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PTTA_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PTTA_FieldIndex.Outpost) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (!lhs.Outpost.Equals(rhs.Outpost)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PTTA_FieldIndex.Transform) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PTTA_FieldIndex.Ship) ?? true))
             {
-                if (!lhs.Transform.Equals(rhs.Transform)) return false;
+                if (!lhs.Ship.Equals(rhs.Ship)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PTTA_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PTTA_FieldIndex.Preview) ?? true))
             {
-                if (lhs.Unknown3 != rhs.Unknown3) return false;
+                if (!lhs.Preview.Equals(rhs.Preview)) return false;
             }
             return true;
         }
@@ -961,10 +985,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPTTAGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown);
-            hash.Add(item.Unknown2);
-            hash.Add(item.Transform);
-            hash.Add(item.Unknown3);
+            hash.Add(item.InventoryIcon);
+            hash.Add(item.Outpost);
+            hash.Add(item.Ship);
+            hash.Add(item.Preview);
             return hash.ToHashCode();
         }
         
@@ -979,7 +1003,10 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IPTTAGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Transform);
+            yield return FormLinkInformation.Factory(obj.InventoryIcon);
+            yield return FormLinkInformation.Factory(obj.Outpost);
+            yield return FormLinkInformation.Factory(obj.Ship);
+            yield return FormLinkInformation.Factory(obj.Preview);
             yield break;
         }
         
@@ -998,21 +1025,21 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PTTA_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PTTA_FieldIndex.InventoryIcon) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.InventoryIcon.SetTo(rhs.InventoryIcon.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PTTA_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PTTA_FieldIndex.Outpost) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.Outpost.SetTo(rhs.Outpost.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PTTA_FieldIndex.Transform) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PTTA_FieldIndex.Ship) ?? true))
             {
-                item.Transform.SetTo(rhs.Transform.FormKey);
+                item.Ship.SetTo(rhs.Ship.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PTTA_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PTTA_FieldIndex.Preview) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3;
+                item.Preview.SetTo(rhs.Preview.FormKey);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1122,12 +1149,18 @@ namespace Mutagen.Bethesda.Starfield
             IPTTAGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Unknown);
-            writer.Write(item.Unknown2);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Transform);
-            writer.Write(item.Unknown3);
+                item: item.InventoryIcon);
+            FormLinkBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.Outpost);
+            FormLinkBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.Ship);
+            FormLinkBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.Preview);
         }
 
         public void Write(
@@ -1168,17 +1201,17 @@ namespace Mutagen.Bethesda.Starfield
             IPTTA item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InventoryIcon");
+            item.InventoryIcon.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Outpost");
+            item.Outpost.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Transform");
-            item.Transform.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Ship");
+            item.Ship.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
-            item.Unknown3 = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Preview");
+            item.Preview.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1246,10 +1279,10 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Int32 Unknown => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
-        public Int32 Unknown2 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public IFormLinkGetter<ITransformGetter> Transform => FormLinkBinaryTranslation.Instance.OverlayFactory<ITransformGetter>(_package, _structData.Span.Slice(0x8, 0x4));
-        public Int32 Unknown3 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
+        public IFormLinkGetter<ITransformGetter> InventoryIcon => FormLinkBinaryTranslation.Instance.OverlayFactory<ITransformGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public IFormLinkGetter<ITransformGetter> Outpost => FormLinkBinaryTranslation.Instance.OverlayFactory<ITransformGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        public IFormLinkGetter<ITransformGetter> Ship => FormLinkBinaryTranslation.Instance.OverlayFactory<ITransformGetter>(_package, _structData.Span.Slice(0x8, 0x4));
+        public IFormLinkGetter<ITransformGetter> Preview => FormLinkBinaryTranslation.Instance.OverlayFactory<ITransformGetter>(_package, _structData.Span.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

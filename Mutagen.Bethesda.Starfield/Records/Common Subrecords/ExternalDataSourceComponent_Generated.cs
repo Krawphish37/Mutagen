@@ -78,17 +78,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region EXASs
+        #region ComponentNames
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<String>? _EXASs;
-        public ExtendedList<String>? EXASs
+        private ExtendedList<String>? _ComponentNames;
+        public ExtendedList<String>? ComponentNames
         {
-            get => this._EXASs;
-            set => this._EXASs = value;
+            get => this._ComponentNames;
+            set => this._ComponentNames = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<String>? IExternalDataSourceComponentGetter.EXASs => _EXASs;
+        IReadOnlyList<String>? IExternalDataSourceComponentGetter.ComponentNames => _ComponentNames;
         #endregion
 
         #endregion
@@ -138,20 +138,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.ExternalBaseTemplate = initialValue;
                 this.Sources = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ExternalDataSource.Mask<TItem>?>>?>(initialValue, []);
-                this.EXASs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.ComponentNames = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.TemplateSubdata = initialValue;
             }
 
             public Mask(
                 TItem ExternalBaseTemplate,
                 TItem Sources,
-                TItem EXASs,
+                TItem ComponentNames,
                 TItem TemplateSubdata)
             : base()
             {
                 this.ExternalBaseTemplate = ExternalBaseTemplate;
                 this.Sources = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ExternalDataSource.Mask<TItem>?>>?>(Sources, []);
-                this.EXASs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(EXASs, []);
+                this.ComponentNames = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ComponentNames, []);
                 this.TemplateSubdata = TemplateSubdata;
             }
 
@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem ExternalBaseTemplate;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ExternalDataSource.Mask<TItem>?>>?>? Sources;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? EXASs;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ComponentNames;
             public TItem TemplateSubdata;
             #endregion
 
@@ -183,7 +183,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.ExternalBaseTemplate, rhs.ExternalBaseTemplate)) return false;
                 if (!object.Equals(this.Sources, rhs.Sources)) return false;
-                if (!object.Equals(this.EXASs, rhs.EXASs)) return false;
+                if (!object.Equals(this.ComponentNames, rhs.ComponentNames)) return false;
                 if (!object.Equals(this.TemplateSubdata, rhs.TemplateSubdata)) return false;
                 return true;
             }
@@ -192,7 +192,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.ExternalBaseTemplate);
                 hash.Add(this.Sources);
-                hash.Add(this.EXASs);
+                hash.Add(this.ComponentNames);
                 hash.Add(this.TemplateSubdata);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -217,12 +217,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.EXASs != null)
+                if (this.ComponentNames != null)
                 {
-                    if (!eval(this.EXASs.Overall)) return false;
-                    if (this.EXASs.Specific != null)
+                    if (!eval(this.ComponentNames.Overall)) return false;
+                    if (this.ComponentNames.Specific != null)
                     {
-                        foreach (var item in this.EXASs.Specific)
+                        foreach (var item in this.ComponentNames.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -250,12 +250,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.EXASs != null)
+                if (this.ComponentNames != null)
                 {
-                    if (eval(this.EXASs.Overall)) return true;
-                    if (this.EXASs.Specific != null)
+                    if (eval(this.ComponentNames.Overall)) return true;
+                    if (this.ComponentNames.Specific != null)
                     {
-                        foreach (var item in this.EXASs.Specific)
+                        foreach (var item in this.ComponentNames.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -293,14 +293,14 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (EXASs != null)
+                if (ComponentNames != null)
                 {
-                    obj.EXASs = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.EXASs.Overall), []);
-                    if (EXASs.Specific != null)
+                    obj.ComponentNames = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.ComponentNames.Overall), []);
+                    if (ComponentNames.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.EXASs.Specific = l;
-                        foreach (var item in EXASs.Specific)
+                        obj.ComponentNames.Specific = l;
+                        foreach (var item in ComponentNames.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -349,16 +349,16 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.EXASs?.Overall ?? true)
-                        && EXASs is {} EXASsItem)
+                    if ((printMask?.ComponentNames?.Overall ?? true)
+                        && ComponentNames is {} ComponentNamesItem)
                     {
-                        sb.AppendLine("EXASs =>");
+                        sb.AppendLine("ComponentNames =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(EXASsItem.Overall);
-                            if (EXASsItem.Specific != null)
+                            sb.AppendItem(ComponentNamesItem.Overall);
+                            if (ComponentNamesItem.Specific != null)
                             {
-                                foreach (var subItem in EXASsItem.Specific)
+                                foreach (var subItem in ComponentNamesItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -387,7 +387,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public Exception? ExternalBaseTemplate;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ExternalDataSource.ErrorMask?>>?>? Sources;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? EXASs;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ComponentNames;
             public Exception? TemplateSubdata;
             #endregion
 
@@ -401,8 +401,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ExternalBaseTemplate;
                     case ExternalDataSourceComponent_FieldIndex.Sources:
                         return Sources;
-                    case ExternalDataSourceComponent_FieldIndex.EXASs:
-                        return EXASs;
+                    case ExternalDataSourceComponent_FieldIndex.ComponentNames:
+                        return ComponentNames;
                     case ExternalDataSourceComponent_FieldIndex.TemplateSubdata:
                         return TemplateSubdata;
                     default:
@@ -421,8 +421,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ExternalDataSourceComponent_FieldIndex.Sources:
                         this.Sources = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ExternalDataSource.ErrorMask?>>?>(ex, null);
                         break;
-                    case ExternalDataSourceComponent_FieldIndex.EXASs:
-                        this.EXASs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case ExternalDataSourceComponent_FieldIndex.ComponentNames:
+                        this.ComponentNames = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     case ExternalDataSourceComponent_FieldIndex.TemplateSubdata:
                         this.TemplateSubdata = ex;
@@ -444,8 +444,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ExternalDataSourceComponent_FieldIndex.Sources:
                         this.Sources = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ExternalDataSource.ErrorMask?>>?>)obj;
                         break;
-                    case ExternalDataSourceComponent_FieldIndex.EXASs:
-                        this.EXASs = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case ExternalDataSourceComponent_FieldIndex.ComponentNames:
+                        this.ComponentNames = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     case ExternalDataSourceComponent_FieldIndex.TemplateSubdata:
                         this.TemplateSubdata = (Exception?)obj;
@@ -461,7 +461,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (ExternalBaseTemplate != null) return true;
                 if (Sources != null) return true;
-                if (EXASs != null) return true;
+                if (ComponentNames != null) return true;
                 if (TemplateSubdata != null) return true;
                 return false;
             }
@@ -510,15 +510,15 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (EXASs is {} EXASsItem)
+                if (ComponentNames is {} ComponentNamesItem)
                 {
-                    sb.AppendLine("EXASs =>");
+                    sb.AppendLine("ComponentNames =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(EXASsItem.Overall);
-                        if (EXASsItem.Specific != null)
+                        sb.AppendItem(ComponentNamesItem.Overall);
+                        if (ComponentNamesItem.Specific != null)
                         {
-                            foreach (var subItem in EXASsItem.Specific)
+                            foreach (var subItem in ComponentNamesItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -543,7 +543,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.ExternalBaseTemplate = this.ExternalBaseTemplate.Combine(rhs.ExternalBaseTemplate);
                 ret.Sources = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ExternalDataSource.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Sources?.Overall, rhs.Sources?.Overall), Noggog.ExceptionExt.Combine(this.Sources?.Specific, rhs.Sources?.Specific));
-                ret.EXASs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.EXASs?.Overall, rhs.EXASs?.Overall), Noggog.ExceptionExt.Combine(this.EXASs?.Specific, rhs.EXASs?.Specific));
+                ret.ComponentNames = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ComponentNames?.Overall, rhs.ComponentNames?.Overall), Noggog.ExceptionExt.Combine(this.ComponentNames?.Specific, rhs.ComponentNames?.Specific));
                 ret.TemplateSubdata = this.TemplateSubdata.Combine(rhs.TemplateSubdata);
                 return ret;
             }
@@ -569,7 +569,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public bool ExternalBaseTemplate;
             public ExternalDataSource.TranslationMask? Sources;
-            public bool EXASs;
+            public bool ComponentNames;
             public bool TemplateSubdata;
             #endregion
 
@@ -580,7 +580,7 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.ExternalBaseTemplate = defaultOn;
-                this.EXASs = defaultOn;
+                this.ComponentNames = defaultOn;
                 this.TemplateSubdata = defaultOn;
             }
 
@@ -591,7 +591,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((ExternalBaseTemplate, null));
                 ret.Add((Sources == null ? DefaultOn : !Sources.GetCrystal().CopyNothing, Sources?.GetCrystal()));
-                ret.Add((EXASs, null));
+                ret.Add((ComponentNames, null));
                 ret.Add((TemplateSubdata, null));
             }
 
@@ -672,7 +672,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new IFormLinkNullable<IExternalBaseTemplateGetter> ExternalBaseTemplate { get; set; }
         new ExtendedList<ExternalDataSource> Sources { get; }
-        new ExtendedList<String>? EXASs { get; set; }
+        new ExtendedList<String>? ComponentNames { get; set; }
         new String TemplateSubdata { get; set; }
     }
 
@@ -685,7 +685,7 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => ExternalDataSourceComponent_Registration.Instance;
         IFormLinkNullableGetter<IExternalBaseTemplateGetter> ExternalBaseTemplate { get; }
         IReadOnlyList<IExternalDataSourceGetter> Sources { get; }
-        IReadOnlyList<String>? EXASs { get; }
+        IReadOnlyList<String>? ComponentNames { get; }
         String TemplateSubdata { get; }
 
     }
@@ -833,7 +833,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         ExternalBaseTemplate = 0,
         Sources = 1,
-        EXASs = 2,
+        ComponentNames = 2,
         TemplateSubdata = 3,
     }
     #endregion
@@ -933,7 +933,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.ExternalBaseTemplate.Clear();
             item.Sources.Clear();
-            item.EXASs = null;
+            item.ComponentNames = null;
             item.TemplateSubdata = string.Empty;
             base.Clear(item);
         }
@@ -1009,8 +1009,8 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Sources,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.EXASs = item.EXASs.CollectionEqualsHelper(
-                rhs.EXASs,
+            ret.ComponentNames = item.ComponentNames.CollectionEqualsHelper(
+                rhs.ComponentNames,
                 (l, r) => string.Equals(l, r),
                 include);
             ret.TemplateSubdata = string.Equals(item.TemplateSubdata, rhs.TemplateSubdata);
@@ -1081,13 +1081,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.EXASs?.Overall ?? true)
-                && item.EXASs is {} EXASsItem)
+            if ((printMask?.ComponentNames?.Overall ?? true)
+                && item.ComponentNames is {} ComponentNamesItem)
             {
-                sb.AppendLine("EXASs =>");
+                sb.AppendLine("ComponentNames =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in EXASsItem)
+                    foreach (var subItem in ComponentNamesItem)
                     {
                         using (sb.Brace())
                         {
@@ -1127,9 +1127,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Sources.SequenceEqual(rhs.Sources, (l, r) => ((ExternalDataSourceCommon)((IExternalDataSourceGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)ExternalDataSourceComponent_FieldIndex.Sources)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.EXASs) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.ComponentNames) ?? true))
             {
-                if (!lhs.EXASs.SequenceEqualNullable(rhs.EXASs)) return false;
+                if (!lhs.ComponentNames.SequenceEqualNullable(rhs.ComponentNames)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.TemplateSubdata) ?? true))
             {
@@ -1157,9 +1157,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.EXASs is {} EXASsitem)
+            if (item.ComponentNames is {} ComponentNamesitem)
             {
-                foreach (var subItem in EXASsitem)
+                foreach (var subItem in ComponentNamesitem)
                 {
                     hash.Add(subItem);
                 }
@@ -1249,20 +1249,20 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.EXASs) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ExternalDataSourceComponent_FieldIndex.ComponentNames) ?? true))
             {
-                errorMask?.PushIndex((int)ExternalDataSourceComponent_FieldIndex.EXASs);
+                errorMask?.PushIndex((int)ExternalDataSourceComponent_FieldIndex.ComponentNames);
                 try
                 {
-                    if ((rhs.EXASs != null))
+                    if ((rhs.ComponentNames != null))
                     {
-                        item.EXASs = 
-                            rhs.EXASs
+                        item.ComponentNames = 
+                            rhs.ComponentNames
                             .ToExtendedList<String>();
                     }
                     else
                     {
-                        item.EXASs = null;
+                        item.ComponentNames = null;
                     }
                 }
                 catch (Exception ex)
@@ -1423,7 +1423,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.WriteWithCounter(
                 writer: writer,
-                items: item.EXASs,
+                items: item.ComponentNames,
                 counterType: RecordTypes.EXAC,
                 counterLength: 4,
                 recordType: translationParams.ConvertToCustom(RecordTypes.EXAS),
@@ -1512,8 +1512,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.EXAC:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "EXASs");
-                    item.EXASs = 
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ComponentNames");
+                    item.ComponentNames = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.ParsePerItem(
                             reader: frame,
                             countLengthLength: 4,
@@ -1522,7 +1522,7 @@ namespace Mutagen.Bethesda.Starfield
                             transl: StringBinaryTranslation.Instance.Parse)
                         .CastExtendedList<String>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ExternalDataSourceComponent_FieldIndex.EXASs;
+                    return (int)ExternalDataSourceComponent_FieldIndex.ComponentNames;
                 }
                 case RecordTypeInts.EXBS:
                 {
@@ -1597,7 +1597,7 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkNullableGetter<IExternalBaseTemplateGetter> ExternalBaseTemplate => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IExternalBaseTemplateGetter>(_package, _recordData, _ExternalBaseTemplateLocation);
         #endregion
         public IReadOnlyList<IExternalDataSourceGetter> Sources { get; private set; } = [];
-        public IReadOnlyList<String>? EXASs { get; private set; }
+        public IReadOnlyList<String>? ComponentNames { get; private set; }
         #region TemplateSubdata
         private int? _TemplateSubdataLocation;
         public String TemplateSubdata => _TemplateSubdataLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TemplateSubdataLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
@@ -1685,7 +1685,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.EXAC:
                 {
-                    this.EXASs = BinaryOverlayList.FactoryByCountPerItem<String>(
+                    this.ComponentNames = BinaryOverlayList.FactoryByCountPerItem<String>(
                         stream: stream,
                         package: _package,
                         countLength: 4,
@@ -1693,7 +1693,7 @@ namespace Mutagen.Bethesda.Starfield
                         countType: RecordTypes.EXAC,
                         getter: (s, p) => BinaryStringUtility.ProcessWholeToZString(s, encoding: p.MetaData.Encodings.NonTranslated),
                         skipHeader: true);
-                    return (int)ExternalDataSourceComponent_FieldIndex.EXASs;
+                    return (int)ExternalDataSourceComponent_FieldIndex.ComponentNames;
                 }
                 case RecordTypeInts.EXBS:
                 {
