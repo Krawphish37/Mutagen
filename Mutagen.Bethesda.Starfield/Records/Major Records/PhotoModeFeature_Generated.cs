@@ -8,9 +8,11 @@
 using Loqui;
 using Loqui.Interfaces;
 using Loqui.Internal;
+using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Aspects;
+using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -57,6 +59,20 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
+        #region Components
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<AComponent> _Components = new ExtendedList<AComponent>();
+        public ExtendedList<AComponent> Components
+        {
+            get => this._Components;
+            init => this._Components = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IAComponentGetter> IPhotoModeFeatureGetter.Components => _Components;
+        #endregion
+
+        #endregion
         #region Name
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
@@ -132,6 +148,20 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IImageSpaceAdapterGetter> IPhotoModeFeatureGetter.ImageSpace => this.ImageSpace;
         #endregion
+        #region Conditions
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<Condition> _Conditions = new ExtendedList<Condition>();
+        public ExtendedList<Condition> Conditions
+        {
+            get => this._Conditions;
+            init => this._Conditions = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IConditionGetter> IPhotoModeFeatureGetter.Conditions => _Conditions;
+        #endregion
+
+        #endregion
 
         #region To String
 
@@ -157,6 +187,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
+                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Name = initialValue;
                 this.FeatureType = initialValue;
                 this.XOffset = initialValue;
@@ -168,6 +199,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = initialValue;
                 this.Texture = initialValue;
                 this.ImageSpace = initialValue;
+                this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
@@ -180,6 +212,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
+                TItem Components,
                 TItem Name,
                 TItem FeatureType,
                 TItem XOffset,
@@ -190,7 +223,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ContentHeight,
                 TItem Flags,
                 TItem Texture,
-                TItem ImageSpace)
+                TItem ImageSpace,
+                TItem Conditions)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -202,6 +236,7 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
+                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Name = Name;
                 this.FeatureType = FeatureType;
                 this.XOffset = XOffset;
@@ -213,6 +248,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = Flags;
                 this.Texture = Texture;
                 this.ImageSpace = ImageSpace;
+                this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
             }
 
             #pragma warning disable CS8618
@@ -224,6 +260,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Name;
             public TItem FeatureType;
             public TItem XOffset;
@@ -235,6 +272,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Flags;
             public TItem Texture;
             public TItem ImageSpace;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             #endregion
 
             #region Equals
@@ -248,6 +286,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
+                if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.FeatureType, rhs.FeatureType)) return false;
                 if (!object.Equals(this.XOffset, rhs.XOffset)) return false;
@@ -259,11 +298,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Texture, rhs.Texture)) return false;
                 if (!object.Equals(this.ImageSpace, rhs.ImageSpace)) return false;
+                if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Components);
                 hash.Add(this.Name);
                 hash.Add(this.FeatureType);
                 hash.Add(this.XOffset);
@@ -275,6 +316,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Flags);
                 hash.Add(this.Texture);
                 hash.Add(this.ImageSpace);
+                hash.Add(this.Conditions);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -285,6 +327,18 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
+                if (this.Components != null)
+                {
+                    if (!eval(this.Components.Overall)) return false;
+                    if (this.Components.Specific != null)
+                    {
+                        foreach (var item in this.Components.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (!eval(this.Name)) return false;
                 if (!eval(this.FeatureType)) return false;
                 if (!eval(this.XOffset)) return false;
@@ -296,6 +350,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Texture)) return false;
                 if (!eval(this.ImageSpace)) return false;
+                if (this.Conditions != null)
+                {
+                    if (!eval(this.Conditions.Overall)) return false;
+                    if (this.Conditions.Specific != null)
+                    {
+                        foreach (var item in this.Conditions.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -304,6 +370,18 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
+                if (this.Components != null)
+                {
+                    if (eval(this.Components.Overall)) return true;
+                    if (this.Components.Specific != null)
+                    {
+                        foreach (var item in this.Components.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (eval(this.Name)) return true;
                 if (eval(this.FeatureType)) return true;
                 if (eval(this.XOffset)) return true;
@@ -315,6 +393,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Flags)) return true;
                 if (eval(this.Texture)) return true;
                 if (eval(this.ImageSpace)) return true;
+                if (this.Conditions != null)
+                {
+                    if (eval(this.Conditions.Overall)) return true;
+                    if (this.Conditions.Specific != null)
+                    {
+                        foreach (var item in this.Conditions.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return false;
             }
             #endregion
@@ -330,6 +420,21 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
+                if (Components != null)
+                {
+                    obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
+                    if (Components.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, AComponent.Mask<R>?>>();
+                        obj.Components.Specific = l;
+                        foreach (var item in Components.Specific)
+                        {
+                            MaskItemIndexed<R, AComponent.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AComponent.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
                 obj.Name = eval(this.Name);
                 obj.FeatureType = eval(this.FeatureType);
                 obj.XOffset = eval(this.XOffset);
@@ -341,6 +446,21 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Flags = eval(this.Flags);
                 obj.Texture = eval(this.Texture);
                 obj.ImageSpace = eval(this.ImageSpace);
+                if (Conditions != null)
+                {
+                    obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
+                    if (Conditions.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, Condition.Mask<R>?>>();
+                        obj.Conditions.Specific = l;
+                        foreach (var item in Conditions.Specific)
+                        {
+                            MaskItemIndexed<R, Condition.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, Condition.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -359,6 +479,25 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PhotoModeFeature.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if ((printMask?.Components?.Overall ?? true)
+                        && Components is {} ComponentsItem)
+                    {
+                        sb.AppendLine("Components =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(ComponentsItem.Overall);
+                            if (ComponentsItem.Specific != null)
+                            {
+                                foreach (var subItem in ComponentsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if (printMask?.Name ?? true)
                     {
                         sb.AppendItem(Name, "Name");
@@ -403,6 +542,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(ImageSpace, "ImageSpace");
                     }
+                    if ((printMask?.Conditions?.Overall ?? true)
+                        && Conditions is {} ConditionsItem)
+                    {
+                        sb.AppendLine("Conditions =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(ConditionsItem.Overall);
+                            if (ConditionsItem.Specific != null)
+                            {
+                                foreach (var subItem in ConditionsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -414,6 +572,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Name;
             public Exception? FeatureType;
             public Exception? XOffset;
@@ -425,6 +584,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Flags;
             public Exception? Texture;
             public Exception? ImageSpace;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             #endregion
 
             #region IErrorMask
@@ -433,6 +593,8 @@ namespace Mutagen.Bethesda.Starfield
                 PhotoModeFeature_FieldIndex enu = (PhotoModeFeature_FieldIndex)index;
                 switch (enu)
                 {
+                    case PhotoModeFeature_FieldIndex.Components:
+                        return Components;
                     case PhotoModeFeature_FieldIndex.Name:
                         return Name;
                     case PhotoModeFeature_FieldIndex.FeatureType:
@@ -455,6 +617,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Texture;
                     case PhotoModeFeature_FieldIndex.ImageSpace:
                         return ImageSpace;
+                    case PhotoModeFeature_FieldIndex.Conditions:
+                        return Conditions;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -465,6 +629,9 @@ namespace Mutagen.Bethesda.Starfield
                 PhotoModeFeature_FieldIndex enu = (PhotoModeFeature_FieldIndex)index;
                 switch (enu)
                 {
+                    case PhotoModeFeature_FieldIndex.Components:
+                        this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
+                        break;
                     case PhotoModeFeature_FieldIndex.Name:
                         this.Name = ex;
                         break;
@@ -498,6 +665,9 @@ namespace Mutagen.Bethesda.Starfield
                     case PhotoModeFeature_FieldIndex.ImageSpace:
                         this.ImageSpace = ex;
                         break;
+                    case PhotoModeFeature_FieldIndex.Conditions:
+                        this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
+                        break;
                     default:
                         base.SetNthException(index, ex);
                         break;
@@ -509,6 +679,9 @@ namespace Mutagen.Bethesda.Starfield
                 PhotoModeFeature_FieldIndex enu = (PhotoModeFeature_FieldIndex)index;
                 switch (enu)
                 {
+                    case PhotoModeFeature_FieldIndex.Components:
+                        this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
+                        break;
                     case PhotoModeFeature_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
@@ -542,6 +715,9 @@ namespace Mutagen.Bethesda.Starfield
                     case PhotoModeFeature_FieldIndex.ImageSpace:
                         this.ImageSpace = (Exception?)obj;
                         break;
+                    case PhotoModeFeature_FieldIndex.Conditions:
+                        this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -551,6 +727,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Components != null) return true;
                 if (Name != null) return true;
                 if (FeatureType != null) return true;
                 if (XOffset != null) return true;
@@ -562,6 +739,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Flags != null) return true;
                 if (Texture != null) return true;
                 if (ImageSpace != null) return true;
+                if (Conditions != null) return true;
                 return false;
             }
             #endregion
@@ -588,6 +766,24 @@ namespace Mutagen.Bethesda.Starfield
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
+                if (Components is {} ComponentsItem)
+                {
+                    sb.AppendLine("Components =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(ComponentsItem.Overall);
+                        if (ComponentsItem.Specific != null)
+                        {
+                            foreach (var subItem in ComponentsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
                 {
                     sb.AppendItem(Name, "Name");
                 }
@@ -621,6 +817,24 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(ImageSpace, "ImageSpace");
                 }
+                if (Conditions is {} ConditionsItem)
+                {
+                    sb.AppendLine("Conditions =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(ConditionsItem.Overall);
+                        if (ConditionsItem.Specific != null)
+                        {
+                            foreach (var subItem in ConditionsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -629,6 +843,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.FeatureType = this.FeatureType.Combine(rhs.FeatureType);
                 ret.XOffset = this.XOffset.Combine(rhs.XOffset);
@@ -640,6 +855,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Texture = this.Texture.Combine(rhs.Texture);
                 ret.ImageSpace = this.ImageSpace.Combine(rhs.ImageSpace);
+                ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -662,6 +878,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
+            public AComponent.TranslationMask? Components;
             public bool Name;
             public bool FeatureType;
             public bool XOffset;
@@ -673,6 +890,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Flags;
             public bool Texture;
             public bool ImageSpace;
+            public Condition.TranslationMask? Conditions;
             #endregion
 
             #region Ctors
@@ -699,6 +917,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
+                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((FeatureType, null));
                 ret.Add((XOffset, null));
@@ -710,6 +929,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Flags, null));
                 ret.Add((Texture, null));
                 ret.Add((ImageSpace, null));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -773,6 +993,10 @@ namespace Mutagen.Bethesda.Starfield
 
         protected override Type LinkType => typeof(IPhotoModeFeature);
 
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => PhotoModeFeatureCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
+        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => PhotoModeFeatureSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
+        public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => PhotoModeFeatureSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
+        public override void RemapListedAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping) => PhotoModeFeatureSetterCommon.Instance.RemapAssetLinks(this, mapping, null, AssetLinkQuery.Listed);
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -852,6 +1076,7 @@ namespace Mutagen.Bethesda.Starfield
 
     #region Interface
     public partial interface IPhotoModeFeature :
+        IAssetLinkContainer,
         IFormLinkContainer,
         ILoquiObjectSetter<IPhotoModeFeatureInternal>,
         INamed,
@@ -861,6 +1086,7 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
+        new ExtendedList<AComponent> Components { get; }
         /// <summary>
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
@@ -875,6 +1101,7 @@ namespace Mutagen.Bethesda.Starfield
         new PhotoModeFeature.Flag Flags { get; set; }
         new String? Texture { get; set; }
         new IFormLinkNullable<IImageSpaceAdapterGetter> ImageSpace { get; set; }
+        new ExtendedList<Condition> Conditions { get; }
     }
 
     public partial interface IPhotoModeFeatureInternal :
@@ -887,6 +1114,7 @@ namespace Mutagen.Bethesda.Starfield
     [AssociatedRecordTypesAttribute(Mutagen.Bethesda.Starfield.Internals.RecordTypeInts.PMFT)]
     public partial interface IPhotoModeFeatureGetter :
         IStarfieldMajorRecordGetter,
+        IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
         ILoquiObject<IPhotoModeFeatureGetter>,
@@ -897,6 +1125,7 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedNamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => PhotoModeFeature_Registration.Instance;
+        IReadOnlyList<IAComponentGetter> Components { get; }
         #region Name
         /// <summary>
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
@@ -913,6 +1142,7 @@ namespace Mutagen.Bethesda.Starfield
         PhotoModeFeature.Flag Flags { get; }
         String? Texture { get; }
         IFormLinkNullableGetter<IImageSpaceAdapterGetter> ImageSpace { get; }
+        IReadOnlyList<IConditionGetter> Conditions { get; }
 
     }
 
@@ -1091,17 +1321,19 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        Name = 9,
-        FeatureType = 10,
-        XOffset = 11,
-        YOffset = 12,
-        TextureWidth = 13,
-        TextureHeight = 14,
-        ContentWidth = 15,
-        ContentHeight = 16,
-        Flags = 17,
-        Texture = 18,
-        ImageSpace = 19,
+        Components = 9,
+        Name = 10,
+        FeatureType = 11,
+        XOffset = 12,
+        YOffset = 13,
+        TextureWidth = 14,
+        TextureHeight = 15,
+        ContentWidth = 16,
+        ContentHeight = 17,
+        Flags = 18,
+        Texture = 19,
+        ImageSpace = 20,
+        Conditions = 21,
     }
     #endregion
 
@@ -1112,9 +1344,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 11;
+        public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 20;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(PhotoModeFeature.Mask<>);
 
@@ -1147,10 +1379,16 @@ namespace Mutagen.Bethesda.Starfield
             var triggers = RecordCollection.Factory(RecordTypes.PMFT);
             var all = RecordCollection.Factory(
                 RecordTypes.PMFT,
+                RecordTypes.BFCB,
+                RecordTypes.BFCE,
                 RecordTypes.FULL,
                 RecordTypes.FNAM,
                 RecordTypes.HNAM,
-                RecordTypes.INAM);
+                RecordTypes.INAM,
+                RecordTypes.CTDA,
+                RecordTypes.CITC,
+                RecordTypes.CIS1,
+                RecordTypes.CIS2);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1195,6 +1433,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPhotoModeFeatureInternal item)
         {
             ClearPartial();
+            item.Components.Clear();
             item.Name = default;
             item.FeatureType = default(PhotoModeFeature.Mode);
             item.XOffset = default(Single);
@@ -1206,6 +1445,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Flags = default(PhotoModeFeature.Flag);
             item.Texture = default;
             item.ImageSpace.Clear();
+            item.Conditions.Clear();
             base.Clear(item);
         }
         
@@ -1223,7 +1463,33 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IPhotoModeFeature obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
+            obj.Components.RemapLinks(mapping);
             obj.ImageSpace.Relink(mapping);
+            obj.Conditions.RemapLinks(mapping);
+        }
+        
+        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IPhotoModeFeature obj, bool iterateNestedRecords = true)
+        {
+            foreach (var item in base.EnumerateListedAssetLinks(obj, iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainer>()
+                .SelectMany((f) => f.EnumerateListedAssetLinks(iterateNestedRecords)))
+            {
+                yield return item;
+            }
+            yield break;
+        }
+        
+        public void RemapAssetLinks(
+            IPhotoModeFeature obj,
+            IReadOnlyDictionary<IAssetLinkGetter, string> mapping,
+            IAssetLinkCache? linkCache,
+            AssetLinkQuery queryCategories)
+        {
+            base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
+            obj.Components.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
         }
         
         #endregion
@@ -1291,6 +1557,10 @@ namespace Mutagen.Bethesda.Starfield
             PhotoModeFeature.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Components = item.Components.CollectionEqualsHelper(
+                rhs.Components,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.FeatureType = item.FeatureType == rhs.FeatureType;
             ret.XOffset = item.XOffset.EqualsWithin(rhs.XOffset);
@@ -1302,6 +1572,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.Flags = item.Flags == rhs.Flags;
             ret.Texture = string.Equals(item.Texture, rhs.Texture);
             ret.ImageSpace = item.ImageSpace.Equals(rhs.ImageSpace);
+            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+                rhs.Conditions,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1351,6 +1625,20 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
+            if (printMask?.Components?.Overall ?? true)
+            {
+                sb.AppendLine("Components =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.Components)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
+            }
             if ((printMask?.Name ?? true)
                 && item.Name is {} NameItem)
             {
@@ -1396,6 +1684,20 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.ImageSpace ?? true)
             {
                 sb.AppendItem(item.ImageSpace.FormKeyNullable, "ImageSpace");
+            }
+            if (printMask?.Conditions?.Overall ?? true)
+            {
+                sb.AppendLine("Conditions =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.Conditions)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
         }
         
@@ -1455,6 +1757,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
+            if ((equalsMask?.GetShouldTranslate((int)PhotoModeFeature_FieldIndex.Components) ?? true))
+            {
+                if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PhotoModeFeature_FieldIndex.Components)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)PhotoModeFeature_FieldIndex.Name) ?? true))
             {
                 if (!object.Equals(lhs.Name, rhs.Name)) return false;
@@ -1499,6 +1805,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ImageSpace.Equals(rhs.ImageSpace)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)PhotoModeFeature_FieldIndex.Conditions) ?? true))
+            {
+                if (!lhs.Conditions.SequenceEqual(rhs.Conditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)PhotoModeFeature_FieldIndex.Conditions)))) return false;
+            }
             return true;
         }
         
@@ -1527,6 +1837,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPhotoModeFeatureGetter item)
         {
             var hash = new HashCode();
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
+            }
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
@@ -1544,6 +1858,10 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Textureitem);
             }
             hash.Add(item.ImageSpace);
+            foreach (var subItem in item.Conditions)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1573,9 +1891,32 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IFormLinkContainerGetter>()
+                .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
             if (FormLinkInformation.TryFactory(obj.ImageSpace, out var ImageSpaceInfo))
             {
                 yield return ImageSpaceInfo;
+            }
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
+            yield break;
+        }
+        
+        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(IPhotoModeFeatureGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType, bool iterateNestedRecords = true)
+        {
+            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType, iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainerGetter>()
+                .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
+            {
+                yield return item;
             }
             yield break;
         }
@@ -1673,6 +2014,30 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
+            if ((copyMask?.GetShouldTranslate((int)PhotoModeFeature_FieldIndex.Components) ?? true))
+            {
+                errorMask?.PushIndex((int)PhotoModeFeature_FieldIndex.Components);
+                try
+                {
+                    item.Components.SetTo(
+                        rhs.Components
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)PhotoModeFeature_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name?.DeepCopy();
@@ -1716,6 +2081,30 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)PhotoModeFeature_FieldIndex.ImageSpace) ?? true))
             {
                 item.ImageSpace.SetTo(rhs.ImageSpace.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)PhotoModeFeature_FieldIndex.Conditions) ?? true))
+            {
+                errorMask?.PushIndex((int)PhotoModeFeature_FieldIndex.Conditions);
+                try
+                {
+                    item.Conditions.SetTo(
+                        rhs.Conditions
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -1886,6 +2275,17 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
+                writer: writer,
+                items: item.Components,
+                transl: (MutagenWriter subWriter, IAComponentGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((AComponentBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Name,
@@ -1922,6 +2322,17 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.ImageSpace,
                 header: translationParams.ConvertToCustom(RecordTypes.INAM));
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
+                writer: writer,
+                items: item.Conditions,
+                transl: (MutagenWriter subWriter, IConditionGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((ConditionBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
         }
 
         public void Write(
@@ -1990,6 +2401,18 @@ namespace Mutagen.Bethesda.Starfield
             nextRecordType = translationParams.ConvertToStandard(nextRecordType);
             switch (nextRecordType.TypeInt)
             {
+                case RecordTypeInts.BFCB:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
+                    item.Components.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: AComponent_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)PhotoModeFeature_FieldIndex.Components;
+                }
                 case RecordTypeInts.FULL:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
@@ -2064,6 +2487,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PhotoModeFeature_FieldIndex.ImageSpace;
                 }
+                case RecordTypeInts.CTDA:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Conditions");
+                    item.Conditions.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Condition>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: Condition_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: Condition.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)PhotoModeFeature_FieldIndex.Conditions;
+                }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
                         item: item,
@@ -2109,6 +2544,7 @@ namespace Mutagen.Bethesda.Starfield
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => PhotoModeFeatureCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => PhotoModeFeatureCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => PhotoModeFeatureBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -2123,6 +2559,7 @@ namespace Mutagen.Bethesda.Starfield
         protected override Type LinkType => typeof(IPhotoModeFeatureGetter);
 
 
+        public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
         #region Name
         private int? _NameLocation;
         public ITranslatedStringGetter? Name => _NameLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
@@ -2184,6 +2621,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ImageSpaceLocation;
         public IFormLinkNullableGetter<IImageSpaceAdapterGetter> ImageSpace => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IImageSpaceAdapterGetter>(_package, _recordData, _ImageSpaceLocation);
         #endregion
+        public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -2253,6 +2691,15 @@ namespace Mutagen.Bethesda.Starfield
             type = translationParams.ConvertToStandard(type);
             switch (type.TypeInt)
             {
+                case RecordTypeInts.BFCB:
+                {
+                    this.Components = this.ParseRepeatedTypelessSubrecord<IAComponentGetter>(
+                        stream: stream,
+                        translationParams: translationParams,
+                        trigger: AComponent_Registration.TriggerSpecs,
+                        factory: AComponentBinaryOverlay.AComponentFactory);
+                    return (int)PhotoModeFeature_FieldIndex.Components;
+                }
                 case RecordTypeInts.FULL:
                 {
                     _NameLocation = (stream.Position - offset);
@@ -2272,6 +2719,21 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _ImageSpaceLocation = (stream.Position - offset);
                     return (int)PhotoModeFeature_FieldIndex.ImageSpace;
+                }
+                case RecordTypeInts.CTDA:
+                {
+                    this.Conditions = BinaryOverlayList.FactoryByArray<IConditionGetter>(
+                        mem: stream.RemainingMemory,
+                        package: _package,
+                        translationParams: translationParams,
+                        getter: (s, p, recConv) => ConditionBinaryOverlay.ConditionFactory(new OverlayStream(s, p), p, recConv),
+                        locs: ParseRecordLocations(
+                            stream: stream,
+                            trigger: Condition_Registration.TriggerSpecs,
+                            triggersAlwaysAreNewRecords: true,
+                            constants: _package.MetaData.Constants.SubConstants,
+                            skipHeader: false));
+                    return (int)PhotoModeFeature_FieldIndex.Conditions;
                 }
                 default:
                     return base.FillRecordType(

@@ -1057,10 +1057,23 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Magnitude);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            EffectDataBinaryWriteTranslation.WriteBinaryArea(
                 writer: writer,
-                item: item.Area);
+                item: item);
             writer.Write(item.Duration);
+        }
+
+        public static partial void WriteBinaryAreaCustom(
+            MutagenWriter writer,
+            IEffectDataGetter item);
+
+        public static void WriteBinaryArea(
+            MutagenWriter writer,
+            IEffectDataGetter item)
+        {
+            WriteBinaryAreaCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1104,13 +1117,19 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Magnitude");
             item.Magnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Area");
-            item.Area = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Area");
+            EffectDataBinaryCreateTranslation.FillBinaryAreaCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Duration");
             item.Duration = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryAreaCustom(
+            MutagenFrame frame,
+            IEffectData item);
 
     }
 
@@ -1176,7 +1195,10 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public Single Magnitude => _structData.Slice(0x0, 0x4).Float();
-        public Single Area => _structData.Slice(0x4, 0x4).Float();
+        #region Area
+        public partial Single GetAreaCustom(int location);
+        public Single Area => GetAreaCustom(location: 0x4);
+        #endregion
         public Int32 Duration => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

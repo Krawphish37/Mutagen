@@ -8,16 +8,16 @@ using static Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield.StarfieldTestR
 
 namespace Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield;
 
-// Water current velocities (CELL and REFR): XWCN is the velocity count (u32) and XWCU the velocities, 16 bytes each
-// (xEdit: Velocity vec3 + an unnamed 4 bytes). Mutagen had, on REFR, XWCN as a FormLink to a Static (the count 3 was a
-// fake link that FormID remapping would rewrite) and XWCU as raw bytes; on CELL, XWCN as raw bytes and XWCU as
-// Fallout 4's layout (Offset, Unknown, Angle, UnknownBytes). Now both have WaterCurrentVelocities (XWCU), a list
-// counted by XWCN: the count is written from the list and is no longer a field of its own.
+// Water currents (CELL and REFR): XWCN counts XWCU's 16-byte rows, and XWCU is a run of entries of three or four rows.
+// The last four bytes of an entry's third row are its type, and the game's cell loader steps by it: three rows for
+// types 0 and 1, four for 2 and 3. Mutagen had a flat list of 16-byte rows (a vector and four bytes each), which
+// split one entry into three or four items and let a writer put down a row count the loader would not step by. Now
+// both have WaterCurrents, a list of entries: XWCN is written from the entries' types.
 // The water current data on REFR (XCZR/XCZC + XCZA) names XCZR Reference.
 // Starfield.esm: XWCN 3 or 4 on all 4 records that have it (2 CELL, 2 REFR), XWCU 48 or 64 bytes.
 public class WaterCurrentTests
 {
-    // XWCN + XWCU of BanditTrail06 (2AD41B:Starfield.esm): 4 velocities
+    // XWCN + XWCU of BanditTrail06 (2AD41B:Starfield.esm): one entry of type 3, four rows
     private const string CellCount = "04-00-00-00";
     private const string CellVelocities = "00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-99-BA-FB-42-05-38-E3-C2-BD-16-75-42-03-00-00-00-00-00-00-00-00-00-80-BF-00-00-00-80-00-00-80-3F";
 
@@ -31,38 +31,58 @@ public class WaterCurrentTests
     private const string Ref3194D8 = "4E414D450400C400000058435A5204009BCA250058435A4104000000000058435A5204006470000058435A4104000000000058435A430400B625010058435A41040000000000444154411800879EC5C183A13FC29089AE42000000000000000000000000";
 
     [Fact]
-    public void Cell_Velocities()
+    public void Cell_OneEntryOfFourRows()
     {
         var bytes = Record("CELL", Subrecord("XWCN", CellCount), Subrecord("XWCU", CellVelocities));
         foreach (var cell in ReadBoth<ICellGetter>(bytes, f => Cell.CreateFromBinary(f), (s, p) => CellBinaryOverlay.CellFactory(s, p)))
         {
-            var v = cell.WaterCurrentVelocities!;
-            v.Count.ShouldBe(4);
-            v[2].Velocity.X.ShouldBe(125.86445f, 0.0001f);
-            v[2].Velocity.Y.ShouldBe(-113.60941f, 0.0001f);
-            v[3].Velocity.Y.ShouldBe(-1f);
-            v[2].Unknown.ToArray().ShouldBe(Hex("03-00-00-00"));
+            var current = cell.WaterCurrents.ShouldHaveSingleItem();
+            current.Type.ShouldBe(3u);
+            current.Vector1.X.ShouldBe(0f);
+            current.Vector3.X.ShouldBe(125.86445f, 0.0001f);
+            current.Vector3.Y.ShouldBe(-113.60941f, 0.0001f);
+            current.Vector4.Y.ShouldBe(-1f);
+            current.Unknown4.ToArray().ShouldBe(Hex("00-00-80-3F"));
             var written = GameConstants.Starfield.MajorRecord(Write(w => cell.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex(CellCount));
-            // -0.0 (the 4th velocity's Z) is written back as -0.0 on the fixes chain (and with C80); everything is written back as read.
+            // -0.0 (the fourth row's Z) is written back as -0.0: everything is written back as read
             written.FindSubrecord(new RecordType("XWCU")).Content.ToArray().ShouldBe(Hex(CellVelocities));
         }
     }
 
     [Fact]
-    public void PlacedObject_Velocities()
+    public void PlacedObject_OneEntryOfThreeRows()
     {
         foreach (var refr in ReadBoth<IPlacedObjectGetter>(Record("REFR", Hex(Ref007064)), f => PlacedObject.CreateFromBinary(f), (s, p) => PlacedObjectBinaryOverlay.PlacedObjectFactory(s, p)))
         {
-            var v = refr.WaterCurrentVelocities!;
-            v.Count.ShouldBe(3);
-            v[0].Velocity.X.ShouldBe(0f);
-            v[2].Velocity.X.ShouldBe(-24.702406f, 0.0001f);
-            v[2].Velocity.Y.ShouldBe(-47.907726f, 0.0001f);
-            v[2].Velocity.Z.ShouldBe(1f);
+            var current = refr.WaterCurrents.ShouldHaveSingleItem();
+            current.Type.ShouldBe(1u);
+            current.Vector1.X.ShouldBe(0f);
+            current.Vector3.X.ShouldBe(-24.702406f, 0.0001f);
+            current.Vector3.Y.ShouldBe(-47.907726f, 0.0001f);
+            current.Vector3.Z.ShouldBe(1f);
             var written = GameConstants.Starfield.MajorRecord(Write(w => refr.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex("03-00-00-00"));
             written.FindSubrecord(new RecordType("XWCU")).Content.ToArray().ShouldBe(Hex(Ref007064).AsSpan(0x2C, 48).ToArray());
+        }
+    }
+
+    // Two entries in one XWCU: three rows (type 1), then four (type 3). No plugin has more than one entry.
+    [Fact]
+    public void TwoEntries_SplitByTheirTypes()
+    {
+        var entries = Hex(Ref007064).AsSpan(0x2C, 48).ToArray().Concat(Hex(CellVelocities)).ToArray();
+        var bytes = Record("CELL", Subrecord("XWCN", "07-00-00-00"), Subrecord("XWCU", entries));
+        foreach (var cell in ReadBoth<ICellGetter>(bytes, f => Cell.CreateFromBinary(f), (s, p) => CellBinaryOverlay.CellFactory(s, p)))
+        {
+            cell.WaterCurrents.Count.ShouldBe(2);
+            cell.WaterCurrents[0].Type.ShouldBe(1u);
+            cell.WaterCurrents[0].Vector3.Z.ShouldBe(1f);
+            cell.WaterCurrents[1].Type.ShouldBe(3u);
+            cell.WaterCurrents[1].Vector4.Y.ShouldBe(-1f);
+            var written = GameConstants.Starfield.MajorRecord(Write(w => cell.WriteToBinary(w)));
+            written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex("07-00-00-00"));
+            written.FindSubrecord(new RecordType("XWCU")).Content.ToArray().ShouldBe(entries);
         }
     }
 
@@ -79,13 +99,33 @@ public class WaterCurrentTests
     }
 
     [Fact]
-    public void Count_IsWrittenFromTheList()
+    public void RowCount_IsWrittenFromTheTypes()
     {
-        // XWCN is written from the list size.
+        // XWCN is the number of rows: three for a type 0 or 1 entry, four for a type 2 or 3, whatever the entry holds
         var refr = new PlacedObject(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield);
-        refr.WaterCurrentVelocities = new() { new WaterCurrentVelocity(), new WaterCurrentVelocity() };
+        refr.WaterCurrents.Add(new WaterCurrent { Type = 1 });
+        refr.WaterCurrents.Add(new WaterCurrent { Type = 3 });
+        refr.WaterCurrents.Add(new WaterCurrent());
         var written = GameConstants.Starfield.MajorRecord(Write(w => ((IPlacedObjectGetter)refr).WriteToBinary(w)));
-        written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex("02-00-00-00"));
-        written.FindSubrecord(new RecordType("XWCU")).ContentLength.ShouldBe(32);
+        written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex("0A-00-00-00"));
+        written.FindSubrecord(new RecordType("XWCU")).ContentLength.ShouldBe(160);
+    }
+
+    [Fact]
+    public void NoEntries_WritesNeitherSubrecord()
+    {
+        var refr = new PlacedObject(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield);
+        var written = GameConstants.Starfield.MajorRecord(Write(w => ((IPlacedObjectGetter)refr).WriteToBinary(w)));
+        written.EnumerateSubrecords().Select(s => s.RecordType.Type).ShouldNotContain("XWCN");
+        written.EnumerateSubrecords().Select(s => s.RecordType.Type).ShouldNotContain("XWCU");
+    }
+
+    // The game's loader has sizes for types 0 to 3 only
+    [Fact]
+    public void TypeAboveThree_IsRefusedOnWrite()
+    {
+        var refr = new PlacedObject(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield);
+        refr.WaterCurrents.Add(new WaterCurrent { Type = 4 });
+        Should.Throw<Exception>(() => Write(w => ((IPlacedObjectGetter)refr).WriteToBinary(w)));
     }
 }

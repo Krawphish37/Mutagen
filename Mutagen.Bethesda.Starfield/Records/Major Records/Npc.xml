@@ -117,7 +117,18 @@
       <Float name="HeightMin" recordType="NAM6" nullable="False" />
       <Float name="HeightMax" recordType="NAM4" nullable="False" />
       <RefDirect name="Weight" refName="NpcWeight" />
-      <RefList name="Sounds" counterRecType="CS3H" counterLength="4" endMarker="CS3E" refName="NpcSound" />
+      <!-- The actor's sound set (NPC loader +CC51B0): CS3H, the number of sounds; per sound an optional CS3K (its
+           archetype keyword), which opens the entry, and CS3S, which fills and closes it; CS3F, one flag of the whole
+           set; CS3E ends it. Written when Sounds isn't null or the flag is set. -->
+      <CustomLogic name="SoundsParse" fills="Sounds,StopConsciousLoopWhenUnconscious">
+        <RecordType>CS3H</RecordType>
+        <RecordType>CS3K</RecordType>
+        <RecordType>CS3S</RecordType>
+        <RecordType>CS3F</RecordType>
+        <RecordType>CS3E</RecordType>
+      </CustomLogic>
+      <RefList name="Sounds" refName="NpcSound" binary="NoGeneration" nullable="True" />
+      <Bool name="StopConsciousLoopWhenUnconscious" binary="NoGeneration" />
       <FormLink name="InheritsSoundsFrom" recordType="CSCR" refName="Npc" />
       <FormLink name="CompanionInfoQuest" refName="Quest" recordType="QSTA" />
       <FormLink name="CompanionInfoDialogue" refName="DialogBranch" recordType="BNAM" />
@@ -142,6 +153,11 @@
       <String name="TeethColor" recordType="TETC" />
       <Enum name="Pronoun" enumName="Pronoun" byteLength="1" recordType="PRON" />
       <RefDirect name="RaceOverrides" refName="NpcRaceOverride" />
+      <!-- Forms the NPC loader (+CC51B0) reads into the NPC (+0x388, +0x390, +0x328); xEdit has them commented out as
+           Far away model, Power Armor Stand and Gift Filter. No plugin in Data has any. -->
+      <FormLink name="FarAwayModel" refName="StarfieldMajorRecord" recordType="ANAM" />
+      <FormLink name="PowerArmorStand" refName="Furniture" recordType="PFRN" />
+      <FormLink name="GiftFilter" refName="StarfieldMajorRecord" recordType="GNAM" />
     </Fields>
     <LinkInterface>INpcSpawn</LinkInterface>
     <LinkInterface>IConstructibleObjectTarget</LinkInterface>
@@ -270,8 +286,8 @@
   </Object>
   <Object name="NpcSound" objType="Subrecord">
     <Fields>
+      <FormLink name="Archetype" refName="Keyword" recordType="CS3K" />
       <RefDirect name="Sound" recordType="CS3S" refName="SoundReference" />
-      <Bool name="StopConsciousLoopWhenUnconscious" recordType="CS3F" byteLength="1" />
     </Fields>
   </Object>
   <Object name="NpcTint" objType="Subrecord">

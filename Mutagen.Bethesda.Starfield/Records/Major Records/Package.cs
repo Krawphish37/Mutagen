@@ -316,8 +316,12 @@ partial class PackageBinaryCreateTranslation
                     }
                     if (lastPackage is PackageDataTopic tpic)
                     {
-                        tpic.TPIC = subRecord.Content.ToArray();
-                        if (contentAt >= 0) ValuePositionRecorder.At($"{key}.TPIC", contentAt, subRecord.ContentLength);
+                        // The older form of a topic entry: one topic's form ID
+                        if (subRecord.ContentLength >= 4)
+                        {
+                            tpic.Topic = FormLinkBinaryTranslation.Instance.FactoryNullable<IDialogTopicGetter>(stream.MetaData, subRecord.Content.Slice(0, 4));
+                            if (contentAt >= 0) ValuePositionRecorder.At($"{key}.Topic", contentAt, 4);
+                        }
                     }
                     else
                     {
@@ -602,13 +606,7 @@ partial class PackageBinaryWriteTranslation
                     break;
                 case PackageDataTopic topic:
                     ATopicReferenceBinaryWriteTranslation.Write(writer, topic.Topics);
-                    if (topic.TPIC is { } tpic)
-                    {
-                        using (HeaderExport.Subrecord(writer, RecordTypes.TPIC))
-                        {
-                            writer.Write(tpic);
-                        }
-                    }
+                    FormLinkBinaryTranslation.Instance.WriteNullable(writer, topic.Topic, RecordTypes.TPIC);
                     break;
                 case PackageDataTarget target:
                     using (HeaderExport.Subrecord(writer, RecordTypes.PTDA))

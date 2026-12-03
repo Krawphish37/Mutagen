@@ -12,9 +12,13 @@
       </List>
       <Bool name="ConditionsCantFailAfterSuccess" recordType="MSTF" byteLength="1" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
+      <!-- A null entry starts the next of up to five track groups (loader +BD9780; no bounds check: a sixth group would
+           overwrite FLTV and DNAM in the game's memory). Kept as the flat list the file holds; TrackGroups (MusicTrack.cs)
+           is the same list split at the nulls. Never write more than four nulls (MusicTrack.MaxTrackGroups). -->
       <List name="Tracks" recordType="SNAM">
         <FormLink refName="MusicTrack" />
       </List>
     </Fields>
+    <HandWritten name="TrackGroups" type="IReadOnlyList&lt;IReadOnlyList&lt;IFormLinkGetter&lt;IMusicTrackGetter&gt;&gt;&gt;" from="Tracks" note="Tracks split at its null entries: the game's track groups, at most five" />
   </Object>
 </Loqui>

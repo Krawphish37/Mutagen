@@ -53,6 +53,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
+        #region Archetype
+        private readonly IFormLinkNullable<IKeywordGetter> _Archetype = new FormLinkNullable<IKeywordGetter>();
+        public IFormLinkNullable<IKeywordGetter> Archetype
+        {
+            get => _Archetype;
+            set => _Archetype.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<IKeywordGetter> INpcSoundGetter.Archetype => this.Archetype;
+        #endregion
         #region Sound
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private SoundReference? _Sound;
@@ -63,11 +73,6 @@ namespace Mutagen.Bethesda.Starfield
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISoundReferenceGetter? INpcSoundGetter.Sound => this.Sound;
-        #endregion
-        #region StopConsciousLoopWhenUnconscious
-        public Boolean? StopConsciousLoopWhenUnconscious { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Boolean? INpcSoundGetter.StopConsciousLoopWhenUnconscious => this.StopConsciousLoopWhenUnconscious;
         #endregion
 
         #region To String
@@ -108,16 +113,16 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
+                this.Archetype = initialValue;
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.StopConsciousLoopWhenUnconscious = initialValue;
             }
 
             public Mask(
-                TItem Sound,
-                TItem StopConsciousLoopWhenUnconscious)
+                TItem Archetype,
+                TItem Sound)
             {
+                this.Archetype = Archetype;
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
-                this.StopConsciousLoopWhenUnconscious = StopConsciousLoopWhenUnconscious;
             }
 
             #pragma warning disable CS8618
@@ -129,8 +134,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
+            public TItem Archetype;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
-            public TItem StopConsciousLoopWhenUnconscious;
             #endregion
 
             #region Equals
@@ -143,15 +148,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
+                if (!object.Equals(this.Archetype, rhs.Archetype)) return false;
                 if (!object.Equals(this.Sound, rhs.Sound)) return false;
-                if (!object.Equals(this.StopConsciousLoopWhenUnconscious, rhs.StopConsciousLoopWhenUnconscious)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Archetype);
                 hash.Add(this.Sound);
-                hash.Add(this.StopConsciousLoopWhenUnconscious);
                 return hash.ToHashCode();
             }
 
@@ -160,12 +165,12 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
+                if (!eval(this.Archetype)) return false;
                 if (Sound != null)
                 {
                     if (!eval(this.Sound.Overall)) return false;
                     if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
                 }
-                if (!eval(this.StopConsciousLoopWhenUnconscious)) return false;
                 return true;
             }
             #endregion
@@ -173,12 +178,12 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
+                if (eval(this.Archetype)) return true;
                 if (Sound != null)
                 {
                     if (eval(this.Sound.Overall)) return true;
                     if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
                 }
-                if (eval(this.StopConsciousLoopWhenUnconscious)) return true;
                 return false;
             }
             #endregion
@@ -193,8 +198,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
+                obj.Archetype = eval(this.Archetype);
                 obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
-                obj.StopConsciousLoopWhenUnconscious = eval(this.StopConsciousLoopWhenUnconscious);
             }
             #endregion
 
@@ -213,13 +218,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(NpcSound.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.Archetype ?? true)
+                    {
+                        sb.AppendItem(Archetype, "Archetype");
+                    }
                     if (printMask?.Sound?.Overall ?? true)
                     {
                         Sound?.Print(sb);
-                    }
-                    if (printMask?.StopConsciousLoopWhenUnconscious ?? true)
-                    {
-                        sb.AppendItem(StopConsciousLoopWhenUnconscious, "StopConsciousLoopWhenUnconscious");
                     }
                 }
             }
@@ -245,8 +250,8 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
+            public Exception? Archetype;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
-            public Exception? StopConsciousLoopWhenUnconscious;
             #endregion
 
             #region IErrorMask
@@ -255,10 +260,10 @@ namespace Mutagen.Bethesda.Starfield
                 NpcSound_FieldIndex enu = (NpcSound_FieldIndex)index;
                 switch (enu)
                 {
+                    case NpcSound_FieldIndex.Archetype:
+                        return Archetype;
                     case NpcSound_FieldIndex.Sound:
                         return Sound;
-                    case NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious:
-                        return StopConsciousLoopWhenUnconscious;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -269,11 +274,11 @@ namespace Mutagen.Bethesda.Starfield
                 NpcSound_FieldIndex enu = (NpcSound_FieldIndex)index;
                 switch (enu)
                 {
+                    case NpcSound_FieldIndex.Archetype:
+                        this.Archetype = ex;
+                        break;
                     case NpcSound_FieldIndex.Sound:
                         this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
-                        break;
-                    case NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious:
-                        this.StopConsciousLoopWhenUnconscious = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -285,11 +290,11 @@ namespace Mutagen.Bethesda.Starfield
                 NpcSound_FieldIndex enu = (NpcSound_FieldIndex)index;
                 switch (enu)
                 {
+                    case NpcSound_FieldIndex.Archetype:
+                        this.Archetype = (Exception?)obj;
+                        break;
                     case NpcSound_FieldIndex.Sound:
                         this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
-                        break;
-                    case NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious:
-                        this.StopConsciousLoopWhenUnconscious = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -299,8 +304,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Archetype != null) return true;
                 if (Sound != null) return true;
-                if (StopConsciousLoopWhenUnconscious != null) return true;
                 return false;
             }
             #endregion
@@ -326,10 +331,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
-                Sound?.Print(sb);
                 {
-                    sb.AppendItem(StopConsciousLoopWhenUnconscious, "StopConsciousLoopWhenUnconscious");
+                    sb.AppendItem(Archetype, "Archetype");
                 }
+                Sound?.Print(sb);
             }
             #endregion
 
@@ -338,8 +343,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Archetype = this.Archetype.Combine(rhs.Archetype);
                 ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
-                ret.StopConsciousLoopWhenUnconscious = this.StopConsciousLoopWhenUnconscious.Combine(rhs.StopConsciousLoopWhenUnconscious);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -363,8 +368,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
+            public bool Archetype;
             public SoundReference.TranslationMask? Sound;
-            public bool StopConsciousLoopWhenUnconscious;
             #endregion
 
             #region Ctors
@@ -374,7 +379,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.StopConsciousLoopWhenUnconscious = defaultOn;
+                this.Archetype = defaultOn;
             }
 
             #endregion
@@ -390,8 +395,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
+                ret.Add((Archetype, null));
                 ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
-                ret.Add((StopConsciousLoopWhenUnconscious, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -470,8 +475,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INpcSound>,
         INpcSoundGetter
     {
+        new IFormLinkNullable<IKeywordGetter> Archetype { get; set; }
         new SoundReference? Sound { get; set; }
-        new Boolean? StopConsciousLoopWhenUnconscious { get; set; }
     }
 
     public partial interface INpcSoundGetter :
@@ -487,8 +492,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcSound_Registration.Instance;
+        IFormLinkNullableGetter<IKeywordGetter> Archetype { get; }
         ISoundReferenceGetter? Sound { get; }
-        Boolean? StopConsciousLoopWhenUnconscious { get; }
 
     }
 
@@ -658,8 +663,8 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum NpcSound_FieldIndex
     {
-        Sound = 0,
-        StopConsciousLoopWhenUnconscious = 1,
+        Archetype = 0,
+        Sound = 1,
     }
     #endregion
 
@@ -702,8 +707,8 @@ namespace Mutagen.Bethesda.Starfield
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
             var all = RecordCollection.Factory(
-                RecordTypes.CS3S,
-                RecordTypes.CS3F);
+                RecordTypes.CS3K,
+                RecordTypes.CS3S);
             return new RecordTriggerSpecs(allRecordTypes: all);
         });
         public static readonly Type BinaryWriteTranslation = typeof(NpcSoundBinaryWriteTranslation);
@@ -746,13 +751,14 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INpcSound item)
         {
             ClearPartial();
+            item.Archetype.Clear();
             item.Sound = null;
-            item.StopConsciousLoopWhenUnconscious = default;
         }
         
         #region Mutagen
         public void RemapLinks(INpcSound obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.Archetype.Relink(mapping);
             obj.Sound?.RemapLinks(mapping);
         }
         
@@ -798,12 +804,12 @@ namespace Mutagen.Bethesda.Starfield
             NpcSound.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Archetype = item.Archetype.Equals(rhs.Archetype);
             ret.Sound = EqualsMaskHelper.EqualsHelper(
                 item.Sound,
                 rhs.Sound,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.StopConsciousLoopWhenUnconscious = item.StopConsciousLoopWhenUnconscious == rhs.StopConsciousLoopWhenUnconscious;
         }
         
         public string Print(
@@ -848,15 +854,14 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             NpcSound.Mask<bool>? printMask = null)
         {
+            if (printMask?.Archetype ?? true)
+            {
+                sb.AppendItem(item.Archetype.FormKeyNullable, "Archetype");
+            }
             if ((printMask?.Sound?.Overall ?? true)
                 && item.Sound is {} SoundItem)
             {
                 SoundItem?.Print(sb, "Sound");
-            }
-            if ((printMask?.StopConsciousLoopWhenUnconscious ?? true)
-                && item.StopConsciousLoopWhenUnconscious is {} StopConsciousLoopWhenUnconsciousItem)
-            {
-                sb.AppendItem(StopConsciousLoopWhenUnconsciousItem, "StopConsciousLoopWhenUnconscious");
             }
         }
         
@@ -867,6 +872,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
+            if ((equalsMask?.GetShouldTranslate((int)NpcSound_FieldIndex.Archetype) ?? true))
+            {
+                if (!lhs.Archetype.Equals(rhs.Archetype)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)NpcSound_FieldIndex.Sound) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Sound, rhs.Sound, out var lhsSound, out var rhsSound, out var isSoundEqual))
@@ -875,23 +884,16 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isSoundEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious) ?? true))
-            {
-                if (lhs.StopConsciousLoopWhenUnconscious != rhs.StopConsciousLoopWhenUnconscious) return false;
-            }
             return true;
         }
         
         public virtual int GetHashCode(INpcSoundGetter item)
         {
             var hash = new HashCode();
+            hash.Add(item.Archetype);
             if (item.Sound is {} Sounditem)
             {
                 hash.Add(Sounditem);
-            }
-            if (item.StopConsciousLoopWhenUnconscious is {} StopConsciousLoopWhenUnconsciousitem)
-            {
-                hash.Add(StopConsciousLoopWhenUnconsciousitem);
             }
             return hash.ToHashCode();
         }
@@ -907,6 +909,10 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcSoundGetter obj, bool iterateNestedRecords = true)
         {
+            if (FormLinkInformation.TryFactory(obj.Archetype, out var ArchetypeInfo))
+            {
+                yield return ArchetypeInfo;
+            }
             if (obj.Sound is {} SoundItems)
             {
                 foreach (var item in SoundItems.EnumerateFormLinks(iterateNestedRecords))
@@ -932,6 +938,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if ((copyMask?.GetShouldTranslate((int)NpcSound_FieldIndex.Archetype) ?? true))
+            {
+                item.Archetype.SetTo(rhs.Archetype.FormKeyNullable);
+            }
             if ((copyMask?.GetShouldTranslate((int)NpcSound_FieldIndex.Sound) ?? true))
             {
                 errorMask?.PushIndex((int)NpcSound_FieldIndex.Sound);
@@ -957,10 +967,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
-            }
-            if ((copyMask?.GetShouldTranslate((int)NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious) ?? true))
-            {
-                item.StopConsciousLoopWhenUnconscious = rhs.StopConsciousLoopWhenUnconscious;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1071,6 +1077,10 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Archetype,
+                header: translationParams.ConvertToCustom(RecordTypes.CS3K));
             if (item.Sound is {} SoundItem)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.CS3S))
@@ -1081,10 +1091,6 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams);
                 }
             }
-            BooleanBinaryTranslation<MutagenFrame>.Instance.WriteNullable(
-                writer: writer,
-                item: item.StopConsciousLoopWhenUnconscious,
-                header: translationParams.ConvertToCustom(RecordTypes.CS3F));
         }
 
         public void Write(
@@ -1127,6 +1133,15 @@ namespace Mutagen.Bethesda.Starfield
             nextRecordType = translationParams.ConvertToStandard(nextRecordType);
             switch (nextRecordType.TypeInt)
             {
+                case RecordTypeInts.CS3K:
+                {
+                    if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Archetype, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Archetype");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Archetype.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)NpcSound_FieldIndex.Archetype;
+                }
                 case RecordTypeInts.CS3S:
                 {
                     if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
@@ -1135,15 +1150,6 @@ namespace Mutagen.Bethesda.Starfield
                     item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)NpcSound_FieldIndex.Sound;
-                }
-                case RecordTypeInts.CS3F:
-                {
-                    if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StopConsciousLoopWhenUnconscious");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.StopConsciousLoopWhenUnconscious = frame.ReadBoolean();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1214,11 +1220,11 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public ISoundReferenceGetter? Sound { get; private set; }
-        #region StopConsciousLoopWhenUnconscious
-        private int? _StopConsciousLoopWhenUnconsciousLocation;
-        public Boolean? StopConsciousLoopWhenUnconscious => _StopConsciousLoopWhenUnconsciousLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _StopConsciousLoopWhenUnconsciousLocation.Value, _package.MetaData.Constants)[0] >= 1 : default(Boolean?);
+        #region Archetype
+        private int? _ArchetypeLocation;
+        public IFormLinkNullableGetter<IKeywordGetter> Archetype => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _ArchetypeLocation);
         #endregion
+        public ISoundReferenceGetter? Sound { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1282,6 +1288,12 @@ namespace Mutagen.Bethesda.Starfield
             type = translationParams.ConvertToStandard(type);
             switch (type.TypeInt)
             {
+                case RecordTypeInts.CS3K:
+                {
+                    if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Archetype, translationParams)) return ParseResult.Stop;
+                    _ArchetypeLocation = (stream.Position - offset);
+                    return (int)NpcSound_FieldIndex.Archetype;
+                }
                 case RecordTypeInts.CS3S:
                 {
                     if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
@@ -1291,12 +1303,6 @@ namespace Mutagen.Bethesda.Starfield
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
                     return (int)NpcSound_FieldIndex.Sound;
-                }
-                case RecordTypeInts.CS3F:
-                {
-                    if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious, translationParams)) return ParseResult.Stop;
-                    _StopConsciousLoopWhenUnconsciousLocation = (stream.Position - offset);
-                    return (int)NpcSound_FieldIndex.StopConsciousLoopWhenUnconscious;
                 }
                 default:
                     return ParseResult.Stop;

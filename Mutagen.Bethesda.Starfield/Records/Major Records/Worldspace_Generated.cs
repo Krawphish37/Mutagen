@@ -174,6 +174,32 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IClimateGetter> IWorldspaceGetter.Climate => this.Climate;
         #endregion
+        #region LightingTemplate
+        private readonly IFormLinkNullable<ILightingTemplateGetter> _LightingTemplate = new FormLinkNullable<ILightingTemplateGetter>();
+        public IFormLinkNullable<ILightingTemplateGetter> LightingTemplate
+        {
+            get => _LightingTemplate;
+            set => _LightingTemplate.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<ILightingTemplateGetter> IWorldspaceGetter.LightingTemplate => this.LightingTemplate;
+        #endregion
+        #region MaxHeightData
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _MaxHeightData;
+        public MemorySlice<Byte>? MaxHeightData
+        {
+            get => this._MaxHeightData;
+            set => this._MaxHeightData = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IWorldspaceGetter.MaxHeightData => this.MaxHeightData;
+        #endregion
+        #region Icon
+        public String? Icon { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? IWorldspaceGetter.Icon => this.Icon;
+        #endregion
         #region Water
         private readonly IFormLinkNullable<IWaterGetter> _Water = new FormLinkNullable<IWaterGetter>();
         public IFormLinkNullable<IWaterGetter> Water
@@ -446,6 +472,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Biome = initialValue;
                 this.Parent = new MaskItem<TItem, WorldspaceParent.Mask<TItem>?>(initialValue, new WorldspaceParent.Mask<TItem>(initialValue));
                 this.Climate = initialValue;
+                this.LightingTemplate = initialValue;
+                this.MaxHeightData = initialValue;
+                this.Icon = initialValue;
                 this.Water = initialValue;
                 this.WaterMaterial = initialValue;
                 this.LodWater = initialValue;
@@ -494,6 +523,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Biome,
                 TItem Parent,
                 TItem Climate,
+                TItem LightingTemplate,
+                TItem MaxHeightData,
+                TItem Icon,
                 TItem Water,
                 TItem WaterMaterial,
                 TItem LodWater,
@@ -541,6 +573,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Biome = Biome;
                 this.Parent = new MaskItem<TItem, WorldspaceParent.Mask<TItem>?>(Parent, new WorldspaceParent.Mask<TItem>(Parent));
                 this.Climate = Climate;
+                this.LightingTemplate = LightingTemplate;
+                this.MaxHeightData = MaxHeightData;
+                this.Icon = Icon;
                 this.Water = Water;
                 this.WaterMaterial = WaterMaterial;
                 this.LodWater = LodWater;
@@ -588,6 +623,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Biome;
             public MaskItem<TItem, WorldspaceParent.Mask<TItem>?>? Parent { get; set; }
             public TItem Climate;
+            public TItem LightingTemplate;
+            public TItem MaxHeightData;
+            public TItem Icon;
             public TItem Water;
             public TItem WaterMaterial;
             public TItem LodWater;
@@ -637,6 +675,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Biome, rhs.Biome)) return false;
                 if (!object.Equals(this.Parent, rhs.Parent)) return false;
                 if (!object.Equals(this.Climate, rhs.Climate)) return false;
+                if (!object.Equals(this.LightingTemplate, rhs.LightingTemplate)) return false;
+                if (!object.Equals(this.MaxHeightData, rhs.MaxHeightData)) return false;
+                if (!object.Equals(this.Icon, rhs.Icon)) return false;
                 if (!object.Equals(this.Water, rhs.Water)) return false;
                 if (!object.Equals(this.WaterMaterial, rhs.WaterMaterial)) return false;
                 if (!object.Equals(this.LodWater, rhs.LodWater)) return false;
@@ -678,6 +719,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Biome);
                 hash.Add(this.Parent);
                 hash.Add(this.Climate);
+                hash.Add(this.LightingTemplate);
+                hash.Add(this.MaxHeightData);
+                hash.Add(this.Icon);
                 hash.Add(this.Water);
                 hash.Add(this.WaterMaterial);
                 hash.Add(this.LodWater);
@@ -750,6 +794,9 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Parent.Specific != null && !this.Parent.Specific.All(eval)) return false;
                 }
                 if (!eval(this.Climate)) return false;
+                if (!eval(this.LightingTemplate)) return false;
+                if (!eval(this.MaxHeightData)) return false;
+                if (!eval(this.Icon)) return false;
                 if (!eval(this.Water)) return false;
                 if (!eval(this.WaterMaterial)) return false;
                 if (!eval(this.LodWater)) return false;
@@ -908,6 +955,9 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Parent.Specific != null && this.Parent.Specific.Any(eval)) return true;
                 }
                 if (eval(this.Climate)) return true;
+                if (eval(this.LightingTemplate)) return true;
+                if (eval(this.MaxHeightData)) return true;
+                if (eval(this.Icon)) return true;
                 if (eval(this.Water)) return true;
                 if (eval(this.WaterMaterial)) return true;
                 if (eval(this.LodWater)) return true;
@@ -1075,6 +1125,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Biome = eval(this.Biome);
                 obj.Parent = this.Parent == null ? null : new MaskItem<R, WorldspaceParent.Mask<R>?>(eval(this.Parent.Overall), this.Parent.Specific?.Translate(eval));
                 obj.Climate = eval(this.Climate);
+                obj.LightingTemplate = eval(this.LightingTemplate);
+                obj.MaxHeightData = eval(this.MaxHeightData);
+                obj.Icon = eval(this.Icon);
                 obj.Water = eval(this.Water);
                 obj.WaterMaterial = eval(this.WaterMaterial);
                 obj.LodWater = eval(this.LodWater);
@@ -1275,6 +1328,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Climate ?? true)
                     {
                         sb.AppendItem(Climate, "Climate");
+                    }
+                    if (printMask?.LightingTemplate ?? true)
+                    {
+                        sb.AppendItem(LightingTemplate, "LightingTemplate");
+                    }
+                    if (printMask?.MaxHeightData ?? true)
+                    {
+                        sb.AppendItem(MaxHeightData, "MaxHeightData");
+                    }
+                    if (printMask?.Icon ?? true)
+                    {
+                        sb.AppendItem(Icon, "Icon");
                     }
                     if (printMask?.Water ?? true)
                     {
@@ -1522,6 +1587,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Biome;
             public MaskItem<Exception?, WorldspaceParent.ErrorMask?>? Parent;
             public Exception? Climate;
+            public Exception? LightingTemplate;
+            public Exception? MaxHeightData;
+            public Exception? Icon;
             public Exception? Water;
             public Exception? WaterMaterial;
             public Exception? LodWater;
@@ -1574,6 +1642,12 @@ namespace Mutagen.Bethesda.Starfield
                         return Parent;
                     case Worldspace_FieldIndex.Climate:
                         return Climate;
+                    case Worldspace_FieldIndex.LightingTemplate:
+                        return LightingTemplate;
+                    case Worldspace_FieldIndex.MaxHeightData:
+                        return MaxHeightData;
+                    case Worldspace_FieldIndex.Icon:
+                        return Icon;
                     case Worldspace_FieldIndex.Water:
                         return Water;
                     case Worldspace_FieldIndex.WaterMaterial:
@@ -1663,6 +1737,15 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Worldspace_FieldIndex.Climate:
                         this.Climate = ex;
+                        break;
+                    case Worldspace_FieldIndex.LightingTemplate:
+                        this.LightingTemplate = ex;
+                        break;
+                    case Worldspace_FieldIndex.MaxHeightData:
+                        this.MaxHeightData = ex;
+                        break;
+                    case Worldspace_FieldIndex.Icon:
+                        this.Icon = ex;
                         break;
                     case Worldspace_FieldIndex.Water:
                         this.Water = ex;
@@ -1783,6 +1866,15 @@ namespace Mutagen.Bethesda.Starfield
                     case Worldspace_FieldIndex.Climate:
                         this.Climate = (Exception?)obj;
                         break;
+                    case Worldspace_FieldIndex.LightingTemplate:
+                        this.LightingTemplate = (Exception?)obj;
+                        break;
+                    case Worldspace_FieldIndex.MaxHeightData:
+                        this.MaxHeightData = (Exception?)obj;
+                        break;
+                    case Worldspace_FieldIndex.Icon:
+                        this.Icon = (Exception?)obj;
+                        break;
                     case Worldspace_FieldIndex.Water:
                         this.Water = (Exception?)obj;
                         break;
@@ -1884,6 +1976,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (Biome != null) return true;
                 if (Parent != null) return true;
                 if (Climate != null) return true;
+                if (LightingTemplate != null) return true;
+                if (MaxHeightData != null) return true;
+                if (Icon != null) return true;
                 if (Water != null) return true;
                 if (WaterMaterial != null) return true;
                 if (LodWater != null) return true;
@@ -1989,6 +2084,15 @@ namespace Mutagen.Bethesda.Starfield
                 Parent?.Print(sb);
                 {
                     sb.AppendItem(Climate, "Climate");
+                }
+                {
+                    sb.AppendItem(LightingTemplate, "LightingTemplate");
+                }
+                {
+                    sb.AppendItem(MaxHeightData, "MaxHeightData");
+                }
+                {
+                    sb.AppendItem(Icon, "Icon");
                 }
                 {
                     sb.AppendItem(Water, "Water");
@@ -2197,6 +2301,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Biome = this.Biome.Combine(rhs.Biome);
                 ret.Parent = this.Parent.Combine(rhs.Parent, (l, r) => l.Combine(r));
                 ret.Climate = this.Climate.Combine(rhs.Climate);
+                ret.LightingTemplate = this.LightingTemplate.Combine(rhs.LightingTemplate);
+                ret.MaxHeightData = this.MaxHeightData.Combine(rhs.MaxHeightData);
+                ret.Icon = this.Icon.Combine(rhs.Icon);
                 ret.Water = this.Water.Combine(rhs.Water);
                 ret.WaterMaterial = this.WaterMaterial.Combine(rhs.WaterMaterial);
                 ret.LodWater = this.LodWater.Combine(rhs.LodWater);
@@ -2255,6 +2362,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool Biome;
             public WorldspaceParent.TranslationMask? Parent;
             public bool Climate;
+            public bool LightingTemplate;
+            public bool MaxHeightData;
+            public bool Icon;
             public bool Water;
             public bool WaterMaterial;
             public bool LodWater;
@@ -2296,6 +2406,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Location = defaultOn;
                 this.Biome = defaultOn;
                 this.Climate = defaultOn;
+                this.LightingTemplate = defaultOn;
+                this.MaxHeightData = defaultOn;
+                this.Icon = defaultOn;
                 this.Water = defaultOn;
                 this.WaterMaterial = defaultOn;
                 this.LodWater = defaultOn;
@@ -2333,6 +2446,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Biome, null));
                 ret.Add((Parent != null ? Parent.OnOverall : DefaultOn, Parent?.GetCrystal()));
                 ret.Add((Climate, null));
+                ret.Add((LightingTemplate, null));
+                ret.Add((MaxHeightData, null));
+                ret.Add((Icon, null));
                 ret.Add((Water, null));
                 ret.Add((WaterMaterial, null));
                 ret.Add((LodWater, null));
@@ -2574,6 +2690,9 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IBiomeGetter> Biome { get; set; }
         new WorldspaceParent? Parent { get; set; }
         new IFormLinkNullable<IClimateGetter> Climate { get; set; }
+        new IFormLinkNullable<ILightingTemplateGetter> LightingTemplate { get; set; }
+        new MemorySlice<Byte>? MaxHeightData { get; set; }
+        new String? Icon { get; set; }
         new IFormLinkNullable<IWaterGetter> Water { get; set; }
         new String? WaterMaterial { get; set; }
         new IFormLinkNullable<IWaterGetter> LodWater { get; set; }
@@ -2645,6 +2764,9 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IBiomeGetter> Biome { get; }
         IWorldspaceParentGetter? Parent { get; }
         IFormLinkNullableGetter<IClimateGetter> Climate { get; }
+        IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate { get; }
+        ReadOnlyMemorySlice<Byte>? MaxHeightData { get; }
+        String? Icon { get; }
         IFormLinkNullableGetter<IWaterGetter> Water { get; }
         String? WaterMaterial { get; }
         IFormLinkNullableGetter<IWaterGetter> LodWater { get; }
@@ -3089,34 +3211,37 @@ namespace Mutagen.Bethesda.Starfield
         Biome = 14,
         Parent = 15,
         Climate = 16,
-        Water = 17,
-        WaterMaterial = 18,
-        LodWater = 19,
-        LodWaterHeight = 20,
-        LandDefaults = 21,
-        MapData = 22,
-        WorldMapOffset = 23,
-        DistantLodMultiplier = 24,
-        Flags = 25,
-        Flags2 = 26,
-        ObjectBoundsMin = 27,
-        ObjectBoundsMax = 28,
-        Music = 29,
-        AmbienceSet = 30,
-        EnvironmentMap = 31,
-        WaterEnvironmentMap = 32,
-        LightLayers = 33,
-        GravityScale = 34,
-        LandscapeTextures = 35,
-        CellWaterHeightLocations = 36,
-        WaterHeights = 37,
-        NavmeshToolFlags = 38,
-        OffsetData = 39,
-        CellSizeData = 40,
-        TopCell = 41,
-        SubCellsTimestamp = 42,
-        SubCellsUnusedGroupData = 43,
-        SubCells = 44,
+        LightingTemplate = 17,
+        MaxHeightData = 18,
+        Icon = 19,
+        Water = 20,
+        WaterMaterial = 21,
+        LodWater = 22,
+        LodWaterHeight = 23,
+        LandDefaults = 24,
+        MapData = 25,
+        WorldMapOffset = 26,
+        DistantLodMultiplier = 27,
+        Flags = 28,
+        Flags2 = 29,
+        ObjectBoundsMin = 30,
+        ObjectBoundsMax = 31,
+        Music = 32,
+        AmbienceSet = 33,
+        EnvironmentMap = 34,
+        WaterEnvironmentMap = 35,
+        LightLayers = 36,
+        GravityScale = 37,
+        LandscapeTextures = 38,
+        CellWaterHeightLocations = 39,
+        WaterHeights = 40,
+        NavmeshToolFlags = 41,
+        OffsetData = 42,
+        CellSizeData = 43,
+        TopCell = 44,
+        SubCellsTimestamp = 45,
+        SubCellsUnusedGroupData = 46,
+        SubCells = 47,
     }
     #endregion
 
@@ -3127,9 +3252,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 36;
+        public const ushort AdditionalFieldCount = 39;
 
-        public const ushort FieldCount = 45;
+        public const ushort FieldCount = 48;
 
         public static readonly Type MaskType = typeof(Worldspace.Mask<>);
 
@@ -3171,6 +3296,10 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.BNAM,
                 RecordTypes.WNAM,
                 RecordTypes.CNAM,
+                RecordTypes.LTMP,
+                RecordTypes.MHDT,
+                RecordTypes.XXXX,
+                RecordTypes.ICON,
                 RecordTypes.NAM2,
                 RecordTypes.NAM7,
                 RecordTypes.NAM3,
@@ -3195,22 +3324,20 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.WHGT,
                 RecordTypes.HNAM,
                 RecordTypes.OFST,
-                RecordTypes.XXXX,
                 RecordTypes.CLSZ,
                 RecordTypes.CELL,
                 RecordTypes.GRUP,
                 RecordTypes.XCLC,
                 RecordTypes.XCLL,
-                RecordTypes.MHDT,
-                RecordTypes.LTMP,
                 RecordTypes.XILS,
                 RecordTypes.XCIM,
                 RecordTypes.XCCM,
+                RecordTypes.XSCL,
                 RecordTypes.XCWT,
                 RecordTypes.XCWM,
                 RecordTypes.XBPS,
-                RecordTypes.XWCU,
                 RecordTypes.XWCN,
+                RecordTypes.XWCU,
                 RecordTypes.XILL,
                 RecordTypes.XCMO,
                 RecordTypes.XCAS,
@@ -3238,8 +3365,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.XRNK,
                 RecordTypes.XHTW,
                 RecordTypes.XESP,
-                RecordTypes.XATP,
-                RecordTypes.XSCL);
+                RecordTypes.XATP);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -3293,6 +3419,9 @@ namespace Mutagen.Bethesda.Starfield
             item.Biome.Clear();
             item.Parent = null;
             item.Climate.Clear();
+            item.LightingTemplate.Clear();
+            item.MaxHeightData = default;
+            item.Icon = default;
             item.Water.Clear();
             item.WaterMaterial = default;
             item.LodWater.Clear();
@@ -3345,6 +3474,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Biome.Relink(mapping);
             obj.Parent?.RemapLinks(mapping);
             obj.Climate.Relink(mapping);
+            obj.LightingTemplate.Relink(mapping);
             obj.Water.Relink(mapping);
             obj.LodWater.Relink(mapping);
             obj.Music.Relink(mapping);
@@ -4047,6 +4177,9 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Climate = item.Climate.Equals(rhs.Climate);
+            ret.LightingTemplate = item.LightingTemplate.Equals(rhs.LightingTemplate);
+            ret.MaxHeightData = MemorySliceExt.SequenceEqual(item.MaxHeightData, rhs.MaxHeightData);
+            ret.Icon = string.Equals(item.Icon, rhs.Icon);
             ret.Water = item.Water.Equals(rhs.Water);
             ret.WaterMaterial = string.Equals(item.WaterMaterial, rhs.WaterMaterial);
             ret.LodWater = item.LodWater.Equals(rhs.LodWater);
@@ -4214,6 +4347,20 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.Climate ?? true)
             {
                 sb.AppendItem(item.Climate.FormKeyNullable, "Climate");
+            }
+            if (printMask?.LightingTemplate ?? true)
+            {
+                sb.AppendItem(item.LightingTemplate.FormKeyNullable, "LightingTemplate");
+            }
+            if ((printMask?.MaxHeightData ?? true)
+                && item.MaxHeightData is {} MaxHeightDataItem)
+            {
+                sb.AppendLine($"MaxHeightData => {SpanExt.ToHexString(MaxHeightDataItem)}");
+            }
+            if ((printMask?.Icon ?? true)
+                && item.Icon is {} IconItem)
+            {
+                sb.AppendItem(IconItem, "Icon");
             }
             if (printMask?.Water ?? true)
             {
@@ -4508,6 +4655,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Climate.Equals(rhs.Climate)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.LightingTemplate) ?? true))
+            {
+                if (!lhs.LightingTemplate.Equals(rhs.LightingTemplate)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.MaxHeightData) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.MaxHeightData, rhs.MaxHeightData)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.Icon) ?? true))
+            {
+                if (!string.Equals(lhs.Icon, rhs.Icon)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.Water) ?? true))
             {
                 if (!lhs.Water.Equals(rhs.Water)) return false;
@@ -4684,6 +4843,15 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Parentitem);
             }
             hash.Add(item.Climate);
+            hash.Add(item.LightingTemplate);
+            if (item.MaxHeightData is {} MaxHeightDataItem)
+            {
+                hash.AddBytes(MaxHeightDataItem);
+            }
+            if (item.Icon is {} Iconitem)
+            {
+                hash.Add(Iconitem);
+            }
             hash.Add(item.Water);
             if (item.WaterMaterial is {} WaterMaterialitem)
             {
@@ -4844,6 +5012,10 @@ namespace Mutagen.Bethesda.Starfield
             if (FormLinkInformation.TryFactory(obj.Climate, out var ClimateInfo))
             {
                 yield return ClimateInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.LightingTemplate, out var LightingTemplateInfo))
+            {
+                yield return LightingTemplateInfo;
             }
             if (FormLinkInformation.TryFactory(obj.Water, out var WaterInfo))
             {
@@ -5760,6 +5932,25 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Climate.SetTo(rhs.Climate.FormKeyNullable);
             }
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.LightingTemplate) ?? true))
+            {
+                item.LightingTemplate.SetTo(rhs.LightingTemplate.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.MaxHeightData) ?? true))
+            {
+                if(rhs.MaxHeightData is {} MaxHeightDatarhs)
+                {
+                    item.MaxHeightData = MaxHeightDatarhs.ToArray();
+                }
+                else
+                {
+                    item.MaxHeightData = default;
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.Icon) ?? true))
+            {
+                item.Icon = rhs.Icon;
+            }
             if ((copyMask?.GetShouldTranslate((int)Worldspace_FieldIndex.Water) ?? true))
             {
                 item.Water.SetTo(rhs.Water.FormKeyNullable);
@@ -6334,6 +6525,20 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
+                item: item.LightingTemplate,
+                header: translationParams.ConvertToCustom(RecordTypes.LTMP));
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.MaxHeightData,
+                header: translationParams.ConvertToCustom(RecordTypes.MHDT),
+                overflowRecord: RecordTypes.XXXX);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Icon,
+                header: translationParams.ConvertToCustom(RecordTypes.ICON),
+                binaryType: StringBinaryType.NullTerminate);
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
                 item: item.Water,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM2));
             StringBinaryTranslation.Instance.WriteNullable(
@@ -6660,6 +6865,33 @@ namespace Mutagen.Bethesda.Starfield
                     item.Climate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Worldspace_FieldIndex.Climate;
+                }
+                case RecordTypeInts.LTMP:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightingTemplate");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.LightingTemplate.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Worldspace_FieldIndex.LightingTemplate;
+                }
+                case RecordTypeInts.MHDT:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxHeightData");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.MaxHeightData = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Worldspace_FieldIndex.MaxHeightData;
+                }
+                case RecordTypeInts.ICON:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Icon");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Icon = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Worldspace_FieldIndex.Icon;
                 }
                 case RecordTypeInts.NAM2:
                 {
@@ -7017,6 +7249,23 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ClimateLocation;
         public IFormLinkNullableGetter<IClimateGetter> Climate => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IClimateGetter>(_package, _recordData, _ClimateLocation);
         #endregion
+        #region LightingTemplate
+        private int? _LightingTemplateLocation;
+        public IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILightingTemplateGetter>(_package, _recordData, _LightingTemplateLocation);
+        #endregion
+        #region MaxHeightData
+        private int? _MaxHeightDataLocation;
+        private int? _MaxHeightDataLengthOverride;
+        public ReadOnlyMemorySlice<Byte>? MaxHeightData => PluginUtilityTranslation.ReadByteArrayWithOverflow(
+            _recordData,
+            _package.MetaData.Constants,
+            _MaxHeightDataLocation,
+            _MaxHeightDataLengthOverride);
+        #endregion
+        #region Icon
+        private int? _IconLocation;
+        public String? Icon => _IconLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IconLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
         #region Water
         private int? _WaterLocation;
         public IFormLinkNullableGetter<IWaterGetter> Water => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IWaterGetter>(_package, _recordData, _WaterLocation);
@@ -7235,6 +7484,26 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _ClimateLocation = (stream.Position - offset);
                     return (int)Worldspace_FieldIndex.Climate;
+                }
+                case RecordTypeInts.LTMP:
+                {
+                    _LightingTemplateLocation = (stream.Position - offset);
+                    return (int)Worldspace_FieldIndex.LightingTemplate;
+                }
+                case RecordTypeInts.MHDT:
+                {
+                    _MaxHeightDataLocation = (stream.Position - offset);
+                    _MaxHeightDataLengthOverride = lastParsed.LengthOverride;
+                    if (lastParsed.LengthOverride.HasValue)
+                    {
+                        stream.Position += lastParsed.LengthOverride.Value;
+                    }
+                    return (int)Worldspace_FieldIndex.MaxHeightData;
+                }
+                case RecordTypeInts.ICON:
+                {
+                    _IconLocation = (stream.Position - offset);
+                    return (int)Worldspace_FieldIndex.Icon;
                 }
                 case RecordTypeInts.NAM2:
                 {

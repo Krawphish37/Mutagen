@@ -4,9 +4,8 @@
     <Fields>
       <FormLink name="ActorValue" refName="ActorValueInformation" />
       <Float name="Value" />
-      <FormLink name="CurveTable" refName="CurveTable">
-        <Versioning formVersion="152" action="Add" />
-      </FormLink>
+      <!-- Always there: the list reader (+452E20) reads size/12 items of 12 bytes at every form version -->
+      <FormLink name="CurveTable" refName="CurveTable" />
     </Fields>
   </Object>
 </Loqui>

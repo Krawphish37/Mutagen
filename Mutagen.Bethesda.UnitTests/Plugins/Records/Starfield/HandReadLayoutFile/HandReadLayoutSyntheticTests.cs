@@ -36,7 +36,7 @@ public class HandReadLayoutSyntheticTests
         // C47: hand-read lists the official plugins never use
         "RecordPACK/SegmentsData/SubANAM/Switch/CaseTopic",
         "RecordPACK/SegmentsData/keyListProcedureTreeDataOrder",
-        "RecordPACK/SegmentsData/Switch/CaseTopic/SubTPIC/BytesTPIC",
+        "RecordPACK/SegmentsData/Switch/CaseTopic/SubTPIC/FormIDTopic",
         "Define/SubRepeatPDTO/Switch/Case1/I32Subtype.TypeInt",
         "RecordINNR/ObjectRules/Switch/Case0",
         "RecordINNR/ObjectRules/Switch/Case36",
@@ -191,7 +191,8 @@ public class HandReadLayoutSyntheticTests
 
     private static void AddHandReadLists(StarfieldMod mod, FormKey target)
     {
-        var topic = new PackageDataTopic { TPIC = new byte[] { 1, 2, 3, 4 } };
+        var topic = new PackageDataTopic();
+        topic.Topic.SetTo(target);
         var reference = new TopicReference();
         reference.Reference.SetTo(target);
         topic.Topics.Add(reference);

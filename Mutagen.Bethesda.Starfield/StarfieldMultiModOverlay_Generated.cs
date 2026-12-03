@@ -1617,6 +1617,9 @@ internal class MergedWorldspace : IWorldspaceGetter
     public IFormLinkNullableGetter<IBiomeGetter> Biome => _primary.Biome;
     public IWorldspaceParentGetter? Parent => _primary.Parent;
     public IFormLinkNullableGetter<IClimateGetter> Climate => _primary.Climate;
+    public IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate => _primary.LightingTemplate;
+    public ReadOnlyMemorySlice<Byte>? MaxHeightData => _primary.MaxHeightData;
+    public String? Icon => _primary.Icon;
     public IFormLinkNullableGetter<IWaterGetter> Water => _primary.Water;
     public String? WaterMaterial => _primary.WaterMaterial;
     public IFormLinkNullableGetter<IWaterGetter> LodWater => _primary.LodWater;
@@ -1856,10 +1859,11 @@ internal class MergedWorldspaceCell : ICellGetter
     public IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace => _primary.ImageSpace;
     public IFormLinkNullableGetter<IRegionGetter> CellSkyRegion => _primary.CellSkyRegion;
     public IFormLinkNullableGetter<ILocationGetter> Location => _primary.Location;
+    public Single? GravityScale => _primary.GravityScale;
     public IFormLinkNullableGetter<IWaterGetter> Water => _primary.Water;
     public String? WaterType => _primary.WaterType;
     public IReadOnlyList<ICellShipBlueprintSnapLinkGetter>? ShipBlueprintSnapLinks => _primary.ShipBlueprintSnapLinks;
-    public IReadOnlyList<IWaterCurrentVelocityGetter>? WaterCurrentVelocities => _primary.WaterCurrentVelocities;
+    public IReadOnlyList<IWaterCurrentGetter> WaterCurrents => _primary.WaterCurrents;
     public String? WaterEnvironmentMap => _primary.WaterEnvironmentMap;
     public IFormLinkNullableGetter<IFormListGetter> LockList => _primary.LockList;
     public IFormLinkNullableGetter<IMusicTypeGetter> Music => _primary.Music;

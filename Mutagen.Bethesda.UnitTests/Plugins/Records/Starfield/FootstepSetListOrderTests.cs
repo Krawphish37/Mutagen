@@ -9,9 +9,11 @@ using static Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield.StarfieldTestR
 
 namespace Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield;
 
-// A footstep set's XCNT counts are Walking, Running, Sprinting, Sneaking, Swimming, but DATA stores the lists the
-// other way round: Swimming, Sneaking, Sprinting, Running, Walking (xEdit). Mutagen read DATA in count order, so
-// e.g. FSTBarefootFootstepSet's Walk list got the 2 swimming and 5 of the sneaking footsteps.
+// A footstep set's XCNT counts are Walking, Running, Sprinting, Sneaking, Swimming, and DATA is the whole array of
+// footsteps (Walking's first) stored backwards: the game's loader (+BD0370) fills its array from the end while it
+// walks the counts from Walking to Swimming. So DATA has the lists the other way round (Swimming first), and each
+// list's last footstep first. Mutagen first read DATA in count order (FSTBarefootFootstepSet's Walk list got the 2
+// swimming and 5 of the sneaking footsteps), then the lists in the right places but each one back to front.
 public class FootstepSetListOrderTests
 {
     // XCNT and DATA of FSTBarefootFootstepSet (FSTS 08F4F2): Walk 7, Run 6, Sprint 6, Sneak 6, Swim 2
@@ -25,16 +27,20 @@ public class FootstepSetListOrderTests
     private static uint[] Ids(IReadOnlyList<IFormLinkGetter<IFootstepGetter>> list) => list.Select(l => l.FormKey.ID).ToArray();
 
     [Fact]
-    public void Lists_ReadInStoredOrder()
+    public void Lists_ReadInTheGamesOrder()
     {
         foreach (var set in ReadSet())
         {
-            Ids(set.SwimFootsteps).ShouldBe(new uint[] { 0x012F15, 0x05A289 }); // FSTDefaultFootstepJumpDownFootstep ...
+            // The file's first two FormIDs are Swim's, the last one first
+            Ids(set.SwimFootsteps).ShouldBe(new uint[] { 0x05A289, 0x012F15 }); // ... FSTDefaultFootstepJumpDownFootstep
             Ids(set.SneakFootsteps).ShouldContain(0x11BA37u); // FSTBarefootSneakRFootstep
             Ids(set.SneakFootsteps).ShouldContain(0x11BA36u); // FSTBarefootSneakLFootstep
             Ids(set.SprintFootsteps).ShouldContain(0x0E41EFu); // FSTBarefootSprintRFootstep
             Ids(set.RunFootsteps).ShouldContain(0x0E41EDu); // FSTBarefootRunRFootstep
-            Ids(set.WalkFootsteps).ShouldBe(new uint[] { 0x08F515, 0x0A667A, 0x021467, 0x021466, 0x0D8867, 0x214677, 0x068F3E }); // ... WalkR, WalkL ...
+            // The file's last seven, back to front
+            Ids(set.WalkFootsteps).ShouldBe(new uint[] { 0x068F3E, 0x214677, 0x0D8867, 0x021466, 0x021467, 0x0A667A, 0x08F515 }); // ... WalkL, WalkR ...
+            set.WalkFootsteps[0].FormKey.ID.ShouldBe(0x068F3Eu);
+            set.WalkFootsteps[6].FormKey.ID.ShouldBe(0x08F515u);
             set.SneakFootsteps.Count.ShouldBe(6);
             set.SprintFootsteps.Count.ShouldBe(6);
             set.RunFootsteps.Count.ShouldBe(6);
@@ -62,5 +68,18 @@ public class FootstepSetListOrderTests
         var data = written.FindSubrecord(new RecordType("DATA")).Content;
         (BitConverter.ToUInt32(data.Slice(0, 4)) & 0xFFFFFF).ShouldBe(0x555u);
         (BitConverter.ToUInt32(data.Slice(4, 4)) & 0xFFFFFF).ShouldBe(0x111u);
+    }
+
+    [Fact]
+    public void EachList_WritesItsLastFootstepFirst()
+    {
+        var set = new FootstepSet(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield);
+        set.WalkFootsteps.Add(new FormKey(TestModKey, 0x111));
+        set.WalkFootsteps.Add(new FormKey(TestModKey, 0x222));
+        set.RunFootsteps.Add(new FormKey(TestModKey, 0x333));
+        var written = GameConstants.Starfield.MajorRecord(Write(w => set.WriteToBinary(w)));
+        var data = written.FindSubrecord(new RecordType("DATA")).Content;
+        // The whole array (Walk 111, 222; Run 333) backwards
+        Enumerable.Range(0, 3).Select(i => BitConverter.ToUInt32(data.Slice(4 * i, 4)) & 0xFFFFFF).ShouldBe(new uint[] { 0x333, 0x222, 0x111 });
     }
 }

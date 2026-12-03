@@ -18,7 +18,7 @@
           <Float name="Weight" />
         </Fields>
       </Data>
-      <CustomLogic name="DataParse" fills="Data.Sound,Data.Scene,Data.Unknown,Data.File,Data.Terminal">
+      <CustomLogic name="DataParse" fills="Data.Sound,Data.Scene,Data.Form,Data.File,Data.Terminal">
         <RecordType>SNAM</RecordType>
         <RecordType>PNAM</RecordType>
       </CustomLogic>
@@ -40,9 +40,9 @@
   <Object name="NoteProgram" objType="Subrecord" baseClass="ANoteData" selectorValue="Program">
     <Fields>
       <String name="File" nullable="True" />
-      <!-- xEdit: SNAM is unused (4 bytes) for a Program note; kept as read, any length. On a NOTE, Note.cs reads and
-           writes it as the SNAM subrecord. Standalone (this object's own binary), it is the bytes after File. -->
-      <ByteArray name="Unknown" nullable="True" />
+      <!-- SNAM on a program note: the game reads it as a link whatever the note's type (xEdit: 4 unused bytes). On a
+           NOTE, Note.cs reads and writes it as the SNAM subrecord. No plugin in Data has a NOTE record. -->
+      <FormLink name="Form" refName="StarfieldMajorRecord" nullable="True" binary="Custom" fills="Form" />
     </Fields>
   </Object>
   <Object name="NoteTerminal" objType="Subrecord" baseClass="ANoteData" selectorValue="Terminal">

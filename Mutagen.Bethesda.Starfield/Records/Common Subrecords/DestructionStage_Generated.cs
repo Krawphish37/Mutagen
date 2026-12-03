@@ -1163,10 +1163,10 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DSTA,
                 RecordTypes.DMDL,
                 RecordTypes.DMDT,
+                RecordTypes.DMDC,
                 RecordTypes.MOLM,
                 RecordTypes.FLLD,
                 RecordTypes.XFLG,
-                RecordTypes.MODC,
                 RecordTypes.MODF,
                 RecordTypes.DMDS);
             return new RecordTriggerSpecs(
@@ -1180,7 +1180,10 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DMDL),
             new KeyValuePair<RecordType, RecordType>(
                 RecordTypes.MODT,
-                RecordTypes.DMDT));
+                RecordTypes.DMDT),
+            new KeyValuePair<RecordType, RecordType>(
+                RecordTypes.MODC,
+                RecordTypes.DMDC));
         public static readonly Type BinaryWriteTranslation = typeof(DestructionStageBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
@@ -1917,7 +1920,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MOLM:
                 case RecordTypeInts.FLLD:
                 case RecordTypeInts.XFLG:
-                case RecordTypeInts.MODC:
+                case RecordTypeInts.DMDC:
                 case RecordTypeInts.MODF:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Model");
@@ -2150,7 +2153,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MOLM:
                 case RecordTypeInts.FLLD:
                 case RecordTypeInts.XFLG:
-                case RecordTypeInts.MODC:
+                case RecordTypeInts.DMDC:
                 case RecordTypeInts.MODF:
                 {
                     this.Model = ModelBinaryOverlay.ModelFactory(

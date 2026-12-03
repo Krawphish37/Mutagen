@@ -68,16 +68,18 @@ public class GenderedItemBinaryOverlayTests
     {
         var mod = new StarfieldMod(TestModKey, StarfieldRelease.Starfield);
         var arma = mod.ArmorAddons.AddNew();
-        arma.AltSkeleton = new GenderedItem<string?>(@"Actors\Male.nif", null);
+        arma.AltSkeleton = new GenderedItem<Mutagen.Bethesda.Starfield.ArmorModel?>(
+            new Mutagen.Bethesda.Starfield.ArmorModel { File = new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Starfield.Assets.StarfieldModelAssetType>(@"Actors\Male.nif") },
+            null);
 
         var stream = new MemoryTributary();
         StarfieldModBinaryTranslationMixIn.WriteToBinary(mod, stream);
         stream.Position = 0;
         using var overlay = StarfieldMod.CreateFromBinaryOverlay(stream, StarfieldRelease.Starfield, TestModKey);
 
+        // AltSkeleton is a gendered model now (MOD6/MOD7 with their own MOxT and MOxF), read as the other gendered models
         var altSkeleton = overlay.ArmorAddons.First().AltSkeleton;
-        ShouldNotBeLoquiObject(altSkeleton);
-        altSkeleton!.Male.ShouldBe(@"Actors\Male.nif");
+        altSkeleton!.Male!.File!.GivenPath.ShouldBe(@"Actors\Male.nif");
         altSkeleton.Female.ShouldBeNull();
     }
 }

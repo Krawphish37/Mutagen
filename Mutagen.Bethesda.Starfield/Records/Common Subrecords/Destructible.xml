@@ -46,6 +46,8 @@
         <RecordTypeOverrides>
           <Mapping From="MODL" To="DMDL" />
           <Mapping From="MODT" To="DMDT" />
+          <!-- DMDC: the stage model's colour remapping index, read by the destructible reader (+5C46D0) -->
+          <Mapping From="MODC" To="DMDC" />
         </RecordTypeOverrides>
       </RefDirect>
       <Int32 name="UnusedMaterialSwap" recordType="DMDS" />

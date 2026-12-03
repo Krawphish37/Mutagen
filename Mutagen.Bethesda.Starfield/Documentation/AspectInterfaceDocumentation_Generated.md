@@ -12,6 +12,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Book
 - Container
 - DestructibleObjectComponent
+- Door
 - Flora
 - Furniture
 - Ingestible
@@ -173,6 +174,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - MiscItem
 - MoveableStatic
 - Npc
+- ObjectEffect
 - ObjectTemplate
 - PackIn
 - PlanetBiome
@@ -272,6 +274,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - CellLightLayer
 - Class
 - CollisionLayer
+- ColorRecord
 - ConstructibleObject
 - Container
 - ContainerModification
@@ -705,6 +708,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### ColorRecord
 - IHaveVirtualMachineAdapter
+- INamed
 - IScripted
 ### ConstructibleObject
 - IHaveVirtualMachineAdapter
@@ -740,6 +744,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### DialogueSceneAction
 - INamed
 ### Door
+- IHasDestructible
 - IHaveVirtualMachineAdapter
 - IKeyworded
 - IModeled
@@ -1003,6 +1008,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### ObjectEffect
 - IHasEffects
 - IHaveVirtualMachineAdapter
+- IKeyworded
 - INamed
 - IObjectBounded
 - IScripted

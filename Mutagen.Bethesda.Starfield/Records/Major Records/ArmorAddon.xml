@@ -16,7 +16,10 @@
           <UInt8 name="WeightSliderMale" />
           <UInt8 name="WeightSliderFemale" />
           <UInt8 name="DetectionSoundValue" />
-          <Float name="HealthBarOffset" />
+          <!-- From form version 0x18D; from 0x187 to 0x18C DNAM ends before it -->
+          <Float name="HealthBarOffset">
+            <Versioning formVersion="397" action="Add" />
+          </Float>
         </Fields>
       </Data>
       <Gendered name="WorldModel" parseNonConvertedItems="true">
@@ -35,7 +38,7 @@
           <Mapping From="MODF" To="MO3F" />
         </FemaleTypeOverrides>
         <Fields>
-          <RefDirect refName="Model" />
+          <RefDirect refName="ArmorModel" />
         </Fields>
       </Gendered>
       <Gendered name="FirstPersonModel" parseNonConvertedItems="true">
@@ -54,14 +57,27 @@
           <Mapping From="MODF" To="MO5F" />
         </FemaleTypeOverrides>
         <Fields>
-          <RefDirect refName="Model" />
+          <RefDirect refName="ArmorModel" />
         </Fields>
       </Gendered>
-      <Gendered name="AltSkeleton" maleMarker="MOD6" femaleMarker="MOD7" >
+      <!-- MOD6 and MOD7 are model slots like the four before them: the armor addon loader (+A77370) reads a path
+           (MOD6, MOD7), texture hashes (MO6T, MO7T) and flags (MO6F, MO7F). The files give each slot an FLLD too. -->
+      <Gendered name="AltSkeleton" parseNonConvertedItems="true">
+        <MaleTypeOverrides>
+          <Mapping From="MODL" To="MOD6" />
+          <Mapping From="MODT" To="MO6T" />
+          <Mapping From="MODF" To="MO6F" />
+        </MaleTypeOverrides>
+        <FemaleTypeOverrides>
+          <Mapping From="MODL" To="MOD7" />
+          <Mapping From="MODT" To="MO7T" />
+          <Mapping From="MODF" To="MO7F" />
+        </FemaleTypeOverrides>
         <Fields>
-          <String />
+          <RefDirect refName="ArmorModel" />
         </Fields>
       </Gendered>
+      <!-- FLLD subrecords left after the six model slots; the game reads none of the record's FLLD -->
       <List name="ExtraLightLayers">
         <Enum enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
       </List>

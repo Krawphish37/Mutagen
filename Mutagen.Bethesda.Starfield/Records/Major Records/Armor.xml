@@ -26,7 +26,7 @@
           <Mapping From="MODF" To="MO4F" />
         </FemaleTypeOverrides>
         <Fields>
-          <RefDirect refName="Model" />
+          <RefDirect refName="ArmorModel" />
         </Fields>
       </Gendered>
       <Enum enumName="FirstPersonFlag" name="FirstPersonFlags" byteLength="8" recordType="BO64" />
@@ -58,6 +58,8 @@
         </Fields>
       </Data>
       <RefList name="Resistances" refName="DamageTypeValue" recordType="DAMA" />
+      <!-- AVMG: read by the ARMO loader (+A7C5D0) as on weapons; no plugin in Data has it -->
+      <RefList name="ActorValueModifiers" refName="ActorValueModifier" recordType="AVMG" />
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>

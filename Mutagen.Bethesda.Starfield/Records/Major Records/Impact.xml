@@ -26,6 +26,8 @@
       <RefDirect name="ImpactSoundDefault" recordType="IDSH" refName="SoundReference" />
       <RefDirect name="ImpactSoundPlayerFirstShooter" recordType="IDP1" refName="SoundReference" />
       <RefDirect name="ImpactSoundPlayerThirdTarget" recordType="IDP3" refName="SoundReference" />
+      <!-- Read by the game's loader; no plugin in Data has it -->
+      <FormLink name="Hazard" recordType="NAM2" refName="Hazard" />
       <FormLink name="FootstepExplosion" recordType="NAM3" refName="Explosion" />
       <Float name="FootstepParticleMaxDist" recordType="FNAM" />
       <Float name="DecalLifetime" recordType="INAM" />

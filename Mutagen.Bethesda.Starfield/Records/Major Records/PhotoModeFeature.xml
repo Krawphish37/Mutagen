@@ -2,6 +2,8 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="PhotoModeFeature" recordType="PMFT" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
+      <!-- Components and conditions: read by the loader (+3CCE70); no plugin in Data has either -->
+      <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <Data recordType="FNAM" >
         <Fields>
@@ -17,6 +19,7 @@
       </Data>
       <String name="Texture" recordType="HNAM" />
       <FormLink name="ImageSpace" refName="ImageSpaceAdapter" recordType="INAM" />
+      <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>
 </Loqui>

@@ -3,9 +3,12 @@
   <Object name="MorphableObject" recordType="MRPH" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
+      <!-- Components and BMPP: read by the loader (+A0FC50); no plugin in Data has either -->
+      <RefList name="Components" refName="AComponent" />
       <RefDirect name="Model" refName="Model" />
       <String name="TargetMorphPath" recordType="TMPP" />
       <String name="TargetChargenMorphPath" recordType="TCMP" />
+      <String name="BoneMorphDefinitionFile" recordType="BMPP" />
       <Data recordType="MOBC">
         <Fields>
           <UInt32 name="BaseVertexColor" />

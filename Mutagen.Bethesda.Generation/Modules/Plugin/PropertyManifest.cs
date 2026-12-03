@@ -151,6 +151,7 @@ internal static class PropertyManifest
         {
             await foreach (var len in module.IteratePassedLengths(obj, forOverlay: true, expand: SetMarkerType.ExpandSets.FalseAndInclude))
             {
+                lengths[len.Field] = len.FieldLength;
                 if (!ReadInOrder(len.Field)) continue;
                 if (RemovedByAVersion(len.Field)) continue;
                 if (FixedOffset(len) is { } off) offsets[len.Field] = (off, len.FieldLength);
@@ -167,6 +168,11 @@ internal static class PropertyManifest
             }
         }
 
+        // A struct object's own fields can be placed by the XML's layoutOffset too (DeclaredPlace), where a step of the
+        // object itself takes the generated reader's fixed offsets away (MagicEffectSound's TypeParse). Not where
+        // another object's reader fills the fields (ConditionData: its layoutOffsets are places in Condition's CTDA)
+        var structObject = enteredBy == null && obj.GetObjectType() != ObjectType.Record
+                           && obj.Fields.Any(f => f is CustomLogic);
         foreach (var field in obj.Fields)
         {
             switch (field)
@@ -181,14 +187,14 @@ internal static class PropertyManifest
                             elem.Add(new XElement("Break", new XAttribute("index", breaks++), new XAttribute("data", dataRecord ?? "")));
                             continue;
                         }
-                        if (Property(obj, sub, filledBy, offsets, dataRecord, lengths) is { } p) elem.Add(p);
+                        if (Property(obj, sub, filledBy, offsets, dataRecord, lengths, structObject) is { } p) elem.Add(p);
                     }
                     break;
                 case BreakType:
                     elem.Add(new XElement("Break"));
                     break;
                 default:
-                    if (Property(obj, field, filledBy, offsets, null, lengths) is { } prop) elem.Add(prop);
+                    if (Property(obj, field, filledBy, offsets, null, lengths, structObject) is { } prop) elem.Add(prop);
                     break;
             }
         }
@@ -239,16 +245,19 @@ internal static class PropertyManifest
     /// <summary>
     /// A data subrecord's field the generated reader gives no fixed offset (it follows a step of no fixed length, as
     /// MagicEffect's fields after TargetTypeParse), or that such a step fills: the place the XML declares for it with a
-    /// numeric layoutOffset, its place in the form of the subrecord every file has
+    /// numeric layoutOffset, its place in the form of the subrecord every file has. The same for a field of a struct
+    /// object (one stretch of bytes read in order, as MagicEffectSound's sound after its TypeParse step)
     /// </summary>
     private static (int Offset, int? Length)? DeclaredPlace(
         ObjectGeneration obj,
         TypeGeneration field,
         string? dataRecord,
         Dictionary<TypeGeneration, (int Offset, int? Length)> offsets,
-        Dictionary<TypeGeneration, int?> lengths)
+        Dictionary<TypeGeneration, int?> lengths,
+        bool structObject)
     {
-        if (dataRecord == null || offsets.ContainsKey(field)) return null;
+        if (offsets.ContainsKey(field)) return null;
+        if (dataRecord == null && (!structObject || field.GetFieldData().RecordType != null || field.GetFieldData().HasTrigger)) return null;
         if (field.GetFieldData().Binary is not (BinaryGenerationType.Normal or BinaryGenerationType.NoGeneration)) return null;
         var node = FieldNode(obj, field);
         if (!int.TryParse((string?)node?.Attribute("layoutOffset"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var at)) return null;
@@ -272,7 +281,8 @@ internal static class PropertyManifest
         Dictionary<string, string> filledBy,
         Dictionary<TypeGeneration, (int Offset, int? Length)> offsets,
         string? dataRecord,
-        Dictionary<TypeGeneration, int?> lengths)
+        Dictionary<TypeGeneration, int?> lengths,
+        bool structObject)
     {
         var data = field.GetFieldData();
         if (field is CustomLogic)
@@ -321,7 +331,7 @@ internal static class PropertyManifest
         }
         if (dataRecord != null) p.Add(new XAttribute("data", dataRecord));
         if (offsets.TryGetValue(field, out var fieldAt) && !PlacedElsewhereByItsReader(obj, field, fieldAt.Offset)) AddOffset(p, fieldAt);
-        else if (DeclaredPlace(obj, field, dataRecord, offsets, lengths) is { } declared) AddOffset(p, declared);
+        else if (DeclaredPlace(obj, field, dataRecord, offsets, lengths, structObject) is { } declared) AddOffset(p, declared);
         if (data.Binary == BinaryGenerationType.Custom)
         {
             p.Add(new XAttribute("reader", field.Name));

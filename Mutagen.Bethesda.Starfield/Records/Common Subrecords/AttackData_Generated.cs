@@ -1555,9 +1555,9 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.AttackAngle);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            AttackDataBinaryWriteTranslation.WriteBinaryHitCone(
                 writer: writer,
-                item: item.HitCone);
+                item: item);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.AttackType);
@@ -1567,13 +1567,52 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.RecoveryTime);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            AttackDataBinaryWriteTranslation.WriteBinaryActionPointsMult(
                 writer: writer,
-                item: item.ActionPointsMult);
+                item: item);
             writer.Write(item.StaggerOffset);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            AttackDataBinaryWriteTranslation.WriteBinaryStrikeAngle(
                 writer: writer,
-                item: item.StrikeAngle);
+                item: item);
+        }
+
+        public static partial void WriteBinaryHitConeCustom(
+            MutagenWriter writer,
+            IAttackDataGetter item);
+
+        public static void WriteBinaryHitCone(
+            MutagenWriter writer,
+            IAttackDataGetter item)
+        {
+            WriteBinaryHitConeCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryActionPointsMultCustom(
+            MutagenWriter writer,
+            IAttackDataGetter item);
+
+        public static void WriteBinaryActionPointsMult(
+            MutagenWriter writer,
+            IAttackDataGetter item)
+        {
+            WriteBinaryActionPointsMultCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryStrikeAngleCustom(
+            MutagenWriter writer,
+            IAttackDataGetter item);
+
+        public static void WriteBinaryStrikeAngle(
+            MutagenWriter writer,
+            IAttackDataGetter item)
+        {
+            WriteBinaryStrikeAngleCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1631,8 +1670,10 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttackAngle");
             item.AttackAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HitCone");
-            item.HitCone = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "HitCone");
+            AttackDataBinaryCreateTranslation.FillBinaryHitConeCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttackType");
             item.AttackType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1643,16 +1684,32 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RecoveryTime");
             item.RecoveryTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActionPointsMult");
-            item.ActionPointsMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ActionPointsMult");
+            AttackDataBinaryCreateTranslation.FillBinaryActionPointsMultCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StaggerOffset");
             item.StaggerOffset = frame.ReadInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StrikeAngle");
-            item.StrikeAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "StrikeAngle");
+            AttackDataBinaryCreateTranslation.FillBinaryStrikeAngleCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryHitConeCustom(
+            MutagenFrame frame,
+            IAttackData item);
+
+        public static partial void FillBinaryActionPointsMultCustom(
+            MutagenFrame frame,
+            IAttackData item);
+
+        public static partial void FillBinaryStrikeAngleCustom(
+            MutagenFrame frame,
+            IAttackData item);
 
     }
 
@@ -1723,13 +1780,22 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<ISpellGetter> Spell => FormLinkBinaryTranslation.Instance.OverlayFactory<ISpellGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         public AttackData.Flag Flags => (AttackData.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
         public Single AttackAngle => _structData.Slice(0x10, 0x4).Float();
-        public Single HitCone => _structData.Slice(0x14, 0x4).Float();
+        #region HitCone
+        public partial Single GetHitConeCustom(int location);
+        public Single HitCone => GetHitConeCustom(location: 0x14);
+        #endregion
         public IFormLinkGetter<IKeywordGetter> AttackType => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(_package, _structData.Span.Slice(0x18, 0x4));
         public Single Knockdown => _structData.Slice(0x1C, 0x4).Float();
         public Single RecoveryTime => _structData.Slice(0x20, 0x4).Float();
-        public Single ActionPointsMult => _structData.Slice(0x24, 0x4).Float();
+        #region ActionPointsMult
+        public partial Single GetActionPointsMultCustom(int location);
+        public Single ActionPointsMult => GetActionPointsMultCustom(location: 0x24);
+        #endregion
         public Int32 StaggerOffset => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x28, 0x4));
-        public Single StrikeAngle => _structData.Slice(0x2C, 0x4).Float();
+        #region StrikeAngle
+        public partial Single GetStrikeAngleCustom(int location);
+        public Single StrikeAngle => GetStrikeAngleCustom(location: 0x2C);
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

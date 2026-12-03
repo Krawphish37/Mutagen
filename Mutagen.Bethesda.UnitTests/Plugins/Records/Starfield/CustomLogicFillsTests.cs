@@ -115,7 +115,7 @@ public class CustomLogicFillsTests
     public void EveryStep_SaysWhatItFills()
     {
         var steps = Steps();
-        steps.Count.ShouldBe(41);
+        steps.Count.ShouldBe(45); // 45 with MagicEffectSound.TypeParse, Npc.SoundsParse and the two WaterCurrentsParse
         foreach (var step in steps)
         {
             step.Fills.ShouldNotBeNull($"{step} has no fills attribute");
@@ -337,7 +337,7 @@ public class CustomLogicFillsTests
     public void EveryCustomFieldAndCustomBinaryEnd_SaysWhatItFills()
     {
         var all = CustomFields().Concat(CustomBinaryEnds()).ToList();
-        all.Count.ShouldBe(71); // 71 with NavmeshGeometry.GridArrays and LeveledBaseForm.ChanceNone
+        all.Count.ShouldBe(76); // 76 with AttackData.HitCone, ActionPointsMult and StrikeAngle, EffectData.Area and NoteProgram.Form
         foreach (var f in all)
         {
             f.Fills.ShouldNotBeNull($"{f} has no fills attribute");
@@ -405,7 +405,7 @@ public class CustomLogicFillsTests
             .ToList();
         readers.Select(s => $"{s.Object}.{s.Name}").OrderBy(x => x).ShouldBe(new[]
         {
-            "Cell.Traversals", "Quest.AliasParse", "Quest.DialogConditions", "Quest.StoryManagerConditionsLogic",
+            "Cell.Traversals", "Cell.WaterCurrentsParse", "Quest.AliasParse", "Quest.DialogConditions", "Quest.StoryManagerConditionsLogic",
             "Worldspace.ObjectBoundsMax", "Worldspace.ObjectBoundsMin",
         });
         foreach (var step in readers)

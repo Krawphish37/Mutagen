@@ -3,6 +3,9 @@
   <Object name="ColorRecord" recordType="CLFM" objType="Record" baseClass="StarfieldMajorRecord" majorFlag="true">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
+      <!-- Components and FULL: read by the loader (+BCE850); no plugin in Data has either -->
+      <RefList name="Components" refName="AComponent" />
+      <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="Data" refName="AColorRecordData" binary="Custom" fills="Data" recordType="CNAM" nullable="False" defaultType="ColorData" selectedBy="subrecord:FNAM:Int32:bit=1" />
       <Enum name="Flags" recordType="FNAM" byteLength="4" nullable="False" enumName="ColorRecord.Flag" binary="Custom" fills="Flags" layoutDroppedBits="1" />
       <RefList name="Conditions" refName="Condition" />

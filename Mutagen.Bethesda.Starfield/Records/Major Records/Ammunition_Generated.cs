@@ -233,6 +233,17 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         public Ammunition.Flag Flags { get; set; } = default(Ammunition.Flag);
         #endregion
+        #region FlagsUnused
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _FlagsUnused = new byte[3];
+        public MemorySlice<Byte> FlagsUnused
+        {
+            get => _FlagsUnused;
+            set => this._FlagsUnused = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IAmmunitionGetter.FlagsUnused => this.FlagsUnused;
+        #endregion
         #region Damage
         public Single Damage { get; set; } = default(Single);
         #endregion
@@ -248,6 +259,17 @@ namespace Mutagen.Bethesda.Starfield
         public String? CasingModel { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IAmmunitionGetter.CasingModel => this.CasingModel;
+        #endregion
+        #region CasingModelTextureFileHashes
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        protected MemorySlice<Byte>? _CasingModelTextureFileHashes;
+        public MemorySlice<Byte>? CasingModelTextureFileHashes
+        {
+            get => this._CasingModelTextureFileHashes;
+            set => this._CasingModelTextureFileHashes = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte>? IAmmunitionGetter.CasingModelTextureFileHashes => this.CasingModelTextureFileHashes;
         #endregion
         #region LightLayer
         public Light.LightLayer? LightLayer { get; set; }
@@ -293,10 +315,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.Weight = initialValue;
                 this.Projectile = initialValue;
                 this.Flags = initialValue;
+                this.FlagsUnused = initialValue;
                 this.Damage = initialValue;
                 this.Health = initialValue;
                 this.ShortName = initialValue;
                 this.CasingModel = initialValue;
+                this.CasingModelTextureFileHashes = initialValue;
                 this.LightLayer = initialValue;
             }
 
@@ -324,10 +348,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Weight,
                 TItem Projectile,
                 TItem Flags,
+                TItem FlagsUnused,
                 TItem Damage,
                 TItem Health,
                 TItem ShortName,
                 TItem CasingModel,
+                TItem CasingModelTextureFileHashes,
                 TItem LightLayer)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -354,10 +380,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.Weight = Weight;
                 this.Projectile = Projectile;
                 this.Flags = Flags;
+                this.FlagsUnused = FlagsUnused;
                 this.Damage = Damage;
                 this.Health = Health;
                 this.ShortName = ShortName;
                 this.CasingModel = CasingModel;
+                this.CasingModelTextureFileHashes = CasingModelTextureFileHashes;
                 this.LightLayer = LightLayer;
             }
 
@@ -384,10 +412,12 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Weight;
             public TItem Projectile;
             public TItem Flags;
+            public TItem FlagsUnused;
             public TItem Damage;
             public TItem Health;
             public TItem ShortName;
             public TItem CasingModel;
+            public TItem CasingModelTextureFileHashes;
             public TItem LightLayer;
             #endregion
 
@@ -416,10 +446,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Weight, rhs.Weight)) return false;
                 if (!object.Equals(this.Projectile, rhs.Projectile)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.FlagsUnused, rhs.FlagsUnused)) return false;
                 if (!object.Equals(this.Damage, rhs.Damage)) return false;
                 if (!object.Equals(this.Health, rhs.Health)) return false;
                 if (!object.Equals(this.ShortName, rhs.ShortName)) return false;
                 if (!object.Equals(this.CasingModel, rhs.CasingModel)) return false;
+                if (!object.Equals(this.CasingModelTextureFileHashes, rhs.CasingModelTextureFileHashes)) return false;
                 if (!object.Equals(this.LightLayer, rhs.LightLayer)) return false;
                 return true;
             }
@@ -440,10 +472,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Weight);
                 hash.Add(this.Projectile);
                 hash.Add(this.Flags);
+                hash.Add(this.FlagsUnused);
                 hash.Add(this.Damage);
                 hash.Add(this.Health);
                 hash.Add(this.ShortName);
                 hash.Add(this.CasingModel);
+                hash.Add(this.CasingModelTextureFileHashes);
                 hash.Add(this.LightLayer);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -503,10 +537,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Weight)) return false;
                 if (!eval(this.Projectile)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.FlagsUnused)) return false;
                 if (!eval(this.Damage)) return false;
                 if (!eval(this.Health)) return false;
                 if (!eval(this.ShortName)) return false;
                 if (!eval(this.CasingModel)) return false;
+                if (!eval(this.CasingModelTextureFileHashes)) return false;
                 if (!eval(this.LightLayer)) return false;
                 return true;
             }
@@ -564,10 +600,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Weight)) return true;
                 if (eval(this.Projectile)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.FlagsUnused)) return true;
                 if (eval(this.Damage)) return true;
                 if (eval(this.Health)) return true;
                 if (eval(this.ShortName)) return true;
                 if (eval(this.CasingModel)) return true;
+                if (eval(this.CasingModelTextureFileHashes)) return true;
                 if (eval(this.LightLayer)) return true;
                 return false;
             }
@@ -611,10 +649,12 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Weight = eval(this.Weight);
                 obj.Projectile = eval(this.Projectile);
                 obj.Flags = eval(this.Flags);
+                obj.FlagsUnused = eval(this.FlagsUnused);
                 obj.Damage = eval(this.Damage);
                 obj.Health = eval(this.Health);
                 obj.ShortName = eval(this.ShortName);
                 obj.CasingModel = eval(this.CasingModel);
+                obj.CasingModelTextureFileHashes = eval(this.CasingModelTextureFileHashes);
                 obj.LightLayer = eval(this.LightLayer);
             }
             #endregion
@@ -707,6 +747,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
+                    if (printMask?.FlagsUnused ?? true)
+                    {
+                        sb.AppendItem(FlagsUnused, "FlagsUnused");
+                    }
                     if (printMask?.Damage ?? true)
                     {
                         sb.AppendItem(Damage, "Damage");
@@ -722,6 +766,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.CasingModel ?? true)
                     {
                         sb.AppendItem(CasingModel, "CasingModel");
+                    }
+                    if (printMask?.CasingModelTextureFileHashes ?? true)
+                    {
+                        sb.AppendItem(CasingModelTextureFileHashes, "CasingModelTextureFileHashes");
                     }
                     if (printMask?.LightLayer ?? true)
                     {
@@ -752,10 +800,12 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Weight;
             public Exception? Projectile;
             public Exception? Flags;
+            public Exception? FlagsUnused;
             public Exception? Damage;
             public Exception? Health;
             public Exception? ShortName;
             public Exception? CasingModel;
+            public Exception? CasingModelTextureFileHashes;
             public Exception? LightLayer;
             #endregion
 
@@ -793,6 +843,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Projectile;
                     case Ammunition_FieldIndex.Flags:
                         return Flags;
+                    case Ammunition_FieldIndex.FlagsUnused:
+                        return FlagsUnused;
                     case Ammunition_FieldIndex.Damage:
                         return Damage;
                     case Ammunition_FieldIndex.Health:
@@ -801,6 +853,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ShortName;
                     case Ammunition_FieldIndex.CasingModel:
                         return CasingModel;
+                    case Ammunition_FieldIndex.CasingModelTextureFileHashes:
+                        return CasingModelTextureFileHashes;
                     case Ammunition_FieldIndex.LightLayer:
                         return LightLayer;
                     default:
@@ -855,6 +909,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Ammunition_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
+                    case Ammunition_FieldIndex.FlagsUnused:
+                        this.FlagsUnused = ex;
+                        break;
                     case Ammunition_FieldIndex.Damage:
                         this.Damage = ex;
                         break;
@@ -866,6 +923,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Ammunition_FieldIndex.CasingModel:
                         this.CasingModel = ex;
+                        break;
+                    case Ammunition_FieldIndex.CasingModelTextureFileHashes:
+                        this.CasingModelTextureFileHashes = ex;
                         break;
                     case Ammunition_FieldIndex.LightLayer:
                         this.LightLayer = ex;
@@ -923,6 +983,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Ammunition_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case Ammunition_FieldIndex.FlagsUnused:
+                        this.FlagsUnused = (Exception?)obj;
+                        break;
                     case Ammunition_FieldIndex.Damage:
                         this.Damage = (Exception?)obj;
                         break;
@@ -934,6 +997,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Ammunition_FieldIndex.CasingModel:
                         this.CasingModel = (Exception?)obj;
+                        break;
+                    case Ammunition_FieldIndex.CasingModelTextureFileHashes:
+                        this.CasingModelTextureFileHashes = (Exception?)obj;
                         break;
                     case Ammunition_FieldIndex.LightLayer:
                         this.LightLayer = (Exception?)obj;
@@ -961,10 +1027,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (Weight != null) return true;
                 if (Projectile != null) return true;
                 if (Flags != null) return true;
+                if (FlagsUnused != null) return true;
                 if (Damage != null) return true;
                 if (Health != null) return true;
                 if (ShortName != null) return true;
                 if (CasingModel != null) return true;
+                if (CasingModelTextureFileHashes != null) return true;
                 if (LightLayer != null) return true;
                 return false;
             }
@@ -1040,6 +1108,9 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
+                    sb.AppendItem(FlagsUnused, "FlagsUnused");
+                }
+                {
                     sb.AppendItem(Damage, "Damage");
                 }
                 {
@@ -1050,6 +1121,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(CasingModel, "CasingModel");
+                }
+                {
+                    sb.AppendItem(CasingModelTextureFileHashes, "CasingModelTextureFileHashes");
                 }
                 {
                     sb.AppendItem(LightLayer, "LightLayer");
@@ -1076,10 +1150,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Weight = this.Weight.Combine(rhs.Weight);
                 ret.Projectile = this.Projectile.Combine(rhs.Projectile);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.FlagsUnused = this.FlagsUnused.Combine(rhs.FlagsUnused);
                 ret.Damage = this.Damage.Combine(rhs.Damage);
                 ret.Health = this.Health.Combine(rhs.Health);
                 ret.ShortName = this.ShortName.Combine(rhs.ShortName);
                 ret.CasingModel = this.CasingModel.Combine(rhs.CasingModel);
+                ret.CasingModelTextureFileHashes = this.CasingModelTextureFileHashes.Combine(rhs.CasingModelTextureFileHashes);
                 ret.LightLayer = this.LightLayer.Combine(rhs.LightLayer);
                 return ret;
             }
@@ -1117,10 +1193,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool Weight;
             public bool Projectile;
             public bool Flags;
+            public bool FlagsUnused;
             public bool Damage;
             public bool Health;
             public bool ShortName;
             public bool CasingModel;
+            public bool CasingModelTextureFileHashes;
             public bool LightLayer;
             #endregion
 
@@ -1138,10 +1216,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.Weight = defaultOn;
                 this.Projectile = defaultOn;
                 this.Flags = defaultOn;
+                this.FlagsUnused = defaultOn;
                 this.Damage = defaultOn;
                 this.Health = defaultOn;
                 this.ShortName = defaultOn;
                 this.CasingModel = defaultOn;
+                this.CasingModelTextureFileHashes = defaultOn;
                 this.LightLayer = defaultOn;
             }
 
@@ -1164,10 +1244,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Weight, null));
                 ret.Add((Projectile, null));
                 ret.Add((Flags, null));
+                ret.Add((FlagsUnused, null));
                 ret.Add((Damage, null));
                 ret.Add((Health, null));
                 ret.Add((ShortName, null));
                 ret.Add((CasingModel, null));
+                ret.Add((CasingModelTextureFileHashes, null));
                 ret.Add((LightLayer, null));
             }
 
@@ -1372,10 +1454,12 @@ namespace Mutagen.Bethesda.Starfield
         new Single Weight { get; set; }
         new IFormLink<IProjectileGetter> Projectile { get; set; }
         new Ammunition.Flag Flags { get; set; }
+        new MemorySlice<Byte> FlagsUnused { get; set; }
         new Single Damage { get; set; }
         new UInt32 Health { get; set; }
         new TranslatedString? ShortName { get; set; }
         new String? CasingModel { get; set; }
+        new MemorySlice<Byte>? CasingModelTextureFileHashes { get; set; }
         new Light.LightLayer? LightLayer { get; set; }
         #region Mutagen
         new Ammunition.MajorFlag MajorFlags { get; set; }
@@ -1456,10 +1540,12 @@ namespace Mutagen.Bethesda.Starfield
         Single Weight { get; }
         IFormLinkGetter<IProjectileGetter> Projectile { get; }
         Ammunition.Flag Flags { get; }
+        ReadOnlyMemorySlice<Byte> FlagsUnused { get; }
         Single Damage { get; }
         UInt32 Health { get; }
         ITranslatedStringGetter? ShortName { get; }
         String? CasingModel { get; }
+        ReadOnlyMemorySlice<Byte>? CasingModelTextureFileHashes { get; }
         Light.LightLayer? LightLayer { get; }
 
         #region Mutagen
@@ -1657,11 +1743,13 @@ namespace Mutagen.Bethesda.Starfield
         Weight = 20,
         Projectile = 21,
         Flags = 22,
-        Damage = 23,
-        Health = 24,
-        ShortName = 25,
-        CasingModel = 26,
-        LightLayer = 27,
+        FlagsUnused = 23,
+        Damage = 24,
+        Health = 25,
+        ShortName = 26,
+        CasingModel = 27,
+        CasingModelTextureFileHashes = 28,
+        LightLayer = 29,
     }
     #endregion
 
@@ -1672,9 +1760,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 19;
+        public const ushort AdditionalFieldCount = 21;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 30;
 
         public static readonly Type MaskType = typeof(Ammunition.Mask<>);
 
@@ -1728,7 +1816,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DATA,
                 RecordTypes.DNAM,
                 RecordTypes.ONAM,
-                RecordTypes.NAM1);
+                RecordTypes.NAM1,
+                RecordTypes.NAM2);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1787,10 +1876,12 @@ namespace Mutagen.Bethesda.Starfield
             item.Weight = default(Single);
             item.Projectile.Clear();
             item.Flags = default(Ammunition.Flag);
+            item.FlagsUnused = new byte[3];
             item.Damage = default(Single);
             item.Health = default(UInt32);
             item.ShortName = default;
             item.CasingModel = default;
+            item.CasingModelTextureFileHashes = default;
             item.LightLayer = default;
             base.Clear(item);
         }
@@ -1946,10 +2037,12 @@ namespace Mutagen.Bethesda.Starfield
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
             ret.Projectile = item.Projectile.Equals(rhs.Projectile);
             ret.Flags = item.Flags == rhs.Flags;
+            ret.FlagsUnused = MemoryExtensions.SequenceEqual(item.FlagsUnused.Span, rhs.FlagsUnused.Span);
             ret.Damage = item.Damage.EqualsWithin(rhs.Damage);
             ret.Health = item.Health == rhs.Health;
             ret.ShortName = object.Equals(item.ShortName, rhs.ShortName);
             ret.CasingModel = string.Equals(item.CasingModel, rhs.CasingModel);
+            ret.CasingModelTextureFileHashes = MemorySliceExt.SequenceEqual(item.CasingModelTextureFileHashes, rhs.CasingModelTextureFileHashes);
             ret.LightLayer = item.LightLayer == rhs.LightLayer;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -2073,6 +2166,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.FlagsUnused ?? true)
+            {
+                sb.AppendLine($"FlagsUnused => {SpanExt.ToHexString(item.FlagsUnused)}");
+            }
             if (printMask?.Damage ?? true)
             {
                 sb.AppendItem(item.Damage, "Damage");
@@ -2090,6 +2187,11 @@ namespace Mutagen.Bethesda.Starfield
                 && item.CasingModel is {} CasingModelItem)
             {
                 sb.AppendItem(CasingModelItem, "CasingModel");
+            }
+            if ((printMask?.CasingModelTextureFileHashes ?? true)
+                && item.CasingModelTextureFileHashes is {} CasingModelTextureFileHashesItem)
+            {
+                sb.AppendLine($"CasingModelTextureFileHashes => {SpanExt.ToHexString(CasingModelTextureFileHashesItem)}");
             }
             if ((printMask?.LightLayer ?? true)
                 && item.LightLayer is {} LightLayerItem)
@@ -2234,6 +2336,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.FlagsUnused) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.FlagsUnused.Span, rhs.FlagsUnused.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.Damage) ?? true))
             {
                 if (!lhs.Damage.EqualsWithin(rhs.Damage)) return false;
@@ -2249,6 +2355,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.CasingModel) ?? true))
             {
                 if (!string.Equals(lhs.CasingModel, rhs.CasingModel)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.CasingModelTextureFileHashes) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.CasingModelTextureFileHashes, rhs.CasingModelTextureFileHashes)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Ammunition_FieldIndex.LightLayer) ?? true))
             {
@@ -2320,6 +2430,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Weight);
             hash.Add(item.Projectile);
             hash.Add(item.Flags);
+            hash.AddBytes(item.FlagsUnused);
             hash.Add(item.Damage);
             hash.Add(item.Health);
             if (item.ShortName is {} ShortNameitem)
@@ -2329,6 +2440,10 @@ namespace Mutagen.Bethesda.Starfield
             if (item.CasingModel is {} CasingModelitem)
             {
                 hash.Add(CasingModelitem);
+            }
+            if (item.CasingModelTextureFileHashes is {} CasingModelTextureFileHashesItem)
+            {
+                hash.AddBytes(CasingModelTextureFileHashesItem);
             }
             if (item.LightLayer is {} LightLayeritem)
             {
@@ -2725,6 +2840,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
+            if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.FlagsUnused) ?? true))
+            {
+                item.FlagsUnused = rhs.FlagsUnused.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.Damage) ?? true))
             {
                 item.Damage = rhs.Damage;
@@ -2740,6 +2859,17 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.CasingModel) ?? true))
             {
                 item.CasingModel = rhs.CasingModel;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.CasingModelTextureFileHashes) ?? true))
+            {
+                if(rhs.CasingModelTextureFileHashes is {} CasingModelTextureFileHashesrhs)
+                {
+                    item.CasingModelTextureFileHashes = CasingModelTextureFileHashesrhs.ToArray();
+                }
+                else
+                {
+                    item.CasingModelTextureFileHashes = default;
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.LightLayer) ?? true))
             {
@@ -3003,7 +3133,10 @@ namespace Mutagen.Bethesda.Starfield
                 EnumBinaryTranslation<Ammunition.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 4);
+                    length: 1);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.FlagsUnused);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Damage);
@@ -3020,6 +3153,10 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.CasingModel,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1),
                 binaryType: StringBinaryType.NullTerminate);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.CasingModelTextureFileHashes,
+                header: translationParams.ConvertToCustom(RecordTypes.NAM2));
             EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.LightLayer,
@@ -3163,7 +3300,7 @@ namespace Mutagen.Bethesda.Starfield
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         return new ParseResult((int)Ammunition_FieldIndex.Model, nextRecordType);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Ammunition_FieldIndex.CasingModel)
+                    else if (lastParsed.ParsedIndex.Value <= (int)Ammunition_FieldIndex.CasingModelTextureFileHashes)
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightLayer");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -3263,11 +3400,14 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Projectile");
                     item.Projectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Ammunition.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
-                        length: 4);
+                        length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlagsUnused");
+                    item.FlagsUnused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Damage");
@@ -3302,6 +3442,14 @@ namespace Mutagen.Bethesda.Starfield
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Ammunition_FieldIndex.CasingModel;
+                }
+                case RecordTypeInts.NAM2:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CasingModelTextureFileHashes");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.CasingModelTextureFileHashes = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Ammunition_FieldIndex.CasingModelTextureFileHashes;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -3430,8 +3578,13 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Flags
         private int _FlagsLocation => _DNAMLocation!.Value.Min + 0x4;
-        private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public Ammunition.Flag Flags => _Flags_IsSet ? (Ammunition.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Ammunition.Flag);
+        private bool _Flags_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FlagsLocation + 1 >= 1;
+        public Ammunition.Flag Flags => _Flags_IsSet ? (Ammunition.Flag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Ammunition.Flag);
+        #endregion
+        #region FlagsUnused
+        private int _FlagsUnusedLocation => _DNAMLocation!.Value.Min + 0x5;
+        private bool _FlagsUnused_IsSet => _DNAMLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> FlagsUnused => _FlagsUnused_IsSet ? _recordData.Span.Slice(_FlagsUnusedLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         #region Damage
         private int _DamageLocation => _DNAMLocation!.Value.Min + 0x8;
@@ -3450,6 +3603,10 @@ namespace Mutagen.Bethesda.Starfield
         #region CasingModel
         private int? _CasingModelLocation;
         public String? CasingModel => _CasingModelLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CasingModelLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region CasingModelTextureFileHashes
+        private int? _CasingModelTextureFileHashesLocation;
+        public ReadOnlyMemorySlice<Byte>? CasingModelTextureFileHashes => _CasingModelTextureFileHashesLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _CasingModelTextureFileHashesLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region LightLayer
         private int? _LightLayerLocation;
@@ -3578,7 +3735,7 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams.DoNotShortCircuit());
                         return new ParseResult((int)Ammunition_FieldIndex.Model, type);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Ammunition_FieldIndex.CasingModel)
+                    else if (lastParsed.ParsedIndex.Value <= (int)Ammunition_FieldIndex.CasingModelTextureFileHashes)
                     {
                         _LightLayerLocation = (stream.Position - offset);
                         return new ParseResult((int)Ammunition_FieldIndex.LightLayer, type);
@@ -3660,6 +3817,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _CasingModelLocation = (stream.Position - offset);
                     return (int)Ammunition_FieldIndex.CasingModel;
+                }
+                case RecordTypeInts.NAM2:
+                {
+                    _CasingModelTextureFileHashesLocation = (stream.Position - offset);
+                    return (int)Ammunition_FieldIndex.CasingModelTextureFileHashes;
                 }
                 case RecordTypeInts.XXXX:
                 {

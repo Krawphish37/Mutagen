@@ -168,6 +168,7 @@ public partial class RecordTypeInts
     public const int AVFL = 0x4C465641;
     public const int AVIF = 0x46495641;
     public const int AVMD = 0x444D5641;
+    public const int AVMG = 0x474D5641;
     public const int AVMP = 0x504D5641;
     public const int AVSG = 0x47535641;
     public const int AVTH = 0x48545641;
@@ -198,6 +199,7 @@ public partial class RecordTypeInts
     public const int BMMO = 0x4F4D4D42;
     public const int BMOD = 0x444F4D42;
     public const int BMPN = 0x4E504D42;
+    public const int BMPP = 0x50504D42;
     public const int BMPV = 0x56504D42;
     public const int BNAM = 0x4D414E42;
     public const int BNDS = 0x53444E42;
@@ -265,6 +267,7 @@ public partial class RecordTypeInts
     public const int CS3E = 0x45335343;
     public const int CS3F = 0x46335343;
     public const int CS3H = 0x48335343;
+    public const int CS3K = 0x4B335343;
     public const int CS3S = 0x53335343;
     public const int CSCR = 0x52435343;
     public const int CSCV = 0x56435343;
@@ -314,6 +317,7 @@ public partial class RecordTypeInts
     public const int DLBR = 0x52424C44;
     public const int DLSH = 0x48534C44;
     public const int DMAX = 0x58414D44;
+    public const int DMDC = 0x43444D44;
     public const int DMDL = 0x4C444D44;
     public const int DMDS = 0x53444D44;
     public const int DMDT = 0x54444D44;
@@ -629,6 +633,10 @@ public partial class RecordTypeInts
     public const int MO5C = 0x43354F4D;
     public const int MO5F = 0x46354F4D;
     public const int MO5T = 0x54354F4D;
+    public const int MO6F = 0x46364F4D;
+    public const int MO6T = 0x54364F4D;
+    public const int MO7F = 0x46374F4D;
+    public const int MO7T = 0x54374F4D;
     public const int MOBC = 0x43424F4D;
     public const int MOD2 = 0x32444F4D;
     public const int MOD3 = 0x33444F4D;
@@ -782,6 +790,7 @@ public partial class RecordTypeInts
     public const int PFLA = 0x414C4650;
     public const int PFO2 = 0x324F4650;
     public const int PFPC = 0x43504650;
+    public const int PFRN = 0x4E524650;
     public const int PGRE = 0x45524750;
     public const int PHLA = 0x414C4850;
     public const int PHZD = 0x445A4850;
@@ -1372,6 +1381,7 @@ public partial class RecordTypeInts
     public const int XPPS = 0x53505058;
     public const int XPRD = 0x44525058;
     public const int XPRM = 0x4D525058;
+    public const int XPSL = 0x4C535058;
     public const int XPWR = 0x52575058;
     public const int XRDS = 0x53445258;
     public const int XRFE = 0x45465258;
@@ -1409,4 +1419,5 @@ public partial class RecordTypeInts
     public const int ZOFZ = 0x5A464F5A;
     public const int ZOOM = 0x4D4F4F5A;
     public const int ZOVL = 0x4C564F5A;
+    public const int ZX00 = 0x3030585A;
 }

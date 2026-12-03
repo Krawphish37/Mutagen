@@ -1673,9 +1673,12 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     item: item.ActorTargetFinderMaxDistance);
                 writer.Write(item.MeleeAimAssistEnabled);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees);
+                if (writer.MetaData.FormVersion!.Value >= 508)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees);
+                }
             }
         }
 
@@ -1778,9 +1781,12 @@ namespace Mutagen.Bethesda.Starfield
                     item.MeleeAimAssistEnabled = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxCapsuleAngleForVerticalAimingCorrectionDegrees");
-                    item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 508)) ValuePositionRecorder.Field(dataFrame, "MaxCapsuleAngleForVerticalAimingCorrectionDegrees");
+                    if (frame.MetaData.FormVersion!.Value >= 508)
+                    {
+                        item.MaxCapsuleAngleForVerticalAimingCorrectionDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 508)) ValuePositionRecorder.End(dataFrame);
                     return (int)MeleeAimAssistModel_FieldIndex.MaxCapsuleAngleForVerticalAimingCorrectionDegrees;
                 }
                 default:
@@ -1879,8 +1885,9 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region MaxCapsuleAngleForVerticalAimingCorrectionDegrees
         private int _MaxCapsuleAngleForVerticalAimingCorrectionDegreesLocation => _SNAMLocation!.Value.Min + 0x19;
-        private bool _MaxCapsuleAngleForVerticalAimingCorrectionDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _MaxCapsuleAngleForVerticalAimingCorrectionDegreesLocation + 1 >= 4;
+        private bool _MaxCapsuleAngleForVerticalAimingCorrectionDegrees_IsSet => _SNAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 508 && _SNAMLocation!.Value.Max - _MaxCapsuleAngleForVerticalAimingCorrectionDegreesLocation + 1 >= 4;
         public Single MaxCapsuleAngleForVerticalAimingCorrectionDegrees => _MaxCapsuleAngleForVerticalAimingCorrectionDegrees_IsSet ? _recordData.Slice(_MaxCapsuleAngleForVerticalAimingCorrectionDegreesLocation, 4).Float() : default(Single);
+        int MaxCapsuleAngleForVerticalAimingCorrectionDegreesVersioningOffset => _package.FormVersion!.FormVersion!.Value < 508 ? -4 : 0;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

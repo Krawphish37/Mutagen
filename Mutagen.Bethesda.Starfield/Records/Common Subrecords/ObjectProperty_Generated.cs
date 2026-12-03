@@ -1075,12 +1075,9 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Value);
-            if (writer.MetaData.FormVersion!.Value >= 152)
-            {
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.CurveTable);
-            }
+            FormLinkBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.CurveTable);
         }
 
         public void Write(
@@ -1120,12 +1117,9 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
             item.Value = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 152)) ValuePositionRecorder.Field(frame, "CurveTable");
-            if (frame.MetaData.FormVersion!.Value >= 152)
-            {
-                item.CurveTable.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-            }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 152)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CurveTable");
+            item.CurveTable.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1194,10 +1188,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public IFormLinkGetter<IActorValueInformationGetter> ActorValue => FormLinkBinaryTranslation.Instance.OverlayFactory<IActorValueInformationGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public Single Value => _structData.Slice(0x4, 0x4).Float();
-        #region CurveTable
         public IFormLinkGetter<ICurveTableGetter> CurveTable => FormLinkBinaryTranslation.Instance.OverlayFactory<ICurveTableGetter>(_package, _structData.Span.Slice(0x8, 0x4));
-        int CurveTableVersioningOffset => _package.FormVersion!.FormVersion!.Value < 152 ? -4 : 0;
-        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1229,7 +1220,7 @@ namespace Mutagen.Bethesda.Starfield
             var ret = new ObjectPropertyBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += ret.CurveTableVersioningOffset + 0xC;
+            stream.Position += 0xC;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

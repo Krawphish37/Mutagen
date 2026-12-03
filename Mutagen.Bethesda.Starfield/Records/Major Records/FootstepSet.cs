@@ -15,7 +15,7 @@ partial class FootstepSetBinaryCreateTranslation
         if (countsAt >= 0) countsAt += frame.MetaData.Constants.SubConstants.HeaderLength;
         var counts = GetListCounts(frame, frame.Length, out var dataEnd);
 
-        IEnumerable<IFormLinkGetter<IFootstepGetter>> ReadIn(int count, string name, int countIndex)
+        IFormLinkGetter<IFootstepGetter>[] ReadIn(int count, string name, int countIndex)
         {
             // C60: each list with its count in XCNT (countIndex) and its items in DATA
             if (ValuePositionRecorder.On)
@@ -23,17 +23,21 @@ partial class FootstepSetBinaryCreateTranslation
                 ValuePositionRecorder.List(frame, name);
                 if (countsAt >= 0) ValuePositionRecorder.CountAt(countsAt + 4 * countIndex, 4);
             }
-            for (int i = 0; i < count; i++)
+            // The list's last footstep comes first in the file (see below)
+            var ret = new IFormLinkGetter<IFootstepGetter>[count];
+            for (int i = count - 1; i >= 0; i--)
             {
                 var at = ValuePositionRecorder.Here(frame);
-                var link = new FormLink<IFootstepGetter>(FormKeyBinaryTranslation.Instance.Parse(frame));
+                ret[i] = new FormLink<IFootstepGetter>(FormKeyBinaryTranslation.Instance.Parse(frame));
                 ValuePositionRecorder.ItemValue(frame, i, at);
-                yield return link;
             }
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            return ret;
         }
 
-        // XCNT counts are Walking ... Swimming, but DATA stores the lists the other way round (xEdit).
+        // XCNT counts are Walking ... Swimming. DATA is the whole array of footsteps (Walking's, then Running's ...
+        // Swimming's) stored backwards: the game's loader (+BD0370) fills its array from the end while it walks the
+        // counts from Walking to Swimming. So the lists come the other way round, and each list's items too.
         item.SwimFootsteps.SetTo(ReadIn(counts[4], nameof(item.SwimFootsteps), 4));
         item.SneakFootsteps.SetTo(ReadIn(counts[3], nameof(item.SneakFootsteps), 3));
         item.SprintFootsteps.SetTo(ReadIn(counts[2], nameof(item.SprintFootsteps), 2));
@@ -101,15 +105,16 @@ partial class FootstepSetBinaryWriteTranslation
 
         void WriteListOfFormKeys(IReadOnlyList<IFormLinkGetter<IFootstepGetter>> formKeys)
         {
-            foreach (var link in formKeys)
+            for (int i = formKeys.Count - 1; i >= 0; i--)
             {
-                FormLinkBinaryTranslation.Instance.Write(writer, link);
+                FormLinkBinaryTranslation.Instance.Write(writer, formKeys[i]);
             }
         }
 
         using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
         {
-            // DATA order: Swimming, Sneaking, Sprinting, Running, Walking (the reverse of XCNT).
+            // DATA order: Swimming, Sneaking, Sprinting, Running, Walking (the reverse of XCNT), each list's last
+            // footstep first: the whole array backwards
             WriteListOfFormKeys(swim);
             WriteListOfFormKeys(sneak);
             WriteListOfFormKeys(sprint);
@@ -144,7 +149,8 @@ partial class FootstepSetBinaryOverlay
                 count: checked((uint)counts[index]),
                 getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IFootstepGetter>(p, s));
             stream.Position += 4 * counts[index];
-            return ret;
+            // Each list's last footstep comes first in the file
+            return new ReversedList<IFormLinkGetter<IFootstepGetter>>(ret);
         }
 
         SwimFootsteps = Get(4);
@@ -156,4 +162,28 @@ partial class FootstepSetBinaryOverlay
 
         return null;
     }
+}
+/// <summary>A list read from its end: the footstep lists are stored backwards</summary>
+internal sealed class ReversedList<T> : IReadOnlyList<T>
+{
+    private readonly IReadOnlyList<T> _inner;
+
+    public ReversedList(IReadOnlyList<T> inner)
+    {
+        _inner = inner;
+    }
+
+    public int Count => _inner.Count;
+
+    public T this[int index] => _inner[_inner.Count - 1 - index];
+
+    public IEnumerator<T> GetEnumerator()
+    {
+        for (int i = _inner.Count - 1; i >= 0; i--)
+        {
+            yield return _inner[i];
+        }
+    }
+
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 }

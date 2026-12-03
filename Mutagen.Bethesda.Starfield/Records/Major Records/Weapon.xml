@@ -173,6 +173,9 @@
         </Fields>
       </Data>
       <String name="Abbreviation" recordType="WABB" translated="Normal" />
+      <!-- AVMG: the weapon's base list of actor value modifiers, which the OMOD property WACV edits; 12-byte entries
+           read by the DAMA list reader (+452E20). Read by the game; no plugin in Data has it. -->
+      <RefList name="ActorValueModifiers" refName="ActorValueModifier" recordType="AVMG" />
       <Data recordType="WMEL">
         <Fields>
           <Enum name="AttackSpeed" enumName="Weapon.AttackSpeedEnum" byteLength="1" />
@@ -251,6 +254,13 @@
     <LinkInterface>IPlaceableObject</LinkInterface>
     <LinkInterface>IExplodeSpawn</LinkInterface>
     <LinkInterface>IResearchResourceTarget</LinkInterface>
+  </Object>
+  <Object name="ActorValueModifier" objType="Subrecord">
+    <Fields>
+      <FormLink name="ActorValue" refName="ActorValueInformation" />
+      <UInt32 name="Value" />
+      <FormLink name="CurveTable" refName="CurveTable" />
+    </Fields>
   </Object>
   <Object name="WeaponDamageType" objType="Subrecord">
     <Fields>

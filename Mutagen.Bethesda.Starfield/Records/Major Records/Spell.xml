@@ -13,6 +13,8 @@
       <RefDirect name="PickupSound" refName="SoundReference" recordType="PUSH" />
       <RefDirect name="DropdownSound" refName="SoundReference" recordType="PDSH" />
       <String name="Description" recordType="DESC" translated="DL" nullable="false" />
+      <!-- Read by the game's loader; no plugin in Data has it -->
+      <FormLink name="MenuDisplayObject" refName="Static" recordType="MDOB" />
       <Data recordType="SPIT" >
         <Fields>
           <UInt32 name="BaseCost" />

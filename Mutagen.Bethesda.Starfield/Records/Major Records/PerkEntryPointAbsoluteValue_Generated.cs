@@ -104,21 +104,17 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Rank,
                 TItem Priority,
                 TItem Conditions,
-                TItem PerkEntryID,
-                TItem ButtonLabel,
-                TItem Flags,
                 TItem EntryPoint,
                 TItem PerkConditionTabCount,
+                TItem PerkEntryID,
                 TItem Negative)
             : base(
                 Rank: Rank,
                 Priority: Priority,
                 Conditions: Conditions,
-                PerkEntryID: PerkEntryID,
-                ButtonLabel: ButtonLabel,
-                Flags: Flags,
                 EntryPoint: EntryPoint,
-                PerkConditionTabCount: PerkConditionTabCount)
+                PerkConditionTabCount: PerkConditionTabCount,
+                PerkEntryID: PerkEntryID)
             {
                 this.Negative = Negative;
             }
@@ -576,12 +572,10 @@ namespace Mutagen.Bethesda.Starfield
         Rank = 0,
         Priority = 1,
         Conditions = 2,
-        PerkEntryID = 3,
-        ButtonLabel = 4,
-        Flags = 5,
-        EntryPoint = 6,
-        PerkConditionTabCount = 7,
-        Negative = 8,
+        EntryPoint = 3,
+        PerkConditionTabCount = 4,
+        PerkEntryID = 5,
+        Negative = 6,
     }
     #endregion
 
@@ -594,7 +588,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public const ushort AdditionalFieldCount = 1;
 
-        public const ushort FieldCount = 9;
+        public const ushort FieldCount = 7;
 
         public static readonly Type MaskType = typeof(PerkEntryPointAbsoluteValue.Mask<>);
 
@@ -818,15 +812,11 @@ namespace Mutagen.Bethesda.Starfield
                     return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
                 case APerkEntryPointEffect_FieldIndex.Conditions:
                     return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
-                case APerkEntryPointEffect_FieldIndex.PerkEntryID:
-                    return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
-                case APerkEntryPointEffect_FieldIndex.ButtonLabel:
-                    return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
-                case APerkEntryPointEffect_FieldIndex.Flags:
-                    return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
                 case APerkEntryPointEffect_FieldIndex.EntryPoint:
                     return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
                 case APerkEntryPointEffect_FieldIndex.PerkConditionTabCount:
+                    return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
+                case APerkEntryPointEffect_FieldIndex.PerkEntryID:
                     return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -842,12 +832,6 @@ namespace Mutagen.Bethesda.Starfield
                 case APerkEffect_FieldIndex.Priority:
                     return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
                 case APerkEffect_FieldIndex.Conditions:
-                    return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
-                case APerkEffect_FieldIndex.PerkEntryID:
-                    return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
-                case APerkEffect_FieldIndex.ButtonLabel:
-                    return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
-                case APerkEffect_FieldIndex.Flags:
                     return (PerkEntryPointAbsoluteValue_FieldIndex)((int)index);
                 default:
                     throw new ArgumentException($"Index is out of range: {index.ToStringFast()}");
@@ -1102,7 +1086,7 @@ namespace Mutagen.Bethesda.Starfield
             WriteEmbedded(
                 item: item,
                 writer: writer);
-            APerkEffectBinaryWriteTranslation.WriteRecordTypes(
+            APerkEntryPointEffectBinaryWriteTranslation.WriteRecordTypes(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);

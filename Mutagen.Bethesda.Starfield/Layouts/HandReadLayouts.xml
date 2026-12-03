@@ -30,7 +30,7 @@
     AnyOrder                                          the child Subs (and Generated sigs) follow in any order
     Segments start="SIG[,SIG]" [end="SIG"] [field="List"] [index="i"] [skipStart="true"] [others="generated"]
              [stopAt="SIG"] [reader="generated"] [at="cursor"] [key="I8"] [keyList="List"] [startName="var"]
-             [prefix="true"]
+             [prefix="true"] [last="SIG"]
                                                       a run of subrecords from each start marker (any of the start
                                                       signatures) to the end marker (or the next start); one list element
                                                       each. All subrecords in a segment must be described (or listed in
@@ -53,6 +53,9 @@
     startName="var"                                   (Segments) keeps the item's start signature as text for a Switch
     prefix="true"                                     (Segments) the file holds the first N elements of a longer Mutagen
                                                       list (or dictionary)
+    last="SIG"                                        (Segments) an item ends with its first subrecord of that signature,
+                                                      which may be the one it starts with (an NPC sound: CS3S, or CS3K
+                                                      then CS3S). Without one, it ends before the next start or stopAt
     Generated sigs="A,B"                              subrecords here that the generated code reads; passed over
     Object field="Prop" [optional="true"] [reader="generated"] [class="MutagenClass"]
                                                       the children belong to that Mutagen object (optional: when
@@ -89,12 +92,13 @@
     P3F32 / P3I16                                     three floats / three int16: a P3Float / P3Int16 (X, Y, Z)
     F16                                               a half-precision float (Half)
     Null field="Prop"                                 no bytes: Mutagen's field is null (or empty) here
-    Repeat count="N|$var|$a*$b|end|fit" [field="List"] [index="i"] [prefix="true"] [endsAtZeros="N"]
+    Repeat count="N|$var|$a*$b|end|fit" [field="List"] [index="i"] [prefix="true"] [endsAtZeros="N"] [reversed="true"]
                                                       the children N times ($a*$b: the product of two values; end: until the subrecord ends; fit: while a
                                                       whole item fits in what is left); prefix: the file holds the first N
                                                       elements of a longer Mutagen list; endsAtZeros: an item that starts
                                                       with N zero bytes isn't read, it and what follows are left for the
-                                                      elements after the Repeat
+                                                      elements after the Repeat; reversed (a counted Repeat): the
+                                                      list's last element comes first in the file
     NotLast                                           inside a counted Repeat: the children on every item but the last
                                                       (on the last, their fields are null)
     Object field="Prop", Switch                       as above
@@ -179,7 +183,8 @@
     </Segments>
   </Record>
 
-  <!-- FSTS: XCNT holds five counts (walk, run, sprint, sneak, swim); DATA the FormIDs in the reverse order (xEdit) -->
+  <!-- FSTS: XCNT holds five counts (walk, run, sprint, sneak, swim); DATA the whole array of FormIDs backwards (the
+       game's loader +BD0370 fills its array from the end): the lists in the reverse order, each list's last item first -->
   <Record sig="FSTS" object="FootstepSet">
     <Sub sig="XCNT">
       <U32 name="walk" />
@@ -189,11 +194,11 @@
       <U32 name="swim" />
     </Sub>
     <Sub sig="DATA">
-      <Repeat count="$swim" field="SwimFootsteps"><FormID field="FormKey" /></Repeat>
-      <Repeat count="$sneak" field="SneakFootsteps"><FormID field="FormKey" /></Repeat>
-      <Repeat count="$sprint" field="SprintFootsteps"><FormID field="FormKey" /></Repeat>
-      <Repeat count="$run" field="RunFootsteps"><FormID field="FormKey" /></Repeat>
-      <Repeat count="$walk" field="WalkFootsteps"><FormID field="FormKey" /></Repeat>
+      <Repeat count="$swim" field="SwimFootsteps" reversed="true"><FormID field="FormKey" /></Repeat>
+      <Repeat count="$sneak" field="SneakFootsteps" reversed="true"><FormID field="FormKey" /></Repeat>
+      <Repeat count="$sprint" field="SprintFootsteps" reversed="true"><FormID field="FormKey" /></Repeat>
+      <Repeat count="$run" field="RunFootsteps" reversed="true"><FormID field="FormKey" /></Repeat>
+      <Repeat count="$walk" field="WalkFootsteps" reversed="true"><FormID field="FormKey" /></Repeat>
     </Sub>
   </Record>
 
@@ -253,7 +258,7 @@
        - FillBinaryPackageTemplateCustom and FillPackageData: PKCU (the count of data inputs, then the template and the data
          input version, which the record xml's layout attributes place); one value block per data input, each ANAM (its
          kind as text, which picks the class) and its value: CNAM (Bool: a byte; Float and ObjectList: a float; Int: a
-         uint32), TPIC (a topic's bytes), STSC (a scene), PTDA (a target, APackageTarget.CreateFromBinary), CITC and CTDA (a
+         uint32), TPIC (a topic's form ID, the older form of a topic entry), STSC (a scene), PTDA (a target, APackageTarget.CreateFromBinary), CITC and CTDA (a
          target's conditions, each CTDA with the CIS1 and CIS2 after it; C52), PLDT (a location, its generated reader), PDTO (topics); then UNAM (the input's key) and
          PNAM (its flags) per input: the k-th UNAM's entry takes the k-th block. The entries a template's names add
          later (below) come after these in the dictionary, so the blocks are its first entries (prefix).
@@ -299,7 +304,7 @@
             <Case value="Float,ObjectList"><F32 field="Data" /></Case>
           </Switch>
         </Sub>
-        <Sub sig="TPIC" optional="true"><Bytes field="TPIC" /></Sub>
+        <Sub sig="TPIC" optional="true"><FormID field="Topic" /></Sub>
         <Sub sig="STSC" optional="true"><FormID field="Scene" /></Sub>
         <Sub sig="PTDA" optional="true" field="Target"><Use name="PackageTarget" /></Sub>
         <Sub sig="CITC" optional="true">
@@ -310,7 +315,7 @@
       </AnyOrder>
       <!-- a topic's PDTO and TPIC come in either order (Mutagen writes PDTO first; Data has no topic input) -->
       <Switch on="dataType">
-        <Case value="Topic"><Use name="Topics" /><Sub sig="TPIC" optional="true"><Bytes field="TPIC" /></Sub></Case>
+        <Case value="Topic"><Use name="Topics" /><Sub sig="TPIC" optional="true"><FormID field="Topic" /></Sub></Case>
         <Default />
       </Switch>
     </Segments>
@@ -553,6 +558,14 @@
        fields below, as its record xml has them). A section whose flag is clear is null. -->
   <Record sig="NPC_" object="Npc">
     <Use name="ObjectTemplates" />
+    <!-- The actor's sound set (Records/Major Records/Npc.cs, FillBinarySoundsParseCustom; the game's NPC loader
+         +CC51B0): CS3H, the number of sounds; per sound an optional CS3K (its archetype keyword), which opens it, and
+         CS3S, which fills and closes it (NpcSound's generated reader reads both); CS3F, one flag of the whole set;
+         CS3E ends it. Mutagen writes CS3H from its list and CS3F once, after the sounds. -->
+    <Sub sig="CS3H" optional="true"><U32 name="sounds" why="the number of sounds; Mutagen writes its list's count" /></Sub>
+    <Segments start="CS3K,CS3S" last="CS3S" field="Sounds" reader="generated" at="cursor" />
+    <Sub sig="CS3F" optional="true" at="cursor"><U8 field="StopConsciousLoopWhenUnconscious" encoding="bool" /></Sub>
+    <Sub sig="CS3E" optional="true" at="cursor" />
     <Sub sig="ONA2" optional="true" field="RaceOverrides">
       <U32 name="sections" why="which sections follow (NpcRaceOverride.Section); Mutagen derives it from the sections it has" />
       <Switch on="sections" mask="0x01"><Case value="0x01"><I8 field="Size" /></Case><Default><Null field="Size" /></Default></Switch>
@@ -943,6 +956,25 @@
       <Bytes field="NumTraversalFluffBytes" encoding="length" />
     </Sub>
   </Define>
+  <!-- Water currents (Records/Major Records/WaterCurrent.cs, on CELL and REFR): XWCN counts XWCU's 16-byte rows, and
+       XWCU is a run of entries of three or four rows. The last four bytes of an entry's third row are its type, and
+       the game's cell loader steps by it: three rows for types 0 and 1, four for 2 and 3. Mutagen writes XWCN from
+       the entries' types. Every XWCU in Data holds one entry (five of type 1, one of type 3). Described on its own: the
+       files have the pair before or after a cell's XTV2. -->
+  <AnyRecord sig="XWCN,XWCU">
+    <Sub sig="XWCN" optional="true"><U32 name="rows" why="the number of 16-byte rows in XWCU; Mutagen writes it from the entries' types" /></Sub>
+    <Sub sig="XWCU" optional="true">
+      <Repeat count="end" field="WaterCurrents">
+        <P3F32 field="Vector1" /><Bytes length="4" field="Unknown1" />
+        <P3F32 field="Vector2" /><Bytes length="4" field="Unknown2" />
+        <P3F32 field="Vector3" /><U32 name="currentType" field="Type" />
+        <Switch on="currentType">
+          <Case value="0,1" />
+          <Default><P3F32 field="Vector4" /><Bytes length="4" field="Unknown4" /></Default>
+        </Switch>
+      </Repeat>
+    </Sub>
+  </AnyRecord>
   <Record sig="CELL" object="Cell"><Use name="Traversals" /></Record>
   <!-- A placed object's patrol (Records/Common Subrecords/Patrol.cs, PatrolBinaryCreateTranslation): XPRD, then XPPA (an
        empty marker, FillBinaryPatrolScriptMarkerCustom), INAM, then its topics (FillBinaryTopicsCustom) as a package

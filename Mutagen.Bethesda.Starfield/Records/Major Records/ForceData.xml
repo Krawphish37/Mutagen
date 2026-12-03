@@ -3,6 +3,13 @@
   <Object name="ForceData" engineClass="BGSForceData" ckName="Force Data" recordType="FORC" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
+      <!-- The shared reflection loader (+852F20) also accepts RFDP, RDIF; no plugin in Data has them here -->
+      <FormLink name="ReflectionParent" recordType="RFDP" refName="ForceData" />
+      <RefDirect name="ReflectionDiff" refName="Reflection" overflowRecordType="XXXX">
+        <RecordTypeOverrides>
+          <Mapping From="REFL" To="RDIF" />
+        </RecordTypeOverrides>
+      </RefDirect>
     </Fields>
   </Object>
 </Loqui>

@@ -16,7 +16,8 @@
   <Object name="EffectData" objType="Subrecord" recordType="EFIT">
     <Fields>
       <Float name="Magnitude" />
-      <Float name="Area" />
+      <!-- A whole number at form version 221 and below, a float above -->
+      <Float name="Area" binary="Custom" byteLength="4" fills="Area" />
       <Int32 name="Duration" />
     </Fields>
   </Object>

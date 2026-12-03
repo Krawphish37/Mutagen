@@ -59,6 +59,17 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         public Quest.TargetFlag Flags { get; set; } = default(Quest.TargetFlag);
         #endregion
+        #region FlagsUnused
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _FlagsUnused = new byte[3];
+        public MemorySlice<Byte> FlagsUnused
+        {
+            get => _FlagsUnused;
+            set => this._FlagsUnused = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IQuestObjectiveTargetGetter.FlagsUnused => this.FlagsUnused;
+        #endregion
         #region Keyword
         private readonly IFormLink<IKeywordGetter> _Keyword = new FormLink<IKeywordGetter>();
         public IFormLink<IKeywordGetter> Keyword
@@ -127,6 +138,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.AliasID = initialValue;
                 this.Flags = initialValue;
+                this.FlagsUnused = initialValue;
                 this.Keyword = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.QSTADataTypeState = initialValue;
@@ -135,12 +147,14 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(
                 TItem AliasID,
                 TItem Flags,
+                TItem FlagsUnused,
                 TItem Keyword,
                 TItem Conditions,
                 TItem QSTADataTypeState)
             {
                 this.AliasID = AliasID;
                 this.Flags = Flags;
+                this.FlagsUnused = FlagsUnused;
                 this.Keyword = Keyword;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.QSTADataTypeState = QSTADataTypeState;
@@ -157,6 +171,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem AliasID;
             public TItem Flags;
+            public TItem FlagsUnused;
             public TItem Keyword;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public TItem QSTADataTypeState;
@@ -174,6 +189,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.AliasID, rhs.AliasID)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
+                if (!object.Equals(this.FlagsUnused, rhs.FlagsUnused)) return false;
                 if (!object.Equals(this.Keyword, rhs.Keyword)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.QSTADataTypeState, rhs.QSTADataTypeState)) return false;
@@ -184,6 +200,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.AliasID);
                 hash.Add(this.Flags);
+                hash.Add(this.FlagsUnused);
                 hash.Add(this.Keyword);
                 hash.Add(this.Conditions);
                 hash.Add(this.QSTADataTypeState);
@@ -197,6 +214,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.AliasID)) return false;
                 if (!eval(this.Flags)) return false;
+                if (!eval(this.FlagsUnused)) return false;
                 if (!eval(this.Keyword)) return false;
                 if (this.Conditions != null)
                 {
@@ -220,6 +238,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.AliasID)) return true;
                 if (eval(this.Flags)) return true;
+                if (eval(this.FlagsUnused)) return true;
                 if (eval(this.Keyword)) return true;
                 if (this.Conditions != null)
                 {
@@ -250,6 +269,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.AliasID = eval(this.AliasID);
                 obj.Flags = eval(this.Flags);
+                obj.FlagsUnused = eval(this.FlagsUnused);
                 obj.Keyword = eval(this.Keyword);
                 if (Conditions != null)
                 {
@@ -292,6 +312,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Flags ?? true)
                     {
                         sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.FlagsUnused ?? true)
+                    {
+                        sb.AppendItem(FlagsUnused, "FlagsUnused");
                     }
                     if (printMask?.Keyword ?? true)
                     {
@@ -346,6 +370,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? AliasID;
             public Exception? Flags;
+            public Exception? FlagsUnused;
             public Exception? Keyword;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public Exception? QSTADataTypeState;
@@ -361,6 +386,8 @@ namespace Mutagen.Bethesda.Starfield
                         return AliasID;
                     case QuestObjectiveTarget_FieldIndex.Flags:
                         return Flags;
+                    case QuestObjectiveTarget_FieldIndex.FlagsUnused:
+                        return FlagsUnused;
                     case QuestObjectiveTarget_FieldIndex.Keyword:
                         return Keyword;
                     case QuestObjectiveTarget_FieldIndex.Conditions:
@@ -382,6 +409,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case QuestObjectiveTarget_FieldIndex.Flags:
                         this.Flags = ex;
+                        break;
+                    case QuestObjectiveTarget_FieldIndex.FlagsUnused:
+                        this.FlagsUnused = ex;
                         break;
                     case QuestObjectiveTarget_FieldIndex.Keyword:
                         this.Keyword = ex;
@@ -408,6 +438,9 @@ namespace Mutagen.Bethesda.Starfield
                     case QuestObjectiveTarget_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
+                    case QuestObjectiveTarget_FieldIndex.FlagsUnused:
+                        this.FlagsUnused = (Exception?)obj;
+                        break;
                     case QuestObjectiveTarget_FieldIndex.Keyword:
                         this.Keyword = (Exception?)obj;
                         break;
@@ -427,6 +460,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (AliasID != null) return true;
                 if (Flags != null) return true;
+                if (FlagsUnused != null) return true;
                 if (Keyword != null) return true;
                 if (Conditions != null) return true;
                 if (QSTADataTypeState != null) return true;
@@ -462,6 +496,9 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
+                    sb.AppendItem(FlagsUnused, "FlagsUnused");
+                }
+                {
                     sb.AppendItem(Keyword, "Keyword");
                 }
                 if (Conditions is {} ConditionsItem)
@@ -495,6 +532,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.AliasID = this.AliasID.Combine(rhs.AliasID);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
+                ret.FlagsUnused = this.FlagsUnused.Combine(rhs.FlagsUnused);
                 ret.Keyword = this.Keyword.Combine(rhs.Keyword);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.QSTADataTypeState = this.QSTADataTypeState.Combine(rhs.QSTADataTypeState);
@@ -523,6 +561,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool AliasID;
             public bool Flags;
+            public bool FlagsUnused;
             public bool Keyword;
             public Condition.TranslationMask? Conditions;
             public bool QSTADataTypeState;
@@ -537,6 +576,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.AliasID = defaultOn;
                 this.Flags = defaultOn;
+                this.FlagsUnused = defaultOn;
                 this.Keyword = defaultOn;
                 this.QSTADataTypeState = defaultOn;
             }
@@ -556,6 +596,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((AliasID, null));
                 ret.Add((Flags, null));
+                ret.Add((FlagsUnused, null));
                 ret.Add((Keyword, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((QSTADataTypeState, null));
@@ -644,6 +685,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new Int32 AliasID { get; set; }
         new Quest.TargetFlag Flags { get; set; }
+        new MemorySlice<Byte> FlagsUnused { get; set; }
         new IFormLink<IKeywordGetter> Keyword { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new QuestObjectiveTarget.QSTADataType QSTADataTypeState { get; set; }
@@ -664,6 +706,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => QuestObjectiveTarget_Registration.Instance;
         Int32 AliasID { get; }
         Quest.TargetFlag Flags { get; }
+        ReadOnlyMemorySlice<Byte> FlagsUnused { get; }
         IFormLinkGetter<IKeywordGetter> Keyword { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         QuestObjectiveTarget.QSTADataType QSTADataTypeState { get; }
@@ -838,9 +881,10 @@ namespace Mutagen.Bethesda.Starfield
     {
         AliasID = 0,
         Flags = 1,
-        Keyword = 2,
-        Conditions = 3,
-        QSTADataTypeState = 4,
+        FlagsUnused = 2,
+        Keyword = 3,
+        Conditions = 4,
+        QSTADataTypeState = 5,
     }
     #endregion
 
@@ -851,9 +895,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 6;
 
         public static readonly Type MaskType = typeof(QuestObjectiveTarget.Mask<>);
 
@@ -936,6 +980,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.AliasID = default(Int32);
             item.Flags = default(Quest.TargetFlag);
+            item.FlagsUnused = new byte[3];
             item.Keyword.Clear();
             item.Conditions.Clear();
             item.QSTADataTypeState = default(QuestObjectiveTarget.QSTADataType);
@@ -993,6 +1038,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.AliasID = item.AliasID == rhs.AliasID;
             ret.Flags = item.Flags == rhs.Flags;
+            ret.FlagsUnused = MemoryExtensions.SequenceEqual(item.FlagsUnused.Span, rhs.FlagsUnused.Span);
             ret.Keyword = item.Keyword.Equals(rhs.Keyword);
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
@@ -1051,6 +1097,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
+            if (printMask?.FlagsUnused ?? true)
+            {
+                sb.AppendLine($"FlagsUnused => {SpanExt.ToHexString(item.FlagsUnused)}");
+            }
             if (printMask?.Keyword ?? true)
             {
                 sb.AppendItem(item.Keyword.FormKey, "Keyword");
@@ -1090,6 +1140,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)QuestObjectiveTarget_FieldIndex.FlagsUnused) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.FlagsUnused.Span, rhs.FlagsUnused.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)QuestObjectiveTarget_FieldIndex.Keyword) ?? true))
             {
                 if (!lhs.Keyword.Equals(rhs.Keyword)) return false;
@@ -1110,6 +1164,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.AliasID);
             hash.Add(item.Flags);
+            hash.AddBytes(item.FlagsUnused);
             hash.Add(item.Keyword);
             foreach (var subItem in item.Conditions)
             {
@@ -1160,6 +1215,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)QuestObjectiveTarget_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)QuestObjectiveTarget_FieldIndex.FlagsUnused) ?? true))
+            {
+                item.FlagsUnused = rhs.FlagsUnused.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)QuestObjectiveTarget_FieldIndex.Keyword) ?? true))
             {
@@ -1314,7 +1373,10 @@ namespace Mutagen.Bethesda.Starfield
                 EnumBinaryTranslation<Quest.TargetFlag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
-                    length: 4);
+                    length: 1);
+                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.FlagsUnused);
                 if (!item.QSTADataTypeState.HasFlag(QuestObjectiveTarget.QSTADataType.Break0))
                 {
                     FormLinkBinaryTranslation.Instance.Write(
@@ -1393,16 +1455,19 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AliasID");
                     item.AliasID = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
                     item.Flags = EnumBinaryTranslation<Quest.TargetFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
-                        length: 4);
+                        length: 1);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlagsUnused");
+                    item.FlagsUnused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.QSTADataTypeState |= QuestObjectiveTarget.QSTADataType.Break0;
-                        return (int)QuestObjectiveTarget_FieldIndex.Flags;
+                        return (int)QuestObjectiveTarget_FieldIndex.FlagsUnused;
                     }
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Keyword");
@@ -1500,8 +1565,13 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Flags
         private int _FlagsLocation => _QSTALocation!.Value.Min + 0x4;
-        private bool _Flags_IsSet => _QSTALocation.HasValue && _QSTALocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public Quest.TargetFlag Flags => _Flags_IsSet ? (Quest.TargetFlag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Quest.TargetFlag);
+        private bool _Flags_IsSet => _QSTALocation.HasValue && _QSTALocation!.Value.Max - _FlagsLocation + 1 >= 1;
+        public Quest.TargetFlag Flags => _Flags_IsSet ? (Quest.TargetFlag)_recordData.Span.Slice(_FlagsLocation, 0x1)[0] : default(Quest.TargetFlag);
+        #endregion
+        #region FlagsUnused
+        private int _FlagsUnusedLocation => _QSTALocation!.Value.Min + 0x5;
+        private bool _FlagsUnused_IsSet => _QSTALocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> FlagsUnused => _FlagsUnused_IsSet ? _recordData.Span.Slice(_FlagsUnusedLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         #region Keyword
         private int _KeywordLocation => _QSTALocation!.Value.Min + 0x8;

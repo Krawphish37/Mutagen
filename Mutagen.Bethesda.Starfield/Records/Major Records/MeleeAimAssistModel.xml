@@ -11,7 +11,9 @@
           <Float name="DecelerationDegreesPerSec" />
           <Float name="ActorTargetFinderMaxDistance" />
           <Bool name="MeleeAimAssistEnabled" byteLength="1" />
-          <Float name="MaxCapsuleAngleForVerticalAimingCorrectionDegrees" />
+          <Float name="MaxCapsuleAngleForVerticalAimingCorrectionDegrees">
+            <Versioning formVersion="508" action="Add" />
+          </Float>
         </Fields>
       </Data>
     </Fields>

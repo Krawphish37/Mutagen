@@ -82,6 +82,7 @@ public class HandReadLayoutEncodingTests
         "MagicEffect.TargetType", "MagicEffect.DualCastingScale", "MagicEffect.Flags", "MagicEffect.MinimumSkillLevel",
         "MagicEffect.UnknownCounterEffectCount", "MagicEffect.SecondActorValueWeight", "MagicEffect.SkillUsageMultiplier",
         "MagicEffect.TaperCurve", "MagicEffect.TaperDuration", "MagicEffect.TaperWeight",
+        "MagicEffectSound.Type", "MagicEffectSound.Sound",
         "PlacedObject.Position", "PlacedObject.Rotation", "PlacedObject.HasPlacementData",
         "PlacedNpc.Position", "PlacedNpc.Rotation", "PlacedNpc.HasPlacementData",
         "PlacedPrimitive.Bounds", "Worldspace.ObjectBoundsMin", "Worldspace.ObjectBoundsMax",
@@ -281,6 +282,36 @@ public class HandReadLayoutEncodingTests
                     read.Archetype.GetType().Name.Replace("BinaryOverlay", "").ShouldBe(name);
                 }
             }
+        }
+    }
+
+    // A magic effect's sound (ESSH) after its TypeParse step: the type is one byte and the sound follows it in the
+    // 41-byte form, the one every file has and the one written (at any other size the type takes four bytes), so the
+    // XML declares the two places
+    [Fact]
+    public void MagicEffectSoundIsWhereTheXmlPlacesIt()
+    {
+        var mod = NewMod();
+        var effect = new MagicEffect(mod);
+        var start = new Guid("00112233-4455-6677-8899-AABBCCDDEEFF");
+        effect.Sounds.Add(new MagicEffectSound
+        {
+            Type = MagicEffectSound.SoundType.OnHit,
+            Sound = new SoundReference { StartEvent = start },
+        });
+        mod.MagicEffects.Add(effect);
+        using var written = new Written(mod);
+        var essh = Sub(written.Bytes, effect.FormKey, "ESSH");
+        essh.Length.ShouldBe(MagicEffectSound.Length);
+        Offset("MagicEffectSound.Type").ShouldBe(0);
+        Offset("MagicEffectSound.Sound").ShouldBe(1);
+        essh[Offset("MagicEffectSound.Type")].ShouldBe((byte)MagicEffectSound.SoundType.OnHit);
+        new Guid(essh.AsSpan(Offset("MagicEffectSound.Sound"), 16)).ShouldBe(start);
+        foreach (var read in written.Both<IMagicEffectGetter>(effect.FormKey))
+        {
+            var sound = read.Sounds.ShouldHaveSingleItem();
+            sound.Type.ShouldBe(MagicEffectSound.SoundType.OnHit);
+            sound.Sound.StartEvent.ShouldBe(start);
         }
     }
 

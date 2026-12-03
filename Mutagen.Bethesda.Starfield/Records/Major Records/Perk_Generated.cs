@@ -155,6 +155,11 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IPerkGetter> IPerkGetter.Training => this.Training;
         #endregion
+        #region Swf
+        public String? Swf { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? IPerkGetter.Swf => this.Swf;
+        #endregion
         #region Ranks
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<PerkRank> _Ranks = new ExtendedList<PerkRank>();
@@ -218,6 +223,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Restriction = initialValue;
                 this.PerkIcon = initialValue;
                 this.Training = initialValue;
+                this.Swf = initialValue;
                 this.Ranks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PerkRank.Mask<TItem>?>>?>(initialValue, []);
                 this.BackgroundSkills = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
@@ -242,6 +248,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Restriction,
                 TItem PerkIcon,
                 TItem Training,
+                TItem Swf,
                 TItem Ranks,
                 TItem BackgroundSkills)
             : base(
@@ -265,6 +272,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Restriction = Restriction;
                 this.PerkIcon = PerkIcon;
                 this.Training = Training;
+                this.Swf = Swf;
                 this.Ranks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PerkRank.Mask<TItem>?>>?>(Ranks, []);
                 this.BackgroundSkills = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(BackgroundSkills, []);
             }
@@ -288,6 +296,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Restriction;
             public TItem PerkIcon;
             public TItem Training;
+            public TItem Swf;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PerkRank.Mask<TItem>?>>?>? Ranks;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? BackgroundSkills;
             #endregion
@@ -313,6 +322,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Restriction, rhs.Restriction)) return false;
                 if (!object.Equals(this.PerkIcon, rhs.PerkIcon)) return false;
                 if (!object.Equals(this.Training, rhs.Training)) return false;
+                if (!object.Equals(this.Swf, rhs.Swf)) return false;
                 if (!object.Equals(this.Ranks, rhs.Ranks)) return false;
                 if (!object.Equals(this.BackgroundSkills, rhs.BackgroundSkills)) return false;
                 return true;
@@ -330,6 +340,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Restriction);
                 hash.Add(this.PerkIcon);
                 hash.Add(this.Training);
+                hash.Add(this.Swf);
                 hash.Add(this.Ranks);
                 hash.Add(this.BackgroundSkills);
                 hash.Add(base.GetHashCode());
@@ -356,6 +367,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Restriction)) return false;
                 if (!eval(this.PerkIcon)) return false;
                 if (!eval(this.Training)) return false;
+                if (!eval(this.Swf)) return false;
                 if (this.Ranks != null)
                 {
                     if (!eval(this.Ranks.Overall)) return false;
@@ -401,6 +413,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Restriction)) return true;
                 if (eval(this.PerkIcon)) return true;
                 if (eval(this.Training)) return true;
+                if (eval(this.Swf)) return true;
                 if (this.Ranks != null)
                 {
                     if (eval(this.Ranks.Overall)) return true;
@@ -449,6 +462,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Restriction = eval(this.Restriction);
                 obj.PerkIcon = eval(this.PerkIcon);
                 obj.Training = eval(this.Training);
+                obj.Swf = eval(this.Swf);
                 if (Ranks != null)
                 {
                     obj.Ranks = new MaskItem<R, IEnumerable<MaskItemIndexed<R, PerkRank.Mask<R>?>>?>(eval(this.Ranks.Overall), []);
@@ -536,6 +550,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Training, "Training");
                     }
+                    if (printMask?.Swf ?? true)
+                    {
+                        sb.AppendItem(Swf, "Swf");
+                    }
                     if ((printMask?.Ranks?.Overall ?? true)
                         && Ranks is {} RanksItem)
                     {
@@ -597,6 +615,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Restriction;
             public Exception? PerkIcon;
             public Exception? Training;
+            public Exception? Swf;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PerkRank.ErrorMask?>>?>? Ranks;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? BackgroundSkills;
             #endregion
@@ -627,6 +646,8 @@ namespace Mutagen.Bethesda.Starfield
                         return PerkIcon;
                     case Perk_FieldIndex.Training:
                         return Training;
+                    case Perk_FieldIndex.Swf:
+                        return Swf;
                     case Perk_FieldIndex.Ranks:
                         return Ranks;
                     case Perk_FieldIndex.BackgroundSkills:
@@ -670,6 +691,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Perk_FieldIndex.Training:
                         this.Training = ex;
+                        break;
+                    case Perk_FieldIndex.Swf:
+                        this.Swf = ex;
                         break;
                     case Perk_FieldIndex.Ranks:
                         this.Ranks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PerkRank.ErrorMask?>>?>(ex, null);
@@ -718,6 +742,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Perk_FieldIndex.Training:
                         this.Training = (Exception?)obj;
                         break;
+                    case Perk_FieldIndex.Swf:
+                        this.Swf = (Exception?)obj;
+                        break;
                     case Perk_FieldIndex.Ranks:
                         this.Ranks = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PerkRank.ErrorMask?>>?>)obj;
                         break;
@@ -743,6 +770,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Restriction != null) return true;
                 if (PerkIcon != null) return true;
                 if (Training != null) return true;
+                if (Swf != null) return true;
                 if (Ranks != null) return true;
                 if (BackgroundSkills != null) return true;
                 return false;
@@ -798,6 +826,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(Training, "Training");
+                }
+                {
+                    sb.AppendItem(Swf, "Swf");
                 }
                 if (Ranks is {} RanksItem)
                 {
@@ -855,6 +886,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Restriction = this.Restriction.Combine(rhs.Restriction);
                 ret.PerkIcon = this.PerkIcon.Combine(rhs.PerkIcon);
                 ret.Training = this.Training.Combine(rhs.Training);
+                ret.Swf = this.Swf.Combine(rhs.Swf);
                 ret.Ranks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PerkRank.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Ranks?.Overall, rhs.Ranks?.Overall), Noggog.ExceptionExt.Combine(this.Ranks?.Specific, rhs.Ranks?.Specific));
                 ret.BackgroundSkills = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.BackgroundSkills?.Overall, rhs.BackgroundSkills?.Overall), Noggog.ExceptionExt.Combine(this.BackgroundSkills?.Specific, rhs.BackgroundSkills?.Specific));
                 return ret;
@@ -889,6 +921,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Restriction;
             public bool PerkIcon;
             public bool Training;
+            public bool Swf;
             public PerkRank.TranslationMask? Ranks;
             public bool BackgroundSkills;
             #endregion
@@ -908,6 +941,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Restriction = defaultOn;
                 this.PerkIcon = defaultOn;
                 this.Training = defaultOn;
+                this.Swf = defaultOn;
                 this.BackgroundSkills = defaultOn;
             }
 
@@ -926,6 +960,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Restriction, null));
                 ret.Add((PerkIcon, null));
                 ret.Add((Training, null));
+                ret.Add((Swf, null));
                 ret.Add((Ranks == null ? DefaultOn : !Ranks.GetCrystal().CopyNothing, Ranks?.GetCrystal()));
                 ret.Add((BackgroundSkills, null));
             }
@@ -1106,6 +1141,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IKeywordGetter> Restriction { get; set; }
         new AssetLink<StarfieldTextureAssetType>? PerkIcon { get; set; }
         new IFormLinkNullable<IPerkGetter> Training { get; set; }
+        new String? Swf { get; set; }
         new ExtendedList<PerkRank> Ranks { get; }
         new ExtendedList<IFormLinkGetter<IPerkGetter>> BackgroundSkills { get; }
         #region Mutagen
@@ -1156,6 +1192,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IKeywordGetter> Restriction { get; }
         AssetLinkGetter<StarfieldTextureAssetType>? PerkIcon { get; }
         IFormLinkNullableGetter<IPerkGetter> Training { get; }
+        String? Swf { get; }
         IReadOnlyList<IPerkRankGetter> Ranks { get; }
         IReadOnlyList<IFormLinkGetter<IPerkGetter>> BackgroundSkills { get; }
 
@@ -1350,8 +1387,9 @@ namespace Mutagen.Bethesda.Starfield
         Restriction = 16,
         PerkIcon = 17,
         Training = 18,
-        Ranks = 19,
-        BackgroundSkills = 20,
+        Swf = 19,
+        Ranks = 20,
+        BackgroundSkills = 21,
     }
     #endregion
 
@@ -1362,9 +1400,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 12;
+        public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 21;
+        public const ushort FieldCount = 22;
 
         public static readonly Type MaskType = typeof(Perk.Mask<>);
 
@@ -1405,6 +1443,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.TNAM,
                 RecordTypes.GNAM,
                 RecordTypes.UNAM,
+                RecordTypes.FNAM,
                 RecordTypes.PRRK,
                 RecordTypes.PRRF,
                 RecordTypes.PRKE,
@@ -1417,9 +1456,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.CIS1,
                 RecordTypes.CIS2,
                 RecordTypes.EPFT,
-                RecordTypes.EPFB,
-                RecordTypes.EPF2,
-                RecordTypes.EPF3,
                 RecordTypes.ATAF,
                 RecordTypes.DNAM,
                 RecordTypes.ANAM,
@@ -1480,6 +1516,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Restriction.Clear();
             item.PerkIcon = default;
             item.Training.Clear();
+            item.Swf = default;
             item.Ranks.Clear();
             item.BackgroundSkills.Clear();
             base.Clear(item);
@@ -1611,6 +1648,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Restriction = item.Restriction.Equals(rhs.Restriction);
             ret.PerkIcon = object.Equals(item.PerkIcon, rhs.PerkIcon);
             ret.Training = item.Training.Equals(rhs.Training);
+            ret.Swf = string.Equals(item.Swf, rhs.Swf);
             ret.Ranks = item.Ranks.CollectionEqualsHelper(
                 rhs.Ranks,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1710,6 +1748,11 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.Training ?? true)
             {
                 sb.AppendItem(item.Training.FormKeyNullable, "Training");
+            }
+            if ((printMask?.Swf ?? true)
+                && item.Swf is {} SwfItem)
+            {
+                sb.AppendItem(SwfItem, "Swf");
             }
             if (printMask?.Ranks?.Overall ?? true)
             {
@@ -1841,6 +1884,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Training.Equals(rhs.Training)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.Swf) ?? true))
+            {
+                if (!string.Equals(lhs.Swf, rhs.Swf)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Perk_FieldIndex.Ranks) ?? true))
             {
                 if (!lhs.Ranks.SequenceEqual(rhs.Ranks, (l, r) => ((PerkRankCommon)((IPerkRankGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Perk_FieldIndex.Ranks)))) return false;
@@ -1896,6 +1943,10 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(PerkIconitem);
             }
             hash.Add(item.Training);
+            if (item.Swf is {} Swfitem)
+            {
+                hash.Add(Swfitem);
+            }
             foreach (var subItem in item.Ranks)
             {
                 hash.Add(subItem);
@@ -2126,6 +2177,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Training) ?? true))
             {
                 item.Training.SetTo(rhs.Training.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Swf) ?? true))
+            {
+                item.Swf = rhs.Swf;
             }
             if ((copyMask?.GetShouldTranslate((int)Perk_FieldIndex.Ranks) ?? true))
             {
@@ -2390,6 +2445,11 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Training,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM));
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Swf,
+                header: translationParams.ConvertToCustom(RecordTypes.FNAM),
+                binaryType: StringBinaryType.NullTerminate);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPerkRankGetter>.Instance.Write(
                 writer: writer,
                 items: item.Ranks,
@@ -2570,6 +2630,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Perk_FieldIndex.Training;
                 }
+                case RecordTypeInts.FNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Swf");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Swf = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Perk_FieldIndex.Swf;
+                }
                 case RecordTypeInts.PRRK:
                 case RecordTypeInts.PRRF:
                 {
@@ -2716,6 +2787,10 @@ namespace Mutagen.Bethesda.Starfield
         private int? _TrainingLocation;
         public IFormLinkNullableGetter<IPerkGetter> Training => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPerkGetter>(_package, _recordData, _TrainingLocation);
         #endregion
+        #region Swf
+        private int? _SwfLocation;
+        public String? Swf => _SwfLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _SwfLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
         public IReadOnlyList<IPerkRankGetter> Ranks { get; private set; } = [];
         public IReadOnlyList<IFormLinkGetter<IPerkGetter>> BackgroundSkills { get; private set; } = [];
         partial void CustomFactoryEnd(
@@ -2826,6 +2901,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _TrainingLocation = (stream.Position - offset);
                     return (int)Perk_FieldIndex.Training;
+                }
+                case RecordTypeInts.FNAM:
+                {
+                    _SwfLocation = (stream.Position - offset);
+                    return (int)Perk_FieldIndex.Swf;
                 }
                 case RecordTypeInts.PRRK:
                 case RecordTypeInts.PRRF:

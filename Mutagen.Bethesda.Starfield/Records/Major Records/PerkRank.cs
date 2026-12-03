@@ -368,17 +368,23 @@ partial class PerkRankBinaryCreateTranslation
             {
                 effect.Conditions.SetTo(payload.Conditions);
             }
-            if (payload.EPF2 != null)
+            // EPFB, EPF2 and EPF3 belong to the entry point's function data, which EPFT creates (perk loader +CA13B0):
+            // EPFB on any entry point, the button label and flags on Add Activate Choice only (its reader, +C95830,
+            // is the one that checks their names). On another kind of effect they are no values of it.
+            if (effect is PerkEntryPointAddActivateChoice activateChoice)
             {
-                effect.ButtonLabel = StringBinaryTranslation.Instance.Parse(payload.EPF2.Value.Content, StringsSource.Normal, stream.MetaData, eager: true);
+                if (payload.EPF2 != null)
+                {
+                    activateChoice.ButtonLabel = StringBinaryTranslation.Instance.Parse(payload.EPF2.Value.Content, StringsSource.Normal, stream.MetaData, eager: true);
+                }
+                if (payload.EPF3 != null)
+                {
+                    activateChoice.Flags = (APerkEffect.Flag)payload.EPF3.Value.AsUInt16();
+                }
             }
-            if (payload.EPF3 != null)
+            if (effect is APerkEntryPointEffect withFunctionData && payload.EPFB != null && payload.EPFT != null)
             {
-                effect.Flags = (APerkEffect.Flag)payload.EPF3.Value.AsUInt16();
-            }
-            if (payload.EPFB != null)
-            {
-                effect.PerkEntryID = payload.EPFB.Value.AsUInt16();
+                withFunctionData.PerkEntryID = payload.EPFB.Value.AsUInt16();
             }
 
             if (stream.TryReadSubrecord(RecordTypes.EPFT, out var epftFrame)
@@ -402,9 +408,16 @@ partial class PerkRankBinaryCreateTranslation
     {
         ValuePositionRecorder.At(nameof(effect.Rank), prkeAt + 1, 1);
         ValuePositionRecorder.At(nameof(effect.Priority), prkeAt + 2, 1);
-        if (payload.EPF2 is { } epf2 && payload.Epf2At >= 0) ValuePositionRecorder.At(nameof(effect.ButtonLabel), payload.Epf2At, epf2.ContentLength);
-        if (payload.EPF3 is { } epf3 && payload.Epf3At >= 0) ValuePositionRecorder.At(nameof(effect.Flags), payload.Epf3At, epf3.ContentLength);
-        if (payload.EPFB is { } epfb && payload.EpfbAt >= 0) ValuePositionRecorder.At(nameof(effect.PerkEntryID), payload.EpfbAt, epfb.ContentLength);
+        if (effect is PerkEntryPointAddActivateChoice activateChoice)
+        {
+            if (payload.EPF2 is { } epf2 && payload.Epf2At >= 0) ValuePositionRecorder.At(nameof(activateChoice.ButtonLabel), payload.Epf2At, epf2.ContentLength);
+            if (payload.EPF3 is { } epf3 && payload.Epf3At >= 0) ValuePositionRecorder.At(nameof(activateChoice.Flags), payload.Epf3At, epf3.ContentLength);
+        }
+        if (effect is APerkEntryPointEffect withFunctionData && payload.EPFT != null
+            && payload.EPFB is { } epfb && payload.EpfbAt >= 0)
+        {
+            ValuePositionRecorder.At(nameof(withFunctionData.PerkEntryID), payload.EpfbAt, epfb.ContentLength);
+        }
         var data = payload.DataAt;
         var epfd = payload.EpfdAt;
         var epfdLength = payload.EPFD?.ContentLength ?? 0;
@@ -608,9 +621,10 @@ partial class PerkRankBinaryWriteTranslation
                     PerkEntryPointLegendaryGravitational _ => APerkEntryPointEffect.ParameterType.Spell,
                     _ => throw new NotImplementedException()
                 };
-                if ((effect is not PerkEntryPointModifyValue modValEpft
+                var hasFunctionData = (effect is not PerkEntryPointModifyValue modValEpft
                     || modValEpft.Value.HasValue)
-                    && paramType != APerkEntryPointEffect.ParameterType.None)
+                    && paramType != APerkEntryPointEffect.ParameterType.None;
+                if (hasFunctionData)
                 {
                     using (HeaderExport.Subrecord(writer, RecordTypes.EPFT))
                     {
@@ -618,7 +632,7 @@ partial class PerkRankBinaryWriteTranslation
                     }
                 }
 
-                WriteFunctionParameters(writer, effect);
+                WriteFunctionParameters(writer, (IAPerkEntryPointEffectGetter)effect, hasFunctionData);
                 switch (effect)
                 {
                     case PerkEntryPointModifyValue modVal:
@@ -693,18 +707,16 @@ partial class PerkRankBinaryWriteTranslation
                         throw new NotImplementedException();
                 }
             }
-            else
-            {
-                WriteFunctionParameters(writer, effect);
-            }
             using (HeaderExport.Subrecord(writer, RecordTypes.PRKF)) { }
         }
     }
 
-    // EPFB, EPF2 and EPF3 are read on every kind of effect, so they are written on every kind,
-    // each only when it is set (an activate choice without EPF3 stays without it)
-    private static void WriteFunctionParameters(MutagenWriter writer, IAPerkEffectGetter effect)
+    // EPFB, EPF2 and EPF3 go into the entry point's function data, which the game makes at EPFT (perk loader +CA13B0).
+    // EPFB is written only together with an EPFT (without one the game rejects the perk); the button label and flags
+    // only on Add Activate Choice, each only when it is set (an activate choice without EPF3 stays without it).
+    private static void WriteFunctionParameters(MutagenWriter writer, IAPerkEntryPointEffectGetter effect, bool hasFunctionData)
     {
+        if (!hasFunctionData) return;
         if (effect.PerkEntryID is { } id)
         {
             using (HeaderExport.Subrecord(writer, RecordTypes.EPFB))
@@ -712,14 +724,15 @@ partial class PerkRankBinaryWriteTranslation
                 writer.Write(id);
             }
         }
-        if (effect.ButtonLabel != null)
+        if (effect is not IPerkEntryPointAddActivateChoiceGetter choice) return;
+        if (choice.ButtonLabel != null)
         {
             using (HeaderExport.Subrecord(writer, RecordTypes.EPF2))
             {
-                StringBinaryTranslation.Instance.Write(writer, effect.ButtonLabel, StringBinaryType.NullTerminate, StringsSource.Normal);
+                StringBinaryTranslation.Instance.Write(writer, choice.ButtonLabel, StringBinaryType.NullTerminate, StringsSource.Normal);
             }
         }
-        if (effect.Flags is { } flags)
+        if (choice.Flags is { } flags)
         {
             using (HeaderExport.Subrecord(writer, RecordTypes.EPF3))
             {

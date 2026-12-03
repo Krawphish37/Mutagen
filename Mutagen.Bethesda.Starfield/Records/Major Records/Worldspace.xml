@@ -13,6 +13,10 @@
       <FormLink name="Biome" recordType="BNAM" refName="Biome" />
       <RefDirect name="Parent" refName="WorldspaceParent" />
       <FormLink name="Climate" refName="Climate" recordType="CNAM" />
+      <!-- LTMP, MHDT and ICON: read by the worldspace loader as in earlier games; no plugin in Data has them -->
+      <FormLink name="LightingTemplate" refName="LightingTemplate" recordType="LTMP" />
+      <ByteArray name="MaxHeightData" recordType="MHDT" overflowRecordType="XXXX" />
+      <String name="Icon" recordType="ICON" />
       <FormLink name="Water" refName="Water" recordType="NAM2" />
       <String name="WaterMaterial" recordType="NAM7" />
       <FormLink name="LodWater" refName="Water" recordType="NAM3" />

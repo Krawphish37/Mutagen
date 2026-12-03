@@ -8,8 +8,10 @@
 using Loqui;
 using Loqui.Interfaces;
 using Loqui.Internal;
+using Mutagen.Bethesda.Assets;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -66,6 +68,41 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IReflectionGetter? ICloudsGetter.Reflection => this.Reflection;
         #endregion
+        #region ReflectionParent
+        private readonly IFormLinkNullable<ICloudsGetter> _ReflectionParent = new FormLinkNullable<ICloudsGetter>();
+        public IFormLinkNullable<ICloudsGetter> ReflectionParent
+        {
+            get => _ReflectionParent;
+            set => _ReflectionParent.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<ICloudsGetter> ICloudsGetter.ReflectionParent => this.ReflectionParent;
+        #endregion
+        #region ReflectionDiff
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Reflection? _ReflectionDiff;
+        public Reflection? ReflectionDiff
+        {
+            get => _ReflectionDiff;
+            set => _ReflectionDiff = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReflectionGetter? ICloudsGetter.ReflectionDiff => this.ReflectionDiff;
+        #endregion
+        #region Components
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<AComponent> _Components = new ExtendedList<AComponent>();
+        public ExtendedList<AComponent> Components
+        {
+            get => this._Components;
+            init => this._Components = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IAComponentGetter> ICloudsGetter.Components => _Components;
+        #endregion
+
+        #endregion
 
         #region To String
 
@@ -92,6 +129,9 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.Reflection = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
+                this.ReflectionParent = initialValue;
+                this.ReflectionDiff = new MaskItem<TItem, Reflection.Mask<TItem>?>(initialValue, new Reflection.Mask<TItem>(initialValue));
+                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
@@ -104,7 +144,10 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem Reflection)
+                TItem Reflection,
+                TItem ReflectionParent,
+                TItem ReflectionDiff,
+                TItem Components)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -117,6 +160,9 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.Reflection = new MaskItem<TItem, Reflection.Mask<TItem>?>(Reflection, new Reflection.Mask<TItem>(Reflection));
+                this.ReflectionParent = ReflectionParent;
+                this.ReflectionDiff = new MaskItem<TItem, Reflection.Mask<TItem>?>(ReflectionDiff, new Reflection.Mask<TItem>(ReflectionDiff));
+                this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
             }
 
             #pragma warning disable CS8618
@@ -129,6 +175,9 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, Reflection.Mask<TItem>?>? Reflection { get; set; }
+            public TItem ReflectionParent;
+            public MaskItem<TItem, Reflection.Mask<TItem>?>? ReflectionDiff { get; set; }
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             #endregion
 
             #region Equals
@@ -143,12 +192,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Reflection, rhs.Reflection)) return false;
+                if (!object.Equals(this.ReflectionParent, rhs.ReflectionParent)) return false;
+                if (!object.Equals(this.ReflectionDiff, rhs.ReflectionDiff)) return false;
+                if (!object.Equals(this.Components, rhs.Components)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Reflection);
+                hash.Add(this.ReflectionParent);
+                hash.Add(this.ReflectionDiff);
+                hash.Add(this.Components);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -164,6 +219,24 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Reflection.Overall)) return false;
                     if (this.Reflection.Specific != null && !this.Reflection.Specific.All(eval)) return false;
                 }
+                if (!eval(this.ReflectionParent)) return false;
+                if (ReflectionDiff != null)
+                {
+                    if (!eval(this.ReflectionDiff.Overall)) return false;
+                    if (this.ReflectionDiff.Specific != null && !this.ReflectionDiff.Specific.All(eval)) return false;
+                }
+                if (this.Components != null)
+                {
+                    if (!eval(this.Components.Overall)) return false;
+                    if (this.Components.Specific != null)
+                    {
+                        foreach (var item in this.Components.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -176,6 +249,24 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (eval(this.Reflection.Overall)) return true;
                     if (this.Reflection.Specific != null && this.Reflection.Specific.Any(eval)) return true;
+                }
+                if (eval(this.ReflectionParent)) return true;
+                if (ReflectionDiff != null)
+                {
+                    if (eval(this.ReflectionDiff.Overall)) return true;
+                    if (this.ReflectionDiff.Specific != null && this.ReflectionDiff.Specific.Any(eval)) return true;
+                }
+                if (this.Components != null)
+                {
+                    if (eval(this.Components.Overall)) return true;
+                    if (this.Components.Specific != null)
+                    {
+                        foreach (var item in this.Components.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
                 }
                 return false;
             }
@@ -193,6 +284,23 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Reflection = this.Reflection == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.Reflection.Overall), this.Reflection.Specific?.Translate(eval));
+                obj.ReflectionParent = eval(this.ReflectionParent);
+                obj.ReflectionDiff = this.ReflectionDiff == null ? null : new MaskItem<R, Reflection.Mask<R>?>(eval(this.ReflectionDiff.Overall), this.ReflectionDiff.Specific?.Translate(eval));
+                if (Components != null)
+                {
+                    obj.Components = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AComponent.Mask<R>?>>?>(eval(this.Components.Overall), []);
+                    if (Components.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, AComponent.Mask<R>?>>();
+                        obj.Components.Specific = l;
+                        foreach (var item in Components.Specific)
+                        {
+                            MaskItemIndexed<R, AComponent.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AComponent.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -215,6 +323,33 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Reflection?.Print(sb);
                     }
+                    if (printMask?.ReflectionParent ?? true)
+                    {
+                        sb.AppendItem(ReflectionParent, "ReflectionParent");
+                    }
+                    if (printMask?.ReflectionDiff?.Overall ?? true)
+                    {
+                        ReflectionDiff?.Print(sb);
+                    }
+                    if ((printMask?.Components?.Overall ?? true)
+                        && Components is {} ComponentsItem)
+                    {
+                        sb.AppendLine("Components =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(ComponentsItem.Overall);
+                            if (ComponentsItem.Specific != null)
+                            {
+                                foreach (var subItem in ComponentsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -227,6 +362,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, Reflection.ErrorMask?>? Reflection;
+            public Exception? ReflectionParent;
+            public MaskItem<Exception?, Reflection.ErrorMask?>? ReflectionDiff;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             #endregion
 
             #region IErrorMask
@@ -237,6 +375,12 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case Clouds_FieldIndex.Reflection:
                         return Reflection;
+                    case Clouds_FieldIndex.ReflectionParent:
+                        return ReflectionParent;
+                    case Clouds_FieldIndex.ReflectionDiff:
+                        return ReflectionDiff;
+                    case Clouds_FieldIndex.Components:
+                        return Components;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -249,6 +393,15 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case Clouds_FieldIndex.Reflection:
                         this.Reflection = new MaskItem<Exception?, Reflection.ErrorMask?>(ex, null);
+                        break;
+                    case Clouds_FieldIndex.ReflectionParent:
+                        this.ReflectionParent = ex;
+                        break;
+                    case Clouds_FieldIndex.ReflectionDiff:
+                        this.ReflectionDiff = new MaskItem<Exception?, Reflection.ErrorMask?>(ex, null);
+                        break;
+                    case Clouds_FieldIndex.Components:
+                        this.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -264,6 +417,15 @@ namespace Mutagen.Bethesda.Starfield
                     case Clouds_FieldIndex.Reflection:
                         this.Reflection = (MaskItem<Exception?, Reflection.ErrorMask?>?)obj;
                         break;
+                    case Clouds_FieldIndex.ReflectionParent:
+                        this.ReflectionParent = (Exception?)obj;
+                        break;
+                    case Clouds_FieldIndex.ReflectionDiff:
+                        this.ReflectionDiff = (MaskItem<Exception?, Reflection.ErrorMask?>?)obj;
+                        break;
+                    case Clouds_FieldIndex.Components:
+                        this.Components = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -274,6 +436,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Reflection != null) return true;
+                if (ReflectionParent != null) return true;
+                if (ReflectionDiff != null) return true;
+                if (Components != null) return true;
                 return false;
             }
             #endregion
@@ -301,6 +466,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 Reflection?.Print(sb);
+                {
+                    sb.AppendItem(ReflectionParent, "ReflectionParent");
+                }
+                ReflectionDiff?.Print(sb);
+                if (Components is {} ComponentsItem)
+                {
+                    sb.AppendLine("Components =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(ComponentsItem.Overall);
+                        if (ComponentsItem.Specific != null)
+                        {
+                            foreach (var subItem in ComponentsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -310,6 +497,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Reflection = this.Reflection.Combine(rhs.Reflection, (l, r) => l.Combine(r));
+                ret.ReflectionParent = this.ReflectionParent.Combine(rhs.ReflectionParent);
+                ret.ReflectionDiff = this.ReflectionDiff.Combine(rhs.ReflectionDiff, (l, r) => l.Combine(r));
+                ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -333,6 +523,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public Reflection.TranslationMask? Reflection;
+            public bool ReflectionParent;
+            public Reflection.TranslationMask? ReflectionDiff;
+            public AComponent.TranslationMask? Components;
             #endregion
 
             #region Ctors
@@ -341,6 +534,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
+                this.ReflectionParent = defaultOn;
             }
 
             #endregion
@@ -349,6 +543,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((Reflection != null ? Reflection.OnOverall : DefaultOn, Reflection?.GetCrystal()));
+                ret.Add((ReflectionParent, null));
+                ret.Add((ReflectionDiff != null ? ReflectionDiff.OnOverall : DefaultOn, ReflectionDiff?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -412,6 +609,10 @@ namespace Mutagen.Bethesda.Starfield
 
         protected override Type LinkType => typeof(IClouds);
 
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => CloudsCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
+        public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => CloudsSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
+        public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => CloudsSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
+        public override void RemapListedAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping) => CloudsSetterCommon.Instance.RemapAssetLinks(this, mapping, null, AssetLinkQuery.Listed);
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -491,12 +692,16 @@ namespace Mutagen.Bethesda.Starfield
 
     #region Interface
     public partial interface IClouds :
+        IAssetLinkContainer,
         ICloudsGetter,
         IFormLinkContainer,
         ILoquiObjectSetter<ICloudsInternal>,
         IStarfieldMajorRecordInternal
     {
         new Reflection? Reflection { get; set; }
+        new IFormLinkNullable<ICloudsGetter> ReflectionParent { get; set; }
+        new Reflection? ReflectionDiff { get; set; }
+        new ExtendedList<AComponent> Components { get; }
     }
 
     public partial interface ICloudsInternal :
@@ -509,6 +714,7 @@ namespace Mutagen.Bethesda.Starfield
     [AssociatedRecordTypesAttribute(Mutagen.Bethesda.Starfield.Internals.RecordTypeInts.CLDF)]
     public partial interface ICloudsGetter :
         IStarfieldMajorRecordGetter,
+        IAssetLinkContainerGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
         ILoquiObject<ICloudsGetter>,
@@ -516,6 +722,9 @@ namespace Mutagen.Bethesda.Starfield
     {
         static new ILoquiRegistration StaticRegistration => Clouds_Registration.Instance;
         IReflectionGetter? Reflection { get; }
+        IFormLinkNullableGetter<ICloudsGetter> ReflectionParent { get; }
+        IReflectionGetter? ReflectionDiff { get; }
+        IReadOnlyList<IAComponentGetter> Components { get; }
 
     }
 
@@ -695,6 +904,9 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         Reflection = 9,
+        ReflectionParent = 10,
+        ReflectionDiff = 11,
+        Components = 12,
     }
     #endregion
 
@@ -705,9 +917,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 1;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(Clouds.Mask<>);
 
@@ -741,11 +953,19 @@ namespace Mutagen.Bethesda.Starfield
             var all = RecordCollection.Factory(
                 RecordTypes.CLDF,
                 RecordTypes.REFL,
-                RecordTypes.XXXX);
+                RecordTypes.XXXX,
+                RecordTypes.RFDP,
+                RecordTypes.RDIF,
+                RecordTypes.BFCB,
+                RecordTypes.BFCE);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
         });
+        public static RecordTypeConverter ReflectionDiffConverter = new RecordTypeConverter(
+            new KeyValuePair<RecordType, RecordType>(
+                RecordTypes.REFL,
+                RecordTypes.RDIF));
         public static readonly Type BinaryWriteTranslation = typeof(CloudsBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
@@ -787,6 +1007,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Reflection = null;
+            item.ReflectionParent.Clear();
+            item.ReflectionDiff = null;
+            item.Components.Clear();
             base.Clear(item);
         }
         
@@ -805,6 +1028,33 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.Reflection?.RemapLinks(mapping);
+            obj.ReflectionParent.Relink(mapping);
+            obj.ReflectionDiff?.RemapLinks(mapping);
+            obj.Components.RemapLinks(mapping);
+        }
+        
+        public IEnumerable<IAssetLink> EnumerateListedAssetLinks(IClouds obj, bool iterateNestedRecords = true)
+        {
+            foreach (var item in base.EnumerateListedAssetLinks(obj, iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainer>()
+                .SelectMany((f) => f.EnumerateListedAssetLinks(iterateNestedRecords)))
+            {
+                yield return item;
+            }
+            yield break;
+        }
+        
+        public void RemapAssetLinks(
+            IClouds obj,
+            IReadOnlyDictionary<IAssetLinkGetter, string> mapping,
+            IAssetLinkCache? linkCache,
+            AssetLinkQuery queryCategories)
+        {
+            base.RemapAssetLinks(obj, mapping, linkCache, queryCategories);
+            obj.Components.ForEach(x => x.RemapAssetLinks(mapping, queryCategories, linkCache));
         }
         
         #endregion
@@ -877,6 +1127,16 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Reflection,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
+            ret.ReflectionParent = item.ReflectionParent.Equals(rhs.ReflectionParent);
+            ret.ReflectionDiff = EqualsMaskHelper.EqualsHelper(
+                item.ReflectionDiff,
+                rhs.ReflectionDiff,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
+            ret.Components = item.Components.CollectionEqualsHelper(
+                rhs.Components,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -930,6 +1190,29 @@ namespace Mutagen.Bethesda.Starfield
                 && item.Reflection is {} ReflectionItem)
             {
                 ReflectionItem?.Print(sb, "Reflection");
+            }
+            if (printMask?.ReflectionParent ?? true)
+            {
+                sb.AppendItem(item.ReflectionParent.FormKeyNullable, "ReflectionParent");
+            }
+            if ((printMask?.ReflectionDiff?.Overall ?? true)
+                && item.ReflectionDiff is {} ReflectionDiffItem)
+            {
+                ReflectionDiffItem?.Print(sb, "ReflectionDiff");
+            }
+            if (printMask?.Components?.Overall ?? true)
+            {
+                sb.AppendLine("Components =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.Components)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
         }
         
@@ -997,6 +1280,22 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isReflectionEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Clouds_FieldIndex.ReflectionParent) ?? true))
+            {
+                if (!lhs.ReflectionParent.Equals(rhs.ReflectionParent)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Clouds_FieldIndex.ReflectionDiff) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.ReflectionDiff, rhs.ReflectionDiff, out var lhsReflectionDiff, out var rhsReflectionDiff, out var isReflectionDiffEqual))
+                {
+                    if (!((ReflectionCommon)((IReflectionGetter)lhsReflectionDiff).CommonInstance()!).Equals(lhsReflectionDiff, rhsReflectionDiff, equalsMask?.GetSubCrystal((int)Clouds_FieldIndex.ReflectionDiff))) return false;
+                }
+                else if (!isReflectionDiffEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Clouds_FieldIndex.Components) ?? true))
+            {
+                if (!lhs.Components.SequenceEqual(rhs.Components, (l, r) => ((AComponentCommon)((IAComponentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Clouds_FieldIndex.Components)))) return false;
+            }
             return true;
         }
         
@@ -1028,6 +1327,15 @@ namespace Mutagen.Bethesda.Starfield
             if (item.Reflection is {} Reflectionitem)
             {
                 hash.Add(Reflectionitem);
+            }
+            hash.Add(item.ReflectionParent);
+            if (item.ReflectionDiff is {} ReflectionDiffitem)
+            {
+                hash.Add(ReflectionDiffitem);
+            }
+            foreach (var subItem in item.Components)
+            {
+                hash.Add(subItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1064,6 +1372,36 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return item;
                 }
+            }
+            if (FormLinkInformation.TryFactory(obj.ReflectionParent, out var ReflectionParentInfo))
+            {
+                yield return ReflectionParentInfo;
+            }
+            if (obj.ReflectionDiff is {} ReflectionDiffItems)
+            {
+                foreach (var item in ReflectionDiffItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IFormLinkContainerGetter>()
+                .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
+            yield break;
+        }
+        
+        public IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(ICloudsGetter obj, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache, Type? assetType, bool iterateNestedRecords = true)
+        {
+            foreach (var item in base.EnumerateAssetLinks(obj, queryCategories, linkCache, assetType, iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.Components.WhereCastable<IAComponentGetter, IAssetLinkContainerGetter>()
+                .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
+            {
+                yield return item;
             }
             yield break;
         }
@@ -1176,6 +1514,60 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         item.Reflection = default;
                     }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Clouds_FieldIndex.ReflectionParent) ?? true))
+            {
+                item.ReflectionParent.SetTo(rhs.ReflectionParent.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Clouds_FieldIndex.ReflectionDiff) ?? true))
+            {
+                errorMask?.PushIndex((int)Clouds_FieldIndex.ReflectionDiff);
+                try
+                {
+                    if(rhs.ReflectionDiff is {} rhsReflectionDiff)
+                    {
+                        item.ReflectionDiff = rhsReflectionDiff.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Clouds_FieldIndex.ReflectionDiff));
+                    }
+                    else
+                    {
+                        item.ReflectionDiff = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Clouds_FieldIndex.Components) ?? true))
+            {
+                errorMask?.PushIndex((int)Clouds_FieldIndex.Components);
+                try
+                {
+                    item.Components.SetTo(
+                        rhs.Components
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1363,6 +1755,28 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.ReflectionParent,
+                header: translationParams.ConvertToCustom(RecordTypes.RFDP));
+            if (item.ReflectionDiff is {} ReflectionDiffItem)
+            {
+                ((ReflectionBinaryWriteTranslation)((IBinaryItem)ReflectionDiffItem).BinaryWriteTranslator).Write(
+                    item: ReflectionDiffItem,
+                    writer: writer,
+                    translationParams: translationParams.With(Clouds_Registration.ReflectionDiffConverter, RecordTypes.XXXX));
+            }
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAComponentGetter>.Instance.Write(
+                writer: writer,
+                items: item.Components,
+                transl: (MutagenWriter subWriter, IAComponentGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((AComponentBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
         }
 
         public void Write(
@@ -1433,12 +1847,76 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.REFL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reflection");
-                    item.Reflection = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
-                        frame: frame,
-                        translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (!lastParsed.ParsedIndex.HasValue
+                        || lastParsed.ParsedIndex.Value <= (int)MajorRecord_FieldIndex.EditorID)
+                    {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reflection");
+                        item.Reflection = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
+                            frame: frame,
+                            translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)Clouds_FieldIndex.Reflection, nextRecordType);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)Clouds_FieldIndex.ReflectionParent)
+                    {
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReflectionDiff");
+                        item.ReflectionDiff = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
+                            frame: frame,
+                            translationParams: translationParams.With(Clouds_Registration.ReflectionDiffConverter, lastParsed.LengthOverride).DoNotShortCircuit());
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                        return new ParseResult((int)Clouds_FieldIndex.ReflectionDiff, nextRecordType);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
+                        {
+                            case 0:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reflection");
+                                item.Reflection = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
+                                    frame: frame,
+                                    translationParams: translationParams.With(lastParsed.LengthOverride).DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)Clouds_FieldIndex.Reflection, nextRecordType);
+                            case 1:
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReflectionDiff");
+                                item.ReflectionDiff = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
+                                    frame: frame,
+                                    translationParams: translationParams.With(Clouds_Registration.ReflectionDiffConverter, lastParsed.LengthOverride).DoNotShortCircuit());
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                                return new ParseResult((int)Clouds_FieldIndex.ReflectionDiff, nextRecordType);
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
+                }
+                case RecordTypeInts.RFDP:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReflectionParent");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.ReflectionParent.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Clouds_FieldIndex.Reflection;
+                    return (int)Clouds_FieldIndex.ReflectionParent;
+                }
+                case RecordTypeInts.RDIF:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ReflectionDiff");
+                    item.ReflectionDiff = Mutagen.Bethesda.Starfield.Reflection.CreateFromBinary(
+                        frame: frame,
+                        translationParams: translationParams.With(Clouds_Registration.ReflectionDiffConverter, lastParsed.LengthOverride).DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Clouds_FieldIndex.ReflectionDiff;
+                }
+                case RecordTypeInts.BFCB:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Components");
+                    item.Components.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AComponent>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: AComponent_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: AComponent.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Clouds_FieldIndex.Components;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -1490,6 +1968,7 @@ namespace Mutagen.Bethesda.Starfield
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
         public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => CloudsCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => CloudsCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => CloudsBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -1509,6 +1988,16 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _ReflectionLocation;
         public IReflectionGetter? Reflection => _ReflectionLocation.HasValue ? ReflectionBinaryOverlay.ReflectionFactory(_recordData.Slice(_ReflectionLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_ReflectionLengthOverride)) : default;
         #endregion
+        #region ReflectionParent
+        private int? _ReflectionParentLocation;
+        public IFormLinkNullableGetter<ICloudsGetter> ReflectionParent => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICloudsGetter>(_package, _recordData, _ReflectionParentLocation);
+        #endregion
+        #region ReflectionDiff
+        private int? _ReflectionDiffLengthOverride;
+        private RangeInt32? _ReflectionDiffLocation;
+        public IReflectionGetter? ReflectionDiff => _ReflectionDiffLocation.HasValue ? ReflectionBinaryOverlay.ReflectionFactory(_recordData.Slice(_ReflectionDiffLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_ReflectionDiffLengthOverride).With(Clouds_Registration.ReflectionDiffConverter)) : default;
+        #endregion
+        public IReadOnlyList<IAComponentGetter> Components { get; private set; } = [];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1580,13 +2069,79 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.REFL:
                 {
-                    _ReflectionLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    _ReflectionLengthOverride = lastParsed.LengthOverride;
+                    if (!lastParsed.ParsedIndex.HasValue
+                        || lastParsed.ParsedIndex.Value <= (int)MajorRecord_FieldIndex.EditorID)
+                    {
+                        _ReflectionLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                        _ReflectionLengthOverride = lastParsed.LengthOverride;
+                        if (lastParsed.LengthOverride.HasValue)
+                        {
+                            stream.Position += lastParsed.LengthOverride.Value;
+                        }
+                        return new ParseResult((int)Clouds_FieldIndex.Reflection, type);
+                    }
+                    else if (lastParsed.ParsedIndex.Value <= (int)Clouds_FieldIndex.ReflectionParent)
+                    {
+                        _ReflectionDiffLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                        _ReflectionDiffLengthOverride = lastParsed.LengthOverride;
+                        if (lastParsed.LengthOverride.HasValue)
+                        {
+                            stream.Position += lastParsed.LengthOverride.Value;
+                        }
+                        return new ParseResult((int)Clouds_FieldIndex.ReflectionDiff, type);
+                    }
+                    else
+                    {
+                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
+                        {
+                            case 0:
+                            {
+                                _ReflectionLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                                _ReflectionLengthOverride = lastParsed.LengthOverride;
+                                if (lastParsed.LengthOverride.HasValue)
+                                {
+                                    stream.Position += lastParsed.LengthOverride.Value;
+                                }
+                                return new ParseResult((int)Clouds_FieldIndex.Reflection, type);
+                            }
+                            case 1:
+                            {
+                                _ReflectionDiffLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                                _ReflectionDiffLengthOverride = lastParsed.LengthOverride;
+                                if (lastParsed.LengthOverride.HasValue)
+                                {
+                                    stream.Position += lastParsed.LengthOverride.Value;
+                                }
+                                return new ParseResult((int)Clouds_FieldIndex.ReflectionDiff, type);
+                            }
+                            default:
+                                throw new NotImplementedException();
+                        }
+                    }
+                }
+                case RecordTypeInts.RFDP:
+                {
+                    _ReflectionParentLocation = (stream.Position - offset);
+                    return (int)Clouds_FieldIndex.ReflectionParent;
+                }
+                case RecordTypeInts.RDIF:
+                {
+                    _ReflectionDiffLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    _ReflectionDiffLengthOverride = lastParsed.LengthOverride;
                     if (lastParsed.LengthOverride.HasValue)
                     {
                         stream.Position += lastParsed.LengthOverride.Value;
                     }
-                    return (int)Clouds_FieldIndex.Reflection;
+                    return (int)Clouds_FieldIndex.ReflectionDiff;
+                }
+                case RecordTypeInts.BFCB:
+                {
+                    this.Components = this.ParseRepeatedTypelessSubrecord<IAComponentGetter>(
+                        stream: stream,
+                        translationParams: translationParams,
+                        trigger: AComponent_Registration.TriggerSpecs,
+                        factory: AComponentBinaryOverlay.AComponentFactory);
+                    return (int)Clouds_FieldIndex.Components;
                 }
                 case RecordTypeInts.XXXX:
                 {

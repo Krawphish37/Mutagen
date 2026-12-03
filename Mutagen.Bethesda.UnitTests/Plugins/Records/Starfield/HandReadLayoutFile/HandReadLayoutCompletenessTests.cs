@@ -76,7 +76,8 @@ public class HandReadLayoutCompletenessTests
         var ret = new HashSet<string>();
         var seen = new HashSet<(XElement, Type?)>();
 
-        void Walk(XElement e, Type? current)
+        // any: under an AnyRecord, before its first field (which picks the record classes)
+        void Walk(XElement e, Type? current, bool any = false)
         {
             foreach (var c in e.Elements())
             {
@@ -99,11 +100,16 @@ public class HandReadLayoutCompletenessTests
                 }
                 if ((string?)c.Attribute("field") is { } field && field != ".")
                 {
-                    if (type == null && e.Name.LocalName == "AnyRecord")
+                    if (type == null && any)
                     {
-                        // checked on any record: the first record class with that field
-                        type = Starfield.GetTypes().FirstOrDefault(t => typeof(IStarfieldMajorRecordGetter).IsAssignableFrom(t)
-                            && t.IsClass && Property(t, field.Split('.')[0]) != null);
+                        // checked on any record: the record classes with that field (the class itself, not its
+                        // overlay, whose members are typed by their getter interfaces). The walk goes on with the
+                        // first; the field is laid out for each (a cell's and a placed object's WaterCurrents)
+                        var first = field.Split('.')[0];
+                        var records = Starfield.GetTypes().Where(t => typeof(IStarfieldMajorRecordGetter).IsAssignableFrom(t)
+                            && t.IsClass && !t.Name.EndsWith("BinaryOverlay") && Property(t, first) != null).ToList();
+                        foreach (var t in records) ret.Add($"{Name(t)}.{first}");
+                        type = records.FirstOrDefault();
                     }
                     foreach (var part in field.Split('.'))
                     {
@@ -130,7 +136,7 @@ public class HandReadLayoutCompletenessTests
                         type = ElementType(prop.PropertyType);
                     }
                 }
-                Walk(c, type);
+                Walk(c, type, any && type == null);
             }
         }
 
@@ -138,7 +144,7 @@ public class HandReadLayoutCompletenessTests
         {
             Walk(record, Starfield.GetType($"Mutagen.Bethesda.Starfield.{(string)record.Attribute("object")!}"));
         }
-        foreach (var any in layout.Root.Elements("AnyRecord")) Walk(any, null);
+        foreach (var any in layout.Root.Elements("AnyRecord")) Walk(any, null, true);
         return ret;
     }
 

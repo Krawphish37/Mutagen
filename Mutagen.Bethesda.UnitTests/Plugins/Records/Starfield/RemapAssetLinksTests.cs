@@ -16,9 +16,9 @@ public class RemapAssetLinksTests
     private static Armor AddArmor(StarfieldMod mod, string editorId)
     {
         var armor = mod.Armors.AddNew(editorId);
-        armor.WorldModel = new GenderedItem<Model?>(
-            new Model { File = new AssetLink<StarfieldModelAssetType>(SharedPath) },
-            new Model { File = new AssetLink<StarfieldModelAssetType>(SharedPath) });
+        armor.WorldModel = new GenderedItem<ArmorModel?>(
+            new ArmorModel { File = new AssetLink<StarfieldModelAssetType>(SharedPath) },
+            new ArmorModel { File = new AssetLink<StarfieldModelAssetType>(SharedPath) });
         return armor;
     }
 

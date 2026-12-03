@@ -17,13 +17,16 @@
       <FormLink name="Spell" refName="Spell" />
       <Enum name="Flags" enumName="AttackData.Flag" byteLength="4" />
       <Float name="AttackAngle" />
-      <Float name="HitCone" />
+      <!-- Stored as half the angle below form version 0x174: the attack reader (+D9E560) doubles it there -->
+      <Float name="HitCone" binary="Custom" byteLength="4" fills="HitCone" />
       <FormLink name="AttackType" refName="Keyword" />
       <Float name="Knockdown" />
       <Float name="RecoveryTime" />
-      <Float name="ActionPointsMult" />
+      <!-- Stored as half the value below form version 0x119: the reader doubles it there -->
+      <Float name="ActionPointsMult" binary="Custom" byteLength="4" fills="ActionPointsMult" />
       <Int32 name="StaggerOffset" />
-      <Float name="StrikeAngle" />
+      <!-- In the file from form version 0x174. Below it the reader takes AttackAngle, unless the flag 0x10 is set -->
+      <Float name="StrikeAngle" binary="Custom" byteLength="4" fills="StrikeAngle" />
     </Fields>
   </Object>
 </Loqui>

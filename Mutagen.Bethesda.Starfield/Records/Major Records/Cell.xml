@@ -35,10 +35,18 @@
       <FormLink name="ImageSpace" refName="ImageSpace" recordType="XCIM" />
       <FormLink name="CellSkyRegion" refName="Region" recordType="XCCM" />
       <FormLink name="Location" refName="Location" recordType="XLCN" />
+      <!-- XSCL: a float the cell loader (+AE6830) writes into the lighting's gravity scale (XCLL +28); in no cell in Data -->
+      <Float name="GravityScale" recordType="XSCL" />
       <FormLink name="Water" refName="Water" recordType="XCWT" />
       <String name="WaterType" recordType="XCWM" />
       <RefList name="ShipBlueprintSnapLinks" refName="CellShipBlueprintSnapLink" recordType="XBPS" />
-      <RefList name="WaterCurrentVelocities" refName="WaterCurrentVelocity" recordType="XWCU" counterRecType="XWCN" />
+      <!-- XWCN counts XWCU's 16-byte rows; XWCU is a run of entries of three or four rows (WaterCurrent). Read and
+           written by hand (WaterCurrent.cs), since an entry's size depends on its own type. -->
+      <CustomLogic name="WaterCurrentsParse" fills="WaterCurrents">
+        <RecordType>XWCN</RecordType>
+        <RecordType>XWCU</RecordType>
+      </CustomLogic>
+      <RefList name="WaterCurrents" refName="WaterCurrent" binary="NoGeneration" />
       <String name="WaterEnvironmentMap" recordType="XWEM" />
       <FormLink name="LockList" recordType="XILL" refName="FormList" />
       <FormLink name="Music" refName="MusicType" recordType="XCMO" />
@@ -110,10 +118,21 @@
       <ByteArray name="Unused" byteLength="3" nullable="False" />
     </Fields>
   </Object>
-  <Object name="WaterCurrentVelocity" objType="Subrecord">
+  <!-- One entry of XWCU (CELL, REFR): three or four rows of 16 bytes. The four bytes at offset 12 of the third row are
+       the entry's type, and the cell loader steps by it: 0 and 1 mean three rows, 2 and 3 four (its table has four
+       entries; another value sends the Creation Kit into an endless loop). What the rows mean isn't known. In Data: six
+       subrecords of one entry each, five of type 1 (rows 1 and 2 zero, the third x, y, 1.0) and one of type 3. -->
+  <Object name="WaterCurrent" objType="Subrecord">
     <Fields>
-      <P3Float name="Velocity" />
-      <ByteArray name="Unknown" byteLength="4" nullable="False" />
+      <P3Float name="Vector1" unknown="true" />
+      <ByteArray name="Unknown1" byteLength="4" nullable="False" />
+      <P3Float name="Vector2" unknown="true" />
+      <ByteArray name="Unknown2" byteLength="4" nullable="False" />
+      <P3Float name="Vector3" unknown="true" />
+      <UInt32 name="Type" />
+      <Break />
+      <P3Float name="Vector4" unknown="true" />
+      <ByteArray name="Unknown4" byteLength="4" nullable="False" />
     </Fields>
   </Object>
   <Object name="CellShipBlueprintSnapLink" objType="Subrecord">

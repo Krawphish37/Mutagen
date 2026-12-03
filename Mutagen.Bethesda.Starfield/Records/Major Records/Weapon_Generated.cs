@@ -767,6 +767,20 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter? IWeaponGetter.Abbreviation => this.Abbreviation;
         #endregion
+        #region ActorValueModifiers
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<ActorValueModifier>? _ActorValueModifiers;
+        public ExtendedList<ActorValueModifier>? ActorValueModifiers
+        {
+            get => this._ActorValueModifiers;
+            set => this._ActorValueModifiers = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IActorValueModifierGetter>? IWeaponGetter.ActorValueModifiers => _ActorValueModifiers;
+        #endregion
+
+        #endregion
         #region AttackSpeed
         public Weapon.AttackSpeedEnum AttackSpeed { get; set; } = default(Weapon.AttackSpeedEnum);
         #endregion
@@ -1105,6 +1119,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.AttackOxygenCost = initialValue;
                 this.WeaponBarrel = initialValue;
                 this.Abbreviation = initialValue;
+                this.ActorValueModifiers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>(initialValue, []);
                 this.AttackSpeed = initialValue;
                 this.MeleeBashDamage = initialValue;
                 this.MeleeReach = initialValue;
@@ -1284,6 +1299,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem AttackOxygenCost,
                 TItem WeaponBarrel,
                 TItem Abbreviation,
+                TItem ActorValueModifiers,
                 TItem AttackSpeed,
                 TItem MeleeBashDamage,
                 TItem MeleeReach,
@@ -1462,6 +1478,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.AttackOxygenCost = AttackOxygenCost;
                 this.WeaponBarrel = WeaponBarrel;
                 this.Abbreviation = Abbreviation;
+                this.ActorValueModifiers = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>(ActorValueModifiers, []);
                 this.AttackSpeed = AttackSpeed;
                 this.MeleeBashDamage = MeleeBashDamage;
                 this.MeleeReach = MeleeReach;
@@ -1640,6 +1657,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem AttackOxygenCost;
             public TItem WeaponBarrel;
             public TItem Abbreviation;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ActorValueModifier.Mask<TItem>?>>?>? ActorValueModifiers;
             public TItem AttackSpeed;
             public TItem MeleeBashDamage;
             public TItem MeleeReach;
@@ -1820,6 +1838,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.AttackOxygenCost, rhs.AttackOxygenCost)) return false;
                 if (!object.Equals(this.WeaponBarrel, rhs.WeaponBarrel)) return false;
                 if (!object.Equals(this.Abbreviation, rhs.Abbreviation)) return false;
+                if (!object.Equals(this.ActorValueModifiers, rhs.ActorValueModifiers)) return false;
                 if (!object.Equals(this.AttackSpeed, rhs.AttackSpeed)) return false;
                 if (!object.Equals(this.MeleeBashDamage, rhs.MeleeBashDamage)) return false;
                 if (!object.Equals(this.MeleeReach, rhs.MeleeReach)) return false;
@@ -1992,6 +2011,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.AttackOxygenCost);
                 hash.Add(this.WeaponBarrel);
                 hash.Add(this.Abbreviation);
+                hash.Add(this.ActorValueModifiers);
                 hash.Add(this.AttackSpeed);
                 hash.Add(this.MeleeBashDamage);
                 hash.Add(this.MeleeReach);
@@ -2278,6 +2298,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.AttackOxygenCost)) return false;
                 if (!eval(this.WeaponBarrel)) return false;
                 if (!eval(this.Abbreviation)) return false;
+                if (this.ActorValueModifiers != null)
+                {
+                    if (!eval(this.ActorValueModifiers.Overall)) return false;
+                    if (this.ActorValueModifiers.Specific != null)
+                    {
+                        foreach (var item in this.ActorValueModifiers.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (!eval(this.AttackSpeed)) return false;
                 if (!eval(this.MeleeBashDamage)) return false;
                 if (!eval(this.MeleeReach)) return false;
@@ -2566,6 +2598,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.AttackOxygenCost)) return true;
                 if (eval(this.WeaponBarrel)) return true;
                 if (eval(this.Abbreviation)) return true;
+                if (this.ActorValueModifiers != null)
+                {
+                    if (eval(this.ActorValueModifiers.Overall)) return true;
+                    if (this.ActorValueModifiers.Specific != null)
+                    {
+                        foreach (var item in this.ActorValueModifiers.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (eval(this.AttackSpeed)) return true;
                 if (eval(this.MeleeBashDamage)) return true;
                 if (eval(this.MeleeReach)) return true;
@@ -2820,6 +2864,21 @@ namespace Mutagen.Bethesda.Starfield
                 obj.AttackOxygenCost = eval(this.AttackOxygenCost);
                 obj.WeaponBarrel = eval(this.WeaponBarrel);
                 obj.Abbreviation = eval(this.Abbreviation);
+                if (ActorValueModifiers != null)
+                {
+                    obj.ActorValueModifiers = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ActorValueModifier.Mask<R>?>>?>(eval(this.ActorValueModifiers.Overall), []);
+                    if (ActorValueModifiers.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, ActorValueModifier.Mask<R>?>>();
+                        obj.ActorValueModifiers.Specific = l;
+                        foreach (var item in ActorValueModifiers.Specific)
+                        {
+                            MaskItemIndexed<R, ActorValueModifier.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, ActorValueModifier.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
                 obj.AttackSpeed = eval(this.AttackSpeed);
                 obj.MeleeBashDamage = eval(this.MeleeBashDamage);
                 obj.MeleeReach = eval(this.MeleeReach);
@@ -3453,6 +3512,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Abbreviation, "Abbreviation");
                     }
+                    if ((printMask?.ActorValueModifiers?.Overall ?? true)
+                        && ActorValueModifiers is {} ActorValueModifiersItem)
+                    {
+                        sb.AppendLine("ActorValueModifiers =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(ActorValueModifiersItem.Overall);
+                            if (ActorValueModifiersItem.Specific != null)
+                            {
+                                foreach (var subItem in ActorValueModifiersItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if (printMask?.AttackSpeed ?? true)
                     {
                         sb.AppendItem(AttackSpeed, "AttackSpeed");
@@ -3763,6 +3841,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? AttackOxygenCost;
             public Exception? WeaponBarrel;
             public Exception? Abbreviation;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>? ActorValueModifiers;
             public Exception? AttackSpeed;
             public Exception? MeleeBashDamage;
             public Exception? MeleeReach;
@@ -4061,6 +4140,8 @@ namespace Mutagen.Bethesda.Starfield
                         return WeaponBarrel;
                     case Weapon_FieldIndex.Abbreviation:
                         return Abbreviation;
+                    case Weapon_FieldIndex.ActorValueModifiers:
+                        return ActorValueModifiers;
                     case Weapon_FieldIndex.AttackSpeed:
                         return AttackSpeed;
                     case Weapon_FieldIndex.MeleeBashDamage:
@@ -4527,6 +4608,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Weapon_FieldIndex.Abbreviation:
                         this.Abbreviation = ex;
+                        break;
+                    case Weapon_FieldIndex.ActorValueModifiers:
+                        this.ActorValueModifiers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>(ex, null);
                         break;
                     case Weapon_FieldIndex.AttackSpeed:
                         this.AttackSpeed = ex;
@@ -5040,6 +5124,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.Abbreviation:
                         this.Abbreviation = (Exception?)obj;
                         break;
+                    case Weapon_FieldIndex.ActorValueModifiers:
+                        this.ActorValueModifiers = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>)obj;
+                        break;
                     case Weapon_FieldIndex.AttackSpeed:
                         this.AttackSpeed = (Exception?)obj;
                         break;
@@ -5304,6 +5391,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (AttackOxygenCost != null) return true;
                 if (WeaponBarrel != null) return true;
                 if (Abbreviation != null) return true;
+                if (ActorValueModifiers != null) return true;
                 if (AttackSpeed != null) return true;
                 if (MeleeBashDamage != null) return true;
                 if (MeleeReach != null) return true;
@@ -5794,6 +5882,24 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Abbreviation, "Abbreviation");
                 }
+                if (ActorValueModifiers is {} ActorValueModifiersItem)
+                {
+                    sb.AppendLine("ActorValueModifiers =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(ActorValueModifiersItem.Overall);
+                        if (ActorValueModifiersItem.Specific != null)
+                        {
+                            foreach (var subItem in ActorValueModifiersItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
                 {
                     sb.AppendItem(AttackSpeed, "AttackSpeed");
                 }
@@ -6055,6 +6161,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.AttackOxygenCost = this.AttackOxygenCost.Combine(rhs.AttackOxygenCost);
                 ret.WeaponBarrel = this.WeaponBarrel.Combine(rhs.WeaponBarrel);
                 ret.Abbreviation = this.Abbreviation.Combine(rhs.Abbreviation);
+                ret.ActorValueModifiers = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ActorValueModifier.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ActorValueModifiers?.Overall, rhs.ActorValueModifiers?.Overall), Noggog.ExceptionExt.Combine(this.ActorValueModifiers?.Specific, rhs.ActorValueModifiers?.Specific));
                 ret.AttackSpeed = this.AttackSpeed.Combine(rhs.AttackSpeed);
                 ret.MeleeBashDamage = this.MeleeBashDamage.Combine(rhs.MeleeBashDamage);
                 ret.MeleeReach = this.MeleeReach.Combine(rhs.MeleeReach);
@@ -6244,6 +6351,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool AttackOxygenCost;
             public bool WeaponBarrel;
             public bool Abbreviation;
+            public ActorValueModifier.TranslationMask? ActorValueModifiers;
             public bool AttackSpeed;
             public bool MeleeBashDamage;
             public bool MeleeReach;
@@ -6575,6 +6683,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((AttackOxygenCost, null));
                 ret.Add((WeaponBarrel, null));
                 ret.Add((Abbreviation, null));
+                ret.Add((ActorValueModifiers == null ? DefaultOn : !ActorValueModifiers.GetCrystal().CopyNothing, ActorValueModifiers?.GetCrystal()));
                 ret.Add((AttackSpeed, null));
                 ret.Add((MeleeBashDamage, null));
                 ret.Add((MeleeReach, null));
@@ -6932,6 +7041,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single AttackOxygenCost { get; set; }
         new IFormLink<IWeaponBarrelModelGetter> WeaponBarrel { get; set; }
         new TranslatedString? Abbreviation { get; set; }
+        new ExtendedList<ActorValueModifier>? ActorValueModifiers { get; set; }
         new Weapon.AttackSpeedEnum AttackSpeed { get; set; }
         new Single MeleeBashDamage { get; set; }
         new Single MeleeReach { get; set; }
@@ -7165,6 +7275,7 @@ namespace Mutagen.Bethesda.Starfield
         Single AttackOxygenCost { get; }
         IFormLinkGetter<IWeaponBarrelModelGetter> WeaponBarrel { get; }
         ITranslatedStringGetter? Abbreviation { get; }
+        IReadOnlyList<IActorValueModifierGetter>? ActorValueModifiers { get; }
         Weapon.AttackSpeedEnum AttackSpeed { get; }
         Single MeleeBashDamage { get; }
         Single MeleeReach { get; }
@@ -7514,50 +7625,51 @@ namespace Mutagen.Bethesda.Starfield
         AttackOxygenCost = 129,
         WeaponBarrel = 130,
         Abbreviation = 131,
-        AttackSpeed = 132,
-        MeleeBashDamage = 133,
-        MeleeReach = 134,
-        MeleeStagger = 135,
-        Power = 136,
-        PowerRechargeTime = 137,
-        PowerRechargeDelay = 138,
-        ConsumeAmmo = 139,
-        PowerBonus = 140,
-        UsePower = 141,
-        VariablePowerEnabled = 142,
-        VariablePowerTransitionDuration = 143,
-        UseChargeOnlyInFocusMode = 144,
-        PowerIntensityCurve = 145,
-        PowerDamageMultiplier = 146,
-        PowerConsumption = 147,
-        ReloadSeconds = 148,
-        ReloadSpeed = 149,
-        ReloadCharging = 150,
-        ReloadSingle = 151,
-        UnusedWRUM = 152,
-        ApertureValueMin = 153,
-        ApertureValueMax = 154,
-        ApertureInputMin = 155,
-        ApertureInputMax = 156,
-        ApertureAcceleration = 157,
-        ApertureDeceleration = 158,
-        DistanceValueMin = 159,
-        DistanceValueMax = 160,
-        DistanceInputMin = 161,
-        DistanceInputMax = 162,
-        DistanceAcceleration = 163,
-        DistanceDeceleration = 164,
-        UseVariableRange = 165,
-        FirstPersonModel = 166,
-        FirstPersonOffset = 167,
-        ImpactDataSet = 168,
-        ColorRemappingIndex = 169,
-        ImageSpaceAdapter = 170,
-        AttackActionPointCost = 171,
-        OverrideDefaultCameraShake = 172,
-        FiringCameraShakeIntensity = 173,
-        FiringCameraShakeDuration = 174,
-        AiFiringArc = 175,
+        ActorValueModifiers = 132,
+        AttackSpeed = 133,
+        MeleeBashDamage = 134,
+        MeleeReach = 135,
+        MeleeStagger = 136,
+        Power = 137,
+        PowerRechargeTime = 138,
+        PowerRechargeDelay = 139,
+        ConsumeAmmo = 140,
+        PowerBonus = 141,
+        UsePower = 142,
+        VariablePowerEnabled = 143,
+        VariablePowerTransitionDuration = 144,
+        UseChargeOnlyInFocusMode = 145,
+        PowerIntensityCurve = 146,
+        PowerDamageMultiplier = 147,
+        PowerConsumption = 148,
+        ReloadSeconds = 149,
+        ReloadSpeed = 150,
+        ReloadCharging = 151,
+        ReloadSingle = 152,
+        UnusedWRUM = 153,
+        ApertureValueMin = 154,
+        ApertureValueMax = 155,
+        ApertureInputMin = 156,
+        ApertureInputMax = 157,
+        ApertureAcceleration = 158,
+        ApertureDeceleration = 159,
+        DistanceValueMin = 160,
+        DistanceValueMax = 161,
+        DistanceInputMin = 162,
+        DistanceInputMax = 163,
+        DistanceAcceleration = 164,
+        DistanceDeceleration = 165,
+        UseVariableRange = 166,
+        FirstPersonModel = 167,
+        FirstPersonOffset = 168,
+        ImpactDataSet = 169,
+        ColorRemappingIndex = 170,
+        ImageSpaceAdapter = 171,
+        AttackActionPointCost = 172,
+        OverrideDefaultCameraShake = 173,
+        FiringCameraShakeIntensity = 174,
+        FiringCameraShakeDuration = 175,
+        AiFiringArc = 176,
     }
     #endregion
 
@@ -7568,9 +7680,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 167;
+        public const ushort AdditionalFieldCount = 168;
 
-        public const ushort FieldCount = 176;
+        public const ushort FieldCount = 177;
 
         public static readonly Type MaskType = typeof(Weapon.Mask<>);
 
@@ -7650,12 +7762,14 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.WFLG,
                 RecordTypes.WGEN,
                 RecordTypes.WABB,
+                RecordTypes.AVMG,
                 RecordTypes.WMEL,
                 RecordTypes.QNAM,
                 RecordTypes.WRLO,
                 RecordTypes.WRUM,
                 RecordTypes.WVAR,
                 RecordTypes.MOD4,
+                RecordTypes.MO4T,
                 RecordTypes.MO4S,
                 RecordTypes.MO4C,
                 RecordTypes.WVIS,
@@ -7827,6 +7941,7 @@ namespace Mutagen.Bethesda.Starfield
             item.AttackOxygenCost = default(Single);
             item.WeaponBarrel.Clear();
             item.Abbreviation = default;
+            item.ActorValueModifiers = null;
             item.AttackSpeed = default(Weapon.AttackSpeedEnum);
             item.MeleeBashDamage = default(Single);
             item.MeleeReach = default(Single);
@@ -7924,6 +8039,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Skill.Relink(mapping);
             obj.DamageTypes?.RemapLinks(mapping);
             obj.WeaponBarrel.Relink(mapping);
+            obj.ActorValueModifiers?.RemapLinks(mapping);
             obj.Power.Relink(mapping);
             obj.PowerBonus.Relink(mapping);
             obj.PowerIntensityCurve.Relink(mapping);
@@ -8200,6 +8316,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.AttackOxygenCost = item.AttackOxygenCost.EqualsWithin(rhs.AttackOxygenCost);
             ret.WeaponBarrel = item.WeaponBarrel.Equals(rhs.WeaponBarrel);
             ret.Abbreviation = object.Equals(item.Abbreviation, rhs.Abbreviation);
+            ret.ActorValueModifiers = item.ActorValueModifiers.CollectionEqualsHelper(
+                rhs.ActorValueModifiers,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.AttackSpeed = item.AttackSpeed == rhs.AttackSpeed;
             ret.MeleeBashDamage = item.MeleeBashDamage.EqualsWithin(rhs.MeleeBashDamage);
             ret.MeleeReach = item.MeleeReach.EqualsWithin(rhs.MeleeReach);
@@ -8854,6 +8974,21 @@ namespace Mutagen.Bethesda.Starfield
                 && item.Abbreviation is {} AbbreviationItem)
             {
                 sb.AppendItem(AbbreviationItem, "Abbreviation");
+            }
+            if ((printMask?.ActorValueModifiers?.Overall ?? true)
+                && item.ActorValueModifiers is {} ActorValueModifiersItem)
+            {
+                sb.AppendLine("ActorValueModifiers =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in ActorValueModifiersItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
             if (printMask?.AttackSpeed ?? true)
             {
@@ -9639,6 +9774,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Abbreviation, rhs.Abbreviation)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ActorValueModifiers) ?? true))
+            {
+                if (!lhs.ActorValueModifiers.SequenceEqualNullable(rhs.ActorValueModifiers, (l, r) => ((ActorValueModifierCommon)((IActorValueModifierGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weapon_FieldIndex.ActorValueModifiers)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttackSpeed) ?? true))
             {
                 if (lhs.AttackSpeed != rhs.AttackSpeed) return false;
@@ -10033,6 +10172,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Abbreviationitem);
             }
+            if (item.ActorValueModifiers is {} ActorValueModifiersitem)
+            {
+                foreach (var subItem in ActorValueModifiersitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             hash.Add(item.AttackSpeed);
             hash.Add(item.MeleeBashDamage);
             hash.Add(item.MeleeReach);
@@ -10245,6 +10391,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             yield return FormLinkInformation.Factory(obj.WeaponBarrel);
+            if (obj.ActorValueModifiers is {} ActorValueModifiersItem)
+            {
+                foreach (var item in ActorValueModifiersItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
+            }
             yield return FormLinkInformation.Factory(obj.Power);
             yield return FormLinkInformation.Factory(obj.PowerBonus);
             yield return FormLinkInformation.Factory(obj.PowerIntensityCurve);
@@ -11279,6 +11432,38 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Abbreviation = rhs.Abbreviation?.DeepCopy();
             }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ActorValueModifiers) ?? true))
+            {
+                errorMask?.PushIndex((int)Weapon_FieldIndex.ActorValueModifiers);
+                try
+                {
+                    if ((rhs.ActorValueModifiers != null))
+                    {
+                        item.ActorValueModifiers = 
+                            rhs.ActorValueModifiers
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<ActorValueModifier>();
+                    }
+                    else
+                    {
+                        item.ActorValueModifiers = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttackSpeed) ?? true))
             {
                 item.AttackSpeed = rhs.AttackSpeed;
@@ -12094,6 +12279,18 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.WABB),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IActorValueModifierGetter>.Instance.Write(
+                writer: writer,
+                items: item.ActorValueModifiers,
+                recordType: translationParams.ConvertToCustom(RecordTypes.AVMG),
+                transl: (MutagenWriter subWriter, IActorValueModifierGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((ActorValueModifierBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.WMEL)))
             {
                 EnumBinaryTranslation<Weapon.AttackSpeedEnum, MutagenFrame, MutagenWriter>.Instance.Write(
@@ -13060,6 +13257,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.Abbreviation;
                 }
+                case RecordTypeInts.AVMG:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ActorValueModifiers");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.ActorValueModifiers = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ActorValueModifier>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: ActorValueModifier.TryCreateFromBinary)
+                        .CastExtendedList<ActorValueModifier>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Weapon_FieldIndex.ActorValueModifiers;
+                }
                 case RecordTypeInts.WMEL:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -13229,6 +13438,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)Weapon_FieldIndex.UseVariableRange;
                 }
                 case RecordTypeInts.MOD4:
+                case RecordTypeInts.MO4T:
                 case RecordTypeInts.MO4S:
                 case RecordTypeInts.MO4C:
                 {
@@ -13948,6 +14158,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _AbbreviationLocation;
         public ITranslatedStringGetter? Abbreviation => _AbbreviationLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AbbreviationLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
+        public IReadOnlyList<IActorValueModifierGetter>? ActorValueModifiers { get; private set; }
         private RangeInt32? _WMELLocation;
         #region AttackSpeed
         private int _AttackSpeedLocation => _WMELLocation!.Value.Min;
@@ -14513,6 +14724,16 @@ namespace Mutagen.Bethesda.Starfield
                     _AbbreviationLocation = (stream.Position - offset);
                     return (int)Weapon_FieldIndex.Abbreviation;
                 }
+                case RecordTypeInts.AVMG:
+                {
+                    this.ActorValueModifiers = BinaryOverlayList.FactoryByStartIndexWithTrigger<IActorValueModifierGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 12,
+                        getter: (s, p) => ActorValueModifierBinaryOverlay.ActorValueModifierFactory(s, p));
+                    return (int)Weapon_FieldIndex.ActorValueModifiers;
+                }
                 case RecordTypeInts.WMEL:
                 {
                     _WMELLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
@@ -14539,6 +14760,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)Weapon_FieldIndex.UseVariableRange;
                 }
                 case RecordTypeInts.MOD4:
+                case RecordTypeInts.MO4T:
                 case RecordTypeInts.MO4S:
                 case RecordTypeInts.MO4C:
                 {

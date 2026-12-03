@@ -101,6 +101,8 @@
       <String name="FlatInnerNoiseDataTexture" recordType="WX00" />
       <String name="TalusNoiseDataTexture" recordType="XX00" />
       <String name="SolidNoiseDataTexture" recordType="YX00" />
+      <!-- The seventh noise texture, for the Path slot: the loader accepts TX00 to ZX00; no plugin in Data has it -->
+      <String name="PathNoiseDataTexture" recordType="ZX00" />
     </Fields>
   </Object>
   <Object name="BiomeTerrainData" objType="Subrecord" >

@@ -1231,10 +1231,12 @@ partial class ConditionBinaryCreateTranslation
     public static void FillEndingParams(MutagenFrame frame, IConditionData item)
     {
         var at = ValuePositionRecorder.Here(frame);
+        // One byte in the game (+E47D00); the three bytes after it aren't read
         item.RunOnType =
             EnumBinaryTranslation<Condition.RunOnType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame.SpawnWithLength(4));
+                reader: frame.SpawnWithLength(1));
         ValuePositionRecorder.Value(frame, nameof(item.RunOnType), at);
+        frame.Position += 3;
         at = ValuePositionRecorder.Here(frame);
         item.Reference.SetTo(
             FormLinkBinaryTranslation.Instance.Parse(
@@ -2597,7 +2599,9 @@ partial class ConditionBinaryWriteTranslation
         writer.Write(item.Unused2);
         data.WriteToBinary(writer);
 
-        EnumBinaryTranslation<RunOnType, MutagenFrame, MutagenWriter>.Instance.Write(writer, data.RunOnType, 4);
+        // One byte, then three the game doesn't read
+        EnumBinaryTranslation<RunOnType, MutagenFrame, MutagenWriter>.Instance.Write(writer, data.RunOnType, 1);
+        writer.WriteZeros(3);
         FormLinkBinaryTranslation.Instance.Write(writer, data.Reference);
         if (data.RunOnType == RunOnType.LinkedReference && !data.LinkedReferenceKeyword.IsNull)
         {

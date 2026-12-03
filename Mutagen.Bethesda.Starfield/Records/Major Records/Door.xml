@@ -12,6 +12,8 @@
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <RefDirect name="Model" refName="Model" />
+      <!-- Read by the DOOR loader (xEdit has it); no plugin in Data has it -->
+      <RefDirect name="Destructible" refName="Destructible" />
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
         <FormLink refName="Keyword" />
       </List>
@@ -28,6 +30,10 @@
       <String name="AlternateTextClose" recordType="CNAM" translated="Normal" />
       <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" recordType="DEVT" />
       <Enum name="FacingAxisOverride" enumName="Door.FacingAxisOverrideEnum" byteLength="4" recordType="ANAM" />
+      <!-- TNAM: a repeatable form link (Fallout 4's random teleport destinations); read by the loader, in no plugin in Data -->
+      <List name="RandomTeleports">
+        <FormLink recordType="TNAM" refName="StarfieldMajorRecord" />
+      </List>
       <RefDirect name="NavmeshGeometry" refName="NavmeshGeometry" overflowRecordType="XXXX" />
     </Fields>
     <LinkInterface>IStaticTarget</LinkInterface>

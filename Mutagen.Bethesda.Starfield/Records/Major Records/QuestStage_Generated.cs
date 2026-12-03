@@ -847,6 +847,7 @@ namespace Mutagen.Bethesda.Starfield
             var all = RecordCollection.Factory(
                 RecordTypes.INDX,
                 RecordTypes.QSDT,
+                RecordTypes.NAM0,
                 RecordTypes.CTDA,
                 RecordTypes.NAM2,
                 RecordTypes.SCFC,
@@ -1338,6 +1339,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)QuestStage_FieldIndex.Unused;
                 }
                 case RecordTypeInts.QSDT:
+                case RecordTypeInts.NAM0:
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.NAM2:
                 case RecordTypeInts.SCFC:
@@ -1514,6 +1516,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)QuestStage_FieldIndex.Unused;
                 }
                 case RecordTypeInts.QSDT:
+                case RecordTypeInts.NAM0:
                 case RecordTypeInts.CTDA:
                 case RecordTypeInts.NAM2:
                 case RecordTypeInts.SCFC:

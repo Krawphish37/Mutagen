@@ -52,7 +52,10 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Priority
-        public UInt16 Priority { get; set; } = default(UInt16);
+        public Byte Priority { get; set; } = default(Byte);
+        #endregion
+        #region PriorityUnused
+        public Byte PriorityUnused { get; set; } = default(Byte);
         #endregion
         #region DuckingDecibel
         public Single DuckingDecibel { get; set; } = default(Single);
@@ -97,14 +100,17 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Priority = initialValue;
+                this.PriorityUnused = initialValue;
                 this.DuckingDecibel = initialValue;
             }
 
             public Mask(
                 TItem Priority,
+                TItem PriorityUnused,
                 TItem DuckingDecibel)
             {
                 this.Priority = Priority;
+                this.PriorityUnused = PriorityUnused;
                 this.DuckingDecibel = DuckingDecibel;
             }
 
@@ -118,6 +124,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Priority;
+            public TItem PriorityUnused;
             public TItem DuckingDecibel;
             #endregion
 
@@ -132,6 +139,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Priority, rhs.Priority)) return false;
+                if (!object.Equals(this.PriorityUnused, rhs.PriorityUnused)) return false;
                 if (!object.Equals(this.DuckingDecibel, rhs.DuckingDecibel)) return false;
                 return true;
             }
@@ -139,6 +147,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Priority);
+                hash.Add(this.PriorityUnused);
                 hash.Add(this.DuckingDecibel);
                 return hash.ToHashCode();
             }
@@ -149,6 +158,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Priority)) return false;
+                if (!eval(this.PriorityUnused)) return false;
                 if (!eval(this.DuckingDecibel)) return false;
                 return true;
             }
@@ -158,6 +168,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Priority)) return true;
+                if (eval(this.PriorityUnused)) return true;
                 if (eval(this.DuckingDecibel)) return true;
                 return false;
             }
@@ -174,6 +185,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Priority = eval(this.Priority);
+                obj.PriorityUnused = eval(this.PriorityUnused);
                 obj.DuckingDecibel = eval(this.DuckingDecibel);
             }
             #endregion
@@ -196,6 +208,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Priority ?? true)
                     {
                         sb.AppendItem(Priority, "Priority");
+                    }
+                    if (printMask?.PriorityUnused ?? true)
+                    {
+                        sb.AppendItem(PriorityUnused, "PriorityUnused");
                     }
                     if (printMask?.DuckingDecibel ?? true)
                     {
@@ -226,6 +242,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Priority;
+            public Exception? PriorityUnused;
             public Exception? DuckingDecibel;
             #endregion
 
@@ -237,6 +254,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case MusicTypeData_FieldIndex.Priority:
                         return Priority;
+                    case MusicTypeData_FieldIndex.PriorityUnused:
+                        return PriorityUnused;
                     case MusicTypeData_FieldIndex.DuckingDecibel:
                         return DuckingDecibel;
                     default:
@@ -251,6 +270,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case MusicTypeData_FieldIndex.Priority:
                         this.Priority = ex;
+                        break;
+                    case MusicTypeData_FieldIndex.PriorityUnused:
+                        this.PriorityUnused = ex;
                         break;
                     case MusicTypeData_FieldIndex.DuckingDecibel:
                         this.DuckingDecibel = ex;
@@ -268,6 +290,9 @@ namespace Mutagen.Bethesda.Starfield
                     case MusicTypeData_FieldIndex.Priority:
                         this.Priority = (Exception?)obj;
                         break;
+                    case MusicTypeData_FieldIndex.PriorityUnused:
+                        this.PriorityUnused = (Exception?)obj;
+                        break;
                     case MusicTypeData_FieldIndex.DuckingDecibel:
                         this.DuckingDecibel = (Exception?)obj;
                         break;
@@ -280,6 +305,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Priority != null) return true;
+                if (PriorityUnused != null) return true;
                 if (DuckingDecibel != null) return true;
                 return false;
             }
@@ -310,6 +336,9 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Priority, "Priority");
                 }
                 {
+                    sb.AppendItem(PriorityUnused, "PriorityUnused");
+                }
+                {
                     sb.AppendItem(DuckingDecibel, "DuckingDecibel");
                 }
             }
@@ -321,6 +350,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Priority = this.Priority.Combine(rhs.Priority);
+                ret.PriorityUnused = this.PriorityUnused.Combine(rhs.PriorityUnused);
                 ret.DuckingDecibel = this.DuckingDecibel.Combine(rhs.DuckingDecibel);
                 return ret;
             }
@@ -346,6 +376,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Priority;
+            public bool PriorityUnused;
             public bool DuckingDecibel;
             #endregion
 
@@ -357,6 +388,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Priority = defaultOn;
+                this.PriorityUnused = defaultOn;
                 this.DuckingDecibel = defaultOn;
             }
 
@@ -374,6 +406,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Priority, null));
+                ret.Add((PriorityUnused, null));
                 ret.Add((DuckingDecibel, null));
             }
 
@@ -447,7 +480,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IMusicTypeData>,
         IMusicTypeDataGetter
     {
-        new UInt16 Priority { get; set; }
+        new Byte Priority { get; set; }
+        new Byte PriorityUnused { get; set; }
         new Single DuckingDecibel { get; set; }
     }
 
@@ -463,7 +497,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => MusicTypeData_Registration.Instance;
-        UInt16 Priority { get; }
+        Byte Priority { get; }
+        Byte PriorityUnused { get; }
         Single DuckingDecibel { get; }
 
     }
@@ -635,7 +670,8 @@ namespace Mutagen.Bethesda.Starfield
     internal enum MusicTypeData_FieldIndex
     {
         Priority = 0,
-        DuckingDecibel = 1,
+        PriorityUnused = 1,
+        DuckingDecibel = 2,
     }
     #endregion
 
@@ -646,9 +682,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(MusicTypeData.Mask<>);
 
@@ -721,7 +757,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IMusicTypeData item)
         {
             ClearPartial();
-            item.Priority = default(UInt16);
+            item.Priority = default(Byte);
+            item.PriorityUnused = default(Byte);
             item.DuckingDecibel = default(Single);
         }
         
@@ -777,6 +814,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Priority = item.Priority == rhs.Priority;
+            ret.PriorityUnused = item.PriorityUnused == rhs.PriorityUnused;
             ret.DuckingDecibel = item.DuckingDecibel.EqualsWithin(rhs.DuckingDecibel);
         }
         
@@ -826,6 +864,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Priority, "Priority");
             }
+            if (printMask?.PriorityUnused ?? true)
+            {
+                sb.AppendItem(item.PriorityUnused, "PriorityUnused");
+            }
             if (printMask?.DuckingDecibel ?? true)
             {
                 sb.AppendItem(item.DuckingDecibel, "DuckingDecibel");
@@ -843,6 +885,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Priority != rhs.Priority) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)MusicTypeData_FieldIndex.PriorityUnused) ?? true))
+            {
+                if (lhs.PriorityUnused != rhs.PriorityUnused) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)MusicTypeData_FieldIndex.DuckingDecibel) ?? true))
             {
                 if (!lhs.DuckingDecibel.EqualsWithin(rhs.DuckingDecibel)) return false;
@@ -854,6 +900,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Priority);
+            hash.Add(item.PriorityUnused);
             hash.Add(item.DuckingDecibel);
             return hash.ToHashCode();
         }
@@ -890,6 +937,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)MusicTypeData_FieldIndex.Priority) ?? true))
             {
                 item.Priority = rhs.Priority;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MusicTypeData_FieldIndex.PriorityUnused) ?? true))
+            {
+                item.PriorityUnused = rhs.PriorityUnused;
             }
             if ((copyMask?.GetShouldTranslate((int)MusicTypeData_FieldIndex.DuckingDecibel) ?? true))
             {
@@ -1004,6 +1055,7 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer)
         {
             writer.Write(item.Priority);
+            writer.Write(item.PriorityUnused);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.DuckingDecibel,
@@ -1051,7 +1103,10 @@ namespace Mutagen.Bethesda.Starfield
             MutagenFrame frame)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Priority");
-            item.Priority = frame.ReadUInt16();
+            item.Priority = frame.ReadUInt8();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PriorityUnused");
+            item.PriorityUnused = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DuckingDecibel", true);
             item.DuckingDecibel = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -1125,7 +1180,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public UInt16 Priority => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x0, 0x2));
+        public Byte Priority => _structData.Span[0x0];
+        public Byte PriorityUnused => _structData.Span[0x1];
         public Single DuckingDecibel => FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_structData.Slice(0x2, 0x2), FloatIntegerType.UShort, multiplier: null, divisor: 100f);
         partial void CustomFactoryEnd(
             OverlayStream stream,

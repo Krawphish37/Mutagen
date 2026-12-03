@@ -23,13 +23,17 @@
       <Data recordType="DNAM">
         <Fields>
           <FormLink name="Projectile" refName="Projectile" />
-          <Enum name="Flags" enumName="Ammunition.Flag" byteLength="4" />
+          <!-- One byte of flags, then three bytes of padding (+A43C60), zero on all 326 -->
+          <Enum name="Flags" enumName="Ammunition.Flag" byteLength="1" />
+          <ByteArray name="FlagsUnused" byteLength="3" nullable="False" />
           <Float name="Damage" />
           <UInt32 name="Health" />
         </Fields>
       </Data>
       <String name="ShortName" recordType="ONAM" translated="Normal" />
       <String name="CasingModel" recordType="NAM1" />
+      <!-- NAM2: the casing model's texture hashes (the MODT reader, +5EF210); in no plugin in Data -->
+      <ByteArray name="CasingModelTextureFileHashes" recordType="NAM2" />
       <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
     </Fields>
     <LinkInterface>IStaticTarget</LinkInterface>

@@ -124,7 +124,8 @@
   <Object name="PackageDataTopic" objType="Subrecord" baseClass="APackageData" selectorValue="Topic">
     <Fields>
       <RefList name="Topics" refName="ATopicReference" binary="NoGeneration" selectedBy="here:Int32" selectorEnum="ATopicReference.TopicType" />
-      <ByteArray name="TPIC" recordType="TPIC" binary="NoGeneration" />
+      <!-- TPIC: the older form of a topic entry, one topic's form ID -->
+      <FormLink name="Topic" refName="DialogTopic" recordType="TPIC" binary="NoGeneration" nullable="True" />
     </Fields>
   </Object>
   <Object name="APackageTarget" enteredBy="APackageTarget.CreateFromBinary" abstract="true" objType="Subrecord">

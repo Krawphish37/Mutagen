@@ -72,7 +72,13 @@
       <UInt32 name="BlueprintPartOrigin" recordType="XBPO" />
       <FormLink name="Layer" refName="Layer" recordType="XLYR" />
       <UInt16 name="WaterReflection" recordType="BOLV" />
-      <RefList name="WaterCurrentVelocities" refName="WaterCurrentVelocity" recordType="XWCU" counterRecType="XWCN" />
+      <!-- XWCN counts XWCU's 16-byte rows; XWCU is a run of entries of three or four rows (WaterCurrent). Read and
+           written by hand (WaterCurrent.cs), since an entry's size depends on its own type. -->
+      <CustomLogic name="WaterCurrentsParse" fills="WaterCurrents">
+        <RecordType>XWCN</RecordType>
+        <RecordType>XWCU</RecordType>
+      </CustomLogic>
+      <RefList name="WaterCurrents" refName="WaterCurrent" binary="NoGeneration" />
       <FormLink name="Location" refName="Location" recordType="XLRL" />
       <UInt32 name="CollisionLayer" recordType="XTRI" />
       <RefDirect name="LightRoundedness" refName="LightRoundness" recordType="XLRD" />
@@ -107,6 +113,8 @@
       <UInt32 name="NumTraversalFluffBytes" binary="NoGeneration" layoutSubrecord="XTV2" layoutOffset="after:Traversals" layoutEncoding="trailingZeroCount" />
       <RefDirect name="NavigationDoorLink" refName="NavigationDoorLink" />
       <Bool name="IsActivationPoint" boolAsMarker="XATP" />
+      <!-- XPSL: the package start location (extra loader +504F60, reader +535200): 20 bytes; in no REFR in Data -->
+      <RefDirect name="PackageStartLocation" refName="PackageStartLocation" />
       <Float name="Scale" recordType="XSCL" />
       <Bool name="OpenByDefault" boolAsMarker="ONAM" />
       <CustomLogic name="PlacementParse" recordType="DATA" fills="Position,Rotation,HasPlacementData" />
@@ -244,6 +252,14 @@
     <Fields>
       <UInt32 name="ParentNode" />
       <UInt32 name="LinkedNode" />
+    </Fields>
+  </Object>
+  <Object name="PackageStartLocation" objType="Subrecord" recordType="XPSL">
+    <Fields>
+      <!-- A location, cell or worldspace -->
+      <FormLink name="Location" refName="StarfieldMajorRecord" />
+      <P3Float name="Position" />
+      <Float name="RotationZ" />
     </Fields>
   </Object>
   <Object name="PlacedObjectProjectedDecal" objType="Subrecord" recordType="XPDD">

@@ -33,18 +33,33 @@
       <Enum name="MarkerFlags" enumName="FurnitureMarkerFlags" recordType="MNAM" />
       <UInt16 name="ActivationAngleForSittingActor" recordType="GNAM" />
       <Enum name="BenchType" enumName="Furniture.BenchTypes" recordType="WBDT" byteLength="1" />
-      <FormLink name="AssociatedForm" refName="StarfieldMajorRecord" recordType="NAM1" />
+      <!-- NAM1 is 8 bytes in the game: the furniture sub-loader (+A5C3C0) reads 4 bytes into a local it never uses, then
+           the form ID from the next 4 (+3796E0). A 4-byte NAM1 gives the game no link. No FURN in Data has NAM1. -->
+      <RefDirect name="AssociatedForm" refName="FurnitureAssociatedForm" />
       <FormLink name="FurnitureTemplate" refName="Furniture" recordType="FTMP" />
       <RefList name="MarkerEntryPoints" refName="FurnitureMarkerEntryPoints" />
       <String name="MarkerModel" recordType="XMRK" />
       <RefList name="MarkerParameters" refName="FurnitureMarkerParameters" recordType="SNAM" />
       <RefList name="MarkerFiles" refName="FurnitureMarkerFile" recordType="NNAM" />
+      <!-- Read by the furniture loaders (+A5C3C0, and the shared activator reader +A735A0); no plugin in Data has them -->
+      <List name="AttachParentSlots" recordType="APPR">
+        <FormLink refName="Keyword" />
+      </List>
+      <RefDirect name="ActivateSound" refName="SoundReference" recordType="ACSH" />
+      <RefDirect name="RadioReceiver" refName="RadioReceiver" />
     </Fields>
     <LinkInterface>IStaticTarget</LinkInterface>
     <LinkInterface>IConstructibleObjectTarget</LinkInterface>
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
     <LinkInterface>IExplodeSpawn</LinkInterface>
+  </Object>
+  <Object name="FurnitureAssociatedForm" objType="Subrecord" recordType="NAM1">
+    <Fields>
+      <UInt32 name="Unused" />
+      <Break />
+      <FormLink name="Form" refName="StarfieldMajorRecord" />
+    </Fields>
   </Object>
   <Object name="FurnitureMarkerEntryPoints" objType="Subrecord" recordType="FNPR">
     <Fields>

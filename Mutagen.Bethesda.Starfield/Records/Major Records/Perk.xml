@@ -16,6 +16,8 @@
       <FormLink name="Restriction" refName="Keyword" recordType="TNAM" />
       <AssetLink name="PerkIcon" recordType="GNAM" assetType="StarfieldTexture" />
       <FormLink name="Training" refName="Perk" recordType="UNAM" />
+      <!-- FNAM: a path string the loader keeps next to the icon (Fallout 4's SWF); in no plugin in Data -->
+      <String name="Swf" recordType="FNAM" />
       <RefList name="Ranks" refName="PerkRank" itemMarkerType="PRRK" itemEndMarkerType="PRRF" />
       <List name="BackgroundSkills" >
         <FormLink refName="Perk" recordType="RNAM" />
@@ -62,9 +64,6 @@
       </Data>
       <RefList name="Conditions" refName="PerkCondition" binary="NoGeneration" />
       <CustomLogic name="FunctionParameters" recordType="EPFT" binary="NoGeneration" fills="" writtenFrom="class" />
-      <UInt16 name="PerkEntryID" recordType="EPFB" />
-      <String name="ButtonLabel" translated="Normal" recordType="EPF2" nullable="True" />
-      <Enum name="Flags" enumName="APerkEffect.Flag" recordType="EPF3" byteLength="2" />
     </Fields>
   </Object>
   <Object name="PerkQuestEffect" objType="Subrecord" baseClass="APerkEffect" selectorValue="Quest">
@@ -82,6 +81,9 @@
     <Fields>
       <Enum name="EntryPoint" enumName="APerkEntryPointEffect.EntryType" byteLength="1" />
       <UInt8 name="PerkConditionTabCount" />
+      <!-- EPFB belongs to the entry point's function data, which EPFT creates (perk loader +CA13B0): read on an entry
+           point that has an EPFT, and written only together with one. EPFB without EPFT makes the game reject the perk. -->
+      <UInt16 name="PerkEntryID" recordType="EPFB" />
     </Fields>
   </Object>
   <Object name="PerkEntryPointModifyValue" objType="Subrecord" baseClass="APerkEntryPointEffect">
@@ -124,6 +126,10 @@
   <Object name="PerkEntryPointAddActivateChoice" objType="Subrecord" baseClass="APerkEntryPointEffect">
     <Fields>
       <FormLink name="Spell" refName="Spell" nullable="True" />
+      <!-- EPF2 and EPF3 go into the Add Activate Choice function data; only its reader (+C95830) checks their names.
+           On another kind of entry the game takes them for the value, or rejects the perk. -->
+      <String name="ButtonLabel" translated="Normal" recordType="EPF2" nullable="True" />
+      <Enum name="Flags" enumName="APerkEffect.Flag" recordType="EPF3" byteLength="2" />
     </Fields>
   </Object>
   <Object name="PerkEntryPointSelectSpell" objType="Subrecord" baseClass="APerkEntryPointEffect">

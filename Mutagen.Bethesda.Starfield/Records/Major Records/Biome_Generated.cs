@@ -2664,6 +2664,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.WX00,
                 RecordTypes.XX00,
                 RecordTypes.YX00,
+                RecordTypes.ZX00,
                 RecordTypes.TX16,
                 RecordTypes.BTPS,
                 RecordTypes.BDFS,
@@ -4739,6 +4740,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WX00:
                 case RecordTypeInts.XX00:
                 case RecordTypeInts.YX00:
+                case RecordTypeInts.ZX00:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Terrain");
                     item.Terrain.SetTo(
@@ -5281,6 +5283,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.WX00:
                 case RecordTypeInts.XX00:
                 case RecordTypeInts.YX00:
+                case RecordTypeInts.ZX00:
                 {
                     this.Terrain = this.ParseRepeatedTypelessSubrecord<IBiomeTerrainGetter>(
                         stream: stream,

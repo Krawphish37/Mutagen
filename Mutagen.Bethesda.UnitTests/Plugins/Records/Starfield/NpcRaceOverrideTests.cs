@@ -32,6 +32,11 @@ public class NpcRaceOverrideTests
     private static IEnumerable<INpcGetter> Read(byte[] bytes)
         => ReadBoth<INpcGetter>(bytes, f => Npc.CreateFromBinary(f), (s, p) => NpcBinaryOverlay.NpcFactory(s, p));
 
+    // The sound set's subrecords as written, in order: "CS3H:01000000 CS3S:... CS3F:01 CS3E:"
+    private static string SoundSet(byte[] record) => string.Join(" ", GameConstants.Starfield.MajorRecord(record).EnumerateSubrecords()
+        .Where(s => s.RecordType.Type.StartsWith("CS3"))
+        .Select(s => $"{s.RecordType.Type}:{Convert.ToHexString(s.Content)}"));
+
     private static void WritesBack(INpcGetter npc, string type, string hex)
     {
         var written = GameConstants.Starfield.MajorRecord(Write(w => npc.WriteToBinary(w)));
@@ -128,8 +133,60 @@ public class NpcRaceOverrideTests
         var bytes = Record("NPC_", Subrecord("ACBS", "080100000F0006000000000023003E6F"), Subrecord("CS3H", "01000000"), Subrecord("CS3S", sound), Subrecord("CS3F", "01"), Subrecord("CS3E", ""));
         foreach (var npc in Read(bytes))
         {
-            npc.Sounds.Single().StopConsciousLoopWhenUnconscious.ShouldBe(true);
+            npc.Sounds!.Single().Archetype.IsNull.ShouldBeTrue();
+            // CS3F is a flag of the whole set (NPC loader +CC51B0), not of a sound
+            npc.StopConsciousLoopWhenUnconscious.ShouldBe(true);
             WritesBack(npc, "CS3F", "01");
+            SoundSet(Write(w => npc.WriteToBinary(w))).ShouldBe(SoundSet(bytes));
+        }
+    }
+
+    // Each sound can open with CS3K, its archetype keyword; CS3F follows the sounds, once
+    [Fact]
+    public void Sounds_KeywordPerSound_FlagOnce()
+    {
+        const string sound = "DB4590A17E086A0172C27C7A0DA0908E3342C259E6401923EB9F7381F8AE7F860000000000000000";
+        var bytes = Record("NPC_", Subrecord("ACBS", "080100000F0006000000000023003E6F"),
+            Subrecord("CS3H", "02000000"),
+            Subrecord("CS3K", "34120000"), Subrecord("CS3S", sound),
+            Subrecord("CS3S", sound),
+            Subrecord("CS3F", "00"), Subrecord("CS3E", ""));
+        foreach (var npc in Read(bytes))
+        {
+            npc.Sounds!.Count.ShouldBe(2);
+            npc.Sounds[0].Archetype.FormKey.ID.ShouldBe(0x1234u);
+            npc.Sounds[0].Sound.ShouldNotBeNull();
+            npc.Sounds[1].Archetype.IsNull.ShouldBeTrue();
+            npc.Sounds[1].Sound.ShouldNotBeNull();
+            npc.StopConsciousLoopWhenUnconscious.ShouldBe(false);
+            SoundSet(Write(w => npc.WriteToBinary(w))).ShouldBe(SoundSet(bytes));
+        }
+    }
+
+    // A new NPC with two sounds writes one CS3F, after them
+    [Fact]
+    public void Sounds_NewNpc_WritesTheSetInTheGamesOrder()
+    {
+        var npc = new Npc(new Mutagen.Bethesda.Plugins.FormKey(TestModKey, 0x800), StarfieldRelease.Starfield)
+        {
+            Sounds = new() { new NpcSound { Sound = new SoundReference() }, new NpcSound { Sound = new SoundReference() } },
+            StopConsciousLoopWhenUnconscious = true,
+        };
+        var written = GameConstants.Starfield.MajorRecord(Write(w => ((INpcGetter)npc).WriteToBinary(w)));
+        var types = written.EnumerateSubrecords().Select(s => s.RecordType.Type).ToArray();
+        var from = Array.IndexOf(types, "CS3H");
+        types.Skip(from).Take(5).ShouldBe(new[] { "CS3H", "CS3S", "CS3S", "CS3F", "CS3E" });
+        written.FindSubrecord(new RecordType("CS3H")).Content.ToArray().ShouldBe(Hex("02000000"));
+    }
+
+    [Fact]
+    public void Sounds_NoSet_WritesNone()
+    {
+        foreach (var npc in Read(Record("NPC_", Subrecord("ACBS", "080100000F0006000000000023003E6F"))))
+        {
+            npc.Sounds.ShouldBeNull();
+            var written = GameConstants.Starfield.MajorRecord(Write(w => npc.WriteToBinary(w)));
+            written.EnumerateSubrecords().Select(s => s.RecordType.Type).ShouldNotContain("CS3H");
         }
     }
 }

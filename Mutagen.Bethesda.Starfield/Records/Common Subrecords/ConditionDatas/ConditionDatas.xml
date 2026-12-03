@@ -3,7 +3,8 @@
   <Object name="ConditionData" objType="Subrecord" abstract="true">
     <Fields>
       <!-- Offsets in the CTDA's content (see Condition.xml) -->
-      <Enum name="RunOnType" enumName="Condition.RunOnType" byteLength="4" binary="NoGeneration" layoutOffset="20"/>
+      <!-- One byte in the game (+E47D00 copies the byte at 20); the three after it are 0 in every file and written as 0 -->
+      <Enum name="RunOnType" enumName="Condition.RunOnType" byteLength="1" binary="NoGeneration" layoutOffset="20"/>
       <FormLink name="Reference" refName="StarfieldMajorRecord" binary="NoGeneration" layoutOffset="24"/>
       <!-- xEdit "Parameter #3": a keyword for Linked Reference (also LinkedReferenceKeyword), the alias for Quest Alias, the package data input for Package Data, an event member for Event Data (see ConditionData.cs); -1 otherwise -->
       <Int32 name="ParameterThree" default="-1" binary="NoGeneration" layoutOffset="28"/>

@@ -311,7 +311,16 @@ public sealed class LayoutChecker
         {
             var segStart = cur.Pos;
             var stop = segStart + 1;
-            if (generated && endSig != null)
+            if ((string?)e.Attribute("last") is { } lastSig)
+            {
+                // the item ends with its first subrecord of that signature, which may be the one it starts with
+                stop = segStart;
+                while (stop < cur.End && cur.Subs[stop].Sig != lastSig
+                       && (stop == segStart || (!starts.Contains(cur.Subs[stop].Sig) && !Stops(e, cur.Subs[stop].Sig)))) stop++;
+                if (stop < cur.End && cur.Subs[stop].Sig == lastSig) stop++;
+                else if (stop == segStart) stop++;
+            }
+            else if (generated && endSig != null)
             {
                 // the item runs to its end marker; a start signature inside it is its own subrecord
                 while (stop < cur.End && cur.Subs[stop].Sig != endSig) stop++;
@@ -762,13 +771,17 @@ public sealed class LayoutChecker
         var count = open ? int.MaxValue : (int)Number(countText, ctx);
         if (list != null && countText.StartsWith('$')) CheckCountPosition(e, ctx, listPath, countText[1..]);
         var zeros = e.Attribute("endsAtZeros") is { } z ? int.Parse(z.Value, CultureInfo.InvariantCulture) : 0;
+        // reversed="true" (a counted Repeat): the list's last item comes first in the file
+        var reversed = (bool?)e.Attribute("reversed") == true;
+        if (reversed && open) throw new InvalidDataException("Repeat reversed needs a count");
         int i = 0;
         while (i < count && (!open || r.Remaining > 0))
         {
             // endsAtZeros="N": an item starting with N zero bytes isn't read; it and what follows are left
             if (zeros > 0 && r.Remaining >= zeros && !r.Data.AsSpan(r.Pos, zeros).ContainsAnyExcept((byte)0)) break;
-            var element = list != null ? Element(list, i, e) : ctx.Obj;
-            var itemCtx = Indexed(ctx, element, list != null ? ItemPath(list, listPath, i) : ctx.Path, e, i);
+            var at = reversed ? count - 1 - i : i;
+            var element = list != null ? Element(list, at, e) : ctx.Obj;
+            var itemCtx = Indexed(ctx, element, list != null ? ItemPath(list, listPath, at) : ctx.Path, e, at);
             if (!open) itemCtx.Vars[LastVar] = i == count - 1 ? 1 : 0;
             if (countText == "fit" && !Fits(e, r, itemCtx)) break;
             RunContent(e.Elements(), r, itemCtx);

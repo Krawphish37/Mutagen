@@ -15,7 +15,9 @@
   </Object>
   <Object name="MusicTypeData" recordType="PNAM" objType="Subrecord">
     <Fields>
-      <UInt16 name="Priority" />
+      <!-- The game keeps one byte of the priority (+BDC930) and drops the next; it is 0 in every file -->
+      <UInt8 name="Priority" />
+      <UInt8 name="PriorityUnused" />
       <Float name="DuckingDecibel" binaryType="Integer" integerType="UShort" divisor="100" />
     </Fields>
   </Object>

@@ -100,10 +100,10 @@ public class NoteSnamTests
     public void Program_WithSnamAndPnam()
     {
         var count = 0;
-        foreach (var note in ReadAndCheckRoundTrip(Note(2, Hex("DEADBEEF"), "Programs\\Test.swf")))
+        foreach (var note in ReadAndCheckRoundTrip(Note(2, Hex("34120000"), "Programs\\Test.swf")))
         {
             var prog = note.Data.ShouldBeAssignableTo<INoteProgramGetter>()!;
-            prog.Unknown!.Value.ToArray().ShouldBe(Hex("DEADBEEF"));
+            prog.Form.FormKey.ID.ShouldBe(0x1234u);
             prog.File.ShouldBe("Programs\\Test.swf");
             count++;
         }
@@ -114,10 +114,10 @@ public class NoteSnamTests
     public void Program_WithSnamOnly()
     {
         var count = 0;
-        foreach (var note in ReadAndCheckRoundTrip(Note(2, Hex("01020304"))))
+        foreach (var note in ReadAndCheckRoundTrip(Note(2, Hex("34120000"))))
         {
             var prog = note.Data.ShouldBeAssignableTo<INoteProgramGetter>()!;
-            prog.Unknown!.Value.ToArray().ShouldBe(Hex("01020304"));
+            prog.Form.FormKey.ID.ShouldBe(0x1234u);
             prog.File.ShouldBeNull();
             count++;
         }
@@ -131,7 +131,7 @@ public class NoteSnamTests
         foreach (var note in ReadAndCheckRoundTrip(Note(2, pnam: "Programs\\Test.swf")))
         {
             var prog = note.Data.ShouldBeAssignableTo<INoteProgramGetter>()!;
-            prog.Unknown.ShouldBeNull();
+            prog.Form.FormKeyNullable.ShouldBeNull();
             prog.File.ShouldBe("Programs\\Test.swf");
             count++;
         }
@@ -145,7 +145,7 @@ public class NoteSnamTests
         foreach (var note in ReadAndCheckRoundTrip(Note(2)))
         {
             var prog = note.Data.ShouldBeAssignableTo<INoteProgramGetter>()!;
-            prog.Unknown.ShouldBeNull();
+            prog.Form.FormKeyNullable.ShouldBeNull();
             prog.File.ShouldBeNull();
             count++;
         }

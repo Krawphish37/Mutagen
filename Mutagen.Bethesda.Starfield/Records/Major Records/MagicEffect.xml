@@ -64,12 +64,12 @@
   </Object>
   <Object name="MagicEffectSound" objType="Subrecord" recordType="ESSH" >
     <Fields>
-      <Enum name="Type" enumName="MagicEffectSound.SoundType" byteLength="1" />
-      <RefDirect name="Sound" refName="SoundReference" />
-      <Break />
-      <ByteArray name="Unused" unknown="true" byteLength="3" nullable="False" >
-        <Versioning formVersion="518" action="Remove" />
-      </ByteArray>
+      <!-- The ESSH reader (+4F7050) decides by size: at 41 bytes Type is one byte and the sound starts at 1; at any other
+           size Type is the low byte of 4 and the sound starts at 4. TypeParse reads either; Mutagen writes the 41-byte
+           form. layoutOffset: the places in the 41-byte form, the only one in Data (305 ESSH). -->
+      <CustomLogic name="TypeParse" fills="Type" />
+      <Enum name="Type" enumName="MagicEffectSound.SoundType" byteLength="1" binary="NoGeneration" layoutOffset="0" />
+      <RefDirect name="Sound" refName="SoundReference" layoutOffset="1" />
     </Fields>
   </Object>
   <Object name="AMagicEffectArchetype" enteredBy="MagicEffect.Archetype" abstract="true" objType="Subrecord" ctorPermission="noGeneration">

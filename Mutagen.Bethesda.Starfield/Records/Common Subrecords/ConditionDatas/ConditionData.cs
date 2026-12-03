@@ -153,7 +153,7 @@ partial class ConditionDataBinaryOverlay : IFormLinkOrIndexFlagGetter, IConditio
 
 partial class ConditionDataBinaryOverlay
 {
-    public Condition.RunOnType RunOnType => (Condition.RunOnType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0xC, 0x4));
+    public Condition.RunOnType RunOnType => (Condition.RunOnType)_structData.Span[0xC];
     public IFormLinkGetter<IStarfieldMajorRecordGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x10, 0x4));
     public Int32 ParameterThree => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
     public IFormLinkGetter<IKeywordGetter> LinkedReferenceKeyword =>

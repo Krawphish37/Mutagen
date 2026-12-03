@@ -102,7 +102,8 @@ public class GenderedSplitPairTests
             arma.WorldModel.Male.File.GivenPath.ShouldBe("male.nif");
             arma.WorldModel.Female.ShouldBeNull();
             arma.AltSkeleton.ShouldNotBeNull();
-            arma.AltSkeleton.Male.ShouldBe("alt.hkx");
+            arma.AltSkeleton.Male.ShouldNotBeNull();
+            arma.AltSkeleton.Male.File!.GivenPath.ShouldBe("alt.hkx");
         }
     }
 }

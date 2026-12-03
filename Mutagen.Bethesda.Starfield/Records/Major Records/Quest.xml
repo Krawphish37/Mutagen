@@ -104,6 +104,8 @@
   <Object name="QuestLogEntry" objType="Subrecord">
     <Fields>
       <Enum name="Flags" enumName="QuestLogEntry.Flag" byteLength="1" recordType="QSDT" />
+      <!-- NAM0: a form link the log entry reader (+D2AC40) takes after QSDT (Skyrim's Next Quest); in no plugin in Data -->
+      <FormLink name="NextQuest" refName="Quest" recordType="NAM0" />
       <RefList name="Conditions" refName="Condition" />
       <String name="Note" recordType="NAM2" />
       <String name="ScriptFlagComment" recordType="SCFC" />
@@ -149,7 +151,9 @@
       <Data recordType="QSTA">
         <Fields>
           <Int32 name="AliasID" />
-          <Enum name="Flags" enumName="Quest.TargetFlag" byteLength="4" />
+          <!-- One byte of flags (+D2B9F0); the game doesn't read the next three, which are 0 in every file -->
+          <Enum name="Flags" enumName="Quest.TargetFlag" byteLength="1" />
+          <ByteArray name="FlagsUnused" byteLength="3" nullable="False" />
           <Break />
           <FormLink name="Keyword" refName="Keyword" />
         </Fields>

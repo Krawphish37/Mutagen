@@ -1,6 +1,7 @@
 ﻿using System.Buffers.Binary;
 using System.Diagnostics;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -318,5 +319,153 @@ partial class NpcBinaryOverlay
                 Level = BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_LevelLocation))
             };
         }
+    }
+}
+
+partial class NpcBinaryCreateTranslation
+{
+    public static partial ParseResult FillBinarySoundsParseCustom(MutagenFrame frame, INpcInternal item, PreviousParse lastParsed)
+    {
+        // Entered at the set's first subrecord; the others follow it. The game's loader (+CC51B0) takes them in any
+        // order: CS3H the number of sounds, CS3K opens a sound with its keyword, CS3S fills and closes it, CS3F is a
+        // flag of the whole set, CS3E ends it.
+        var reader = new MutagenFrame(frame.Reader);
+        var sounds = item.Sounds ??= new ExtendedList<NpcSound>();
+        var itemParams = default(TypedParseParams).ShortCircuit();
+        var header = reader.MetaData.Constants.SubConstants.HeaderLength;
+        var inList = false;
+        void CloseList()
+        {
+            if (inList && ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
+            inList = false;
+        }
+        void OpenList()
+        {
+            if (!inList && ValuePositionRecorder.On) ValuePositionRecorder.List(reader, nameof(item.Sounds));
+            inList = true;
+        }
+        while (!reader.Complete && reader.Remaining >= header)
+        {
+            var type = HeaderTranslation.GetNextRecordType(reader.Reader);
+            if (type == RecordTypes.CS3H)
+            {
+                OpenList();
+                var count = reader.ReadSubrecord();
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Count(reader, reader.PositionWithOffset - count.TotalLength);
+            }
+            else if (type == RecordTypes.CS3K || type == RecordTypes.CS3S)
+            {
+                OpenList();
+                var startingPos = reader.Position;
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, sounds.Count);
+                if (NpcSound.TryCreateFromBinary(reader, out var sound, itemParams))
+                {
+                    sounds.Add(sound);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
+                }
+                else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
+                if (reader.Position == startingPos) break;
+            }
+            else if (type == RecordTypes.CS3F)
+            {
+                CloseList();
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(reader, nameof(item.StopConsciousLoopWhenUnconscious));
+                var flag = reader.ReadSubrecord();
+                item.StopConsciousLoopWhenUnconscious = flag.Content.Length > 0 && flag.Content[0] != 0;
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
+            }
+            else if (type == RecordTypes.CS3E)
+            {
+                CloseList();
+                reader.ReadSubrecord();
+                break;
+            }
+            else
+            {
+                break;
+            }
+        }
+        CloseList();
+        return (int)Npc_FieldIndex.StopConsciousLoopWhenUnconscious;
+    }
+}
+
+partial class NpcBinaryWriteTranslation
+{
+    public static partial void WriteBinarySoundsParseCustom(MutagenWriter writer, INpcGetter item)
+    {
+        var sounds = item.Sounds;
+        if (sounds == null && !item.StopConsciousLoopWhenUnconscious) return;
+        using (HeaderExport.Subrecord(writer, RecordTypes.CS3H))
+        {
+            writer.Write(sounds?.Count ?? 0);
+        }
+        if (sounds != null)
+        {
+            foreach (var sound in sounds)
+            {
+                // Its keyword (CS3K) when it has one, then the sound (CS3S)
+                sound.WriteToBinary(writer);
+            }
+        }
+        // One flag of the whole set, after the sounds
+        using (HeaderExport.Subrecord(writer, RecordTypes.CS3F))
+        {
+            writer.Write(item.StopConsciousLoopWhenUnconscious);
+        }
+        using (HeaderExport.Subrecord(writer, RecordTypes.CS3E))
+        {
+        }
+    }
+}
+
+partial class NpcBinaryOverlay
+{
+    public IReadOnlyList<INpcSoundGetter>? Sounds { get; private set; }
+
+    public bool StopConsciousLoopWhenUnconscious { get; private set; }
+
+    public partial ParseResult SoundsParseCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
+    {
+        var constants = _package.MetaData.Constants;
+        var sounds = Sounds as List<INpcSoundGetter> ?? new List<INpcSoundGetter>();
+        Sounds = sounds;
+        while (!stream.Complete && stream.Remaining >= constants.SubConstants.HeaderLength)
+        {
+            var mem = stream.RemainingMemory;
+            var sub = constants.Subrecord(mem);
+            var type = sub.RecordType;
+            if (type == RecordTypes.CS3H)
+            {
+                stream.Position += sub.TotalLength;
+            }
+            else if (type == RecordTypes.CS3K || type == RecordTypes.CS3S)
+            {
+                // A sound: its keyword when it has one, then the sound
+                var length = sub.TotalLength;
+                if (type == RecordTypes.CS3K && mem.Length >= length + constants.SubConstants.HeaderLength)
+                {
+                    var next = constants.Subrecord(mem.Slice(length));
+                    if (next.RecordType == RecordTypes.CS3S) length += next.TotalLength;
+                }
+                sounds.Add(NpcSoundBinaryOverlay.NpcSoundFactory(mem.Slice(0, length), _package));
+                stream.Position += length;
+            }
+            else if (type == RecordTypes.CS3F)
+            {
+                StopConsciousLoopWhenUnconscious = sub.Content.Length > 0 && sub.Content[0] != 0;
+                stream.Position += sub.TotalLength;
+            }
+            else if (type == RecordTypes.CS3E)
+            {
+                stream.Position += sub.TotalLength;
+                break;
+            }
+            else
+            {
+                break;
+            }
+        }
+        return (int)Npc_FieldIndex.StopConsciousLoopWhenUnconscious;
     }
 }

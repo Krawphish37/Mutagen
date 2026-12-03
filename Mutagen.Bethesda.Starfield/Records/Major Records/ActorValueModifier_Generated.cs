@@ -14,6 +14,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -38,32 +39,41 @@ using System.Reactive.Linq;
 namespace Mutagen.Bethesda.Starfield
 {
     #region Class
-    public partial class WaterCurrentVelocity :
-        IEquatable<IWaterCurrentVelocityGetter>,
-        ILoquiObjectSetter<WaterCurrentVelocity>,
-        IWaterCurrentVelocity
+    public partial class ActorValueModifier :
+        IActorValueModifier,
+        IEquatable<IActorValueModifierGetter>,
+        ILoquiObjectSetter<ActorValueModifier>
     {
         #region Ctor
-        public WaterCurrentVelocity()
+        public ActorValueModifier()
         {
             CustomCtor();
         }
         partial void CustomCtor();
         #endregion
 
-        #region Velocity
-        public P3Float Velocity { get; set; } = default(P3Float);
-        #endregion
-        #region Unknown
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown = new byte[4];
-        public MemorySlice<Byte> Unknown
+        #region ActorValue
+        private readonly IFormLink<IActorValueInformationGetter> _ActorValue = new FormLink<IActorValueInformationGetter>();
+        public IFormLink<IActorValueInformationGetter> ActorValue
         {
-            get => _Unknown;
-            set => this._Unknown = value;
+            get => _ActorValue;
+            set => _ActorValue.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IWaterCurrentVelocityGetter.Unknown => this.Unknown;
+        IFormLinkGetter<IActorValueInformationGetter> IActorValueModifierGetter.ActorValue => this.ActorValue;
+        #endregion
+        #region Value
+        public UInt32 Value { get; set; } = default(UInt32);
+        #endregion
+        #region CurveTable
+        private readonly IFormLink<ICurveTableGetter> _CurveTable = new FormLink<ICurveTableGetter>();
+        public IFormLink<ICurveTableGetter> CurveTable
+        {
+            get => _CurveTable;
+            set => _CurveTable.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<ICurveTableGetter> IActorValueModifierGetter.CurveTable => this.CurveTable;
         #endregion
 
         #region To String
@@ -72,7 +82,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            WaterCurrentVelocityMixIn.Print(
+            ActorValueModifierMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -83,16 +93,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IWaterCurrentVelocityGetter rhs) return false;
-            return ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IActorValueModifierGetter rhs) return false;
+            return ((ActorValueModifierCommon)((IActorValueModifierGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IWaterCurrentVelocityGetter? obj)
+        public bool Equals(IActorValueModifierGetter? obj)
         {
-            return ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((ActorValueModifierCommon)((IActorValueModifierGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((ActorValueModifierCommon)((IActorValueModifierGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 
@@ -104,16 +114,19 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Velocity = initialValue;
-                this.Unknown = initialValue;
+                this.ActorValue = initialValue;
+                this.Value = initialValue;
+                this.CurveTable = initialValue;
             }
 
             public Mask(
-                TItem Velocity,
-                TItem Unknown)
+                TItem ActorValue,
+                TItem Value,
+                TItem CurveTable)
             {
-                this.Velocity = Velocity;
-                this.Unknown = Unknown;
+                this.ActorValue = ActorValue;
+                this.Value = Value;
+                this.CurveTable = CurveTable;
             }
 
             #pragma warning disable CS8618
@@ -125,8 +138,9 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Velocity;
-            public TItem Unknown;
+            public TItem ActorValue;
+            public TItem Value;
+            public TItem CurveTable;
             #endregion
 
             #region Equals
@@ -139,15 +153,17 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Velocity, rhs.Velocity)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.ActorValue, rhs.ActorValue)) return false;
+                if (!object.Equals(this.Value, rhs.Value)) return false;
+                if (!object.Equals(this.CurveTable, rhs.CurveTable)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Velocity);
-                hash.Add(this.Unknown);
+                hash.Add(this.ActorValue);
+                hash.Add(this.Value);
+                hash.Add(this.CurveTable);
                 return hash.ToHashCode();
             }
 
@@ -156,8 +172,9 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Velocity)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.ActorValue)) return false;
+                if (!eval(this.Value)) return false;
+                if (!eval(this.CurveTable)) return false;
                 return true;
             }
             #endregion
@@ -165,8 +182,9 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Velocity)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.ActorValue)) return true;
+                if (eval(this.Value)) return true;
+                if (eval(this.CurveTable)) return true;
                 return false;
             }
             #endregion
@@ -174,40 +192,45 @@ namespace Mutagen.Bethesda.Starfield
             #region Translate
             public Mask<R> Translate<R>(Func<TItem, R> eval)
             {
-                var ret = new WaterCurrentVelocity.Mask<R>();
+                var ret = new ActorValueModifier.Mask<R>();
                 this.Translate_InternalFill(ret, eval);
                 return ret;
             }
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Velocity = eval(this.Velocity);
-                obj.Unknown = eval(this.Unknown);
+                obj.ActorValue = eval(this.ActorValue);
+                obj.Value = eval(this.Value);
+                obj.CurveTable = eval(this.CurveTable);
             }
             #endregion
 
             #region To String
             public override string ToString() => this.Print();
 
-            public string Print(WaterCurrentVelocity.Mask<bool>? printMask = null)
+            public string Print(ActorValueModifier.Mask<bool>? printMask = null)
             {
                 var sb = new StructuredStringBuilder();
                 Print(sb, printMask);
                 return sb.ToString();
             }
 
-            public void Print(StructuredStringBuilder sb, WaterCurrentVelocity.Mask<bool>? printMask = null)
+            public void Print(StructuredStringBuilder sb, ActorValueModifier.Mask<bool>? printMask = null)
             {
-                sb.AppendLine($"{nameof(WaterCurrentVelocity.Mask<TItem>)} =>");
+                sb.AppendLine($"{nameof(ActorValueModifier.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Velocity ?? true)
+                    if (printMask?.ActorValue ?? true)
                     {
-                        sb.AppendItem(Velocity, "Velocity");
+                        sb.AppendItem(ActorValue, "ActorValue");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Value ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Value, "Value");
+                    }
+                    if (printMask?.CurveTable ?? true)
+                    {
+                        sb.AppendItem(CurveTable, "CurveTable");
                     }
                 }
             }
@@ -233,20 +256,23 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Velocity;
-            public Exception? Unknown;
+            public Exception? ActorValue;
+            public Exception? Value;
+            public Exception? CurveTable;
             #endregion
 
             #region IErrorMask
             public object? GetNthMask(int index)
             {
-                WaterCurrentVelocity_FieldIndex enu = (WaterCurrentVelocity_FieldIndex)index;
+                ActorValueModifier_FieldIndex enu = (ActorValueModifier_FieldIndex)index;
                 switch (enu)
                 {
-                    case WaterCurrentVelocity_FieldIndex.Velocity:
-                        return Velocity;
-                    case WaterCurrentVelocity_FieldIndex.Unknown:
-                        return Unknown;
+                    case ActorValueModifier_FieldIndex.ActorValue:
+                        return ActorValue;
+                    case ActorValueModifier_FieldIndex.Value:
+                        return Value;
+                    case ActorValueModifier_FieldIndex.CurveTable:
+                        return CurveTable;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -254,14 +280,17 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthException(int index, Exception ex)
             {
-                WaterCurrentVelocity_FieldIndex enu = (WaterCurrentVelocity_FieldIndex)index;
+                ActorValueModifier_FieldIndex enu = (ActorValueModifier_FieldIndex)index;
                 switch (enu)
                 {
-                    case WaterCurrentVelocity_FieldIndex.Velocity:
-                        this.Velocity = ex;
+                    case ActorValueModifier_FieldIndex.ActorValue:
+                        this.ActorValue = ex;
                         break;
-                    case WaterCurrentVelocity_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case ActorValueModifier_FieldIndex.Value:
+                        this.Value = ex;
+                        break;
+                    case ActorValueModifier_FieldIndex.CurveTable:
+                        this.CurveTable = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -270,14 +299,17 @@ namespace Mutagen.Bethesda.Starfield
 
             public void SetNthMask(int index, object obj)
             {
-                WaterCurrentVelocity_FieldIndex enu = (WaterCurrentVelocity_FieldIndex)index;
+                ActorValueModifier_FieldIndex enu = (ActorValueModifier_FieldIndex)index;
                 switch (enu)
                 {
-                    case WaterCurrentVelocity_FieldIndex.Velocity:
-                        this.Velocity = (Exception?)obj;
+                    case ActorValueModifier_FieldIndex.ActorValue:
+                        this.ActorValue = (Exception?)obj;
                         break;
-                    case WaterCurrentVelocity_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case ActorValueModifier_FieldIndex.Value:
+                        this.Value = (Exception?)obj;
+                        break;
+                    case ActorValueModifier_FieldIndex.CurveTable:
+                        this.CurveTable = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -287,8 +319,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Velocity != null) return true;
-                if (Unknown != null) return true;
+                if (ActorValue != null) return true;
+                if (Value != null) return true;
+                if (CurveTable != null) return true;
                 return false;
             }
             #endregion
@@ -315,10 +348,13 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Velocity, "Velocity");
+                    sb.AppendItem(ActorValue, "ActorValue");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Value, "Value");
+                }
+                {
+                    sb.AppendItem(CurveTable, "CurveTable");
                 }
             }
             #endregion
@@ -328,8 +364,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Velocity = this.Velocity.Combine(rhs.Velocity);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.ActorValue = this.ActorValue.Combine(rhs.ActorValue);
+                ret.Value = this.Value.Combine(rhs.Value);
+                ret.CurveTable = this.CurveTable.Combine(rhs.CurveTable);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -353,8 +390,9 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Velocity;
-            public bool Unknown;
+            public bool ActorValue;
+            public bool Value;
+            public bool CurveTable;
             #endregion
 
             #region Ctors
@@ -364,8 +402,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Velocity = defaultOn;
-                this.Unknown = defaultOn;
+                this.ActorValue = defaultOn;
+                this.Value = defaultOn;
+                this.CurveTable = defaultOn;
             }
 
             #endregion
@@ -381,8 +420,9 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Velocity, null));
-                ret.Add((Unknown, null));
+                ret.Add((ActorValue, null));
+                ret.Add((Value, null));
+                ret.Add((CurveTable, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -393,27 +433,32 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
 
+        #region Mutagen
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ActorValueModifierCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => ActorValueModifierSetterCommon.Instance.RemapLinks(this, mapping);
+        #endregion
+
         #region Binary Translation
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => WaterCurrentVelocityBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => ActorValueModifierBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((WaterCurrentVelocityBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((ActorValueModifierBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
         #region Binary Create
-        public static WaterCurrentVelocity CreateFromBinary(
+        public static ActorValueModifier CreateFromBinary(
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            var ret = new WaterCurrentVelocity();
-            ((WaterCurrentVelocitySetterCommon)((IWaterCurrentVelocityGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
+            var ret = new ActorValueModifier();
+            ((ActorValueModifierSetterCommon)((IActorValueModifierGetter)ret).CommonSetterInstance()!).CopyInFromBinary(
                 item: ret,
                 frame: frame,
                 translationParams: translationParams);
@@ -424,7 +469,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static bool TryCreateFromBinary(
             MutagenFrame frame,
-            out WaterCurrentVelocity item,
+            out ActorValueModifier item,
             TypedParseParams translationParams = default)
         {
             var startPos = frame.Position;
@@ -439,30 +484,33 @@ namespace Mutagen.Bethesda.Starfield
 
         void IClearable.Clear()
         {
-            ((WaterCurrentVelocitySetterCommon)((IWaterCurrentVelocityGetter)this).CommonSetterInstance()!).Clear(this);
+            ((ActorValueModifierSetterCommon)((IActorValueModifierGetter)this).CommonSetterInstance()!).Clear(this);
         }
 
-        internal static WaterCurrentVelocity GetNew()
+        internal static ActorValueModifier GetNew()
         {
-            return new WaterCurrentVelocity();
+            return new ActorValueModifier();
         }
 
     }
     #endregion
 
     #region Interface
-    public partial interface IWaterCurrentVelocity :
-        ILoquiObjectSetter<IWaterCurrentVelocity>,
-        IWaterCurrentVelocityGetter
+    public partial interface IActorValueModifier :
+        IActorValueModifierGetter,
+        IFormLinkContainer,
+        ILoquiObjectSetter<IActorValueModifier>
     {
-        new P3Float Velocity { get; set; }
-        new MemorySlice<Byte> Unknown { get; set; }
+        new IFormLink<IActorValueInformationGetter> ActorValue { get; set; }
+        new UInt32 Value { get; set; }
+        new IFormLink<ICurveTableGetter> CurveTable { get; set; }
     }
 
-    public partial interface IWaterCurrentVelocityGetter :
+    public partial interface IActorValueModifierGetter :
         ILoquiObject,
         IBinaryItem,
-        ILoquiObject<IWaterCurrentVelocityGetter>
+        IFormLinkContainerGetter,
+        ILoquiObject<IActorValueModifierGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -470,51 +518,52 @@ namespace Mutagen.Bethesda.Starfield
         object? CommonSetterInstance();
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
-        static ILoquiRegistration StaticRegistration => WaterCurrentVelocity_Registration.Instance;
-        P3Float Velocity { get; }
-        ReadOnlyMemorySlice<Byte> Unknown { get; }
+        static ILoquiRegistration StaticRegistration => ActorValueModifier_Registration.Instance;
+        IFormLinkGetter<IActorValueInformationGetter> ActorValue { get; }
+        UInt32 Value { get; }
+        IFormLinkGetter<ICurveTableGetter> CurveTable { get; }
 
     }
 
     #endregion
 
     #region Common MixIn
-    public static partial class WaterCurrentVelocityMixIn
+    public static partial class ActorValueModifierMixIn
     {
-        public static void Clear(this IWaterCurrentVelocity item)
+        public static void Clear(this IActorValueModifier item)
         {
-            ((WaterCurrentVelocitySetterCommon)((IWaterCurrentVelocityGetter)item).CommonSetterInstance()!).Clear(item: item);
+            ((ActorValueModifierSetterCommon)((IActorValueModifierGetter)item).CommonSetterInstance()!).Clear(item: item);
         }
 
-        public static WaterCurrentVelocity.Mask<bool> GetEqualsMask(
-            this IWaterCurrentVelocityGetter item,
-            IWaterCurrentVelocityGetter rhs,
+        public static ActorValueModifier.Mask<bool> GetEqualsMask(
+            this IActorValueModifierGetter item,
+            IActorValueModifierGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ActorValueModifierCommon)((IActorValueModifierGetter)item).CommonInstance()!).GetEqualsMask(
                 item: item,
                 rhs: rhs,
                 include: include);
         }
 
         public static string Print(
-            this IWaterCurrentVelocityGetter item,
+            this IActorValueModifierGetter item,
             string? name = null,
-            WaterCurrentVelocity.Mask<bool>? printMask = null)
+            ActorValueModifier.Mask<bool>? printMask = null)
         {
-            return ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)item).CommonInstance()!).Print(
+            return ((ActorValueModifierCommon)((IActorValueModifierGetter)item).CommonInstance()!).Print(
                 item: item,
                 name: name,
                 printMask: printMask);
         }
 
         public static void Print(
-            this IWaterCurrentVelocityGetter item,
+            this IActorValueModifierGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            WaterCurrentVelocity.Mask<bool>? printMask = null)
+            ActorValueModifier.Mask<bool>? printMask = null)
         {
-            ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)item).CommonInstance()!).Print(
+            ((ActorValueModifierCommon)((IActorValueModifierGetter)item).CommonInstance()!).Print(
                 item: item,
                 sb: sb,
                 name: name,
@@ -522,21 +571,21 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static bool Equals(
-            this IWaterCurrentVelocityGetter item,
-            IWaterCurrentVelocityGetter rhs,
-            WaterCurrentVelocity.TranslationMask? equalsMask = null)
+            this IActorValueModifierGetter item,
+            IActorValueModifierGetter rhs,
+            ActorValueModifier.TranslationMask? equalsMask = null)
         {
-            return ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)item).CommonInstance()!).Equals(
+            return ((ActorValueModifierCommon)((IActorValueModifierGetter)item).CommonInstance()!).Equals(
                 lhs: item,
                 rhs: rhs,
                 equalsMask: equalsMask?.GetCrystal());
         }
 
         public static void DeepCopyIn(
-            this IWaterCurrentVelocity lhs,
-            IWaterCurrentVelocityGetter rhs)
+            this IActorValueModifier lhs,
+            IActorValueModifierGetter rhs)
         {
-            ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -545,11 +594,11 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IWaterCurrentVelocity lhs,
-            IWaterCurrentVelocityGetter rhs,
-            WaterCurrentVelocity.TranslationMask? copyMask = null)
+            this IActorValueModifier lhs,
+            IActorValueModifierGetter rhs,
+            ActorValueModifier.TranslationMask? copyMask = null)
         {
-            ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: default,
@@ -558,28 +607,28 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static void DeepCopyIn(
-            this IWaterCurrentVelocity lhs,
-            IWaterCurrentVelocityGetter rhs,
-            out WaterCurrentVelocity.ErrorMask errorMask,
-            WaterCurrentVelocity.TranslationMask? copyMask = null)
+            this IActorValueModifier lhs,
+            IActorValueModifierGetter rhs,
+            out ActorValueModifier.ErrorMask errorMask,
+            ActorValueModifier.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: false);
-            errorMask = WaterCurrentVelocity.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = ActorValueModifier.ErrorMask.Factory(errorMaskBuilder);
         }
 
         public static void DeepCopyIn(
-            this IWaterCurrentVelocity lhs,
-            IWaterCurrentVelocityGetter rhs,
+            this IActorValueModifier lhs,
+            IActorValueModifierGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask)
         {
-            ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)lhs).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: lhs,
                 rhs: rhs,
                 errorMask: errorMask,
@@ -587,32 +636,32 @@ namespace Mutagen.Bethesda.Starfield
                 deepCopy: false);
         }
 
-        public static WaterCurrentVelocity DeepCopy(
-            this IWaterCurrentVelocityGetter item,
-            WaterCurrentVelocity.TranslationMask? copyMask = null)
+        public static ActorValueModifier DeepCopy(
+            this IActorValueModifierGetter item,
+            ActorValueModifier.TranslationMask? copyMask = null)
         {
-            return ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask);
         }
 
-        public static WaterCurrentVelocity DeepCopy(
-            this IWaterCurrentVelocityGetter item,
-            out WaterCurrentVelocity.ErrorMask errorMask,
-            WaterCurrentVelocity.TranslationMask? copyMask = null)
+        public static ActorValueModifier DeepCopy(
+            this IActorValueModifierGetter item,
+            out ActorValueModifier.ErrorMask errorMask,
+            ActorValueModifier.TranslationMask? copyMask = null)
         {
-            return ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: out errorMask);
         }
 
-        public static WaterCurrentVelocity DeepCopy(
-            this IWaterCurrentVelocityGetter item,
+        public static ActorValueModifier DeepCopy(
+            this IActorValueModifierGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            return ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
+            return ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)item).CommonSetterTranslationInstance()!).DeepCopy(
                 item: item,
                 copyMask: copyMask,
                 errorMask: errorMask);
@@ -620,11 +669,11 @@ namespace Mutagen.Bethesda.Starfield
 
         #region Binary Translation
         public static void CopyInFromBinary(
-            this IWaterCurrentVelocity item,
+            this IActorValueModifier item,
             MutagenFrame frame,
             TypedParseParams translationParams = default)
         {
-            ((WaterCurrentVelocitySetterCommon)((IWaterCurrentVelocityGetter)item).CommonSetterInstance()!).CopyInFromBinary(
+            ((ActorValueModifierSetterCommon)((IActorValueModifierGetter)item).CommonSetterInstance()!).CopyInFromBinary(
                 item: item,
                 frame: frame,
                 translationParams: translationParams);
@@ -640,41 +689,42 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Field Index
-    internal enum WaterCurrentVelocity_FieldIndex
+    internal enum ActorValueModifier_FieldIndex
     {
-        Velocity = 0,
-        Unknown = 1,
+        ActorValue = 0,
+        Value = 1,
+        CurveTable = 2,
     }
     #endregion
 
     #region Registration
-    internal partial class WaterCurrentVelocity_Registration : ILoquiRegistration
+    internal partial class ActorValueModifier_Registration : ILoquiRegistration
     {
-        public static readonly WaterCurrentVelocity_Registration Instance = new WaterCurrentVelocity_Registration();
+        public static readonly ActorValueModifier_Registration Instance = new ActorValueModifier_Registration();
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
-        public static readonly Type MaskType = typeof(WaterCurrentVelocity.Mask<>);
+        public static readonly Type MaskType = typeof(ActorValueModifier.Mask<>);
 
-        public static readonly Type ErrorMaskType = typeof(WaterCurrentVelocity.ErrorMask);
+        public static readonly Type ErrorMaskType = typeof(ActorValueModifier.ErrorMask);
 
-        public static readonly Type ClassType = typeof(WaterCurrentVelocity);
+        public static readonly Type ClassType = typeof(ActorValueModifier);
 
-        public static readonly Type GetterType = typeof(IWaterCurrentVelocityGetter);
+        public static readonly Type GetterType = typeof(IActorValueModifierGetter);
 
         public static readonly Type? InternalGetterType = null;
 
-        public static readonly Type SetterType = typeof(IWaterCurrentVelocity);
+        public static readonly Type SetterType = typeof(IActorValueModifier);
 
         public static readonly Type? InternalSetterType = null;
 
-        public const string FullName = "Mutagen.Bethesda.Starfield.WaterCurrentVelocity";
+        public const string FullName = "Mutagen.Bethesda.Starfield.ActorValueModifier";
 
-        public const string Name = "WaterCurrentVelocity";
+        public const string Name = "ActorValueModifier";
 
         public const string Namespace = "Mutagen.Bethesda.Starfield";
 
@@ -682,7 +732,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public static readonly Type? GenericRegistrationType = null;
 
-        public static readonly Type BinaryWriteTranslation = typeof(WaterCurrentVelocityBinaryWriteTranslation);
+        public static readonly Type BinaryWriteTranslation = typeof(ActorValueModifierBinaryWriteTranslation);
         #region Interface
         ProtocolKey ILoquiRegistration.ProtocolKey => ProtocolKey;
         ushort ILoquiRegistration.FieldCount => FieldCount;
@@ -713,29 +763,32 @@ namespace Mutagen.Bethesda.Starfield
     #endregion
 
     #region Common
-    internal partial class WaterCurrentVelocitySetterCommon
+    internal partial class ActorValueModifierSetterCommon
     {
-        public static readonly WaterCurrentVelocitySetterCommon Instance = new WaterCurrentVelocitySetterCommon();
+        public static readonly ActorValueModifierSetterCommon Instance = new ActorValueModifierSetterCommon();
 
         partial void ClearPartial();
         
-        public void Clear(IWaterCurrentVelocity item)
+        public void Clear(IActorValueModifier item)
         {
             ClearPartial();
-            item.Velocity = default(P3Float);
-            item.Unknown = new byte[4];
+            item.ActorValue.Clear();
+            item.Value = default(UInt32);
+            item.CurveTable.Clear();
         }
         
         #region Mutagen
-        public void RemapLinks(IWaterCurrentVelocity obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
+        public void RemapLinks(IActorValueModifier obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.ActorValue.Relink(mapping);
+            obj.CurveTable.Relink(mapping);
         }
         
         #endregion
         
         #region Binary Translation
         public virtual void CopyInFromBinary(
-            IWaterCurrentVelocity item,
+            IActorValueModifier item,
             MutagenFrame frame,
             TypedParseParams translationParams)
         {
@@ -743,23 +796,23 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: WaterCurrentVelocityBinaryCreateTranslation.FillBinaryStructs);
+                fillStructs: ActorValueModifierBinaryCreateTranslation.FillBinaryStructs);
         }
         
         #endregion
         
     }
-    internal partial class WaterCurrentVelocityCommon
+    internal partial class ActorValueModifierCommon
     {
-        public static readonly WaterCurrentVelocityCommon Instance = new WaterCurrentVelocityCommon();
+        public static readonly ActorValueModifierCommon Instance = new ActorValueModifierCommon();
 
-        public WaterCurrentVelocity.Mask<bool> GetEqualsMask(
-            IWaterCurrentVelocityGetter item,
-            IWaterCurrentVelocityGetter rhs,
+        public ActorValueModifier.Mask<bool> GetEqualsMask(
+            IActorValueModifierGetter item,
+            IActorValueModifierGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            var ret = new WaterCurrentVelocity.Mask<bool>(false);
-            ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)item).CommonInstance()!).FillEqualsMask(
+            var ret = new ActorValueModifier.Mask<bool>(false);
+            ((ActorValueModifierCommon)((IActorValueModifierGetter)item).CommonInstance()!).FillEqualsMask(
                 item: item,
                 rhs: rhs,
                 ret: ret,
@@ -768,19 +821,20 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void FillEqualsMask(
-            IWaterCurrentVelocityGetter item,
-            IWaterCurrentVelocityGetter rhs,
-            WaterCurrentVelocity.Mask<bool> ret,
+            IActorValueModifierGetter item,
+            IActorValueModifierGetter rhs,
+            ActorValueModifier.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Velocity = item.Velocity.Equals(rhs.Velocity);
-            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
+            ret.ActorValue = item.ActorValue.Equals(rhs.ActorValue);
+            ret.Value = item.Value == rhs.Value;
+            ret.CurveTable = item.CurveTable.Equals(rhs.CurveTable);
         }
         
         public string Print(
-            IWaterCurrentVelocityGetter item,
+            IActorValueModifierGetter item,
             string? name = null,
-            WaterCurrentVelocity.Mask<bool>? printMask = null)
+            ActorValueModifier.Mask<bool>? printMask = null)
         {
             var sb = new StructuredStringBuilder();
             Print(
@@ -792,18 +846,18 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         public void Print(
-            IWaterCurrentVelocityGetter item,
+            IActorValueModifierGetter item,
             StructuredStringBuilder sb,
             string? name = null,
-            WaterCurrentVelocity.Mask<bool>? printMask = null)
+            ActorValueModifier.Mask<bool>? printMask = null)
         {
             if (name == null)
             {
-                sb.AppendLine($"WaterCurrentVelocity =>");
+                sb.AppendLine($"ActorValueModifier =>");
             }
             else
             {
-                sb.AppendLine($"{name} (WaterCurrentVelocity) =>");
+                sb.AppendLine($"{name} (ActorValueModifier) =>");
             }
             using (sb.Brace())
             {
@@ -815,43 +869,52 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         protected static void ToStringFields(
-            IWaterCurrentVelocityGetter item,
+            IActorValueModifierGetter item,
             StructuredStringBuilder sb,
-            WaterCurrentVelocity.Mask<bool>? printMask = null)
+            ActorValueModifier.Mask<bool>? printMask = null)
         {
-            if (printMask?.Velocity ?? true)
+            if (printMask?.ActorValue ?? true)
             {
-                sb.AppendItem(item.Velocity, "Velocity");
+                sb.AppendItem(item.ActorValue.FormKey, "ActorValue");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Value ?? true)
             {
-                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+                sb.AppendItem(item.Value, "Value");
+            }
+            if (printMask?.CurveTable ?? true)
+            {
+                sb.AppendItem(item.CurveTable.FormKey, "CurveTable");
             }
         }
         
         #region Equals and Hash
         public virtual bool Equals(
-            IWaterCurrentVelocityGetter? lhs,
-            IWaterCurrentVelocityGetter? rhs,
+            IActorValueModifierGetter? lhs,
+            IActorValueModifierGetter? rhs,
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)WaterCurrentVelocity_FieldIndex.Velocity) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ActorValueModifier_FieldIndex.ActorValue) ?? true))
             {
-                if (!lhs.Velocity.Equals(rhs.Velocity)) return false;
+                if (!lhs.ActorValue.Equals(rhs.ActorValue)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WaterCurrentVelocity_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ActorValueModifier_FieldIndex.Value) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+                if (lhs.Value != rhs.Value) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)ActorValueModifier_FieldIndex.CurveTable) ?? true))
+            {
+                if (!lhs.CurveTable.Equals(rhs.CurveTable)) return false;
             }
             return true;
         }
         
-        public virtual int GetHashCode(IWaterCurrentVelocityGetter item)
+        public virtual int GetHashCode(IActorValueModifierGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Velocity);
-            hash.AddBytes(item.Unknown);
+            hash.Add(item.ActorValue);
+            hash.Add(item.Value);
+            hash.Add(item.CurveTable);
             return hash.ToHashCode();
         }
         
@@ -860,37 +923,43 @@ namespace Mutagen.Bethesda.Starfield
         
         public object GetNew()
         {
-            return WaterCurrentVelocity.GetNew();
+            return ActorValueModifier.GetNew();
         }
         
         #region Mutagen
-        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IWaterCurrentVelocityGetter obj, bool iterateNestedRecords = true)
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IActorValueModifierGetter obj, bool iterateNestedRecords = true)
         {
+            yield return FormLinkInformation.Factory(obj.ActorValue);
+            yield return FormLinkInformation.Factory(obj.CurveTable);
             yield break;
         }
         
         #endregion
         
     }
-    internal partial class WaterCurrentVelocitySetterTranslationCommon
+    internal partial class ActorValueModifierSetterTranslationCommon
     {
-        public static readonly WaterCurrentVelocitySetterTranslationCommon Instance = new WaterCurrentVelocitySetterTranslationCommon();
+        public static readonly ActorValueModifierSetterTranslationCommon Instance = new ActorValueModifierSetterTranslationCommon();
 
         #region DeepCopyIn
         public void DeepCopyIn(
-            IWaterCurrentVelocity item,
-            IWaterCurrentVelocityGetter rhs,
+            IActorValueModifier item,
+            IActorValueModifierGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)WaterCurrentVelocity_FieldIndex.Velocity) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ActorValueModifier_FieldIndex.ActorValue) ?? true))
             {
-                item.Velocity = rhs.Velocity;
+                item.ActorValue.SetTo(rhs.ActorValue.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)WaterCurrentVelocity_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ActorValueModifier_FieldIndex.Value) ?? true))
             {
-                item.Unknown = rhs.Unknown.ToArray();
+                item.Value = rhs.Value;
+            }
+            if ((copyMask?.GetShouldTranslate((int)ActorValueModifier_FieldIndex.CurveTable) ?? true))
+            {
+                item.CurveTable.SetTo(rhs.CurveTable.FormKey);
             }
             DeepCopyInCustom(
                 item: item,
@@ -901,19 +970,19 @@ namespace Mutagen.Bethesda.Starfield
         }
         
         partial void DeepCopyInCustom(
-            IWaterCurrentVelocity item,
-            IWaterCurrentVelocityGetter rhs,
+            IActorValueModifier item,
+            IActorValueModifierGetter rhs,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask,
             bool deepCopy);
         #endregion
         
-        public WaterCurrentVelocity DeepCopy(
-            IWaterCurrentVelocityGetter item,
-            WaterCurrentVelocity.TranslationMask? copyMask = null)
+        public ActorValueModifier DeepCopy(
+            IActorValueModifierGetter item,
+            ActorValueModifier.TranslationMask? copyMask = null)
         {
-            WaterCurrentVelocity ret = (WaterCurrentVelocity)((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)item).CommonInstance()!).GetNew();
-            ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ActorValueModifier ret = (ActorValueModifier)((ActorValueModifierCommon)((IActorValueModifierGetter)item).CommonInstance()!).GetNew();
+            ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: null,
@@ -922,30 +991,30 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
         
-        public WaterCurrentVelocity DeepCopy(
-            IWaterCurrentVelocityGetter item,
-            out WaterCurrentVelocity.ErrorMask errorMask,
-            WaterCurrentVelocity.TranslationMask? copyMask = null)
+        public ActorValueModifier DeepCopy(
+            IActorValueModifierGetter item,
+            out ActorValueModifier.ErrorMask errorMask,
+            ActorValueModifier.TranslationMask? copyMask = null)
         {
             var errorMaskBuilder = new ErrorMaskBuilder();
-            WaterCurrentVelocity ret = (WaterCurrentVelocity)((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)item).CommonInstance()!).GetNew();
-            ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ActorValueModifier ret = (ActorValueModifier)((ActorValueModifierCommon)((IActorValueModifierGetter)item).CommonInstance()!).GetNew();
+            ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 ret,
                 item,
                 errorMask: errorMaskBuilder,
                 copyMask: copyMask?.GetCrystal(),
                 deepCopy: true);
-            errorMask = WaterCurrentVelocity.ErrorMask.Factory(errorMaskBuilder);
+            errorMask = ActorValueModifier.ErrorMask.Factory(errorMaskBuilder);
             return ret;
         }
         
-        public WaterCurrentVelocity DeepCopy(
-            IWaterCurrentVelocityGetter item,
+        public ActorValueModifier DeepCopy(
+            IActorValueModifierGetter item,
             ErrorMaskBuilder? errorMask,
             TranslationCrystal? copyMask = null)
         {
-            WaterCurrentVelocity ret = (WaterCurrentVelocity)((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)item).CommonInstance()!).GetNew();
-            ((WaterCurrentVelocitySetterTranslationCommon)((IWaterCurrentVelocityGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
+            ActorValueModifier ret = (ActorValueModifier)((ActorValueModifierCommon)((IActorValueModifierGetter)item).CommonInstance()!).GetNew();
+            ((ActorValueModifierSetterTranslationCommon)((IActorValueModifierGetter)ret).CommonSetterTranslationInstance()!).DeepCopyIn(
                 item: ret,
                 rhs: item,
                 errorMask: errorMask,
@@ -961,27 +1030,27 @@ namespace Mutagen.Bethesda.Starfield
 
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class WaterCurrentVelocity
+    public partial class ActorValueModifier
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => WaterCurrentVelocity_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => WaterCurrentVelocity_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => ActorValueModifier_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => ActorValueModifier_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => WaterCurrentVelocityCommon.Instance;
+        protected object CommonInstance() => ActorValueModifierCommon.Instance;
         [DebuggerStepThrough]
         protected object CommonSetterInstance()
         {
-            return WaterCurrentVelocitySetterCommon.Instance;
+            return ActorValueModifierSetterCommon.Instance;
         }
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => WaterCurrentVelocitySetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => ActorValueModifierSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IWaterCurrentVelocityGetter.CommonInstance() => this.CommonInstance();
+        object IActorValueModifierGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object IWaterCurrentVelocityGetter.CommonSetterInstance() => this.CommonSetterInstance();
+        object IActorValueModifierGetter.CommonSetterInstance() => this.CommonSetterInstance();
         [DebuggerStepThrough]
-        object IWaterCurrentVelocityGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IActorValueModifierGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
@@ -992,25 +1061,26 @@ namespace Mutagen.Bethesda.Starfield
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
-    public partial class WaterCurrentVelocityBinaryWriteTranslation : IBinaryWriteTranslator
+    public partial class ActorValueModifierBinaryWriteTranslation : IBinaryWriteTranslator
     {
-        public static readonly WaterCurrentVelocityBinaryWriteTranslation Instance = new();
+        public static readonly ActorValueModifierBinaryWriteTranslation Instance = new();
 
         public static void WriteEmbedded(
-            IWaterCurrentVelocityGetter item,
+            IActorValueModifierGetter item,
             MutagenWriter writer)
         {
-            P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Velocity);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                item: item.ActorValue);
+            writer.Write(item.Value);
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Unknown);
+                item: item.CurveTable);
         }
 
         public void Write(
             MutagenWriter writer,
-            IWaterCurrentVelocityGetter item,
+            IActorValueModifierGetter item,
             TypedWriteParams translationParams)
         {
             WriteEmbedded(
@@ -1024,26 +1094,29 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams = default)
         {
             Write(
-                item: (IWaterCurrentVelocityGetter)item,
+                item: (IActorValueModifierGetter)item,
                 writer: writer,
                 translationParams: translationParams);
         }
 
     }
 
-    internal partial class WaterCurrentVelocityBinaryCreateTranslation
+    internal partial class ActorValueModifierBinaryCreateTranslation
     {
-        public static readonly WaterCurrentVelocityBinaryCreateTranslation Instance = new WaterCurrentVelocityBinaryCreateTranslation();
+        public static readonly ActorValueModifierBinaryCreateTranslation Instance = new ActorValueModifierBinaryCreateTranslation();
 
         public static void FillBinaryStructs(
-            IWaterCurrentVelocity item,
+            IActorValueModifier item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Velocity");
-            item.Velocity = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ActorValue");
+            item.ActorValue.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(4));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
+            item.Value = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CurveTable");
+            item.CurveTable.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1053,14 +1126,14 @@ namespace Mutagen.Bethesda.Starfield
 namespace Mutagen.Bethesda.Starfield
 {
     #region Binary Write Mixins
-    public static class WaterCurrentVelocityBinaryTranslationMixIn
+    public static class ActorValueModifierBinaryTranslationMixIn
     {
         public static void WriteToBinary(
-            this IWaterCurrentVelocityGetter item,
+            this IActorValueModifierGetter item,
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((WaterCurrentVelocityBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
+            ((ActorValueModifierBinaryWriteTranslation)item.BinaryWriteTranslator).Write(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -1073,52 +1146,54 @@ namespace Mutagen.Bethesda.Starfield
 }
 namespace Mutagen.Bethesda.Starfield
 {
-    internal partial class WaterCurrentVelocityBinaryOverlay :
+    internal partial class ActorValueModifierBinaryOverlay :
         PluginBinaryOverlay,
-        IWaterCurrentVelocityGetter
+        IActorValueModifierGetter
     {
         #region Common Routing
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ILoquiRegistration ILoquiObject.Registration => WaterCurrentVelocity_Registration.Instance;
-        public static ILoquiRegistration StaticRegistration => WaterCurrentVelocity_Registration.Instance;
+        ILoquiRegistration ILoquiObject.Registration => ActorValueModifier_Registration.Instance;
+        public static ILoquiRegistration StaticRegistration => ActorValueModifier_Registration.Instance;
         [DebuggerStepThrough]
-        protected object CommonInstance() => WaterCurrentVelocityCommon.Instance;
+        protected object CommonInstance() => ActorValueModifierCommon.Instance;
         [DebuggerStepThrough]
-        protected object CommonSetterTranslationInstance() => WaterCurrentVelocitySetterTranslationCommon.Instance;
+        protected object CommonSetterTranslationInstance() => ActorValueModifierSetterTranslationCommon.Instance;
         [DebuggerStepThrough]
-        object IWaterCurrentVelocityGetter.CommonInstance() => this.CommonInstance();
+        object IActorValueModifierGetter.CommonInstance() => this.CommonInstance();
         [DebuggerStepThrough]
-        object? IWaterCurrentVelocityGetter.CommonSetterInstance() => null;
+        object? IActorValueModifierGetter.CommonSetterInstance() => null;
         [DebuggerStepThrough]
-        object IWaterCurrentVelocityGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
+        object IActorValueModifierGetter.CommonSetterTranslationInstance() => this.CommonSetterTranslationInstance();
 
         #endregion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => ActorValueModifierCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected object BinaryWriteTranslator => WaterCurrentVelocityBinaryWriteTranslation.Instance;
+        protected object BinaryWriteTranslator => ActorValueModifierBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         object IBinaryItem.BinaryWriteTranslator => this.BinaryWriteTranslator;
         void IBinaryItem.WriteToBinary(
             MutagenWriter writer,
             TypedWriteParams translationParams = default)
         {
-            ((WaterCurrentVelocityBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
+            ((ActorValueModifierBinaryWriteTranslation)this.BinaryWriteTranslator).Write(
                 item: this,
                 writer: writer,
                 translationParams: translationParams);
         }
 
-        public P3Float Velocity => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0xC, 0x4).ToArray();
+        public IFormLinkGetter<IActorValueInformationGetter> ActorValue => FormLinkBinaryTranslation.Instance.OverlayFactory<IActorValueInformationGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public UInt32 Value => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public IFormLinkGetter<ICurveTableGetter> CurveTable => FormLinkBinaryTranslation.Instance.OverlayFactory<ICurveTableGetter>(_package, _structData.Span.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
             int offset);
 
         partial void CustomCtor();
-        protected WaterCurrentVelocityBinaryOverlay(
+        protected ActorValueModifierBinaryOverlay(
             MemoryPair memoryPair,
             BinaryOverlayFactoryPackage package)
             : base(
@@ -1128,7 +1203,7 @@ namespace Mutagen.Bethesda.Starfield
             this.CustomCtor();
         }
 
-        public static IWaterCurrentVelocityGetter WaterCurrentVelocityFactory(
+        public static IActorValueModifierGetter ActorValueModifierFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
@@ -1137,13 +1212,13 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x10,
+                length: 0xC,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
-            var ret = new WaterCurrentVelocityBinaryOverlay(
+            var ret = new ActorValueModifierBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x10;
+            stream.Position += 0xC;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1151,12 +1226,12 @@ namespace Mutagen.Bethesda.Starfield
             return ret;
         }
 
-        public static IWaterCurrentVelocityGetter WaterCurrentVelocityFactory(
+        public static IActorValueModifierGetter ActorValueModifierFactory(
             ReadOnlyMemorySlice<byte> slice,
             BinaryOverlayFactoryPackage package,
             TypedParseParams translationParams = default)
         {
-            return WaterCurrentVelocityFactory(
+            return ActorValueModifierFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
                 translationParams: translationParams);
@@ -1168,7 +1243,7 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             string? name = null)
         {
-            WaterCurrentVelocityMixIn.Print(
+            ActorValueModifierMixIn.Print(
                 item: this,
                 sb: sb,
                 name: name);
@@ -1179,16 +1254,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
-            if (obj is not IWaterCurrentVelocityGetter rhs) return false;
-            return ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
+            if (obj is not IActorValueModifierGetter rhs) return false;
+            return ((ActorValueModifierCommon)((IActorValueModifierGetter)this).CommonInstance()!).Equals(this, rhs, equalsMask: null);
         }
 
-        public bool Equals(IWaterCurrentVelocityGetter? obj)
+        public bool Equals(IActorValueModifierGetter? obj)
         {
-            return ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
+            return ((ActorValueModifierCommon)((IActorValueModifierGetter)this).CommonInstance()!).Equals(this, obj, equalsMask: null);
         }
 
-        public override int GetHashCode() => ((WaterCurrentVelocityCommon)((IWaterCurrentVelocityGetter)this).CommonInstance()!).GetHashCode(this);
+        public override int GetHashCode() => ((ActorValueModifierCommon)((IActorValueModifierGetter)this).CommonInstance()!).GetHashCode(this);
 
         #endregion
 

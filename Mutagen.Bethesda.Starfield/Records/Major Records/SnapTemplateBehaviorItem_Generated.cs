@@ -100,6 +100,11 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IKeywordGetter> ISnapTemplateBehaviorItemGetter.Keyword => this.Keyword;
         #endregion
+        #region ANAM
+        public String? ANAM { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ISnapTemplateBehaviorItemGetter.ANAM => this.ANAM;
+        #endregion
 
         #region To String
 
@@ -144,6 +149,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.SnapTemplateNode = initialValue;
                 this.Keyword = initialValue;
+                this.ANAM = initialValue;
             }
 
             public Mask(
@@ -151,13 +157,15 @@ namespace Mutagen.Bethesda.Starfield
                 TItem BaseObject,
                 TItem Conditions,
                 TItem SnapTemplateNode,
-                TItem Keyword)
+                TItem Keyword,
+                TItem ANAM)
             {
                 this.Operation = Operation;
                 this.BaseObject = BaseObject;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.SnapTemplateNode = SnapTemplateNode;
                 this.Keyword = Keyword;
+                this.ANAM = ANAM;
             }
 
             #pragma warning disable CS8618
@@ -174,6 +182,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public TItem SnapTemplateNode;
             public TItem Keyword;
+            public TItem ANAM;
             #endregion
 
             #region Equals
@@ -191,6 +200,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.SnapTemplateNode, rhs.SnapTemplateNode)) return false;
                 if (!object.Equals(this.Keyword, rhs.Keyword)) return false;
+                if (!object.Equals(this.ANAM, rhs.ANAM)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -201,6 +211,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Conditions);
                 hash.Add(this.SnapTemplateNode);
                 hash.Add(this.Keyword);
+                hash.Add(this.ANAM);
                 return hash.ToHashCode();
             }
 
@@ -225,6 +236,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.SnapTemplateNode)) return false;
                 if (!eval(this.Keyword)) return false;
+                if (!eval(this.ANAM)) return false;
                 return true;
             }
             #endregion
@@ -248,6 +260,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.SnapTemplateNode)) return true;
                 if (eval(this.Keyword)) return true;
+                if (eval(this.ANAM)) return true;
                 return false;
             }
             #endregion
@@ -281,6 +294,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.SnapTemplateNode = eval(this.SnapTemplateNode);
                 obj.Keyword = eval(this.Keyword);
+                obj.ANAM = eval(this.ANAM);
             }
             #endregion
 
@@ -334,6 +348,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Keyword, "Keyword");
                     }
+                    if (printMask?.ANAM ?? true)
+                    {
+                        sb.AppendItem(ANAM, "ANAM");
+                    }
                 }
             }
             #endregion
@@ -363,6 +381,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public Exception? SnapTemplateNode;
             public Exception? Keyword;
+            public Exception? ANAM;
             #endregion
 
             #region IErrorMask
@@ -381,6 +400,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SnapTemplateNode;
                     case SnapTemplateBehaviorItem_FieldIndex.Keyword:
                         return Keyword;
+                    case SnapTemplateBehaviorItem_FieldIndex.ANAM:
+                        return ANAM;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -405,6 +426,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case SnapTemplateBehaviorItem_FieldIndex.Keyword:
                         this.Keyword = ex;
+                        break;
+                    case SnapTemplateBehaviorItem_FieldIndex.ANAM:
+                        this.ANAM = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -431,6 +455,9 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapTemplateBehaviorItem_FieldIndex.Keyword:
                         this.Keyword = (Exception?)obj;
                         break;
+                    case SnapTemplateBehaviorItem_FieldIndex.ANAM:
+                        this.ANAM = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -444,6 +471,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Conditions != null) return true;
                 if (SnapTemplateNode != null) return true;
                 if (Keyword != null) return true;
+                if (ANAM != null) return true;
                 return false;
             }
             #endregion
@@ -499,6 +527,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Keyword, "Keyword");
                 }
+                {
+                    sb.AppendItem(ANAM, "ANAM");
+                }
             }
             #endregion
 
@@ -512,6 +543,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.SnapTemplateNode = this.SnapTemplateNode.Combine(rhs.SnapTemplateNode);
                 ret.Keyword = this.Keyword.Combine(rhs.Keyword);
+                ret.ANAM = this.ANAM.Combine(rhs.ANAM);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -540,6 +572,7 @@ namespace Mutagen.Bethesda.Starfield
             public Condition.TranslationMask? Conditions;
             public bool SnapTemplateNode;
             public bool Keyword;
+            public bool ANAM;
             #endregion
 
             #region Ctors
@@ -553,6 +586,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.BaseObject = defaultOn;
                 this.SnapTemplateNode = defaultOn;
                 this.Keyword = defaultOn;
+                this.ANAM = defaultOn;
             }
 
             #endregion
@@ -573,6 +607,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((SnapTemplateNode, null));
                 ret.Add((Keyword, null));
+                ret.Add((ANAM, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -656,6 +691,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<Condition>? Conditions { get; set; }
         new IFormLink<ISnapTemplateNodeGetter> SnapTemplateNode { get; set; }
         new IFormLink<IKeywordGetter> Keyword { get; set; }
+        new String? ANAM { get; set; }
     }
 
     public partial interface ISnapTemplateBehaviorItemGetter :
@@ -676,6 +712,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IConditionGetter>? Conditions { get; }
         IFormLinkGetter<ISnapTemplateNodeGetter> SnapTemplateNode { get; }
         IFormLinkGetter<IKeywordGetter> Keyword { get; }
+        String? ANAM { get; }
 
     }
 
@@ -850,6 +887,7 @@ namespace Mutagen.Bethesda.Starfield
         Conditions = 2,
         SnapTemplateNode = 3,
         Keyword = 4,
+        ANAM = 5,
     }
     #endregion
 
@@ -860,9 +898,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 6;
 
         public static readonly Type MaskType = typeof(SnapTemplateBehaviorItem.Mask<>);
 
@@ -901,7 +939,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.CIS1,
                 RecordTypes.CIS2,
                 RecordTypes.UNAM,
-                RecordTypes.VNAM);
+                RecordTypes.VNAM,
+                RecordTypes.ANAM);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -951,6 +990,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Conditions = null;
             item.SnapTemplateNode.Clear();
             item.Keyword.Clear();
+            item.ANAM = default;
         }
         
         #region Mutagen
@@ -1012,6 +1052,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.SnapTemplateNode = item.SnapTemplateNode.Equals(rhs.SnapTemplateNode);
             ret.Keyword = item.Keyword.Equals(rhs.Keyword);
+            ret.ANAM = string.Equals(item.ANAM, rhs.ANAM);
         }
         
         public string Print(
@@ -1087,6 +1128,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Keyword.FormKey, "Keyword");
             }
+            if ((printMask?.ANAM ?? true)
+                && item.ANAM is {} ANAMItem)
+            {
+                sb.AppendItem(ANAMItem, "ANAM");
+            }
         }
         
         #region Equals and Hash
@@ -1116,6 +1162,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Keyword.Equals(rhs.Keyword)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.ANAM) ?? true))
+            {
+                if (!string.Equals(lhs.ANAM, rhs.ANAM)) return false;
+            }
             return true;
         }
         
@@ -1133,6 +1183,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.SnapTemplateNode);
             hash.Add(item.Keyword);
+            if (item.ANAM is {} ANAMitem)
+            {
+                hash.Add(ANAMitem);
+            }
             return hash.ToHashCode();
         }
         
@@ -1222,6 +1276,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.Keyword) ?? true))
             {
                 item.Keyword.SetTo(rhs.Keyword.FormKey);
+            }
+            if ((copyMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.ANAM) ?? true))
+            {
+                item.ANAM = rhs.ANAM;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1362,6 +1420,11 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Keyword,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.ANAM,
+                header: translationParams.ConvertToCustom(RecordTypes.ANAM),
+                binaryType: StringBinaryType.NullTerminate);
         }
 
         public void Write(
@@ -1455,6 +1518,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplateBehaviorItem_FieldIndex.Keyword;
                 }
+                case RecordTypeInts.ANAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ANAM");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.ANAM = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)SnapTemplateBehaviorItem_FieldIndex.ANAM;
+                }
                 default:
                     return ParseResult.Stop;
             }
@@ -1540,6 +1614,10 @@ namespace Mutagen.Bethesda.Starfield
         #region Keyword
         private int? _KeywordLocation;
         public IFormLinkGetter<IKeywordGetter> Keyword => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _KeywordLocation);
+        #endregion
+        #region ANAM
+        private int? _ANAMLocation;
+        public String? ANAM => _ANAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1638,6 +1716,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _KeywordLocation = (stream.Position - offset);
                     return (int)SnapTemplateBehaviorItem_FieldIndex.Keyword;
+                }
+                case RecordTypeInts.ANAM:
+                {
+                    _ANAMLocation = (stream.Position - offset);
+                    return (int)SnapTemplateBehaviorItem_FieldIndex.ANAM;
                 }
                 default:
                     return ParseResult.Stop;

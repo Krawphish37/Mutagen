@@ -17,9 +17,32 @@
       <Enum name="FlagsVestigial" enumName="Model.Flag" byteLength="1" recordType="MODF" />
     </Fields>
   </Object>
+  <!-- A model of an armor or armor addon (ARMO, ARMA): its flags are the subrecord Model calls vestigial. Every model
+       reader writes the flags into the model's byte +0x1D; the gendered model reader (+5D9780) and the armor addon
+       loader (+A77370) take them from MO2F to MO7F, and neither they nor the ARMO loader (+A7C5D0) compares XFLG or
+       FLLD. So here Flags is MOxF (MODF before the record's mapping), XFLG is editor data and LightLayer is never read
+       by the game. Where a file has both, the two flag bytes are equal (ARMO 370, ARMA 683 pairs in Data). -->
+  <Object name="ArmorModel" objType="Subrecord">
+    <Fields>
+      <AssetLink name="File" recordType="MODL" assetType="StarfieldModel" />
+      <ByteArray name="TextureFileHashes" recordType="MODT" />
+      <List name="MaterialSwaps" recordType="MOLM" counterLength="2"  >
+        <FormLink refName="LayeredMaterialSwap" />
+      </List>
+      <List name="MaterialSwaps2" recordType="MOLM" counterLength="2"  >
+        <FormLink refName="LayeredMaterialSwap" />
+      </List>
+      <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
+      <Enum name="EditorFlags" recordType="XFLG" enumName="Model.Flag" byteLength="1" />
+      <Float name="ColorRemappingIndex" recordType="MODC" />
+      <Enum name="Flags" enumName="Model.Flag" byteLength="1" recordType="MODF" />
+    </Fields>
+  </Object>
   <Object name="FirstPersonModel" objType="Subrecord">
     <Fields>
       <AssetLink name="File" recordType="MOD4" assetType="StarfieldModel" />
+      <!-- MO4T: read by the weapon's visuals loader (+880ED0); no plugin in Data has it -->
+      <ByteArray name="TextureFileHashes" recordType="MO4T" />
       <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
       <FormLink name="MaterialSwap" refName="LayeredMaterialSwap" recordType="MO4S" />
       <Float name="ColorRemappingIndex" recordType="MO4C" />

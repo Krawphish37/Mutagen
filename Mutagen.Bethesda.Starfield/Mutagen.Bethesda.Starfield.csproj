@@ -2235,6 +2235,12 @@
     <Compile Include="Records\Major Records\Flora.cs">
       <DependentUpon>Flora.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\EffectData.cs">
+      <DependentUpon>Effect.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\WaterCurrent.cs">
+      <DependentUpon>Cell.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\FootstepSet.cs">
       <DependentUpon>FootstepSet.xml</DependentUpon>
     </Compile>
@@ -7023,9 +7029,6 @@
     <Compile Include="Records\Major Records\NavmeshPathingCell_Generated.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\WaterCurrentVelocity_Generated.cs">
-      <DependentUpon>Cell.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\PlacedObjectWaterCurrentReference_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
@@ -7154,6 +7157,21 @@
     </Compile>
     <Compile Include="Records\Major Records\ObjectModItem_Generated.cs">
       <DependentUpon>ObjectModification.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\ArmorModel_Generated.cs">
+      <DependentUpon>Model.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\WaterCurrent_Generated.cs">
+      <DependentUpon>Cell.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\FurnitureAssociatedForm_Generated.cs">
+      <DependentUpon>Furniture.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\PackageStartLocation_Generated.cs">
+      <DependentUpon>PlacedObject.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\ActorValueModifier_Generated.cs">
+      <DependentUpon>Weapon.xml</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>
