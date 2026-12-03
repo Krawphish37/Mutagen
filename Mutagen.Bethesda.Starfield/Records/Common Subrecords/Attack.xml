@@ -17,7 +17,7 @@
       <Enum name="Flags" enumName="AttackData.Flag" byteLength="4" />
       <Float name="AttackAngle" />
       <Float name="HitCone" />
-      <Float name="Stagger" />
+      <FormLink name="AttackType" refName="Keyword" />
       <Float name="Knockdown" />
       <Float name="RecoveryTime" />
       <Float name="ActionPointsMult" />

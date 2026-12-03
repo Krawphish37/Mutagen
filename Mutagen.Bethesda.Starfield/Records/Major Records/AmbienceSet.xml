@@ -25,7 +25,8 @@
   <Object name="AmbientSoundPlanetCustomization" objType="Subrecord" >
     <Fields>
       <FormLink name="Planet" refName="Planet" />
-      <String name="SwitchState" />
+      <!-- A UInt32 length (counting the terminating zero), then the characters -->
+      <String name="SwitchState" binaryType="PrependLengthWithNullIfContent" />
     </Fields>
   </Object>
 </Loqui>

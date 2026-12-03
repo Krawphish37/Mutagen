@@ -363,68 +363,36 @@ partial class AObjectModificationBinaryOverlay
         switch (this)
         {
             case ArmorModificationBinaryOverlay armo:
-                armo.Properties = BinaryOverlayList.FactoryByCount(
-                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
-                    _package,
-                    itemLength: 24,
-                    count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Armor.Property>.ReadProperty(stream.MetaData, s));
+                armo.Properties = ObjectTemplateBinaryCreateTranslation<Armor.Property>.OverlayProperties(
+                    _dataBytes.Slice(includesEndingPos), _package, checked((int)propertyCount));
                 break;
             case NpcModificationBinaryOverlay npc:
-                npc.Properties = BinaryOverlayList.FactoryByCount(
-                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
-                    _package,
-                    itemLength: 24,
-                    count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Npc.Property>.ReadProperty(stream.MetaData, s));
+                npc.Properties = ObjectTemplateBinaryCreateTranslation<Npc.Property>.OverlayProperties(
+                    _dataBytes.Slice(includesEndingPos), _package, checked((int)propertyCount));
                 break;
             case WeaponModificationBinaryOverlay weap:
-                weap.Properties = BinaryOverlayList.FactoryByCount(
-                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
-                    _package,
-                    itemLength: 24,
-                    count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Weapon.Property>.ReadProperty(stream.MetaData, s));
+                weap.Properties = ObjectTemplateBinaryCreateTranslation<Weapon.Property>.OverlayProperties(
+                    _dataBytes.Slice(includesEndingPos), _package, checked((int)propertyCount));
                 break;
             case FloraModificationBinaryOverlay flora:
-                flora.Properties = BinaryOverlayList.FactoryByCount(
-                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
-                    _package,
-                    itemLength: 24,
-                    count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Flora.Property>.ReadProperty(stream.MetaData, s));
+                flora.Properties = ObjectTemplateBinaryCreateTranslation<Flora.Property>.OverlayProperties(
+                    _dataBytes.Slice(includesEndingPos), _package, checked((int)propertyCount));
                 break;
             case ContainerModificationBinaryOverlay container:
-                container.Properties = BinaryOverlayList.FactoryByCount(
-                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
-                    _package,
-                    itemLength: 24,
-                    count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<Container.Property>.ReadProperty(stream.MetaData, s));
+                container.Properties = ObjectTemplateBinaryCreateTranslation<Container.Property>.OverlayProperties(
+                    _dataBytes.Slice(includesEndingPos), _package, checked((int)propertyCount));
                 break;
             case SpaceshipModificationBinaryOverlay spaceship:
-                spaceship.Properties = BinaryOverlayList.FactoryByCount(
-                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
-                    _package,
-                    itemLength: 24,
-                    count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<SpaceshipModification.Property>.ReadProperty(stream.MetaData, s));
+                spaceship.Properties = ObjectTemplateBinaryCreateTranslation<SpaceshipModification.Property>.OverlayProperties(
+                    _dataBytes.Slice(includesEndingPos), _package, checked((int)propertyCount));
                 break;
             case ObjectModificationBinaryOverlay obj:
-                obj.Properties = BinaryOverlayList.FactoryByCount(
-                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
-                    _package,
-                    itemLength: 24,
-                    count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.ReadProperty(stream.MetaData, s));
+                obj.Properties = ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.OverlayProperties(
+                    _dataBytes.Slice(includesEndingPos), _package, checked((int)propertyCount));
                 break;
             case UnknownObjectModificationBinaryOverlay obj:
-                obj.Properties = BinaryOverlayList.FactoryByCount(
-                    _dataBytes.Slice(includesEndingPos, checked((int)(24 * propertyCount))),
-                    _package,
-                    itemLength: 24,
-                    count: propertyCount,
-                    getter: (s, p) => ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.ReadProperty(stream.MetaData, s));
+                obj.Properties = ObjectTemplateBinaryCreateTranslation<AObjectModification.NoneProperty>.OverlayProperties(
+                    _dataBytes.Slice(includesEndingPos), _package, checked((int)propertyCount));
                 break;
             default:
                 throw new NotImplementedException();

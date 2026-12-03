@@ -57,8 +57,11 @@
       <P3Float name="Offset" />
       <Float name="RotationZ" />
       <FormLink name="Keyword" refName="Keyword" />
-      <Enum name="EntryTypes" byteLength="4" enumName="Furniture.EntryParameterType" />
-      <Enum name="ExitTypes" byteLength="4" enumName="Furniture.EntryParameterType" />
+      <!-- One byte of flags; bits 5 to 7 and the three bytes after it are leftover memory (0xFF in the game's files) -->
+      <Enum name="EntryTypes" byteLength="1" enumName="Furniture.EntryParameterType" />
+      <ByteArray name="EntryTypesUnused" byteLength="3" nullable="false" />
+      <Enum name="ExitTypes" byteLength="1" enumName="Furniture.EntryParameterType" />
+      <ByteArray name="ExitTypesUnused" byteLength="3" nullable="false" />
     </Fields>
   </Object>
   <Object name="FurnitureMarkerFile" objType="Subrecord">

@@ -21,7 +21,7 @@
       </List>
       <RefList name="AddedUniqueNpcs" refName="LocationCellUnique" recordType="ACUN" />
       <RefList name="MasterUniqueNpcs" refName="LocationCellUnique" recordType="LCUN" />
-      <List name="RemovedUniqueNpcs" recordType="RCUR">
+      <List name="RemovedUniqueNpcs" recordType="RCUN">
         <FormLink refName="Npc" />
       </List>
       <RefList name="AddedSpecialReferences" refName="LocationCellStaticReference" recordType="ACSR" />

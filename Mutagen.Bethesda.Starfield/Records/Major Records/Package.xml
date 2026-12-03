@@ -41,7 +41,8 @@
           <RefDirect refName="APackageData" />
         </Value>
       </Dict>
-      <Enum name="PackageGroup" enumName="Package.Group" recordType="XNAM" byteLength="1" nullable="false" />
+      <!-- The number the next new data input gets: the highest UNAM plus 1 on a package that owns its inputs -->
+      <UInt8 name="NextDataInputIndex" recordType="XNAM" nullable="false" />
       <RefList name="ProcedureTree" refName="PackageBranch" recordType="ANAM" binary="Custom" fills="ProcedureTree,Data,ProcedureTreeDataOrder" nullable="false" />
       <!-- Input names and flags (UNAM, BNAM, PNAM) when the procedure tree is empty; ProcedureTree reads and writes them -->
       <CustomLogic name="DataInputNames" fills="Data,ProcedureTreeDataOrder">

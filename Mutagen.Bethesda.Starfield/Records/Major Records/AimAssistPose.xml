@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="AimAssistPose" recordType="AAPD" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
-      <RefList name="AttachPoints" refName="AimAssistPosePoint" markerType="AAAP" />
+      <RefDirect name="AttachPoint" refName="AimAssistPosePoint" markerType="AAAP" />
       <RefList name="Connections" refName="AimAssistPosePoint" counterRecType="AAPS" />
     </Fields>
   </Object>

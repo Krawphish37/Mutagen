@@ -16,13 +16,16 @@
         <Fields>
           <FormLink name="Light" refName="Light" />
           <RefDirect name="Sound1" refName="SoundReference" />
-          <RefDirect name="Sound2" refName="SoundReference" />
+          <!-- Read and dropped by the game -->
+          <RefDirect name="UnusedSound" refName="SoundReference" />
           <FormLink name="ImpactDataSet" refName="ImpactDataSet" />
           <FormLink name="PlacedObject">
             <Interface>IExplodeSpawn</Interface>
           </FormLink>
           <FormLink name="SpawnProjectile" refName="Projectile" />
-          <FormLink name="Condition" refName="ConditionRecord" />
+          <FormLink name="Condition" refName="ConditionRecord">
+            <Versioning formVersion="507" action="Add" />
+          </FormLink>
           <Float name="Force" />
           <Float name="Damage" />
           <Float name="InnerRadius" />
