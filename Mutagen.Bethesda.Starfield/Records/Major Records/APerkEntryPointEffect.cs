@@ -264,6 +264,10 @@ partial class APerkEntryPointEffect
         EnableScanningTargetedShipsDamageRating = 248,
         EnableScanningTargetedShipsWeaponStats = 249,
         ModArmorResistance = 250,
+        ModShipLinearAcceleration = 251,
+        ModFinalPlayerGroundCombatDamage = 252,
+        ModFinalPlayerShipCombatDamage = 253,
+        ModRicochetChanceSpaceship = 254,
     }
 
     public enum FunctionType

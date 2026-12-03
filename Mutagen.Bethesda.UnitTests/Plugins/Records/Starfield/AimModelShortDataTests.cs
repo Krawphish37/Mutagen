@@ -28,7 +28,7 @@ public class AimModelShortDataTests
         foreach (var amdl in Read(Short))
         {
             amdl.EditorID.ShouldBe("starlight_Lawgiver_SA_AM");
-            amdl.ConeOfFireDegreesX.ShouldBe(1.25f);
+            amdl.ConeOfFireMinDegrees.ShouldBe(1.25f);
             amdl.RecoilShotsForRunaway.ShouldBe(2u);
             amdl.ConeOfFireIgnoresMovement.ShouldBeFalse();
             var written = GameConstants.Starfield.MajorRecord(Write(w => amdl.WriteToBinary(w)));

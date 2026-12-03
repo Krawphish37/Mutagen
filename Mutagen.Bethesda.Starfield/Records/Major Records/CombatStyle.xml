@@ -40,7 +40,7 @@
           <Float name="RangedAccuracyMult" />
           <Float name="RangedThrowMult" />
           <Float name="RangedGrenadeAdvancedThrowingMult" />
-          <Float name="RangedGrenadeFlashTargetMult" />
+          <Float name="RangedGrenadeFlushTargetMult" />
           <Float name="RangedGrenadeThrowAtGroupMult" />
           <Float name="RangedGrenadeCloseRangeAttackChanceMult" />
         </Fields>
@@ -53,7 +53,7 @@
           <Float name="CloseRangeFlankingStalkTime" />
           <Float name="CloseRangeChargeDistance" />
           <Float name="CloseRangeChargingThrowProbability" />
-          <Float name="CloseRangeChargingSprintFastProbability" />
+          <Float name="CloseRangeChargingSprintPastProbability" />
           <Float name="CloseRangeChargingSideswipeProbability" />
           <Float name="CloseRangeChargingDisengageProbability" />
           <UInt32 name="CloseRangeChargingThrowMaxTargets" />

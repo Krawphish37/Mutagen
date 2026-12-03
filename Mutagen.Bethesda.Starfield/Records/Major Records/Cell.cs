@@ -24,6 +24,8 @@ public partial class Cell
         PartialForm = 0x0000_4000,
         OffLimits = 0x0002_0000,
         CantWait = 0x0008_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
     }
 
     [Flags]

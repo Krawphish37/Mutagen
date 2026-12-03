@@ -1,4 +1,5 @@
-﻿using Mutagen.Bethesda.Starfield.Internals;
+﻿using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Starfield.Internals;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -34,4 +35,6 @@ public partial class Armor
         // Object templates (OBTS) on the record itself store these small ids, not the 4-letter OMOD codes above (xEdit wbObjectModPropertiesARMOEnum).
         TemplateLayeredMaterialSwap = 14,
     }
+
+    IFormLinkNullableGetter<IObjectEffectGetter> IEnchantableGetter.ObjectEffect => this.ObjectEffect;
 }

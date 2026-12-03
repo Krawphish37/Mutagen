@@ -31,8 +31,14 @@
           <Interface>IPlacedSimple</Interface>
         </FormLink>
       </List>
+      <List name="AddedWorldspaceCells">
+        <RefDirect refName="LocationCoordinate" recordType="ACEC" />
+      </List>
       <List name="MasterWorldspaceCells">
         <RefDirect refName="LocationCoordinate" recordType="LCEC" />
+      </List>
+      <List name="RemovedWorldspaceCells">
+        <RefDirect refName="LocationCoordinate" recordType="RCEC" />
       </List>
       <List name="AddedInitiallyDisabledReferences" recordType="ACID">
         <FormLink>

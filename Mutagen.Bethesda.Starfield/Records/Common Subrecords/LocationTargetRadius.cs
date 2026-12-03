@@ -30,8 +30,10 @@ public partial class LocationTargetRadius
         NearSelf = 12,
         NearEditorLocationCell = 13,
         AliasForCollection = 14,
-        // xEdit 4.1.5: unnamed ("Unknown 16"), its value a keyword's FormID
-        UnknownKeyword = 16
+        // The game's description: "Near Primary Scene Actor, radius"
+        NearPrimarySceneActor = 15,
+        // The game's description: "Near Current Primitive, radius" with an optional keyword (the value, a keyword's FormID)
+        NearCurrentPrimitive = 16
     }
 }
     
@@ -77,7 +79,7 @@ partial class LocationTargetRadiusBinaryCreateTranslation
                     Link = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<IKeywordGetter>()
                 };
                 break;
-            case LocationTargetRadius.LocationType.UnknownKeyword:
+            case LocationTargetRadius.LocationType.NearCurrentPrimitive:
                 ret = new LocationUnknownKeyword()
                 {
                     Link = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<IKeywordGetter>()
@@ -131,7 +133,7 @@ partial class LocationTargetRadiusBinaryWriteTranslation
                 FormKeyBinaryTranslation.Instance.Write(writer, keyw.Link);
                 break;
             case LocationUnknownKeyword unknownKeyword:
-                writer.Write((int)LocationTargetRadius.LocationType.UnknownKeyword);
+                writer.Write((int)LocationTargetRadius.LocationType.NearCurrentPrimitive);
                 FormKeyBinaryTranslation.Instance.Write(writer, unknownKeyword.Link);
                 break;
             case LocationFallback fallback:

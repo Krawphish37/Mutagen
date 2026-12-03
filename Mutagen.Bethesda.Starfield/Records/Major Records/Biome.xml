@@ -119,8 +119,10 @@
       <Float name="NoiseOffsetV" />
       <Float name="NoiseScaleU" />
       <Float name="NoiseScaleV" />
-      <Float name="NoiseContrast" />
-      <Float name="AltTextureCoverage" />
+      <!-- A (low, high) window computed from the editor's Noise Contrast c and Alt Texture Coverage a:
+           c = 1 - (high - low) / 2, a = 0.5 - ((low + high) / 2 - 0.5) / c -->
+      <Float name="NoiseRemapLow" />
+      <Float name="NoiseRemapHigh" />
       <Float name="AlternateDataContributionMin" />
       <Float name="AlternateDataContributionMax" />
     </Fields>

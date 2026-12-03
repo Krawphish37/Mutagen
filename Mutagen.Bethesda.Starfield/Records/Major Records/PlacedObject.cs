@@ -41,6 +41,8 @@ public partial class PlacedObject
         Persistent = 0x0000_0400,
         InitiallyDisabled = 0x0000_0800,
         IsFullLod = 0x0001_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
         FilterCollisionGeometry = 0x0400_0000,
         BoundingBoxCollisionGeometry = 0x0800_0000,
         ReflectedByAutoWater = 0x1000_0000,
@@ -62,6 +64,8 @@ public partial class PlacedObject
         InitiallyDisabled = 0x0000_0800,
         VisibleWhenDistant = 0x0000_8000,
         IsFullLod = 0x0001_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
         FilterCollisionGeometry = 0x0400_0000,
         BoundingBoxCollisionGeometry = 0x0800_0000,
         ReflectedByAutoWater = 0x1000_0000,
@@ -81,6 +85,8 @@ public partial class PlacedObject
         Persistent = 0x0000_0400,
         InitiallyDisabled = 0x0000_0800,
         IsFullLod = 0x0001_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
         NoAiAcquire = 0x0200_0000,
         FilterCollisionGeometry = 0x0400_0000,
         BoundingBoxCollisionGeometry = 0x0800_0000,
@@ -101,6 +107,8 @@ public partial class PlacedObject
         Persistent = 0x0000_0400,
         InitiallyDisabled = 0x0000_0800,
         IsFullLod = 0x0001_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
         FilterCollisionGeometry = 0x0400_0000,
         BoundingBoxCollisionGeometry = 0x0800_0000,
         DontHavokSettle = 0x2000_0000,
@@ -120,6 +128,8 @@ public partial class PlacedObject
         InitiallyDisabled = 0x0000_0800,
         NeverFades = 0x0001_0000,
         DoesNotLightLandscape = 0x0002_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
         NoAiAcquire = 0x0200_0000,
         ReflectedByAutoWater = 0x1000_0000,
         DontHavokSettle = 0x2000_0000,
@@ -138,6 +148,8 @@ public partial class PlacedObject
         Persistent = 0x0000_0400,
         InitiallyDisabled = 0x0000_0800,
         IsFullLod = 0x0001_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
         FilterCollisionGeometry = 0x0400_0000,
         BoundingBoxCollisionGeometry = 0x0800_0000,
         ReflectedByAutoWater = 0x1000_0000,
@@ -155,6 +167,8 @@ public partial class PlacedObject
         Persistent = 0x0000_0400,
         InitiallyDisabled = 0x0000_0800,
         IsFullLod = 0x0001_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
         ReflectedByAutoWater = 0x1000_0000,
         DontHavokSettle = 0x2000_0000,
         NoRespawn = 0x4000_0000,
@@ -172,6 +186,8 @@ public partial class PlacedObject
         Persistent = 0x0000_0400,
         InitiallyDisabled = 0x0000_0800,
         IsFullLod = 0x0001_0000,
+        // Editor data: set by the Creation Kit on forms it makes itself; the game clears it on load
+        EditorGenerated = 0x0040_0000,
         NoAiAcquire = 0x0200_0000,
         ReflectedByAutoWater = 0x1000_0000,
         DontHavokSettle = 0x2000_0000,

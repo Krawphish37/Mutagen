@@ -31,8 +31,8 @@ public class BiomeTerrainSettingsTests
             ts.Base.NoiseOffsetV.ShouldBe(0.833f);
             ts.Base.NoiseScaleU.ShouldBe(1f);
             ts.Base.NoiseScaleV.ShouldBe(1f);
-            ts.Base.NoiseContrast.ShouldBe(0f);
-            ts.Base.AltTextureCoverage.ShouldBe(1f);
+            ts.Base.NoiseRemapLow.ShouldBe(0f);
+            ts.Base.NoiseRemapHigh.ShouldBe(1f);
             ts.Base.AlternateDataContributionMin.ShouldBe(0f);
             ts.Base.AlternateDataContributionMax.ShouldBe(1f);
             ts.Flow.NoiseOffsetU.ShouldBe(0.667f);

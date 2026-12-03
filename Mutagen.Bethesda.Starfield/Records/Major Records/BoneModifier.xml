@@ -23,7 +23,7 @@
       <P3Float name="Vector" />
       <Float name="InnerRadius" />
       <Float name="OuterRadius" />
-      <Enum name="Axis" enumName="Axis" byteLength="1" />
+      <Enum name="Axis" enumName="BoneModifierAxis" byteLength="1" />
     </Fields>
   </Object>
   <Object name="BoneModifierPoseDeformerData" objType="Subrecord" baseClass="ABoneModifierData" selectorValue="PoseDeformer">
@@ -34,7 +34,7 @@
       <P3Float name="Scale" />
       <Float name="InnerRadius" />
       <Float name="OuterRadius" />
-      <Enum name="Axis" enumName="Axis" byteLength="1" />
+      <Enum name="Axis" enumName="BoneModifierAxis" byteLength="1" />
     </Fields>
   </Object>
   <Object name="BoneModifierSpringBoneData" objType="Subrecord" baseClass="ABoneModifierData" selectorValue="SpringBone">

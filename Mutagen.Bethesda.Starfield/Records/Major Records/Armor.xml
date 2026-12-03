@@ -9,6 +9,7 @@
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <FormLink name="ObjectEffect" recordType="EITM" refName="ObjectEffect" />
+      <UInt16 name="EnchantmentAmount" recordType="EAMT" />
       <Gendered name="WorldModel" parseNonConvertedItems="true">
         <MaleTypeOverrides>
           <Mapping From="MODL" To="MOD2" />

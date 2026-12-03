@@ -16,7 +16,8 @@ public partial class ASceneAction
         Looping = 0x0001_0000,
         HeadtrackPlayer = 0x0002_0000,
         IgnoreForCompletion = 0x0008_0000,
-        CameraSpeakerTarget = 0x0020_0000,
+        // The dialogue camera points at the speaker only when this is clear
+        DisableCameraSpeakerTarget = 0x0020_0000,
         CompleteFaceTarget = 0x0040_0000,
         AnimationOnlyMovement = 0x0080_0000,
         NpcPositiveUseDialogueSubtype = 0x0800_0000,

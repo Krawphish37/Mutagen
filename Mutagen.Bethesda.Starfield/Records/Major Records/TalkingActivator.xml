@@ -18,9 +18,23 @@
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
         <FormLink refName="Keyword" />
       </List>
+      <!-- The game passes every subrecord but VNAM to the activator loader, so these are read as on an Activator -->
+      <RefList name="Properties" refName="ObjectProperty" recordType="PRPS" />
+      <List name="ForcedLocations" recordType="FTYP" >
+        <FormLink refName="LocationReferenceType" />
+      </List>
+      <FormLink name="NativeTerminal" recordType="NTRM" refName="TerminalMenu" />
+      <!-- Never read by the game, as on activators -->
       <Color name="MarkerColor" recordType="PNAM" />
+      <String name="WaterMaterial" recordType="WMAT" />
+      <RefDirect name="LoopingSound" refName="SoundReference" recordType="ALSH" />
+      <RefDirect name="ActivateSound" refName="SoundReference" recordType="ACSH" />
+      <String name="ActivateTextOverride" recordType="ATTX" translated="Normal" />
+      <FormLink name="Water" refName="Water" recordType="WTFM" />
       <Enum name="Flags" enumName="TalkingActivator.Flag" byteLength="2" recordType="FNAM" />
       <UInt16 name="ActivationAngle" recordType="JNAM" />
+      <Bool name="InvertFacing" recordType="INAM" byteLength="1" boolAsMarker="True" />
+      <RefDirect name="RadioReceiver" refName="RadioReceiver" />
       <FormLink name="Voice" recordType="VNAM" refName="VoiceType" />
     </Fields>
     <LinkInterface>IBaseObject</LinkInterface>

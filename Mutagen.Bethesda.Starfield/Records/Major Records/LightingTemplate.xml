@@ -11,7 +11,8 @@
           <Float name="FogFar" />
           <Int32 name="DirectionalRotationXY" />
           <Int32 name="DirectionalRotationZ" />
-          <Float name="DirectionalFade" />
+          <!-- The slot XCLL calls GravityScale; a template's value probably does not reach the cell's gravity -->
+          <Float name="GravityScale" />
           <Float name="FogClipDistance" />
           <Float name="FogPower" />
           <Color name="FogFarColor" binaryType="Alpha" />

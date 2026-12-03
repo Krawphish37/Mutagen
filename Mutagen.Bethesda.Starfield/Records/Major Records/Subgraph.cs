@@ -10,11 +10,15 @@ public partial class Subgraph
 {
     public enum SubgraphRole
     {
-        MT,
-        Weapon,
-        Furniture,
-        Idle,
-        Pipboy
+        MT = 0,
+        Weapon = 1,
+        Furniture = 2,
+        // xEdit's name (was Idle); no race in the data uses 3
+        LinkingOnly = 3,
+        Pipboy = 4,
+        MTGeneration = 5,
+        WeaponGeneration = 6,
+        FurnitureGeneration = 7,
     }
 }
     
