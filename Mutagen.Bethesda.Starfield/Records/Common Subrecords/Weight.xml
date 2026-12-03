@@ -4,7 +4,7 @@
     <Fields>
       <Float name="Thin" />
       <Float name="Muscular" />
-      <Float name="Fat" />
+      <Float name="Heavy" />
     </Fields>
   </Object>
 </Loqui>

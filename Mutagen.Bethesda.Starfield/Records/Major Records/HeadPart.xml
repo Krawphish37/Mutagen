@@ -11,12 +11,20 @@
       <List name="ExtraParts">
         <FormLink refName="HeadPart" recordType="HNAM" />
       </List>
+      <!-- Fallout 4's parts list; read by the game, in no plugin -->
+      <RefList name="Parts" refName="Part" />
       <String name="ColorMapping" recordType="NAM2" />
       <String name="PartMask" recordType="NAM3" />
       <FormLink name="TextureSet" refName="TextureSet" recordType="TNAM" />
       <FormLink name="ValidRaces" recordType="RNAM" refName="FormList" />
       <FormLink name="Morph" recordType="MNAM" refName="MorphableObject" />
       <RefList name="Conditions" refName="Condition" />
+    </Fields>
+  </Object>
+  <Object name="Part" objType="Subrecord">
+    <Fields>
+      <Enum name="PartType" enumName="Part.PartTypeEnum" byteLength="4" recordType="NAM0" />
+      <String name="FileName" recordType="NAM1" />
     </Fields>
   </Object>
 </Loqui>

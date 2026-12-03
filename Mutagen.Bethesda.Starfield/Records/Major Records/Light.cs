@@ -20,6 +20,7 @@ partial class Light
     {
         Unknown0 = 0x0000_0001,
         CanBeCarried = 0x0000_0002,
+        Negative = 0x0000_0004,
         OffByDefault = 0x0000_0010,
         DisableSpecular = 0x0000_0020,
         DisableDistanceAttenuation = 0x0000_0040,

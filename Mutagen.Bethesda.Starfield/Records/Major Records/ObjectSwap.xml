@@ -3,6 +3,14 @@
   <Object name="ObjectSwap" recordType="OSWP" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
+      <!-- Read by the game (each VNAM after a non-zero KNAM goes into a map); in no plugin -->
+      <RefList name="SwapMap" refName="ObjectSwapItem" />
+    </Fields>
+  </Object>
+  <Object name="ObjectSwapItem" objType="Subrecord">
+    <Fields>
+      <FormLink name="Original" recordType="KNAM" refName="StarfieldMajorRecord" />
+      <FormLink name="Replacement" recordType="VNAM" refName="StarfieldMajorRecord" />
     </Fields>
   </Object>
 </Loqui>

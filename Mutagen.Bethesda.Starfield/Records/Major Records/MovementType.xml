@@ -28,9 +28,10 @@
       <RefDirect name="MaxRotationSpeedYaw" refName="MovementRotationSpeeds" nullable="False" />
     </Fields>
   </Object>
+  <!-- Sprint: the editor has it only on the Forward row -->
   <Object name="MovementSpeeds" objType="Subrecord">
     <Fields>
-      <Float name="Unknown" />
+      <Float name="Stand" />
       <Float name="Walk" />
       <Float name="Jog" />
       <Float name="Run" />
@@ -39,6 +40,7 @@
       <Float name="Deceleration" />
     </Fields>
   </Object>
+  <!-- Stored in radians; the editor has no Sprint for these rows -->
   <Object name="MovementRotationSpeeds" objType="Subrecord">
     <Fields>
       <Float name="Stand" />

@@ -44,3 +44,14 @@ public partial class HeadPart
         CreatureWings = 19,
     }
 }
+
+// A head part's model part (NAM0/NAM1), Fallout 4's list: the game reads it, no plugin has it
+public partial class Part
+{
+    public enum PartTypeEnum
+    {
+        RaceMorph = 0,
+        Tri = 1,
+        ChargenMorph = 2,
+    }
+}

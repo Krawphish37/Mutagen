@@ -6,6 +6,14 @@ using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
 
+// The axis of a morph driver or pose deformer: the game picks the unit X, Y or Z vector for 0, 1, 2 (anything else X)
+public enum BoneModifierAxis
+{
+    X = 0,
+    Y = 1,
+    Z = 2,
+}
+
 partial class BoneModifierBinaryCreateTranslation
 {
     public enum DataType

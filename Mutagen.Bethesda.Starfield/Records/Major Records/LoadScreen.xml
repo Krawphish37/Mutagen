@@ -6,6 +6,24 @@
       <String name="Description" recordType="DESC" translated="Normal" nullable="False" />
       <RefList name="Conditions" refName="Condition" />
       <String name="Loadscreen" recordType="ICON" />
+      <!-- The loading screen's model; read by the game, in no plugin. LoadingScreenNif: a Static or StaticCollection -->
+      <FormLink name="LoadingScreenNif" recordType="NNAM" refName="StarfieldMajorRecord" />
+      <FormLink name="Transform" recordType="TNAM" refName="Transform" />
+      <RefDirect name="Rotation" refName="LoadScreenRotation" />
+      <RefDirect name="Zoom" refName="LoadScreenZoom" />
+      <String name="CameraPath" recordType="MOD2" />
+    </Fields>
+  </Object>
+  <Object name="LoadScreenRotation" objType="Subrecord" recordType="ONAM">
+    <Fields>
+      <Int16 name="Min" default="-180" />
+      <Int16 name="Max" default="180" />
+    </Fields>
+  </Object>
+  <Object name="LoadScreenZoom" objType="Subrecord" recordType="ZNAM">
+    <Fields>
+      <Float name="Min" default="-1f" />
+      <Float name="Max" default="1f" />
     </Fields>
   </Object>
 </Loqui>

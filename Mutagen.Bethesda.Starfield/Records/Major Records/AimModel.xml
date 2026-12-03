@@ -4,16 +4,16 @@
     <Fields>
       <Data recordType="ANAM">
         <Fields>
-          <Float name="ConeOfFireDegreesX" />
-          <Float name="ConeOfFireDegreesY" />
+          <Float name="ConeOfFireMinDegrees" />
+          <Float name="ConeOfFireMaxDegrees" />
           <Float name="ConeOfFireIncreasePerShot" />
-          <Float name="ConeOfFireIncreasePerSec" />
+          <Float name="ConeOfFireDecreasePerSec" />
           <Float name="ConeOfFireDecreaseDelaySeconds" />
           <Float name="ConeOfFireSneakMult" />
           <Float name="RecoilDiminishSpringForce" />
           <Float name="RecoilDiminishSightsMult" />
-          <Float name="RecoilDegreesPerShotX" />
-          <Float name="RecoilDegreesPerShotY" />
+          <Float name="RecoilMinDegreesPerShot" />
+          <Float name="RecoilMaxDegreesPerShot" />
           <Float name="RecoilHipMult" />
           <UInt32 name="RecoilShotsForRunaway" />
           <Float name="RecoilArc" />

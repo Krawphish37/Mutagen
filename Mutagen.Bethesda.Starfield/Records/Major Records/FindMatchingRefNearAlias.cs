@@ -10,8 +10,11 @@ public partial class FindMatchingRefNearAlias
 {
     public enum TypeEnum
     {
-        LinkedFrom,
-        LinkedRef,
+        LinkedFrom = 0,
+        LinkedRef = 1,
+        LinkedInteriorCell = 2,
+        LinkedExteriorCell = 3,
+        SameModule = 4,
     }
 }
 

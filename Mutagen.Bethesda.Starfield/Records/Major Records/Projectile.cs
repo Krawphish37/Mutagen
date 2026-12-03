@@ -9,7 +9,7 @@ partial class Projectile
         ApplyChargeMultiplier = 0x0000_8000,
     }
 
-    // PROD Flags, one UInt32 (xEdit). PenetratesGeometry keeps its name (xEdit: Penetrates Through Actors).
+    // PROD Flags, one UInt32 (xEdit)
     [Flags]
     public enum Flag
     {
@@ -23,7 +23,7 @@ partial class Projectile
         PinsLimbs = 0x0100,
         PassThroughSmallTransparent = 0x0200,
         DisableCombatAimCorrection = 0x0400,
-        PenetratesGeometry = 0x0800,
+        PenetratesThroughActors = 0x0800,
         ContinuousUpdate = 0x1000,
         SeeksTarget = 0x2000,
         PredictiveAimAssist = 0x4000,

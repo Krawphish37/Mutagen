@@ -85,6 +85,8 @@
         </Fields>
       </Data>
       <CustomLogic name="DisabledCloudLayers" recordType="NAM1" fills="Clouds.Enabled" />
+      <!-- Read by the game (WSLS a count, then one WSLD each); in no plugin -->
+      <RefList name="Sounds" refName="WeatherSound" counterRecType="WSLS" />
       <List name="SkyStatics">
         <FormLink refName="Static" recordType="TNAM" />
       </List>
@@ -116,6 +118,12 @@
       <Float name="YSpeed" nullable="True" binary="NoGeneration" />
       <RefDirect name="Colors" refName="WeatherColor" nullable="True" binary="NoGeneration" />
       <RefDirect name="Alphas" refName="WeatherAlpha" nullable="True" binary="NoGeneration" />
+    </Fields>
+  </Object>
+  <Object name="WeatherSound" objType="Subrecord" recordType="WSLD">
+    <Fields>
+      <RefDirect name="Sound" refName="SoundReference" />
+      <UInt32 name="Unknown" />
     </Fields>
   </Object>
   <Object name="WeatherColor" objType="Subrecord">
