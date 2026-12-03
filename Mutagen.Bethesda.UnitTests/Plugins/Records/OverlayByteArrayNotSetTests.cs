@@ -123,21 +123,37 @@ public class OverlayByteArrayNotSetTests
         direct.Equals(overlay).ShouldBeTrue();
     }
 
-    // Field of a Data subrecord after a Break, as on every MGEF of Starfield.esm
-    [Fact]
-    public void StarfieldMagicEffectUnknown2AfterBreak()
+    // The two forms of a Starfield MGEF DATA: 136 bytes with Cast Type and Target Type as one byte each (every file),
+    // and any other size (142) with four bytes each. The values after them sit six bytes later in the second.
+    [Theory]
+    [InlineData(136)]
+    [InlineData(142)]
+    public void StarfieldMagicEffectDataForms(int size)
     {
+        var data = new byte[size];
+        int typeWidth = size == 136 ? 1 : 4;
+        data[100] = 2;
+        data[100 + typeWidth] = 3;
+        int after = 100 + 2 * typeWidth;
+        BitConverter.GetBytes(1.5f).CopyTo(data, after);
+        BitConverter.GetBytes(0x11223344u).CopyTo(data, after + 8);
+        BitConverter.GetBytes(2.5f).CopyTo(data, after + 30);
         var bytes = MajorRecord("MGEF", 581,
             Subrecord("EDID", Encoding.ASCII.GetBytes("TestMagicEffect\0")),
-            Subrecord("DATA", new byte[0x88]));
+            Subrecord("DATA", data));
 
         var direct = SF.MagicEffect.CreateFromBinary(Frame(bytes, GameConstants.Starfield));
         var overlay = Overlay(bytes, GameConstants.Starfield,
             (s, p) => SF.MagicEffectBinaryOverlay.MagicEffectFactory(s, p));
 
-        overlay.DATADataTypeState.ShouldBe(SF.MagicEffect.DATADataType.Break0);
-        ShouldBeZeros(direct.Unknown2, 6);
-        ShouldBeZeros(overlay.Unknown2, 6);
+        foreach (var rec in new SF.IMagicEffectGetter[] { direct, overlay })
+        {
+            ((int)rec.CastType).ShouldBe(2);
+            ((int)rec.TargetType).ShouldBe(3);
+            rec.DualCastingScale.ShouldBe(1.5f);
+            rec.MinimumSkillLevel.ShouldBe(0x11223344u);
+            rec.TaperWeight.ShouldBe(2.5f);
+        }
         direct.Equals(overlay).ShouldBeTrue();
     }
 

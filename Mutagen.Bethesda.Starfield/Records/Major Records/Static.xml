@@ -21,9 +21,11 @@
       <String name="Name" recordType="FULL" translated="Normal" />
       <Data recordType="DNAM">
         <Fields>
-          <Float name="MaxAngle" min="30" max="120" />
-          <Float name="UnknownDNAMFloat" />
-          <Break />
+          <!-- Only files older than form version 273 (0x111) have these eight bytes, and the game skips them. No file
+               in the Data folder is that old: DNAM is the two leaf values, 8 bytes. -->
+          <ByteArray name="UnusedDNAM" byteLength="8" nullable="False">
+            <Versioning formVersion="273" action="Remove" />
+          </ByteArray>
           <Float name="LeafAmplitude" />
           <Float name="LeafFrequency" />
         </Fields>

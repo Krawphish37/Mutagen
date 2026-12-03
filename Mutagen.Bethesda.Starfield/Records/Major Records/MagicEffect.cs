@@ -1,6 +1,8 @@
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Starfield.Internals;
 
 namespace Mutagen.Bethesda.Starfield;
 
@@ -57,6 +59,19 @@ public partial class MagicEffect
         CastLoopConc = 4,
         OnHit = 5,
     }
+
+    /// <summary>
+    /// The size of DATA in every file, and the size written: Cast Type and Target Type are one byte each. The game and
+    /// the Creation Kit read a DATA of any other size as the alternate form (142 bytes), where the two are four bytes
+    /// each and only the low byte is kept.
+    /// </summary>
+    internal const int DataLength = 136;
+
+    /// <summary>Where Target Type's byte sits in DATA: 101, or 104 in the alternate form</summary>
+    internal static int TargetTypeOffset(long dataLength) => dataLength == DataLength ? 101 : 104;
+
+    /// <summary>Where the values after Target Type start in DATA: 102, or 108 in the alternate form</summary>
+    internal static int AfterTargetTypeOffset(long dataLength) => dataLength == DataLength ? 102 : 108;
 }
 
 partial class MagicEffectBinaryCreateTranslation
@@ -208,6 +223,25 @@ partial class MagicEffectBinaryCreateTranslation
     {
         item.Archetype = ReadArchetype(frame);
     }
+
+    public static partial void FillBinaryTargetTypeParseCustom(MutagenFrame frame, IMagicEffectInternal item)
+    {
+        // The frame is DATA's content, and the generated reader has just read Cast Type's (low) byte at 100
+        var dataLength = frame.TotalLength;
+        var start = frame.FinalLocation - dataLength;
+        var targetTypeAt = start + MagicEffect.TargetTypeOffset(dataLength);
+        var after = start + MagicEffect.AfterTargetTypeOffset(dataLength);
+        if (after > frame.FinalLocation)
+        {
+            frame.Position = frame.FinalLocation;
+            return;
+        }
+        frame.Position = targetTypeAt;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.TargetType));
+        item.TargetType = (TargetType)frame.ReadUInt8();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        frame.Position = after;
+    }
 }
 
 partial class MagicEffectBinaryWriteTranslation
@@ -221,10 +255,42 @@ partial class MagicEffectBinaryWriteTranslation
     {
         FormKeyBinaryTranslation.Instance.Write(writer, item.Archetype.AssociationKey);
     }
+
+    public static partial void WriteBinaryTargetTypeParseCustom(MutagenWriter writer, IMagicEffectGetter item)
+    {
+        // Always the 136-byte form: one byte
+        writer.Write((byte)item.TargetType);
+    }
 }
 
 partial class MagicEffectBinaryOverlay
 {
+    private int _dataLength = MagicEffect.DataLength;
+
+    partial void CustomFactoryEnd(OverlayStream stream, int finalPos, int offset)
+    {
+        // The values after Target Type sit six bytes later in the alternate form of DATA, so its size is needed before
+        // the first of them is read
+        var data = RecordSpanExtensions.TryFindSubrecord(
+            stream.RemainingMemory.Slice(0, finalPos - stream.Position),
+            _package.MetaData.Constants,
+            RecordTypes.DATA);
+        if (data is not { } pin) return;
+        _dataLength = pin.ContentLength;
+        TargetTypeParseEndingPos = (stream.Position - offset) + pin.Location + pin.HeaderLength + MagicEffect.AfterTargetTypeOffset(_dataLength);
+    }
+
+    public TargetType TargetType
+    {
+        get
+        {
+            if (!_DATALocation.HasValue) return default;
+            var loc = _DATALocation.Value.Min + MagicEffect.TargetTypeOffset(_dataLength);
+            // As the generated values: unset when DATA is too short to hold it
+            return _DATALocation.Value.Min + _dataLength > loc ? (TargetType)_recordData.Span[loc] : default;
+        }
+    }
+
     public partial IAMagicEffectArchetypeGetter GetArchetypeCustom()
     {
         if (!_DATALocation.HasValue) return new MagicEffectArchetype();
