@@ -518,6 +518,7 @@ namespace Mutagen.Bethesda.Starfield
                     PhotoModeFeature_Registration.Instance,
                     PlacedObjectMapMarker_Registration.Instance,
                     Planet_Registration.Instance,
+                    PlanetModelMaterialPermutation_Registration.Instance,
                     PlayerDialogueSceneAction_Registration.Instance,
                     ProgressionEvaluatorArgument_Registration.Instance,
                     Projectile_Registration.Instance,

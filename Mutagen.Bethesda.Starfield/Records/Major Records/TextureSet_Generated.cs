@@ -179,6 +179,11 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ITextureSetGetter.DistanceFieldAlpha => this.DistanceFieldAlpha;
         #endregion
+        #region Transmittance
+        public String? Transmittance { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ITextureSetGetter.Transmittance => this.Transmittance;
+        #endregion
         #region AmbientOcclusion
         public String? AmbientOcclusion { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -252,6 +257,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Detail2 = initialValue;
                 this.Detail3 = initialValue;
                 this.DistanceFieldAlpha = initialValue;
+                this.Transmittance = initialValue;
                 this.AmbientOcclusion = initialValue;
                 this.Opacity = initialValue;
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(initialValue, new Decal.Mask<TItem>(initialValue));
@@ -288,6 +294,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Detail2,
                 TItem Detail3,
                 TItem DistanceFieldAlpha,
+                TItem Transmittance,
                 TItem AmbientOcclusion,
                 TItem Opacity,
                 TItem Decal,
@@ -323,6 +330,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Detail2 = Detail2;
                 this.Detail3 = Detail3;
                 this.DistanceFieldAlpha = DistanceFieldAlpha;
+                this.Transmittance = Transmittance;
                 this.AmbientOcclusion = AmbientOcclusion;
                 this.Opacity = Opacity;
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(Decal, new Decal.Mask<TItem>(Decal));
@@ -358,6 +366,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Detail2;
             public TItem Detail3;
             public TItem DistanceFieldAlpha;
+            public TItem Transmittance;
             public TItem AmbientOcclusion;
             public TItem Opacity;
             public MaskItem<TItem, Decal.Mask<TItem>?>? Decal { get; set; }
@@ -395,6 +404,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Detail2, rhs.Detail2)) return false;
                 if (!object.Equals(this.Detail3, rhs.Detail3)) return false;
                 if (!object.Equals(this.DistanceFieldAlpha, rhs.DistanceFieldAlpha)) return false;
+                if (!object.Equals(this.Transmittance, rhs.Transmittance)) return false;
                 if (!object.Equals(this.AmbientOcclusion, rhs.AmbientOcclusion)) return false;
                 if (!object.Equals(this.Opacity, rhs.Opacity)) return false;
                 if (!object.Equals(this.Decal, rhs.Decal)) return false;
@@ -424,6 +434,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Detail2);
                 hash.Add(this.Detail3);
                 hash.Add(this.DistanceFieldAlpha);
+                hash.Add(this.Transmittance);
                 hash.Add(this.AmbientOcclusion);
                 hash.Add(this.Opacity);
                 hash.Add(this.Decal);
@@ -466,6 +477,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Detail2)) return false;
                 if (!eval(this.Detail3)) return false;
                 if (!eval(this.DistanceFieldAlpha)) return false;
+                if (!eval(this.Transmittance)) return false;
                 if (!eval(this.AmbientOcclusion)) return false;
                 if (!eval(this.Opacity)) return false;
                 if (Decal != null)
@@ -510,6 +522,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Detail2)) return true;
                 if (eval(this.Detail3)) return true;
                 if (eval(this.DistanceFieldAlpha)) return true;
+                if (eval(this.Transmittance)) return true;
                 if (eval(this.AmbientOcclusion)) return true;
                 if (eval(this.Opacity)) return true;
                 if (Decal != null)
@@ -553,6 +566,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Detail2 = eval(this.Detail2);
                 obj.Detail3 = eval(this.Detail3);
                 obj.DistanceFieldAlpha = eval(this.DistanceFieldAlpha);
+                obj.Transmittance = eval(this.Transmittance);
                 obj.AmbientOcclusion = eval(this.AmbientOcclusion);
                 obj.Opacity = eval(this.Opacity);
                 obj.Decal = this.Decal == null ? null : new MaskItem<R, Decal.Mask<R>?>(eval(this.Decal.Overall), this.Decal.Specific?.Translate(eval));
@@ -652,6 +666,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DistanceFieldAlpha, "DistanceFieldAlpha");
                     }
+                    if (printMask?.Transmittance ?? true)
+                    {
+                        sb.AppendItem(Transmittance, "Transmittance");
+                    }
                     if (printMask?.AmbientOcclusion ?? true)
                     {
                         sb.AppendItem(AmbientOcclusion, "AmbientOcclusion");
@@ -702,6 +720,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Detail2;
             public Exception? Detail3;
             public Exception? DistanceFieldAlpha;
+            public Exception? Transmittance;
             public Exception? AmbientOcclusion;
             public Exception? Opacity;
             public MaskItem<Exception?, Decal.ErrorMask?>? Decal;
@@ -753,6 +772,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Detail3;
                     case TextureSet_FieldIndex.DistanceFieldAlpha:
                         return DistanceFieldAlpha;
+                    case TextureSet_FieldIndex.Transmittance:
+                        return Transmittance;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         return AmbientOcclusion;
                     case TextureSet_FieldIndex.Opacity:
@@ -829,6 +850,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case TextureSet_FieldIndex.DistanceFieldAlpha:
                         this.DistanceFieldAlpha = ex;
+                        break;
+                    case TextureSet_FieldIndex.Transmittance:
+                        this.Transmittance = ex;
                         break;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         this.AmbientOcclusion = ex;
@@ -913,6 +937,9 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.DistanceFieldAlpha:
                         this.DistanceFieldAlpha = (Exception?)obj;
                         break;
+                    case TextureSet_FieldIndex.Transmittance:
+                        this.Transmittance = (Exception?)obj;
+                        break;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         this.AmbientOcclusion = (Exception?)obj;
                         break;
@@ -956,6 +983,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Detail2 != null) return true;
                 if (Detail3 != null) return true;
                 if (DistanceFieldAlpha != null) return true;
+                if (Transmittance != null) return true;
                 if (AmbientOcclusion != null) return true;
                 if (Opacity != null) return true;
                 if (Decal != null) return true;
@@ -1041,6 +1069,9 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DistanceFieldAlpha, "DistanceFieldAlpha");
                 }
                 {
+                    sb.AppendItem(Transmittance, "Transmittance");
+                }
+                {
                     sb.AppendItem(AmbientOcclusion, "AmbientOcclusion");
                 }
                 {
@@ -1080,6 +1111,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Detail2 = this.Detail2.Combine(rhs.Detail2);
                 ret.Detail3 = this.Detail3.Combine(rhs.Detail3);
                 ret.DistanceFieldAlpha = this.DistanceFieldAlpha.Combine(rhs.DistanceFieldAlpha);
+                ret.Transmittance = this.Transmittance.Combine(rhs.Transmittance);
                 ret.AmbientOcclusion = this.AmbientOcclusion.Combine(rhs.AmbientOcclusion);
                 ret.Opacity = this.Opacity.Combine(rhs.Opacity);
                 ret.Decal = this.Decal.Combine(rhs.Decal, (l, r) => l.Combine(r));
@@ -1126,6 +1158,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Detail2;
             public bool Detail3;
             public bool DistanceFieldAlpha;
+            public bool Transmittance;
             public bool AmbientOcclusion;
             public bool Opacity;
             public Decal.TranslationMask? Decal;
@@ -1156,6 +1189,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Detail2 = defaultOn;
                 this.Detail3 = defaultOn;
                 this.DistanceFieldAlpha = defaultOn;
+                this.Transmittance = defaultOn;
                 this.AmbientOcclusion = defaultOn;
                 this.Opacity = defaultOn;
                 this.Flags = defaultOn;
@@ -1186,6 +1220,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Detail2, null));
                 ret.Add((Detail3, null));
                 ret.Add((DistanceFieldAlpha, null));
+                ret.Add((Transmittance, null));
                 ret.Add((AmbientOcclusion, null));
                 ret.Add((Opacity, null));
                 ret.Add((Decal != null ? Decal.OnOverall : DefaultOn, Decal?.GetCrystal()));
@@ -1371,6 +1406,7 @@ namespace Mutagen.Bethesda.Starfield
         new String? Detail2 { get; set; }
         new String? Detail3 { get; set; }
         new String? DistanceFieldAlpha { get; set; }
+        new String? Transmittance { get; set; }
         new String? AmbientOcclusion { get; set; }
         new String? Opacity { get; set; }
         new Decal? Decal { get; set; }
@@ -1431,6 +1467,7 @@ namespace Mutagen.Bethesda.Starfield
         String? Detail2 { get; }
         String? Detail3 { get; }
         String? DistanceFieldAlpha { get; }
+        String? Transmittance { get; }
         String? AmbientOcclusion { get; }
         String? Opacity { get; }
         IDecalGetter? Decal { get; }
@@ -1633,11 +1670,12 @@ namespace Mutagen.Bethesda.Starfield
         Detail2 = 25,
         Detail3 = 26,
         DistanceFieldAlpha = 27,
-        AmbientOcclusion = 28,
-        Opacity = 29,
-        Decal = 30,
-        Flags = 31,
-        Material = 32,
+        Transmittance = 28,
+        AmbientOcclusion = 29,
+        Opacity = 30,
+        Decal = 31,
+        Flags = 32,
+        Material = 33,
     }
     #endregion
 
@@ -1648,9 +1686,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 24;
+        public const ushort AdditionalFieldCount = 25;
 
-        public const ushort FieldCount = 33;
+        public const ushort FieldCount = 34;
 
         public static readonly Type MaskType = typeof(TextureSet.Mask<>);
 
@@ -1704,6 +1742,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.TX15,
                 RecordTypes.TX16,
                 RecordTypes.TX17,
+                RecordTypes.TX18,
                 RecordTypes.TX19,
                 RecordTypes.DODT,
                 RecordTypes.DNAM,
@@ -1771,6 +1810,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Detail2 = default;
             item.Detail3 = default;
             item.DistanceFieldAlpha = default;
+            item.Transmittance = default;
             item.AmbientOcclusion = default;
             item.Opacity = default;
             item.Decal = null;
@@ -1884,6 +1924,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Detail2 = string.Equals(item.Detail2, rhs.Detail2);
             ret.Detail3 = string.Equals(item.Detail3, rhs.Detail3);
             ret.DistanceFieldAlpha = string.Equals(item.DistanceFieldAlpha, rhs.DistanceFieldAlpha);
+            ret.Transmittance = string.Equals(item.Transmittance, rhs.Transmittance);
             ret.AmbientOcclusion = string.Equals(item.AmbientOcclusion, rhs.AmbientOcclusion);
             ret.Opacity = string.Equals(item.Opacity, rhs.Opacity);
             ret.Decal = EqualsMaskHelper.EqualsHelper(
@@ -2034,6 +2075,11 @@ namespace Mutagen.Bethesda.Starfield
                 && item.DistanceFieldAlpha is {} DistanceFieldAlphaItem)
             {
                 sb.AppendItem(DistanceFieldAlphaItem, "DistanceFieldAlpha");
+            }
+            if ((printMask?.Transmittance ?? true)
+                && item.Transmittance is {} TransmittanceItem)
+            {
+                sb.AppendItem(TransmittanceItem, "Transmittance");
             }
             if ((printMask?.AmbientOcclusion ?? true)
                 && item.AmbientOcclusion is {} AmbientOcclusionItem)
@@ -2201,6 +2247,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.DistanceFieldAlpha, rhs.DistanceFieldAlpha)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Transmittance) ?? true))
+            {
+                if (!string.Equals(lhs.Transmittance, rhs.Transmittance)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.AmbientOcclusion) ?? true))
             {
                 if (!string.Equals(lhs.AmbientOcclusion, rhs.AmbientOcclusion)) return false;
@@ -2322,6 +2372,10 @@ namespace Mutagen.Bethesda.Starfield
             if (item.DistanceFieldAlpha is {} DistanceFieldAlphaitem)
             {
                 hash.Add(DistanceFieldAlphaitem);
+            }
+            if (item.Transmittance is {} Transmittanceitem)
+            {
+                hash.Add(Transmittanceitem);
             }
             if (item.AmbientOcclusion is {} AmbientOcclusionitem)
             {
@@ -2587,6 +2641,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.DistanceFieldAlpha) ?? true))
             {
                 item.DistanceFieldAlpha = rhs.DistanceFieldAlpha;
+            }
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Transmittance) ?? true))
+            {
+                item.Transmittance = rhs.Transmittance;
             }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.AmbientOcclusion) ?? true))
             {
@@ -2897,8 +2955,13 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.AmbientOcclusion,
+                item: item.Transmittance,
                 header: translationParams.ConvertToCustom(RecordTypes.TX17),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.AmbientOcclusion,
+                header: translationParams.ConvertToCustom(RecordTypes.TX18),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -3192,6 +3255,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TX17:
                 {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Transmittance");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Transmittance = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)TextureSet_FieldIndex.Transmittance;
+                }
+                case RecordTypeInts.TX18:
+                {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AmbientOcclusion");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.AmbientOcclusion = StringBinaryTranslation.Instance.Parse(
@@ -3383,6 +3457,10 @@ namespace Mutagen.Bethesda.Starfield
         private int? _DistanceFieldAlphaLocation;
         public String? DistanceFieldAlpha => _DistanceFieldAlphaLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DistanceFieldAlphaLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
+        #region Transmittance
+        private int? _TransmittanceLocation;
+        public String? Transmittance => _TransmittanceLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TransmittanceLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
         #region AmbientOcclusion
         private int? _AmbientOcclusionLocation;
         public String? AmbientOcclusion => _AmbientOcclusionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AmbientOcclusionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
@@ -3573,6 +3651,11 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)TextureSet_FieldIndex.DistanceFieldAlpha;
                 }
                 case RecordTypeInts.TX17:
+                {
+                    _TransmittanceLocation = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Transmittance;
+                }
+                case RecordTypeInts.TX18:
                 {
                     _AmbientOcclusionLocation = (stream.Position - offset);
                     return (int)TextureSet_FieldIndex.AmbientOcclusion;

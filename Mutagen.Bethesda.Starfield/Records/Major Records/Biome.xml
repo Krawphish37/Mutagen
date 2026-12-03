@@ -51,13 +51,29 @@
       <FormLink name="PackIn" >
         <Interface>IBiomeObjectPackInTarget</Interface>
       </FormLink>
-      <ByteArray name="Unknown1" byteLength="16" nullable="False" />
-      <Float name="Unknown2" />
-      <ByteArray name="Unknown3" byteLength="28" nullable="False" />
-      <Float name="Unknown4" />
-      <ByteArray name="Unknown5" byteLength="4" nullable="False" />
-      <Float name="ObjectDensity" />
-      <ByteArray name="Unknown6" byteLength="20" nullable="False" />
+      <!-- The object placement defaults, as OPDS holds them, with two differences in order: the footprint is last, and
+           the water distances are Above then Below. The game takes only Density from an entry (multiplied with the
+           object's own). Older entries keep the footprint two or three places earlier; the game reads all the one way -->
+      <Enum name="Flags" enumName="ObjectPaletteDefaults.Flag" byteLength="4" />
+      <Float name="SinkMeters" />
+      <Float name="SinkVariance" />
+      <Float name="XYOffsetVariance" />
+      <Float name="ScalePercent" />
+      <Float name="ScaleVariance" />
+      <Float name="AngleX" />
+      <Float name="AngleXVariance" />
+      <Float name="AngleY" />
+      <Float name="AngleYVariance" />
+      <Float name="AngleZ" />
+      <Float name="AngleZVariance" />
+      <Float name="SlopePercent" />
+      <Float name="SlopePercentVariance" />
+      <Float name="Density" />
+      <Float name="Frequency" />
+      <Float name="SlopeLimit" />
+      <Float name="DistanceAboveWater" />
+      <Float name="DistanceBelowWater" />
+      <Enum name="FootprintSize" enumName="ObjectPaletteDefaults.FootprintSizes" byteLength="4" />
     </Fields>
   </Object>
   <Object name="BiomeWaterData" objType="Subrecord" >

@@ -51,8 +51,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unknown1
-        public Int32 Unknown1 { get; set; } = default(Int32);
+        #region UnusedString
+        public String UnusedString { get; set; } = string.Empty;
         #endregion
         #region SpectralClass
         public String SpectralClass { get; set; } = string.Empty;
@@ -114,8 +114,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Asteroids
         public UInt32 Asteroids { get; set; } = default(UInt32);
         #endregion
-        #region Geostationary
-        public Boolean Geostationary { get; set; } = default(Boolean);
+        #region IceCaps
+        public Boolean IceCaps { get; set; } = default(Boolean);
         #endregion
         #region RandomSeed
         public UInt32 RandomSeed { get; set; } = default(UInt32);
@@ -162,7 +162,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Unknown1 = initialValue;
+                this.UnusedString = initialValue;
                 this.SpectralClass = initialValue;
                 this.CatalogueId = initialValue;
                 this.Life = initialValue;
@@ -183,13 +183,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.StartAngleInDegrees = initialValue;
                 this.YearLengthInDays = initialValue;
                 this.Asteroids = initialValue;
-                this.Geostationary = initialValue;
+                this.IceCaps = initialValue;
                 this.RandomSeed = initialValue;
                 this.Rings = initialValue;
             }
 
             public Mask(
-                TItem Unknown1,
+                TItem UnusedString,
                 TItem SpectralClass,
                 TItem CatalogueId,
                 TItem Life,
@@ -210,11 +210,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StartAngleInDegrees,
                 TItem YearLengthInDays,
                 TItem Asteroids,
-                TItem Geostationary,
+                TItem IceCaps,
                 TItem RandomSeed,
                 TItem Rings)
             {
-                this.Unknown1 = Unknown1;
+                this.UnusedString = UnusedString;
                 this.SpectralClass = SpectralClass;
                 this.CatalogueId = CatalogueId;
                 this.Life = Life;
@@ -235,7 +235,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.StartAngleInDegrees = StartAngleInDegrees;
                 this.YearLengthInDays = YearLengthInDays;
                 this.Asteroids = Asteroids;
-                this.Geostationary = Geostationary;
+                this.IceCaps = IceCaps;
                 this.RandomSeed = RandomSeed;
                 this.Rings = Rings;
             }
@@ -249,7 +249,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown1;
+            public TItem UnusedString;
             public TItem SpectralClass;
             public TItem CatalogueId;
             public TItem Life;
@@ -270,7 +270,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem StartAngleInDegrees;
             public TItem YearLengthInDays;
             public TItem Asteroids;
-            public TItem Geostationary;
+            public TItem IceCaps;
             public TItem RandomSeed;
             public TItem Rings;
             #endregion
@@ -285,7 +285,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.UnusedString, rhs.UnusedString)) return false;
                 if (!object.Equals(this.SpectralClass, rhs.SpectralClass)) return false;
                 if (!object.Equals(this.CatalogueId, rhs.CatalogueId)) return false;
                 if (!object.Equals(this.Life, rhs.Life)) return false;
@@ -306,7 +306,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.StartAngleInDegrees, rhs.StartAngleInDegrees)) return false;
                 if (!object.Equals(this.YearLengthInDays, rhs.YearLengthInDays)) return false;
                 if (!object.Equals(this.Asteroids, rhs.Asteroids)) return false;
-                if (!object.Equals(this.Geostationary, rhs.Geostationary)) return false;
+                if (!object.Equals(this.IceCaps, rhs.IceCaps)) return false;
                 if (!object.Equals(this.RandomSeed, rhs.RandomSeed)) return false;
                 if (!object.Equals(this.Rings, rhs.Rings)) return false;
                 return true;
@@ -314,7 +314,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown1);
+                hash.Add(this.UnusedString);
                 hash.Add(this.SpectralClass);
                 hash.Add(this.CatalogueId);
                 hash.Add(this.Life);
@@ -335,7 +335,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.StartAngleInDegrees);
                 hash.Add(this.YearLengthInDays);
                 hash.Add(this.Asteroids);
-                hash.Add(this.Geostationary);
+                hash.Add(this.IceCaps);
                 hash.Add(this.RandomSeed);
                 hash.Add(this.Rings);
                 return hash.ToHashCode();
@@ -346,7 +346,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.UnusedString)) return false;
                 if (!eval(this.SpectralClass)) return false;
                 if (!eval(this.CatalogueId)) return false;
                 if (!eval(this.Life)) return false;
@@ -367,7 +367,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.StartAngleInDegrees)) return false;
                 if (!eval(this.YearLengthInDays)) return false;
                 if (!eval(this.Asteroids)) return false;
-                if (!eval(this.Geostationary)) return false;
+                if (!eval(this.IceCaps)) return false;
                 if (!eval(this.RandomSeed)) return false;
                 if (!eval(this.Rings)) return false;
                 return true;
@@ -377,7 +377,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Unknown1)) return true;
+                if (eval(this.UnusedString)) return true;
                 if (eval(this.SpectralClass)) return true;
                 if (eval(this.CatalogueId)) return true;
                 if (eval(this.Life)) return true;
@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.StartAngleInDegrees)) return true;
                 if (eval(this.YearLengthInDays)) return true;
                 if (eval(this.Asteroids)) return true;
-                if (eval(this.Geostationary)) return true;
+                if (eval(this.IceCaps)) return true;
                 if (eval(this.RandomSeed)) return true;
                 if (eval(this.Rings)) return true;
                 return false;
@@ -415,7 +415,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Unknown1 = eval(this.Unknown1);
+                obj.UnusedString = eval(this.UnusedString);
                 obj.SpectralClass = eval(this.SpectralClass);
                 obj.CatalogueId = eval(this.CatalogueId);
                 obj.Life = eval(this.Life);
@@ -436,7 +436,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.StartAngleInDegrees = eval(this.StartAngleInDegrees);
                 obj.YearLengthInDays = eval(this.YearLengthInDays);
                 obj.Asteroids = eval(this.Asteroids);
-                obj.Geostationary = eval(this.Geostationary);
+                obj.IceCaps = eval(this.IceCaps);
                 obj.RandomSeed = eval(this.RandomSeed);
                 obj.Rings = eval(this.Rings);
             }
@@ -457,9 +457,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(PlanetDetails.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.UnusedString ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(UnusedString, "UnusedString");
                     }
                     if (printMask?.SpectralClass ?? true)
                     {
@@ -541,9 +541,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Asteroids, "Asteroids");
                     }
-                    if (printMask?.Geostationary ?? true)
+                    if (printMask?.IceCaps ?? true)
                     {
-                        sb.AppendItem(Geostationary, "Geostationary");
+                        sb.AppendItem(IceCaps, "IceCaps");
                     }
                     if (printMask?.RandomSeed ?? true)
                     {
@@ -577,7 +577,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Unknown1;
+            public Exception? UnusedString;
             public Exception? SpectralClass;
             public Exception? CatalogueId;
             public Exception? Life;
@@ -598,7 +598,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? StartAngleInDegrees;
             public Exception? YearLengthInDays;
             public Exception? Asteroids;
-            public Exception? Geostationary;
+            public Exception? IceCaps;
             public Exception? RandomSeed;
             public Exception? Rings;
             #endregion
@@ -609,8 +609,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetDetails_FieldIndex enu = (PlanetDetails_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetDetails_FieldIndex.Unknown1:
-                        return Unknown1;
+                    case PlanetDetails_FieldIndex.UnusedString:
+                        return UnusedString;
                     case PlanetDetails_FieldIndex.SpectralClass:
                         return SpectralClass;
                     case PlanetDetails_FieldIndex.CatalogueId:
@@ -651,8 +651,8 @@ namespace Mutagen.Bethesda.Starfield
                         return YearLengthInDays;
                     case PlanetDetails_FieldIndex.Asteroids:
                         return Asteroids;
-                    case PlanetDetails_FieldIndex.Geostationary:
-                        return Geostationary;
+                    case PlanetDetails_FieldIndex.IceCaps:
+                        return IceCaps;
                     case PlanetDetails_FieldIndex.RandomSeed:
                         return RandomSeed;
                     case PlanetDetails_FieldIndex.Rings:
@@ -667,8 +667,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetDetails_FieldIndex enu = (PlanetDetails_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetDetails_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case PlanetDetails_FieldIndex.UnusedString:
+                        this.UnusedString = ex;
                         break;
                     case PlanetDetails_FieldIndex.SpectralClass:
                         this.SpectralClass = ex;
@@ -730,8 +730,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetDetails_FieldIndex.Asteroids:
                         this.Asteroids = ex;
                         break;
-                    case PlanetDetails_FieldIndex.Geostationary:
-                        this.Geostationary = ex;
+                    case PlanetDetails_FieldIndex.IceCaps:
+                        this.IceCaps = ex;
                         break;
                     case PlanetDetails_FieldIndex.RandomSeed:
                         this.RandomSeed = ex;
@@ -749,8 +749,8 @@ namespace Mutagen.Bethesda.Starfield
                 PlanetDetails_FieldIndex enu = (PlanetDetails_FieldIndex)index;
                 switch (enu)
                 {
-                    case PlanetDetails_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case PlanetDetails_FieldIndex.UnusedString:
+                        this.UnusedString = (Exception?)obj;
                         break;
                     case PlanetDetails_FieldIndex.SpectralClass:
                         this.SpectralClass = (Exception?)obj;
@@ -812,8 +812,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlanetDetails_FieldIndex.Asteroids:
                         this.Asteroids = (Exception?)obj;
                         break;
-                    case PlanetDetails_FieldIndex.Geostationary:
-                        this.Geostationary = (Exception?)obj;
+                    case PlanetDetails_FieldIndex.IceCaps:
+                        this.IceCaps = (Exception?)obj;
                         break;
                     case PlanetDetails_FieldIndex.RandomSeed:
                         this.RandomSeed = (Exception?)obj;
@@ -829,7 +829,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown1 != null) return true;
+                if (UnusedString != null) return true;
                 if (SpectralClass != null) return true;
                 if (CatalogueId != null) return true;
                 if (Life != null) return true;
@@ -850,7 +850,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (StartAngleInDegrees != null) return true;
                 if (YearLengthInDays != null) return true;
                 if (Asteroids != null) return true;
-                if (Geostationary != null) return true;
+                if (IceCaps != null) return true;
                 if (RandomSeed != null) return true;
                 if (Rings != null) return true;
                 return false;
@@ -879,7 +879,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(UnusedString, "UnusedString");
                 }
                 {
                     sb.AppendItem(SpectralClass, "SpectralClass");
@@ -942,7 +942,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Asteroids, "Asteroids");
                 }
                 {
-                    sb.AppendItem(Geostationary, "Geostationary");
+                    sb.AppendItem(IceCaps, "IceCaps");
                 }
                 {
                     sb.AppendItem(RandomSeed, "RandomSeed");
@@ -958,7 +958,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.UnusedString = this.UnusedString.Combine(rhs.UnusedString);
                 ret.SpectralClass = this.SpectralClass.Combine(rhs.SpectralClass);
                 ret.CatalogueId = this.CatalogueId.Combine(rhs.CatalogueId);
                 ret.Life = this.Life.Combine(rhs.Life);
@@ -979,7 +979,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.StartAngleInDegrees = this.StartAngleInDegrees.Combine(rhs.StartAngleInDegrees);
                 ret.YearLengthInDays = this.YearLengthInDays.Combine(rhs.YearLengthInDays);
                 ret.Asteroids = this.Asteroids.Combine(rhs.Asteroids);
-                ret.Geostationary = this.Geostationary.Combine(rhs.Geostationary);
+                ret.IceCaps = this.IceCaps.Combine(rhs.IceCaps);
                 ret.RandomSeed = this.RandomSeed.Combine(rhs.RandomSeed);
                 ret.Rings = this.Rings.Combine(rhs.Rings);
                 return ret;
@@ -1005,7 +1005,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Unknown1;
+            public bool UnusedString;
             public bool SpectralClass;
             public bool CatalogueId;
             public bool Life;
@@ -1026,7 +1026,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool StartAngleInDegrees;
             public bool YearLengthInDays;
             public bool Asteroids;
-            public bool Geostationary;
+            public bool IceCaps;
             public bool RandomSeed;
             public bool Rings;
             #endregion
@@ -1038,7 +1038,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Unknown1 = defaultOn;
+                this.UnusedString = defaultOn;
                 this.SpectralClass = defaultOn;
                 this.CatalogueId = defaultOn;
                 this.Life = defaultOn;
@@ -1059,7 +1059,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.StartAngleInDegrees = defaultOn;
                 this.YearLengthInDays = defaultOn;
                 this.Asteroids = defaultOn;
-                this.Geostationary = defaultOn;
+                this.IceCaps = defaultOn;
                 this.RandomSeed = defaultOn;
                 this.Rings = defaultOn;
             }
@@ -1077,7 +1077,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Unknown1, null));
+                ret.Add((UnusedString, null));
                 ret.Add((SpectralClass, null));
                 ret.Add((CatalogueId, null));
                 ret.Add((Life, null));
@@ -1098,7 +1098,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((StartAngleInDegrees, null));
                 ret.Add((YearLengthInDays, null));
                 ret.Add((Asteroids, null));
-                ret.Add((Geostationary, null));
+                ret.Add((IceCaps, null));
                 ret.Add((RandomSeed, null));
                 ret.Add((Rings, null));
             }
@@ -1173,7 +1173,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IPlanetDetails>,
         IPlanetDetailsGetter
     {
-        new Int32 Unknown1 { get; set; }
+        new String UnusedString { get; set; }
         new String SpectralClass { get; set; }
         new String CatalogueId { get; set; }
         new String Life { get; set; }
@@ -1194,7 +1194,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single StartAngleInDegrees { get; set; }
         new Single YearLengthInDays { get; set; }
         new UInt32 Asteroids { get; set; }
-        new Boolean Geostationary { get; set; }
+        new Boolean IceCaps { get; set; }
         new UInt32 RandomSeed { get; set; }
         new Boolean Rings { get; set; }
     }
@@ -1211,7 +1211,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PlanetDetails_Registration.Instance;
-        Int32 Unknown1 { get; }
+        String UnusedString { get; }
         String SpectralClass { get; }
         String CatalogueId { get; }
         String Life { get; }
@@ -1232,7 +1232,7 @@ namespace Mutagen.Bethesda.Starfield
         Single StartAngleInDegrees { get; }
         Single YearLengthInDays { get; }
         UInt32 Asteroids { get; }
-        Boolean Geostationary { get; }
+        Boolean IceCaps { get; }
         UInt32 RandomSeed { get; }
         Boolean Rings { get; }
 
@@ -1404,7 +1404,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum PlanetDetails_FieldIndex
     {
-        Unknown1 = 0,
+        UnusedString = 0,
         SpectralClass = 1,
         CatalogueId = 2,
         Life = 3,
@@ -1425,7 +1425,7 @@ namespace Mutagen.Bethesda.Starfield
         StartAngleInDegrees = 18,
         YearLengthInDays = 19,
         Asteroids = 20,
-        Geostationary = 21,
+        IceCaps = 21,
         RandomSeed = 22,
         Rings = 23,
     }
@@ -1513,7 +1513,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPlanetDetails item)
         {
             ClearPartial();
-            item.Unknown1 = default(Int32);
+            item.UnusedString = string.Empty;
             item.SpectralClass = string.Empty;
             item.CatalogueId = string.Empty;
             item.Life = string.Empty;
@@ -1534,7 +1534,7 @@ namespace Mutagen.Bethesda.Starfield
             item.StartAngleInDegrees = default(Single);
             item.YearLengthInDays = default(Single);
             item.Asteroids = default(UInt32);
-            item.Geostationary = default(Boolean);
+            item.IceCaps = default(Boolean);
             item.RandomSeed = default(UInt32);
             item.Rings = default(Boolean);
         }
@@ -1590,7 +1590,7 @@ namespace Mutagen.Bethesda.Starfield
             PlanetDetails.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
+            ret.UnusedString = string.Equals(item.UnusedString, rhs.UnusedString);
             ret.SpectralClass = string.Equals(item.SpectralClass, rhs.SpectralClass);
             ret.CatalogueId = string.Equals(item.CatalogueId, rhs.CatalogueId);
             ret.Life = string.Equals(item.Life, rhs.Life);
@@ -1611,7 +1611,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.StartAngleInDegrees = item.StartAngleInDegrees.EqualsWithin(rhs.StartAngleInDegrees);
             ret.YearLengthInDays = item.YearLengthInDays.EqualsWithin(rhs.YearLengthInDays);
             ret.Asteroids = item.Asteroids == rhs.Asteroids;
-            ret.Geostationary = item.Geostationary == rhs.Geostationary;
+            ret.IceCaps = item.IceCaps == rhs.IceCaps;
             ret.RandomSeed = item.RandomSeed == rhs.RandomSeed;
             ret.Rings = item.Rings == rhs.Rings;
         }
@@ -1658,9 +1658,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             PlanetDetails.Mask<bool>? printMask = null)
         {
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.UnusedString ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.UnusedString, "UnusedString");
             }
             if (printMask?.SpectralClass ?? true)
             {
@@ -1742,9 +1742,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Asteroids, "Asteroids");
             }
-            if (printMask?.Geostationary ?? true)
+            if (printMask?.IceCaps ?? true)
             {
-                sb.AppendItem(item.Geostationary, "Geostationary");
+                sb.AppendItem(item.IceCaps, "IceCaps");
             }
             if (printMask?.RandomSeed ?? true)
             {
@@ -1763,9 +1763,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.UnusedString) ?? true))
             {
-                if (lhs.Unknown1 != rhs.Unknown1) return false;
+                if (!string.Equals(lhs.UnusedString, rhs.UnusedString)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.SpectralClass) ?? true))
             {
@@ -1847,9 +1847,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Asteroids != rhs.Asteroids) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.Geostationary) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.IceCaps) ?? true))
             {
-                if (lhs.Geostationary != rhs.Geostationary) return false;
+                if (lhs.IceCaps != rhs.IceCaps) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.RandomSeed) ?? true))
             {
@@ -1865,7 +1865,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IPlanetDetailsGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown1);
+            hash.Add(item.UnusedString);
             hash.Add(item.SpectralClass);
             hash.Add(item.CatalogueId);
             hash.Add(item.Life);
@@ -1886,7 +1886,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.StartAngleInDegrees);
             hash.Add(item.YearLengthInDays);
             hash.Add(item.Asteroids);
-            hash.Add(item.Geostationary);
+            hash.Add(item.IceCaps);
             hash.Add(item.RandomSeed);
             hash.Add(item.Rings);
             return hash.ToHashCode();
@@ -1921,9 +1921,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.UnusedString) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.UnusedString = rhs.UnusedString;
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.SpectralClass) ?? true))
             {
@@ -2005,9 +2005,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Asteroids = rhs.Asteroids;
             }
-            if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.Geostationary) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.IceCaps) ?? true))
             {
-                item.Geostationary = rhs.Geostationary;
+                item.IceCaps = rhs.IceCaps;
             }
             if ((copyMask?.GetShouldTranslate((int)PlanetDetails_FieldIndex.RandomSeed) ?? true))
             {
@@ -2125,7 +2125,10 @@ namespace Mutagen.Bethesda.Starfield
             IPlanetDetailsGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Unknown1);
+            StringBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.UnusedString,
+                binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.SpectralClass,
@@ -2186,7 +2189,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.YearLengthInDays);
             writer.Write(item.Asteroids);
-            writer.Write(item.Geostationary, length: 4);
+            writer.Write(item.IceCaps, length: 4);
             writer.Write(item.RandomSeed);
             writer.Write(item.Rings, length: 4);
         }
@@ -2229,8 +2232,11 @@ namespace Mutagen.Bethesda.Starfield
             IPlanetDetails item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedString");
+            item.UnusedString = StringBinaryTranslation.Instance.Parse(
+                reader: frame,
+                stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
+                parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SpectralClass");
             item.SpectralClass = StringBinaryTranslation.Instance.Parse(
@@ -2316,8 +2322,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Asteroids");
             item.Asteroids = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Geostationary");
-            item.Geostationary = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IceCaps");
+            item.IceCaps = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
                 reader: frame,
                 byteLength: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -2394,9 +2400,12 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Int32 Unknown1 => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
+        #region UnusedString
+        public String UnusedString => BinaryStringUtility.ParsePrependedString(_structData.Slice(0x0), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int UnusedStringEndingPos;
+        #endregion
         #region SpectralClass
-        public String SpectralClass => BinaryStringUtility.ParsePrependedString(_structData.Slice(0x4), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        public String SpectralClass => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnusedStringEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
         protected int SpectralClassEndingPos;
         #endregion
         #region CatalogueId
@@ -2439,7 +2448,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single StartAngleInDegrees => _structData.Slice(SpecialEndingPos + 0x2C, 0x4).Float();
         public Single YearLengthInDays => _structData.Slice(SpecialEndingPos + 0x30, 0x4).Float();
         public UInt32 Asteroids => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(SpecialEndingPos + 0x34, 0x4));
-        public Boolean Geostationary => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(SpecialEndingPos + 0x38, 0x4)) >= 1;
+        public Boolean IceCaps => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(SpecialEndingPos + 0x38, 0x4)) >= 1;
         public UInt32 RandomSeed => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(SpecialEndingPos + 0x3C, 0x4));
         public Boolean Rings => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(SpecialEndingPos + 0x40, 0x4)) >= 1;
         partial void CustomFactoryEnd(
@@ -2462,7 +2471,8 @@ namespace Mutagen.Bethesda.Starfield
             PlanetDetailsBinaryOverlay ret,
             BinaryOverlayFactoryPackage package)
         {
-            ret.SpectralClassEndingPos = 0x4 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x4)) + 4;
+            ret.UnusedStringEndingPos = BinaryPrimitives.ReadInt32LittleEndian(ret._structData) + 4;
+            ret.SpectralClassEndingPos = ret.UnusedStringEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnusedStringEndingPos)) + 4;
             ret.CatalogueIdEndingPos = ret.SpectralClassEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.SpectralClassEndingPos)) + 4;
             ret.LifeEndingPos = ret.CatalogueIdEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.CatalogueIdEndingPos)) + 4;
             ret.MagnetosphereEndingPos = ret.LifeEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.LifeEndingPos)) + 4;

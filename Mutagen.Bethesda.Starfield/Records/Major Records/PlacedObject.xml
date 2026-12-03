@@ -285,6 +285,8 @@
       <FormLink name="GroupMarkerReference" refName="PlacedObject" recordType="HNAM" />
       <Bool name="IsGroupMarker" recordType="INAM" byteLength="2" />
       <FormLink name="PackIn" refName="PackIn" recordType="JNAM" />
+      <!-- Loaded and saved by the Creation Kit; what it links to is not known. In no plugin -->
+      <FormLink name="KNAM" refName="StarfieldMajorRecord" recordType="KNAM" unknown="true" />
       <UInt32 name="GroupNumber" recordType="LNAM" />
       <Bool name="OneMotion" boolAsMarker="XGOM" />
     </Fields>
@@ -307,8 +309,13 @@
   </Object>
   <Object name="PlacedObjectLightColor" objType="Subrecord" recordType="XLCD">
     <Fields>
+      <!-- Added to the base light's colour as one 32-bit number: a difference, not a colour of its own -->
       <Color name="Color" />
-      <Int64 name="Unknown" />
+      <!-- Added to the base light's temperature -->
+      <Int32 name="LightTemperatureOffset" />
+      <!-- "Use PBR Values": 0 or 1, but 34 references hold stray values, so it stays a byte -->
+      <UInt8 name="UsePbrValues" />
+      <ByteArray name="Unused" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="PlacedObjectGoboAnimatedProperties" objType="Subrecord" recordType="XLGD">

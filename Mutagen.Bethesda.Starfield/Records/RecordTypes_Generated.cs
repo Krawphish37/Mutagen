@@ -1107,6 +1107,7 @@ public partial class RecordTypes
     public static readonly RecordType TX15 = new(0x35315854);
     public static readonly RecordType TX16 = new(0x36315854);
     public static readonly RecordType TX17 = new(0x37315854);
+    public static readonly RecordType TX18 = new(0x38315854);
     public static readonly RecordType TX19 = new(0x39315854);
     public static readonly RecordType TXST = new(0x54535854);
     public static readonly RecordType UNAM = new(0x4D414E55);

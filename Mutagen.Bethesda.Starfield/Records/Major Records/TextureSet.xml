@@ -22,7 +22,9 @@
       <String name="Detail2" recordType="TX14" />
       <String name="Detail3" recordType="TX15" />
       <String name="DistanceFieldAlpha" recordType="TX16" />
-      <String name="AmbientOcclusion" recordType="TX17" />
+      <!-- TX17 is the engine's slot 17, Transmittance; ambient occlusion is slot 9, stored as TX18 -->
+      <String name="Transmittance" recordType="TX17" />
+      <String name="AmbientOcclusion" recordType="TX18" />
       <String name="Opacity" recordType="TX19" />
       <RefDirect name="Decal" refName="Decal" />
       <Enum name="Flags" enumName="TextureSet.Flag" byteLength="2" recordType="DNAM" nullable="false" />

@@ -13,6 +13,30 @@ using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
 
+public partial class CellLighting
+{
+    /// <summary>
+    /// A set bit takes the value from the cell's lighting template. The game tests AmbientColor, DirectionalColor,
+    /// FogColor and DirectionalRotation; the other names are Fallout 4's for the same bits. Bits 11 to 23 also occur
+    /// and are not named.
+    /// </summary>
+    [Flags]
+    public enum InheritFlag : uint
+    {
+        AmbientColor = 0x0001,
+        DirectionalColor = 0x0002,
+        FogColor = 0x0004,
+        FogNear = 0x0008,
+        FogFar = 0x0010,
+        DirectionalRotation = 0x0020,
+        DirectionalFade = 0x0040,
+        ClipDistance = 0x0080,
+        FogPower = 0x0100,
+        FogMax = 0x0200,
+        LightFadeDistances = 0x0400,
+    }
+}
+
 public partial class Cell
 {
     [Flags]

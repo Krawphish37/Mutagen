@@ -7149,5 +7149,8 @@
     <Compile Include="Records\Major Records\WeatherSound_Generated.cs">
       <DependentUpon>Weather.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\PlanetModelMaterialPermutation_Generated.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

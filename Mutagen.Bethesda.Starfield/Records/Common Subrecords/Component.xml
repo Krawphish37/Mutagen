@@ -79,15 +79,21 @@
   </Object>
   <Object name="PlanetModelComponentXMPM" objType="Subrecord" recordType="XMPM">
     <Fields>
-      <List name="UnknownStrings" counterLength="2">
-        <String binaryType="PrependLengthUShort" />
-      </List>
-      <RefList name="UnknownSubItems" counterLength="2" refName="PlanetModelComponentXMPMSubItem" />
+      <!-- The game's TESModel::LayeredMaterialPermutation list: each permutation is a name, then its own counted list
+           of materials. Every planet has one, named "default" -->
+      <RefList name="MaterialPermutations" counterLength="2" refName="PlanetModelMaterialPermutation" />
+    </Fields>
+  </Object>
+  <Object name="PlanetModelMaterialPermutation" objType="Subrecord">
+    <Fields>
+      <String name="Name" binaryType="PrependLengthUShort" />
+      <RefList name="Materials" counterLength="2" refName="PlanetModelComponentXMPMSubItem" />
     </Fields>
   </Object>
   <Object name="PlanetModelComponentXMPMSubItem" objType="Subrecord">
     <Fields>
-      <String name="ResourceID" binaryType="PrependLengthUShort" />
+      <!-- Such as planet_mesh:0 -->
+      <String name="MeshPart" binaryType="PrependLengthUShort" />
       <UInt32 name="FileHash" />
       <String name="Extension" binaryType="NullTerminate" />
       <UInt32 name="FolderHash" />

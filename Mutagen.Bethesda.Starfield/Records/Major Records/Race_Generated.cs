@@ -267,30 +267,14 @@ namespace Mutagen.Bethesda.Starfield
         #region AngularTolerance
         public Single AngularTolerance { get; set; } = default(Single);
         #endregion
-        #region Unknown1
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown1 = new byte[28];
-        public MemorySlice<Byte> Unknown1
-        {
-            get => _Unknown1;
-            set => this._Unknown1 = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IRaceGetter.Unknown1 => this.Unknown1;
+        #region MountOffset
+        public P3Float MountOffset { get; set; } = default(P3Float);
         #endregion
-        #region Unknown2
-        public Single Unknown2 { get; set; } = default(Single);
+        #region DismountOffset
+        public P3Float DismountOffset { get; set; } = default(P3Float);
         #endregion
-        #region Unknown3
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown3 = new byte[4];
-        public MemorySlice<Byte> Unknown3
-        {
-            get => _Unknown3;
-            set => this._Unknown3 = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IRaceGetter.Unknown3 => this.Unknown3;
+        #region MountCameraOffset
+        public P3Float MountCameraOffset { get; set; } = default(P3Float);
         #endregion
         #region PipboyBipedObject
         public static readonly BipedObject PipboyBipedObjectDefault = BipedObject.None;
@@ -705,9 +689,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.FlightRadius = initialValue;
                 this.AngularAccelerationRate = initialValue;
                 this.AngularTolerance = initialValue;
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
-                this.Unknown3 = initialValue;
+                this.MountOffset = initialValue;
+                this.DismountOffset = initialValue;
+                this.MountCameraOffset = initialValue;
                 this.PipboyBipedObject = initialValue;
                 this.XpValue = initialValue;
                 this.OnCrippleDebrisScale = initialValue;
@@ -803,9 +787,9 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FlightRadius,
                 TItem AngularAccelerationRate,
                 TItem AngularTolerance,
-                TItem Unknown1,
-                TItem Unknown2,
-                TItem Unknown3,
+                TItem MountOffset,
+                TItem DismountOffset,
+                TItem MountCameraOffset,
                 TItem PipboyBipedObject,
                 TItem XpValue,
                 TItem OnCrippleDebrisScale,
@@ -900,9 +884,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.FlightRadius = FlightRadius;
                 this.AngularAccelerationRate = AngularAccelerationRate;
                 this.AngularTolerance = AngularTolerance;
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
-                this.Unknown3 = Unknown3;
+                this.MountOffset = MountOffset;
+                this.DismountOffset = DismountOffset;
+                this.MountCameraOffset = MountCameraOffset;
                 this.PipboyBipedObject = PipboyBipedObject;
                 this.XpValue = XpValue;
                 this.OnCrippleDebrisScale = OnCrippleDebrisScale;
@@ -997,9 +981,9 @@ namespace Mutagen.Bethesda.Starfield
             public TItem FlightRadius;
             public TItem AngularAccelerationRate;
             public TItem AngularTolerance;
-            public TItem Unknown1;
-            public TItem Unknown2;
-            public TItem Unknown3;
+            public TItem MountOffset;
+            public TItem DismountOffset;
+            public TItem MountCameraOffset;
             public TItem PipboyBipedObject;
             public TItem XpValue;
             public TItem OnCrippleDebrisScale;
@@ -1096,9 +1080,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FlightRadius, rhs.FlightRadius)) return false;
                 if (!object.Equals(this.AngularAccelerationRate, rhs.AngularAccelerationRate)) return false;
                 if (!object.Equals(this.AngularTolerance, rhs.AngularTolerance)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.MountOffset, rhs.MountOffset)) return false;
+                if (!object.Equals(this.DismountOffset, rhs.DismountOffset)) return false;
+                if (!object.Equals(this.MountCameraOffset, rhs.MountCameraOffset)) return false;
                 if (!object.Equals(this.PipboyBipedObject, rhs.PipboyBipedObject)) return false;
                 if (!object.Equals(this.XpValue, rhs.XpValue)) return false;
                 if (!object.Equals(this.OnCrippleDebrisScale, rhs.OnCrippleDebrisScale)) return false;
@@ -1187,9 +1171,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FlightRadius);
                 hash.Add(this.AngularAccelerationRate);
                 hash.Add(this.AngularTolerance);
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
-                hash.Add(this.Unknown3);
+                hash.Add(this.MountOffset);
+                hash.Add(this.DismountOffset);
+                hash.Add(this.MountCameraOffset);
                 hash.Add(this.PipboyBipedObject);
                 hash.Add(this.XpValue);
                 hash.Add(this.OnCrippleDebrisScale);
@@ -1331,9 +1315,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.FlightRadius)) return false;
                 if (!eval(this.AngularAccelerationRate)) return false;
                 if (!eval(this.AngularTolerance)) return false;
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.MountOffset)) return false;
+                if (!eval(this.DismountOffset)) return false;
+                if (!eval(this.MountCameraOffset)) return false;
                 if (!eval(this.PipboyBipedObject)) return false;
                 if (!eval(this.XpValue)) return false;
                 if (!eval(this.OnCrippleDebrisScale)) return false;
@@ -1568,9 +1552,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.FlightRadius)) return true;
                 if (eval(this.AngularAccelerationRate)) return true;
                 if (eval(this.AngularTolerance)) return true;
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
-                if (eval(this.Unknown3)) return true;
+                if (eval(this.MountOffset)) return true;
+                if (eval(this.DismountOffset)) return true;
+                if (eval(this.MountCameraOffset)) return true;
                 if (eval(this.PipboyBipedObject)) return true;
                 if (eval(this.XpValue)) return true;
                 if (eval(this.OnCrippleDebrisScale)) return true;
@@ -1823,9 +1807,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.FlightRadius = eval(this.FlightRadius);
                 obj.AngularAccelerationRate = eval(this.AngularAccelerationRate);
                 obj.AngularTolerance = eval(this.AngularTolerance);
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
-                obj.Unknown3 = eval(this.Unknown3);
+                obj.MountOffset = eval(this.MountOffset);
+                obj.DismountOffset = eval(this.DismountOffset);
+                obj.MountCameraOffset = eval(this.MountCameraOffset);
                 obj.PipboyBipedObject = eval(this.PipboyBipedObject);
                 obj.XpValue = eval(this.XpValue);
                 obj.OnCrippleDebrisScale = eval(this.OnCrippleDebrisScale);
@@ -2181,17 +2165,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(AngularTolerance, "AngularTolerance");
                     }
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.MountOffset ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(MountOffset, "MountOffset");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.DismountOffset ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(DismountOffset, "DismountOffset");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.MountCameraOffset ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(MountCameraOffset, "MountCameraOffset");
                     }
                     if (printMask?.PipboyBipedObject ?? true)
                     {
@@ -2583,9 +2567,9 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? FlightRadius;
             public Exception? AngularAccelerationRate;
             public Exception? AngularTolerance;
-            public Exception? Unknown1;
-            public Exception? Unknown2;
-            public Exception? Unknown3;
+            public Exception? MountOffset;
+            public Exception? DismountOffset;
+            public Exception? MountCameraOffset;
             public Exception? PipboyBipedObject;
             public Exception? XpValue;
             public Exception? OnCrippleDebrisScale;
@@ -2704,12 +2688,12 @@ namespace Mutagen.Bethesda.Starfield
                         return AngularAccelerationRate;
                     case Race_FieldIndex.AngularTolerance:
                         return AngularTolerance;
-                    case Race_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case Race_FieldIndex.Unknown2:
-                        return Unknown2;
-                    case Race_FieldIndex.Unknown3:
-                        return Unknown3;
+                    case Race_FieldIndex.MountOffset:
+                        return MountOffset;
+                    case Race_FieldIndex.DismountOffset:
+                        return DismountOffset;
+                    case Race_FieldIndex.MountCameraOffset:
+                        return MountCameraOffset;
                     case Race_FieldIndex.PipboyBipedObject:
                         return PipboyBipedObject;
                     case Race_FieldIndex.XpValue:
@@ -2913,14 +2897,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.AngularTolerance:
                         this.AngularTolerance = ex;
                         break;
-                    case Race_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case Race_FieldIndex.MountOffset:
+                        this.MountOffset = ex;
                         break;
-                    case Race_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case Race_FieldIndex.DismountOffset:
+                        this.DismountOffset = ex;
                         break;
-                    case Race_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case Race_FieldIndex.MountCameraOffset:
+                        this.MountCameraOffset = ex;
                         break;
                     case Race_FieldIndex.PipboyBipedObject:
                         this.PipboyBipedObject = ex;
@@ -3182,14 +3166,14 @@ namespace Mutagen.Bethesda.Starfield
                     case Race_FieldIndex.AngularTolerance:
                         this.AngularTolerance = (Exception?)obj;
                         break;
-                    case Race_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case Race_FieldIndex.MountOffset:
+                        this.MountOffset = (Exception?)obj;
                         break;
-                    case Race_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case Race_FieldIndex.DismountOffset:
+                        this.DismountOffset = (Exception?)obj;
                         break;
-                    case Race_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case Race_FieldIndex.MountCameraOffset:
+                        this.MountCameraOffset = (Exception?)obj;
                         break;
                     case Race_FieldIndex.PipboyBipedObject:
                         this.PipboyBipedObject = (Exception?)obj;
@@ -3395,9 +3379,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (FlightRadius != null) return true;
                 if (AngularAccelerationRate != null) return true;
                 if (AngularTolerance != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
-                if (Unknown3 != null) return true;
+                if (MountOffset != null) return true;
+                if (DismountOffset != null) return true;
+                if (MountCameraOffset != null) return true;
                 if (PipboyBipedObject != null) return true;
                 if (XpValue != null) return true;
                 if (OnCrippleDebrisScale != null) return true;
@@ -3624,13 +3608,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(AngularTolerance, "AngularTolerance");
                 }
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(MountOffset, "MountOffset");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(DismountOffset, "DismountOffset");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(MountCameraOffset, "MountCameraOffset");
                 }
                 {
                     sb.AppendItem(PipboyBipedObject, "PipboyBipedObject");
@@ -3959,9 +3943,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FlightRadius = this.FlightRadius.Combine(rhs.FlightRadius);
                 ret.AngularAccelerationRate = this.AngularAccelerationRate.Combine(rhs.AngularAccelerationRate);
                 ret.AngularTolerance = this.AngularTolerance.Combine(rhs.AngularTolerance);
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.MountOffset = this.MountOffset.Combine(rhs.MountOffset);
+                ret.DismountOffset = this.DismountOffset.Combine(rhs.DismountOffset);
+                ret.MountCameraOffset = this.MountCameraOffset.Combine(rhs.MountCameraOffset);
                 ret.PipboyBipedObject = this.PipboyBipedObject.Combine(rhs.PipboyBipedObject);
                 ret.XpValue = this.XpValue.Combine(rhs.XpValue);
                 ret.OnCrippleDebrisScale = this.OnCrippleDebrisScale.Combine(rhs.OnCrippleDebrisScale);
@@ -4067,9 +4051,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool FlightRadius;
             public bool AngularAccelerationRate;
             public bool AngularTolerance;
-            public bool Unknown1;
-            public bool Unknown2;
-            public bool Unknown3;
+            public bool MountOffset;
+            public bool DismountOffset;
+            public bool MountCameraOffset;
             public bool PipboyBipedObject;
             public bool XpValue;
             public bool OnCrippleDebrisScale;
@@ -4156,9 +4140,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.FlightRadius = defaultOn;
                 this.AngularAccelerationRate = defaultOn;
                 this.AngularTolerance = defaultOn;
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
-                this.Unknown3 = defaultOn;
+                this.MountOffset = defaultOn;
+                this.DismountOffset = defaultOn;
+                this.MountCameraOffset = defaultOn;
                 this.PipboyBipedObject = defaultOn;
                 this.XpValue = defaultOn;
                 this.OnCrippleDebrisScale = defaultOn;
@@ -4236,9 +4220,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FlightRadius, null));
                 ret.Add((AngularAccelerationRate, null));
                 ret.Add((AngularTolerance, null));
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
-                ret.Add((Unknown3, null));
+                ret.Add((MountOffset, null));
+                ret.Add((DismountOffset, null));
+                ret.Add((MountCameraOffset, null));
                 ret.Add((PipboyBipedObject, null));
                 ret.Add((XpValue, null));
                 ret.Add((OnCrippleDebrisScale, null));
@@ -4491,9 +4475,9 @@ namespace Mutagen.Bethesda.Starfield
         new Single FlightRadius { get; set; }
         new Single AngularAccelerationRate { get; set; }
         new Single AngularTolerance { get; set; }
-        new MemorySlice<Byte> Unknown1 { get; set; }
-        new Single Unknown2 { get; set; }
-        new MemorySlice<Byte> Unknown3 { get; set; }
+        new P3Float MountOffset { get; set; }
+        new P3Float DismountOffset { get; set; }
+        new P3Float MountCameraOffset { get; set; }
         new BipedObject PipboyBipedObject { get; set; }
         new Int16 XpValue { get; set; }
         new Single OnCrippleDebrisScale { get; set; }
@@ -4627,9 +4611,9 @@ namespace Mutagen.Bethesda.Starfield
         Single FlightRadius { get; }
         Single AngularAccelerationRate { get; }
         Single AngularTolerance { get; }
-        ReadOnlyMemorySlice<Byte> Unknown1 { get; }
-        Single Unknown2 { get; }
-        ReadOnlyMemorySlice<Byte> Unknown3 { get; }
+        P3Float MountOffset { get; }
+        P3Float DismountOffset { get; }
+        P3Float MountCameraOffset { get; }
         BipedObject PipboyBipedObject { get; }
         Int16 XpValue { get; }
         Single OnCrippleDebrisScale { get; }
@@ -4891,9 +4875,9 @@ namespace Mutagen.Bethesda.Starfield
         FlightRadius = 33,
         AngularAccelerationRate = 34,
         AngularTolerance = 35,
-        Unknown1 = 36,
-        Unknown2 = 37,
-        Unknown3 = 38,
+        MountOffset = 36,
+        DismountOffset = 37,
+        MountCameraOffset = 38,
         PipboyBipedObject = 39,
         XpValue = 40,
         OnCrippleDebrisScale = 41,
@@ -5145,9 +5129,9 @@ namespace Mutagen.Bethesda.Starfield
             item.FlightRadius = default(Single);
             item.AngularAccelerationRate = default(Single);
             item.AngularTolerance = default(Single);
-            item.Unknown1 = new byte[28];
-            item.Unknown2 = default(Single);
-            item.Unknown3 = new byte[4];
+            item.MountOffset = default(P3Float);
+            item.DismountOffset = default(P3Float);
+            item.MountCameraOffset = default(P3Float);
             item.PipboyBipedObject = Race.PipboyBipedObjectDefault;
             item.XpValue = default(Int16);
             item.OnCrippleDebrisScale = default(Single);
@@ -5409,9 +5393,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.FlightRadius = item.FlightRadius.EqualsWithin(rhs.FlightRadius);
             ret.AngularAccelerationRate = item.AngularAccelerationRate.EqualsWithin(rhs.AngularAccelerationRate);
             ret.AngularTolerance = item.AngularTolerance.EqualsWithin(rhs.AngularTolerance);
-            ret.Unknown1 = MemoryExtensions.SequenceEqual(item.Unknown1.Span, rhs.Unknown1.Span);
-            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
-            ret.Unknown3 = MemoryExtensions.SequenceEqual(item.Unknown3.Span, rhs.Unknown3.Span);
+            ret.MountOffset = item.MountOffset.Equals(rhs.MountOffset);
+            ret.DismountOffset = item.DismountOffset.Equals(rhs.DismountOffset);
+            ret.MountCameraOffset = item.MountCameraOffset.Equals(rhs.MountCameraOffset);
             ret.PipboyBipedObject = item.PipboyBipedObject == rhs.PipboyBipedObject;
             ret.XpValue = item.XpValue == rhs.XpValue;
             ret.OnCrippleDebrisScale = item.OnCrippleDebrisScale.EqualsWithin(rhs.OnCrippleDebrisScale);
@@ -5719,17 +5703,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.AngularTolerance, "AngularTolerance");
             }
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.MountOffset ?? true)
             {
-                sb.AppendLine($"Unknown1 => {SpanExt.ToHexString(item.Unknown1)}");
+                sb.AppendItem(item.MountOffset, "MountOffset");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.DismountOffset ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.DismountOffset, "DismountOffset");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.MountCameraOffset ?? true)
             {
-                sb.AppendLine($"Unknown3 => {SpanExt.ToHexString(item.Unknown3)}");
+                sb.AppendItem(item.MountCameraOffset, "MountCameraOffset");
             }
             if (printMask?.PipboyBipedObject ?? true)
             {
@@ -6206,17 +6190,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AngularTolerance.EqualsWithin(rhs.AngularTolerance)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MountOffset) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown1.Span, rhs.Unknown1.Span)) return false;
+                if (!lhs.MountOffset.Equals(rhs.MountOffset)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.DismountOffset) ?? true))
             {
-                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+                if (!lhs.DismountOffset.Equals(rhs.DismountOffset)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.MountCameraOffset) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown3.Span, rhs.Unknown3.Span)) return false;
+                if (!lhs.MountCameraOffset.Equals(rhs.MountCameraOffset)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.PipboyBipedObject) ?? true))
             {
@@ -6535,9 +6519,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.FlightRadius);
             hash.Add(item.AngularAccelerationRate);
             hash.Add(item.AngularTolerance);
-            hash.AddBytes(item.Unknown1);
-            hash.Add(item.Unknown2);
-            hash.AddBytes(item.Unknown3);
+            hash.Add(item.MountOffset);
+            hash.Add(item.DismountOffset);
+            hash.Add(item.MountCameraOffset);
             hash.Add(item.PipboyBipedObject);
             hash.Add(item.XpValue);
             hash.Add(item.OnCrippleDebrisScale);
@@ -7179,17 +7163,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.AngularTolerance = rhs.AngularTolerance;
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MountOffset) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1.ToArray();
+                item.MountOffset = rhs.MountOffset;
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.DismountOffset) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.DismountOffset = rhs.DismountOffset;
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MountCameraOffset) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3.ToArray();
+                item.MountCameraOffset = rhs.MountCameraOffset;
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.PipboyBipedObject) ?? true))
             {
@@ -7968,15 +7952,15 @@ namespace Mutagen.Bethesda.Starfield
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.AngularTolerance);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unknown1);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    item: item.MountOffset);
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unknown2);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    item: item.DismountOffset);
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unknown3);
+                    item: item.MountCameraOffset);
                 EnumBinaryTranslation<BipedObject, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.PipboyBipedObject,
@@ -8619,15 +8603,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AngularTolerance");
                     item.AngularTolerance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
-                    item.Unknown1 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(28));
+                    if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MountOffset");
+                    item.MountOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
-                    item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DismountOffset");
+                    item.DismountOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
-                    item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(4));
+                    if (dataFrame.Remaining < 12) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MountCameraOffset");
+                    item.MountCameraOffset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "PipboyBipedObject");
@@ -9404,20 +9390,20 @@ namespace Mutagen.Bethesda.Starfield
         private bool _AngularTolerance_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _AngularToleranceLocation + 1 >= 4;
         public Single AngularTolerance => _AngularTolerance_IsSet ? _recordData.Slice(_AngularToleranceLocation, 4).Float() : default(Single);
         #endregion
-        #region Unknown1
-        private int _Unknown1Location => _DAT2Location!.Value.Min + 0x5C;
-        private bool _Unknown1_IsSet => _DAT2Location.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown1 => _Unknown1_IsSet ? _recordData.Span.Slice(_Unknown1Location, 28).ToArray() : new byte[28];
+        #region MountOffset
+        private int _MountOffsetLocation => _DAT2Location!.Value.Min + 0x5C;
+        private bool _MountOffset_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _MountOffsetLocation + 1 >= 12;
+        public P3Float MountOffset => _MountOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_MountOffsetLocation, 12)) : default(P3Float);
         #endregion
-        #region Unknown2
-        private int _Unknown2Location => _DAT2Location!.Value.Min + 0x78;
-        private bool _Unknown2_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _Unknown2Location + 1 >= 4;
-        public Single Unknown2 => _Unknown2_IsSet ? _recordData.Slice(_Unknown2Location, 4).Float() : default(Single);
+        #region DismountOffset
+        private int _DismountOffsetLocation => _DAT2Location!.Value.Min + 0x68;
+        private bool _DismountOffset_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _DismountOffsetLocation + 1 >= 12;
+        public P3Float DismountOffset => _DismountOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_DismountOffsetLocation, 12)) : default(P3Float);
         #endregion
-        #region Unknown3
-        private int _Unknown3Location => _DAT2Location!.Value.Min + 0x7C;
-        private bool _Unknown3_IsSet => _DAT2Location.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown3 => _Unknown3_IsSet ? _recordData.Span.Slice(_Unknown3Location, 4).ToArray() : UtilityTranslation.Zeros.Slice(0, 4);
+        #region MountCameraOffset
+        private int _MountCameraOffsetLocation => _DAT2Location!.Value.Min + 0x74;
+        private bool _MountCameraOffset_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _MountCameraOffsetLocation + 1 >= 12;
+        public P3Float MountCameraOffset => _MountCameraOffset_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_MountCameraOffsetLocation, 12)) : default(P3Float);
         #endregion
         #region PipboyBipedObject
         private int _PipboyBipedObjectLocation => _DAT2Location!.Value.Min + 0x80;

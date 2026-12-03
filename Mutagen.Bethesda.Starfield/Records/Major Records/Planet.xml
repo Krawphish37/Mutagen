@@ -78,7 +78,9 @@
   </Object>
   <Object name="PlanetDetails" objType="Subrecord" recordType="HNAM">
     <Fields>
-      <Int32 name="Unknown1" unknown="true" />
+      <!-- The first of nine strings (the Creation Kit reads nine). Empty on every planet; a number written here as
+           an Int32 made the editor misread all that follows -->
+      <String name="UnusedString" binaryType="PrependLengthWithNullIfContent" />
       <String name="SpectralClass" binaryType="PrependLengthWithNullIfContent" />
       <String name="CatalogueId" binaryType="PrependLengthWithNullIfContent" />
       <String name="Life" binaryType="PrependLengthWithNullIfContent" />
@@ -100,7 +102,8 @@
       <Float name="StartAngleInDegrees" />
       <Float name="YearLengthInDays" />
       <UInt32 name="Asteroids" />
-      <Bool name="Geostationary" byteLength="4" />
+      <!-- The galaxy CSV's "Ice Caps" column (not Geostationary: the orbital data has its own byte). 0 on every planet -->
+      <Bool name="IceCaps" byteLength="4" />
       <UInt32 name="RandomSeed" />
       <Bool name="Rings" byteLength="4" />
     </Fields>

@@ -45,9 +45,10 @@
           <Float name="FlightRadius" />
           <Float name="AngularAccelerationRate" />
           <Float name="AngularTolerance" />
-          <ByteArray name="Unknown1" byteLength="28" nullable="false" unknown="true" />
-          <Float name="Unknown2" unknown="true" />
-          <ByteArray name="Unknown3" byteLength="4" nullable="false" unknown="true" />
+          <!-- The mount data, as in Skyrim; Starfield copies the three vectors and never reads them -->
+          <P3Float name="MountOffset" />
+          <P3Float name="DismountOffset" />
+          <P3Float name="MountCameraOffset" />
           <Enum name="PipboyBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
           <Int16 name="XpValue" />
           <Float name="OnCrippleDebrisScale" />

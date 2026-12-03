@@ -1161,6 +1161,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             PlanetModelComponent_Registration.Instance,
             PlanetModelComponentXMPM_Registration.Instance,
             PlanetModelComponentXMPMSubItem_Registration.Instance,
+            PlanetModelMaterialPermutation_Registration.Instance,
             PlayerAudioDetectionConditionData_Registration.Instance,
             PlayerDialogueSceneAction_Registration.Instance,
             PlayerDialogueSceneActionItem_Registration.Instance,

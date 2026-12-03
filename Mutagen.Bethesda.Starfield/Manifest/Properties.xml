@@ -740,13 +740,26 @@
   </Object>
   <Object name="BiomeObject" objType="Subrecord" recordTypes="GNAM">
     <Property name="PackIn" type="IFormLink&lt;IBiomeObjectPackInTargetGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown1" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="4" length="16" />
-    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="Unknown3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="24" length="28" />
-    <Property name="Unknown4" type="Single" field="Float" nullable="false" binary="Normal" offset="52" length="4" />
-    <Property name="Unknown5" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="56" length="4" />
-    <Property name="ObjectDensity" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
-    <Property name="Unknown6" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="64" length="20" />
+    <Property name="Flags" type="ObjectPaletteDefaults.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="SinkMeters" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="SinkVariance" type="Single" field="Float" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="XYOffsetVariance" type="Single" field="Float" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="ScalePercent" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="ScaleVariance" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
+    <Property name="AngleX" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
+    <Property name="AngleXVariance" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
+    <Property name="AngleY" type="Single" field="Float" nullable="false" binary="Normal" offset="36" length="4" />
+    <Property name="AngleYVariance" type="Single" field="Float" nullable="false" binary="Normal" offset="40" length="4" />
+    <Property name="AngleZ" type="Single" field="Float" nullable="false" binary="Normal" offset="44" length="4" />
+    <Property name="AngleZVariance" type="Single" field="Float" nullable="false" binary="Normal" offset="48" length="4" />
+    <Property name="SlopePercent" type="Single" field="Float" nullable="false" binary="Normal" offset="52" length="4" />
+    <Property name="SlopePercentVariance" type="Single" field="Float" nullable="false" binary="Normal" offset="56" length="4" />
+    <Property name="Density" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
+    <Property name="Frequency" type="Single" field="Float" nullable="false" binary="Normal" offset="64" length="4" />
+    <Property name="SlopeLimit" type="Single" field="Float" nullable="false" binary="Normal" offset="68" length="4" />
+    <Property name="DistanceAboveWater" type="Single" field="Float" nullable="false" binary="Normal" offset="72" length="4" />
+    <Property name="DistanceBelowWater" type="Single" field="Float" nullable="false" binary="Normal" offset="76" length="4" />
+    <Property name="FootprintSize" type="ObjectPaletteDefaults.FootprintSizes" field="Enum" nullable="false" binary="Normal" offset="80" length="4" />
   </Object>
   <Object name="BiomeProceduralObjectGeneration" objType="Subrecord" recordTypes="FNAM,BNAM,GNAM,DNAM">
     <Property name="ProceduralObjectGenerationMaskName" type="String" field="String" nullable="true" binary="Normal" subrecords="FNAM" />
@@ -1134,7 +1147,7 @@
     <Property name="FogMax" type="Single" field="Float" nullable="false" binary="Normal" offset="44" length="4" />
     <Property name="LightFadeBegin" type="Single" field="Float" nullable="false" binary="Normal" offset="48" length="4" />
     <Property name="LightFadeEnd" type="Single" field="Float" nullable="false" binary="Normal" offset="52" length="4" />
-    <Property name="UnknownColor" type="Color" field="Color" nullable="false" binary="Normal" offset="56" length="4" />
+    <Property name="Inherits" type="CellLighting.InheritFlag" field="Enum" nullable="false" binary="Normal" offset="56" length="4" />
     <Property name="NearHeightMid" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
     <Property name="NearHeightRange" type="Single" field="Float" nullable="false" binary="Normal" offset="64" length="4" />
     <Property name="FogColorHighNear" type="Color" field="Color" nullable="false" binary="Normal" offset="68" length="4" />
@@ -4253,6 +4266,7 @@
     <Property name="GroupMarkerReference" type="IFormLinkNullable&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="IsGroupMarker" type="Boolean" field="Bool" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="PackIn" type="IFormLinkNullable&lt;IPackInGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="JNAM" />
+    <Property name="KNAM" type="IFormLinkNullable&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="KNAM" />
     <Property name="GroupNumber" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="OneMotion" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="XGOM" />
   </Object>
@@ -7812,7 +7826,9 @@
   </Object>
   <Object name="PlacedObjectLightColor" objType="Subrecord" recordTypes="XLCD">
     <Property name="Color" type="Color" field="Color" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown" type="Int64" field="Int64" nullable="false" binary="Normal" offset="4" length="8" />
+    <Property name="LightTemperatureOffset" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="UsePbrValues" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="8" length="1" />
+    <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
   </Object>
   <Object name="PlacedObjectLightFlicker" objType="Subrecord" recordTypes="XLFD">
     <Property name="Period" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
@@ -7989,8 +8005,8 @@
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="true" binary="Normal" subrecords="CTDA,CITC" />
   </Object>
   <Object name="PlanetDetails" objType="Subrecord" recordTypes="HNAM">
-    <Property name="Unknown1" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="SpectralClass" type="String" field="String" nullable="false" binary="Normal" offset="4" />
+    <Property name="UnusedString" type="String" field="String" nullable="false" binary="Normal" offset="0" />
+    <Property name="SpectralClass" type="String" field="String" nullable="false" binary="Normal" />
     <Property name="CatalogueId" type="String" field="String" nullable="false" binary="Normal" />
     <Property name="Life" type="String" field="String" nullable="false" binary="Normal" />
     <Property name="Magnetosphere" type="String" field="String" nullable="false" binary="Normal" />
@@ -8010,7 +8026,7 @@
     <Property name="StartAngleInDegrees" type="Single" field="Float" nullable="false" binary="Normal" />
     <Property name="YearLengthInDays" type="Single" field="Float" nullable="false" binary="Normal" />
     <Property name="Asteroids" type="UInt32" field="UInt32" nullable="false" binary="Normal" />
-    <Property name="Geostationary" type="Boolean" field="Bool" nullable="false" binary="Normal" />
+    <Property name="IceCaps" type="Boolean" field="Bool" nullable="false" binary="Normal" />
     <Property name="RandomSeed" type="UInt32" field="UInt32" nullable="false" binary="Normal" />
     <Property name="Rings" type="Boolean" field="Bool" nullable="false" binary="Normal" />
   </Object>
@@ -8027,14 +8043,17 @@
     <Property name="RingId" type="String" field="String" nullable="true" binary="Normal" subrecords="XLMS" />
   </Object>
   <Object name="PlanetModelComponentXMPM" objType="Subrecord" recordTypes="XMPM">
-    <Property name="UnknownStrings" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" offset="0" />
-    <Property name="UnknownSubItems" type="ExtendedList&lt;PlanetModelComponentXMPMSubItem&gt;" field="List" nullable="false" binary="Normal" />
+    <Property name="MaterialPermutations" type="ExtendedList&lt;PlanetModelMaterialPermutation&gt;" field="List" nullable="false" binary="Normal" offset="0" />
   </Object>
   <Object name="PlanetModelComponentXMPMSubItem" objType="Subrecord">
-    <Property name="ResourceID" type="String" field="String" nullable="false" binary="Normal" offset="0" />
+    <Property name="MeshPart" type="String" field="String" nullable="false" binary="Normal" offset="0" />
     <Property name="FileHash" type="UInt32" field="UInt32" nullable="false" binary="Normal" />
     <Property name="Extension" type="String" field="String" nullable="false" binary="Normal" />
     <Property name="FolderHash" type="UInt32" field="UInt32" nullable="false" binary="Normal" />
+  </Object>
+  <Object name="PlanetModelMaterialPermutation" objType="Subrecord">
+    <Property name="Name" type="String" field="String" nullable="false" binary="Normal" offset="0" />
+    <Property name="Materials" type="ExtendedList&lt;PlanetModelComponentXMPMSubItem&gt;" field="List" nullable="false" binary="Normal" />
   </Object>
   <Object name="PlayerAudioDetectionConditionData" baseClass="ConditionData" objType="Subrecord">
     <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="0" length="4" />
@@ -8376,9 +8395,9 @@
     <Property name="FlightRadius" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="80" length="4" />
     <Property name="AngularAccelerationRate" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="84" length="4" />
     <Property name="AngularTolerance" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="88" length="4" />
-    <Property name="Unknown1" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DAT2" offset="92" length="28" />
-    <Property name="Unknown2" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="120" length="4" />
-    <Property name="Unknown3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DAT2" offset="124" length="4" />
+    <Property name="MountOffset" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DAT2" offset="92" length="12" />
+    <Property name="DismountOffset" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DAT2" offset="104" length="12" />
+    <Property name="MountCameraOffset" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DAT2" offset="116" length="12" />
     <Property name="PipboyBipedObject" type="BipedObject" field="Enum" nullable="false" binary="Normal" data="DAT2" offset="128" length="4" />
     <Property name="XpValue" type="Int16" field="Int16" nullable="false" binary="Normal" data="DAT2" offset="132" length="2" />
     <Property name="OnCrippleDebrisScale" type="Single" field="Float" nullable="false" binary="Normal" data="DAT2" offset="134" length="4" />
@@ -9493,7 +9512,8 @@
     <Property name="Detail2" type="String" field="String" nullable="true" binary="Normal" subrecords="TX14" />
     <Property name="Detail3" type="String" field="String" nullable="true" binary="Normal" subrecords="TX15" />
     <Property name="DistanceFieldAlpha" type="String" field="String" nullable="true" binary="Normal" subrecords="TX16" />
-    <Property name="AmbientOcclusion" type="String" field="String" nullable="true" binary="Normal" subrecords="TX17" />
+    <Property name="Transmittance" type="String" field="String" nullable="true" binary="Normal" subrecords="TX17" />
+    <Property name="AmbientOcclusion" type="String" field="String" nullable="true" binary="Normal" subrecords="TX18" />
     <Property name="Opacity" type="String" field="String" nullable="true" binary="Normal" subrecords="TX19" />
     <Property name="Decal" type="Decal" field="Loqui" nullable="true" binary="Normal" subrecords="DODT" />
     <Property name="Flags" type="TextureSet.Flag" field="Enum" nullable="false" binary="Normal" subrecords="DNAM" />

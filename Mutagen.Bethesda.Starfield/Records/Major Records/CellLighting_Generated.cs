@@ -94,8 +94,8 @@ namespace Mutagen.Bethesda.Starfield
         #region LightFadeEnd
         public Single LightFadeEnd { get; set; } = default(Single);
         #endregion
-        #region UnknownColor
-        public Color UnknownColor { get; set; } = default(Color);
+        #region Inherits
+        public CellLighting.InheritFlag Inherits { get; set; } = default(CellLighting.InheritFlag);
         #endregion
         #region NearHeightMid
         public Single NearHeightMid { get; set; } = default(Single);
@@ -197,7 +197,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogMax = initialValue;
                 this.LightFadeBegin = initialValue;
                 this.LightFadeEnd = initialValue;
-                this.UnknownColor = initialValue;
+                this.Inherits = initialValue;
                 this.NearHeightMid = initialValue;
                 this.NearHeightRange = initialValue;
                 this.FogColorHighNear = initialValue;
@@ -228,7 +228,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FogMax,
                 TItem LightFadeBegin,
                 TItem LightFadeEnd,
-                TItem UnknownColor,
+                TItem Inherits,
                 TItem NearHeightMid,
                 TItem NearHeightRange,
                 TItem FogColorHighNear,
@@ -257,7 +257,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogMax = FogMax;
                 this.LightFadeBegin = LightFadeBegin;
                 this.LightFadeEnd = LightFadeEnd;
-                this.UnknownColor = UnknownColor;
+                this.Inherits = Inherits;
                 this.NearHeightMid = NearHeightMid;
                 this.NearHeightRange = NearHeightRange;
                 this.FogColorHighNear = FogColorHighNear;
@@ -296,7 +296,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem FogMax;
             public TItem LightFadeBegin;
             public TItem LightFadeEnd;
-            public TItem UnknownColor;
+            public TItem Inherits;
             public TItem NearHeightMid;
             public TItem NearHeightRange;
             public TItem FogColorHighNear;
@@ -336,7 +336,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FogMax, rhs.FogMax)) return false;
                 if (!object.Equals(this.LightFadeBegin, rhs.LightFadeBegin)) return false;
                 if (!object.Equals(this.LightFadeEnd, rhs.LightFadeEnd)) return false;
-                if (!object.Equals(this.UnknownColor, rhs.UnknownColor)) return false;
+                if (!object.Equals(this.Inherits, rhs.Inherits)) return false;
                 if (!object.Equals(this.NearHeightMid, rhs.NearHeightMid)) return false;
                 if (!object.Equals(this.NearHeightRange, rhs.NearHeightRange)) return false;
                 if (!object.Equals(this.FogColorHighNear, rhs.FogColorHighNear)) return false;
@@ -369,7 +369,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FogMax);
                 hash.Add(this.LightFadeBegin);
                 hash.Add(this.LightFadeEnd);
-                hash.Add(this.UnknownColor);
+                hash.Add(this.Inherits);
                 hash.Add(this.NearHeightMid);
                 hash.Add(this.NearHeightRange);
                 hash.Add(this.FogColorHighNear);
@@ -405,7 +405,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.FogMax)) return false;
                 if (!eval(this.LightFadeBegin)) return false;
                 if (!eval(this.LightFadeEnd)) return false;
-                if (!eval(this.UnknownColor)) return false;
+                if (!eval(this.Inherits)) return false;
                 if (!eval(this.NearHeightMid)) return false;
                 if (!eval(this.NearHeightRange)) return false;
                 if (!eval(this.FogColorHighNear)) return false;
@@ -440,7 +440,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.FogMax)) return true;
                 if (eval(this.LightFadeBegin)) return true;
                 if (eval(this.LightFadeEnd)) return true;
-                if (eval(this.UnknownColor)) return true;
+                if (eval(this.Inherits)) return true;
                 if (eval(this.NearHeightMid)) return true;
                 if (eval(this.NearHeightRange)) return true;
                 if (eval(this.FogColorHighNear)) return true;
@@ -482,7 +482,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.FogMax = eval(this.FogMax);
                 obj.LightFadeBegin = eval(this.LightFadeBegin);
                 obj.LightFadeEnd = eval(this.LightFadeEnd);
-                obj.UnknownColor = eval(this.UnknownColor);
+                obj.Inherits = eval(this.Inherits);
                 obj.NearHeightMid = eval(this.NearHeightMid);
                 obj.NearHeightRange = eval(this.NearHeightRange);
                 obj.FogColorHighNear = eval(this.FogColorHighNear);
@@ -570,9 +570,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(LightFadeEnd, "LightFadeEnd");
                     }
-                    if (printMask?.UnknownColor ?? true)
+                    if (printMask?.Inherits ?? true)
                     {
-                        sb.AppendItem(UnknownColor, "UnknownColor");
+                        sb.AppendItem(Inherits, "Inherits");
                     }
                     if (printMask?.NearHeightMid ?? true)
                     {
@@ -664,7 +664,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? FogMax;
             public Exception? LightFadeBegin;
             public Exception? LightFadeEnd;
-            public Exception? UnknownColor;
+            public Exception? Inherits;
             public Exception? NearHeightMid;
             public Exception? NearHeightRange;
             public Exception? FogColorHighNear;
@@ -714,8 +714,8 @@ namespace Mutagen.Bethesda.Starfield
                         return LightFadeBegin;
                     case CellLighting_FieldIndex.LightFadeEnd:
                         return LightFadeEnd;
-                    case CellLighting_FieldIndex.UnknownColor:
-                        return UnknownColor;
+                    case CellLighting_FieldIndex.Inherits:
+                        return Inherits;
                     case CellLighting_FieldIndex.NearHeightMid:
                         return NearHeightMid;
                     case CellLighting_FieldIndex.NearHeightRange:
@@ -794,8 +794,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CellLighting_FieldIndex.LightFadeEnd:
                         this.LightFadeEnd = ex;
                         break;
-                    case CellLighting_FieldIndex.UnknownColor:
-                        this.UnknownColor = ex;
+                    case CellLighting_FieldIndex.Inherits:
+                        this.Inherits = ex;
                         break;
                     case CellLighting_FieldIndex.NearHeightMid:
                         this.NearHeightMid = ex;
@@ -888,8 +888,8 @@ namespace Mutagen.Bethesda.Starfield
                     case CellLighting_FieldIndex.LightFadeEnd:
                         this.LightFadeEnd = (Exception?)obj;
                         break;
-                    case CellLighting_FieldIndex.UnknownColor:
-                        this.UnknownColor = (Exception?)obj;
+                    case CellLighting_FieldIndex.Inherits:
+                        this.Inherits = (Exception?)obj;
                         break;
                     case CellLighting_FieldIndex.NearHeightMid:
                         this.NearHeightMid = (Exception?)obj;
@@ -952,7 +952,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (FogMax != null) return true;
                 if (LightFadeBegin != null) return true;
                 if (LightFadeEnd != null) return true;
-                if (UnknownColor != null) return true;
+                if (Inherits != null) return true;
                 if (NearHeightMid != null) return true;
                 if (NearHeightRange != null) return true;
                 if (FogColorHighNear != null) return true;
@@ -1034,7 +1034,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(LightFadeEnd, "LightFadeEnd");
                 }
                 {
-                    sb.AppendItem(UnknownColor, "UnknownColor");
+                    sb.AppendItem(Inherits, "Inherits");
                 }
                 {
                     sb.AppendItem(NearHeightMid, "NearHeightMid");
@@ -1097,7 +1097,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FogMax = this.FogMax.Combine(rhs.FogMax);
                 ret.LightFadeBegin = this.LightFadeBegin.Combine(rhs.LightFadeBegin);
                 ret.LightFadeEnd = this.LightFadeEnd.Combine(rhs.LightFadeEnd);
-                ret.UnknownColor = this.UnknownColor.Combine(rhs.UnknownColor);
+                ret.Inherits = this.Inherits.Combine(rhs.Inherits);
                 ret.NearHeightMid = this.NearHeightMid.Combine(rhs.NearHeightMid);
                 ret.NearHeightRange = this.NearHeightRange.Combine(rhs.NearHeightRange);
                 ret.FogColorHighNear = this.FogColorHighNear.Combine(rhs.FogColorHighNear);
@@ -1148,7 +1148,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool FogMax;
             public bool LightFadeBegin;
             public bool LightFadeEnd;
-            public bool UnknownColor;
+            public bool Inherits;
             public bool NearHeightMid;
             public bool NearHeightRange;
             public bool FogColorHighNear;
@@ -1185,7 +1185,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogMax = defaultOn;
                 this.LightFadeBegin = defaultOn;
                 this.LightFadeEnd = defaultOn;
-                this.UnknownColor = defaultOn;
+                this.Inherits = defaultOn;
                 this.NearHeightMid = defaultOn;
                 this.NearHeightRange = defaultOn;
                 this.FogColorHighNear = defaultOn;
@@ -1228,7 +1228,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FogMax, null));
                 ret.Add((LightFadeBegin, null));
                 ret.Add((LightFadeEnd, null));
-                ret.Add((UnknownColor, null));
+                ret.Add((Inherits, null));
                 ret.Add((NearHeightMid, null));
                 ret.Add((NearHeightRange, null));
                 ret.Add((FogColorHighNear, null));
@@ -1328,7 +1328,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single FogMax { get; set; }
         new Single LightFadeBegin { get; set; }
         new Single LightFadeEnd { get; set; }
-        new Color UnknownColor { get; set; }
+        new CellLighting.InheritFlag Inherits { get; set; }
         new Single NearHeightMid { get; set; }
         new Single NearHeightRange { get; set; }
         new Color FogColorHighNear { get; set; }
@@ -1370,7 +1370,7 @@ namespace Mutagen.Bethesda.Starfield
         Single FogMax { get; }
         Single LightFadeBegin { get; }
         Single LightFadeEnd { get; }
-        Color UnknownColor { get; }
+        CellLighting.InheritFlag Inherits { get; }
         Single NearHeightMid { get; }
         Single NearHeightRange { get; }
         Color FogColorHighNear { get; }
@@ -1567,7 +1567,7 @@ namespace Mutagen.Bethesda.Starfield
         FogMax = 11,
         LightFadeBegin = 12,
         LightFadeEnd = 13,
-        UnknownColor = 14,
+        Inherits = 14,
         NearHeightMid = 15,
         NearHeightRange = 16,
         FogColorHighNear = 17,
@@ -1680,7 +1680,7 @@ namespace Mutagen.Bethesda.Starfield
             item.FogMax = default(Single);
             item.LightFadeBegin = default(Single);
             item.LightFadeEnd = default(Single);
-            item.UnknownColor = default(Color);
+            item.Inherits = default(CellLighting.InheritFlag);
             item.NearHeightMid = default(Single);
             item.NearHeightRange = default(Single);
             item.FogColorHighNear = default(Color);
@@ -1761,7 +1761,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.FogMax = item.FogMax.EqualsWithin(rhs.FogMax);
             ret.LightFadeBegin = item.LightFadeBegin.EqualsWithin(rhs.LightFadeBegin);
             ret.LightFadeEnd = item.LightFadeEnd.EqualsWithin(rhs.LightFadeEnd);
-            ret.UnknownColor = item.UnknownColor.ColorOnlyEquals(rhs.UnknownColor);
+            ret.Inherits = item.Inherits == rhs.Inherits;
             ret.NearHeightMid = item.NearHeightMid.EqualsWithin(rhs.NearHeightMid);
             ret.NearHeightRange = item.NearHeightRange.EqualsWithin(rhs.NearHeightRange);
             ret.FogColorHighNear = item.FogColorHighNear.ColorOnlyEquals(rhs.FogColorHighNear);
@@ -1875,9 +1875,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.LightFadeEnd, "LightFadeEnd");
             }
-            if (printMask?.UnknownColor ?? true)
+            if (printMask?.Inherits ?? true)
             {
-                sb.AppendItem(item.UnknownColor, "UnknownColor");
+                sb.AppendItem(item.Inherits, "Inherits");
             }
             if (printMask?.NearHeightMid ?? true)
             {
@@ -1996,9 +1996,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.LightFadeEnd.EqualsWithin(rhs.LightFadeEnd)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.UnknownColor) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.Inherits) ?? true))
             {
-                if (!lhs.UnknownColor.ColorOnlyEquals(rhs.UnknownColor)) return false;
+                if (lhs.Inherits != rhs.Inherits) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CellLighting_FieldIndex.NearHeightMid) ?? true))
             {
@@ -2072,7 +2072,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.FogMax);
             hash.Add(item.LightFadeBegin);
             hash.Add(item.LightFadeEnd);
-            hash.Add(item.UnknownColor.ToArgb());
+            hash.Add(item.Inherits);
             hash.Add(item.NearHeightMid);
             hash.Add(item.NearHeightRange);
             hash.Add(item.FogColorHighNear.ToArgb());
@@ -2174,9 +2174,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.LightFadeEnd = rhs.LightFadeEnd;
             }
-            if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.UnknownColor) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.Inherits) ?? true))
             {
-                item.UnknownColor = rhs.UnknownColor;
+                item.Inherits = rhs.Inherits;
             }
             if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.NearHeightMid) ?? true))
             {
@@ -2376,9 +2376,10 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.LightFadeEnd);
-            ColorBinaryTranslation.Instance.Write(
-                writer: writer,
-                item: item.UnknownColor);
+            EnumBinaryTranslation<CellLighting.InheritFlag, MutagenFrame, MutagenWriter>.Instance.Write(
+                writer,
+                item.Inherits,
+                length: 4);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.NearHeightMid);
@@ -2501,8 +2502,10 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LightFadeEnd");
             item.LightFadeEnd = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownColor");
-            item.UnknownColor = frame.ReadColor(ColorBinaryType.Alpha);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Inherits");
+            item.Inherits = EnumBinaryTranslation<CellLighting.InheritFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NearHeightMid");
             item.NearHeightMid = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -2624,7 +2627,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single FogMax => _structData.Slice(0x2C, 0x4).Float();
         public Single LightFadeBegin => _structData.Slice(0x30, 0x4).Float();
         public Single LightFadeEnd => _structData.Slice(0x34, 0x4).Float();
-        public Color UnknownColor => _structData.Slice(0x38, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public CellLighting.InheritFlag Inherits => (CellLighting.InheritFlag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x38, 0x4));
         public Single NearHeightMid => _structData.Slice(0x3C, 0x4).Float();
         public Single NearHeightRange => _structData.Slice(0x40, 0x4).Float();
         public Color FogColorHighNear => _structData.Slice(0x44, 0x4).ReadColor(ColorBinaryType.Alpha);
