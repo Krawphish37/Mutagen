@@ -147,17 +147,17 @@ namespace Mutagen.Bethesda.Starfield
         #region UnknownByte
         public Byte UnknownByte { get; set; } = default(Byte);
         #endregion
-        #region UnknownCrcs
+        #region DynamicLinkedDoors
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<UInt32> _UnknownCrcs = new ExtendedList<UInt32>();
-        public ExtendedList<UInt32> UnknownCrcs
+        private ExtendedList<LinkedDoor> _DynamicLinkedDoors = new ExtendedList<LinkedDoor>();
+        public ExtendedList<LinkedDoor> DynamicLinkedDoors
         {
-            get => this._UnknownCrcs;
-            init => this._UnknownCrcs = value;
+            get => this._DynamicLinkedDoors;
+            init => this._DynamicLinkedDoors = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<UInt32> INavigationMapInfoGetter.UnknownCrcs => _UnknownCrcs;
+        IReadOnlyList<ILinkedDoorGetter> INavigationMapInfoGetter.DynamicLinkedDoors => _DynamicLinkedDoors;
         #endregion
 
         #endregion
@@ -222,7 +222,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.IslandData = new MaskItem<TItem, NavmeshIslandData.Mask<TItem>?>(initialValue, new NavmeshIslandData.Mask<TItem>(initialValue));
                 this.PathingCell = new MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>(initialValue, new NavmeshPathingCell.Mask<TItem>(initialValue));
                 this.UnknownByte = initialValue;
-                this.UnknownCrcs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.DynamicLinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(initialValue, []);
                 this.Unknown = initialValue;
             }
 
@@ -238,7 +238,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem IslandData,
                 TItem PathingCell,
                 TItem UnknownByte,
-                TItem UnknownCrcs,
+                TItem DynamicLinkedDoors,
                 TItem Unknown)
             {
                 this.NavigationMesh = NavigationMesh;
@@ -252,7 +252,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.IslandData = new MaskItem<TItem, NavmeshIslandData.Mask<TItem>?>(IslandData, new NavmeshIslandData.Mask<TItem>(IslandData));
                 this.PathingCell = new MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>(PathingCell, new NavmeshPathingCell.Mask<TItem>(PathingCell));
                 this.UnknownByte = UnknownByte;
-                this.UnknownCrcs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(UnknownCrcs, []);
+                this.DynamicLinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(DynamicLinkedDoors, []);
                 this.Unknown = Unknown;
             }
 
@@ -276,7 +276,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, NavmeshIslandData.Mask<TItem>?>? IslandData { get; set; }
             public MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>? PathingCell { get; set; }
             public TItem UnknownByte;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? UnknownCrcs;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>? DynamicLinkedDoors;
             public TItem Unknown;
             #endregion
 
@@ -301,7 +301,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.IslandData, rhs.IslandData)) return false;
                 if (!object.Equals(this.PathingCell, rhs.PathingCell)) return false;
                 if (!object.Equals(this.UnknownByte, rhs.UnknownByte)) return false;
-                if (!object.Equals(this.UnknownCrcs, rhs.UnknownCrcs)) return false;
+                if (!object.Equals(this.DynamicLinkedDoors, rhs.DynamicLinkedDoors)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
@@ -319,7 +319,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.IslandData);
                 hash.Add(this.PathingCell);
                 hash.Add(this.UnknownByte);
-                hash.Add(this.UnknownCrcs);
+                hash.Add(this.DynamicLinkedDoors);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
@@ -390,14 +390,15 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.PathingCell.Specific != null && !this.PathingCell.Specific.All(eval)) return false;
                 }
                 if (!eval(this.UnknownByte)) return false;
-                if (this.UnknownCrcs != null)
+                if (this.DynamicLinkedDoors != null)
                 {
-                    if (!eval(this.UnknownCrcs.Overall)) return false;
-                    if (this.UnknownCrcs.Specific != null)
+                    if (!eval(this.DynamicLinkedDoors.Overall)) return false;
+                    if (this.DynamicLinkedDoors.Specific != null)
                     {
-                        foreach (var item in this.UnknownCrcs.Specific)
+                        foreach (var item in this.DynamicLinkedDoors.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -470,14 +471,15 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.PathingCell.Specific != null && this.PathingCell.Specific.Any(eval)) return true;
                 }
                 if (eval(this.UnknownByte)) return true;
-                if (this.UnknownCrcs != null)
+                if (this.DynamicLinkedDoors != null)
                 {
-                    if (eval(this.UnknownCrcs.Overall)) return true;
-                    if (this.UnknownCrcs.Specific != null)
+                    if (eval(this.DynamicLinkedDoors.Overall)) return true;
+                    if (this.DynamicLinkedDoors.Specific != null)
                     {
-                        foreach (var item in this.UnknownCrcs.Specific)
+                        foreach (var item in this.DynamicLinkedDoors.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -561,17 +563,18 @@ namespace Mutagen.Bethesda.Starfield
                 obj.IslandData = this.IslandData == null ? null : new MaskItem<R, NavmeshIslandData.Mask<R>?>(eval(this.IslandData.Overall), this.IslandData.Specific?.Translate(eval));
                 obj.PathingCell = this.PathingCell == null ? null : new MaskItem<R, NavmeshPathingCell.Mask<R>?>(eval(this.PathingCell.Overall), this.PathingCell.Specific?.Translate(eval));
                 obj.UnknownByte = eval(this.UnknownByte);
-                if (UnknownCrcs != null)
+                if (DynamicLinkedDoors != null)
                 {
-                    obj.UnknownCrcs = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.UnknownCrcs.Overall), []);
-                    if (UnknownCrcs.Specific != null)
+                    obj.DynamicLinkedDoors = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LinkedDoor.Mask<R>?>>?>(eval(this.DynamicLinkedDoors.Overall), []);
+                    if (DynamicLinkedDoors.Specific != null)
                     {
-                        var l = new List<(int Index, R Item)>();
-                        obj.UnknownCrcs.Specific = l;
-                        foreach (var item in UnknownCrcs.Specific)
+                        var l = new List<MaskItemIndexed<R, LinkedDoor.Mask<R>?>>();
+                        obj.DynamicLinkedDoors.Specific = l;
+                        foreach (var item in DynamicLinkedDoors.Specific)
                         {
-                            R mask = eval(item.Value);
-                            l.Add((item.Index, mask));
+                            MaskItemIndexed<R, LinkedDoor.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, LinkedDoor.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
                         }
                     }
                 }
@@ -702,22 +705,20 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(UnknownByte, "UnknownByte");
                     }
-                    if ((printMask?.UnknownCrcs?.Overall ?? true)
-                        && UnknownCrcs is {} UnknownCrcsItem)
+                    if ((printMask?.DynamicLinkedDoors?.Overall ?? true)
+                        && DynamicLinkedDoors is {} DynamicLinkedDoorsItem)
                     {
-                        sb.AppendLine("UnknownCrcs =>");
+                        sb.AppendLine("DynamicLinkedDoors =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(UnknownCrcsItem.Overall);
-                            if (UnknownCrcsItem.Specific != null)
+                            sb.AppendItem(DynamicLinkedDoorsItem.Overall);
+                            if (DynamicLinkedDoorsItem.Specific != null)
                             {
-                                foreach (var subItem in UnknownCrcsItem.Specific)
+                                foreach (var subItem in DynamicLinkedDoorsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
-                                        {
-                                            sb.AppendItem(subItem);
-                                        }
+                                        subItem?.Print(sb);
                                     }
                                 }
                             }
@@ -762,7 +763,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, NavmeshIslandData.ErrorMask?>? IslandData;
             public MaskItem<Exception?, NavmeshPathingCell.ErrorMask?>? PathingCell;
             public Exception? UnknownByte;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? UnknownCrcs;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>? DynamicLinkedDoors;
             public Exception? Unknown;
             #endregion
 
@@ -794,8 +795,8 @@ namespace Mutagen.Bethesda.Starfield
                         return PathingCell;
                     case NavigationMapInfo_FieldIndex.UnknownByte:
                         return UnknownByte;
-                    case NavigationMapInfo_FieldIndex.UnknownCrcs:
-                        return UnknownCrcs;
+                    case NavigationMapInfo_FieldIndex.DynamicLinkedDoors:
+                        return DynamicLinkedDoors;
                     case NavigationMapInfo_FieldIndex.Unknown:
                         return Unknown;
                     default:
@@ -841,8 +842,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfo_FieldIndex.UnknownByte:
                         this.UnknownByte = ex;
                         break;
-                    case NavigationMapInfo_FieldIndex.UnknownCrcs:
-                        this.UnknownCrcs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case NavigationMapInfo_FieldIndex.DynamicLinkedDoors:
+                        this.DynamicLinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(ex, null);
                         break;
                     case NavigationMapInfo_FieldIndex.Unknown:
                         this.Unknown = ex;
@@ -890,8 +891,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfo_FieldIndex.UnknownByte:
                         this.UnknownByte = (Exception?)obj;
                         break;
-                    case NavigationMapInfo_FieldIndex.UnknownCrcs:
-                        this.UnknownCrcs = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case NavigationMapInfo_FieldIndex.DynamicLinkedDoors:
+                        this.DynamicLinkedDoors = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>)obj;
                         break;
                     case NavigationMapInfo_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
@@ -915,7 +916,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (IslandData != null) return true;
                 if (PathingCell != null) return true;
                 if (UnknownByte != null) return true;
-                if (UnknownCrcs != null) return true;
+                if (DynamicLinkedDoors != null) return true;
                 if (Unknown != null) return true;
                 return false;
             }
@@ -1035,21 +1036,19 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(UnknownByte, "UnknownByte");
                 }
-                if (UnknownCrcs is {} UnknownCrcsItem)
+                if (DynamicLinkedDoors is {} DynamicLinkedDoorsItem)
                 {
-                    sb.AppendLine("UnknownCrcs =>");
+                    sb.AppendLine("DynamicLinkedDoors =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(UnknownCrcsItem.Overall);
-                        if (UnknownCrcsItem.Specific != null)
+                        sb.AppendItem(DynamicLinkedDoorsItem.Overall);
+                        if (DynamicLinkedDoorsItem.Specific != null)
                         {
-                            foreach (var subItem in UnknownCrcsItem.Specific)
+                            foreach (var subItem in DynamicLinkedDoorsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
-                                    {
-                                        sb.AppendItem(subItem);
-                                    }
+                                    subItem?.Print(sb);
                                 }
                             }
                         }
@@ -1077,7 +1076,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.IslandData = this.IslandData.Combine(rhs.IslandData, (l, r) => l.Combine(r));
                 ret.PathingCell = this.PathingCell.Combine(rhs.PathingCell, (l, r) => l.Combine(r));
                 ret.UnknownByte = this.UnknownByte.Combine(rhs.UnknownByte);
-                ret.UnknownCrcs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.UnknownCrcs?.Overall, rhs.UnknownCrcs?.Overall), Noggog.ExceptionExt.Combine(this.UnknownCrcs?.Specific, rhs.UnknownCrcs?.Specific));
+                ret.DynamicLinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DynamicLinkedDoors?.Overall, rhs.DynamicLinkedDoors?.Overall), Noggog.ExceptionExt.Combine(this.DynamicLinkedDoors?.Specific, rhs.DynamicLinkedDoors?.Specific));
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
@@ -1113,7 +1112,7 @@ namespace Mutagen.Bethesda.Starfield
             public NavmeshIslandData.TranslationMask? IslandData;
             public NavmeshPathingCell.TranslationMask? PathingCell;
             public bool UnknownByte;
-            public bool UnknownCrcs;
+            public LinkedDoor.TranslationMask? DynamicLinkedDoors;
             public bool Unknown;
             #endregion
 
@@ -1131,7 +1130,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.MergedTo = defaultOn;
                 this.PreferredMerges = defaultOn;
                 this.UnknownByte = defaultOn;
-                this.UnknownCrcs = defaultOn;
                 this.Unknown = defaultOn;
             }
 
@@ -1159,7 +1157,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((IslandData != null ? IslandData.OnOverall : DefaultOn, IslandData?.GetCrystal()));
                 ret.Add((PathingCell != null ? PathingCell.OnOverall : DefaultOn, PathingCell?.GetCrystal()));
                 ret.Add((UnknownByte, null));
-                ret.Add((UnknownCrcs, null));
+                ret.Add((DynamicLinkedDoors == null ? DefaultOn : !DynamicLinkedDoors.GetCrystal().CopyNothing, DynamicLinkedDoors?.GetCrystal()));
                 ret.Add((Unknown, null));
             }
 
@@ -1250,7 +1248,7 @@ namespace Mutagen.Bethesda.Starfield
         new NavmeshIslandData? IslandData { get; set; }
         new NavmeshPathingCell PathingCell { get; set; }
         new Byte UnknownByte { get; set; }
-        new ExtendedList<UInt32> UnknownCrcs { get; }
+        new ExtendedList<LinkedDoor> DynamicLinkedDoors { get; }
         new MemorySlice<Byte> Unknown { get; set; }
     }
 
@@ -1278,7 +1276,7 @@ namespace Mutagen.Bethesda.Starfield
         INavmeshIslandDataGetter? IslandData { get; }
         INavmeshPathingCellGetter PathingCell { get; }
         Byte UnknownByte { get; }
-        IReadOnlyList<UInt32> UnknownCrcs { get; }
+        IReadOnlyList<ILinkedDoorGetter> DynamicLinkedDoors { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
@@ -1460,7 +1458,7 @@ namespace Mutagen.Bethesda.Starfield
         IslandData = 8,
         PathingCell = 9,
         UnknownByte = 10,
-        UnknownCrcs = 11,
+        DynamicLinkedDoors = 11,
         Unknown = 12,
     }
     #endregion
@@ -1558,7 +1556,7 @@ namespace Mutagen.Bethesda.Starfield
             item.IslandData = null;
             item.PathingCell.Clear();
             item.UnknownByte = default(Byte);
-            item.UnknownCrcs.Clear();
+            item.DynamicLinkedDoors.Clear();
             item.Unknown = [];
         }
         
@@ -1571,6 +1569,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.LinkedDoors.RemapLinks(mapping);
             obj.Traversals.RemapLinks(mapping);
             obj.PathingCell.RemapLinks(mapping);
+            obj.DynamicLinkedDoors.RemapLinks(mapping);
         }
         
         #endregion
@@ -1646,9 +1645,9 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.PathingCell = MaskItemExt.Factory(item.PathingCell.GetEqualsMask(rhs.PathingCell, include), include);
             ret.UnknownByte = item.UnknownByte == rhs.UnknownByte;
-            ret.UnknownCrcs = item.UnknownCrcs.CollectionEqualsHelper(
-                rhs.UnknownCrcs,
-                (l, r) => l == r,
+            ret.DynamicLinkedDoors = item.DynamicLinkedDoors.CollectionEqualsHelper(
+                rhs.DynamicLinkedDoors,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
@@ -1780,16 +1779,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.UnknownByte, "UnknownByte");
             }
-            if (printMask?.UnknownCrcs?.Overall ?? true)
+            if (printMask?.DynamicLinkedDoors?.Overall ?? true)
             {
-                sb.AppendLine("UnknownCrcs =>");
+                sb.AppendLine("DynamicLinkedDoors =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.UnknownCrcs)
+                    foreach (var subItem in item.DynamicLinkedDoors)
                     {
                         using (sb.Brace())
                         {
-                            sb.AppendItem(subItem);
+                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
@@ -1859,9 +1858,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.UnknownByte != rhs.UnknownByte) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.UnknownCrcs) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.DynamicLinkedDoors) ?? true))
             {
-                if (!lhs.UnknownCrcs.SequenceEqualNullable(rhs.UnknownCrcs)) return false;
+                if (!lhs.DynamicLinkedDoors.SequenceEqual(rhs.DynamicLinkedDoors, (l, r) => ((LinkedDoorCommon)((ILinkedDoorGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.DynamicLinkedDoors)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Unknown) ?? true))
             {
@@ -1899,7 +1898,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             hash.Add(item.PathingCell);
             hash.Add(item.UnknownByte);
-            foreach (var subItem in item.UnknownCrcs)
+            foreach (var subItem in item.DynamicLinkedDoors)
             {
                 hash.Add(subItem);
             }
@@ -1938,6 +1937,10 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in obj.PathingCell.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
+            }
+            foreach (var item in obj.DynamicLinkedDoors.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             yield break;
         }
@@ -2111,12 +2114,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.UnknownByte = rhs.UnknownByte;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.UnknownCrcs) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.DynamicLinkedDoors) ?? true))
             {
-                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.UnknownCrcs);
+                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.DynamicLinkedDoors);
                 try
                 {
-                    item.UnknownCrcs.SetTo(rhs.UnknownCrcs);
+                    item.DynamicLinkedDoors.SetTo(
+                        rhs.DynamicLinkedDoors
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)

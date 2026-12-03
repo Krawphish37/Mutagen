@@ -188,8 +188,19 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region Unknown3
-        public UInt32 Unknown3 { get; set; } = default(UInt32);
+        #region Items
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<ObjectModItem> _Items = new ExtendedList<ObjectModItem>();
+        public ExtendedList<ObjectModItem> Items
+        {
+            get => this._Items;
+            init => this._Items = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IObjectModItemGetter> IAObjectModificationGetter.Items => _Items;
+        #endregion
+
         #endregion
         #region Includes
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -288,7 +299,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.LevelTierScaledOffset = initialValue;
                 this.AttachPoint = initialValue;
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.Unknown3 = initialValue;
+                this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectModItem.Mask<TItem>?>>?>(initialValue, []);
                 this.Includes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectModInclude.Mask<TItem>?>>?>(initialValue, []);
                 this.TargetOmodKeywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.FilterKeywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -317,7 +328,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem LevelTierScaledOffset,
                 TItem AttachPoint,
                 TItem AttachParentSlots,
-                TItem Unknown3,
+                TItem Items,
                 TItem Includes,
                 TItem TargetOmodKeywords,
                 TItem FilterKeywords,
@@ -345,7 +356,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.LevelTierScaledOffset = LevelTierScaledOffset;
                 this.AttachPoint = AttachPoint;
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
-                this.Unknown3 = Unknown3;
+                this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectModItem.Mask<TItem>?>>?>(Items, []);
                 this.Includes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectModInclude.Mask<TItem>?>>?>(Includes, []);
                 this.TargetOmodKeywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(TargetOmodKeywords, []);
                 this.FilterKeywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(FilterKeywords, []);
@@ -373,7 +384,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem LevelTierScaledOffset;
             public TItem AttachPoint;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
-            public TItem Unknown3;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectModItem.Mask<TItem>?>>?>? Items;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectModInclude.Mask<TItem>?>>?>? Includes;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? TargetOmodKeywords;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? FilterKeywords;
@@ -403,7 +414,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.LevelTierScaledOffset, rhs.LevelTierScaledOffset)) return false;
                 if (!object.Equals(this.AttachPoint, rhs.AttachPoint)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.Items, rhs.Items)) return false;
                 if (!object.Equals(this.Includes, rhs.Includes)) return false;
                 if (!object.Equals(this.TargetOmodKeywords, rhs.TargetOmodKeywords)) return false;
                 if (!object.Equals(this.FilterKeywords, rhs.FilterKeywords)) return false;
@@ -425,7 +436,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.LevelTierScaledOffset);
                 hash.Add(this.AttachPoint);
                 hash.Add(this.AttachParentSlots);
-                hash.Add(this.Unknown3);
+                hash.Add(this.Items);
                 hash.Add(this.Includes);
                 hash.Add(this.TargetOmodKeywords);
                 hash.Add(this.FilterKeywords);
@@ -481,7 +492,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Unknown3)) return false;
+                if (this.Items != null)
+                {
+                    if (!eval(this.Items.Overall)) return false;
+                    if (this.Items.Specific != null)
+                    {
+                        foreach (var item in this.Items.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.Includes != null)
                 {
                     if (!eval(this.Includes.Overall)) return false;
@@ -566,7 +588,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Unknown3)) return true;
+                if (this.Items != null)
+                {
+                    if (eval(this.Items.Overall)) return true;
+                    if (this.Items.Specific != null)
+                    {
+                        foreach (var item in this.Items.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.Includes != null)
                 {
                     if (eval(this.Includes.Overall)) return true;
@@ -656,7 +689,21 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Unknown3 = eval(this.Unknown3);
+                if (Items != null)
+                {
+                    obj.Items = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ObjectModItem.Mask<R>?>>?>(eval(this.Items.Overall), []);
+                    if (Items.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, ObjectModItem.Mask<R>?>>();
+                        obj.Items.Specific = l;
+                        foreach (var item in Items.Specific)
+                        {
+                            MaskItemIndexed<R, ObjectModItem.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, ObjectModItem.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
                 if (Includes != null)
                 {
                     obj.Includes = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ObjectModInclude.Mask<R>?>>?>(eval(this.Includes.Overall), []);
@@ -793,9 +840,24 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if ((printMask?.Items?.Overall ?? true)
+                        && Items is {} ItemsItem)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendLine("Items =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(ItemsItem.Overall);
+                            if (ItemsItem.Specific != null)
+                            {
+                                foreach (var subItem in ItemsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
                     }
                     if ((printMask?.Includes?.Overall ?? true)
                         && Includes is {} IncludesItem)
@@ -891,7 +953,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? LevelTierScaledOffset;
             public Exception? AttachPoint;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
-            public Exception? Unknown3;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectModItem.ErrorMask?>>?>? Items;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectModInclude.ErrorMask?>>?>? Includes;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? TargetOmodKeywords;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? FilterKeywords;
@@ -926,8 +988,8 @@ namespace Mutagen.Bethesda.Starfield
                         return AttachPoint;
                     case AObjectModification_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
-                    case AObjectModification_FieldIndex.Unknown3:
-                        return Unknown3;
+                    case AObjectModification_FieldIndex.Items:
+                        return Items;
                     case AObjectModification_FieldIndex.Includes:
                         return Includes;
                     case AObjectModification_FieldIndex.TargetOmodKeywords:
@@ -980,8 +1042,8 @@ namespace Mutagen.Bethesda.Starfield
                     case AObjectModification_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case AObjectModification_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case AObjectModification_FieldIndex.Items:
+                        this.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectModItem.ErrorMask?>>?>(ex, null);
                         break;
                     case AObjectModification_FieldIndex.Includes:
                         this.Includes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectModInclude.ErrorMask?>>?>(ex, null);
@@ -1042,8 +1104,8 @@ namespace Mutagen.Bethesda.Starfield
                     case AObjectModification_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case AObjectModification_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case AObjectModification_FieldIndex.Items:
+                        this.Items = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectModItem.ErrorMask?>>?>)obj;
                         break;
                     case AObjectModification_FieldIndex.Includes:
                         this.Includes = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectModInclude.ErrorMask?>>?>)obj;
@@ -1082,7 +1144,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (LevelTierScaledOffset != null) return true;
                 if (AttachPoint != null) return true;
                 if (AttachParentSlots != null) return true;
-                if (Unknown3 != null) return true;
+                if (Items != null) return true;
                 if (Includes != null) return true;
                 if (TargetOmodKeywords != null) return true;
                 if (FilterKeywords != null) return true;
@@ -1173,8 +1235,23 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (Items is {} ItemsItem)
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendLine("Items =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(ItemsItem.Overall);
+                        if (ItemsItem.Specific != null)
+                        {
+                            foreach (var subItem in ItemsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
                 }
                 if (Includes is {} IncludesItem)
                 {
@@ -1261,7 +1338,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.LevelTierScaledOffset = this.LevelTierScaledOffset.Combine(rhs.LevelTierScaledOffset);
                 ret.AttachPoint = this.AttachPoint.Combine(rhs.AttachPoint);
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.Items = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectModItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Items?.Overall, rhs.Items?.Overall), Noggog.ExceptionExt.Combine(this.Items?.Specific, rhs.Items?.Specific));
                 ret.Includes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectModInclude.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Includes?.Overall, rhs.Includes?.Overall), Noggog.ExceptionExt.Combine(this.Includes?.Specific, rhs.Includes?.Specific));
                 ret.TargetOmodKeywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.TargetOmodKeywords?.Overall, rhs.TargetOmodKeywords?.Overall), Noggog.ExceptionExt.Combine(this.TargetOmodKeywords?.Specific, rhs.TargetOmodKeywords?.Specific));
                 ret.FilterKeywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.FilterKeywords?.Overall, rhs.FilterKeywords?.Overall), Noggog.ExceptionExt.Combine(this.FilterKeywords?.Specific, rhs.FilterKeywords?.Specific));
@@ -1300,7 +1377,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool LevelTierScaledOffset;
             public bool AttachPoint;
             public bool AttachParentSlots;
-            public bool Unknown3;
+            public ObjectModItem.TranslationMask? Items;
             public ObjectModInclude.TranslationMask? Includes;
             public bool TargetOmodKeywords;
             public bool FilterKeywords;
@@ -1322,7 +1399,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.LevelTierScaledOffset = defaultOn;
                 this.AttachPoint = defaultOn;
                 this.AttachParentSlots = defaultOn;
-                this.Unknown3 = defaultOn;
                 this.TargetOmodKeywords = defaultOn;
                 this.FilterKeywords = defaultOn;
                 this.LooseMod = defaultOn;
@@ -1345,7 +1421,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((LevelTierScaledOffset, null));
                 ret.Add((AttachPoint, null));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((Unknown3, null));
+                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
                 ret.Add((Includes == null ? DefaultOn : !Includes.GetCrystal().CopyNothing, Includes?.GetCrystal()));
                 ret.Add((TargetOmodKeywords, null));
                 ret.Add((FilterKeywords, null));
@@ -1514,7 +1590,7 @@ namespace Mutagen.Bethesda.Starfield
         new Byte LevelTierScaledOffset { get; set; }
         new IFormLink<IKeywordGetter> AttachPoint { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>> AttachParentSlots { get; }
-        new UInt32 Unknown3 { get; set; }
+        new ExtendedList<ObjectModItem> Items { get; }
         new ExtendedList<ObjectModInclude> Includes { get; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? TargetOmodKeywords { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? FilterKeywords { get; set; }
@@ -1581,7 +1657,7 @@ namespace Mutagen.Bethesda.Starfield
         Byte LevelTierScaledOffset { get; }
         IFormLinkGetter<IKeywordGetter> AttachPoint { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>> AttachParentSlots { get; }
-        UInt32 Unknown3 { get; }
+        IReadOnlyList<IObjectModItemGetter> Items { get; }
         IReadOnlyList<IObjectModIncludeGetter> Includes { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? TargetOmodKeywords { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? FilterKeywords { get; }
@@ -1780,7 +1856,7 @@ namespace Mutagen.Bethesda.Starfield
         LevelTierScaledOffset = 16,
         AttachPoint = 17,
         AttachParentSlots = 18,
-        Unknown3 = 19,
+        Items = 19,
         Includes = 20,
         TargetOmodKeywords = 21,
         FilterKeywords = 22,
@@ -2102,7 +2178,7 @@ namespace Mutagen.Bethesda.Starfield
             item.LevelTierScaledOffset = default(Byte);
             item.AttachPoint.Clear();
             item.AttachParentSlots.Clear();
-            item.Unknown3 = default(UInt32);
+            item.Items.Clear();
             item.Includes.Clear();
             item.TargetOmodKeywords = null;
             item.FilterKeywords = null;
@@ -2131,6 +2207,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Model?.RemapLinks(mapping);
             obj.AttachPoint.Relink(mapping);
             obj.AttachParentSlots.RemapLinks(mapping);
+            obj.Items.RemapLinks(mapping);
             obj.Includes.RemapLinks(mapping);
             obj.TargetOmodKeywords?.RemapLinks(mapping);
             obj.FilterKeywords?.RemapLinks(mapping);
@@ -2258,7 +2335,10 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
+            ret.Items = item.Items.CollectionEqualsHelper(
+                rhs.Items,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.Includes = item.Includes.CollectionEqualsHelper(
                 rhs.Includes,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -2387,9 +2467,19 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.Items?.Overall ?? true)
             {
-                sb.AppendItem(item.Unknown3, "Unknown3");
+                sb.AppendLine("Items =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.Items)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
             if (printMask?.Includes?.Overall ?? true)
             {
@@ -2555,9 +2645,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Items) ?? true))
             {
-                if (lhs.Unknown3 != rhs.Unknown3) return false;
+                if (!lhs.Items.SequenceEqual(rhs.Items, (l, r) => ((ObjectModItemCommon)((IObjectModItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)AObjectModification_FieldIndex.Items)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Includes) ?? true))
             {
@@ -2639,7 +2729,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            hash.Add(item.Unknown3);
+            foreach (var subItem in item.Items)
+            {
+                hash.Add(subItem);
+            }
             foreach (var subItem in item.Includes)
             {
                 hash.Add(subItem);
@@ -2717,6 +2810,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             yield return FormLinkInformation.Factory(obj.AttachPoint);
             foreach (var item in obj.AttachParentSlots)
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
+            foreach (var item in obj.Items.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
             }
@@ -2976,9 +3073,29 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Items) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3;
+                errorMask?.PushIndex((int)AObjectModification_FieldIndex.Items);
+                try
+                {
+                    item.Items.SetTo(
+                        rhs.Items
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Includes) ?? true))
             {

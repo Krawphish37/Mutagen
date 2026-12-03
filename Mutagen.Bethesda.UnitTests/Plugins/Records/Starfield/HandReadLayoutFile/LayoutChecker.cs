@@ -1046,7 +1046,9 @@ public sealed class LayoutChecker
         s.StartsWith("0x") ? long.Parse(s[2..], NumberStyles.HexNumber) : long.Parse(s, CultureInfo.InvariantCulture);
 
     private static double Number(string text, Ctx ctx) =>
-        text.StartsWith('$') ? ctx.Vars[text[1..]] : ParseLong(text);
+        text.Contains('*')
+            ? text.Split('*').Aggregate(1.0, (product, part) => product * Number(part.Trim(), ctx))
+            : text.StartsWith('$') ? ctx.Vars[text[1..]] : ParseLong(text);
 
     // An integer or enum as its bits (a negative int32 as its uint32 bits)
     private static ulong Bits(object v)

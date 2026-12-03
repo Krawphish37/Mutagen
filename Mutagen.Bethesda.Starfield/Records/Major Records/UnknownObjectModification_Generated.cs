@@ -124,7 +124,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem LevelTierScaledOffset,
                 TItem AttachPoint,
                 TItem AttachParentSlots,
-                TItem Unknown3,
+                TItem Items,
                 TItem Includes,
                 TItem TargetOmodKeywords,
                 TItem FilterKeywords,
@@ -153,7 +153,7 @@ namespace Mutagen.Bethesda.Starfield
                 LevelTierScaledOffset: LevelTierScaledOffset,
                 AttachPoint: AttachPoint,
                 AttachParentSlots: AttachParentSlots,
-                Unknown3: Unknown3,
+                Items: Items,
                 Includes: Includes,
                 TargetOmodKeywords: TargetOmodKeywords,
                 FilterKeywords: FilterKeywords,
@@ -853,7 +853,7 @@ namespace Mutagen.Bethesda.Starfield
         LevelTierScaledOffset = 16,
         AttachPoint = 17,
         AttachParentSlots = 18,
-        Unknown3 = 19,
+        Items = 19,
         Includes = 20,
         TargetOmodKeywords = 21,
         FilterKeywords = 22,
@@ -1167,7 +1167,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (UnknownObjectModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.AttachParentSlots:
                     return (UnknownObjectModification_FieldIndex)((int)index);
-                case AObjectModification_FieldIndex.Unknown3:
+                case AObjectModification_FieldIndex.Items:
                     return (UnknownObjectModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.Includes:
                     return (UnknownObjectModification_FieldIndex)((int)index);

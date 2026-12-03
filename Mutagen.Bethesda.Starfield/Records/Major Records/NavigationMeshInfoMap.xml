@@ -22,13 +22,13 @@
       <RefList name="LinkedDoors" refName="LinkedDoor" counterLength="4" />
       <RefList name="Traversals" refName="NavmeshTraversal" counterLength="4" />
       <!-- Island data (a has-byte, then the data), the pathing cell (world + grid, or a cell) and the 5-byte tail are read by custom logic: the cell part is a union. -->
-      <CustomLogic name="IslandAndPathingLogic" fills="IslandData,PathingCell,UnknownByte,UnknownCrcs" />
+      <CustomLogic name="IslandAndPathingLogic" fills="IslandData,PathingCell,UnknownByte,DynamicLinkedDoors" />
       <RefDirect name="IslandData" refName="NavmeshIslandData" nullable="True" binary="NoGeneration" />
       <RefDirect name="PathingCell" refName="NavmeshPathingCell" binary="NoGeneration" />
       <UInt8 name="UnknownByte" binary="NoGeneration" />
-      <List name="UnknownCrcs" binary="NoGeneration">
-        <UInt32 />
-      </List>
+      <!-- A second linked-door list: the game reads and walks it as LinkedDoors (behind a lock). An item whose Type is 0
+           has no door after it. Empty in every plugin -->
+      <RefList name="DynamicLinkedDoors" refName="LinkedDoor" binary="NoGeneration" />
       <ByteArray name="Unknown" />
     </Fields>
   </Object>

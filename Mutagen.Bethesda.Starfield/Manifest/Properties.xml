@@ -31,13 +31,13 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
-    <Step name="DataParse" fills="Unknown,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Unknown3,Includes,Properties,ObjectModificationTargetName" subrecords="DATA" />
+    <Step name="DataParse" fills="Unknown,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Items,Includes,Properties,ObjectModificationTargetName" subrecords="DATA" />
     <Property name="Unknown" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="MaxRank" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="LevelTierScaledOffset" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="AttachPoint" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="DataParse" />
-    <Property name="Unknown3" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" filledBy="DataParse" />
+    <Property name="Items" type="ExtendedList&lt;ObjectModItem&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="Includes" type="ExtendedList&lt;ObjectModInclude&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="TargetOmodKeywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="FilterKeywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="FNAM" />
@@ -6717,11 +6717,11 @@
     <Property name="PreferredMerges" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="LinkedDoors" type="ExtendedList&lt;LinkedDoor&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="Traversals" type="ExtendedList&lt;NavmeshTraversal&gt;" field="List" nullable="false" binary="Normal" />
-    <Step name="IslandAndPathingLogic" fills="IslandData,PathingCell,UnknownByte,UnknownCrcs" />
+    <Step name="IslandAndPathingLogic" fills="IslandData,PathingCell,UnknownByte,DynamicLinkedDoors" />
     <Property name="IslandData" type="NavmeshIslandData" field="Loqui" nullable="true" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
     <Property name="PathingCell" type="NavmeshPathingCell" field="Loqui" nullable="false" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
     <Property name="UnknownByte" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
-    <Property name="UnknownCrcs" type="ExtendedList&lt;UInt32&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
+    <Property name="DynamicLinkedDoors" type="ExtendedList&lt;LinkedDoor&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" />
   </Object>
   <Object name="NavigationMesh" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="NAVM">
@@ -7166,6 +7166,10 @@
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
     <Property name="Value2" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
     <Property name="FunctionType" type="ObjectModProperty.FloatFunctionType" field="Enum" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />
+  </Object>
+  <Object name="ObjectModItem" objType="Subrecord">
+    <Property name="Item" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="ObjectModStringProperty" baseClass="AObjectModProperty" objType="Subrecord" generics="T" enteredBy="ObjectTemplate.ReadProperty">
     <Property name="Value" type="String" field="String" nullable="false" binary="Normal" filledBy="ObjectTemplate.ReadProperty" />

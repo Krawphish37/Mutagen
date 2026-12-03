@@ -89,8 +89,8 @@
     P3F32 / P3I16                                     three floats / three int16: a P3Float / P3Int16 (X, Y, Z)
     F16                                               a half-precision float (Half)
     Null field="Prop"                                 no bytes: Mutagen's field is null (or empty) here
-    Repeat count="N|$var|end|fit" [field="List"] [index="i"] [prefix="true"] [endsAtZeros="N"]
-                                                      the children N times (end: until the subrecord ends; fit: while a
+    Repeat count="N|$var|$a*$b|end|fit" [field="List"] [index="i"] [prefix="true"] [endsAtZeros="N"]
+                                                      the children N times ($a*$b: the product of two values; end: until the subrecord ends; fit: while a
                                                       whole item fits in what is left); prefix: the file holds the first N
                                                       elements of a longer Mutagen list; endsAtZeros: an item that starts
                                                       with N zero bytes isn't read, it and what follows are left for the
@@ -617,8 +617,8 @@
   <Record sig="FLOR" object="Flora"><Use name="ObjectTemplates" /></Record>
   <Record sig="GBFM" object="GenericBaseForm"><Use name="ObjectTemplates" /></Record>
 
-  <!-- OMOD DATA: counts, the target type's name (it picks the Mutagen class), then the header, attach slots, includes
-       and properties. No DATA: an UnknownObjectModification. -->
+  <!-- OMOD DATA: counts, the target type's name (it picks the Mutagen class), then the header, attach slots, a second
+       counted list (Items: a FormID and a uint32 each), includes and properties. No DATA: an UnknownObjectModification. -->
   <Record sig="OMOD" object="AObjectModification">
     <Sub sig="DATA" optional="true">
       <U32 name="includeCount" />
@@ -640,7 +640,8 @@
       <FormID field="AttachPoint" />
       <U32 name="slotCount" />
       <Repeat count="$slotCount" field="AttachParentSlots"><FormID field="FormKey" /></Repeat>
-      <U32 field="Unknown3" />
+      <U32 name="itemCount" />
+      <Repeat count="$itemCount" field="Items"><FormID field="Item" /><U32 field="Value" /></Repeat>
       <Repeat count="$includeCount" field="Includes">
         <FormID field="Mod" /><U8 field="MinimumLevel" /><U8 field="Optional" encoding="bool" /><U8 field="DoNotUseAll" encoding="bool" />
       </Repeat>
@@ -991,7 +992,8 @@
        .FillBinaryIslandAndPathingLogicCustom and ReadTail (Records/Major Records/NavigationMapInfo.cs): a has-island byte,
        the island data when it isn't 0 (min, max, then a uint32-counted list of triangles of three int16 and one of
        vertices of three floats), the pathing cell (CRC, parent world, then the parent cell when the world is null, else
-       the grid, Y then X), one unknown byte and a uint32-counted list of CRCs; what is left is Unknown. -->
+       the grid, Y then X), one unknown byte and a uint32-counted second list of linked doors (a type and, when the type
+       isn't 0, the door); what is left is Unknown. -->
   <Record sig="NAVI" object="NavigationMeshInfoMap">
     <SubRepeat sig="NVMI" field="MapInfos">
       <FormID field="NavigationMesh" />
@@ -1039,8 +1041,14 @@
         </Switch>
       </Object>
       <U8 field="UnknownByte" />
-      <U32 name="crcs" />
-      <Repeat count="$crcs" field="UnknownCrcs"><U32 field="." /></Repeat>
+      <U32 name="dynamicDoors" />
+      <Repeat count="$dynamicDoors" field="DynamicLinkedDoors">
+        <U32 name="dynamicDoorType" field="Type" />
+        <Switch on="dynamicDoorType">
+          <Case value="0"><Null field="Door" /></Case>
+          <Default><FormID field="Door" /></Default>
+        </Switch>
+      </Repeat>
       <Bytes field="Unknown" />
     </SubRepeat>
   </Record>
@@ -1132,12 +1140,11 @@
        - the version and CRC;
        - the parent: a FormID; null makes a CellNavmeshParent (that null FormID is ParentWorld, then the cell's
          FormID), else a WorldspaceNavmeshParent (the worldspace, then the grid cell stored Y then X);
-       - seven lists, each a uint32 count and its items: vertices (a point, then from form version 493 an int32), triangles
+       - seven lists, each a uint32 count and its items: vertices (a point, then from form version 485 an int32: whether it lies on the edge), triangles
          (21 bytes), edge links, door triangles, cover, cover-triangle maps, waypoints;
        - the grid: its size, max distance (X, Y), min and max;
-       - GridArrays: a list read to the end of the subrecord, whose item reads int16s to the end of the subrecord, so the
-         bytes left after the grid are one item (none when no bytes are left). Nothing is left for Unknown3 after it: the
-         reader stops at the break, so Unknown3 stays 0 and Versioning has Break0. -->
+       - GridArrays: GridSize x GridSize arrays, each a uint32 count and that many int16 (the hand-written
+         FillBinaryGridArraysCustom), then the generation and finalize versions (two uint16). -->
   <AnyRecord sig="NVNM">
     <Sub sig="NVNM" field="NavmeshGeometry">
       <U32 field="NavmeshVersion" />
@@ -1158,7 +1165,7 @@
       <U32 name="vertices" />
       <Repeat count="$vertices" field="Vertices">
         <P3F32 field="Point" />
-        <Versioning formVersion="493"><I32 field="Unknown" /></Versioning>
+        <Versioning formVersion="485"><I32 field="IsOnEdge" encoding="bool" /></Versioning>
       </Repeat>
       <U32 name="triangles" />
       <Repeat count="$triangles" field="Triangles">
@@ -1167,7 +1174,7 @@
         <I16 field="EdgeLink_1_2" />
         <I16 field="EdgeLink_2_0" />
         <F32 field="Height" />
-        <U8 field="Unknown" />
+        <U8 field="PathingFlags" />
         <U16 field="Flags" />
         <U16 field="CoverFlags" />
       </Repeat>
@@ -1201,15 +1208,16 @@
         <I16 field="TriangleIndex" />
         <U32 field="Flags" />
       </Repeat>
-      <U32 field="GridSize" />
+      <U32 name="gridSize" field="GridSize" />
       <Object field="GridMaxDistance"><F32 field="X" /><F32 field="Y" /></Object>
       <P3F32 field="GridMin" />
       <P3F32 field="GridMax" />
-      <Repeat count="end" field="GridArrays">
-        <Repeat count="end" field="GridCell"><I16 field="." /></Repeat>
+      <Repeat count="$gridSize*$gridSize" field="GridArrays">
+        <U32 name="gridCells" />
+        <Repeat count="$gridCells" field="GridCell"><I16 field="." /></Repeat>
       </Repeat>
-      <Const field="Versioning" value="Break0" />
-      <Const field="Unknown3" value="0" />
+      <U16 field="GenerationVersion" />
+      <U16 field="FinalizeVersion" />
     </Sub>
   </AnyRecord>
   <!-- C84: SFTR, a surface tree's grids. SurfaceTreeBinaryCreateTranslation.FillBinaryRecordTypes (generated,

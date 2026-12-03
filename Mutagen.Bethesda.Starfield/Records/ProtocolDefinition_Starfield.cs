@@ -1038,6 +1038,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             ObjectModification_Registration.Instance,
             ObjectModInclude_Registration.Instance,
             ObjectModIntProperty_Registration.Instance,
+            ObjectModItem_Registration.Instance,
             ObjectModStringProperty_Registration.Instance,
             ObjectPaletteDefaults_Registration.Instance,
             ObjectPaletteDefaultsComponent_Registration.Instance,

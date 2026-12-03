@@ -7,7 +7,7 @@
       <String name="Name" recordType="FULL" translated="Normal" />
       <String name="Description" recordType="DESC" translated="DL" />
       <RefDirect name="Model" refName="Model" />
-      <CustomLogic name="DataParse" recordType="DATA" fills="Unknown,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Unknown3,Includes,Properties,ObjectModificationTargetName" />
+      <CustomLogic name="DataParse" recordType="DATA" fills="Unknown,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Items,Includes,Properties,ObjectModificationTargetName" />
       <UInt16 name="Unknown" binary="NoGeneration" />
       <UInt8 name="MaxRank" binary="NoGeneration" />
       <UInt8 name="LevelTierScaledOffset" binary="NoGeneration" />
@@ -15,7 +15,9 @@
       <List name="AttachParentSlots" binary="NoGeneration">
         <FormLink refName="Keyword" />
       </List>
-      <UInt32 name="Unknown3" binary="NoGeneration" />
+      <!-- A second counted list after the attach parent slots (xEdit's Fallout 4 "Items"). Empty in every plugin; as
+           a plain number, anything but 0 made the editor overrun the read -->
+      <RefList name="Items" refName="ObjectModItem" binary="NoGeneration" />
       <RefList name="Includes" refName="ObjectModInclude" binary="NoGeneration" />
       <List name="TargetOmodKeywords" recordType="MNAM">
         <FormLink refName="Keyword" />
@@ -319,6 +321,12 @@
         </Ref>
       </List>
       <String name="ObjectModificationTargetName" binary="NoGeneration" nullable="True" />
+    </Fields>
+  </Object>
+  <Object name="ObjectModItem" objType="Subrecord">
+    <Fields>
+      <FormLink name="Item" refName="StarfieldMajorRecord" />
+      <UInt32 name="Value" />
     </Fields>
   </Object>
   <Object name="ObjectModInclude" objType="Subrecord">

@@ -21,22 +21,23 @@ public partial class NavigationMapInfo
 // The end of NVMI, after the traversals, per xEdit:
 // - Has Island Data (1 byte), then the island data when it is not 0;
 // - the pathing cell: CRC, Parent World, then the Parent Cell when Parent World is null, else the grid (Y then X);
-// - one unknown byte and a UInt32-counted list of CRCs (empty everywhere in Starfield.esm).
+// - one unknown byte and a UInt32-counted second list of linked doors (empty everywhere in Starfield.esm):
+//   each a Type and, when the Type is not 0, the door.
 // Starfield.esm: all 56,631 NVMI end exactly there; the has-byte is 0 or 1.
 partial class NavigationMapInfoBinaryCreateTranslation
 {
     public static partial void FillBinaryIslandAndPathingLogicCustom(MutagenFrame frame, INavigationMapInfo item)
     {
-        ReadTail(frame, out var island, out var cell, out var unknownByte, out var crcs);
+        ReadTail(frame, out var island, out var cell, out var unknownByte, out var dynamicDoors);
         item.IslandData = island;
         item.PathingCell = cell;
         item.UnknownByte = unknownByte;
-        item.UnknownCrcs.SetTo(crcs);
+        item.DynamicLinkedDoors.SetTo(dynamicDoors);
     }
 
-    internal static void ReadTail(MutagenFrame frame, out NavmeshIslandData? island, out NavmeshPathingCell cell, out byte unknownByte, out List<uint> crcs)
+    internal static void ReadTail(MutagenFrame frame, out NavmeshIslandData? island, out NavmeshPathingCell cell, out byte unknownByte, out List<LinkedDoor> dynamicDoors)
     {
-        // C60: noted with the names the caller gives them (IslandData, PathingCell, UnknownByte, UnknownCrcs)
+        // C60: noted with the names the caller gives them (IslandData, PathingCell, UnknownByte, DynamicLinkedDoors)
         if (frame.ReadUInt8() != 0)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IslandData");
@@ -68,16 +69,26 @@ partial class NavigationMapInfoBinaryCreateTranslation
         at = ValuePositionRecorder.Here(frame);
         unknownByte = frame.ReadUInt8();
         ValuePositionRecorder.Value(frame, "UnknownByte", at);
-        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UnknownCrcs");
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DynamicLinkedDoors");
         at = ValuePositionRecorder.Here(frame);
         var count = checked((int)frame.ReadUInt32());
         if (at >= 0) ValuePositionRecorder.Count(frame, at);
-        crcs = new List<uint>(count);
+        dynamicDoors = new List<LinkedDoor>();
         for (int i = 0; i < count; i++)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(frame, i);
             at = ValuePositionRecorder.Here(frame);
-            crcs.Add(frame.ReadUInt32());
-            ValuePositionRecorder.ItemValue(frame, i, at);
+            var door = new LinkedDoor { Type = frame.ReadUInt32() };
+            ValuePositionRecorder.Value(frame, nameof(LinkedDoor.Type), at);
+            // An item of type 0 is empty: nothing follows it
+            if (door.Type != 0)
+            {
+                at = ValuePositionRecorder.Here(frame);
+                door.Door.SetTo(FormKeyBinaryTranslation.Instance.Parse(frame));
+                ValuePositionRecorder.Value(frame, nameof(LinkedDoor.Door), at);
+            }
+            dynamicDoors.Add(door);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
@@ -108,10 +119,14 @@ partial class NavigationMapInfoBinaryWriteTranslation
             P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, cell.Grid, swapCoords: true);
         }
         writer.Write(item.UnknownByte);
-        writer.Write(item.UnknownCrcs.Count);
-        foreach (var crc in item.UnknownCrcs)
+        writer.Write(item.DynamicLinkedDoors.Count);
+        foreach (var door in item.DynamicLinkedDoors)
         {
-            writer.Write(crc);
+            writer.Write(door.Type);
+            if (door.Type != 0)
+            {
+                FormLinkBinaryTranslation.Instance.Write(writer, door.Door);
+            }
         }
     }
 }
@@ -121,16 +136,16 @@ partial class NavigationMapInfoBinaryOverlay
     public INavmeshIslandDataGetter? IslandData { get; private set; }
     public INavmeshPathingCellGetter PathingCell { get; private set; } = null!;
     public byte UnknownByte { get; private set; }
-    public IReadOnlyList<uint> UnknownCrcs { get; private set; } = Array.Empty<uint>();
+    public IReadOnlyList<ILinkedDoorGetter> DynamicLinkedDoors { get; private set; } = Array.Empty<ILinkedDoorGetter>();
 
     partial void CustomFactoryEnd(OverlayStream stream, int finalPos, int offset)
     {
         var frame = new MutagenFrame(new MutagenMemoryReadStream(_structData.Slice(TraversalsEndingPos), _package.MetaData));
-        NavigationMapInfoBinaryCreateTranslation.ReadTail(frame, out var island, out var cell, out var unknownByte, out var crcs);
+        NavigationMapInfoBinaryCreateTranslation.ReadTail(frame, out var island, out var cell, out var unknownByte, out var dynamicDoors);
         IslandData = island;
         PathingCell = cell;
         UnknownByte = unknownByte;
-        UnknownCrcs = crcs;
+        DynamicLinkedDoors = dynamicDoors;
         IslandAndPathingLogicEndingPos = TraversalsEndingPos + checked((int)frame.Position);
     }
 }
