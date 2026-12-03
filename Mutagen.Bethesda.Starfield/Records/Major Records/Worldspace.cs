@@ -43,6 +43,18 @@ partial class Worldspace
         AllowProcGen = 0x08,
         AllowCellContent = 0x10,
     }
+
+    // HNAM: the editor's navmesh tool tick boxes for the worldspace; a bit is set when its box is NOT ticked
+    [Flags]
+    public enum NavmeshToolFlag
+    {
+        NoLargeCreature = 0x01,
+        Preferred = 0x02,
+        Water = 0x04,
+        Door = 0x08,
+        Layer = 0x10,
+        HighCostPath = 0x20,
+    }
 }
 
 partial class WorldspaceBinaryCreateTranslation
@@ -84,7 +96,7 @@ partial class WorldspaceBinaryCreateTranslation
                 // A label stored in another form than its parent's header is written back as stored (GroupLabelForms, C188)
                 Mutagen.Bethesda.Plugins.Records.GroupLabelForms.Remember(obj, groupHeader.GroupType, BinaryPrimitives.ReadUInt32LittleEndian(groupHeader.ContainedRecordTypeData), frame.MetaData.MasterReferences);
                 obj.SubCellsTimestamp = BinaryPrimitives.ReadInt32LittleEndian(groupHeader.LastModifiedData);
-                obj.SubCellsUnknown = BinaryPrimitives.ReadInt32LittleEndian(groupHeader.HeaderData.Slice(groupHeader.HeaderLength - 4));
+                obj.SubCellsUnusedGroupData = BinaryPrimitives.ReadInt32LittleEndian(groupHeader.HeaderData.Slice(groupHeader.HeaderLength - 4));
                 var formKey = FormKeyBinaryTranslation.Instance.Parse(groupHeader.ContainedRecordTypeData, frame.MetaData.MasterReferences);
                 if (formKey != obj.FormKey)
                 {
@@ -170,7 +182,7 @@ partial class WorldspaceBinaryWriteTranslation
                 Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(writer, obj, (int)GroupTypeEnum.WorldChildren);
                 writer.Write((int)GroupTypeEnum.WorldChildren);
                 writer.Write(obj.SubCellsTimestamp);
-                writer.Write(obj.SubCellsUnknown);
+                writer.Write(obj.SubCellsUnusedGroupData);
 
                 topCell?.WriteToBinary(writer);
                 ListBinaryTranslation<IWorldspaceBlockGetter>.Instance.Write(
@@ -213,7 +225,7 @@ partial class WorldspaceBinaryOverlay
 
     public IReadOnlyList<IWorldspaceBlockGetter> SubCells { get; private set; } = [];
 
-    public int SubCellsUnknown => _grupData != null ? BinaryPrimitives.ReadInt32LittleEndian(_grupData.Value.Slice(20)) : 0;
+    public int SubCellsUnusedGroupData => _grupData != null ? BinaryPrimitives.ReadInt32LittleEndian(_grupData.Value.Slice(20)) : 0;
 
     partial void CustomEnd(OverlayStream stream, int finalPos, int offset)
     {

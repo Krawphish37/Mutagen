@@ -44,7 +44,7 @@
       </List>
       <String name="ScriptComment" recordType="SCCM" />
       <Int32 name="Timestamp" binary="NoGeneration" layoutGroup="QuestChildren" layoutOffset="16" />
-      <Int32 name="Unknown" binary="NoGeneration" layoutGroup="QuestChildren" layoutOffset="20" />
+      <Int32 name="UnusedGroupData" binary="NoGeneration" layoutGroup="QuestChildren" layoutOffset="20" />
       <RefList name="DialogBranches" binary="NoGeneration" refName="DialogBranch" layoutGroup="QuestChildren" />
       <RefList name="DialogTopics" binary="NoGeneration" refName="DialogTopic" layoutGroup="QuestChildren" />
       <RefList name="Scenes" binary="NoGeneration" refName="Scene" layoutGroup="QuestChildren" />
@@ -94,7 +94,7 @@
         <Fields>
           <UInt16 name="Index" />
           <Enum name="Flags" enumName="QuestStage.Flag" byteLength="1" />
-          <ByteArray name="FlagsUnknown" byteLength="1" nullable="False" />
+          <ByteArray name="Unused" byteLength="1" nullable="False" />
         </Fields>
       </Data>
       <RefList name="LogEntries" refName="QuestLogEntry" />

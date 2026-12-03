@@ -8,7 +8,8 @@
       <List name="XNAMs" unknown="true" >
         <Int64 recordType="XNAM" />
       </List>
-      <Int32 name="VNAM2" recordType="VNAM" unknown="true" />
+      <!-- Never read by the game -->
+      <Int32 name="UnusedVNAM2" recordType="VNAM" />
     </Fields>
   </Object>
   <Object name="SceneCollectionItem" objType="Subrecord">

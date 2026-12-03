@@ -7,7 +7,8 @@
           <FormLink name="Parent" refName="Npc" />
           <FormLink name="Child" refName="Npc" />
           <Enum name="Rank" enumName="Relationship.RankType" byteLength="2" />
-          <UInt8 name="Unknown" />
+          <!-- The game reads Rank, this byte and Flags as one 4-byte number: the level in the lower 31 bits, Secret in the top bit -->
+          <UInt8 name="Unused" />
           <Enum name="Flags" enumName="Relationship.Flag" byteLength="1" />
           <FormLink name="AssociationType" refName="StarfieldMajorRecord" />
         </Fields>

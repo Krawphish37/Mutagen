@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="PERS" recordType="PERS" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
-      <UInt32 name="DATA" recordType="DATA" unknown="true" />
+      <UInt32 name="EntryCount" recordType="DATA" />
       <CustomLogic name="ItemsParse" fills="Items">
         <RecordType>XXXX</RecordType>
         <RecordType>DAT2</RecordType>
@@ -18,8 +18,7 @@
   <Object name="PERSItem" objType="Subrecord">
     <Fields>
       <FormLink name="Record" refName="StarfieldMajorRecord" />
-      <UInt32 name="Unknown1" unknown="true" />
-      <UInt32 name="Unknown2" unknown="true" />
+      <UInt64 name="PersistentId" />
     </Fields>
   </Object>
 </Loqui>

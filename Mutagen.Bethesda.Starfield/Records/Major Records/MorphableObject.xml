@@ -8,8 +8,7 @@
       <String name="TargetChargenMorphPath" recordType="TCMP" />
       <Data recordType="MOBC">
         <Fields>
-          <UInt8 name="BaseVertexColor" />
-          <ByteArray name="BaseVertexColorUnknown" byteLength="3" nullable="False" />
+          <UInt32 name="BaseVertexColor" />
         </Fields>
       </Data>
     </Fields>

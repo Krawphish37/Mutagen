@@ -6,7 +6,7 @@
         <Interface>IPlacedSimple</Interface>
       </FormLink>
       <Break />
-      <Int32 name="Unknown" />
+      <Enum name="LinkType" enumName="PowerLink.LinkTypeOption" byteLength="4" />
     </Fields>
   </Object>
 </Loqui>

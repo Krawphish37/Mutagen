@@ -18,7 +18,7 @@
       <RefList name="Cells" refName="Cell" binaryOverlay="Custom" />
     </Fields>
   </Object>
-  <Object name="Cell" recordType="CELL" baseClass="StarfieldMajorRecord" objType="Record" partialForm="true" majorFlag="true" customBinaryEnd="Normal" customBinaryEndFills="Timestamp,UnknownGroupData,Persistent,PersistentTimestamp,PersistentUnknownGroupData,Temporary,TemporaryTimestamp,TemporaryUnknownGroupData,NavigationMeshes">
+  <Object name="Cell" recordType="CELL" baseClass="StarfieldMajorRecord" objType="Record" partialForm="true" majorFlag="true" customBinaryEnd="Normal" customBinaryEndFills="Timestamp,UnusedGroupData,Persistent,PersistentTimestamp,PersistentUnusedGroupData,Temporary,TemporaryTimestamp,TemporaryUnusedGroupData,NavigationMeshes">
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
@@ -52,14 +52,14 @@
       <UInt32 name="NumTraversalFluffBytes" binary="NoGeneration" layoutSubrecord="XTV2" layoutOffset="after:Traversals" layoutEncoding="trailingZeroCount" />
       <RefList name="NavigationMeshes" binary="NoGeneration" refName="NavigationMesh" layoutGroup="CellChildren/CellTemporaryChildren" />
       <Int32 name="Timestamp" binary="NoGeneration" layoutGroup="CellChildren" layoutOffset="16" />
-      <Int32 name="UnknownGroupData" binary="NoGeneration" layoutGroup="CellChildren" layoutOffset="20" />
+      <Int32 name="UnusedGroupData" binary="NoGeneration" layoutGroup="CellChildren" layoutOffset="20" />
       <Int32 name="PersistentTimestamp" binary="NoGeneration" layoutGroup="CellChildren/CellPersistentChildren" layoutOffset="16" />
-      <Int32 name="PersistentUnknownGroupData" binary="NoGeneration" layoutGroup="CellChildren/CellPersistentChildren" layoutOffset="20" />
+      <Int32 name="PersistentUnusedGroupData" binary="NoGeneration" layoutGroup="CellChildren/CellPersistentChildren" layoutOffset="20" />
       <RefList name="Persistent" binary="NoGeneration" objType="Record" layoutGroup="CellChildren/CellPersistentChildren">
         <Interface>IPlaced</Interface>
       </RefList>
       <Int32 name="TemporaryTimestamp" binary="NoGeneration" layoutGroup="CellChildren/CellTemporaryChildren" layoutOffset="16" />
-      <Int32 name="TemporaryUnknownGroupData" binary="NoGeneration" layoutGroup="CellChildren/CellTemporaryChildren" layoutOffset="20" />
+      <Int32 name="TemporaryUnusedGroupData" binary="NoGeneration" layoutGroup="CellChildren/CellTemporaryChildren" layoutOffset="20" />
       <RefList name="Temporary" binary="NoGeneration" objType="Record" layoutGroup="CellChildren/CellTemporaryChildren">
         <Interface>IPlaced</Interface>
       </RefList>
@@ -104,7 +104,7 @@
       <Float name="FarHeightMid" />
       <Float name="FarHeightRange" />
       <Enum name="InteriorType" enumName="Cell.InteriorType" byteLength="1" />
-      <ByteArray name="InteriorTypeUnknown" byteLength="3" nullable="False" />
+      <ByteArray name="Unused" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="WaterCurrentVelocity" objType="Subrecord">

@@ -6038,6 +6038,10 @@
     <Compile Include="Records\Major Records\PlacedObjectLighting_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\CoverEdgeData.cs" />
+    <Compile Include="Records\Common Subrecords\PowerLink.cs">
+      <DependentUpon>PowerLink.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Common Subrecords\PowerLink_Generated.cs">
       <DependentUpon>PowerLink.xml</DependentUpon>
     </Compile>
@@ -6533,6 +6537,12 @@
     <Compile Include="Records\Major Records\BiomeMarkerType_Generated.cs">
       <DependentUpon>Biome.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\NavigationMeshObstacleCoverManager.cs">
+      <DependentUpon>NavigationMeshObstacleCoverManager.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\NavigationMeshObstacleCoverSegment_Generated.cs">
+      <DependentUpon>NavigationMeshObstacleCoverManager.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\NavigationMeshObstacleManagerSubObject_Generated.cs">
       <DependentUpon>NavigationMeshObstacleCoverManager.xml</DependentUpon>
     </Compile>
@@ -6789,6 +6799,9 @@
       <DependentUpon>Planet.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\SpaceCell_Generated.cs">
+      <DependentUpon>Planet.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\StarOrbitalData_Generated.cs">
       <DependentUpon>Planet.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\OrbitalData_Generated.cs">

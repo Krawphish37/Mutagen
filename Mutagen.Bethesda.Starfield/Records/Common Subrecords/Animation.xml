@@ -19,7 +19,8 @@
       <Bool name="UseActorAnimationAction" recordType="SHRT" boolAsMarker="True" />
       <Bool name="AnimationHoldEvent" recordType="PLRL" boolAsMarker="True" />
       <Int32 name="DTGT" recordType="DTGT" unknown="true" />
-      <Bool name="ACEP" recordType="ACEP" boolAsMarker="True" />
+      <!-- With Animation Only Movement: the action plays nothing and only marks the actor as moved by its animation -->
+      <Bool name="OnlySetAnimationDrivenMovement" recordType="ACEP" boolAsMarker="True" />
     </Fields>
   </Object>
 </Loqui>

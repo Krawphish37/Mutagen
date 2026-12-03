@@ -18,7 +18,8 @@
           <Float name="FogMax" />
           <Float name="LightFadeStartDistance" />
           <Float name="LightFadeEndDistance" />
-          <Int32 name="Unknown" />
+          <!-- The slot of a cell's lighting inherit flags; never read from a template -->
+          <Int32 name="Unused" />
           <Break />
           <Float name="NearHeightMid" />
           <Float name="NearHeightRange" />
@@ -31,7 +32,8 @@
           <Float name="HighFarScale" />
           <Float name="FarHeightMid" />
           <Float name="FarHeightRange" />
-          <ByteArray name="Unknown2" byteLength="4" nullable="false" />
+          <!-- The slot of a cell's interior type; never read from a template -->
+          <ByteArray name="Unused2" byteLength="4" nullable="false" />
         </Fields>
       </Data>
       <RefDirect name="DirectionalAmbientColors" refName="AmbientColors" recordType="DALC" />

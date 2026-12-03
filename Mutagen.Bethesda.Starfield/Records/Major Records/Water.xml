@@ -60,11 +60,12 @@
 <!--        <RecordType>NAM3</RecordType>-->
 <!--        <RecordType>NAM4</RecordType>-->
 <!--      </CustomLogic>-->
-      <String name="NAM2" recordType="NAM2" unknown="true" />
-      <String name="NAM3" recordType="NAM3" unknown="true" />
-      <String name="NAM4" recordType="NAM4" unknown="true" />
-      <UInt8 name="NAM5" recordType="NAM5" unknown="true" />
-      <UInt8 name="NAM6" recordType="NAM6" unknown="true" />
+      <!-- UnusedNAM2 to UnusedNAM6: never read by the game -->
+      <String name="UnusedNAM2" recordType="NAM2" />
+      <String name="UnusedNAM3" recordType="NAM3" />
+      <String name="UnusedNAM4" recordType="NAM4" />
+      <UInt8 name="UnusedNAM5" recordType="NAM5" />
+      <UInt8 name="UnusedNAM6" recordType="NAM6" />
       <FormLink name="RiverAbsorptionCurve" refName="Curve3D" recordType="ENAM" />
       <FormLink name="OceanAbsorptionCurve" refName="Curve3D" recordType="HNAM" />
       <FormLink name="RiverScatteringCurve" refName="Curve3D" recordType="JNAM" />

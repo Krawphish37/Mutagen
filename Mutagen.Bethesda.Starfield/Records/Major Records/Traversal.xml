@@ -8,7 +8,8 @@
           <Enum name="Type" enumName="Traversal.TraversalType" byteLength="4" />
           <Float name="MinHeight" />
           <Float name="MaxHeight" />
-          <UInt32 name="Unknown" unknown="true" />
+          <!-- Marks the advanced traversals (Jump, Vault); the game does not read it -->
+          <Bool name="IsAdvanced" byteLength="4" />
         </Fields>
       </Data>
     </Fields>

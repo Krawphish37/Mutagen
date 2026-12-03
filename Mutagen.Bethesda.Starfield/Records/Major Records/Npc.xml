@@ -101,12 +101,14 @@
           <UInt16 name="CalculatedActionPoints" />
           <UInt16 name="FarAwayModelDistance" />
           <UInt8 name="GearedUpWeapons" />
-          <!-- Not padding: 37 values in Starfield.esm, following the race (0x2B on HumanRace NPCs); meaning unknown -->
-          <UInt8 name="Unknown" />
+          <!-- Padding the game never reads. Not zero in the files: 37 values in Starfield.esm, following the race
+               (0x2B on HumanRace NPCs) -->
+          <UInt8 name="Unused" />
         </Fields>
       </Data>
-      <Int32 name="HCLR" recordType="HCLR" unknown="true" />
-      <Int32 name="BCLR" recordType="BCLR" unknown="true" />
+      <!-- UnusedHCLR, UnusedBCLR, UnusedEYEC: never read by the game -->
+      <Int32 name="UnusedHCLR" recordType="HCLR" />
+      <Int32 name="UnusedBCLR" recordType="BCLR" />
       <List name="HeadParts">
         <FormLink refName="HeadPart" recordType="PNAM" />
       </List>
@@ -131,7 +133,7 @@
       <RefList name="MorphBlends" refName="NpcMorphBlend" />
       <String name="ActivateTextOverride" recordType="ATTX" translated="Normal" />
       <UInt8 name="SkinToneIndex" recordType="STON" />
-      <UInt32 name="EYEC" recordType="EYEC" unknown="true" />
+      <UInt32 name="UnusedEYEC" recordType="EYEC" />
       <String name="HairColor" recordType="HCOL" />
       <String name="FacialHairColor" recordType="FHCL" />
       <String name="EyebrowColor" recordType="BCOL" />

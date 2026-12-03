@@ -10,9 +10,8 @@
           <Enum name="Type" enumName="Package.Types" byteLength="1" />
           <Enum name="InterruptOverride" enumName="Package.Interrupt" byteLength="1" />
           <Enum name="PreferredSpeed" enumName="Package.Speed" byteLength="1" />
-          <ByteArray name="PreferredSpeedUnknown" byteLength="1" nullable="False" />
-          <Enum name="InterruptFlags" enumName="Package.InterruptFlag" byteLength="2" />
-          <ByteArray name="InterruptFlagsUnknown" byteLength="2" nullable="False" />
+          <ByteArray name="Unused" byteLength="1" nullable="False" />
+          <Enum name="InterruptFlags" enumName="Package.InterruptFlag" byteLength="4" />
         </Fields>
       </Data>
       <Data recordType="PSDT">

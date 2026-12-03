@@ -53,8 +53,7 @@
         <Fields>
           <UInt16 name="ArmorRating" />
           <UInt16 name="BaseAddonIndex" />
-          <UInt8 name="StaggerRating" />
-          <ByteArray name="Unused" byteLength="3" nullable="false" />
+          <UInt32 name="StaggerRating" />
         </Fields>
       </Data>
       <RefList name="Resistances" refName="DamageTypeValue" recordType="DAMA" />

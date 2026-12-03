@@ -194,7 +194,7 @@ partial class QuestBinaryCreateTranslation
                 // A label stored in another form than its parent's header is written back as stored (GroupLabelForms, C188)
                 Mutagen.Bethesda.Plugins.Records.GroupLabelForms.Remember(obj, groupMeta.GroupType, BinaryPrimitives.ReadUInt32LittleEndian(groupMeta.ContainedRecordTypeData), frame.MetaData.MasterReferences);
                 obj.Timestamp = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.LastModifiedData);
-                obj.Unknown = frame.GetInt32(offset: 20);
+                obj.UnusedGroupData = frame.GetInt32(offset: 20);
                 if (FormKey.Factory(
                         frame.MetaData.MasterReferences, 
                         new FormID(BinaryPrimitives.ReadUInt32LittleEndian(groupMeta.ContainedRecordTypeData)),
@@ -427,7 +427,7 @@ partial class QuestBinaryWriteTranslation
                 Mutagen.Bethesda.Plugins.Records.RawHeaderFormIds.WriteGroupLabel(writer, obj, (int)GroupTypeEnum.QuestChildren);
                 writer.Write((int)GroupTypeEnum.QuestChildren);
                 writer.Write(obj.Timestamp);
-                writer.Write(obj.Unknown);
+                writer.Write(obj.UnusedGroupData);
                 // Children read in another order than branches, topics, scenes (Aurie_UpgradedCompanions.esm mixes
                 // topics and scenes) are written in the order they were read while they are the same records
                 if (QuestChildrenOrder.TryGet(obj, scenes.Count, dialogTopics.Count, dialogBranches.Count) is { } asRead)
@@ -489,7 +489,7 @@ partial class QuestBinaryOverlay
             .LastModifiedData)
         : 0;
 
-    public int Unknown =>
+    public int UnusedGroupData =>
         _grupData.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(_grupData.Value.Slice(20)) : default;
 
     public IReadOnlyList<ISceneGetter> Scenes { get; private set; } = [];

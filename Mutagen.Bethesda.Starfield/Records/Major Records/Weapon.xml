@@ -66,6 +66,7 @@
           <UInt8 name="NumberOfImpactSounds" />
         </Fields>
       </Data>
+      <!-- An alternate name of WAM2: the game's ammunition loader accepts either. No plugin carries it -->
       <ByteArray name="WAMM" recordType="WAMM" unknown="true" />
       <Data recordType="WAUD" >
         <Fields>
@@ -204,7 +205,8 @@
           <Bool name="ReloadSingle" byteLength="1" />
         </Fields>
       </Data>
-      <ByteArray name="WRUM" recordType="WRUM" unknown="true" />
+      <!-- Never read by the game -->
+      <ByteArray name="UnusedWRUM" recordType="WRUM" />
       <Data recordType="WVAR" >
         <Fields>
           <Float name="ApertureValueMin" />

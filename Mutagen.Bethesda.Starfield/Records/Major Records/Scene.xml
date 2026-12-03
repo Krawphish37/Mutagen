@@ -147,7 +147,8 @@
       <RefList name="DialogueList" refName="PlayerDialogueSceneActionItem" />
       <UInt32 name="ReactToAction" recordType="ATTR" />
       <Bool name="NpcReaction" recordType="ACBS" boolAsMarker="True" />
-      <Bool name="JAIL" recordType="JAIL" boolAsMarker="True" unknown="true" />
+      <!-- Carried and never read by the game -->
+      <Bool name="UnusedJAIL" recordType="JAIL" boolAsMarker="True" />
     </Fields>
   </Object>
   <Object name="PlayerDialogueSceneActionItem" objType="Subrecord">

@@ -9,7 +9,8 @@
       <RefList name="Properties" refName="ObjectProperty" recordType="PRPS" />
       <Data>
         <Fields>
-          <Int32 name="Unknown" />
+          <!-- The Buys/Sells and Services flags of older games; carried and never read by the game -->
+          <UInt32 name="ServiceFlags" />
         </Fields>
       </Data>
     </Fields>

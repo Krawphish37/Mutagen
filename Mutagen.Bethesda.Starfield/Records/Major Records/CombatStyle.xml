@@ -129,7 +129,7 @@
           <Float name="SpaceGeneralMinTimeBetweenBoosts" min="0" max="60" />
           <Bool name="SpaceGeneralCombatStrafing" byteLength="1" />
           <Bool name="SpaceGeneralRollsDuringBoost" byteLength="1" />
-          <Int16 name="UnknownCSSG" />
+          <Int16 name="UnusedCSSG" />
           <RefDirect name="SpaceGeneralPowerWeighting" refName="CombatStylePowerWeighting" />
         </Fields>
       </Data>
@@ -188,7 +188,8 @@
       <Float name="Persue" min="0" max="600" />
       <Float name="Disengage" min="0" max="600" />
       <Float name="Surround" min="0" max="600" />
-      <Float name="Unknown" />
+      <!-- The slot of the Orbit maneuver, which never looks up its timing: unused -->
+      <Float name="Orbit" />
       <Float name="BreakStalemate" min="0" max="600" />
     </Fields>
   </Object>

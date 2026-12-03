@@ -30,7 +30,7 @@
   </Object>
   <Object name="MovementSpeeds" objType="Subrecord">
     <Fields>
-      <Float name="Unknown" />
+      <Float name="Standing" />
       <Float name="Walk" />
       <Float name="Jog" />
       <Float name="Run" />
@@ -47,7 +47,7 @@
       <Float name="Run" />
       <Float name="Sprint" />
       <Float name="Acceleration" />
-      <Float name="Unknown" />
+      <Float name="Deceleration" />
     </Fields>
   </Object>
 </Loqui>
