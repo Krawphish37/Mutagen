@@ -58,16 +58,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Level
         public LockLevel Level { get; set; } = default(LockLevel);
         #endregion
-        #region LevelUnknown
+        #region LevelUnused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _LevelUnknown = new byte[3];
-        public MemorySlice<Byte> LevelUnknown
+        private MemorySlice<Byte> _LevelUnused = new byte[3];
+        public MemorySlice<Byte> LevelUnused
         {
-            get => _LevelUnknown;
-            set => this._LevelUnknown = value;
+            get => _LevelUnused;
+            set => this._LevelUnused = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> ILockDataGetter.LevelUnknown => this.LevelUnknown;
+        ReadOnlyMemorySlice<Byte> ILockDataGetter.LevelUnused => this.LevelUnused;
         #endregion
         #region Key
         private readonly IFormLink<IKeyGetter> _Key = new FormLink<IKeyGetter>();
@@ -82,16 +82,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         public LockData.Flag Flags { get; set; } = default(LockData.Flag);
         #endregion
-        #region FlagsUnknown
+        #region FlagsUnused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _FlagsUnknown = new byte[3];
-        public MemorySlice<Byte> FlagsUnknown
+        private MemorySlice<Byte> _FlagsUnused = new byte[3];
+        public MemorySlice<Byte> FlagsUnused
         {
-            get => _FlagsUnknown;
-            set => this._FlagsUnknown = value;
+            get => _FlagsUnused;
+            set => this._FlagsUnused = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> ILockDataGetter.FlagsUnknown => this.FlagsUnknown;
+        ReadOnlyMemorySlice<Byte> ILockDataGetter.FlagsUnused => this.FlagsUnused;
         #endregion
         #region Unknown
         public Int32 Unknown { get; set; } = default(Int32);
@@ -137,28 +137,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Versioning = initialValue;
                 this.Level = initialValue;
-                this.LevelUnknown = initialValue;
+                this.LevelUnused = initialValue;
                 this.Key = initialValue;
                 this.Flags = initialValue;
-                this.FlagsUnknown = initialValue;
+                this.FlagsUnused = initialValue;
                 this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Versioning,
                 TItem Level,
-                TItem LevelUnknown,
+                TItem LevelUnused,
                 TItem Key,
                 TItem Flags,
-                TItem FlagsUnknown,
+                TItem FlagsUnused,
                 TItem Unknown)
             {
                 this.Versioning = Versioning;
                 this.Level = Level;
-                this.LevelUnknown = LevelUnknown;
+                this.LevelUnused = LevelUnused;
                 this.Key = Key;
                 this.Flags = Flags;
-                this.FlagsUnknown = FlagsUnknown;
+                this.FlagsUnused = FlagsUnused;
                 this.Unknown = Unknown;
             }
 
@@ -173,10 +173,10 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Versioning;
             public TItem Level;
-            public TItem LevelUnknown;
+            public TItem LevelUnused;
             public TItem Key;
             public TItem Flags;
-            public TItem FlagsUnknown;
+            public TItem FlagsUnused;
             public TItem Unknown;
             #endregion
 
@@ -192,10 +192,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Level, rhs.Level)) return false;
-                if (!object.Equals(this.LevelUnknown, rhs.LevelUnknown)) return false;
+                if (!object.Equals(this.LevelUnused, rhs.LevelUnused)) return false;
                 if (!object.Equals(this.Key, rhs.Key)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.FlagsUnknown, rhs.FlagsUnknown)) return false;
+                if (!object.Equals(this.FlagsUnused, rhs.FlagsUnused)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
@@ -204,10 +204,10 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Versioning);
                 hash.Add(this.Level);
-                hash.Add(this.LevelUnknown);
+                hash.Add(this.LevelUnused);
                 hash.Add(this.Key);
                 hash.Add(this.Flags);
-                hash.Add(this.FlagsUnknown);
+                hash.Add(this.FlagsUnused);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
@@ -219,10 +219,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.Versioning)) return false;
                 if (!eval(this.Level)) return false;
-                if (!eval(this.LevelUnknown)) return false;
+                if (!eval(this.LevelUnused)) return false;
                 if (!eval(this.Key)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.FlagsUnknown)) return false;
+                if (!eval(this.FlagsUnused)) return false;
                 if (!eval(this.Unknown)) return false;
                 return true;
             }
@@ -233,10 +233,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.Versioning)) return true;
                 if (eval(this.Level)) return true;
-                if (eval(this.LevelUnknown)) return true;
+                if (eval(this.LevelUnused)) return true;
                 if (eval(this.Key)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.FlagsUnknown)) return true;
+                if (eval(this.FlagsUnused)) return true;
                 if (eval(this.Unknown)) return true;
                 return false;
             }
@@ -254,10 +254,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.Versioning = eval(this.Versioning);
                 obj.Level = eval(this.Level);
-                obj.LevelUnknown = eval(this.LevelUnknown);
+                obj.LevelUnused = eval(this.LevelUnused);
                 obj.Key = eval(this.Key);
                 obj.Flags = eval(this.Flags);
-                obj.FlagsUnknown = eval(this.FlagsUnknown);
+                obj.FlagsUnused = eval(this.FlagsUnused);
                 obj.Unknown = eval(this.Unknown);
             }
             #endregion
@@ -285,9 +285,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Level, "Level");
                     }
-                    if (printMask?.LevelUnknown ?? true)
+                    if (printMask?.LevelUnused ?? true)
                     {
-                        sb.AppendItem(LevelUnknown, "LevelUnknown");
+                        sb.AppendItem(LevelUnused, "LevelUnused");
                     }
                     if (printMask?.Key ?? true)
                     {
@@ -297,9 +297,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.FlagsUnknown ?? true)
+                    if (printMask?.FlagsUnused ?? true)
                     {
-                        sb.AppendItem(FlagsUnknown, "FlagsUnknown");
+                        sb.AppendItem(FlagsUnused, "FlagsUnused");
                     }
                     if (printMask?.Unknown ?? true)
                     {
@@ -331,10 +331,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Versioning;
             public Exception? Level;
-            public Exception? LevelUnknown;
+            public Exception? LevelUnused;
             public Exception? Key;
             public Exception? Flags;
-            public Exception? FlagsUnknown;
+            public Exception? FlagsUnused;
             public Exception? Unknown;
             #endregion
 
@@ -348,14 +348,14 @@ namespace Mutagen.Bethesda.Starfield
                         return Versioning;
                     case LockData_FieldIndex.Level:
                         return Level;
-                    case LockData_FieldIndex.LevelUnknown:
-                        return LevelUnknown;
+                    case LockData_FieldIndex.LevelUnused:
+                        return LevelUnused;
                     case LockData_FieldIndex.Key:
                         return Key;
                     case LockData_FieldIndex.Flags:
                         return Flags;
-                    case LockData_FieldIndex.FlagsUnknown:
-                        return FlagsUnknown;
+                    case LockData_FieldIndex.FlagsUnused:
+                        return FlagsUnused;
                     case LockData_FieldIndex.Unknown:
                         return Unknown;
                     default:
@@ -374,8 +374,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LockData_FieldIndex.Level:
                         this.Level = ex;
                         break;
-                    case LockData_FieldIndex.LevelUnknown:
-                        this.LevelUnknown = ex;
+                    case LockData_FieldIndex.LevelUnused:
+                        this.LevelUnused = ex;
                         break;
                     case LockData_FieldIndex.Key:
                         this.Key = ex;
@@ -383,8 +383,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LockData_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case LockData_FieldIndex.FlagsUnknown:
-                        this.FlagsUnknown = ex;
+                    case LockData_FieldIndex.FlagsUnused:
+                        this.FlagsUnused = ex;
                         break;
                     case LockData_FieldIndex.Unknown:
                         this.Unknown = ex;
@@ -405,8 +405,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LockData_FieldIndex.Level:
                         this.Level = (Exception?)obj;
                         break;
-                    case LockData_FieldIndex.LevelUnknown:
-                        this.LevelUnknown = (Exception?)obj;
+                    case LockData_FieldIndex.LevelUnused:
+                        this.LevelUnused = (Exception?)obj;
                         break;
                     case LockData_FieldIndex.Key:
                         this.Key = (Exception?)obj;
@@ -414,8 +414,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LockData_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case LockData_FieldIndex.FlagsUnknown:
-                        this.FlagsUnknown = (Exception?)obj;
+                    case LockData_FieldIndex.FlagsUnused:
+                        this.FlagsUnused = (Exception?)obj;
                         break;
                     case LockData_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
@@ -430,10 +430,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Versioning != null) return true;
                 if (Level != null) return true;
-                if (LevelUnknown != null) return true;
+                if (LevelUnused != null) return true;
                 if (Key != null) return true;
                 if (Flags != null) return true;
-                if (FlagsUnknown != null) return true;
+                if (FlagsUnused != null) return true;
                 if (Unknown != null) return true;
                 return false;
             }
@@ -467,7 +467,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Level, "Level");
                 }
                 {
-                    sb.AppendItem(LevelUnknown, "LevelUnknown");
+                    sb.AppendItem(LevelUnused, "LevelUnused");
                 }
                 {
                     sb.AppendItem(Key, "Key");
@@ -476,7 +476,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(FlagsUnknown, "FlagsUnknown");
+                    sb.AppendItem(FlagsUnused, "FlagsUnused");
                 }
                 {
                     sb.AppendItem(Unknown, "Unknown");
@@ -491,10 +491,10 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Level = this.Level.Combine(rhs.Level);
-                ret.LevelUnknown = this.LevelUnknown.Combine(rhs.LevelUnknown);
+                ret.LevelUnused = this.LevelUnused.Combine(rhs.LevelUnused);
                 ret.Key = this.Key.Combine(rhs.Key);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.FlagsUnknown = this.FlagsUnknown.Combine(rhs.FlagsUnknown);
+                ret.FlagsUnused = this.FlagsUnused.Combine(rhs.FlagsUnused);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
@@ -521,10 +521,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Versioning;
             public bool Level;
-            public bool LevelUnknown;
+            public bool LevelUnused;
             public bool Key;
             public bool Flags;
-            public bool FlagsUnknown;
+            public bool FlagsUnused;
             public bool Unknown;
             #endregion
 
@@ -537,10 +537,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
                 this.Level = defaultOn;
-                this.LevelUnknown = defaultOn;
+                this.LevelUnused = defaultOn;
                 this.Key = defaultOn;
                 this.Flags = defaultOn;
-                this.FlagsUnknown = defaultOn;
+                this.FlagsUnused = defaultOn;
                 this.Unknown = defaultOn;
             }
 
@@ -559,10 +559,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Versioning, null));
                 ret.Add((Level, null));
-                ret.Add((LevelUnknown, null));
+                ret.Add((LevelUnused, null));
                 ret.Add((Key, null));
                 ret.Add((Flags, null));
-                ret.Add((FlagsUnknown, null));
+                ret.Add((FlagsUnused, null));
                 ret.Add((Unknown, null));
             }
 
@@ -649,10 +649,10 @@ namespace Mutagen.Bethesda.Starfield
     {
         new LockData.VersioningBreaks Versioning { get; set; }
         new LockLevel Level { get; set; }
-        new MemorySlice<Byte> LevelUnknown { get; set; }
+        new MemorySlice<Byte> LevelUnused { get; set; }
         new IFormLink<IKeyGetter> Key { get; set; }
         new LockData.Flag Flags { get; set; }
-        new MemorySlice<Byte> FlagsUnknown { get; set; }
+        new MemorySlice<Byte> FlagsUnused { get; set; }
         new Int32 Unknown { get; set; }
     }
 
@@ -671,10 +671,10 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => LockData_Registration.Instance;
         LockData.VersioningBreaks Versioning { get; }
         LockLevel Level { get; }
-        ReadOnlyMemorySlice<Byte> LevelUnknown { get; }
+        ReadOnlyMemorySlice<Byte> LevelUnused { get; }
         IFormLinkGetter<IKeyGetter> Key { get; }
         LockData.Flag Flags { get; }
-        ReadOnlyMemorySlice<Byte> FlagsUnknown { get; }
+        ReadOnlyMemorySlice<Byte> FlagsUnused { get; }
         Int32 Unknown { get; }
 
     }
@@ -847,10 +847,10 @@ namespace Mutagen.Bethesda.Starfield
     {
         Versioning = 0,
         Level = 1,
-        LevelUnknown = 2,
+        LevelUnused = 2,
         Key = 3,
         Flags = 4,
-        FlagsUnknown = 5,
+        FlagsUnused = 5,
         Unknown = 6,
     }
     #endregion
@@ -939,10 +939,10 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Versioning = default(LockData.VersioningBreaks);
             item.Level = default(LockLevel);
-            item.LevelUnknown = new byte[3];
+            item.LevelUnused = new byte[3];
             item.Key.Clear();
             item.Flags = default(LockData.Flag);
-            item.FlagsUnknown = new byte[3];
+            item.FlagsUnused = new byte[3];
             item.Unknown = default(Int32);
         }
         
@@ -1000,10 +1000,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Level = item.Level == rhs.Level;
-            ret.LevelUnknown = MemoryExtensions.SequenceEqual(item.LevelUnknown.Span, rhs.LevelUnknown.Span);
+            ret.LevelUnused = MemoryExtensions.SequenceEqual(item.LevelUnused.Span, rhs.LevelUnused.Span);
             ret.Key = item.Key.Equals(rhs.Key);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.FlagsUnknown = MemoryExtensions.SequenceEqual(item.FlagsUnknown.Span, rhs.FlagsUnknown.Span);
+            ret.FlagsUnused = MemoryExtensions.SequenceEqual(item.FlagsUnused.Span, rhs.FlagsUnused.Span);
             ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
@@ -1057,9 +1057,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Level, "Level");
             }
-            if (printMask?.LevelUnknown ?? true)
+            if (printMask?.LevelUnused ?? true)
             {
-                sb.AppendLine($"LevelUnknown => {SpanExt.ToHexString(item.LevelUnknown)}");
+                sb.AppendLine($"LevelUnused => {SpanExt.ToHexString(item.LevelUnused)}");
             }
             if (printMask?.Key ?? true)
             {
@@ -1069,9 +1069,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
-            if (printMask?.FlagsUnknown ?? true)
+            if (printMask?.FlagsUnused ?? true)
             {
-                sb.AppendLine($"FlagsUnknown => {SpanExt.ToHexString(item.FlagsUnknown)}");
+                sb.AppendLine($"FlagsUnused => {SpanExt.ToHexString(item.FlagsUnused)}");
             }
             if (printMask?.Unknown ?? true)
             {
@@ -1094,9 +1094,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Level != rhs.Level) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.LevelUnknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.LevelUnused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.LevelUnknown.Span, rhs.LevelUnknown.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.LevelUnused.Span, rhs.LevelUnused.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.Key) ?? true))
             {
@@ -1106,9 +1106,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.FlagsUnknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.FlagsUnused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.FlagsUnknown.Span, rhs.FlagsUnknown.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.FlagsUnused.Span, rhs.FlagsUnused.Span)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LockData_FieldIndex.Unknown) ?? true))
             {
@@ -1122,10 +1122,10 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Versioning);
             hash.Add(item.Level);
-            hash.AddBytes(item.LevelUnknown);
+            hash.AddBytes(item.LevelUnused);
             hash.Add(item.Key);
             hash.Add(item.Flags);
-            hash.AddBytes(item.FlagsUnknown);
+            hash.AddBytes(item.FlagsUnused);
             hash.Add(item.Unknown);
             return hash.ToHashCode();
         }
@@ -1168,9 +1168,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Level = rhs.Level;
             }
-            if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.LevelUnknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.LevelUnused) ?? true))
             {
-                item.LevelUnknown = rhs.LevelUnknown.ToArray();
+                item.LevelUnused = rhs.LevelUnused.ToArray();
             }
             if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.Key) ?? true))
             {
@@ -1180,9 +1180,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.FlagsUnknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.FlagsUnused) ?? true))
             {
-                item.FlagsUnknown = rhs.FlagsUnknown.ToArray();
+                item.FlagsUnused = rhs.FlagsUnused.ToArray();
             }
             if (rhs.Versioning.HasFlag(LockData.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)LockData_FieldIndex.Unknown) ?? true))
@@ -1303,7 +1303,7 @@ namespace Mutagen.Bethesda.Starfield
                 length: 1);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.LevelUnknown);
+                item: item.LevelUnused);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Key);
@@ -1313,7 +1313,7 @@ namespace Mutagen.Bethesda.Starfield
                 length: 1);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.FlagsUnknown);
+                item: item.FlagsUnused);
             if (!item.Versioning.HasFlag(LockData.VersioningBreaks.Break0))
             {
                 writer.Write(item.Unknown);
@@ -1363,8 +1363,8 @@ namespace Mutagen.Bethesda.Starfield
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelUnknown");
-            item.LevelUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LevelUnused");
+            item.LevelUnused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Key");
             item.Key.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1374,8 +1374,8 @@ namespace Mutagen.Bethesda.Starfield
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlagsUnknown");
-            item.FlagsUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlagsUnused");
+            item.FlagsUnused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
@@ -1453,10 +1453,10 @@ namespace Mutagen.Bethesda.Starfield
 
         public LockData.VersioningBreaks Versioning { get; private set; }
         public LockLevel Level => (LockLevel)_structData.Span.Slice(0x0, 0x1)[0];
-        public ReadOnlyMemorySlice<Byte> LevelUnknown => _structData.Span.Slice(0x1, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> LevelUnused => _structData.Span.Slice(0x1, 0x3).ToArray();
         public IFormLinkGetter<IKeyGetter> Key => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeyGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public LockData.Flag Flags => (LockData.Flag)_structData.Span.Slice(0x8, 0x1)[0];
-        public ReadOnlyMemorySlice<Byte> FlagsUnknown => _structData.Span.Slice(0x9, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> FlagsUnused => _structData.Span.Slice(0x9, 0x3).ToArray();
         public Int32 Unknown => _structData.Length <= 0xC ? default(Int32) : BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

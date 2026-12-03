@@ -65,16 +65,16 @@ namespace Mutagen.Bethesda.Starfield
         #region Flags
         public EnableParent.Flag Flags { get; set; } = default(EnableParent.Flag);
         #endregion
-        #region FlagsUnknown
+        #region FlagsUnused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _FlagsUnknown = new byte[3];
-        public MemorySlice<Byte> FlagsUnknown
+        private MemorySlice<Byte> _FlagsUnused = new byte[3];
+        public MemorySlice<Byte> FlagsUnused
         {
-            get => _FlagsUnknown;
-            set => this._FlagsUnknown = value;
+            get => _FlagsUnused;
+            set => this._FlagsUnused = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IEnableParentGetter.FlagsUnknown => this.FlagsUnknown;
+        ReadOnlyMemorySlice<Byte> IEnableParentGetter.FlagsUnused => this.FlagsUnused;
         #endregion
 
         #region To String
@@ -117,17 +117,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Reference = initialValue;
                 this.Flags = initialValue;
-                this.FlagsUnknown = initialValue;
+                this.FlagsUnused = initialValue;
             }
 
             public Mask(
                 TItem Reference,
                 TItem Flags,
-                TItem FlagsUnknown)
+                TItem FlagsUnused)
             {
                 this.Reference = Reference;
                 this.Flags = Flags;
-                this.FlagsUnknown = FlagsUnknown;
+                this.FlagsUnused = FlagsUnused;
             }
 
             #pragma warning disable CS8618
@@ -141,7 +141,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Reference;
             public TItem Flags;
-            public TItem FlagsUnknown;
+            public TItem FlagsUnused;
             #endregion
 
             #region Equals
@@ -156,7 +156,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Reference, rhs.Reference)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.FlagsUnknown, rhs.FlagsUnknown)) return false;
+                if (!object.Equals(this.FlagsUnused, rhs.FlagsUnused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -164,7 +164,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Reference);
                 hash.Add(this.Flags);
-                hash.Add(this.FlagsUnknown);
+                hash.Add(this.FlagsUnused);
                 return hash.ToHashCode();
             }
 
@@ -175,7 +175,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.Reference)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.FlagsUnknown)) return false;
+                if (!eval(this.FlagsUnused)) return false;
                 return true;
             }
             #endregion
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.Reference)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.FlagsUnknown)) return true;
+                if (eval(this.FlagsUnused)) return true;
                 return false;
             }
             #endregion
@@ -202,7 +202,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.Reference = eval(this.Reference);
                 obj.Flags = eval(this.Flags);
-                obj.FlagsUnknown = eval(this.FlagsUnknown);
+                obj.FlagsUnused = eval(this.FlagsUnused);
             }
             #endregion
 
@@ -229,9 +229,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.FlagsUnknown ?? true)
+                    if (printMask?.FlagsUnused ?? true)
                     {
-                        sb.AppendItem(FlagsUnknown, "FlagsUnknown");
+                        sb.AppendItem(FlagsUnused, "FlagsUnused");
                     }
                 }
             }
@@ -259,7 +259,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Reference;
             public Exception? Flags;
-            public Exception? FlagsUnknown;
+            public Exception? FlagsUnused;
             #endregion
 
             #region IErrorMask
@@ -272,8 +272,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Reference;
                     case EnableParent_FieldIndex.Flags:
                         return Flags;
-                    case EnableParent_FieldIndex.FlagsUnknown:
-                        return FlagsUnknown;
+                    case EnableParent_FieldIndex.FlagsUnused:
+                        return FlagsUnused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -290,8 +290,8 @@ namespace Mutagen.Bethesda.Starfield
                     case EnableParent_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case EnableParent_FieldIndex.FlagsUnknown:
-                        this.FlagsUnknown = ex;
+                    case EnableParent_FieldIndex.FlagsUnused:
+                        this.FlagsUnused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -309,8 +309,8 @@ namespace Mutagen.Bethesda.Starfield
                     case EnableParent_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case EnableParent_FieldIndex.FlagsUnknown:
-                        this.FlagsUnknown = (Exception?)obj;
+                    case EnableParent_FieldIndex.FlagsUnused:
+                        this.FlagsUnused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -322,7 +322,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Reference != null) return true;
                 if (Flags != null) return true;
-                if (FlagsUnknown != null) return true;
+                if (FlagsUnused != null) return true;
                 return false;
             }
             #endregion
@@ -355,7 +355,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(FlagsUnknown, "FlagsUnknown");
+                    sb.AppendItem(FlagsUnused, "FlagsUnused");
                 }
             }
             #endregion
@@ -367,7 +367,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Reference = this.Reference.Combine(rhs.Reference);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.FlagsUnknown = this.FlagsUnknown.Combine(rhs.FlagsUnknown);
+                ret.FlagsUnused = this.FlagsUnused.Combine(rhs.FlagsUnused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -393,7 +393,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Reference;
             public bool Flags;
-            public bool FlagsUnknown;
+            public bool FlagsUnused;
             #endregion
 
             #region Ctors
@@ -405,7 +405,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Reference = defaultOn;
                 this.Flags = defaultOn;
-                this.FlagsUnknown = defaultOn;
+                this.FlagsUnused = defaultOn;
             }
 
             #endregion
@@ -423,7 +423,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Reference, null));
                 ret.Add((Flags, null));
-                ret.Add((FlagsUnknown, null));
+                ret.Add((FlagsUnused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -504,7 +504,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         new IFormLink<IPlacedGetter> Reference { get; set; }
         new EnableParent.Flag Flags { get; set; }
-        new MemorySlice<Byte> FlagsUnknown { get; set; }
+        new MemorySlice<Byte> FlagsUnused { get; set; }
     }
 
     public partial interface IEnableParentGetter :
@@ -522,7 +522,7 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => EnableParent_Registration.Instance;
         IFormLinkGetter<IPlacedGetter> Reference { get; }
         EnableParent.Flag Flags { get; }
-        ReadOnlyMemorySlice<Byte> FlagsUnknown { get; }
+        ReadOnlyMemorySlice<Byte> FlagsUnused { get; }
 
     }
 
@@ -694,7 +694,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Reference = 0,
         Flags = 1,
-        FlagsUnknown = 2,
+        FlagsUnused = 2,
     }
     #endregion
 
@@ -782,7 +782,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Reference.Clear();
             item.Flags = default(EnableParent.Flag);
-            item.FlagsUnknown = new byte[3];
+            item.FlagsUnused = new byte[3];
         }
         
         #region Mutagen
@@ -839,7 +839,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Reference = item.Reference.Equals(rhs.Reference);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.FlagsUnknown = MemoryExtensions.SequenceEqual(item.FlagsUnknown.Span, rhs.FlagsUnknown.Span);
+            ret.FlagsUnused = MemoryExtensions.SequenceEqual(item.FlagsUnused.Span, rhs.FlagsUnused.Span);
         }
         
         public string Print(
@@ -892,9 +892,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
-            if (printMask?.FlagsUnknown ?? true)
+            if (printMask?.FlagsUnused ?? true)
             {
-                sb.AppendLine($"FlagsUnknown => {SpanExt.ToHexString(item.FlagsUnknown)}");
+                sb.AppendLine($"FlagsUnused => {SpanExt.ToHexString(item.FlagsUnused)}");
             }
         }
         
@@ -913,9 +913,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)EnableParent_FieldIndex.FlagsUnknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)EnableParent_FieldIndex.FlagsUnused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.FlagsUnknown.Span, rhs.FlagsUnknown.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.FlagsUnused.Span, rhs.FlagsUnused.Span)) return false;
             }
             return true;
         }
@@ -925,7 +925,7 @@ namespace Mutagen.Bethesda.Starfield
             var hash = new HashCode();
             hash.Add(item.Reference);
             hash.Add(item.Flags);
-            hash.AddBytes(item.FlagsUnknown);
+            hash.AddBytes(item.FlagsUnused);
             return hash.ToHashCode();
         }
         
@@ -967,9 +967,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)EnableParent_FieldIndex.FlagsUnknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)EnableParent_FieldIndex.FlagsUnused) ?? true))
             {
-                item.FlagsUnknown = rhs.FlagsUnknown.ToArray();
+                item.FlagsUnused = rhs.FlagsUnused.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1088,7 +1088,7 @@ namespace Mutagen.Bethesda.Starfield
                 length: 1);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.FlagsUnknown);
+                item: item.FlagsUnused);
         }
 
         public void Write(
@@ -1137,8 +1137,8 @@ namespace Mutagen.Bethesda.Starfield
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlagsUnknown");
-            item.FlagsUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlagsUnused");
+            item.FlagsUnused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1208,7 +1208,7 @@ namespace Mutagen.Bethesda.Starfield
 
         public IFormLinkGetter<IPlacedGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public EnableParent.Flag Flags => (EnableParent.Flag)_structData.Span.Slice(0x4, 0x1)[0];
-        public ReadOnlyMemorySlice<Byte> FlagsUnknown => _structData.Span.Slice(0x5, 0x3).ToArray();
+        public ReadOnlyMemorySlice<Byte> FlagsUnused => _structData.Span.Slice(0x5, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

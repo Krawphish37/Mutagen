@@ -64,16 +64,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISoundReferenceGetter IMagicEffectSoundGetter.Sound => Sound;
         #endregion
-        #region Unknown
+        #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown = new byte[3];
-        public MemorySlice<Byte> Unknown
+        private MemorySlice<Byte> _Unused = new byte[3];
+        public MemorySlice<Byte> Unused
         {
-            get => _Unknown;
-            set => this._Unknown = value;
+            get => _Unused;
+            set => this._Unused = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IMagicEffectSoundGetter.Unknown => this.Unknown;
+        ReadOnlyMemorySlice<Byte> IMagicEffectSoundGetter.Unused => this.Unused;
         #endregion
 
         #region To String
@@ -117,19 +117,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.Versioning = initialValue;
                 this.Type = initialValue;
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.Unknown = initialValue;
+                this.Unused = initialValue;
             }
 
             public Mask(
                 TItem Versioning,
                 TItem Type,
                 TItem Sound,
-                TItem Unknown)
+                TItem Unused)
             {
                 this.Versioning = Versioning;
                 this.Type = Type;
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
-                this.Unknown = Unknown;
+                this.Unused = Unused;
             }
 
             #pragma warning disable CS8618
@@ -144,7 +144,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Versioning;
             public TItem Type;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
-            public TItem Unknown;
+            public TItem Unused;
             #endregion
 
             #region Equals
@@ -160,7 +160,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.Sound, rhs.Sound)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -169,7 +169,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Versioning);
                 hash.Add(this.Type);
                 hash.Add(this.Sound);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
 
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Sound.Overall)) return false;
                     if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
                 }
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unused)) return false;
                 return true;
             }
             #endregion
@@ -200,7 +200,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Sound.Overall)) return true;
                     if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
                 }
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unused)) return true;
                 return false;
             }
             #endregion
@@ -218,7 +218,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Versioning = eval(this.Versioning);
                 obj.Type = eval(this.Type);
                 obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
-                obj.Unknown = eval(this.Unknown);
+                obj.Unused = eval(this.Unused);
             }
             #endregion
 
@@ -249,9 +249,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Sound?.Print(sb);
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                 }
             }
@@ -280,7 +280,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Versioning;
             public Exception? Type;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
-            public Exception? Unknown;
+            public Exception? Unused;
             #endregion
 
             #region IErrorMask
@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Type;
                     case MagicEffectSound_FieldIndex.Sound:
                         return Sound;
-                    case MagicEffectSound_FieldIndex.Unknown:
-                        return Unknown;
+                    case MagicEffectSound_FieldIndex.Unused:
+                        return Unused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -316,8 +316,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MagicEffectSound_FieldIndex.Sound:
                         this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case MagicEffectSound_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case MagicEffectSound_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -338,8 +338,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MagicEffectSound_FieldIndex.Sound:
                         this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case MagicEffectSound_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case MagicEffectSound_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -352,7 +352,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Versioning != null) return true;
                 if (Type != null) return true;
                 if (Sound != null) return true;
-                if (Unknown != null) return true;
+                if (Unused != null) return true;
                 return false;
             }
             #endregion
@@ -386,7 +386,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 Sound?.Print(sb);
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
             }
             #endregion
@@ -399,7 +399,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -426,7 +426,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Versioning;
             public bool Type;
             public SoundReference.TranslationMask? Sound;
-            public bool Unknown;
+            public bool Unused;
             #endregion
 
             #region Ctors
@@ -438,7 +438,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
                 this.Type = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unused = defaultOn;
             }
 
             #endregion
@@ -457,7 +457,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Versioning, null));
                 ret.Add((Type, null));
                 ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
-                ret.Add((Unknown, null));
+                ret.Add((Unused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -544,7 +544,7 @@ namespace Mutagen.Bethesda.Starfield
         new MagicEffectSound.VersioningBreaks Versioning { get; set; }
         new MagicEffectSound.SoundType Type { get; set; }
         new SoundReference Sound { get; set; }
-        new MemorySlice<Byte> Unknown { get; set; }
+        new MemorySlice<Byte> Unused { get; set; }
     }
 
     public partial interface IMagicEffectSoundGetter :
@@ -563,7 +563,7 @@ namespace Mutagen.Bethesda.Starfield
         MagicEffectSound.VersioningBreaks Versioning { get; }
         MagicEffectSound.SoundType Type { get; }
         ISoundReferenceGetter Sound { get; }
-        ReadOnlyMemorySlice<Byte> Unknown { get; }
+        ReadOnlyMemorySlice<Byte> Unused { get; }
 
     }
 
@@ -736,7 +736,7 @@ namespace Mutagen.Bethesda.Starfield
         Versioning = 0,
         Type = 1,
         Sound = 2,
-        Unknown = 3,
+        Unused = 3,
     }
     #endregion
 
@@ -825,7 +825,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Versioning = default(MagicEffectSound.VersioningBreaks);
             item.Type = default(MagicEffectSound.SoundType);
             item.Sound.Clear();
-            item.Unknown = new byte[3];
+            item.Unused = new byte[3];
         }
         
         #region Mutagen
@@ -883,7 +883,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Type = item.Type == rhs.Type;
             ret.Sound = MaskItemExt.Factory(item.Sound.GetEqualsMask(rhs.Sound, include), include);
-            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
+            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
         }
         
         public string Print(
@@ -940,9 +940,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Sound?.Print(sb, "Sound");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
+                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
             }
         }
         
@@ -969,9 +969,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isSoundEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MagicEffectSound_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MagicEffectSound_FieldIndex.Unused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
             }
             return true;
         }
@@ -982,7 +982,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Versioning);
             hash.Add(item.Type);
             hash.Add(item.Sound);
-            hash.AddBytes(item.Unknown);
+            hash.AddBytes(item.Unused);
             return hash.ToHashCode();
         }
         
@@ -1050,9 +1050,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             if (rhs.Versioning.HasFlag(MagicEffectSound.VersioningBreaks.Break0)) return;
-            if ((copyMask?.GetShouldTranslate((int)MagicEffectSound_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MagicEffectSound_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown.ToArray();
+                item.Unused = rhs.Unused.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1176,7 +1176,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
-                        item: item.Unknown);
+                        item: item.Unused);
                 }
             }
         }
@@ -1232,10 +1232,10 @@ namespace Mutagen.Bethesda.Starfield
                 item.Versioning |= MagicEffectSound.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 518)) ValuePositionRecorder.Field(frame, "Unknown");
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 518)) ValuePositionRecorder.Field(frame, "Unused");
             if (frame.MetaData.FormVersion!.Value < 518)
             {
-                item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+                item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             }
             if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 518)) ValuePositionRecorder.End(frame);
         }
@@ -1307,9 +1307,9 @@ namespace Mutagen.Bethesda.Starfield
         public MagicEffectSound.VersioningBreaks Versioning { get; private set; }
         public MagicEffectSound.SoundType Type => (MagicEffectSound.SoundType)_structData.Span.Slice(0x0, 0x1)[0];
         public ISoundReferenceGetter Sound => SoundReferenceBinaryOverlay.SoundReferenceFactory(_structData.Slice(0x1), _package, default(TypedParseParams));
-        #region Unknown
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Length <= 0x29 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x29, 0x3).ToArray();
-        int UnknownVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 518 ? -3 : 0;
+        #region Unused
+        public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Length <= 0x29 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x29, 0x3).ToArray();
+        int UnusedVersioningOffset => _package.FormVersion!.FormVersion!.Value >= 518 ? -3 : 0;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

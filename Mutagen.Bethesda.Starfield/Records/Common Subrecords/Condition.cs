@@ -2507,8 +2507,8 @@ partial class ConditionBinaryCreateTranslation
         var functionAt = ValuePositionRecorder.Here(frame);
         var functionIndex = frame.ReadUInt16();
         at = ValuePositionRecorder.Here(frame);
-        obj.Unknown2 = frame.ReadUInt16();
-        ValuePositionRecorder.Value(frame, nameof(obj.Unknown2), at);
+        obj.Unused2 = frame.ReadUInt16();
+        ValuePositionRecorder.Value(frame, nameof(obj.Unused2), at);
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(obj.Data));
         obj.Data = CreateDataFromBinary(frame, functionIndex);
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -2594,7 +2594,7 @@ partial class ConditionBinaryWriteTranslation
 
         var data = item.Data;
         writer.Write((ushort)data.Function);
-        writer.Write(item.Unknown2);
+        writer.Write(item.Unused2);
         data.WriteToBinary(writer);
 
         EnumBinaryTranslation<RunOnType, MutagenFrame, MutagenWriter>.Instance.Write(writer, data.RunOnType, 4);
@@ -2626,7 +2626,7 @@ abstract partial class ConditionBinaryOverlay
         .SetFlag((Condition.Flag)Condition.UseGlobal, false);
 
     public CompareOperator CompareOperator => ConditionBinaryCreateTranslation.GetCompareOperator(_structData.Span[0]);
-    public ushort Unknown2 => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(10));
+    public ushort Unused2 => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Span.Slice(10));
 
     public static IConditionGetter ConditionFactory(OverlayStream stream, BinaryOverlayFactoryPackage package)
     {

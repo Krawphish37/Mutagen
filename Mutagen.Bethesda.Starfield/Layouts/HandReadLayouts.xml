@@ -362,7 +362,7 @@
     <U16 field="SetInterruptFlags" />
     <U16 field="ClearInterruptFlags" />
     <U8 field="PreferredSpeed" />
-    <Bytes length="3" field="PreferredSpeedUnknown" />
+    <Bytes length="3" field="PreferredSpeedUnused" />
   </Define>
   <!-- A package target (PTDA): an int32 picks the class (0 a specific reference, 1 an object ID, 2 an object type, 3 a
        linked reference, 4 an alias, 5 interrupt data, 6 self, 7 a keyword, 8 a ref collection alias, 9 the scene's

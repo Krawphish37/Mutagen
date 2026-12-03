@@ -13,15 +13,16 @@ public enum XalgFlag : ulong
     DisallowPermanentProjectedDecals = 0x1,
     /// <summary>Not in Starfield.esm</summary>
     Unknown1 = 0x2,
-    /// <summary>1,602 in Starfield.esm (REFR, STAT); unnamed in xEdit</summary>
-    Unknown2 = 0x4,
+    /// <summary>Likely: references with it skip the 3D fade-in. 1,602 in Starfield.esm (REFR, STAT); unnamed in xEdit</summary>
+    NoFadeIn = 0x4,
     DisablePhysicsSim = 0x8,
-    /// <summary>23 in Starfield.esm (GMST, DFOB); unnamed in xEdit</summary>
+    /// <summary>23 in Starfield.esm (GMST, DFOB), where the Creation Kit does not store it; unnamed in xEdit</summary>
     Unknown4 = 0x10,
     DisableAudioOcclusionObstruction = 0x20,
     IgnoreAudioObstructionHits = 0x40,
-    /// <summary>36 in Starfield.esm (REFR); unnamed in xEdit</summary>
-    Unknown7 = 0x80,
+    /// <summary>Editor data: the Creation Kit's ship builder sets it on the cockpit interior pack-in reference it
+    /// creates (36 in Starfield.esm, all REFR); the game does not read it</summary>
+    ShipBuilderCockpitInterior = 0x80,
     HighCostPath = 0x100,
     NonInteractive = 0x200,
     ReferencesAreMoveable = 0x400,

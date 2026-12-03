@@ -65,7 +65,7 @@
       <Enum name="Type" enumName="MagicEffectSound.SoundType" byteLength="1" />
       <RefDirect name="Sound" refName="SoundReference" />
       <Break />
-      <ByteArray name="Unknown" unknown="true" byteLength="3" nullable="False" >
+      <ByteArray name="Unused" unknown="true" byteLength="3" nullable="False" >
         <Versioning formVersion="518" action="Remove" />
       </ByteArray>
     </Fields>

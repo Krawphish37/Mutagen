@@ -43,7 +43,8 @@ public partial class Quest
         WantDormant = 0x4000,
         HasDialogueData = 0x8000,
         Unknown16 = 0x1_0000,
-        Unknown17 = 0x2_0000,
+        // Likely: the game switches to the quest's duplicate (the quest whose source is this one) when set
+        HasDuplicates = 0x2_0000,
         ShipDialogueOnly = 0x4_0000,
         CanBeRejected = 0x8_0000,
         AudioLogOnly = 0x10_0000,

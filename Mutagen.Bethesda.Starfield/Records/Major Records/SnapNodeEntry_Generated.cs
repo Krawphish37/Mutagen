@@ -74,8 +74,8 @@ namespace Mutagen.Bethesda.Starfield
         #region DisplayCaseSlot
         public UInt32 DisplayCaseSlot { get; set; } = default(UInt32);
         #endregion
-        #region Unknown
-        public UInt32 Unknown { get; set; } = default(UInt32);
+        #region Unused
+        public UInt32 Unused { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -121,7 +121,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Offset = initialValue;
                 this.Rotation = initialValue;
                 this.DisplayCaseSlot = initialValue;
-                this.Unknown = initialValue;
+                this.Unused = initialValue;
             }
 
             public Mask(
@@ -130,14 +130,14 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Offset,
                 TItem Rotation,
                 TItem DisplayCaseSlot,
-                TItem Unknown)
+                TItem Unused)
             {
                 this.NodeID = NodeID;
                 this.Node = Node;
                 this.Offset = Offset;
                 this.Rotation = Rotation;
                 this.DisplayCaseSlot = DisplayCaseSlot;
-                this.Unknown = Unknown;
+                this.Unused = Unused;
             }
 
             #pragma warning disable CS8618
@@ -154,7 +154,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Offset;
             public TItem Rotation;
             public TItem DisplayCaseSlot;
-            public TItem Unknown;
+            public TItem Unused;
             #endregion
 
             #region Equals
@@ -172,7 +172,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Offset, rhs.Offset)) return false;
                 if (!object.Equals(this.Rotation, rhs.Rotation)) return false;
                 if (!object.Equals(this.DisplayCaseSlot, rhs.DisplayCaseSlot)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -183,7 +183,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Offset);
                 hash.Add(this.Rotation);
                 hash.Add(this.DisplayCaseSlot);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
 
@@ -197,7 +197,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Offset)) return false;
                 if (!eval(this.Rotation)) return false;
                 if (!eval(this.DisplayCaseSlot)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unused)) return false;
                 return true;
             }
             #endregion
@@ -210,7 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Offset)) return true;
                 if (eval(this.Rotation)) return true;
                 if (eval(this.DisplayCaseSlot)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unused)) return true;
                 return false;
             }
             #endregion
@@ -230,7 +230,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Offset = eval(this.Offset);
                 obj.Rotation = eval(this.Rotation);
                 obj.DisplayCaseSlot = eval(this.DisplayCaseSlot);
-                obj.Unknown = eval(this.Unknown);
+                obj.Unused = eval(this.Unused);
             }
             #endregion
 
@@ -269,9 +269,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DisplayCaseSlot, "DisplayCaseSlot");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                 }
             }
@@ -302,7 +302,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Offset;
             public Exception? Rotation;
             public Exception? DisplayCaseSlot;
-            public Exception? Unknown;
+            public Exception? Unused;
             #endregion
 
             #region IErrorMask
@@ -321,8 +321,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Rotation;
                     case SnapNodeEntry_FieldIndex.DisplayCaseSlot:
                         return DisplayCaseSlot;
-                    case SnapNodeEntry_FieldIndex.Unknown:
-                        return Unknown;
+                    case SnapNodeEntry_FieldIndex.Unused:
+                        return Unused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -348,8 +348,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapNodeEntry_FieldIndex.DisplayCaseSlot:
                         this.DisplayCaseSlot = ex;
                         break;
-                    case SnapNodeEntry_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case SnapNodeEntry_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -376,8 +376,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapNodeEntry_FieldIndex.DisplayCaseSlot:
                         this.DisplayCaseSlot = (Exception?)obj;
                         break;
-                    case SnapNodeEntry_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case SnapNodeEntry_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -392,7 +392,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Offset != null) return true;
                 if (Rotation != null) return true;
                 if (DisplayCaseSlot != null) return true;
-                if (Unknown != null) return true;
+                if (Unused != null) return true;
                 return false;
             }
             #endregion
@@ -434,7 +434,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DisplayCaseSlot, "DisplayCaseSlot");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
             }
             #endregion
@@ -449,7 +449,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Offset = this.Offset.Combine(rhs.Offset);
                 ret.Rotation = this.Rotation.Combine(rhs.Rotation);
                 ret.DisplayCaseSlot = this.DisplayCaseSlot.Combine(rhs.DisplayCaseSlot);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -478,7 +478,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Offset;
             public bool Rotation;
             public bool DisplayCaseSlot;
-            public bool Unknown;
+            public bool Unused;
             #endregion
 
             #region Ctors
@@ -493,7 +493,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Offset = defaultOn;
                 this.Rotation = defaultOn;
                 this.DisplayCaseSlot = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unused = defaultOn;
             }
 
             #endregion
@@ -514,7 +514,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Offset, null));
                 ret.Add((Rotation, null));
                 ret.Add((DisplayCaseSlot, null));
-                ret.Add((Unknown, null));
+                ret.Add((Unused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -598,7 +598,7 @@ namespace Mutagen.Bethesda.Starfield
         new P3Float Offset { get; set; }
         new P3Float Rotation { get; set; }
         new UInt32 DisplayCaseSlot { get; set; }
-        new UInt32 Unknown { get; set; }
+        new UInt32 Unused { get; set; }
     }
 
     public partial interface ISnapNodeEntryGetter :
@@ -619,7 +619,7 @@ namespace Mutagen.Bethesda.Starfield
         P3Float Offset { get; }
         P3Float Rotation { get; }
         UInt32 DisplayCaseSlot { get; }
-        UInt32 Unknown { get; }
+        UInt32 Unused { get; }
 
     }
 
@@ -794,7 +794,7 @@ namespace Mutagen.Bethesda.Starfield
         Offset = 2,
         Rotation = 3,
         DisplayCaseSlot = 4,
-        Unknown = 5,
+        Unused = 5,
     }
     #endregion
 
@@ -885,7 +885,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Offset = default(P3Float);
             item.Rotation = default(P3Float);
             item.DisplayCaseSlot = default(UInt32);
-            item.Unknown = default(UInt32);
+            item.Unused = default(UInt32);
         }
         
         #region Mutagen
@@ -945,7 +945,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Offset = item.Offset.Equals(rhs.Offset);
             ret.Rotation = item.Rotation.Equals(rhs.Rotation);
             ret.DisplayCaseSlot = item.DisplayCaseSlot == rhs.DisplayCaseSlot;
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unused = item.Unused == rhs.Unused;
         }
         
         public string Print(
@@ -1010,9 +1010,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.DisplayCaseSlot, "DisplayCaseSlot");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Unused, "Unused");
             }
         }
         
@@ -1043,9 +1043,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.DisplayCaseSlot != rhs.DisplayCaseSlot) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SnapNodeEntry_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SnapNodeEntry_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             return true;
         }
@@ -1058,7 +1058,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Offset);
             hash.Add(item.Rotation);
             hash.Add(item.DisplayCaseSlot);
-            hash.Add(item.Unknown);
+            hash.Add(item.Unused);
             return hash.ToHashCode();
         }
         
@@ -1112,9 +1112,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DisplayCaseSlot = rhs.DisplayCaseSlot;
             }
-            if ((copyMask?.GetShouldTranslate((int)SnapNodeEntry_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SnapNodeEntry_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Unused = rhs.Unused;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1235,7 +1235,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Rotation);
             writer.Write(item.DisplayCaseSlot);
-            writer.Write(item.Unknown);
+            writer.Write(item.Unused);
         }
 
         public void Write(
@@ -1291,8 +1291,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplayCaseSlot");
             item.DisplayCaseSlot = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1365,7 +1365,7 @@ namespace Mutagen.Bethesda.Starfield
         public P3Float Offset => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0xC));
         public P3Float Rotation => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x14, 0xC));
         public UInt32 DisplayCaseSlot => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x20, 0x4));
-        public UInt32 Unknown => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x24, 0x4));
+        public UInt32 Unused => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x24, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

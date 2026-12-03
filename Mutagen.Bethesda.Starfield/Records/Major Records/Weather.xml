@@ -183,7 +183,7 @@
       <FormLink name="OnWeatherActivateSpell" refName="Spell" />
       <Break />
       <Float name="OnWeatherActivateThreshold" />
-      <UInt64 name="Unknown" />
+      <UInt64 name="Unused" />
     </Fields>
   </Object>
 </Loqui>

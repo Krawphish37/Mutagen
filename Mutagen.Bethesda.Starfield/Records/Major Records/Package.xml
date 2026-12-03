@@ -21,7 +21,7 @@
           <UInt8 name="ScheduleDate" />
           <Int8 name="ScheduleHour" />
           <Int8 name="ScheduleMinute" />
-          <ByteArray name="ScheduleMinuteUnknown" byteLength="3" nullable="False" />
+          <ByteArray name="ScheduleMinuteUnused" byteLength="3" nullable="False" />
           <Int32 name="ScheduleDurationInMinutes" />
         </Fields>
       </Data>
@@ -217,7 +217,7 @@
       <Enum name="SetInterruptFlags" enumName="Package.InterruptFlag" byteLength="2" />
       <Enum name="ClearInterruptFlags" enumName="Package.InterruptFlag" byteLength="2" />
       <Enum name="PreferredSpeed" enumName="Package.Speed" byteLength="1" />
-      <ByteArray name="PreferredSpeedUnknown" byteLength="3" nullable="False" />
+      <ByteArray name="PreferredSpeedUnused" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="PackageRoot" objType="Subrecord">

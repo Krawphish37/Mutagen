@@ -75,16 +75,16 @@ namespace Mutagen.Bethesda.Starfield
         #region NoCrime
         public Boolean NoCrime { get; set; } = default(Boolean);
         #endregion
-        #region NoCrimeUnknown
+        #region NoCrimeUnused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _NoCrimeUnknown = new byte[3];
-        public MemorySlice<Byte> NoCrimeUnknown
+        private MemorySlice<Byte> _NoCrimeUnused = new byte[3];
+        public MemorySlice<Byte> NoCrimeUnused
         {
-            get => _NoCrimeUnknown;
-            set => this._NoCrimeUnknown = value;
+            get => _NoCrimeUnused;
+            set => this._NoCrimeUnused = value;
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IOwnershipGetter.NoCrimeUnknown => this.NoCrimeUnknown;
+        ReadOnlyMemorySlice<Byte> IOwnershipGetter.NoCrimeUnused => this.NoCrimeUnused;
         #endregion
 
         #region To String
@@ -128,19 +128,19 @@ namespace Mutagen.Bethesda.Starfield
                 this.Owner = initialValue;
                 this.OwnerActor = initialValue;
                 this.NoCrime = initialValue;
-                this.NoCrimeUnknown = initialValue;
+                this.NoCrimeUnused = initialValue;
             }
 
             public Mask(
                 TItem Owner,
                 TItem OwnerActor,
                 TItem NoCrime,
-                TItem NoCrimeUnknown)
+                TItem NoCrimeUnused)
             {
                 this.Owner = Owner;
                 this.OwnerActor = OwnerActor;
                 this.NoCrime = NoCrime;
-                this.NoCrimeUnknown = NoCrimeUnknown;
+                this.NoCrimeUnused = NoCrimeUnused;
             }
 
             #pragma warning disable CS8618
@@ -155,7 +155,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Owner;
             public TItem OwnerActor;
             public TItem NoCrime;
-            public TItem NoCrimeUnknown;
+            public TItem NoCrimeUnused;
             #endregion
 
             #region Equals
@@ -171,7 +171,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Owner, rhs.Owner)) return false;
                 if (!object.Equals(this.OwnerActor, rhs.OwnerActor)) return false;
                 if (!object.Equals(this.NoCrime, rhs.NoCrime)) return false;
-                if (!object.Equals(this.NoCrimeUnknown, rhs.NoCrimeUnknown)) return false;
+                if (!object.Equals(this.NoCrimeUnused, rhs.NoCrimeUnused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -180,7 +180,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Owner);
                 hash.Add(this.OwnerActor);
                 hash.Add(this.NoCrime);
-                hash.Add(this.NoCrimeUnknown);
+                hash.Add(this.NoCrimeUnused);
                 return hash.ToHashCode();
             }
 
@@ -192,7 +192,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Owner)) return false;
                 if (!eval(this.OwnerActor)) return false;
                 if (!eval(this.NoCrime)) return false;
-                if (!eval(this.NoCrimeUnknown)) return false;
+                if (!eval(this.NoCrimeUnused)) return false;
                 return true;
             }
             #endregion
@@ -203,7 +203,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Owner)) return true;
                 if (eval(this.OwnerActor)) return true;
                 if (eval(this.NoCrime)) return true;
-                if (eval(this.NoCrimeUnknown)) return true;
+                if (eval(this.NoCrimeUnused)) return true;
                 return false;
             }
             #endregion
@@ -221,7 +221,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Owner = eval(this.Owner);
                 obj.OwnerActor = eval(this.OwnerActor);
                 obj.NoCrime = eval(this.NoCrime);
-                obj.NoCrimeUnknown = eval(this.NoCrimeUnknown);
+                obj.NoCrimeUnused = eval(this.NoCrimeUnused);
             }
             #endregion
 
@@ -252,9 +252,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NoCrime, "NoCrime");
                     }
-                    if (printMask?.NoCrimeUnknown ?? true)
+                    if (printMask?.NoCrimeUnused ?? true)
                     {
-                        sb.AppendItem(NoCrimeUnknown, "NoCrimeUnknown");
+                        sb.AppendItem(NoCrimeUnused, "NoCrimeUnused");
                     }
                 }
             }
@@ -283,7 +283,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Owner;
             public Exception? OwnerActor;
             public Exception? NoCrime;
-            public Exception? NoCrimeUnknown;
+            public Exception? NoCrimeUnused;
             #endregion
 
             #region IErrorMask
@@ -298,8 +298,8 @@ namespace Mutagen.Bethesda.Starfield
                         return OwnerActor;
                     case Ownership_FieldIndex.NoCrime:
                         return NoCrime;
-                    case Ownership_FieldIndex.NoCrimeUnknown:
-                        return NoCrimeUnknown;
+                    case Ownership_FieldIndex.NoCrimeUnused:
+                        return NoCrimeUnused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -319,8 +319,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Ownership_FieldIndex.NoCrime:
                         this.NoCrime = ex;
                         break;
-                    case Ownership_FieldIndex.NoCrimeUnknown:
-                        this.NoCrimeUnknown = ex;
+                    case Ownership_FieldIndex.NoCrimeUnused:
+                        this.NoCrimeUnused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -341,8 +341,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Ownership_FieldIndex.NoCrime:
                         this.NoCrime = (Exception?)obj;
                         break;
-                    case Ownership_FieldIndex.NoCrimeUnknown:
-                        this.NoCrimeUnknown = (Exception?)obj;
+                    case Ownership_FieldIndex.NoCrimeUnused:
+                        this.NoCrimeUnused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -355,7 +355,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Owner != null) return true;
                 if (OwnerActor != null) return true;
                 if (NoCrime != null) return true;
-                if (NoCrimeUnknown != null) return true;
+                if (NoCrimeUnused != null) return true;
                 return false;
             }
             #endregion
@@ -391,7 +391,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NoCrime, "NoCrime");
                 }
                 {
-                    sb.AppendItem(NoCrimeUnknown, "NoCrimeUnknown");
+                    sb.AppendItem(NoCrimeUnused, "NoCrimeUnused");
                 }
             }
             #endregion
@@ -404,7 +404,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Owner = this.Owner.Combine(rhs.Owner);
                 ret.OwnerActor = this.OwnerActor.Combine(rhs.OwnerActor);
                 ret.NoCrime = this.NoCrime.Combine(rhs.NoCrime);
-                ret.NoCrimeUnknown = this.NoCrimeUnknown.Combine(rhs.NoCrimeUnknown);
+                ret.NoCrimeUnused = this.NoCrimeUnused.Combine(rhs.NoCrimeUnused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -431,7 +431,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Owner;
             public bool OwnerActor;
             public bool NoCrime;
-            public bool NoCrimeUnknown;
+            public bool NoCrimeUnused;
             #endregion
 
             #region Ctors
@@ -444,7 +444,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Owner = defaultOn;
                 this.OwnerActor = defaultOn;
                 this.NoCrime = defaultOn;
-                this.NoCrimeUnknown = defaultOn;
+                this.NoCrimeUnused = defaultOn;
             }
 
             #endregion
@@ -463,7 +463,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Owner, null));
                 ret.Add((OwnerActor, null));
                 ret.Add((NoCrime, null));
-                ret.Add((NoCrimeUnknown, null));
+                ret.Add((NoCrimeUnused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -545,7 +545,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<IOwnerGetter> Owner { get; set; }
         new IFormLink<IPlacedNpcGetter> OwnerActor { get; set; }
         new Boolean NoCrime { get; set; }
-        new MemorySlice<Byte> NoCrimeUnknown { get; set; }
+        new MemorySlice<Byte> NoCrimeUnused { get; set; }
     }
 
     public partial interface IOwnershipGetter :
@@ -564,7 +564,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IOwnerGetter> Owner { get; }
         IFormLinkGetter<IPlacedNpcGetter> OwnerActor { get; }
         Boolean NoCrime { get; }
-        ReadOnlyMemorySlice<Byte> NoCrimeUnknown { get; }
+        ReadOnlyMemorySlice<Byte> NoCrimeUnused { get; }
 
     }
 
@@ -737,7 +737,7 @@ namespace Mutagen.Bethesda.Starfield
         Owner = 0,
         OwnerActor = 1,
         NoCrime = 2,
-        NoCrimeUnknown = 3,
+        NoCrimeUnused = 3,
     }
     #endregion
 
@@ -826,7 +826,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Owner.Clear();
             item.OwnerActor.Clear();
             item.NoCrime = default(Boolean);
-            item.NoCrimeUnknown = new byte[3];
+            item.NoCrimeUnused = new byte[3];
         }
         
         #region Mutagen
@@ -881,7 +881,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Owner = item.Owner.Equals(rhs.Owner);
             ret.OwnerActor = item.OwnerActor.Equals(rhs.OwnerActor);
             ret.NoCrime = item.NoCrime == rhs.NoCrime;
-            ret.NoCrimeUnknown = MemoryExtensions.SequenceEqual(item.NoCrimeUnknown.Span, rhs.NoCrimeUnknown.Span);
+            ret.NoCrimeUnused = MemoryExtensions.SequenceEqual(item.NoCrimeUnused.Span, rhs.NoCrimeUnused.Span);
         }
         
         public string Print(
@@ -938,9 +938,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.NoCrime, "NoCrime");
             }
-            if (printMask?.NoCrimeUnknown ?? true)
+            if (printMask?.NoCrimeUnused ?? true)
             {
-                sb.AppendLine($"NoCrimeUnknown => {SpanExt.ToHexString(item.NoCrimeUnknown)}");
+                sb.AppendLine($"NoCrimeUnused => {SpanExt.ToHexString(item.NoCrimeUnused)}");
             }
         }
         
@@ -963,9 +963,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.NoCrime != rhs.NoCrime) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Ownership_FieldIndex.NoCrimeUnknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Ownership_FieldIndex.NoCrimeUnused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.NoCrimeUnknown.Span, rhs.NoCrimeUnknown.Span)) return false;
+                if (!MemoryExtensions.SequenceEqual(lhs.NoCrimeUnused.Span, rhs.NoCrimeUnused.Span)) return false;
             }
             return true;
         }
@@ -976,7 +976,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Owner);
             hash.Add(item.OwnerActor);
             hash.Add(item.NoCrime);
-            hash.AddBytes(item.NoCrimeUnknown);
+            hash.AddBytes(item.NoCrimeUnused);
             return hash.ToHashCode();
         }
         
@@ -1023,9 +1023,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NoCrime = rhs.NoCrime;
             }
-            if ((copyMask?.GetShouldTranslate((int)Ownership_FieldIndex.NoCrimeUnknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Ownership_FieldIndex.NoCrimeUnused) ?? true))
             {
-                item.NoCrimeUnknown = rhs.NoCrimeUnknown.ToArray();
+                item.NoCrimeUnused = rhs.NoCrimeUnused.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1147,7 +1147,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.NoCrime);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.NoCrimeUnknown);
+                    item: item.NoCrimeUnused);
             }
         }
 
@@ -1193,7 +1193,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XOWN:
                 {
-                    if (lastParsed.ShortCircuit((int)Ownership_FieldIndex.NoCrimeUnknown, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)Ownership_FieldIndex.NoCrimeUnused, translationParams)) return ParseResult.Stop;
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
@@ -1208,10 +1208,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoCrime");
                     item.NoCrime = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoCrimeUnknown");
-                    item.NoCrimeUnknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoCrimeUnused");
+                    item.NoCrimeUnused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Ownership_FieldIndex.NoCrimeUnknown;
+                    return (int)Ownership_FieldIndex.NoCrimeUnused;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1298,10 +1298,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _NoCrime_IsSet => _XOWNLocation.HasValue && _XOWNLocation!.Value.Max - _NoCrimeLocation + 1 >= 1;
         public Boolean NoCrime => _NoCrime_IsSet ? _recordData.Slice(_NoCrimeLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region NoCrimeUnknown
-        private int _NoCrimeUnknownLocation => _XOWNLocation!.Value.Min + 0x9;
-        private bool _NoCrimeUnknown_IsSet => _XOWNLocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> NoCrimeUnknown => _NoCrimeUnknown_IsSet ? _recordData.Span.Slice(_NoCrimeUnknownLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
+        #region NoCrimeUnused
+        private int _NoCrimeUnusedLocation => _XOWNLocation!.Value.Min + 0x9;
+        private bool _NoCrimeUnused_IsSet => _XOWNLocation.HasValue;
+        public ReadOnlyMemorySlice<Byte> NoCrimeUnused => _NoCrimeUnused_IsSet ? _recordData.Span.Slice(_NoCrimeUnusedLocation, 3).ToArray() : UtilityTranslation.Zeros.Slice(0, 3);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1368,9 +1368,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.XOWN:
                 {
-                    if (lastParsed.ShortCircuit((int)Ownership_FieldIndex.NoCrimeUnknown, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)Ownership_FieldIndex.NoCrimeUnused, translationParams)) return ParseResult.Stop;
                     _XOWNLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)Ownership_FieldIndex.NoCrimeUnknown;
+                    return (int)Ownership_FieldIndex.NoCrimeUnused;
                 }
                 default:
                     return ParseResult.Stop;

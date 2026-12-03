@@ -21,7 +21,8 @@ partial class IdleMarker
     {
         RunInSequence = 0x0001,
         DoOnce = 0x0004,
-        Unknown3 = 0x0008,
+        // Likely: set by the Creation Kit on the idle list a package's "Use Specific Idles" turns on
+        UseSpecificIdles = 0x0008,
         IgnoredBySandbox = 0x0010,
         IgnoreConditionsForSandbox = 0x0020,
     }

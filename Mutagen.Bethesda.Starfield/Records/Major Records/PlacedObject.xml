@@ -266,7 +266,7 @@
       <Float name="IntensityAmplitude" />
       <Float name="MovementAmplitude" />
       <Enum name="FlickerEffect" enumName="Light.FlickerEffectOption" byteLength="1" />
-      <ByteArray name="FlickerEffectUnknown" byteLength="3" nullable="False" />
+      <ByteArray name="FlickerEffectUnused" byteLength="3" nullable="False" />
     </Fields>
   </Object>
   <Object name="PlacedObjectMapMarker" objType="Subrecord">

@@ -155,7 +155,7 @@
       <Bool name="ApplyOrbitalVelocity" byteLength="1" />
       <Bool name="GeostationaryOrbit" byteLength="1" />
       <UInt32 name="Unknown1" />
-      <UInt16 name="Unknown2" />
+      <UInt16 name="Unused" />
     </Fields>
   </Object>
   <!-- The 58-byte orbital data of a star (ONAM) and of the orbital data component (DATA): one reader in the game -->

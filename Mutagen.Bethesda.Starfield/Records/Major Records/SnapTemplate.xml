@@ -22,7 +22,7 @@
       <P3Float name="Offset" />
       <P3Float name="Rotation" />
       <UInt32 name="DisplayCaseSlot" />
-      <UInt32 name="Unknown" />
+      <UInt32 name="Unused" />
     </Fields>
   </Object>
   <Object name="SnapParentNodeEntry" objType="Subrecord">

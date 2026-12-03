@@ -10,7 +10,7 @@
           <!-- A second owner given as a placed actor: when set, that actor's base NPC is the owner in place of Owner -->
           <FormLink name="OwnerActor" refName="PlacedNpc" />
           <Bool name="NoCrime" byteLength="1" />
-          <ByteArray name="NoCrimeUnknown" byteLength="3" nullable="false" />
+          <ByteArray name="NoCrimeUnused" byteLength="3" nullable="false" />
         </Fields>
       </Data>
     </Fields>

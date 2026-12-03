@@ -90,8 +90,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Unknown1
         public UInt32 Unknown1 { get; set; } = default(UInt32);
         #endregion
-        #region Unknown2
-        public UInt16 Unknown2 { get; set; } = default(UInt16);
+        #region Unused
+        public UInt16 Unused { get; set; } = default(UInt16);
         #endregion
 
         #region To String
@@ -145,7 +145,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ApplyOrbitalVelocity = initialValue;
                 this.GeostationaryOrbit = initialValue;
                 this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
+                this.Unused = initialValue;
             }
 
             public Mask(
@@ -162,7 +162,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ApplyOrbitalVelocity,
                 TItem GeostationaryOrbit,
                 TItem Unknown1,
-                TItem Unknown2)
+                TItem Unused)
             {
                 this.MajorAxis = MajorAxis;
                 this.MinorAxis = MinorAxis;
@@ -177,7 +177,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ApplyOrbitalVelocity = ApplyOrbitalVelocity;
                 this.GeostationaryOrbit = GeostationaryOrbit;
                 this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
+                this.Unused = Unused;
             }
 
             #pragma warning disable CS8618
@@ -202,7 +202,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ApplyOrbitalVelocity;
             public TItem GeostationaryOrbit;
             public TItem Unknown1;
-            public TItem Unknown2;
+            public TItem Unused;
             #endregion
 
             #region Equals
@@ -228,7 +228,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ApplyOrbitalVelocity, rhs.ApplyOrbitalVelocity)) return false;
                 if (!object.Equals(this.GeostationaryOrbit, rhs.GeostationaryOrbit)) return false;
                 if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -247,7 +247,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ApplyOrbitalVelocity);
                 hash.Add(this.GeostationaryOrbit);
                 hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
+                hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
 
@@ -269,7 +269,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ApplyOrbitalVelocity)) return false;
                 if (!eval(this.GeostationaryOrbit)) return false;
                 if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unused)) return false;
                 return true;
             }
             #endregion
@@ -290,7 +290,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ApplyOrbitalVelocity)) return true;
                 if (eval(this.GeostationaryOrbit)) return true;
                 if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unused)) return true;
                 return false;
             }
             #endregion
@@ -318,7 +318,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ApplyOrbitalVelocity = eval(this.ApplyOrbitalVelocity);
                 obj.GeostationaryOrbit = eval(this.GeostationaryOrbit);
                 obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unused = eval(this.Unused);
             }
             #endregion
 
@@ -389,9 +389,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(Unused, "Unused");
                     }
                 }
             }
@@ -430,7 +430,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ApplyOrbitalVelocity;
             public Exception? GeostationaryOrbit;
             public Exception? Unknown1;
-            public Exception? Unknown2;
+            public Exception? Unused;
             #endregion
 
             #region IErrorMask
@@ -465,8 +465,8 @@ namespace Mutagen.Bethesda.Starfield
                         return GeostationaryOrbit;
                     case OrbitalData_FieldIndex.Unknown1:
                         return Unknown1;
-                    case OrbitalData_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case OrbitalData_FieldIndex.Unused:
+                        return Unused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -516,8 +516,8 @@ namespace Mutagen.Bethesda.Starfield
                     case OrbitalData_FieldIndex.Unknown1:
                         this.Unknown1 = ex;
                         break;
-                    case OrbitalData_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case OrbitalData_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -568,8 +568,8 @@ namespace Mutagen.Bethesda.Starfield
                     case OrbitalData_FieldIndex.Unknown1:
                         this.Unknown1 = (Exception?)obj;
                         break;
-                    case OrbitalData_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case OrbitalData_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -592,7 +592,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ApplyOrbitalVelocity != null) return true;
                 if (GeostationaryOrbit != null) return true;
                 if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
+                if (Unused != null) return true;
                 return false;
             }
             #endregion
@@ -658,7 +658,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(Unused, "Unused");
                 }
             }
             #endregion
@@ -681,7 +681,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ApplyOrbitalVelocity = this.ApplyOrbitalVelocity.Combine(rhs.ApplyOrbitalVelocity);
                 ret.GeostationaryOrbit = this.GeostationaryOrbit.Combine(rhs.GeostationaryOrbit);
                 ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -718,7 +718,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ApplyOrbitalVelocity;
             public bool GeostationaryOrbit;
             public bool Unknown1;
-            public bool Unknown2;
+            public bool Unused;
             #endregion
 
             #region Ctors
@@ -741,7 +741,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ApplyOrbitalVelocity = defaultOn;
                 this.GeostationaryOrbit = defaultOn;
                 this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.Unused = defaultOn;
             }
 
             #endregion
@@ -770,7 +770,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ApplyOrbitalVelocity, null));
                 ret.Add((GeostationaryOrbit, null));
                 ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
+                ret.Add((Unused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -856,7 +856,7 @@ namespace Mutagen.Bethesda.Starfield
         new Boolean ApplyOrbitalVelocity { get; set; }
         new Boolean GeostationaryOrbit { get; set; }
         new UInt32 Unknown1 { get; set; }
-        new UInt16 Unknown2 { get; set; }
+        new UInt16 Unused { get; set; }
     }
 
     public partial interface IOrbitalDataGetter :
@@ -884,7 +884,7 @@ namespace Mutagen.Bethesda.Starfield
         Boolean ApplyOrbitalVelocity { get; }
         Boolean GeostationaryOrbit { get; }
         UInt32 Unknown1 { get; }
-        UInt16 Unknown2 { get; }
+        UInt16 Unused { get; }
 
     }
 
@@ -1067,7 +1067,7 @@ namespace Mutagen.Bethesda.Starfield
         ApplyOrbitalVelocity = 10,
         GeostationaryOrbit = 11,
         Unknown1 = 12,
-        Unknown2 = 13,
+        Unused = 13,
     }
     #endregion
 
@@ -1166,7 +1166,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ApplyOrbitalVelocity = default(Boolean);
             item.GeostationaryOrbit = default(Boolean);
             item.Unknown1 = default(UInt32);
-            item.Unknown2 = default(UInt16);
+            item.Unused = default(UInt16);
         }
         
         #region Mutagen
@@ -1233,7 +1233,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.ApplyOrbitalVelocity = item.ApplyOrbitalVelocity == rhs.ApplyOrbitalVelocity;
             ret.GeostationaryOrbit = item.GeostationaryOrbit == rhs.GeostationaryOrbit;
             ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unused = item.Unused == rhs.Unused;
         }
         
         public string Print(
@@ -1330,9 +1330,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Unknown1, "Unknown1");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.Unused, "Unused");
             }
         }
         
@@ -1395,9 +1395,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Unknown1 != rhs.Unknown1) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)OrbitalData_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)OrbitalData_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             return true;
         }
@@ -1418,7 +1418,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.ApplyOrbitalVelocity);
             hash.Add(item.GeostationaryOrbit);
             hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
+            hash.Add(item.Unused);
             return hash.ToHashCode();
         }
         
@@ -1503,9 +1503,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Unknown1 = rhs.Unknown1;
             }
-            if ((copyMask?.GetShouldTranslate((int)OrbitalData_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)OrbitalData_FieldIndex.Unused) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.Unused = rhs.Unused;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1636,7 +1636,7 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.ApplyOrbitalVelocity);
             writer.Write(item.GeostationaryOrbit);
             writer.Write(item.Unknown1);
-            writer.Write(item.Unknown2);
+            writer.Write(item.Unused);
         }
 
         public void Write(
@@ -1716,8 +1716,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
             item.Unknown1 = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1797,7 +1797,7 @@ namespace Mutagen.Bethesda.Starfield
         public Boolean ApplyOrbitalVelocity => _structData.Slice(0x40, 0x1)[0] >= 1;
         public Boolean GeostationaryOrbit => _structData.Slice(0x41, 0x1)[0] >= 1;
         public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x42, 0x4));
-        public UInt16 Unknown2 => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x46, 0x2));
+        public UInt16 Unused => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x46, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
