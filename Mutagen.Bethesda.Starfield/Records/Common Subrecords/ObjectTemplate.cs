@@ -73,15 +73,64 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
         {
             var at = ValuePositionRecorder.Here(stream);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Item(stream, i);
-            var property = ReadProperty(stream.MetaData, stream.ReadSpan(24));
-            if (at >= 0) NoteProperty(at, property);
+            var property = ReadProperty(stream.MetaData, stream.ReadSpan(PropertyLength(stream.GetSpan(checked((int)Math.Min(stream.Remaining, 16))))));
+            if (at >= 0) NoteProperty(at, property, checked((int)(ValuePositionRecorder.Here(stream) - at)));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(stream);
             yield return property;
         }
     }
 
-    /// <summary>C60: where a property's values sit in its 24 bytes (from <paramref name="at"/>)</summary>
-    private static void NoteProperty(long at, AObjectModProperty<T> property)
+    /// <summary>
+    /// The byte length of the property that starts at <paramref name="data"/>: 24, except for a String property
+    /// (value type 3), whose value is a UInt32 length followed by that many bytes
+    /// </summary>
+    public static int PropertyLength(ReadOnlySpan<byte> data)
+    {
+        if (data.Length < 16 || data[0] != (byte)ObjectModProperty.ValueType.String) return FixedPropertyLength;
+        return checked(FixedPropertyLength - 4 + (int)BinaryPrimitives.ReadUInt32LittleEndian(data[12..]));
+    }
+
+    public const int FixedPropertyLength = 24;
+
+    /// <summary>
+    /// The properties of an overlay: a fixed-stride list unless one of them is a String property, which makes the
+    /// items differ in length; then they are parsed up front
+    /// </summary>
+    public static IReadOnlyList<IAObjectModPropertyGetter<T>> OverlayProperties(
+        ReadOnlyMemorySlice<byte> data,
+        BinaryOverlayFactoryPackage package,
+        int count)
+    {
+        var pos = 0;
+        var anyString = false;
+        for (int i = 0; i < count; i++)
+        {
+            var len = PropertyLength(data.Span.Slice(pos));
+            if (len != FixedPropertyLength || data[pos] == (byte)ObjectModProperty.ValueType.String) anyString = true;
+            pos += len;
+        }
+        if (!anyString)
+        {
+            return BinaryOverlayList.FactoryByCount<IAObjectModPropertyGetter<T>>(
+                data.Slice(0, FixedPropertyLength * count),
+                package,
+                itemLength: FixedPropertyLength,
+                count: checked((uint)count),
+                getter: (s, p) => ReadProperty(p.MetaData, s));
+        }
+        var ret = new IAObjectModPropertyGetter<T>[count];
+        pos = 0;
+        for (int i = 0; i < count; i++)
+        {
+            var len = PropertyLength(data.Span.Slice(pos));
+            ret[i] = ReadProperty(package.MetaData, data.Span.Slice(pos, len));
+            pos += len;
+        }
+        return ret;
+    }
+
+    /// <summary>C60: where a property's values sit in its bytes (from <paramref name="at"/>)</summary>
+    private static void NoteProperty(long at, AObjectModProperty<T> property, int length)
     {
         ValuePositionRecorder.At("FunctionType", at + 4, 1);
         ValuePositionRecorder.At(nameof(property.Property), at + 8, 4);
@@ -92,8 +141,7 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
                 ValuePositionRecorder.At(nameof(b.Value2), at + 16, 1);
                 break;
             case ObjectModStringProperty<T> s:
-                ValuePositionRecorder.At(nameof(s.Value), at + 12, 4);
-                ValuePositionRecorder.At(nameof(s.Unused), at + 16, 4);
+                ValuePositionRecorder.At(nameof(s.Value), at + 12, length - 16);
                 break;
             case ObjectModEnumProperty<T> e:
                 ValuePositionRecorder.At(nameof(e.EnumIntValue), at + 12, 4);
@@ -113,7 +161,7 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
                 ValuePositionRecorder.At("Value2", at + 16, 4);
                 break;
         }
-        ValuePositionRecorder.At(nameof(property.Step), at + 20, 4);
+        ValuePositionRecorder.At(nameof(property.Step), at + length - 4, 4);
     }
 
     public static AObjectModProperty<T> ReadProperty(ParsingMeta meta, ReadOnlySpan<byte> data)
@@ -149,11 +197,13 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
                 };
                 break;
             case ObjectModProperty.ValueType.String:
+                // A UInt32 length, then that many bytes: the characters and their terminating zero
                 ret = new ObjectModStringProperty<T>()
                 {
                     FunctionType = (ObjectModProperty.FloatFunctionType)enumVal,
-                    Value = BinaryStringUtility.ProcessWholeToZString(data.Slice(12, 4), meta.Encodings.NonTranslated),
-                    Unused = BinaryPrimitives.ReadUInt32LittleEndian(data[16..]),
+                    Value = BinaryStringUtility.ProcessWholeToZString(
+                        data.Slice(16, checked((int)BinaryPrimitives.ReadUInt32LittleEndian(data[12..]))),
+                        meta.Encodings.NonTranslated),
                 };
                 break;
             case ObjectModProperty.ValueType.FormIdInt:
@@ -191,7 +241,8 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
         }
 
         ret.Property = Prop;
-        ret.Step = BinaryPrimitives.ReadSingleLittleEndian(data[20..]);
+        // data may run past this property (an overlay list hands over the rest of its bytes)
+        ret.Step = BinaryPrimitives.ReadSingleLittleEndian(data[(PropertyLength(data) - 4)..]);
         return ret;
     }
 }
@@ -260,8 +311,7 @@ partial class ObjectTemplateBinaryWriteTranslation
                 break;
             case IObjectModStringPropertyGetter<T> stringProp:
                 WritePropertyFields(writer, property, ObjectModProperty.ValueType.String, stringProp.FunctionType);
-                StringBinaryTranslation.Instance.WriteNullPaddedFixedLength(writer, stringProp.Value, 4);
-                writer.Write(stringProp.Unused);
+                StringBinaryTranslation.Instance.Write(writer, stringProp.Value, StringBinaryType.PrependLengthWithNullIfContent);
                 break;
             case IObjectModFormLinkIntPropertyGetter<T> linkIntProp:
                 WritePropertyFields(writer, property, ObjectModProperty.ValueType.FormIdInt, linkIntProp.FunctionType);
@@ -323,12 +373,10 @@ partial class ObjectTemplateBinaryOverlay<T>
             _package,
             itemLength: 7,
             getter: (s, p) => ObjectTemplateIncludeBinaryOverlay.ObjectTemplateIncludeFactory(s, p));
-        var propLen = checked((int)(24 * _propertyCount));
-        Properties = BinaryOverlayList.FactoryByStartIndex(
-            _recordData.Slice(IncludeLoc + includeLen, propLen),
+        Properties = ObjectTemplateBinaryCreateTranslation<T>.OverlayProperties(
+            _recordData.Slice(IncludeLoc + includeLen),
             _package,
-            itemLength: 24,
-            getter: (s, p) => ObjectTemplateBinaryCreateTranslation<T>.ReadProperty(stream.MetaData, s));
+            checked((int)_propertyCount));
         return (int)ObjectTemplate_FieldIndex.Properties;
     }
 

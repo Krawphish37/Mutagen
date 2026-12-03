@@ -36,8 +36,8 @@ partial class LeveledNpcBinaryCreateTranslation
     {
         if (version < FloatChanceNoneVersion)
         {
-            var chance = subrecord.AsUInt8();
-            return chance / 255f;
+            // The game stores (float)byte where the 4-byte form goes: the byte is the percentage itself
+            return subrecord.AsUInt8();
         }
         else
         {
@@ -50,7 +50,7 @@ partial class LeveledNpcBinaryCreateTranslation
         var at = ValuePositionRecorder.Here(frame);
         var sub = frame.ReadSubrecord();
         item.ChanceNone = GetChance(sub, frame.MetaData.FormVersion!.Value);
-        // A byte (of 255) before form version FloatChanceNoneVersion, a float from it on
+        // A byte (the percentage, 0 to 100) before form version FloatChanceNoneVersion, a float from it on
         if (at >= 0) ValuePositionRecorder.At(nameof(item.ChanceNone), at + sub.HeaderLength, sub.ContentLength, converted: sub.ContentLength == 1);
     }
 }
@@ -62,7 +62,7 @@ partial class LeveledNpcBinaryWriteTranslation
         using var s = HeaderExport.Subrecord(writer, RecordTypes.LVLD);
         if (formVersion < LeveledNpcBinaryCreateTranslation.FloatChanceNoneVersion)
         {
-            writer.Write((byte)Math.Round(chanceNone * 255));
+            writer.Write((byte)Math.Round(Math.Clamp(chanceNone, 0f, 255f)));
         }
         else
         {

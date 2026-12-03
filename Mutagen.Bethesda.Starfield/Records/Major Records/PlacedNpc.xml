@@ -41,8 +41,8 @@
       <FormLink name="AttachRef" recordType="XATR">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <!-- Health %, an integer percent as in xEdit (itU32) -->
-      <UInt32 name="Health" recordType="XHLT" />
+      <!-- A fraction from 0 to 1 (the game drops the extra at 1 and -1); not xEdit's integer percent -->
+      <Float name="Health" recordType="XHLT" />
       <Bool name="IsActivationPoint" boolAsMarker="XATP" />
       <Float name="Scale" recordType="XSCL" />
       <CustomLogic name="PlacementParse" recordType="DATA" fills="Position,Rotation,HasPlacementData" />

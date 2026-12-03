@@ -9,7 +9,7 @@
       <RefDirect name="Transforms" refName="Transforms" />
       <Enum name="XalgFlags" enumName="XalgFlag" recordType="XALG" byteLength="8" />
       <RefList name="Components" refName="AComponent" />
-      <Float name="ChanceNone" recordType="LVLD" nullable="False" />
+      <Float name="ChanceNone" recordType="LVLD" nullable="False" binary="Custom" fills="ChanceNone" layoutEncoding="formVersion&lt;510:uint8;float" />
       <UInt8 name="MaxCount" recordType="LVLM" />
       <Enum name="Flags" recordType="LVLF" nullable="False" enumName="LeveledBaseForm.Flag" byteLength="2" />
       <FormLink name="UseGlobal" refName="Global" recordType="LVLG" />

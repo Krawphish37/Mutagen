@@ -8,10 +8,18 @@
            and GNAM2 written without SurfacePatterns2 reads back as GNAM. -->
       <UInt32 name="CNAM" recordType="CNAM" unknown="true" />
       <UInt32 name="EdgeSize" recordType="DNAM" />
+      <!-- A layer is either FNAM + GNAM or one ENAM: each ENAM item holds the pattern's form ID in bits 0 to 26
+           (as stored, not remapped to the masters) and GNAM's flags in bits 27 to 31. No file has ENAM. -->
+      <List name="PackedSurfacePatterns" recordType="ENAM" overflowRecordType="XXXX">
+        <UInt32 />
+      </List>
       <Array name="SurfacePatterns" recordType="FNAM" overflowRecordType="XXXX" fixedSize="65536" >
         <FormLink refName="SurfacePattern" />
       </Array>
       <ByteArray name="GNAM" recordType="GNAM" unknown="true" overflowRecordType="XXXX" fixedSize="65536"/>
+      <List name="PackedSurfacePatterns2" recordType="ENAM" overflowRecordType="XXXX">
+        <UInt32 />
+      </List>
       <Array name="SurfacePatterns2" recordType="FNAM" overflowRecordType="XXXX" fixedSize="65536" >
         <FormLink refName="SurfacePattern" />
       </Array>

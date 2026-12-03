@@ -8,7 +8,7 @@
   <Object name="ObjectVisibilityManagerItem" objType="Subrecord">
     <Fields>
       <FormLink name="Object" recordType="INDX" refName="Static" />
-      <RefList name="ObjectBounds" refName="ObjectBoundsFloat" recordType="DATA" />
+      <RefDirect name="ObjectBounds" refName="ObjectBoundsFloat" recordType="DATA" />
     </Fields>
   </Object>
 </Loqui>

@@ -33,7 +33,7 @@ partial class LeveledItemBinaryCreateTranslation
         var at = ValuePositionRecorder.Here(frame);
         var sub = frame.ReadSubrecord();
         item.ChanceNone = LeveledNpcBinaryCreateTranslation.GetChance(sub, frame.MetaData.FormVersion!.Value);
-        // A byte (of 255) before form version FloatChanceNoneVersion, a float from it on
+        // A byte (the percentage, 0 to 100) before form version FloatChanceNoneVersion, a float from it on
         if (at >= 0) ValuePositionRecorder.At(nameof(item.ChanceNone), at + sub.HeaderLength, sub.ContentLength, converted: sub.ContentLength == 1);
     }
 }

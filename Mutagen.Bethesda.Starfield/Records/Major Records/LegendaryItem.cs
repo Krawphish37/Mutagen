@@ -10,14 +10,13 @@ namespace Mutagen.Bethesda.Starfield;
 
 public partial class LegendaryItem
 {
-	[Flags]
+	/// <summary>A slot number, not flags; the game drops an entry whose slot is above 3</summary>
 	public enum StarSlot
 	{
 		First,
 		Second,
 		Third,
 		Fourth,
-		Fifth,
 	}
 }
 

@@ -97,8 +97,8 @@
         <Interface>IPlaced</Interface>
       </FormLink>
       <P3Float name="RagdollBipedRotation" recordType="XRGB" />
-      <!-- Health %, an integer percent as in xEdit (itU32) -->
-      <UInt32 name="HealthPercent" recordType="XHLT" />
+      <!-- A fraction from 0 to 1 (the game drops the extra at 1 and -1); not xEdit's integer percent -->
+      <Float name="HealthPercent" recordType="XHLT" />
       <FormLink name="TimeOfDay" refName="TimeOfDayData" recordType="TODD" />
       <RefDirect name="EnableParent" refName="EnableParent" />
       <RefDirect name="LightFlicker" refName="PlacedObjectLightFlicker" />
@@ -187,9 +187,10 @@
   </Object>
   <Object name="PlacedObjectLightBarndoorData" objType="Subrecord" recordType="XLBD" >
     <Fields>
-      <Float name="Bottom" />
-      <Float name="Right" />
+      <!-- Offsets added to the light's FLBD; here the order is Left, Right, Bottom, Top (FLBD: Left, Bottom, Right, Top) -->
       <Float name="Left" />
+      <Float name="Right" />
+      <Float name="Bottom" />
       <Float name="Top" />
       <Float name="FalloffIntensity" />
       <Bool name="HasBarndoor" byteLength="1" />

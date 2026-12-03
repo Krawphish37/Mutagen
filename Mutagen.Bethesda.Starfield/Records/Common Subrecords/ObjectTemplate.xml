@@ -69,8 +69,8 @@
   </Object>
   <Object name="ObjectModStringProperty" baseClass="AObjectModProperty" objType="Subrecord">
     <Fields>
+      <!-- Stored as a UInt32 length and the characters with their terminating zero, so this property is not 24 bytes -->
       <String name="Value" />
-      <UInt32 name="Unused" />
       <Enum name="FunctionType" enumName="ObjectModProperty.FloatFunctionType" />
     </Fields>
   </Object>

@@ -446,16 +446,16 @@ public class HandReadLayoutEncodingTests
         string[] objects = ["LeveledItem", "LeveledNpc", "LeveledPackIn", "LeveledSpaceCell"];
         foreach (var obj in objects)
         {
-            Attr($"{obj}.ChanceNone", "layoutEncoding").ShouldBe("formVersion<510:uint8/255;float");
+            Attr($"{obj}.ChanceNone", "layoutEncoding").ShouldBe("formVersion<510:uint8;float");
         }
         var mod = NewMod();
         var records = new List<IStarfieldMajorRecord>();
         foreach (ushort version in new ushort[] { 509, 510 })
         {
-            var item = new LeveledItem(mod) { ChanceNone = 0.5f, FormVersion = version };
-            var npc = new LeveledNpc(mod) { ChanceNone = 0.5f, FormVersion = version };
-            var packIn = new LeveledPackIn(mod) { ChanceNone = 0.5f, FormVersion = version };
-            var spaceCell = new LeveledSpaceCell(mod) { ChanceNone = 0.5f, FormVersion = version };
+            var item = new LeveledItem(mod) { ChanceNone = 50f, FormVersion = version };
+            var npc = new LeveledNpc(mod) { ChanceNone = 50f, FormVersion = version };
+            var packIn = new LeveledPackIn(mod) { ChanceNone = 50f, FormVersion = version };
+            var spaceCell = new LeveledSpaceCell(mod) { ChanceNone = 50f, FormVersion = version };
             mod.LeveledItems.Add(item);
             mod.LeveledNpcs.Add(npc);
             mod.LeveledPackIns.Add(packIn);
@@ -469,17 +469,18 @@ public class HandReadLayoutEncodingTests
             var old = record.FormVersion < 510;
             if (old)
             {
-                lvld.ShouldBe(new byte[] { 128 });
+                // the byte is the percentage itself, as the game reads it
+                lvld.ShouldBe(new byte[] { 50 });
             }
             else
             {
                 lvld.Length.ShouldBe(4);
-                F(lvld, 0).ShouldBe(0.5f);
+                F(lvld, 0).ShouldBe(50f);
             }
             foreach (var read in written.Both<IMajorRecordGetter>(record.FormKey))
             {
                 var chance = (float)read.GetType().GetProperty("ChanceNone")!.GetValue(read)!;
-                chance.ShouldBe(old ? 128 / 255f : 0.5f);
+                chance.ShouldBe(50f);
             }
         }
     }
