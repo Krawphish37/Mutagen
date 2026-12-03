@@ -23,11 +23,11 @@ public class PlacedObjectExtraFieldTests
         => ReadBoth<IPlacedObjectGetter>(Record("REFR", Hex(hex)), f => PlacedObject.CreateFromBinary(f), (s, p) => PlacedObjectBinaryOverlay.PlacedObjectFactory(s, p));
 
     [Fact]
-    public void ExtraFlags_Unknown6()
+    public void ExtraFlags_Powered()
     {
         foreach (var refr in Read(ExtraFlags))
         {
-            refr.ExtraFlags.ShouldBe(PlacedObject.ExtraFlag.Unknown6);
+            refr.ExtraFlags.ShouldBe(PlacedObject.ExtraFlag.Powered);
             var written = GameConstants.Starfield.MajorRecord(Write(w => refr.WriteToBinary(w)));
             written.Content.ToArray().ShouldBe(Hex(ExtraFlags));
         }

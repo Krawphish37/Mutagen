@@ -405,7 +405,7 @@ public class CustomLogicFillsTests
             .ToList();
         readers.Select(s => $"{s.Object}.{s.Name}").OrderBy(x => x).ShouldBe(new[]
         {
-            "Cell.Traversals", "Quest.AliasParse", "Quest.DialogConditions", "Quest.UnusedConditionsLogic",
+            "Cell.Traversals", "Quest.AliasParse", "Quest.DialogConditions", "Quest.StoryManagerConditionsLogic",
             "Worldspace.ObjectBoundsMax", "Worldspace.ObjectBoundsMin",
         });
         foreach (var step in readers)

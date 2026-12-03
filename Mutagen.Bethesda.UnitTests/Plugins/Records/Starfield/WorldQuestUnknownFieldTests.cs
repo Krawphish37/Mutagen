@@ -37,7 +37,7 @@ public class WorldQuestUnknownFieldTests
             var r = info.Responses.ShouldHaveSingleItem();
             r.CreationTime.ShouldBe(0x01D6B6DFC5C89EF0UL);
             r.GetCreationTimeUtc().ShouldBe(new DateTime(2020, 11, 9, 21, 32, 6, 623, DateTimeKind.Utc));
-            var trot = r.TROTs.ShouldHaveSingleItem();
+            var trot = r.VoiceTypeEmotionOuts.ShouldHaveSingleItem();
             trot.VoiceType.FormKey.ShouldBe(new FormKey(TestModKey, 0x013AD2));
             trot.Duration.ShouldBe(BitConverter.ToSingle(Hex("BD-BB-7B-40")));
             info.EnumerateFormLinks().Select(l => l.FormKey).ShouldContain(new FormKey(TestModKey, 0x013AD2));

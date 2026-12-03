@@ -21,7 +21,7 @@
       <String name="Branch" recordType="BNAM" />
       <Int32 name="INTV" recordType="INTV" unknown="true" />
       <Int32 name="InteriorCellCount" recordType="INCC" />
-      <ByteArray name="CHGL" recordType="CHGL" unknown="true" />
+      <UInt32 name="Changelist" recordType="CHGL" />
     </Fields>
   </Object>
   <Object name="ModStats" recordType="HEDR" objType="Subrecord">

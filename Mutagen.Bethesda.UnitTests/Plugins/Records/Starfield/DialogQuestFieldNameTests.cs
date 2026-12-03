@@ -42,7 +42,7 @@ public class DialogQuestFieldNameTests
     {
         foreach (var info in ReadBoth<IDialogResponsesGetter>(Record("INFO", Hex(Info)), f => DialogResponses.CreateFromBinary(f), (s, p) => DialogResponsesBinaryOverlay.DialogResponsesFactory(s, p)))
         {
-            var trot = info.Responses.Single().TROTs.Single();
+            var trot = info.Responses.Single().VoiceTypeEmotionOuts.Single();
             // GenericFemale02 (27CBC5:Starfield.esm)
             trot.VoiceType.FormKey.ID.ShouldBe(0x27CBC5u);
             trot.Duration.ShouldBe(4.366f, 0.001f);

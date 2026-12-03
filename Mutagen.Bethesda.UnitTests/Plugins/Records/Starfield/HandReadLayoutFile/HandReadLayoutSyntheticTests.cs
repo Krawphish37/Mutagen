@@ -57,7 +57,7 @@ public class HandReadLayoutSyntheticTests
         "RecordNPC_/SubONA2/Switch/Case0x40/ObjectGeneral/U32ActiveOverrides", "Define/GuidStartEvent",
         "RecordNPC_/SubONA2/Switch/Default/NullElectromagneticShock",
         // C84
-        "AnyRecordNVNM/SubNVNM/U32NavmeshVersion", "AnyRecordNVNM/SubNVNM/ObjectParent/Switch/Case0/FormIDUnusedWorldspaceParent",
+        "AnyRecordNVNM/SubNVNM/U32NavmeshVersion", "AnyRecordNVNM/SubNVNM/ObjectParent/Switch/Case0/FormIDParentWorld",
         "AnyRecordNVNM/SubNVNM/ObjectParent/Switch/Default/ObjectCoordinates/I16Y",
         "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/from", "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/below",
         "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/I32Unknown", "AnyRecordNVNM/SubNVNM/RepeatTriangles/U16CoverFlags",

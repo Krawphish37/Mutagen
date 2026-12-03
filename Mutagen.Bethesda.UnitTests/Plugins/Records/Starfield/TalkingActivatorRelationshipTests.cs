@@ -195,7 +195,7 @@ public class TalkingActivatorRelationshipTests
         tact.MarkerColor!.Value.R.ShouldBe((byte)0xCC);
         tact.MarkerColor!.Value.G.ShouldBe((byte)0x4C);
         tact.MarkerColor!.Value.B.ShouldBe((byte)0x33);
-        tact.FNAM.ShouldBe((ushort)0);
+        tact.Flags.ShouldBe((TalkingActivator.Flag)0);
         tact.ActivationAngle.ShouldBe((ushort)360);
         tact.Voice.FormKey.ShouldBe(new FormKey(TestModKey, VoiceId));
         ((IHasVoiceTypeGetter)tact).Voice.FormKey.ShouldBe(new FormKey(TestModKey, VoiceId));

@@ -90,7 +90,7 @@ partial class QuestBinaryCreateTranslation
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
-    public static partial ParseResult FillBinaryUnusedConditionsLogicCustom(MutagenFrame frame, IQuestInternal item,
+    public static partial ParseResult FillBinaryStoryManagerConditionsLogicCustom(MutagenFrame frame, IQuestInternal item,
         PreviousParse lastParsed)
     {
         var nextHeader = frame.ReadSubrecord(RecordTypes.NEXT);
@@ -99,9 +99,9 @@ partial class QuestBinaryCreateTranslation
             throw new ArgumentException("Unexpected NEXT header");
         }
 
-        item.UnusedConditions = new();
-        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.UnusedConditions));
-        ConditionBinaryCreateTranslation.FillConditionsList(item.UnusedConditions, frame);
+        item.StoryManagerConditions = new();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.StoryManagerConditions));
+        ConditionBinaryCreateTranslation.FillConditionsList(item.StoryManagerConditions, frame);
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return null;
     }
@@ -342,9 +342,9 @@ partial class QuestBinaryWriteTranslation
         ConditionBinaryWriteTranslation.WriteConditionsList(item.DialogConditions, writer);
     }
 
-    public static partial void WriteBinaryUnusedConditionsLogicCustom(MutagenWriter writer, IQuestGetter item)
+    public static partial void WriteBinaryStoryManagerConditionsLogicCustom(MutagenWriter writer, IQuestGetter item)
     {
-        var unusedConditions = item.UnusedConditions;
+        var unusedConditions = item.StoryManagerConditions;
         if (unusedConditions == null) return;
         using (HeaderExport.Subrecord(writer, RecordTypes.NEXT))
         {
@@ -478,7 +478,7 @@ partial class QuestBinaryWriteTranslation
 partial class QuestBinaryOverlay
 {
     public IReadOnlyList<IConditionGetter> DialogConditions { get; private set; } = [];
-    public IReadOnlyList<IConditionGetter>? UnusedConditions { get; private set; }
+    public IReadOnlyList<IConditionGetter>? StoryManagerConditions { get; private set; }
     public UInt32? NextAliasID { get; private set; }
     public IReadOnlyList<IAQuestAliasGetter>? Aliases { get; private set; }
 
@@ -505,7 +505,7 @@ partial class QuestBinaryOverlay
         DialogConditions = ConditionBinaryOverlay.ConstructBinayOverlayList(stream, _package);
     }
 
-    public partial ParseResult UnusedConditionsLogicCustomParse(OverlayStream stream, int offset,
+    public partial ParseResult StoryManagerConditionsLogicCustomParse(OverlayStream stream, int offset,
         PreviousParse lastParsed)
     {
         var nextHeader = stream.ReadSubrecord(RecordTypes.NEXT);
@@ -514,7 +514,7 @@ partial class QuestBinaryOverlay
             throw new ArgumentException("Unexpected NEXT header");
         }
 
-        UnusedConditions = ConditionBinaryOverlay.ConstructBinayOverlayList(stream, _package);
+        StoryManagerConditions = ConditionBinaryOverlay.ConstructBinayOverlayList(stream, _package);
 
         return null;
     }

@@ -811,7 +811,7 @@
   </AnyRecord>
 
   <!-- QUST (QuestBinaryCreateTranslation, Records/Major Records/Quest.cs):
-       - FillBinaryUnusedConditionsLogicCustom: an empty NEXT, then the conditions (ConditionBinaryCreateTranslation
+       - FillBinaryStoryManagerConditionsLogicCustom: an empty NEXT, then the conditions (ConditionBinaryCreateTranslation
          .FillConditionsList: each a CTDA and the CIS1, CIS2 after it).
        - FillBinaryAliasParseCustom: ANAM (NextAliasID) when it comes first; then while the next subrecord is ALST, ALLS,
          ALCS, ALMI or ALED: ALST starts a QuestReferenceAlias, ALLS a QuestLocationAlias, ALCS or ALMI a
@@ -819,7 +819,7 @@
          read by its generated reader; ALED, written after every alias, is passed over. Any other subrecord ends the list. -->
   <Record sig="QUST" object="Quest">
     <Sub sig="NEXT" optional="true" />
-    <Segments start="CTDA" field="UnusedConditions" reader="generated" at="cursor"><Generated sigs="CIS1,CIS2" /></Segments>
+    <Segments start="CTDA" field="StoryManagerConditions" reader="generated" at="cursor"><Generated sigs="CIS1,CIS2" /></Segments>
     <Sub sig="ANAM" optional="true" field="NextAliasID"><U32 field="." /></Sub>
     <Segments start="ALST,ALLS,ALCS,ALMI" end="ALED" field="Aliases" reader="generated" startName="aliasStart">
       <Switch on="aliasStart">
@@ -918,14 +918,14 @@
   <!-- Traversals of a cell and of a placed object (XTV2). CellBinaryCreateTranslation and
        PlacedObjectBinaryCreateTranslation.FillBinaryTraversalsCustom, TraversalReferenceBinaryCreateTranslation.Parse
        and FillBinaryTraversalCustom (Records/Common Subrecords/TraversalReference.cs): entries while what is left holds a
-       whole one (HoldsEntry) that doesn't start with 16 zero bytes (Unknown1 and From zero: Zeroed); the rest is fluff,
-       its length kept as NumTraversalFluffBytes. An entry: Unknown1, From, To and UnknownVector by the generated
+       whole one (HoldsEntry) that doesn't start with 16 zero bytes (Index and From zero: Zeroed); the rest is fluff,
+       its length kept as NumTraversalFluffBytes. An entry: Index, From, To and UnknownVector by the generated
        reader; then the flags (bit 2 set: no traversal FormID follows; Mutagen keeps the flags without it), the FormID
        when bit 2 is clear, and four halves. -->
   <Define name="Traversals">
     <Sub sig="XTV2" optional="true">
       <Repeat count="fit" endsAtZeros="16" field="Traversals">
-        <I32 field="Unknown1" />
+        <I32 field="Index" />
         <P3F32 field="From" />
         <P3F32 field="To" />
         <P3F32 field="UnknownVector" />
@@ -934,10 +934,10 @@
           <Case value="0"><FormID field="Traversal" /></Case>
           <Default><Null field="Traversal" /></Default>
         </Switch>
-        <F16 field="Unknown2" />
-        <F16 field="Unknown3" />
-        <F16 field="Unknown4" />
-        <F16 field="Unknown5" />
+        <F16 field="StartHeading" />
+        <F16 field="EndHeading" />
+        <F16 field="StartSpaceRadius" />
+        <F16 field="EndSpaceRadius" />
       </Repeat>
       <Bytes field="NumTraversalFluffBytes" encoding="length" />
     </Sub>
@@ -1089,14 +1089,14 @@
               <Object field="Row1"><F32 field="X" /><F32 field="Y" /><F32 field="Z" /><F32 field="W" /></Object>
               <Object field="Row2"><F32 field="X" /><F32 field="Y" /><F32 field="Z" /><F32 field="W" /></Object>
               <Object field="Translation"><F32 field="X" /><F32 field="Y" /><F32 field="Z" /><F32 field="W" /></Object>
-              <F32 field="Unknown1" />
-              <F32 field="Unknown2" />
-              <F32 field="Unknown3" />
+              <F32 field="ScaleX" />
+              <F32 field="ScaleY" />
+              <F32 field="ScaleZ" />
               <Object field="Ender">
                 <Switch on="volumeType">
-                  <Case value="1" type="VolumesUnknownEnderSingle"><F32 field="Unknown1" /></Case>
-                  <Case value="3" type="VolumesUnknownEnderDouble"><F32 field="Unknown1" /><F32 field="Unknown2" /></Case>
-                  <Case value="5" type="VolumesUnknownEnderTrio"><F32 field="Unknown1" /><F32 field="Unknown2" /><F32 field="Unknown3" /></Case>
+                  <Case value="1" type="VolumesUnknownEnderSingle"><F32 field="Radius" /></Case>
+                  <Case value="3" type="VolumesUnknownEnderDouble"><F32 field="Radius" /><F32 field="Height" /></Case>
+                  <Case value="5" type="VolumesUnknownEnderTrio"><F32 field="HalfExtentX" /><F32 field="HalfExtentY" /><F32 field="HalfExtentZ" /></Case>
                   <Case value="11">
                     <TypeSwitch>
                       <Case type="VolumesUnknownEnderEmptyPadded"><U32 field="Unknown1" /></Case>
@@ -1129,7 +1129,7 @@
        GetBinaryParent (Records/Common Subrecords/NavmeshGeometry.cs). Each list's uint32 count is its Count value
        position (C85):
        - the version and CRC;
-       - the parent: a FormID; null makes a CellNavmeshParent (that null FormID is UnusedWorldspaceParent, then the cell's
+       - the parent: a FormID; null makes a CellNavmeshParent (that null FormID is ParentWorld, then the cell's
          FormID), else a WorldspaceNavmeshParent (the worldspace, then the grid cell stored Y then X);
        - seven lists, each a uint32 count and its items: vertices (a point, then from form version 493 an int32), triangles
          (21 bytes), edge links, door triangles, cover, cover-triangle maps, waypoints;
@@ -1145,7 +1145,7 @@
         <Peek offset="0" type="FormID" name="parentWorld" />
         <Switch on="parentWorld">
           <Case value="0" type="CellNavmeshParent">
-            <FormID field="UnusedWorldspaceParent" />
+            <FormID field="ParentWorld" />
             <FormID field="Parent" />
           </Case>
           <Default type="WorldspaceNavmeshParent">

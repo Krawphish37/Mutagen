@@ -135,7 +135,7 @@
       <Float name="MaxSeconds" recordType="SNAM" />
       <Float name="MinSeconds" recordType="TNAM" />
       <Bool name="HoldForAnimationEvent" recordType="HNAM" boolAsMarker="True" />
-      <Int16 name="SCQS" recordType="SCQS" />
+      <Int16 name="SetParentQuestStage" recordType="SCQS" />
       <Int16 name="INTV" recordType="INTV" />
     </Fields>
   </Object>
@@ -247,9 +247,12 @@
     <Fields>
       <Enum name="Type" enumName="TimelineSceneAction.TimelineType" recordType="TNAM" byteLength="4" />
       <Float name="StartTime" recordType="SNAM" />
-      <Int32 name="UNAM" recordType="UNAM" unknown="true" />
-      <Int32 name="LNAM" recordType="LNAM" unknown="true" />
-      <Int32 name="CNAM" recordType="CNAM" unknown="true" />
+      <!-- xEdit, by timeline type: on Camera the target actor's alias ID, the location actor's alias ID and a camera
+           shot; on HeadtrackAngles/EyetrackAngles the track angles X and Y; on Headtrack/HeadtrackEnable the target
+           actor's alias ID; unused otherwise -->
+      <Int32 name="TargetActorIDOrTrackAngleX" recordType="UNAM" />
+      <Int32 name="LocationActorIDOrTrackAngleY" recordType="LNAM" />
+      <FormLink name="CameraShot" refName="CameraShot" recordType="CNAM" />
     </Fields>
   </Object>
 </Loqui>

@@ -31,7 +31,7 @@
   </Object>
   <Object name="CellNavmeshParent" objType="Subrecord" baseClass="ANavmeshParent" selectorValue="null">
     <Fields>
-      <FormLink name="UnusedWorldspaceParent" refName="Worldspace" />
+      <FormLink name="ParentWorld" refName="Worldspace" />
       <FormLink name="Parent" refName="Cell" />
     </Fields>
   </Object>

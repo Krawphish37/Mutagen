@@ -9,7 +9,7 @@
       <String name="NormalGloss" recordType="TX01" />
       <String name="Metal" recordType="TX08" />
       <String name="Rough" recordType="TX09" />
-      <String name="TX15" recordType="TX15" />
+      <String name="Detail3" recordType="TX15" />
       <String name="AmbientOcclusion" recordType="TX17" />
       <String name="Opacity" recordType="TX19" />
       <RefDirect name="Decal" refName="Decal" />

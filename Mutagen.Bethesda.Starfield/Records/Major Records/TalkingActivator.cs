@@ -12,6 +12,15 @@ public partial class TalkingActivator
         RadioStation = 0x0002_0000,
     }
 
+    // FNAM (xEdit); the same bits as Activator.Flag
+    [Flags]
+    public enum Flag
+    {
+        IsWater = 0x04,
+        NonPlanar = 0x08,
+        IsARadio = 0x10,
+    }
+
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     IFormLinkNullableGetter<IVoiceTypeGetter> IHasVoiceTypeGetter.Voice => Voice;
 }

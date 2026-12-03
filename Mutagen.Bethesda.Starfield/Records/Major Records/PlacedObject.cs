@@ -24,12 +24,13 @@ public partial class PlacedObject
     }
 
     /// <summary>
-    /// XFLG Extra Flags. xEdit names only bit 6 (Unknown 6), the only bit set in Starfield.esm.
+    /// XFLG Extra Flags. Bit 6 is the only bit set in the data: the game sets or clears it from the workshop power
+    /// keywords (xEdit: Unknown 6).
     /// </summary>
     [Flags]
     public enum ExtraFlag : uint
     {
-        Unknown6 = 0x40,
+        Powered = 0x40,
     }
 
     [Flags]
@@ -300,6 +301,23 @@ partial class PlacedObjectBinaryOverlay
     {
         _placementLocation = stream.Position - offset;
         return (int)PlacedObject_FieldIndex.HasPlacementData;
+    }
+}
+
+public partial class PlacedObjectVolumeData
+{
+    // The Creation Kit's check boxes
+    [Flags]
+    public enum Flag : uint
+    {
+        ReflectionProbe = 0x01,
+        Visibility = 0x02,
+        DiffuseProbeGrid = 0x04,
+        VisibilityBlending = 0x08,
+        DisableAtmosphereAtNearDepths = 0x10,
+        Exterior = 0x20,
+        EnableCascades = 0x40,
+        ExteriorReflectionProbeGridAdjustment = 0x80,
     }
 }
 

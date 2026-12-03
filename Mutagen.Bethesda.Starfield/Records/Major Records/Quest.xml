@@ -12,7 +12,8 @@
       <FormLink name="Location" recordType="LNAM" refName="Location" />
       <FormLink name="QuestTimeLimit" recordType="QTLM" refName="Global" />
       <FormLink name="SourceQuest" recordType="QSRC" refName="Quest" />
-      <List name="QDUPs" recordType="QDUP" unknown="true" >
+      <!-- xEdit "Dialogue". Editor data: the game never reads QDUP -->
+      <List name="Dialogue" recordType="QDUP" >
         <FormLink refName="StarfieldMajorRecord" />
       </List>
       <List name="TextDisplayGlobals">
@@ -21,8 +22,8 @@
       <String name="Filter" recordType="FLTR" />
       <String name="Summary" recordType="NAM3" />
       <RefList name="DialogConditions" refName="Condition" binary="Custom" fills="DialogConditions" />
-      <CustomLogic name="UnusedConditionsLogic" recordType="NEXT" fills="UnusedConditions" />
-      <RefList name="UnusedConditions" refName="Condition" binary="NoGeneration" nullable="True" />
+      <CustomLogic name="StoryManagerConditionsLogic" recordType="NEXT" fills="StoryManagerConditions" />
+      <RefList name="StoryManagerConditions" refName="Condition" binary="NoGeneration" nullable="True" />
       <RefList name="Stages" refName="QuestStage" />
       <RefList name="Objectives" refName="QuestObjective" />
       <CustomLogic name="AliasParse" fills="NextAliasID,Aliases">
@@ -162,9 +163,9 @@
       <UInt32 name="ID" recordType="ALST" nullable="false" />
       <String name="Name" recordType="ALID" nullable="false" />
       <Enum name="Flags" enumName="AQuestAlias.Flag" byteLength="4" recordType="FNAM" />
-      <!-- xEdit: "Orbit Altitude Mult" (float), but 0 in every reference alias of all 114 plugins with quests, and xEdit
-           gives location aliases' ALFG the same name where the CK shows flags (ExtraFlags); kept unknown (C207) -->
-      <UInt32 name="ALFG" recordType="ALFG" unknown="true" />
+      <!-- The game ORs ALFG into the upper 32 bits of the alias flags (FNAM). Not xEdit's "Orbit Altitude Mult": that
+           is ALAM on collection aliases. 0 in every reference alias of all 114 plugins with quests -->
+      <UInt32 name="ExtraFlags" recordType="ALFG" />
       <UInt8 name="LegendaryRank" recordType="ALLR" />
       <Int32 name="AliasIDToForceIntoWhenFilled" recordType="ALFI" />
       <Int32 name="ClosestToAlias" recordType="ALCC" />

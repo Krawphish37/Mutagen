@@ -185,9 +185,9 @@
       <RefDirect name="Row1" refName="VolumesMatrix" />
       <RefDirect name="Row2" refName="VolumesMatrix" />
       <RefDirect name="Translation" refName="VolumesMatrix" />
-      <Float name="Unknown1" />
-      <Float name="Unknown2" />
-      <Float name="Unknown3" />
+      <Float name="ScaleX" />
+      <Float name="ScaleY" />
+      <Float name="ScaleZ" />
       <RefDirect name="Ender" refName="AVolumesUnknownEnder" binary="Custom" fills="Ender" selectedBy="field:TypeParse:Int32" />
     </Fields>
   </Object>
@@ -203,22 +203,25 @@
     <Fields>
     </Fields>
   </Object>
+  <!-- A sphere -->
   <Object name="VolumesUnknownEnderSingle" objType="Subrecord" baseClass="AVolumesUnknownEnder" selectorValue="1">
     <Fields>
-      <Float name="Unknown1" />
+      <Float name="Radius" />
     </Fields>
   </Object>
+  <!-- A cylinder in the Creation Kit's words; the game builds a capsule from the two numbers -->
   <Object name="VolumesUnknownEnderDouble" objType="Subrecord" baseClass="AVolumesUnknownEnder" selectorValue="3">
     <Fields>
-      <Float name="Unknown1" />
-      <Float name="Unknown2" />
+      <Float name="Radius" />
+      <Float name="Height" />
     </Fields>
   </Object>
+  <!-- A box -->
   <Object name="VolumesUnknownEnderTrio" objType="Subrecord" baseClass="AVolumesUnknownEnder" selectorValue="5">
     <Fields>
-      <Float name="Unknown1" />
-      <Float name="Unknown2" />
-      <Float name="Unknown3" />
+      <Float name="HalfExtentX" />
+      <Float name="HalfExtentY" />
+      <Float name="HalfExtentZ" />
     </Fields>
   </Object>
   <Object name="VolumesUnknownEnderEmpty" objType="Subrecord" baseClass="AVolumesUnknownEnder" selectorValue="11">

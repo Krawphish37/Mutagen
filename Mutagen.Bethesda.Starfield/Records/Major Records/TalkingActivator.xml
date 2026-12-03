@@ -19,7 +19,7 @@
         <FormLink refName="Keyword" />
       </List>
       <Color name="MarkerColor" recordType="PNAM" />
-      <UInt16 name="FNAM" recordType="FNAM" unknown="true" />
+      <Enum name="Flags" enumName="TalkingActivator.Flag" byteLength="2" recordType="FNAM" />
       <UInt16 name="ActivationAngle" recordType="JNAM" />
       <FormLink name="Voice" recordType="VNAM" refName="VoiceType" />
     </Fields>

@@ -215,7 +215,7 @@ public class ValuePositionHeaderTests
             if (header.Branch != null) expected.Add("Branch");
             if (header.INTV != null) expected.Add("INTV");
             if (header.InteriorCellCount != null) expected.Add("InteriorCellCount");
-            if (header.CHGL != null) expected.Add("CHGL");
+            if (header.Changelist != null) expected.Add("Changelist");
             var subs = read.Subrecords;
             var mast = 0;
             for (int i = 0; i < subs.Count; i++)
