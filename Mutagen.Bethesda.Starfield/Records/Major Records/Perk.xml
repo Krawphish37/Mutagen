@@ -36,9 +36,9 @@
   </Object>
   <Object name="PerkScriptFragment" objType="Subrecord">
     <Fields>
-      <!-- xEdit: Fragment Index (u32), then Unknown (1 byte, always 1 in Starfield.esm) -->
+      <!-- xEdit: Fragment Index (u32), then Unknown (1 byte, always 1 in Starfield.esm): read by the game and thrown away -->
       <UInt32 name="Index" />
-      <Int8 name="Unknown2" />
+      <Int8 name="Unused" default="1" />
       <String name="ScriptName" binaryType="PrependLengthUShort" />
       <String name="FragmentName" binaryType="PrependLengthUShort" />
     </Fields>

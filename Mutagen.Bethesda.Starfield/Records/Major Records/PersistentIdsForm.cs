@@ -6,13 +6,13 @@ using Mutagen.Bethesda.Starfield.Internals;
 
 namespace Mutagen.Bethesda.Starfield;
 
-partial class PERSBinaryCreateTranslation
+partial class PersistentIdsFormBinaryCreateTranslation
 {
     internal static readonly IReadOnlyRecordCollection Targets = RecordCollection.Factory(RecordTypes.XXXX, RecordTypes.DAT2);
     
     public static partial ParseResult FillBinaryItemsParseCustom(
         MutagenFrame frame,
-        IPERSInternal item,
+        IPersistentIdsFormInternal item,
         PreviousParse lastParsed)
     {
         frame = frame.SpawnAll();
@@ -54,15 +54,15 @@ partial class PERSBinaryCreateTranslation
             }
         }
                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-        return (int)PERS_FieldIndex.Items;
+        return (int)PersistentIdsForm_FieldIndex.Items;
     }
 }
 
-partial class PERSBinaryWriteTranslation
+partial class PersistentIdsFormBinaryWriteTranslation
 {
     public static partial void WriteBinaryItemsParseCustom(
         MutagenWriter writer,
-        IPERSGetter item)
+        IPersistentIdsFormGetter item)
     {
         foreach (var x in item.Items)
         {
@@ -76,7 +76,7 @@ partial class PERSBinaryWriteTranslation
     }
 }
 
-partial class PERSBinaryOverlay
+partial class PersistentIdsFormBinaryOverlay
 {
     public IReadOnlyList<IPERSItemsGetter> Items { get; private set; } = [];
 
@@ -87,7 +87,7 @@ partial class PERSBinaryOverlay
     {
         var itemsList = new List<IPERSItemsGetter>();
         int? contentLen = null;
-        while (stream.TryGetSubrecord(PERSBinaryCreateTranslation.Targets, out var subRec))
+        while (stream.TryGetSubrecord(PersistentIdsFormBinaryCreateTranslation.Targets, out var subRec))
         {
             if (subRec.RecordType == RecordTypes.XXXX)
             {
@@ -108,6 +108,6 @@ partial class PERSBinaryOverlay
 
         Items = itemsList;
         
-        return (int)PERS_FieldIndex.Items;
+        return (int)PersistentIdsForm_FieldIndex.Items;
     }
 }

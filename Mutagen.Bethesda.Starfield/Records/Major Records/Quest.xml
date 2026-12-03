@@ -64,10 +64,10 @@
   </Object>
   <Object name="QuestScriptFragment" objType="Subrecord">
     <Fields>
-      <!-- xEdit: Quest Stage (u32), Quest Stage Index (u32), Unknown (1 byte, always 1 in Starfield.esm) -->
+      <!-- xEdit: Quest Stage (u32), Quest Stage Index (u32), Unknown (1 byte, always 1 in Starfield.esm): read by the game and thrown away -->
       <UInt32 name="Stage" />
       <UInt32 name="StageIndex" />
-      <Int8 name="Unknown2" />
+      <Int8 name="Unused" default="1" />
       <String name="ScriptName" binaryType="PrependLengthUShort" />
       <String name="FragmentName" binaryType="PrependLengthUShort" />
     </Fields>

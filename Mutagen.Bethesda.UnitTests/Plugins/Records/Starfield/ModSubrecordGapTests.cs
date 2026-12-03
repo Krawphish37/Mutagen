@@ -342,8 +342,8 @@ public class ModSubrecordGapTests
                      f => Worldspace.CreateFromBinary(f),
                      (s, p) => WorldspaceBinaryOverlay.WorldspaceFactory(s, p)))
         {
-            wrld.XCLAs.Select(x => x.XCLA).ShouldBe(new int?[] { 0, 1 });
-            wrld.XCLAs.Select(x => x.XCLD).ShouldBe(new[] { "All Layers", "Default Light Layer" });
+            wrld.LightLayers.Select(x => x.Number).ShouldBe(new int?[] { 0, 1 });
+            wrld.LightLayers.Select(x => x.Name).ShouldBe(new[] { "All Layers", "Default Light Layer" });
 
             ShouldKeep(bytes, Write(wrld), "XCLA", "XCLD");
         }

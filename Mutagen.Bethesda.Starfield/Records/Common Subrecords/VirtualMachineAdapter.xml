@@ -30,7 +30,9 @@
     <Fields>
       <FormLink name="Object" refName="StarfieldMajorRecord" />
       <Int16 name="Alias" default="-1" />
-      <UInt16 name="Unused" />
+      <!-- The kind of the object handle, which the game places in the handle's top 16 bits. 0 on every property in the data.
+           With InputLayer the game reads Object's four bytes as a plain number, not a form ID. -->
+      <Enum name="HandleKind" enumName="ScriptObjectProperty.HandleKindEnum" byteLength="2" />
     </Fields>
   </Object>
   <Object name="ScriptStringProperty" objType="Subrecord" baseClass="ScriptProperty">
@@ -122,9 +124,9 @@
   </Object>
   <Object name="ScriptFragmentIndexed" objType="Subrecord">
     <Fields>
-      <!-- xEdit: Fragment Index (u32), then Unknown (1 byte, always 1 in Starfield.esm) -->
+      <!-- xEdit: Fragment Index (u32), then Unknown (1 byte, always 1 in Starfield.esm): read by the game and thrown away -->
       <UInt32 name="FragmentIndex" />
-      <Int8 name="Unknown2" />
+      <Int8 name="Unused" default="1" />
       <String name="ScriptName" binaryType="PrependLengthUShort" />
       <String name="FragmentName" binaryType="PrependLengthUShort" />
     </Fields>

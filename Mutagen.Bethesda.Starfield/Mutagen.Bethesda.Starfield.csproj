@@ -2499,8 +2499,8 @@
     <Compile Include="Records\Major Records\PerkScriptFragments.cs">
       <DependentUpon>Perk.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PERS.cs">
-      <DependentUpon>PERS.xml</DependentUpon>
+    <Compile Include="Records\Major Records\PersistentIdsForm.cs">
+      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PhotoModeFeature.cs">
       <DependentUpon>PhotoModeFeature.xml</DependentUpon>
@@ -5418,9 +5418,6 @@
     <Compile Include="Records\Major Records\BipedObjectData_Generated.cs">
       <DependentUpon>Race.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\NeckFatAdjustmentsScale_Generated.cs">
-      <DependentUpon>Race.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Major Records\ReferenceGroup_Generated.cs">
       <DependentUpon>ReferenceGroup.xml</DependentUpon>
     </Compile>
@@ -6104,7 +6101,7 @@
     <Compile Include="Records\Major Records\PlacedObjectLightColor_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\CellXCLAItem_Generated.cs">
+    <Compile Include="Records\Major Records\CellLightLayer_Generated.cs">
       <DependentUpon>Cell.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\TemplateActors_Generated.cs">
@@ -6700,14 +6697,14 @@
     <Compile Include="Records\Major Records\ATerminalMenuItemTarget_Generated.cs">
       <DependentUpon>TerminalMenu.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PERS_Generated.cs">
-      <DependentUpon>PERS.xml</DependentUpon>
+    <Compile Include="Records\Major Records\PersistentIdsForm_Generated.cs">
+      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PERSItem_Generated.cs">
-      <DependentUpon>PERS.xml</DependentUpon>
+      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\PERSItems_Generated.cs">
-      <DependentUpon>PERS.xml</DependentUpon>
+      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\Link\IPlanetParentNode_Generated.cs" />
     <Compile Include="Records\Major Records\LightBarndoors_Generated.cs">
@@ -6797,7 +6794,7 @@
     <Compile Include="Records\Major Records\BiomeNoise_Generated.cs">
       <DependentUpon>Planet.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\PlanetBiomeUnknownItem_Generated.cs">
+    <Compile Include="Records\Major Records\PlanetBiomePlacementPosition_Generated.cs">
       <DependentUpon>Planet.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Rank_Generated.cs">

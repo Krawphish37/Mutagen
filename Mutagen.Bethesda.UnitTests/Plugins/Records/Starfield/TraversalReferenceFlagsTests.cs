@@ -190,7 +190,7 @@ public class TraversalReferenceFlagsTests
                 {
                     Unknown1 = 1,
                     From = new P3Float(10, 11, 12),
-                    Flags = (TraversalReference.Flag)2 | TraversalReference.Flag.NoTraversalFormID,
+                    Flags = (TraversalReference.Flag)2 | TraversalReference.Flag.Jump,
                     Unknown2 = BitConverter.UInt16BitsToHalf(0x1110),
                     Unknown3 = BitConverter.UInt16BitsToHalf(0x1312),
                     Unknown4 = BitConverter.UInt16BitsToHalf(0x1514),

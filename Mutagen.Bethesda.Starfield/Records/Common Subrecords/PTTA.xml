@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
+  <!-- The older name of PTT2 (Transforms), read by the game exactly as PTT2 is; no plugin has it. Its four links are the
+       first four transforms. -->
   <Object name="PTTA" objType="Subrecord" recordType="PTTA" >
     <Fields>
-      <Int32 name="Unknown" />
-      <Int32 name="Unknown2" />
-      <FormLink name="Transform" refName="Transform" />
-      <Int32 name="Unknown3" />
+      <FormLink name="InventoryIcon" refName="Transform" />
+      <FormLink name="Outpost" refName="Transform" />
+      <FormLink name="Ship" refName="Transform" />
+      <FormLink name="Preview" refName="Transform" />
     </Fields>
   </Object>
 </Loqui>

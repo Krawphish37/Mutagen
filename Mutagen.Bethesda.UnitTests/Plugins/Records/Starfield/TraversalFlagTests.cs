@@ -68,7 +68,7 @@ public class TraversalFlagTests
         foreach (var cell in Read(xtv2))
         {
             var trav = cell.Traversals!.Single();
-            trav.Flags.ShouldBe(TraversalReference.Flag.Unknown0); // bit 2 is kept out of Flags on the fixes chain
+            trav.Flags.ShouldBe(TraversalReference.Flag.ActivatorMustBeOpened); // bit 2 is kept out of Flags on the fixes chain
             trav.Traversal.IsNull.ShouldBeTrue();
             WritesBack(cell, xtv2);
         }
@@ -77,7 +77,7 @@ public class TraversalFlagTests
     [Fact]
     public void Writer_SetsBit2FromTraversal()
     {
-        var item = new TraversalReference { Flags = TraversalReference.Flag.Unknown1 };
+        var item = new TraversalReference { Flags = TraversalReference.Flag.ActivatorMustBeClosed };
         item.Traversal.SetTo(new FormKey(TestModKey, 0x800));
         var bytes = Write(w => ((ITraversalReferenceGetter)item).WriteToBinary(w));
         BitConverter.ToInt32(bytes, 0x28).ShouldBe(2);

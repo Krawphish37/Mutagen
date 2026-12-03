@@ -113,7 +113,8 @@
         <Interface>IComplexLocation</Interface>
       </FormLink>
       <P2Int16 name="Grid" swapCoords="true" />
-      <Int32 name="Unknown" />
+      <!-- The marker reference's own blueprint part origin (REFR XBPO); -1 = none -->
+      <Int32 name="BlueprintPartOrigin" default="-1" />
     </Fields>
   </Object>
   <Object name="LocationCoordinate" objType="Subrecord">

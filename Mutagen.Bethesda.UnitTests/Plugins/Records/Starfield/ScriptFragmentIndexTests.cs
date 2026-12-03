@@ -36,7 +36,7 @@ public class ScriptFragmentIndexTests
         {
             var frag = perk.VirtualMachineAdapter!.ScriptFragments!.Fragments.ShouldHaveSingleItem();
             frag.Index.ShouldBe(0u);
-            frag.Unknown2.ShouldBe((sbyte)1);
+            frag.Unused.ShouldBe((sbyte)1);
             frag.FragmentName.ShouldStartWith("Fragment_Entry_");
             WritesBack(perk, PerkVmad);
         }

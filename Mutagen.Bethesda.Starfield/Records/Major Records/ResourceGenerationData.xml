@@ -39,7 +39,7 @@
       <Float name="MaxAngleOffset" />
       <Float name="ChanceToAppear" />
       <Float name="Unknown3" />
-      <Float name="Unknown4" />
+      <Float name="Blobbiness" />
     </Fields>
   </Object>
   <Object name="ResourceGenerationBiomeTier" objType="Subrecord" >
@@ -53,7 +53,7 @@
       <Float name="MaxNodeOffset" />
       <Float name="ChancePerNode" />
       <Float name="Unknown3" />
-      <Float name="Unknown4" />
+      <Float name="Blobbiness" />
     </Fields>
   </Object>
   <Object name="ResourceGenerationCellData" objType="Subrecord" >

@@ -52,7 +52,15 @@
           <Float name="Roughness" />
         </Fields>
       </Data>
-      <ByteArray name="GNAM" recordType="GNAM" unknown="true" />
+      <!-- Three form links, read and resolved by the game; null on every water in the data. Fallout: New Vegas calls
+           them the Related Waters: Daytime, Nighttime, Underwater. -->
+      <Data recordType="GNAM">
+        <Fields>
+          <FormLink name="RelatedWaterDaytime" refName="Water" />
+          <FormLink name="RelatedWaterNighttime" refName="Water" />
+          <FormLink name="RelatedWaterUnderwater" refName="Water" />
+        </Fields>
+      </Data>
       <P3Float name="LinearVelocity" recordType="NAM0" />
       <P3Float name="AngularVelocity" recordType="NAM1" />
 <!--      <CustomLogic name="NoiseTextureParsing">-->

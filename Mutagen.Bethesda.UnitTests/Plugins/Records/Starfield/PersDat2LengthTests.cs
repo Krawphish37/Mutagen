@@ -72,14 +72,14 @@ public class PersDat2LengthTests
         return record.ToArray();
     }
 
-    private static IEnumerable<IPERSGetter> ReadBoth(byte[] bytes)
+    private static IEnumerable<IPersistentIdsFormGetter> ReadBoth(byte[] bytes)
     {
-        yield return PERS.CreateFromBinary(new MutagenFrame(new MutagenMemoryReadStream(bytes, Meta())));
+        yield return PersistentIdsForm.CreateFromBinary(new MutagenFrame(new MutagenMemoryReadStream(bytes, Meta())));
         var meta = Meta();
-        yield return PERSBinaryOverlay.PERSFactory(new OverlayStream(bytes, meta), new BinaryOverlayFactoryPackage(meta));
+        yield return PersistentIdsFormBinaryOverlay.PersistentIdsFormFactory(new OverlayStream(bytes, meta), new BinaryOverlayFactoryPackage(meta));
     }
 
-    private static byte[] Write(IPERSGetter pers)
+    private static byte[] Write(IPersistentIdsFormGetter pers)
     {
         var masters = new MasterReferenceCollection(TestModKey);
         var bundle = new WritingBundle(GameConstants.Starfield)
@@ -95,7 +95,7 @@ public class PersDat2LengthTests
         return memStream.ToArray();
     }
 
-    private static void ShouldHold(IPERSGetter pers, params (int Count, uint Base)[] expected)
+    private static void ShouldHold(IPersistentIdsFormGetter pers, params (int Count, uint Base)[] expected)
     {
         pers.Items.Count.ShouldBe(expected.Length);
         for (int i = 0; i < expected.Length; i++)

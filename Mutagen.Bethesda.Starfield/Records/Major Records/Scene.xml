@@ -30,7 +30,8 @@
       <UInt32 name="Index" recordType="XNAM" />
       <UInt16 name="Priority" recordType="SCPI" />
       <Enum name="OverrideSubtitlePriority" enumName="DialogResponses.SubtitlePriorityLevel" recordType="JNAM" byteLength="4" />
-      <FormLink name="SCPP" refName="Scene" recordType="SCPP" unknown="true" />
+      <!-- The greeting scene this one comes directly behind in its quest's list of greeting scenes -->
+      <FormLink name="PreviousGreetingScene" refName="Scene" recordType="SCPP" />
       <!-- Speech Challenge Data (xEdit): SCSP marker, then SPMA ... SPKY -->
       <Bool name="IsSpeechChallenge" recordType="SCSP" boolAsMarker="True" />
       <List name="MandatoryNextChallenges" recordType="SPMA" >
@@ -69,9 +70,12 @@
   </Object>
   <Object name="ScenePhaseFragment" objType="Subrecord">
     <Fields>
-      <Enum name="Flags" enumName="ScenePhaseFragment.Flag" byteLength="1" />
+      <!-- A number, not flags: a scene action's fragment, or the start or the end of a phase -->
+      <Enum name="Kind" enumName="ScenePhaseFragment.KindEnum" byteLength="1" />
+      <!-- The phase's number; with Kind = Action, the action's -->
       <UInt32 name="Index" />
-      <UInt8 name="Unknown" />
+      <!-- Read by the game and thrown away; the editor writes 1 -->
+      <UInt8 name="Unused" default="1" />
       <String name="ScriptName" binaryType="PrependLengthUShort" />
       <String name="FragmentName" binaryType="PrependLengthUShort" />
     </Fields>

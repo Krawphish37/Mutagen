@@ -68,7 +68,7 @@ public class HandReadLayoutSyntheticTests
         "AnyRecordNVNM/SubNVNM/ConstUnknown3",
         "RecordSFTR/SubFNAM/RepeatSurfacePatterns/FormID.", "RecordSFTR/SubGNAM/BytesGNAM",
         "RecordSFTR/SubFNAM/RepeatSurfacePatterns2/FormID.", "RecordSFTR/SubGNAM/BytesGNAM2",
-        "AnyRecordXTRV/SubXTRV/FormIDTraversal", "AnyRecordXTRV/SubXTRV/BytesUnknown",
+        "AnyRecordXTRV/SubXTRV/FormIDTraversal", "AnyRecordXTRV/SubXTRV/Versioning/from", "AnyRecordXTRV/SubXTRV/Versioning/BytesUnknown",
         "AnyRecordXCZR,XCZC,XCZA/SegmentsWaterCurrentReferences/SubXCZR/FormIDReference",
         "AnyRecordXCZR,XCZC,XCZA/SegmentsWaterCurrentReferences/SubXCZA/BytesXCZA",
         "AnyRecordXCZR,XCZC,XCZA/ObjectCurrentZoneCell/SubXCZC/FormIDCurrentZoneCell",

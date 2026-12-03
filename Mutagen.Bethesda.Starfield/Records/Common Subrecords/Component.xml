@@ -262,7 +262,8 @@
         <Interface>IExternalBaseTemplate</Interface>
       </FormLink>
       <RefList name="Sources" refName="ExternalDataSource" counterRecType="EXDZ" allowNoCounter="false" nullable="false" />
-      <List name="EXASs" counterRecType="EXAC" allowNoCounter="false" nullable="false" >
+      <!-- The components that come from the external source ("TESContainer_Component"). Editor data: the game has no reader for it. -->
+      <List name="ComponentNames" counterRecType="EXAC" allowNoCounter="false" nullable="false" >
         <String recordType="EXAS" />
       </List>
       <!-- CK (1.16.244.0): Data Templates tab, Templated Values, column "Template Subdata" (e.g. "UC CITIZEN" on the Ship Modules row) -->
@@ -338,7 +339,8 @@
     <Fields>
       <RefList name="Items" refName="BlueprintComponentItem" recordType="BUO4" />
       <RefList name="BODSRows" refName="BlueprintComponentBODSRow" counterRecType="BODM" allowNoCounter="false" nullable="false" />
-      <UInt8 name="BLUF" recordType="BLUF" unknown="true" />
+      <!-- A byte of flags; bit value 4 is set on every blueprint -->
+      <UInt8 name="Flags" recordType="BLUF" />
       <UInt32 name="NextPartID" recordType="BOID" />
     </Fields>
   </Object>
@@ -517,7 +519,16 @@
   </Object>
   <Object name="BlockCellHeightGridComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSBlockCellHeighGrid_Component">
     <Fields>
-      <ByteArray name="DATA" recordType="DATA" />
+      <Data recordType="DATA">
+        <Fields>
+          <UInt32 name="Unknown1" />
+          <UInt32 name="Unknown2" />
+          <!-- The largest float (3.4028235E+38) stands for an empty place -->
+          <List name="Heights" counterLength="4">
+            <Float />
+          </List>
+        </Fields>
+      </Data>
     </Fields>
   </Object>
   <Object name="BlockHeightAdjustmentComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BlockHeightAdjustment_Component">

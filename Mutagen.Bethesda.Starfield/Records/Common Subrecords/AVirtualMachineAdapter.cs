@@ -189,8 +189,8 @@ partial class AVirtualMachineAdapterBinaryCreateTranslation
         switch (objectFormat)
         {
             case 2:
-                obj.Unused = frame.ReadUInt16();
-                if (at >= 0) ValuePositionRecorder.At(nameof(obj.Unused), at, 2);
+                obj.HandleKind = (ScriptObjectProperty.HandleKindEnum)frame.ReadUInt16();
+                if (at >= 0) ValuePositionRecorder.At(nameof(obj.HandleKind), at, 2);
                 obj.Alias = frame.ReadInt16();
                 if (at >= 0) ValuePositionRecorder.At(nameof(obj.Alias), at + 2, 2);
                 obj.Object.FormKey = FormLinkBinaryTranslation.Instance.Parse(
@@ -205,8 +205,8 @@ partial class AVirtualMachineAdapterBinaryCreateTranslation
                 if (at >= 0) ValuePositionRecorder.At(nameof(obj.Object), at, 4);
                 obj.Alias = frame.ReadInt16();
                 if (at >= 0) ValuePositionRecorder.At(nameof(obj.Alias), at + 4, 2);
-                obj.Unused = frame.ReadUInt16();
-                if (at >= 0) ValuePositionRecorder.At(nameof(obj.Unused), at + 6, 2);
+                obj.HandleKind = (ScriptObjectProperty.HandleKindEnum)frame.ReadUInt16();
+                if (at >= 0) ValuePositionRecorder.At(nameof(obj.HandleKind), at + 6, 2);
                 break;
             default:
                 throw new NotImplementedException();
@@ -365,13 +365,13 @@ partial class AVirtualMachineAdapterBinaryWriteTranslation
         switch (objFormat)
         {
             case 2:
-                writer.Write(obj.Unused);
+                writer.Write((ushort)obj.HandleKind);
                 writer.Write(obj.Alias);
                 FormKeyBinaryTranslation.Instance.Write(writer, obj.Object);break;
             case 1:
                 FormKeyBinaryTranslation.Instance.Write(writer, obj.Object);
                 writer.Write(obj.Alias);
-                writer.Write(obj.Unused);
+                writer.Write((ushort)obj.HandleKind);
                 break;
             default:
                 throw new NotImplementedException();
