@@ -17,7 +17,7 @@
     <Fields>
       <Float name="Magnitude" />
       <!-- A whole number at form version 221 and below, a float above -->
-      <Float name="Area" binary="Custom" byteLength="4" fills="Area" />
+      <Float name="Area" binary="Custom" byteLength="4" fills="Area" layoutOffset="4" layoutEncoding="formVersion&lt;222:int32;float" />
       <Int32 name="Duration" />
     </Fields>
   </Object>

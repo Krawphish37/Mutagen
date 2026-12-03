@@ -82,7 +82,8 @@ public class HandReadLayoutEncodingTests
         "MagicEffect.TargetType", "MagicEffect.DualCastingScale", "MagicEffect.Flags", "MagicEffect.MinimumSkillLevel",
         "MagicEffect.UnknownCounterEffectCount", "MagicEffect.SecondActorValueWeight", "MagicEffect.SkillUsageMultiplier",
         "MagicEffect.TaperCurve", "MagicEffect.TaperDuration", "MagicEffect.TaperWeight",
-        "MagicEffectSound.Type", "MagicEffectSound.Sound",
+        "MagicEffectSound.TypeParse", "MagicEffectSound.Type", "MagicEffectSound.Sound",
+        "AttackData.HitCone", "AttackData.ActionPointsMult", "AttackData.StrikeAngle", "EffectData.Area",
         "PlacedObject.Position", "PlacedObject.Rotation", "PlacedObject.HasPlacementData",
         "PlacedNpc.Position", "PlacedNpc.Rotation", "PlacedNpc.HasPlacementData",
         "PlacedPrimitive.Bounds", "Worldspace.ObjectBoundsMin", "Worldspace.ObjectBoundsMax",
@@ -303,6 +304,8 @@ public class HandReadLayoutEncodingTests
         using var written = new Written(mod);
         var essh = Sub(written.Bytes, effect.FormKey, "ESSH");
         essh.Length.ShouldBe(MagicEffectSound.Length);
+        Offset("MagicEffectSound.TypeParse").ShouldBe(0);
+        Attr("MagicEffectSound.TypeParse", "layoutEncoding").ShouldBe("uint8");
         Offset("MagicEffectSound.Type").ShouldBe(0);
         Offset("MagicEffectSound.Sound").ShouldBe(1);
         essh[Offset("MagicEffectSound.Type")].ShouldBe((byte)MagicEffectSound.SoundType.OnHit);
@@ -313,6 +316,37 @@ public class HandReadLayoutEncodingTests
             sound.Type.ShouldBe(MagicEffectSound.SoundType.OnHit);
             sound.Sound.StartEvent.ShouldBe(start);
         }
+    }
+
+    // The hand-read fields of an attack's data and an effect's data stand at fixed places (their readers change the
+    // value below a form version, not the place); the XML says where, and how the older forms store them. Written at
+    // the current form version, each is the float itself.
+    [Fact]
+    public void AttackDataAndEffectAreaAreWhereTheXmlPlacesThem()
+    {
+        var mod = NewMod();
+        var npc = new Npc(mod);
+        npc.Attacks.Add(new Attack
+        {
+            AttackData = new AttackData { AttackAngle = 15f, HitCone = 35f, ActionPointsMult = 1.5f, StrikeAngle = 50f },
+            AttackEvent = "attackStart",
+        });
+        mod.Npcs.Add(npc);
+        var ench = new ObjectEffect(mod);
+        ench.Effects.Add(new Effect { Data = new EffectData { Magnitude = 1f, Area = 12.5f, Duration = 3 } });
+        mod.ObjectEffects.Add(ench);
+        using var written = new Written(mod);
+        var atkd = Sub(written.Bytes, npc.FormKey, "ATKD");
+        atkd.Length.ShouldBe(48);
+        F(atkd, Offset("AttackData.HitCone")).ShouldBe(35f);
+        F(atkd, Offset("AttackData.ActionPointsMult")).ShouldBe(1.5f);
+        F(atkd, Offset("AttackData.StrikeAngle")).ShouldBe(50f);
+        Attr("AttackData.HitCone", "layoutEncoding").ShouldBe($"formVersion<{AttackData.StrikeAngleVersion}:float*2;float");
+        Attr("AttackData.ActionPointsMult", "layoutEncoding").ShouldBe($"formVersion<{AttackData.WholeActionPointsVersion}:float*2;float");
+        Attr("AttackData.StrikeAngle", "layoutEncoding").ShouldBe($"formVersion<{AttackData.StrikeAngleVersion}:absent;float");
+        var efit = Sub(written.Bytes, ench.FormKey, "EFIT");
+        F(efit, Offset("EffectData.Area")).ShouldBe(12.5f);
+        Attr("EffectData.Area", "layoutEncoding").ShouldBe($"formVersion<{EffectData.LastWholeAreaVersion + 1}:int32;float");
     }
 
     // The fields after the TargetTypeParse step: the generated reader gives them no fixed place (the step has no fixed

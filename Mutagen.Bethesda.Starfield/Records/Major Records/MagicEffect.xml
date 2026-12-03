@@ -66,8 +66,9 @@
     <Fields>
       <!-- The ESSH reader (+4F7050) decides by size: at 41 bytes Type is one byte and the sound starts at 1; at any other
            size Type is the low byte of 4 and the sound starts at 4. TypeParse reads either; Mutagen writes the 41-byte
-           form. layoutOffset: the places in the 41-byte form, the only one in Data (305 ESSH). -->
-      <CustomLogic name="TypeParse" fills="Type" />
+           form. layoutOffset: the places in the 41-byte form, the only one in Data (305 ESSH); the step reads the
+           one byte at 0 there. -->
+      <CustomLogic name="TypeParse" fills="Type" layoutOffset="0" layoutEncoding="uint8" />
       <Enum name="Type" enumName="MagicEffectSound.SoundType" byteLength="1" binary="NoGeneration" layoutOffset="0" />
       <RefDirect name="Sound" refName="SoundReference" layoutOffset="1" />
     </Fields>
