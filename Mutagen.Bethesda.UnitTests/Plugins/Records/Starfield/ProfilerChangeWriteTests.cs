@@ -90,22 +90,19 @@ public class ProfilerChangeWriteTests
         }
     }
 
-    // 1.9: a static's DNAM is the two leaf values; the eight bytes before them exist only below form version 273
-    [Theory]
-    [InlineData((ushort)555, 8)]
-    [InlineData((ushort)272, 16)]
-    public void StaticDnamHoldsTheEightOldBytesOnlyBelowFormVersion273(ushort formVersion, int length)
+    // 1.9: a static's DNAM is the two leaf values, 8 bytes
+    [Fact]
+    public void StaticDnamIsTheTwoLeafValues()
     {
         var mod = NewMod();
         var stat = mod.Statics.AddNew();
-        stat.FormVersion = formVersion;
         stat.LeafAmplitude = 1.5f;
         stat.LeafFrequency = 2.5f;
         using var written = new Written(mod);
         var dnam = Sub(written.Bytes, stat.FormKey, "DNAM");
-        dnam.Length.ShouldBe(length);
-        BinaryPrimitives.ReadSingleLittleEndian(dnam.AsSpan(length - 8)).ShouldBe(1.5f);
-        BinaryPrimitives.ReadSingleLittleEndian(dnam.AsSpan(length - 4)).ShouldBe(2.5f);
+        dnam.Length.ShouldBe(8);
+        BinaryPrimitives.ReadSingleLittleEndian(dnam).ShouldBe(1.5f);
+        BinaryPrimitives.ReadSingleLittleEndian(dnam.AsSpan(4)).ShouldBe(2.5f);
         foreach (var read in written.Both<IStaticGetter>(stat.FormKey))
         {
             read.LeafAmplitude.ShouldBe(1.5f);

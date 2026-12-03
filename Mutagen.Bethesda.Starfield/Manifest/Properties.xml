@@ -6409,16 +6409,16 @@
     <Property name="CastingSoundLevel" type="SoundLevel" field="Enum" nullable="false" binary="Normal" data="DATA" offset="96" length="4" />
     <Property name="CastType" type="CastType" field="Enum" nullable="false" binary="Normal" data="DATA" offset="100" length="1" />
     <Step name="TargetTypeParse" fills="TargetType" data="DATA" offset="101" />
-    <Property name="TargetType" type="TargetType" field="Enum" nullable="false" binary="NoGeneration" data="DATA" filledBy="TargetTypeParse" />
-    <Property name="DualCastingScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" />
-    <Property name="Flags" type="MagicEffect.Flag" field="Enum" nullable="false" binary="Normal" data="DATA" />
-    <Property name="MinimumSkillLevel" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" />
-    <Property name="UnknownCounterEffectCount" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" />
-    <Property name="SecondActorValueWeight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" />
-    <Property name="SkillUsageMultiplier" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" />
-    <Property name="TaperCurve" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" />
-    <Property name="TaperDuration" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" />
-    <Property name="TaperWeight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" />
+    <Property name="TargetType" type="TargetType" field="Enum" nullable="false" binary="NoGeneration" data="DATA" offset="101" length="1" filledBy="TargetTypeParse" />
+    <Property name="DualCastingScale" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="102" length="4" />
+    <Property name="Flags" type="MagicEffect.Flag" field="Enum" nullable="false" binary="Normal" data="DATA" offset="106" length="4" />
+    <Property name="MinimumSkillLevel" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="110" length="4" />
+    <Property name="UnknownCounterEffectCount" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="114" length="2" />
+    <Property name="SecondActorValueWeight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="116" length="4" />
+    <Property name="SkillUsageMultiplier" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="120" length="4" />
+    <Property name="TaperCurve" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="124" length="4" />
+    <Property name="TaperDuration" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="128" length="4" />
+    <Property name="TaperWeight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="132" length="4" />
     <Property name="CounterEffects" type="ExtendedList&lt;IFormLinkGetter&lt;IMagicEffectGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ESCE" />
     <Property name="Sounds" type="ExtendedList&lt;MagicEffectSound&gt;" field="List" nullable="false" binary="Normal" subrecords="ESSH" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DNAM" />
@@ -8310,7 +8310,7 @@
     <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALST" />
     <Property name="Name" type="String" field="String" nullable="false" binary="Normal" subrecords="ALID" />
     <Property name="Flags" type="AQuestAlias.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="ExtraFlags" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="ALFG" />
+    <Property name="ExtraFlags" type="QuestLocationAlias.ExtraFlag" field="Enum" nullable="true" binary="Normal" subrecords="ALFG" />
     <Property name="LegendaryRank" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="ALLR" />
     <Property name="AliasIDToForceIntoWhenFilled" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALFI" />
     <Property name="ClosestToAlias" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALCC" />
@@ -9213,9 +9213,8 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
-    <Property name="UnusedDNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DNAM" />
-    <Property name="LeafAmplitude" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" />
-    <Property name="LeafFrequency" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" />
+    <Property name="LeafAmplitude" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="0" length="4" />
+    <Property name="LeafFrequency" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="4" length="4" />
     <Property name="AmbientSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="STLS" />
     <Property name="NavmeshGeometry" type="NavmeshGeometry" field="Loqui" nullable="true" binary="Normal" subrecords="NVNM" />
     <Property name="MajorFlags" type="Static.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />

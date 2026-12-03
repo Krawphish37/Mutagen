@@ -38,18 +38,20 @@
           <Enum name="CastingSoundLevel" enumName="SoundLevel" byteLength="4" />
           <Enum name="CastType" enumName="CastType" byteLength="1" />
           <!-- DATA has two forms. 136 bytes: CastType and TargetType one byte each (every file). Any other size is read as
-               the alternate form (142 bytes): four bytes each, of which the low byte is kept. Always written as 136. -->
+               the alternate form (142 bytes): four bytes each, of which the low byte is kept. Always written as 136.
+               The step has no fixed length, so the generated reader gives the fields after it no fixed place; their
+               layoutOffset is their place in the 136-byte form, which the property manifest takes as their offset. -->
           <CustomLogic name="TargetTypeParse" fills="TargetType" />
-          <Enum name="TargetType" enumName="TargetType" byteLength="1" binary="NoGeneration" />
-          <Float name="DualCastingScale" />
-          <Enum name="Flags" enumName="MagicEffect.Flag" byteLength="4" />
-          <UInt32 name="MinimumSkillLevel" />
-          <UInt16 name="UnknownCounterEffectCount" unknown="true" />
-          <Float name="SecondActorValueWeight" />
-          <Float name="SkillUsageMultiplier" />
-          <Float name="TaperCurve" />
-          <Float name="TaperDuration" />
-          <Float name="TaperWeight" />
+          <Enum name="TargetType" enumName="TargetType" byteLength="1" binary="NoGeneration" layoutOffset="101" />
+          <Float name="DualCastingScale" layoutOffset="102" />
+          <Enum name="Flags" enumName="MagicEffect.Flag" byteLength="4" layoutOffset="106" />
+          <UInt32 name="MinimumSkillLevel" layoutOffset="110" />
+          <UInt16 name="UnknownCounterEffectCount" unknown="true" layoutOffset="114" />
+          <Float name="SecondActorValueWeight" layoutOffset="116" />
+          <Float name="SkillUsageMultiplier" layoutOffset="120" />
+          <Float name="TaperCurve" layoutOffset="124" />
+          <Float name="TaperDuration" layoutOffset="128" />
+          <Float name="TaperWeight" layoutOffset="132" />
         </Fields>
       </Data>
       <List name="CounterEffects">

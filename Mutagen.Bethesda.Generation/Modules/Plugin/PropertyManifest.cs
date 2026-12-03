@@ -135,6 +135,9 @@ internal static class PropertyManifest
         // Keyed by the field itself: Loqui's LoquiType equals any other LoquiType of the same target object, so a value
         // comparer gave every Loqui field of one type in a block the last one's offset (C80, S171)
         var offsets = new Dictionary<TypeGeneration, (int Offset, int? Length)>(ReferenceEqualityComparer.Instance);
+        // A data subrecord's fields' lengths, also where the generated reader gives no fixed offset (after a step of no
+        // fixed length): the XML's layoutOffset places those (DeclaredPlace)
+        var lengths = new Dictionary<TypeGeneration, int?>(ReferenceEqualityComparer.Instance);
         static bool ReadInOrder(TypeGeneration f)
         {
             var d = f.GetFieldData();
@@ -157,6 +160,7 @@ internal static class PropertyManifest
         {
             await foreach (var len in module.IteratePassedLengths(obj, dataType.SubFields, forOverlay: true))
             {
+                lengths[len.Field] = len.FieldLength;
                 if (len.Field.GetFieldData().Binary is not (BinaryGenerationType.Normal or BinaryGenerationType.Custom)) continue;
                 if (RemovedByAVersion(len.Field)) continue;
                 if (FixedOffset(len) is { } off) offsets[len.Field] = (off, len.FieldLength);
@@ -177,14 +181,14 @@ internal static class PropertyManifest
                             elem.Add(new XElement("Break", new XAttribute("index", breaks++), new XAttribute("data", dataRecord ?? "")));
                             continue;
                         }
-                        if (Property(obj, sub, filledBy, offsets, dataRecord) is { } p) elem.Add(p);
+                        if (Property(obj, sub, filledBy, offsets, dataRecord, lengths) is { } p) elem.Add(p);
                     }
                     break;
                 case BreakType:
                     elem.Add(new XElement("Break"));
                     break;
                 default:
-                    if (Property(obj, field, filledBy, offsets, null) is { } prop) elem.Add(prop);
+                    if (Property(obj, field, filledBy, offsets, null, lengths) is { } prop) elem.Add(prop);
                     break;
             }
         }
@@ -232,6 +236,27 @@ internal static class PropertyManifest
         && int.TryParse((string?)FieldNode(obj, field)?.Attribute("layoutOffset"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var placed)
         && placed != offset;
 
+    /// <summary>
+    /// A data subrecord's field the generated reader gives no fixed offset (it follows a step of no fixed length, as
+    /// MagicEffect's fields after TargetTypeParse), or that such a step fills: the place the XML declares for it with a
+    /// numeric layoutOffset, its place in the form of the subrecord every file has
+    /// </summary>
+    private static (int Offset, int? Length)? DeclaredPlace(
+        ObjectGeneration obj,
+        TypeGeneration field,
+        string? dataRecord,
+        Dictionary<TypeGeneration, (int Offset, int? Length)> offsets,
+        Dictionary<TypeGeneration, int?> lengths)
+    {
+        if (dataRecord == null || offsets.ContainsKey(field)) return null;
+        if (field.GetFieldData().Binary is not (BinaryGenerationType.Normal or BinaryGenerationType.NoGeneration)) return null;
+        var node = FieldNode(obj, field);
+        if (!int.TryParse((string?)node?.Attribute("layoutOffset"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var at)) return null;
+        int? length = lengths.TryGetValue(field, out var l) && l != null ? l
+            : int.TryParse((string?)node?.Attribute("byteLength"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var bl) ? bl : null;
+        return (at, length);
+    }
+
     private static int? FixedOffset(BinaryTranslationModule.PassedLengths len)
     {
         if (len.PassedType != BinaryTranslationModule.PassedType.Direct) return null;
@@ -246,7 +271,8 @@ internal static class PropertyManifest
         TypeGeneration field,
         Dictionary<string, string> filledBy,
         Dictionary<TypeGeneration, (int Offset, int? Length)> offsets,
-        string? dataRecord)
+        string? dataRecord,
+        Dictionary<TypeGeneration, int?> lengths)
     {
         var data = field.GetFieldData();
         if (field is CustomLogic)
@@ -295,6 +321,7 @@ internal static class PropertyManifest
         }
         if (dataRecord != null) p.Add(new XAttribute("data", dataRecord));
         if (offsets.TryGetValue(field, out var fieldAt) && !PlacedElsewhereByItsReader(obj, field, fieldAt.Offset)) AddOffset(p, fieldAt);
+        else if (DeclaredPlace(obj, field, dataRecord, offsets, lengths) is { } declared) AddOffset(p, declared);
         if (data.Binary == BinaryGenerationType.Custom)
         {
             p.Add(new XAttribute("reader", field.Name));

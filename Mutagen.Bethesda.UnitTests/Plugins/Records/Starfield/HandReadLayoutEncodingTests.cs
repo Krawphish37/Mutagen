@@ -79,6 +79,9 @@ public class HandReadLayoutEncodingTests
     [
         "Climate.SunriseBegin", "Climate.SunriseEnd", "Climate.SunsetBegin", "Climate.SunsetEnd",
         "MagicEffect.Archetype", "MagicEffectArchetype.Type",
+        "MagicEffect.TargetType", "MagicEffect.DualCastingScale", "MagicEffect.Flags", "MagicEffect.MinimumSkillLevel",
+        "MagicEffect.UnknownCounterEffectCount", "MagicEffect.SecondActorValueWeight", "MagicEffect.SkillUsageMultiplier",
+        "MagicEffect.TaperCurve", "MagicEffect.TaperDuration", "MagicEffect.TaperWeight",
         "PlacedObject.Position", "PlacedObject.Rotation", "PlacedObject.HasPlacementData",
         "PlacedNpc.Position", "PlacedNpc.Rotation", "PlacedNpc.HasPlacementData",
         "PlacedPrimitive.Bounds", "Worldspace.ObjectBoundsMin", "Worldspace.ObjectBoundsMax",
@@ -278,6 +281,57 @@ public class HandReadLayoutEncodingTests
                     read.Archetype.GetType().Name.Replace("BinaryOverlay", "").ShouldBe(name);
                 }
             }
+        }
+    }
+
+    // The fields after the TargetTypeParse step: the generated reader gives them no fixed place (the step has no fixed
+    // length: DATA's alternate form holds Cast Type and Target Type in four bytes each), so the XML declares their
+    // places in the 136-byte form, the one every file has and the one written
+    [Fact]
+    public void MagicEffectFieldsAfterTargetTypeAreWhereTheXmlPlacesThem()
+    {
+        var mod = NewMod();
+        var effect = new MagicEffect(mod)
+        {
+            CastType = CastType.Concentration,
+            TargetType = TargetType.TargetLocation,
+            DualCastingScale = 1.25f,
+            Flags = (MagicEffect.Flag)0x01020304,
+            MinimumSkillLevel = 0x11223344,
+            UnknownCounterEffectCount = 0x5566,
+            SecondActorValueWeight = 2.5f,
+            SkillUsageMultiplier = 3.5f,
+            TaperCurve = 4.5f,
+            TaperDuration = 5.5f,
+            TaperWeight = 6.5f,
+        };
+        mod.MagicEffects.Add(effect);
+        using var written = new Written(mod);
+        var data = Sub(written.Bytes, effect.FormKey, "DATA");
+        data.Length.ShouldBe(136);
+        data[Offset("MagicEffect.TargetType")].ShouldBe((byte)TargetType.TargetLocation);
+        BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.DualCastingScale"))).ShouldBe(1.25f);
+        BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(Offset("MagicEffect.Flags"))).ShouldBe(0x01020304u);
+        BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(Offset("MagicEffect.MinimumSkillLevel"))).ShouldBe(0x11223344u);
+        BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(Offset("MagicEffect.UnknownCounterEffectCount"))).ShouldBe((ushort)0x5566);
+        BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.SecondActorValueWeight"))).ShouldBe(2.5f);
+        BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.SkillUsageMultiplier"))).ShouldBe(3.5f);
+        BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.TaperCurve"))).ShouldBe(4.5f);
+        BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.TaperDuration"))).ShouldBe(5.5f);
+        BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.TaperWeight"))).ShouldBe(6.5f);
+        Offset("MagicEffect.TaperWeight").ShouldBe(132);
+        foreach (var read in written.Both<IMagicEffectGetter>(effect.FormKey))
+        {
+            read.TargetType.ShouldBe(TargetType.TargetLocation);
+            read.DualCastingScale.ShouldBe(1.25f);
+            ((uint)read.Flags).ShouldBe(0x01020304u);
+            read.MinimumSkillLevel.ShouldBe(0x11223344u);
+            read.UnknownCounterEffectCount.ShouldBe((ushort)0x5566);
+            read.SecondActorValueWeight.ShouldBe(2.5f);
+            read.SkillUsageMultiplier.ShouldBe(3.5f);
+            read.TaperCurve.ShouldBe(4.5f);
+            read.TaperDuration.ShouldBe(5.5f);
+            read.TaperWeight.ShouldBe(6.5f);
         }
     }
 

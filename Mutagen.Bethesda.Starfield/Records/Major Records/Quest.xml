@@ -163,9 +163,10 @@
       <UInt32 name="ID" recordType="ALST" nullable="false" />
       <String name="Name" recordType="ALID" nullable="false" />
       <Enum name="Flags" enumName="AQuestAlias.Flag" byteLength="4" recordType="FNAM" />
-      <!-- The game ORs ALFG into the upper 32 bits of the alias flags (FNAM). Not xEdit's "Orbit Altitude Mult": that
-           is ALAM on collection aliases. 0 in every reference alias of all 114 plugins with quests -->
-      <UInt32 name="ExtraFlags" recordType="ALFG" />
+      <!-- The game ORs ALFG into the upper 32 bits of the alias flags (FNAM), as for a location alias: the same enum,
+           so the two kinds of alias agree on the type of ExtraFlags. Not xEdit's "Orbit Altitude Mult": that is ALAM
+           on collection aliases. 0 in every reference alias of all 114 plugins with quests -->
+      <Enum name="ExtraFlags" enumName="QuestLocationAlias.ExtraFlag" byteLength="4" recordType="ALFG" />
       <UInt8 name="LegendaryRank" recordType="ALLR" />
       <Int32 name="AliasIDToForceIntoWhenFilled" recordType="ALFI" />
       <Int32 name="ClosestToAlias" recordType="ALCC" />

@@ -70,9 +70,9 @@ namespace Mutagen.Bethesda.Starfield
         AQuestAlias.Flag? IQuestReferenceAliasGetter.Flags => this.Flags;
         #endregion
         #region ExtraFlags
-        public UInt32? ExtraFlags { get; set; }
+        public QuestLocationAlias.ExtraFlag? ExtraFlags { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IQuestReferenceAliasGetter.ExtraFlags => this.ExtraFlags;
+        QuestLocationAlias.ExtraFlag? IQuestReferenceAliasGetter.ExtraFlags => this.ExtraFlags;
         #endregion
         #region LegendaryRank
         public Byte? LegendaryRank { get; set; }
@@ -2305,7 +2305,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new String Name { get; set; }
         new AQuestAlias.Flag? Flags { get; set; }
-        new UInt32? ExtraFlags { get; set; }
+        new QuestLocationAlias.ExtraFlag? ExtraFlags { get; set; }
         new Byte? LegendaryRank { get; set; }
         new Int32? AliasIDToForceIntoWhenFilled { get; set; }
         new Int32? ClosestToAlias { get; set; }
@@ -2358,7 +2358,7 @@ namespace Mutagen.Bethesda.Starfield
         String Name { get; }
         #endregion
         AQuestAlias.Flag? Flags { get; }
-        UInt32? ExtraFlags { get; }
+        QuestLocationAlias.ExtraFlag? ExtraFlags { get; }
         Byte? LegendaryRank { get; }
         Int32? AliasIDToForceIntoWhenFilled { get; }
         Int32? ClosestToAlias { get; }
@@ -4220,9 +4220,10 @@ namespace Mutagen.Bethesda.Starfield
                 item.Flags,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.ExtraFlags,
+            EnumBinaryTranslation<QuestLocationAlias.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer,
+                item.ExtraFlags,
+                length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.ALFG));
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -4506,7 +4507,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ExtraFlags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ExtraFlags = frame.ReadUInt32();
+                    item.ExtraFlags = EnumBinaryTranslation<QuestLocationAlias.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
+                        reader: frame,
+                        length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestReferenceAlias_FieldIndex.ExtraFlags;
                 }
@@ -4865,7 +4868,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region ExtraFlags
         private int? _ExtraFlagsLocation;
-        public UInt32? ExtraFlags => _ExtraFlagsLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ExtraFlagsLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        public QuestLocationAlias.ExtraFlag? ExtraFlags => EnumBinaryTranslation<QuestLocationAlias.ExtraFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_ExtraFlagsLocation, _recordData, _package, 4);
         #endregion
         #region LegendaryRank
         private int? _LegendaryRankLocation;
