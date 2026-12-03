@@ -26,6 +26,7 @@ namespace Mutagen.Bethesda.Starfield
                 true,
                 new ILoquiRegistration[]
                 {
+                    Armor_Registration.Instance,
                     Weapon_Registration.Instance,
                 },
                 new InterfaceMappingTypes(

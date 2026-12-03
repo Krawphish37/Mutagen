@@ -18467,12 +18467,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            if (obj.LoadScreens is IFormLinkContainerGetter LoadScreenslinkCont)
+            foreach (var item in obj.LoadScreens.EnumerateFormLinks(iterateNestedRecords))
             {
-                foreach (var item in LoadScreenslinkCont.EnumerateFormLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
+                yield return item;
             }
             if (obj.AnimatedObjects is IFormLinkContainerGetter AnimatedObjectslinkCont)
             {

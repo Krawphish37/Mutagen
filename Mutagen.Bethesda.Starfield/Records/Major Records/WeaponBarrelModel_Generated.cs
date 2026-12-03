@@ -54,17 +54,17 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region AllowCoverState
-        public Boolean AllowCoverState { get; set; } = default(Boolean);
+        #region SupportGunDownState
+        public Boolean SupportGunDownState { get; set; } = default(Boolean);
         #endregion
-        #region CoverDetectionDistance
-        public Single CoverDetectionDistance { get; set; } = default(Single);
+        #region DistanceFromWall
+        public Single DistanceFromWall { get; set; } = default(Single);
         #endregion
-        #region EnterCoverAnimationTimeSeconds
-        public Single EnterCoverAnimationTimeSeconds { get; set; } = default(Single);
+        #region GunUpToGunDownTransitionDuration
+        public Single GunUpToGunDownTransitionDuration { get; set; } = default(Single);
         #endregion
-        #region HipfireDuringCoverAnimationTimeSeconds
-        public Single HipfireDuringCoverAnimationTimeSeconds { get; set; } = default(Single);
+        #region GunDownToGunUpTransitionDuration
+        public Single GunDownToGunUpTransitionDuration { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -91,10 +91,10 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.AllowCoverState = initialValue;
-                this.CoverDetectionDistance = initialValue;
-                this.EnterCoverAnimationTimeSeconds = initialValue;
-                this.HipfireDuringCoverAnimationTimeSeconds = initialValue;
+                this.SupportGunDownState = initialValue;
+                this.DistanceFromWall = initialValue;
+                this.GunUpToGunDownTransitionDuration = initialValue;
+                this.GunDownToGunUpTransitionDuration = initialValue;
             }
 
             public Mask(
@@ -107,10 +107,10 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem AllowCoverState,
-                TItem CoverDetectionDistance,
-                TItem EnterCoverAnimationTimeSeconds,
-                TItem HipfireDuringCoverAnimationTimeSeconds)
+                TItem SupportGunDownState,
+                TItem DistanceFromWall,
+                TItem GunUpToGunDownTransitionDuration,
+                TItem GunDownToGunUpTransitionDuration)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -122,10 +122,10 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.AllowCoverState = AllowCoverState;
-                this.CoverDetectionDistance = CoverDetectionDistance;
-                this.EnterCoverAnimationTimeSeconds = EnterCoverAnimationTimeSeconds;
-                this.HipfireDuringCoverAnimationTimeSeconds = HipfireDuringCoverAnimationTimeSeconds;
+                this.SupportGunDownState = SupportGunDownState;
+                this.DistanceFromWall = DistanceFromWall;
+                this.GunUpToGunDownTransitionDuration = GunUpToGunDownTransitionDuration;
+                this.GunDownToGunUpTransitionDuration = GunDownToGunUpTransitionDuration;
             }
 
             #pragma warning disable CS8618
@@ -137,10 +137,10 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem AllowCoverState;
-            public TItem CoverDetectionDistance;
-            public TItem EnterCoverAnimationTimeSeconds;
-            public TItem HipfireDuringCoverAnimationTimeSeconds;
+            public TItem SupportGunDownState;
+            public TItem DistanceFromWall;
+            public TItem GunUpToGunDownTransitionDuration;
+            public TItem GunDownToGunUpTransitionDuration;
             #endregion
 
             #region Equals
@@ -154,19 +154,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.AllowCoverState, rhs.AllowCoverState)) return false;
-                if (!object.Equals(this.CoverDetectionDistance, rhs.CoverDetectionDistance)) return false;
-                if (!object.Equals(this.EnterCoverAnimationTimeSeconds, rhs.EnterCoverAnimationTimeSeconds)) return false;
-                if (!object.Equals(this.HipfireDuringCoverAnimationTimeSeconds, rhs.HipfireDuringCoverAnimationTimeSeconds)) return false;
+                if (!object.Equals(this.SupportGunDownState, rhs.SupportGunDownState)) return false;
+                if (!object.Equals(this.DistanceFromWall, rhs.DistanceFromWall)) return false;
+                if (!object.Equals(this.GunUpToGunDownTransitionDuration, rhs.GunUpToGunDownTransitionDuration)) return false;
+                if (!object.Equals(this.GunDownToGunUpTransitionDuration, rhs.GunDownToGunUpTransitionDuration)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.AllowCoverState);
-                hash.Add(this.CoverDetectionDistance);
-                hash.Add(this.EnterCoverAnimationTimeSeconds);
-                hash.Add(this.HipfireDuringCoverAnimationTimeSeconds);
+                hash.Add(this.SupportGunDownState);
+                hash.Add(this.DistanceFromWall);
+                hash.Add(this.GunUpToGunDownTransitionDuration);
+                hash.Add(this.GunDownToGunUpTransitionDuration);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -177,10 +177,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.AllowCoverState)) return false;
-                if (!eval(this.CoverDetectionDistance)) return false;
-                if (!eval(this.EnterCoverAnimationTimeSeconds)) return false;
-                if (!eval(this.HipfireDuringCoverAnimationTimeSeconds)) return false;
+                if (!eval(this.SupportGunDownState)) return false;
+                if (!eval(this.DistanceFromWall)) return false;
+                if (!eval(this.GunUpToGunDownTransitionDuration)) return false;
+                if (!eval(this.GunDownToGunUpTransitionDuration)) return false;
                 return true;
             }
             #endregion
@@ -189,10 +189,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.AllowCoverState)) return true;
-                if (eval(this.CoverDetectionDistance)) return true;
-                if (eval(this.EnterCoverAnimationTimeSeconds)) return true;
-                if (eval(this.HipfireDuringCoverAnimationTimeSeconds)) return true;
+                if (eval(this.SupportGunDownState)) return true;
+                if (eval(this.DistanceFromWall)) return true;
+                if (eval(this.GunUpToGunDownTransitionDuration)) return true;
+                if (eval(this.GunDownToGunUpTransitionDuration)) return true;
                 return false;
             }
             #endregion
@@ -208,10 +208,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.AllowCoverState = eval(this.AllowCoverState);
-                obj.CoverDetectionDistance = eval(this.CoverDetectionDistance);
-                obj.EnterCoverAnimationTimeSeconds = eval(this.EnterCoverAnimationTimeSeconds);
-                obj.HipfireDuringCoverAnimationTimeSeconds = eval(this.HipfireDuringCoverAnimationTimeSeconds);
+                obj.SupportGunDownState = eval(this.SupportGunDownState);
+                obj.DistanceFromWall = eval(this.DistanceFromWall);
+                obj.GunUpToGunDownTransitionDuration = eval(this.GunUpToGunDownTransitionDuration);
+                obj.GunDownToGunUpTransitionDuration = eval(this.GunDownToGunUpTransitionDuration);
             }
             #endregion
 
@@ -230,21 +230,21 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(WeaponBarrelModel.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.AllowCoverState ?? true)
+                    if (printMask?.SupportGunDownState ?? true)
                     {
-                        sb.AppendItem(AllowCoverState, "AllowCoverState");
+                        sb.AppendItem(SupportGunDownState, "SupportGunDownState");
                     }
-                    if (printMask?.CoverDetectionDistance ?? true)
+                    if (printMask?.DistanceFromWall ?? true)
                     {
-                        sb.AppendItem(CoverDetectionDistance, "CoverDetectionDistance");
+                        sb.AppendItem(DistanceFromWall, "DistanceFromWall");
                     }
-                    if (printMask?.EnterCoverAnimationTimeSeconds ?? true)
+                    if (printMask?.GunUpToGunDownTransitionDuration ?? true)
                     {
-                        sb.AppendItem(EnterCoverAnimationTimeSeconds, "EnterCoverAnimationTimeSeconds");
+                        sb.AppendItem(GunUpToGunDownTransitionDuration, "GunUpToGunDownTransitionDuration");
                     }
-                    if (printMask?.HipfireDuringCoverAnimationTimeSeconds ?? true)
+                    if (printMask?.GunDownToGunUpTransitionDuration ?? true)
                     {
-                        sb.AppendItem(HipfireDuringCoverAnimationTimeSeconds, "HipfireDuringCoverAnimationTimeSeconds");
+                        sb.AppendItem(GunDownToGunUpTransitionDuration, "GunDownToGunUpTransitionDuration");
                     }
                 }
             }
@@ -257,10 +257,10 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? AllowCoverState;
-            public Exception? CoverDetectionDistance;
-            public Exception? EnterCoverAnimationTimeSeconds;
-            public Exception? HipfireDuringCoverAnimationTimeSeconds;
+            public Exception? SupportGunDownState;
+            public Exception? DistanceFromWall;
+            public Exception? GunUpToGunDownTransitionDuration;
+            public Exception? GunDownToGunUpTransitionDuration;
             #endregion
 
             #region IErrorMask
@@ -269,14 +269,14 @@ namespace Mutagen.Bethesda.Starfield
                 WeaponBarrelModel_FieldIndex enu = (WeaponBarrelModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeaponBarrelModel_FieldIndex.AllowCoverState:
-                        return AllowCoverState;
-                    case WeaponBarrelModel_FieldIndex.CoverDetectionDistance:
-                        return CoverDetectionDistance;
-                    case WeaponBarrelModel_FieldIndex.EnterCoverAnimationTimeSeconds:
-                        return EnterCoverAnimationTimeSeconds;
-                    case WeaponBarrelModel_FieldIndex.HipfireDuringCoverAnimationTimeSeconds:
-                        return HipfireDuringCoverAnimationTimeSeconds;
+                    case WeaponBarrelModel_FieldIndex.SupportGunDownState:
+                        return SupportGunDownState;
+                    case WeaponBarrelModel_FieldIndex.DistanceFromWall:
+                        return DistanceFromWall;
+                    case WeaponBarrelModel_FieldIndex.GunUpToGunDownTransitionDuration:
+                        return GunUpToGunDownTransitionDuration;
+                    case WeaponBarrelModel_FieldIndex.GunDownToGunUpTransitionDuration:
+                        return GunDownToGunUpTransitionDuration;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -287,17 +287,17 @@ namespace Mutagen.Bethesda.Starfield
                 WeaponBarrelModel_FieldIndex enu = (WeaponBarrelModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeaponBarrelModel_FieldIndex.AllowCoverState:
-                        this.AllowCoverState = ex;
+                    case WeaponBarrelModel_FieldIndex.SupportGunDownState:
+                        this.SupportGunDownState = ex;
                         break;
-                    case WeaponBarrelModel_FieldIndex.CoverDetectionDistance:
-                        this.CoverDetectionDistance = ex;
+                    case WeaponBarrelModel_FieldIndex.DistanceFromWall:
+                        this.DistanceFromWall = ex;
                         break;
-                    case WeaponBarrelModel_FieldIndex.EnterCoverAnimationTimeSeconds:
-                        this.EnterCoverAnimationTimeSeconds = ex;
+                    case WeaponBarrelModel_FieldIndex.GunUpToGunDownTransitionDuration:
+                        this.GunUpToGunDownTransitionDuration = ex;
                         break;
-                    case WeaponBarrelModel_FieldIndex.HipfireDuringCoverAnimationTimeSeconds:
-                        this.HipfireDuringCoverAnimationTimeSeconds = ex;
+                    case WeaponBarrelModel_FieldIndex.GunDownToGunUpTransitionDuration:
+                        this.GunDownToGunUpTransitionDuration = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -310,17 +310,17 @@ namespace Mutagen.Bethesda.Starfield
                 WeaponBarrelModel_FieldIndex enu = (WeaponBarrelModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case WeaponBarrelModel_FieldIndex.AllowCoverState:
-                        this.AllowCoverState = (Exception?)obj;
+                    case WeaponBarrelModel_FieldIndex.SupportGunDownState:
+                        this.SupportGunDownState = (Exception?)obj;
                         break;
-                    case WeaponBarrelModel_FieldIndex.CoverDetectionDistance:
-                        this.CoverDetectionDistance = (Exception?)obj;
+                    case WeaponBarrelModel_FieldIndex.DistanceFromWall:
+                        this.DistanceFromWall = (Exception?)obj;
                         break;
-                    case WeaponBarrelModel_FieldIndex.EnterCoverAnimationTimeSeconds:
-                        this.EnterCoverAnimationTimeSeconds = (Exception?)obj;
+                    case WeaponBarrelModel_FieldIndex.GunUpToGunDownTransitionDuration:
+                        this.GunUpToGunDownTransitionDuration = (Exception?)obj;
                         break;
-                    case WeaponBarrelModel_FieldIndex.HipfireDuringCoverAnimationTimeSeconds:
-                        this.HipfireDuringCoverAnimationTimeSeconds = (Exception?)obj;
+                    case WeaponBarrelModel_FieldIndex.GunDownToGunUpTransitionDuration:
+                        this.GunDownToGunUpTransitionDuration = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -331,10 +331,10 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (AllowCoverState != null) return true;
-                if (CoverDetectionDistance != null) return true;
-                if (EnterCoverAnimationTimeSeconds != null) return true;
-                if (HipfireDuringCoverAnimationTimeSeconds != null) return true;
+                if (SupportGunDownState != null) return true;
+                if (DistanceFromWall != null) return true;
+                if (GunUpToGunDownTransitionDuration != null) return true;
+                if (GunDownToGunUpTransitionDuration != null) return true;
                 return false;
             }
             #endregion
@@ -362,16 +362,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(AllowCoverState, "AllowCoverState");
+                    sb.AppendItem(SupportGunDownState, "SupportGunDownState");
                 }
                 {
-                    sb.AppendItem(CoverDetectionDistance, "CoverDetectionDistance");
+                    sb.AppendItem(DistanceFromWall, "DistanceFromWall");
                 }
                 {
-                    sb.AppendItem(EnterCoverAnimationTimeSeconds, "EnterCoverAnimationTimeSeconds");
+                    sb.AppendItem(GunUpToGunDownTransitionDuration, "GunUpToGunDownTransitionDuration");
                 }
                 {
-                    sb.AppendItem(HipfireDuringCoverAnimationTimeSeconds, "HipfireDuringCoverAnimationTimeSeconds");
+                    sb.AppendItem(GunDownToGunUpTransitionDuration, "GunDownToGunUpTransitionDuration");
                 }
             }
             #endregion
@@ -381,10 +381,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.AllowCoverState = this.AllowCoverState.Combine(rhs.AllowCoverState);
-                ret.CoverDetectionDistance = this.CoverDetectionDistance.Combine(rhs.CoverDetectionDistance);
-                ret.EnterCoverAnimationTimeSeconds = this.EnterCoverAnimationTimeSeconds.Combine(rhs.EnterCoverAnimationTimeSeconds);
-                ret.HipfireDuringCoverAnimationTimeSeconds = this.HipfireDuringCoverAnimationTimeSeconds.Combine(rhs.HipfireDuringCoverAnimationTimeSeconds);
+                ret.SupportGunDownState = this.SupportGunDownState.Combine(rhs.SupportGunDownState);
+                ret.DistanceFromWall = this.DistanceFromWall.Combine(rhs.DistanceFromWall);
+                ret.GunUpToGunDownTransitionDuration = this.GunUpToGunDownTransitionDuration.Combine(rhs.GunUpToGunDownTransitionDuration);
+                ret.GunDownToGunUpTransitionDuration = this.GunDownToGunUpTransitionDuration.Combine(rhs.GunDownToGunUpTransitionDuration);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -407,10 +407,10 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool AllowCoverState;
-            public bool CoverDetectionDistance;
-            public bool EnterCoverAnimationTimeSeconds;
-            public bool HipfireDuringCoverAnimationTimeSeconds;
+            public bool SupportGunDownState;
+            public bool DistanceFromWall;
+            public bool GunUpToGunDownTransitionDuration;
+            public bool GunDownToGunUpTransitionDuration;
             #endregion
 
             #region Ctors
@@ -419,10 +419,10 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.AllowCoverState = defaultOn;
-                this.CoverDetectionDistance = defaultOn;
-                this.EnterCoverAnimationTimeSeconds = defaultOn;
-                this.HipfireDuringCoverAnimationTimeSeconds = defaultOn;
+                this.SupportGunDownState = defaultOn;
+                this.DistanceFromWall = defaultOn;
+                this.GunUpToGunDownTransitionDuration = defaultOn;
+                this.GunDownToGunUpTransitionDuration = defaultOn;
             }
 
             #endregion
@@ -430,10 +430,10 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((AllowCoverState, null));
-                ret.Add((CoverDetectionDistance, null));
-                ret.Add((EnterCoverAnimationTimeSeconds, null));
-                ret.Add((HipfireDuringCoverAnimationTimeSeconds, null));
+                ret.Add((SupportGunDownState, null));
+                ret.Add((DistanceFromWall, null));
+                ret.Add((GunUpToGunDownTransitionDuration, null));
+                ret.Add((GunDownToGunUpTransitionDuration, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -578,10 +578,10 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldMajorRecordInternal,
         IWeaponBarrelModelGetter
     {
-        new Boolean AllowCoverState { get; set; }
-        new Single CoverDetectionDistance { get; set; }
-        new Single EnterCoverAnimationTimeSeconds { get; set; }
-        new Single HipfireDuringCoverAnimationTimeSeconds { get; set; }
+        new Boolean SupportGunDownState { get; set; }
+        new Single DistanceFromWall { get; set; }
+        new Single GunUpToGunDownTransitionDuration { get; set; }
+        new Single GunDownToGunUpTransitionDuration { get; set; }
     }
 
     public partial interface IWeaponBarrelModelInternal :
@@ -599,10 +599,10 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IWeaponBarrelModelGetter>
     {
         static new ILoquiRegistration StaticRegistration => WeaponBarrelModel_Registration.Instance;
-        Boolean AllowCoverState { get; }
-        Single CoverDetectionDistance { get; }
-        Single EnterCoverAnimationTimeSeconds { get; }
-        Single HipfireDuringCoverAnimationTimeSeconds { get; }
+        Boolean SupportGunDownState { get; }
+        Single DistanceFromWall { get; }
+        Single GunUpToGunDownTransitionDuration { get; }
+        Single GunDownToGunUpTransitionDuration { get; }
 
     }
 
@@ -781,10 +781,10 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        AllowCoverState = 9,
-        CoverDetectionDistance = 10,
-        EnterCoverAnimationTimeSeconds = 11,
-        HipfireDuringCoverAnimationTimeSeconds = 12,
+        SupportGunDownState = 9,
+        DistanceFromWall = 10,
+        GunUpToGunDownTransitionDuration = 11,
+        GunDownToGunUpTransitionDuration = 12,
     }
     #endregion
 
@@ -875,10 +875,10 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IWeaponBarrelModelInternal item)
         {
             ClearPartial();
-            item.AllowCoverState = default(Boolean);
-            item.CoverDetectionDistance = default(Single);
-            item.EnterCoverAnimationTimeSeconds = default(Single);
-            item.HipfireDuringCoverAnimationTimeSeconds = default(Single);
+            item.SupportGunDownState = default(Boolean);
+            item.DistanceFromWall = default(Single);
+            item.GunUpToGunDownTransitionDuration = default(Single);
+            item.GunDownToGunUpTransitionDuration = default(Single);
             base.Clear(item);
         }
         
@@ -963,10 +963,10 @@ namespace Mutagen.Bethesda.Starfield
             WeaponBarrelModel.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.AllowCoverState = item.AllowCoverState == rhs.AllowCoverState;
-            ret.CoverDetectionDistance = item.CoverDetectionDistance.EqualsWithin(rhs.CoverDetectionDistance);
-            ret.EnterCoverAnimationTimeSeconds = item.EnterCoverAnimationTimeSeconds.EqualsWithin(rhs.EnterCoverAnimationTimeSeconds);
-            ret.HipfireDuringCoverAnimationTimeSeconds = item.HipfireDuringCoverAnimationTimeSeconds.EqualsWithin(rhs.HipfireDuringCoverAnimationTimeSeconds);
+            ret.SupportGunDownState = item.SupportGunDownState == rhs.SupportGunDownState;
+            ret.DistanceFromWall = item.DistanceFromWall.EqualsWithin(rhs.DistanceFromWall);
+            ret.GunUpToGunDownTransitionDuration = item.GunUpToGunDownTransitionDuration.EqualsWithin(rhs.GunUpToGunDownTransitionDuration);
+            ret.GunDownToGunUpTransitionDuration = item.GunDownToGunUpTransitionDuration.EqualsWithin(rhs.GunDownToGunUpTransitionDuration);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1016,21 +1016,21 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.AllowCoverState ?? true)
+            if (printMask?.SupportGunDownState ?? true)
             {
-                sb.AppendItem(item.AllowCoverState, "AllowCoverState");
+                sb.AppendItem(item.SupportGunDownState, "SupportGunDownState");
             }
-            if (printMask?.CoverDetectionDistance ?? true)
+            if (printMask?.DistanceFromWall ?? true)
             {
-                sb.AppendItem(item.CoverDetectionDistance, "CoverDetectionDistance");
+                sb.AppendItem(item.DistanceFromWall, "DistanceFromWall");
             }
-            if (printMask?.EnterCoverAnimationTimeSeconds ?? true)
+            if (printMask?.GunUpToGunDownTransitionDuration ?? true)
             {
-                sb.AppendItem(item.EnterCoverAnimationTimeSeconds, "EnterCoverAnimationTimeSeconds");
+                sb.AppendItem(item.GunUpToGunDownTransitionDuration, "GunUpToGunDownTransitionDuration");
             }
-            if (printMask?.HipfireDuringCoverAnimationTimeSeconds ?? true)
+            if (printMask?.GunDownToGunUpTransitionDuration ?? true)
             {
-                sb.AppendItem(item.HipfireDuringCoverAnimationTimeSeconds, "HipfireDuringCoverAnimationTimeSeconds");
+                sb.AppendItem(item.GunDownToGunUpTransitionDuration, "GunDownToGunUpTransitionDuration");
             }
         }
         
@@ -1090,21 +1090,21 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.AllowCoverState) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.SupportGunDownState) ?? true))
             {
-                if (lhs.AllowCoverState != rhs.AllowCoverState) return false;
+                if (lhs.SupportGunDownState != rhs.SupportGunDownState) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.CoverDetectionDistance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.DistanceFromWall) ?? true))
             {
-                if (!lhs.CoverDetectionDistance.EqualsWithin(rhs.CoverDetectionDistance)) return false;
+                if (!lhs.DistanceFromWall.EqualsWithin(rhs.DistanceFromWall)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.EnterCoverAnimationTimeSeconds) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.GunUpToGunDownTransitionDuration) ?? true))
             {
-                if (!lhs.EnterCoverAnimationTimeSeconds.EqualsWithin(rhs.EnterCoverAnimationTimeSeconds)) return false;
+                if (!lhs.GunUpToGunDownTransitionDuration.EqualsWithin(rhs.GunUpToGunDownTransitionDuration)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.HipfireDuringCoverAnimationTimeSeconds) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.GunDownToGunUpTransitionDuration) ?? true))
             {
-                if (!lhs.HipfireDuringCoverAnimationTimeSeconds.EqualsWithin(rhs.HipfireDuringCoverAnimationTimeSeconds)) return false;
+                if (!lhs.GunDownToGunUpTransitionDuration.EqualsWithin(rhs.GunDownToGunUpTransitionDuration)) return false;
             }
             return true;
         }
@@ -1134,10 +1134,10 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IWeaponBarrelModelGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.AllowCoverState);
-            hash.Add(item.CoverDetectionDistance);
-            hash.Add(item.EnterCoverAnimationTimeSeconds);
-            hash.Add(item.HipfireDuringCoverAnimationTimeSeconds);
+            hash.Add(item.SupportGunDownState);
+            hash.Add(item.DistanceFromWall);
+            hash.Add(item.GunUpToGunDownTransitionDuration);
+            hash.Add(item.GunDownToGunUpTransitionDuration);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1263,21 +1263,21 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.AllowCoverState) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.SupportGunDownState) ?? true))
             {
-                item.AllowCoverState = rhs.AllowCoverState;
+                item.SupportGunDownState = rhs.SupportGunDownState;
             }
-            if ((copyMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.CoverDetectionDistance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.DistanceFromWall) ?? true))
             {
-                item.CoverDetectionDistance = rhs.CoverDetectionDistance;
+                item.DistanceFromWall = rhs.DistanceFromWall;
             }
-            if ((copyMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.EnterCoverAnimationTimeSeconds) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.GunUpToGunDownTransitionDuration) ?? true))
             {
-                item.EnterCoverAnimationTimeSeconds = rhs.EnterCoverAnimationTimeSeconds;
+                item.GunUpToGunDownTransitionDuration = rhs.GunUpToGunDownTransitionDuration;
             }
-            if ((copyMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.HipfireDuringCoverAnimationTimeSeconds) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WeaponBarrelModel_FieldIndex.GunDownToGunUpTransitionDuration) ?? true))
             {
-                item.HipfireDuringCoverAnimationTimeSeconds = rhs.HipfireDuringCoverAnimationTimeSeconds;
+                item.GunDownToGunUpTransitionDuration = rhs.GunDownToGunUpTransitionDuration;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1450,16 +1450,16 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.ZNAM)))
             {
-                writer.Write(item.AllowCoverState);
+                writer.Write(item.SupportGunDownState);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.CoverDetectionDistance);
+                    item: item.DistanceFromWall);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.EnterCoverAnimationTimeSeconds);
+                    item: item.GunUpToGunDownTransitionDuration);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.HipfireDuringCoverAnimationTimeSeconds);
+                    item: item.GunDownToGunUpTransitionDuration);
             }
         }
 
@@ -1534,22 +1534,22 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AllowCoverState");
-                    item.AllowCoverState = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SupportGunDownState");
+                    item.SupportGunDownState = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CoverDetectionDistance");
-                    item.CoverDetectionDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DistanceFromWall");
+                    item.DistanceFromWall = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EnterCoverAnimationTimeSeconds");
-                    item.EnterCoverAnimationTimeSeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GunUpToGunDownTransitionDuration");
+                    item.GunUpToGunDownTransitionDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "HipfireDuringCoverAnimationTimeSeconds");
-                    item.HipfireDuringCoverAnimationTimeSeconds = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GunDownToGunUpTransitionDuration");
+                    item.GunDownToGunUpTransitionDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)WeaponBarrelModel_FieldIndex.HipfireDuringCoverAnimationTimeSeconds;
+                    return (int)WeaponBarrelModel_FieldIndex.GunDownToGunUpTransitionDuration;
                 }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1610,25 +1610,25 @@ namespace Mutagen.Bethesda.Starfield
 
 
         private RangeInt32? _ZNAMLocation;
-        #region AllowCoverState
-        private int _AllowCoverStateLocation => _ZNAMLocation!.Value.Min;
-        private bool _AllowCoverState_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _AllowCoverStateLocation + 1 >= 1;
-        public Boolean AllowCoverState => _AllowCoverState_IsSet ? _recordData.Slice(_AllowCoverStateLocation, 1)[0] >= 1 : default(Boolean);
+        #region SupportGunDownState
+        private int _SupportGunDownStateLocation => _ZNAMLocation!.Value.Min;
+        private bool _SupportGunDownState_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _SupportGunDownStateLocation + 1 >= 1;
+        public Boolean SupportGunDownState => _SupportGunDownState_IsSet ? _recordData.Slice(_SupportGunDownStateLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
-        #region CoverDetectionDistance
-        private int _CoverDetectionDistanceLocation => _ZNAMLocation!.Value.Min + 0x1;
-        private bool _CoverDetectionDistance_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _CoverDetectionDistanceLocation + 1 >= 4;
-        public Single CoverDetectionDistance => _CoverDetectionDistance_IsSet ? _recordData.Slice(_CoverDetectionDistanceLocation, 4).Float() : default(Single);
+        #region DistanceFromWall
+        private int _DistanceFromWallLocation => _ZNAMLocation!.Value.Min + 0x1;
+        private bool _DistanceFromWall_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _DistanceFromWallLocation + 1 >= 4;
+        public Single DistanceFromWall => _DistanceFromWall_IsSet ? _recordData.Slice(_DistanceFromWallLocation, 4).Float() : default(Single);
         #endregion
-        #region EnterCoverAnimationTimeSeconds
-        private int _EnterCoverAnimationTimeSecondsLocation => _ZNAMLocation!.Value.Min + 0x5;
-        private bool _EnterCoverAnimationTimeSeconds_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _EnterCoverAnimationTimeSecondsLocation + 1 >= 4;
-        public Single EnterCoverAnimationTimeSeconds => _EnterCoverAnimationTimeSeconds_IsSet ? _recordData.Slice(_EnterCoverAnimationTimeSecondsLocation, 4).Float() : default(Single);
+        #region GunUpToGunDownTransitionDuration
+        private int _GunUpToGunDownTransitionDurationLocation => _ZNAMLocation!.Value.Min + 0x5;
+        private bool _GunUpToGunDownTransitionDuration_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _GunUpToGunDownTransitionDurationLocation + 1 >= 4;
+        public Single GunUpToGunDownTransitionDuration => _GunUpToGunDownTransitionDuration_IsSet ? _recordData.Slice(_GunUpToGunDownTransitionDurationLocation, 4).Float() : default(Single);
         #endregion
-        #region HipfireDuringCoverAnimationTimeSeconds
-        private int _HipfireDuringCoverAnimationTimeSecondsLocation => _ZNAMLocation!.Value.Min + 0x9;
-        private bool _HipfireDuringCoverAnimationTimeSeconds_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _HipfireDuringCoverAnimationTimeSecondsLocation + 1 >= 4;
-        public Single HipfireDuringCoverAnimationTimeSeconds => _HipfireDuringCoverAnimationTimeSeconds_IsSet ? _recordData.Slice(_HipfireDuringCoverAnimationTimeSecondsLocation, 4).Float() : default(Single);
+        #region GunDownToGunUpTransitionDuration
+        private int _GunDownToGunUpTransitionDurationLocation => _ZNAMLocation!.Value.Min + 0x9;
+        private bool _GunDownToGunUpTransitionDuration_IsSet => _ZNAMLocation.HasValue && _ZNAMLocation!.Value.Max - _GunDownToGunUpTransitionDurationLocation + 1 >= 4;
+        public Single GunDownToGunUpTransitionDuration => _GunDownToGunUpTransitionDuration_IsSet ? _recordData.Slice(_GunDownToGunUpTransitionDurationLocation, 4).Float() : default(Single);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1702,7 +1702,7 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.ZNAM:
                 {
                     _ZNAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    return (int)WeaponBarrelModel_FieldIndex.HipfireDuringCoverAnimationTimeSeconds;
+                    return (int)WeaponBarrelModel_FieldIndex.GunDownToGunUpTransitionDuration;
                 }
                 default:
                     return base.FillRecordType(

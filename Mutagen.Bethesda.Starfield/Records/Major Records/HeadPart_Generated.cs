@@ -169,6 +169,20 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
+        #region Parts
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<Part> _Parts = new ExtendedList<Part>();
+        public ExtendedList<Part> Parts
+        {
+            get => this._Parts;
+            init => this._Parts = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IPartGetter> IHeadPartGetter.Parts => _Parts;
+        #endregion
+
+        #endregion
         #region ColorMapping
         public String? ColorMapping { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -255,6 +269,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = initialValue;
                 this.Type = initialValue;
                 this.ExtraParts = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.Parts = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Part.Mask<TItem>?>>?>(initialValue, []);
                 this.ColorMapping = initialValue;
                 this.PartMask = initialValue;
                 this.TextureSet = initialValue;
@@ -280,6 +295,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Flags,
                 TItem Type,
                 TItem ExtraParts,
+                TItem Parts,
                 TItem ColorMapping,
                 TItem PartMask,
                 TItem TextureSet,
@@ -304,6 +320,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = Flags;
                 this.Type = Type;
                 this.ExtraParts = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ExtraParts, []);
+                this.Parts = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Part.Mask<TItem>?>>?>(Parts, []);
                 this.ColorMapping = ColorMapping;
                 this.PartMask = PartMask;
                 this.TextureSet = TextureSet;
@@ -328,6 +345,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Flags;
             public TItem Type;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ExtraParts;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Part.Mask<TItem>?>>?>? Parts;
             public TItem ColorMapping;
             public TItem PartMask;
             public TItem TextureSet;
@@ -354,6 +372,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.ExtraParts, rhs.ExtraParts)) return false;
+                if (!object.Equals(this.Parts, rhs.Parts)) return false;
                 if (!object.Equals(this.ColorMapping, rhs.ColorMapping)) return false;
                 if (!object.Equals(this.PartMask, rhs.PartMask)) return false;
                 if (!object.Equals(this.TextureSet, rhs.TextureSet)) return false;
@@ -372,6 +391,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Flags);
                 hash.Add(this.Type);
                 hash.Add(this.ExtraParts);
+                hash.Add(this.Parts);
                 hash.Add(this.ColorMapping);
                 hash.Add(this.PartMask);
                 hash.Add(this.TextureSet);
@@ -421,6 +441,18 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.ExtraParts.Specific)
                         {
                             if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.Parts != null)
+                {
+                    if (!eval(this.Parts.Overall)) return false;
+                    if (this.Parts.Specific != null)
+                    {
+                        foreach (var item in this.Parts.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -482,6 +514,18 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.ExtraParts.Specific)
                         {
                             if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.Parts != null)
+                {
+                    if (eval(this.Parts.Overall)) return true;
+                    if (this.Parts.Specific != null)
+                    {
+                        foreach (var item in this.Parts.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -548,6 +592,21 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
+                        }
+                    }
+                }
+                if (Parts != null)
+                {
+                    obj.Parts = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Part.Mask<R>?>>?>(eval(this.Parts.Overall), []);
+                    if (Parts.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, Part.Mask<R>?>>();
+                        obj.Parts.Specific = l;
+                        foreach (var item in Parts.Specific)
+                        {
+                            MaskItemIndexed<R, Part.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, Part.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
                         }
                     }
                 }
@@ -649,6 +708,25 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
+                    if ((printMask?.Parts?.Overall ?? true)
+                        && Parts is {} PartsItem)
+                    {
+                        sb.AppendLine("Parts =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(PartsItem.Overall);
+                            if (PartsItem.Specific != null)
+                            {
+                                foreach (var subItem in PartsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if (printMask?.ColorMapping ?? true)
                     {
                         sb.AppendItem(ColorMapping, "ColorMapping");
@@ -706,6 +784,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Flags;
             public Exception? Type;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ExtraParts;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Part.ErrorMask?>>?>? Parts;
             public Exception? ColorMapping;
             public Exception? PartMask;
             public Exception? TextureSet;
@@ -734,6 +813,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Type;
                     case HeadPart_FieldIndex.ExtraParts:
                         return ExtraParts;
+                    case HeadPart_FieldIndex.Parts:
+                        return Parts;
                     case HeadPart_FieldIndex.ColorMapping:
                         return ColorMapping;
                     case HeadPart_FieldIndex.PartMask:
@@ -776,6 +857,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case HeadPart_FieldIndex.ExtraParts:
                         this.ExtraParts = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case HeadPart_FieldIndex.Parts:
+                        this.Parts = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Part.ErrorMask?>>?>(ex, null);
                         break;
                     case HeadPart_FieldIndex.ColorMapping:
                         this.ColorMapping = ex;
@@ -827,6 +911,9 @@ namespace Mutagen.Bethesda.Starfield
                     case HeadPart_FieldIndex.ExtraParts:
                         this.ExtraParts = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
+                    case HeadPart_FieldIndex.Parts:
+                        this.Parts = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Part.ErrorMask?>>?>)obj;
+                        break;
                     case HeadPart_FieldIndex.ColorMapping:
                         this.ColorMapping = (Exception?)obj;
                         break;
@@ -861,6 +948,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Flags != null) return true;
                 if (Type != null) return true;
                 if (ExtraParts != null) return true;
+                if (Parts != null) return true;
                 if (ColorMapping != null) return true;
                 if (PartMask != null) return true;
                 if (TextureSet != null) return true;
@@ -942,6 +1030,24 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (Parts is {} PartsItem)
+                {
+                    sb.AppendLine("Parts =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(PartsItem.Overall);
+                        if (PartsItem.Specific != null)
+                        {
+                            foreach (var subItem in PartsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
                 {
                     sb.AppendItem(ColorMapping, "ColorMapping");
                 }
@@ -990,6 +1096,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.ExtraParts = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ExtraParts?.Overall, rhs.ExtraParts?.Overall), Noggog.ExceptionExt.Combine(this.ExtraParts?.Specific, rhs.ExtraParts?.Specific));
+                ret.Parts = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Part.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Parts?.Overall, rhs.Parts?.Overall), Noggog.ExceptionExt.Combine(this.Parts?.Specific, rhs.Parts?.Specific));
                 ret.ColorMapping = this.ColorMapping.Combine(rhs.ColorMapping);
                 ret.PartMask = this.PartMask.Combine(rhs.PartMask);
                 ret.TextureSet = this.TextureSet.Combine(rhs.TextureSet);
@@ -1025,6 +1132,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Flags;
             public bool Type;
             public bool ExtraParts;
+            public Part.TranslationMask? Parts;
             public bool ColorMapping;
             public bool PartMask;
             public bool TextureSet;
@@ -1062,6 +1170,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Flags, null));
                 ret.Add((Type, null));
                 ret.Add((ExtraParts, null));
+                ret.Add((Parts == null ? DefaultOn : !Parts.GetCrystal().CopyNothing, Parts?.GetCrystal()));
                 ret.Add((ColorMapping, null));
                 ret.Add((PartMask, null));
                 ret.Add((TextureSet, null));
@@ -1248,6 +1357,7 @@ namespace Mutagen.Bethesda.Starfield
         new HeadPart.Flag Flags { get; set; }
         new HeadPart.TypeEnum? Type { get; set; }
         new ExtendedList<IFormLinkGetter<IHeadPartGetter>> ExtraParts { get; }
+        new ExtendedList<Part> Parts { get; }
         new String? ColorMapping { get; set; }
         new String? PartMask { get; set; }
         new IFormLinkNullable<ITextureSetGetter> TextureSet { get; set; }
@@ -1306,6 +1416,7 @@ namespace Mutagen.Bethesda.Starfield
         HeadPart.Flag Flags { get; }
         HeadPart.TypeEnum? Type { get; }
         IReadOnlyList<IFormLinkGetter<IHeadPartGetter>> ExtraParts { get; }
+        IReadOnlyList<IPartGetter> Parts { get; }
         String? ColorMapping { get; }
         String? PartMask { get; }
         IFormLinkNullableGetter<ITextureSetGetter> TextureSet { get; }
@@ -1501,12 +1612,13 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 13,
         Type = 14,
         ExtraParts = 15,
-        ColorMapping = 16,
-        PartMask = 17,
-        TextureSet = 18,
-        ValidRaces = 19,
-        Morph = 20,
-        Conditions = 21,
+        Parts = 16,
+        ColorMapping = 17,
+        PartMask = 18,
+        TextureSet = 19,
+        ValidRaces = 20,
+        Morph = 21,
+        Conditions = 22,
     }
     #endregion
 
@@ -1517,9 +1629,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 13;
+        public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 22;
+        public const ushort FieldCount = 23;
 
         public static readonly Type MaskType = typeof(HeadPart.Mask<>);
 
@@ -1567,6 +1679,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DATA,
                 RecordTypes.PNAM,
                 RecordTypes.HNAM,
+                RecordTypes.NAM0,
+                RecordTypes.NAM1,
                 RecordTypes.NAM2,
                 RecordTypes.NAM3,
                 RecordTypes.TNAM,
@@ -1627,6 +1741,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Flags = default(HeadPart.Flag);
             item.Type = default;
             item.ExtraParts.Clear();
+            item.Parts.Clear();
             item.ColorMapping = default;
             item.PartMask = default;
             item.TextureSet.Clear();
@@ -1778,6 +1893,10 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.ExtraParts,
                 (l, r) => object.Equals(l, r),
                 include);
+            ret.Parts = item.Parts.CollectionEqualsHelper(
+                rhs.Parts,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.ColorMapping = string.Equals(item.ColorMapping, rhs.ColorMapping);
             ret.PartMask = string.Equals(item.PartMask, rhs.PartMask);
             ret.TextureSet = item.TextureSet.Equals(rhs.TextureSet);
@@ -1884,6 +2003,20 @@ namespace Mutagen.Bethesda.Starfield
                         using (sb.Brace())
                         {
                             sb.AppendItem(subItem.FormKey);
+                        }
+                    }
+                }
+            }
+            if (printMask?.Parts?.Overall ?? true)
+            {
+                sb.AppendLine("Parts =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.Parts)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
@@ -2018,6 +2151,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ExtraParts.SequenceEqualNullable(rhs.ExtraParts)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)HeadPart_FieldIndex.Parts) ?? true))
+            {
+                if (!lhs.Parts.SequenceEqual(rhs.Parts, (l, r) => ((PartCommon)((IPartGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)HeadPart_FieldIndex.Parts)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)HeadPart_FieldIndex.ColorMapping) ?? true))
             {
                 if (!string.Equals(lhs.ColorMapping, rhs.ColorMapping)) return false;
@@ -2092,6 +2229,10 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Typeitem);
             }
             foreach (var subItem in item.ExtraParts)
+            {
+                hash.Add(subItem);
+            }
+            foreach (var subItem in item.Parts)
             {
                 hash.Add(subItem);
             }
@@ -2402,6 +2543,30 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
+            if ((copyMask?.GetShouldTranslate((int)HeadPart_FieldIndex.Parts) ?? true))
+            {
+                errorMask?.PushIndex((int)HeadPart_FieldIndex.Parts);
+                try
+                {
+                    item.Parts.SetTo(
+                        rhs.Parts
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)HeadPart_FieldIndex.ColorMapping) ?? true))
             {
                 item.ColorMapping = rhs.ColorMapping;
@@ -2666,6 +2831,17 @@ namespace Mutagen.Bethesda.Starfield
                         item: subItem,
                         header: translationParams.ConvertToCustom(RecordTypes.HNAM));
                 });
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPartGetter>.Instance.Write(
+                writer: writer,
+                items: item.Parts,
+                transl: (MutagenWriter subWriter, IPartGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((PartBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.ColorMapping,
@@ -2847,6 +3023,19 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)HeadPart_FieldIndex.ExtraParts;
                 }
+                case RecordTypeInts.NAM0:
+                case RecordTypeInts.NAM1:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Parts");
+                    item.Parts.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Part>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: Part_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: Part.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)HeadPart_FieldIndex.Parts;
+                }
                 case RecordTypeInts.NAM2:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorMapping");
@@ -3000,6 +3189,7 @@ namespace Mutagen.Bethesda.Starfield
         public HeadPart.TypeEnum? Type => EnumBinaryTranslation<HeadPart.TypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_TypeLocation, _recordData, _package, 4);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IHeadPartGetter>> ExtraParts { get; private set; } = [];
+        public IReadOnlyList<IPartGetter> Parts { get; private set; } = [];
         #region ColorMapping
         private int? _ColorMappingLocation;
         public String? ColorMapping => _ColorMappingLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ColorMappingLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
@@ -3151,6 +3341,16 @@ namespace Mutagen.Bethesda.Starfield
                             skipHeader: true,
                             translationParams: translationParams));
                     return (int)HeadPart_FieldIndex.ExtraParts;
+                }
+                case RecordTypeInts.NAM0:
+                case RecordTypeInts.NAM1:
+                {
+                    this.Parts = this.ParseRepeatedTypelessSubrecord<IPartGetter>(
+                        stream: stream,
+                        translationParams: translationParams,
+                        trigger: Part_Registration.TriggerSpecs,
+                        factory: PartBinaryOverlay.PartFactory);
+                    return (int)HeadPart_FieldIndex.Parts;
                 }
                 case RecordTypeInts.NAM2:
                 {

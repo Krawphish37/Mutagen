@@ -39,6 +39,7 @@ public partial class RecordTypes
     public static readonly RecordType ABOD = new(0x444F4241);
     public static readonly RecordType ACAC = new(0x43414341);
     public static readonly RecordType ACBS = new(0x53424341);
+    public static readonly RecordType ACEC = new(0x43454341);
     public static readonly RecordType ACEP = new(0x50454341);
     public static readonly RecordType ACHR = new(0x52484341);
     public static readonly RecordType ACID = new(0x44494341);
@@ -873,6 +874,7 @@ public partial class RecordTypes
     public static readonly RecordType RADR = new(0x52444152);
     public static readonly RecordType RANG = new(0x474E4152);
     public static readonly RecordType RBPC = new(0x43504252);
+    public static readonly RecordType RCEC = new(0x43454352);
     public static readonly RecordType RCEX = new(0x58454352);
     public static readonly RecordType RCLR = new(0x524C4352);
     public static readonly RecordType RCPR = new(0x52504352);
@@ -1256,7 +1258,9 @@ public partial class RecordTypes
     public static readonly RecordType WSCP = new(0x50435357);
     public static readonly RecordType WSDM = new(0x4D445357);
     public static readonly RecordType WSED = new(0x44455357);
+    public static readonly RecordType WSLD = new(0x444C5357);
     public static readonly RecordType WSLM = new(0x4D4C5357);
+    public static readonly RecordType WSLS = new(0x534C5357);
     public static readonly RecordType WSLT = new(0x544C5357);
     public static readonly RecordType WSLV = new(0x564C5357);
     public static readonly RecordType WSPD = new(0x44505357);

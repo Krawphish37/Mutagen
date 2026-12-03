@@ -53,14 +53,14 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unknown1
-        public Single Unknown1 { get; set; } = default(Single);
+        #region HalfExtentX
+        public Single HalfExtentX { get; set; } = default(Single);
         #endregion
-        #region Unknown2
-        public Single Unknown2 { get; set; } = default(Single);
+        #region HalfExtentY
+        public Single HalfExtentY { get; set; } = default(Single);
         #endregion
-        #region Unknown3
-        public Single Unknown3 { get; set; } = default(Single);
+        #region HalfExtentZ
+        public Single HalfExtentZ { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -103,20 +103,20 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
-                this.Unknown3 = initialValue;
+                this.HalfExtentX = initialValue;
+                this.HalfExtentY = initialValue;
+                this.HalfExtentZ = initialValue;
             }
 
             public Mask(
-                TItem Unknown1,
-                TItem Unknown2,
-                TItem Unknown3)
+                TItem HalfExtentX,
+                TItem HalfExtentY,
+                TItem HalfExtentZ)
             : base()
             {
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
-                this.Unknown3 = Unknown3;
+                this.HalfExtentX = HalfExtentX;
+                this.HalfExtentY = HalfExtentY;
+                this.HalfExtentZ = HalfExtentZ;
             }
 
             #pragma warning disable CS8618
@@ -128,9 +128,9 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown1;
-            public TItem Unknown2;
-            public TItem Unknown3;
+            public TItem HalfExtentX;
+            public TItem HalfExtentY;
+            public TItem HalfExtentZ;
             #endregion
 
             #region Equals
@@ -144,17 +144,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.HalfExtentX, rhs.HalfExtentX)) return false;
+                if (!object.Equals(this.HalfExtentY, rhs.HalfExtentY)) return false;
+                if (!object.Equals(this.HalfExtentZ, rhs.HalfExtentZ)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
-                hash.Add(this.Unknown3);
+                hash.Add(this.HalfExtentX);
+                hash.Add(this.HalfExtentY);
+                hash.Add(this.HalfExtentZ);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -165,9 +165,9 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.HalfExtentX)) return false;
+                if (!eval(this.HalfExtentY)) return false;
+                if (!eval(this.HalfExtentZ)) return false;
                 return true;
             }
             #endregion
@@ -176,9 +176,9 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
-                if (eval(this.Unknown3)) return true;
+                if (eval(this.HalfExtentX)) return true;
+                if (eval(this.HalfExtentY)) return true;
+                if (eval(this.HalfExtentZ)) return true;
                 return false;
             }
             #endregion
@@ -194,9 +194,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
-                obj.Unknown3 = eval(this.Unknown3);
+                obj.HalfExtentX = eval(this.HalfExtentX);
+                obj.HalfExtentY = eval(this.HalfExtentY);
+                obj.HalfExtentZ = eval(this.HalfExtentZ);
             }
             #endregion
 
@@ -215,17 +215,17 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(VolumesUnknownEnderTrio.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.HalfExtentX ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(HalfExtentX, "HalfExtentX");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.HalfExtentY ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(HalfExtentY, "HalfExtentY");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.HalfExtentZ ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(HalfExtentZ, "HalfExtentZ");
                     }
                 }
             }
@@ -238,9 +238,9 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? Unknown1;
-            public Exception? Unknown2;
-            public Exception? Unknown3;
+            public Exception? HalfExtentX;
+            public Exception? HalfExtentY;
+            public Exception? HalfExtentZ;
             #endregion
 
             #region IErrorMask
@@ -249,12 +249,12 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderTrio_FieldIndex enu = (VolumesUnknownEnderTrio_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown2:
-                        return Unknown2;
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown3:
-                        return Unknown3;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentX:
+                        return HalfExtentX;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentY:
+                        return HalfExtentY;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentZ:
+                        return HalfExtentZ;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -265,14 +265,14 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderTrio_FieldIndex enu = (VolumesUnknownEnderTrio_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentX:
+                        this.HalfExtentX = ex;
                         break;
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentY:
+                        this.HalfExtentY = ex;
                         break;
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentZ:
+                        this.HalfExtentZ = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -285,14 +285,14 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderTrio_FieldIndex enu = (VolumesUnknownEnderTrio_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentX:
+                        this.HalfExtentX = (Exception?)obj;
                         break;
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentY:
+                        this.HalfExtentY = (Exception?)obj;
                         break;
-                    case VolumesUnknownEnderTrio_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case VolumesUnknownEnderTrio_FieldIndex.HalfExtentZ:
+                        this.HalfExtentZ = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -303,9 +303,9 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
-                if (Unknown3 != null) return true;
+                if (HalfExtentX != null) return true;
+                if (HalfExtentY != null) return true;
+                if (HalfExtentZ != null) return true;
                 return false;
             }
             #endregion
@@ -333,13 +333,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(HalfExtentX, "HalfExtentX");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(HalfExtentY, "HalfExtentY");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(HalfExtentZ, "HalfExtentZ");
                 }
             }
             #endregion
@@ -349,9 +349,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.HalfExtentX = this.HalfExtentX.Combine(rhs.HalfExtentX);
+                ret.HalfExtentY = this.HalfExtentY.Combine(rhs.HalfExtentY);
+                ret.HalfExtentZ = this.HalfExtentZ.Combine(rhs.HalfExtentZ);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -374,9 +374,9 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool Unknown1;
-            public bool Unknown2;
-            public bool Unknown3;
+            public bool HalfExtentX;
+            public bool HalfExtentY;
+            public bool HalfExtentZ;
             #endregion
 
             #region Ctors
@@ -385,9 +385,9 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
-                this.Unknown3 = defaultOn;
+                this.HalfExtentX = defaultOn;
+                this.HalfExtentY = defaultOn;
+                this.HalfExtentZ = defaultOn;
             }
 
             #endregion
@@ -395,9 +395,9 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
-                ret.Add((Unknown3, null));
+                ret.Add((HalfExtentX, null));
+                ret.Add((HalfExtentY, null));
+                ret.Add((HalfExtentZ, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -469,9 +469,9 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IVolumesUnknownEnderTrio>,
         IVolumesUnknownEnderTrioGetter
     {
-        new Single Unknown1 { get; set; }
-        new Single Unknown2 { get; set; }
-        new Single Unknown3 { get; set; }
+        new Single HalfExtentX { get; set; }
+        new Single HalfExtentY { get; set; }
+        new Single HalfExtentZ { get; set; }
     }
 
     public partial interface IVolumesUnknownEnderTrioGetter :
@@ -480,9 +480,9 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IVolumesUnknownEnderTrioGetter>
     {
         static new ILoquiRegistration StaticRegistration => VolumesUnknownEnderTrio_Registration.Instance;
-        Single Unknown1 { get; }
-        Single Unknown2 { get; }
-        Single Unknown3 { get; }
+        Single HalfExtentX { get; }
+        Single HalfExtentY { get; }
+        Single HalfExtentZ { get; }
 
     }
 
@@ -627,9 +627,9 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum VolumesUnknownEnderTrio_FieldIndex
     {
-        Unknown1 = 0,
-        Unknown2 = 1,
-        Unknown3 = 2,
+        HalfExtentX = 0,
+        HalfExtentY = 1,
+        HalfExtentZ = 2,
     }
     #endregion
 
@@ -708,9 +708,9 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IVolumesUnknownEnderTrio item)
         {
             ClearPartial();
-            item.Unknown1 = default(Single);
-            item.Unknown2 = default(Single);
-            item.Unknown3 = default(Single);
+            item.HalfExtentX = default(Single);
+            item.HalfExtentY = default(Single);
+            item.HalfExtentZ = default(Single);
             base.Clear(item);
         }
         
@@ -777,9 +777,9 @@ namespace Mutagen.Bethesda.Starfield
             VolumesUnknownEnderTrio.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
-            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
-            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.HalfExtentX = item.HalfExtentX.EqualsWithin(rhs.HalfExtentX);
+            ret.HalfExtentY = item.HalfExtentY.EqualsWithin(rhs.HalfExtentY);
+            ret.HalfExtentZ = item.HalfExtentZ.EqualsWithin(rhs.HalfExtentZ);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -829,17 +829,17 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.HalfExtentX ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.HalfExtentX, "HalfExtentX");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.HalfExtentY ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.HalfExtentY, "HalfExtentY");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.HalfExtentZ ?? true)
             {
-                sb.AppendItem(item.Unknown3, "Unknown3");
+                sb.AppendItem(item.HalfExtentZ, "HalfExtentZ");
             }
         }
         
@@ -860,17 +860,17 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAVolumesUnknownEnderGetter)lhs, (IAVolumesUnknownEnderGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.HalfExtentX) ?? true))
             {
-                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
+                if (!lhs.HalfExtentX.EqualsWithin(rhs.HalfExtentX)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.HalfExtentY) ?? true))
             {
-                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+                if (!lhs.HalfExtentY.EqualsWithin(rhs.HalfExtentY)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.HalfExtentZ) ?? true))
             {
-                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+                if (!lhs.HalfExtentZ.EqualsWithin(rhs.HalfExtentZ)) return false;
             }
             return true;
         }
@@ -889,9 +889,9 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IVolumesUnknownEnderTrioGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
-            hash.Add(item.Unknown3);
+            hash.Add(item.HalfExtentX);
+            hash.Add(item.HalfExtentY);
+            hash.Add(item.HalfExtentZ);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -936,17 +936,17 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.HalfExtentX) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.HalfExtentX = rhs.HalfExtentX;
             }
-            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.HalfExtentY) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.HalfExtentY = rhs.HalfExtentY;
             }
-            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderTrio_FieldIndex.HalfExtentZ) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3;
+                item.HalfExtentZ = rhs.HalfExtentZ;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1070,13 +1070,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown1);
+                item: item.HalfExtentX);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown2);
+                item: item.HalfExtentY);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown3);
+                item: item.HalfExtentZ);
         }
 
         public void Write(
@@ -1121,14 +1121,14 @@ namespace Mutagen.Bethesda.Starfield
             IVolumesUnknownEnderTrio item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HalfExtentX");
+            item.HalfExtentX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HalfExtentY");
+            item.HalfExtentY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
-            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HalfExtentZ");
+            item.HalfExtentZ = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1176,9 +1176,9 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Single Unknown1 => _structData.Slice(0x0, 0x4).Float();
-        public Single Unknown2 => _structData.Slice(0x4, 0x4).Float();
-        public Single Unknown3 => _structData.Slice(0x8, 0x4).Float();
+        public Single HalfExtentX => _structData.Slice(0x0, 0x4).Float();
+        public Single HalfExtentY => _structData.Slice(0x4, 0x4).Float();
+        public Single HalfExtentZ => _structData.Slice(0x8, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

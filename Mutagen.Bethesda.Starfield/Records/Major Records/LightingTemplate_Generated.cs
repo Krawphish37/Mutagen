@@ -76,8 +76,8 @@ namespace Mutagen.Bethesda.Starfield
         #region DirectionalRotationZ
         public Int32 DirectionalRotationZ { get; set; } = default(Int32);
         #endregion
-        #region DirectionalFade
-        public Single DirectionalFade { get; set; } = default(Single);
+        #region GravityScale
+        public Single GravityScale { get; set; } = default(Single);
         #endregion
         #region FogClipDistance
         public Single FogClipDistance { get; set; } = default(Single);
@@ -300,7 +300,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogFar = initialValue;
                 this.DirectionalRotationXY = initialValue;
                 this.DirectionalRotationZ = initialValue;
-                this.DirectionalFade = initialValue;
+                this.GravityScale = initialValue;
                 this.FogClipDistance = initialValue;
                 this.FogPower = initialValue;
                 this.FogFarColor = initialValue;
@@ -341,7 +341,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FogFar,
                 TItem DirectionalRotationXY,
                 TItem DirectionalRotationZ,
-                TItem DirectionalFade,
+                TItem GravityScale,
                 TItem FogClipDistance,
                 TItem FogPower,
                 TItem FogFarColor,
@@ -381,7 +381,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogFar = FogFar;
                 this.DirectionalRotationXY = DirectionalRotationXY;
                 this.DirectionalRotationZ = DirectionalRotationZ;
-                this.DirectionalFade = DirectionalFade;
+                this.GravityScale = GravityScale;
                 this.FogClipDistance = FogClipDistance;
                 this.FogPower = FogPower;
                 this.FogFarColor = FogFarColor;
@@ -421,7 +421,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem FogFar;
             public TItem DirectionalRotationXY;
             public TItem DirectionalRotationZ;
-            public TItem DirectionalFade;
+            public TItem GravityScale;
             public TItem FogClipDistance;
             public TItem FogPower;
             public TItem FogFarColor;
@@ -463,7 +463,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FogFar, rhs.FogFar)) return false;
                 if (!object.Equals(this.DirectionalRotationXY, rhs.DirectionalRotationXY)) return false;
                 if (!object.Equals(this.DirectionalRotationZ, rhs.DirectionalRotationZ)) return false;
-                if (!object.Equals(this.DirectionalFade, rhs.DirectionalFade)) return false;
+                if (!object.Equals(this.GravityScale, rhs.GravityScale)) return false;
                 if (!object.Equals(this.FogClipDistance, rhs.FogClipDistance)) return false;
                 if (!object.Equals(this.FogPower, rhs.FogPower)) return false;
                 if (!object.Equals(this.FogFarColor, rhs.FogFarColor)) return false;
@@ -497,7 +497,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FogFar);
                 hash.Add(this.DirectionalRotationXY);
                 hash.Add(this.DirectionalRotationZ);
-                hash.Add(this.DirectionalFade);
+                hash.Add(this.GravityScale);
                 hash.Add(this.FogClipDistance);
                 hash.Add(this.FogPower);
                 hash.Add(this.FogFarColor);
@@ -536,7 +536,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.FogFar)) return false;
                 if (!eval(this.DirectionalRotationXY)) return false;
                 if (!eval(this.DirectionalRotationZ)) return false;
-                if (!eval(this.DirectionalFade)) return false;
+                if (!eval(this.GravityScale)) return false;
                 if (!eval(this.FogClipDistance)) return false;
                 if (!eval(this.FogPower)) return false;
                 if (!eval(this.FogFarColor)) return false;
@@ -577,7 +577,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.FogFar)) return true;
                 if (eval(this.DirectionalRotationXY)) return true;
                 if (eval(this.DirectionalRotationZ)) return true;
-                if (eval(this.DirectionalFade)) return true;
+                if (eval(this.GravityScale)) return true;
                 if (eval(this.FogClipDistance)) return true;
                 if (eval(this.FogPower)) return true;
                 if (eval(this.FogFarColor)) return true;
@@ -625,7 +625,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.FogFar = eval(this.FogFar);
                 obj.DirectionalRotationXY = eval(this.DirectionalRotationXY);
                 obj.DirectionalRotationZ = eval(this.DirectionalRotationZ);
-                obj.DirectionalFade = eval(this.DirectionalFade);
+                obj.GravityScale = eval(this.GravityScale);
                 obj.FogClipDistance = eval(this.FogClipDistance);
                 obj.FogPower = eval(this.FogPower);
                 obj.FogFarColor = eval(this.FogFarColor);
@@ -693,9 +693,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(DirectionalRotationZ, "DirectionalRotationZ");
                     }
-                    if (printMask?.DirectionalFade ?? true)
+                    if (printMask?.GravityScale ?? true)
                     {
-                        sb.AppendItem(DirectionalFade, "DirectionalFade");
+                        sb.AppendItem(GravityScale, "GravityScale");
                     }
                     if (printMask?.FogClipDistance ?? true)
                     {
@@ -799,7 +799,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? FogFar;
             public Exception? DirectionalRotationXY;
             public Exception? DirectionalRotationZ;
-            public Exception? DirectionalFade;
+            public Exception? GravityScale;
             public Exception? FogClipDistance;
             public Exception? FogPower;
             public Exception? FogFarColor;
@@ -843,8 +843,8 @@ namespace Mutagen.Bethesda.Starfield
                         return DirectionalRotationXY;
                     case LightingTemplate_FieldIndex.DirectionalRotationZ:
                         return DirectionalRotationZ;
-                    case LightingTemplate_FieldIndex.DirectionalFade:
-                        return DirectionalFade;
+                    case LightingTemplate_FieldIndex.GravityScale:
+                        return GravityScale;
                     case LightingTemplate_FieldIndex.FogClipDistance:
                         return FogClipDistance;
                     case LightingTemplate_FieldIndex.FogPower:
@@ -918,8 +918,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LightingTemplate_FieldIndex.DirectionalRotationZ:
                         this.DirectionalRotationZ = ex;
                         break;
-                    case LightingTemplate_FieldIndex.DirectionalFade:
-                        this.DirectionalFade = ex;
+                    case LightingTemplate_FieldIndex.GravityScale:
+                        this.GravityScale = ex;
                         break;
                     case LightingTemplate_FieldIndex.FogClipDistance:
                         this.FogClipDistance = ex;
@@ -1016,8 +1016,8 @@ namespace Mutagen.Bethesda.Starfield
                     case LightingTemplate_FieldIndex.DirectionalRotationZ:
                         this.DirectionalRotationZ = (Exception?)obj;
                         break;
-                    case LightingTemplate_FieldIndex.DirectionalFade:
-                        this.DirectionalFade = (Exception?)obj;
+                    case LightingTemplate_FieldIndex.GravityScale:
+                        this.GravityScale = (Exception?)obj;
                         break;
                     case LightingTemplate_FieldIndex.FogClipDistance:
                         this.FogClipDistance = (Exception?)obj;
@@ -1098,7 +1098,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (FogFar != null) return true;
                 if (DirectionalRotationXY != null) return true;
                 if (DirectionalRotationZ != null) return true;
-                if (DirectionalFade != null) return true;
+                if (GravityScale != null) return true;
                 if (FogClipDistance != null) return true;
                 if (FogPower != null) return true;
                 if (FogFarColor != null) return true;
@@ -1168,7 +1168,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(DirectionalRotationZ, "DirectionalRotationZ");
                 }
                 {
-                    sb.AppendItem(DirectionalFade, "DirectionalFade");
+                    sb.AppendItem(GravityScale, "GravityScale");
                 }
                 {
                     sb.AppendItem(FogClipDistance, "FogClipDistance");
@@ -1246,7 +1246,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FogFar = this.FogFar.Combine(rhs.FogFar);
                 ret.DirectionalRotationXY = this.DirectionalRotationXY.Combine(rhs.DirectionalRotationXY);
                 ret.DirectionalRotationZ = this.DirectionalRotationZ.Combine(rhs.DirectionalRotationZ);
-                ret.DirectionalFade = this.DirectionalFade.Combine(rhs.DirectionalFade);
+                ret.GravityScale = this.GravityScale.Combine(rhs.GravityScale);
                 ret.FogClipDistance = this.FogClipDistance.Combine(rhs.FogClipDistance);
                 ret.FogPower = this.FogPower.Combine(rhs.FogPower);
                 ret.FogFarColor = this.FogFarColor.Combine(rhs.FogFarColor);
@@ -1297,7 +1297,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool FogFar;
             public bool DirectionalRotationXY;
             public bool DirectionalRotationZ;
-            public bool DirectionalFade;
+            public bool GravityScale;
             public bool FogClipDistance;
             public bool FogPower;
             public bool FogFarColor;
@@ -1334,7 +1334,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FogFar = defaultOn;
                 this.DirectionalRotationXY = defaultOn;
                 this.DirectionalRotationZ = defaultOn;
-                this.DirectionalFade = defaultOn;
+                this.GravityScale = defaultOn;
                 this.FogClipDistance = defaultOn;
                 this.FogPower = defaultOn;
                 this.FogFarColor = defaultOn;
@@ -1369,7 +1369,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FogFar, null));
                 ret.Add((DirectionalRotationXY, null));
                 ret.Add((DirectionalRotationZ, null));
-                ret.Add((DirectionalFade, null));
+                ret.Add((GravityScale, null));
                 ret.Add((FogClipDistance, null));
                 ret.Add((FogPower, null));
                 ret.Add((FogFarColor, null));
@@ -1547,7 +1547,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single FogFar { get; set; }
         new Int32 DirectionalRotationXY { get; set; }
         new Int32 DirectionalRotationZ { get; set; }
-        new Single DirectionalFade { get; set; }
+        new Single GravityScale { get; set; }
         new Single FogClipDistance { get; set; }
         new Single FogPower { get; set; }
         new Color FogFarColor { get; set; }
@@ -1593,7 +1593,7 @@ namespace Mutagen.Bethesda.Starfield
         Single FogFar { get; }
         Int32 DirectionalRotationXY { get; }
         Int32 DirectionalRotationZ { get; }
-        Single DirectionalFade { get; }
+        Single GravityScale { get; }
         Single FogClipDistance { get; }
         Single FogPower { get; }
         Color FogFarColor { get; }
@@ -1800,7 +1800,7 @@ namespace Mutagen.Bethesda.Starfield
         FogFar = 13,
         DirectionalRotationXY = 14,
         DirectionalRotationZ = 15,
-        DirectionalFade = 16,
+        GravityScale = 16,
         FogClipDistance = 17,
         FogPower = 18,
         FogFarColor = 19,
@@ -1920,7 +1920,7 @@ namespace Mutagen.Bethesda.Starfield
             item.FogFar = default(Single);
             item.DirectionalRotationXY = default(Int32);
             item.DirectionalRotationZ = default(Int32);
-            item.DirectionalFade = default(Single);
+            item.GravityScale = default(Single);
             item.FogClipDistance = default(Single);
             item.FogPower = default(Single);
             item.FogFarColor = default(Color);
@@ -2033,7 +2033,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.FogFar = item.FogFar.EqualsWithin(rhs.FogFar);
             ret.DirectionalRotationXY = item.DirectionalRotationXY == rhs.DirectionalRotationXY;
             ret.DirectionalRotationZ = item.DirectionalRotationZ == rhs.DirectionalRotationZ;
-            ret.DirectionalFade = item.DirectionalFade.EqualsWithin(rhs.DirectionalFade);
+            ret.GravityScale = item.GravityScale.EqualsWithin(rhs.GravityScale);
             ret.FogClipDistance = item.FogClipDistance.EqualsWithin(rhs.FogClipDistance);
             ret.FogPower = item.FogPower.EqualsWithin(rhs.FogPower);
             ret.FogFarColor = item.FogFarColor.ColorOnlyEquals(rhs.FogFarColor);
@@ -2136,9 +2136,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.DirectionalRotationZ, "DirectionalRotationZ");
             }
-            if (printMask?.DirectionalFade ?? true)
+            if (printMask?.GravityScale ?? true)
             {
-                sb.AppendItem(item.DirectionalFade, "DirectionalFade");
+                sb.AppendItem(item.GravityScale, "GravityScale");
             }
             if (printMask?.FogClipDistance ?? true)
             {
@@ -2311,9 +2311,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.DirectionalRotationZ != rhs.DirectionalRotationZ) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.DirectionalFade) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.GravityScale) ?? true))
             {
-                if (!lhs.DirectionalFade.EqualsWithin(rhs.DirectionalFade)) return false;
+                if (!lhs.GravityScale.EqualsWithin(rhs.GravityScale)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FogClipDistance) ?? true))
             {
@@ -2438,7 +2438,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.FogFar);
             hash.Add(item.DirectionalRotationXY);
             hash.Add(item.DirectionalRotationZ);
-            hash.Add(item.DirectionalFade);
+            hash.Add(item.GravityScale);
             hash.Add(item.FogClipDistance);
             hash.Add(item.FogPower);
             hash.Add(item.FogFarColor.ToArgb());
@@ -2616,9 +2616,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.DirectionalRotationZ = rhs.DirectionalRotationZ;
             }
-            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.DirectionalFade) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.GravityScale) ?? true))
             {
-                item.DirectionalFade = rhs.DirectionalFade;
+                item.GravityScale = rhs.GravityScale;
             }
             if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.FogClipDistance) ?? true))
             {
@@ -2925,7 +2925,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.DirectionalRotationZ);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.DirectionalFade);
+                    item: item.GravityScale);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FogClipDistance);
@@ -3105,8 +3105,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.DirectionalRotationZ = dataFrame.ReadInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DirectionalFade");
-                    item.DirectionalFade = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "GravityScale");
+                    item.GravityScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogClipDistance");
@@ -3293,10 +3293,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _DirectionalRotationZ_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DirectionalRotationZLocation + 1 >= 4;
         public Int32 DirectionalRotationZ => _DirectionalRotationZ_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_DirectionalRotationZLocation, 4)) : default(Int32);
         #endregion
-        #region DirectionalFade
-        private int _DirectionalFadeLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _DirectionalFade_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DirectionalFadeLocation + 1 >= 4;
-        public Single DirectionalFade => _DirectionalFade_IsSet ? _recordData.Slice(_DirectionalFadeLocation, 4).Float() : default(Single);
+        #region GravityScale
+        private int _GravityScaleLocation => _DATALocation!.Value.Min + 0x1C;
+        private bool _GravityScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _GravityScaleLocation + 1 >= 4;
+        public Single GravityScale => _GravityScale_IsSet ? _recordData.Slice(_GravityScaleLocation, 4).Float() : default(Single);
         #endregion
         #region FogClipDistance
         private int _FogClipDistanceLocation => _DATALocation!.Value.Min + 0x20;

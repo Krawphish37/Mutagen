@@ -119,10 +119,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ITextureSetGetter.Rough => this.Rough;
         #endregion
-        #region TX15
-        public String? TX15 { get; set; }
+        #region Detail3
+        public String? Detail3 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? ITextureSetGetter.TX15 => this.TX15;
+        String? ITextureSetGetter.Detail3 => this.Detail3;
         #endregion
         #region AmbientOcclusion
         public String? AmbientOcclusion { get; set; }
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NormalGloss = initialValue;
                 this.Metal = initialValue;
                 this.Rough = initialValue;
-                this.TX15 = initialValue;
+                this.Detail3 = initialValue;
                 this.AmbientOcclusion = initialValue;
                 this.Opacity = initialValue;
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(initialValue, new Decal.Mask<TItem>(initialValue));
@@ -210,7 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NormalGloss,
                 TItem Metal,
                 TItem Rough,
-                TItem TX15,
+                TItem Detail3,
                 TItem AmbientOcclusion,
                 TItem Opacity,
                 TItem Decal,
@@ -234,7 +234,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NormalGloss = NormalGloss;
                 this.Metal = Metal;
                 this.Rough = Rough;
-                this.TX15 = TX15;
+                this.Detail3 = Detail3;
                 this.AmbientOcclusion = AmbientOcclusion;
                 this.Opacity = Opacity;
                 this.Decal = new MaskItem<TItem, Decal.Mask<TItem>?>(Decal, new Decal.Mask<TItem>(Decal));
@@ -258,7 +258,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NormalGloss;
             public TItem Metal;
             public TItem Rough;
-            public TItem TX15;
+            public TItem Detail3;
             public TItem AmbientOcclusion;
             public TItem Opacity;
             public MaskItem<TItem, Decal.Mask<TItem>?>? Decal { get; set; }
@@ -284,7 +284,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NormalGloss, rhs.NormalGloss)) return false;
                 if (!object.Equals(this.Metal, rhs.Metal)) return false;
                 if (!object.Equals(this.Rough, rhs.Rough)) return false;
-                if (!object.Equals(this.TX15, rhs.TX15)) return false;
+                if (!object.Equals(this.Detail3, rhs.Detail3)) return false;
                 if (!object.Equals(this.AmbientOcclusion, rhs.AmbientOcclusion)) return false;
                 if (!object.Equals(this.Opacity, rhs.Opacity)) return false;
                 if (!object.Equals(this.Decal, rhs.Decal)) return false;
@@ -302,7 +302,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NormalGloss);
                 hash.Add(this.Metal);
                 hash.Add(this.Rough);
-                hash.Add(this.TX15);
+                hash.Add(this.Detail3);
                 hash.Add(this.AmbientOcclusion);
                 hash.Add(this.Opacity);
                 hash.Add(this.Decal);
@@ -333,7 +333,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.NormalGloss)) return false;
                 if (!eval(this.Metal)) return false;
                 if (!eval(this.Rough)) return false;
-                if (!eval(this.TX15)) return false;
+                if (!eval(this.Detail3)) return false;
                 if (!eval(this.AmbientOcclusion)) return false;
                 if (!eval(this.Opacity)) return false;
                 if (Decal != null)
@@ -366,7 +366,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.NormalGloss)) return true;
                 if (eval(this.Metal)) return true;
                 if (eval(this.Rough)) return true;
-                if (eval(this.TX15)) return true;
+                if (eval(this.Detail3)) return true;
                 if (eval(this.AmbientOcclusion)) return true;
                 if (eval(this.Opacity)) return true;
                 if (Decal != null)
@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.NormalGloss = eval(this.NormalGloss);
                 obj.Metal = eval(this.Metal);
                 obj.Rough = eval(this.Rough);
-                obj.TX15 = eval(this.TX15);
+                obj.Detail3 = eval(this.Detail3);
                 obj.AmbientOcclusion = eval(this.AmbientOcclusion);
                 obj.Opacity = eval(this.Opacity);
                 obj.Decal = this.Decal == null ? null : new MaskItem<R, Decal.Mask<R>?>(eval(this.Decal.Overall), this.Decal.Specific?.Translate(eval));
@@ -450,9 +450,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Rough, "Rough");
                     }
-                    if (printMask?.TX15 ?? true)
+                    if (printMask?.Detail3 ?? true)
                     {
-                        sb.AppendItem(TX15, "TX15");
+                        sb.AppendItem(Detail3, "Detail3");
                     }
                     if (printMask?.AmbientOcclusion ?? true)
                     {
@@ -492,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NormalGloss;
             public Exception? Metal;
             public Exception? Rough;
-            public Exception? TX15;
+            public Exception? Detail3;
             public Exception? AmbientOcclusion;
             public Exception? Opacity;
             public MaskItem<Exception?, Decal.ErrorMask?>? Decal;
@@ -520,8 +520,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Metal;
                     case TextureSet_FieldIndex.Rough:
                         return Rough;
-                    case TextureSet_FieldIndex.TX15:
-                        return TX15;
+                    case TextureSet_FieldIndex.Detail3:
+                        return Detail3;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         return AmbientOcclusion;
                     case TextureSet_FieldIndex.Opacity:
@@ -563,8 +563,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.Rough:
                         this.Rough = ex;
                         break;
-                    case TextureSet_FieldIndex.TX15:
-                        this.TX15 = ex;
+                    case TextureSet_FieldIndex.Detail3:
+                        this.Detail3 = ex;
                         break;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         this.AmbientOcclusion = ex;
@@ -613,8 +613,8 @@ namespace Mutagen.Bethesda.Starfield
                     case TextureSet_FieldIndex.Rough:
                         this.Rough = (Exception?)obj;
                         break;
-                    case TextureSet_FieldIndex.TX15:
-                        this.TX15 = (Exception?)obj;
+                    case TextureSet_FieldIndex.Detail3:
+                        this.Detail3 = (Exception?)obj;
                         break;
                     case TextureSet_FieldIndex.AmbientOcclusion:
                         this.AmbientOcclusion = (Exception?)obj;
@@ -647,7 +647,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (NormalGloss != null) return true;
                 if (Metal != null) return true;
                 if (Rough != null) return true;
-                if (TX15 != null) return true;
+                if (Detail3 != null) return true;
                 if (AmbientOcclusion != null) return true;
                 if (Opacity != null) return true;
                 if (Decal != null) return true;
@@ -697,7 +697,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Rough, "Rough");
                 }
                 {
-                    sb.AppendItem(TX15, "TX15");
+                    sb.AppendItem(Detail3, "Detail3");
                 }
                 {
                     sb.AppendItem(AmbientOcclusion, "AmbientOcclusion");
@@ -727,7 +727,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NormalGloss = this.NormalGloss.Combine(rhs.NormalGloss);
                 ret.Metal = this.Metal.Combine(rhs.Metal);
                 ret.Rough = this.Rough.Combine(rhs.Rough);
-                ret.TX15 = this.TX15.Combine(rhs.TX15);
+                ret.Detail3 = this.Detail3.Combine(rhs.Detail3);
                 ret.AmbientOcclusion = this.AmbientOcclusion.Combine(rhs.AmbientOcclusion);
                 ret.Opacity = this.Opacity.Combine(rhs.Opacity);
                 ret.Decal = this.Decal.Combine(rhs.Decal, (l, r) => l.Combine(r));
@@ -762,7 +762,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool NormalGloss;
             public bool Metal;
             public bool Rough;
-            public bool TX15;
+            public bool Detail3;
             public bool AmbientOcclusion;
             public bool Opacity;
             public Decal.TranslationMask? Decal;
@@ -781,7 +781,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NormalGloss = defaultOn;
                 this.Metal = defaultOn;
                 this.Rough = defaultOn;
-                this.TX15 = defaultOn;
+                this.Detail3 = defaultOn;
                 this.AmbientOcclusion = defaultOn;
                 this.Opacity = defaultOn;
                 this.Flags = defaultOn;
@@ -800,7 +800,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NormalGloss, null));
                 ret.Add((Metal, null));
                 ret.Add((Rough, null));
-                ret.Add((TX15, null));
+                ret.Add((Detail3, null));
                 ret.Add((AmbientOcclusion, null));
                 ret.Add((Opacity, null));
                 ret.Add((Decal != null ? Decal.OnOverall : DefaultOn, Decal?.GetCrystal()));
@@ -974,7 +974,7 @@ namespace Mutagen.Bethesda.Starfield
         new String? NormalGloss { get; set; }
         new String? Metal { get; set; }
         new String? Rough { get; set; }
-        new String? TX15 { get; set; }
+        new String? Detail3 { get; set; }
         new String? AmbientOcclusion { get; set; }
         new String? Opacity { get; set; }
         new Decal? Decal { get; set; }
@@ -1023,7 +1023,7 @@ namespace Mutagen.Bethesda.Starfield
         String? NormalGloss { get; }
         String? Metal { get; }
         String? Rough { get; }
-        String? TX15 { get; }
+        String? Detail3 { get; }
         String? AmbientOcclusion { get; }
         String? Opacity { get; }
         IDecalGetter? Decal { get; }
@@ -1214,7 +1214,7 @@ namespace Mutagen.Bethesda.Starfield
         NormalGloss = 13,
         Metal = 14,
         Rough = 15,
-        TX15 = 16,
+        Detail3 = 16,
         AmbientOcclusion = 17,
         Opacity = 18,
         Decal = 19,
@@ -1330,7 +1330,7 @@ namespace Mutagen.Bethesda.Starfield
             item.NormalGloss = default;
             item.Metal = default;
             item.Rough = default;
-            item.TX15 = default;
+            item.Detail3 = default;
             item.AmbientOcclusion = default;
             item.Opacity = default;
             item.Decal = null;
@@ -1432,7 +1432,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.NormalGloss = string.Equals(item.NormalGloss, rhs.NormalGloss);
             ret.Metal = string.Equals(item.Metal, rhs.Metal);
             ret.Rough = string.Equals(item.Rough, rhs.Rough);
-            ret.TX15 = string.Equals(item.TX15, rhs.TX15);
+            ret.Detail3 = string.Equals(item.Detail3, rhs.Detail3);
             ret.AmbientOcclusion = string.Equals(item.AmbientOcclusion, rhs.AmbientOcclusion);
             ret.Opacity = string.Equals(item.Opacity, rhs.Opacity);
             ret.Decal = EqualsMaskHelper.EqualsHelper(
@@ -1524,10 +1524,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(RoughItem, "Rough");
             }
-            if ((printMask?.TX15 ?? true)
-                && item.TX15 is {} TX15Item)
+            if ((printMask?.Detail3 ?? true)
+                && item.Detail3 is {} Detail3Item)
             {
-                sb.AppendItem(TX15Item, "TX15");
+                sb.AppendItem(Detail3Item, "Detail3");
             }
             if ((printMask?.AmbientOcclusion ?? true)
                 && item.AmbientOcclusion is {} AmbientOcclusionItem)
@@ -1647,9 +1647,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Rough, rhs.Rough)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.TX15) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail3) ?? true))
             {
-                if (!string.Equals(lhs.TX15, rhs.TX15)) return false;
+                if (!string.Equals(lhs.Detail3, rhs.Detail3)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)TextureSet_FieldIndex.AmbientOcclusion) ?? true))
             {
@@ -1725,9 +1725,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Roughitem);
             }
-            if (item.TX15 is {} TX15item)
+            if (item.Detail3 is {} Detail3item)
             {
-                hash.Add(TX15item);
+                hash.Add(Detail3item);
             }
             if (item.AmbientOcclusion is {} AmbientOcclusionitem)
             {
@@ -1946,9 +1946,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Rough = rhs.Rough;
             }
-            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.TX15) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.Detail3) ?? true))
             {
-                item.TX15 = rhs.TX15;
+                item.Detail3 = rhs.Detail3;
             }
             if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.AmbientOcclusion) ?? true))
             {
@@ -2199,7 +2199,7 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.TX15,
+                item: item.Detail3,
                 header: translationParams.ConvertToCustom(RecordTypes.TX15),
                 binaryType: StringBinaryType.NullTerminate);
             StringBinaryTranslation.Instance.WriteNullable(
@@ -2367,14 +2367,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TX15:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TX15");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Detail3");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.TX15 = StringBinaryTranslation.Instance.Parse(
+                    item.Detail3 = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)TextureSet_FieldIndex.TX15;
+                    return (int)TextureSet_FieldIndex.Detail3;
                 }
                 case RecordTypeInts.TX17:
                 {
@@ -2521,9 +2521,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _RoughLocation;
         public String? Rough => _RoughLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _RoughLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region TX15
-        private int? _TX15Location;
-        public String? TX15 => _TX15Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _TX15Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Detail3
+        private int? _Detail3Location;
+        public String? Detail3 => _Detail3Location.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _Detail3Location.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region AmbientOcclusion
         private int? _AmbientOcclusionLocation;
@@ -2656,8 +2656,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.TX15:
                 {
-                    _TX15Location = (stream.Position - offset);
-                    return (int)TextureSet_FieldIndex.TX15;
+                    _Detail3Location = (stream.Position - offset);
+                    return (int)TextureSet_FieldIndex.Detail3;
                 }
                 case RecordTypeInts.TX17:
                 {

@@ -54,17 +54,17 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region ConeOfFireDegreesX
-        public Single ConeOfFireDegreesX { get; set; } = default(Single);
+        #region ConeOfFireMinDegrees
+        public Single ConeOfFireMinDegrees { get; set; } = default(Single);
         #endregion
-        #region ConeOfFireDegreesY
-        public Single ConeOfFireDegreesY { get; set; } = default(Single);
+        #region ConeOfFireMaxDegrees
+        public Single ConeOfFireMaxDegrees { get; set; } = default(Single);
         #endregion
         #region ConeOfFireIncreasePerShot
         public Single ConeOfFireIncreasePerShot { get; set; } = default(Single);
         #endregion
-        #region ConeOfFireIncreasePerSec
-        public Single ConeOfFireIncreasePerSec { get; set; } = default(Single);
+        #region ConeOfFireDecreasePerSec
+        public Single ConeOfFireDecreasePerSec { get; set; } = default(Single);
         #endregion
         #region ConeOfFireDecreaseDelaySeconds
         public Single ConeOfFireDecreaseDelaySeconds { get; set; } = default(Single);
@@ -78,11 +78,11 @@ namespace Mutagen.Bethesda.Starfield
         #region RecoilDiminishSightsMult
         public Single RecoilDiminishSightsMult { get; set; } = default(Single);
         #endregion
-        #region RecoilDegreesPerShotX
-        public Single RecoilDegreesPerShotX { get; set; } = default(Single);
+        #region RecoilMinDegreesPerShot
+        public Single RecoilMinDegreesPerShot { get; set; } = default(Single);
         #endregion
-        #region RecoilDegreesPerShotY
-        public Single RecoilDegreesPerShotY { get; set; } = default(Single);
+        #region RecoilMaxDegreesPerShot
+        public Single RecoilMaxDegreesPerShot { get; set; } = default(Single);
         #endregion
         #region RecoilHipMult
         public Single RecoilHipMult { get; set; } = default(Single);
@@ -143,16 +143,16 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.ConeOfFireDegreesX = initialValue;
-                this.ConeOfFireDegreesY = initialValue;
+                this.ConeOfFireMinDegrees = initialValue;
+                this.ConeOfFireMaxDegrees = initialValue;
                 this.ConeOfFireIncreasePerShot = initialValue;
-                this.ConeOfFireIncreasePerSec = initialValue;
+                this.ConeOfFireDecreasePerSec = initialValue;
                 this.ConeOfFireDecreaseDelaySeconds = initialValue;
                 this.ConeOfFireSneakMult = initialValue;
                 this.RecoilDiminishSpringForce = initialValue;
                 this.RecoilDiminishSightsMult = initialValue;
-                this.RecoilDegreesPerShotX = initialValue;
-                this.RecoilDegreesPerShotY = initialValue;
+                this.RecoilMinDegreesPerShot = initialValue;
+                this.RecoilMaxDegreesPerShot = initialValue;
                 this.RecoilHipMult = initialValue;
                 this.RecoilShotsForRunaway = initialValue;
                 this.RecoilArc = initialValue;
@@ -173,16 +173,16 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem ConeOfFireDegreesX,
-                TItem ConeOfFireDegreesY,
+                TItem ConeOfFireMinDegrees,
+                TItem ConeOfFireMaxDegrees,
                 TItem ConeOfFireIncreasePerShot,
-                TItem ConeOfFireIncreasePerSec,
+                TItem ConeOfFireDecreasePerSec,
                 TItem ConeOfFireDecreaseDelaySeconds,
                 TItem ConeOfFireSneakMult,
                 TItem RecoilDiminishSpringForce,
                 TItem RecoilDiminishSightsMult,
-                TItem RecoilDegreesPerShotX,
-                TItem RecoilDegreesPerShotY,
+                TItem RecoilMinDegreesPerShot,
+                TItem RecoilMaxDegreesPerShot,
                 TItem RecoilHipMult,
                 TItem RecoilShotsForRunaway,
                 TItem RecoilArc,
@@ -202,16 +202,16 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.ConeOfFireDegreesX = ConeOfFireDegreesX;
-                this.ConeOfFireDegreesY = ConeOfFireDegreesY;
+                this.ConeOfFireMinDegrees = ConeOfFireMinDegrees;
+                this.ConeOfFireMaxDegrees = ConeOfFireMaxDegrees;
                 this.ConeOfFireIncreasePerShot = ConeOfFireIncreasePerShot;
-                this.ConeOfFireIncreasePerSec = ConeOfFireIncreasePerSec;
+                this.ConeOfFireDecreasePerSec = ConeOfFireDecreasePerSec;
                 this.ConeOfFireDecreaseDelaySeconds = ConeOfFireDecreaseDelaySeconds;
                 this.ConeOfFireSneakMult = ConeOfFireSneakMult;
                 this.RecoilDiminishSpringForce = RecoilDiminishSpringForce;
                 this.RecoilDiminishSightsMult = RecoilDiminishSightsMult;
-                this.RecoilDegreesPerShotX = RecoilDegreesPerShotX;
-                this.RecoilDegreesPerShotY = RecoilDegreesPerShotY;
+                this.RecoilMinDegreesPerShot = RecoilMinDegreesPerShot;
+                this.RecoilMaxDegreesPerShot = RecoilMaxDegreesPerShot;
                 this.RecoilHipMult = RecoilHipMult;
                 this.RecoilShotsForRunaway = RecoilShotsForRunaway;
                 this.RecoilArc = RecoilArc;
@@ -231,16 +231,16 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem ConeOfFireDegreesX;
-            public TItem ConeOfFireDegreesY;
+            public TItem ConeOfFireMinDegrees;
+            public TItem ConeOfFireMaxDegrees;
             public TItem ConeOfFireIncreasePerShot;
-            public TItem ConeOfFireIncreasePerSec;
+            public TItem ConeOfFireDecreasePerSec;
             public TItem ConeOfFireDecreaseDelaySeconds;
             public TItem ConeOfFireSneakMult;
             public TItem RecoilDiminishSpringForce;
             public TItem RecoilDiminishSightsMult;
-            public TItem RecoilDegreesPerShotX;
-            public TItem RecoilDegreesPerShotY;
+            public TItem RecoilMinDegreesPerShot;
+            public TItem RecoilMaxDegreesPerShot;
             public TItem RecoilHipMult;
             public TItem RecoilShotsForRunaway;
             public TItem RecoilArc;
@@ -262,16 +262,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.ConeOfFireDegreesX, rhs.ConeOfFireDegreesX)) return false;
-                if (!object.Equals(this.ConeOfFireDegreesY, rhs.ConeOfFireDegreesY)) return false;
+                if (!object.Equals(this.ConeOfFireMinDegrees, rhs.ConeOfFireMinDegrees)) return false;
+                if (!object.Equals(this.ConeOfFireMaxDegrees, rhs.ConeOfFireMaxDegrees)) return false;
                 if (!object.Equals(this.ConeOfFireIncreasePerShot, rhs.ConeOfFireIncreasePerShot)) return false;
-                if (!object.Equals(this.ConeOfFireIncreasePerSec, rhs.ConeOfFireIncreasePerSec)) return false;
+                if (!object.Equals(this.ConeOfFireDecreasePerSec, rhs.ConeOfFireDecreasePerSec)) return false;
                 if (!object.Equals(this.ConeOfFireDecreaseDelaySeconds, rhs.ConeOfFireDecreaseDelaySeconds)) return false;
                 if (!object.Equals(this.ConeOfFireSneakMult, rhs.ConeOfFireSneakMult)) return false;
                 if (!object.Equals(this.RecoilDiminishSpringForce, rhs.RecoilDiminishSpringForce)) return false;
                 if (!object.Equals(this.RecoilDiminishSightsMult, rhs.RecoilDiminishSightsMult)) return false;
-                if (!object.Equals(this.RecoilDegreesPerShotX, rhs.RecoilDegreesPerShotX)) return false;
-                if (!object.Equals(this.RecoilDegreesPerShotY, rhs.RecoilDegreesPerShotY)) return false;
+                if (!object.Equals(this.RecoilMinDegreesPerShot, rhs.RecoilMinDegreesPerShot)) return false;
+                if (!object.Equals(this.RecoilMaxDegreesPerShot, rhs.RecoilMaxDegreesPerShot)) return false;
                 if (!object.Equals(this.RecoilHipMult, rhs.RecoilHipMult)) return false;
                 if (!object.Equals(this.RecoilShotsForRunaway, rhs.RecoilShotsForRunaway)) return false;
                 if (!object.Equals(this.RecoilArc, rhs.RecoilArc)) return false;
@@ -285,16 +285,16 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.ConeOfFireDegreesX);
-                hash.Add(this.ConeOfFireDegreesY);
+                hash.Add(this.ConeOfFireMinDegrees);
+                hash.Add(this.ConeOfFireMaxDegrees);
                 hash.Add(this.ConeOfFireIncreasePerShot);
-                hash.Add(this.ConeOfFireIncreasePerSec);
+                hash.Add(this.ConeOfFireDecreasePerSec);
                 hash.Add(this.ConeOfFireDecreaseDelaySeconds);
                 hash.Add(this.ConeOfFireSneakMult);
                 hash.Add(this.RecoilDiminishSpringForce);
                 hash.Add(this.RecoilDiminishSightsMult);
-                hash.Add(this.RecoilDegreesPerShotX);
-                hash.Add(this.RecoilDegreesPerShotY);
+                hash.Add(this.RecoilMinDegreesPerShot);
+                hash.Add(this.RecoilMaxDegreesPerShot);
                 hash.Add(this.RecoilHipMult);
                 hash.Add(this.RecoilShotsForRunaway);
                 hash.Add(this.RecoilArc);
@@ -313,16 +313,16 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.ConeOfFireDegreesX)) return false;
-                if (!eval(this.ConeOfFireDegreesY)) return false;
+                if (!eval(this.ConeOfFireMinDegrees)) return false;
+                if (!eval(this.ConeOfFireMaxDegrees)) return false;
                 if (!eval(this.ConeOfFireIncreasePerShot)) return false;
-                if (!eval(this.ConeOfFireIncreasePerSec)) return false;
+                if (!eval(this.ConeOfFireDecreasePerSec)) return false;
                 if (!eval(this.ConeOfFireDecreaseDelaySeconds)) return false;
                 if (!eval(this.ConeOfFireSneakMult)) return false;
                 if (!eval(this.RecoilDiminishSpringForce)) return false;
                 if (!eval(this.RecoilDiminishSightsMult)) return false;
-                if (!eval(this.RecoilDegreesPerShotX)) return false;
-                if (!eval(this.RecoilDegreesPerShotY)) return false;
+                if (!eval(this.RecoilMinDegreesPerShot)) return false;
+                if (!eval(this.RecoilMaxDegreesPerShot)) return false;
                 if (!eval(this.RecoilHipMult)) return false;
                 if (!eval(this.RecoilShotsForRunaway)) return false;
                 if (!eval(this.RecoilArc)) return false;
@@ -339,16 +339,16 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.ConeOfFireDegreesX)) return true;
-                if (eval(this.ConeOfFireDegreesY)) return true;
+                if (eval(this.ConeOfFireMinDegrees)) return true;
+                if (eval(this.ConeOfFireMaxDegrees)) return true;
                 if (eval(this.ConeOfFireIncreasePerShot)) return true;
-                if (eval(this.ConeOfFireIncreasePerSec)) return true;
+                if (eval(this.ConeOfFireDecreasePerSec)) return true;
                 if (eval(this.ConeOfFireDecreaseDelaySeconds)) return true;
                 if (eval(this.ConeOfFireSneakMult)) return true;
                 if (eval(this.RecoilDiminishSpringForce)) return true;
                 if (eval(this.RecoilDiminishSightsMult)) return true;
-                if (eval(this.RecoilDegreesPerShotX)) return true;
-                if (eval(this.RecoilDegreesPerShotY)) return true;
+                if (eval(this.RecoilMinDegreesPerShot)) return true;
+                if (eval(this.RecoilMaxDegreesPerShot)) return true;
                 if (eval(this.RecoilHipMult)) return true;
                 if (eval(this.RecoilShotsForRunaway)) return true;
                 if (eval(this.RecoilArc)) return true;
@@ -372,16 +372,16 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.ConeOfFireDegreesX = eval(this.ConeOfFireDegreesX);
-                obj.ConeOfFireDegreesY = eval(this.ConeOfFireDegreesY);
+                obj.ConeOfFireMinDegrees = eval(this.ConeOfFireMinDegrees);
+                obj.ConeOfFireMaxDegrees = eval(this.ConeOfFireMaxDegrees);
                 obj.ConeOfFireIncreasePerShot = eval(this.ConeOfFireIncreasePerShot);
-                obj.ConeOfFireIncreasePerSec = eval(this.ConeOfFireIncreasePerSec);
+                obj.ConeOfFireDecreasePerSec = eval(this.ConeOfFireDecreasePerSec);
                 obj.ConeOfFireDecreaseDelaySeconds = eval(this.ConeOfFireDecreaseDelaySeconds);
                 obj.ConeOfFireSneakMult = eval(this.ConeOfFireSneakMult);
                 obj.RecoilDiminishSpringForce = eval(this.RecoilDiminishSpringForce);
                 obj.RecoilDiminishSightsMult = eval(this.RecoilDiminishSightsMult);
-                obj.RecoilDegreesPerShotX = eval(this.RecoilDegreesPerShotX);
-                obj.RecoilDegreesPerShotY = eval(this.RecoilDegreesPerShotY);
+                obj.RecoilMinDegreesPerShot = eval(this.RecoilMinDegreesPerShot);
+                obj.RecoilMaxDegreesPerShot = eval(this.RecoilMaxDegreesPerShot);
                 obj.RecoilHipMult = eval(this.RecoilHipMult);
                 obj.RecoilShotsForRunaway = eval(this.RecoilShotsForRunaway);
                 obj.RecoilArc = eval(this.RecoilArc);
@@ -408,21 +408,21 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(AimModel.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.ConeOfFireDegreesX ?? true)
+                    if (printMask?.ConeOfFireMinDegrees ?? true)
                     {
-                        sb.AppendItem(ConeOfFireDegreesX, "ConeOfFireDegreesX");
+                        sb.AppendItem(ConeOfFireMinDegrees, "ConeOfFireMinDegrees");
                     }
-                    if (printMask?.ConeOfFireDegreesY ?? true)
+                    if (printMask?.ConeOfFireMaxDegrees ?? true)
                     {
-                        sb.AppendItem(ConeOfFireDegreesY, "ConeOfFireDegreesY");
+                        sb.AppendItem(ConeOfFireMaxDegrees, "ConeOfFireMaxDegrees");
                     }
                     if (printMask?.ConeOfFireIncreasePerShot ?? true)
                     {
                         sb.AppendItem(ConeOfFireIncreasePerShot, "ConeOfFireIncreasePerShot");
                     }
-                    if (printMask?.ConeOfFireIncreasePerSec ?? true)
+                    if (printMask?.ConeOfFireDecreasePerSec ?? true)
                     {
-                        sb.AppendItem(ConeOfFireIncreasePerSec, "ConeOfFireIncreasePerSec");
+                        sb.AppendItem(ConeOfFireDecreasePerSec, "ConeOfFireDecreasePerSec");
                     }
                     if (printMask?.ConeOfFireDecreaseDelaySeconds ?? true)
                     {
@@ -440,13 +440,13 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(RecoilDiminishSightsMult, "RecoilDiminishSightsMult");
                     }
-                    if (printMask?.RecoilDegreesPerShotX ?? true)
+                    if (printMask?.RecoilMinDegreesPerShot ?? true)
                     {
-                        sb.AppendItem(RecoilDegreesPerShotX, "RecoilDegreesPerShotX");
+                        sb.AppendItem(RecoilMinDegreesPerShot, "RecoilMinDegreesPerShot");
                     }
-                    if (printMask?.RecoilDegreesPerShotY ?? true)
+                    if (printMask?.RecoilMaxDegreesPerShot ?? true)
                     {
-                        sb.AppendItem(RecoilDegreesPerShotY, "RecoilDegreesPerShotY");
+                        sb.AppendItem(RecoilMaxDegreesPerShot, "RecoilMaxDegreesPerShot");
                     }
                     if (printMask?.RecoilHipMult ?? true)
                     {
@@ -491,16 +491,16 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? ConeOfFireDegreesX;
-            public Exception? ConeOfFireDegreesY;
+            public Exception? ConeOfFireMinDegrees;
+            public Exception? ConeOfFireMaxDegrees;
             public Exception? ConeOfFireIncreasePerShot;
-            public Exception? ConeOfFireIncreasePerSec;
+            public Exception? ConeOfFireDecreasePerSec;
             public Exception? ConeOfFireDecreaseDelaySeconds;
             public Exception? ConeOfFireSneakMult;
             public Exception? RecoilDiminishSpringForce;
             public Exception? RecoilDiminishSightsMult;
-            public Exception? RecoilDegreesPerShotX;
-            public Exception? RecoilDegreesPerShotY;
+            public Exception? RecoilMinDegreesPerShot;
+            public Exception? RecoilMaxDegreesPerShot;
             public Exception? RecoilHipMult;
             public Exception? RecoilShotsForRunaway;
             public Exception? RecoilArc;
@@ -517,14 +517,14 @@ namespace Mutagen.Bethesda.Starfield
                 AimModel_FieldIndex enu = (AimModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case AimModel_FieldIndex.ConeOfFireDegreesX:
-                        return ConeOfFireDegreesX;
-                    case AimModel_FieldIndex.ConeOfFireDegreesY:
-                        return ConeOfFireDegreesY;
+                    case AimModel_FieldIndex.ConeOfFireMinDegrees:
+                        return ConeOfFireMinDegrees;
+                    case AimModel_FieldIndex.ConeOfFireMaxDegrees:
+                        return ConeOfFireMaxDegrees;
                     case AimModel_FieldIndex.ConeOfFireIncreasePerShot:
                         return ConeOfFireIncreasePerShot;
-                    case AimModel_FieldIndex.ConeOfFireIncreasePerSec:
-                        return ConeOfFireIncreasePerSec;
+                    case AimModel_FieldIndex.ConeOfFireDecreasePerSec:
+                        return ConeOfFireDecreasePerSec;
                     case AimModel_FieldIndex.ConeOfFireDecreaseDelaySeconds:
                         return ConeOfFireDecreaseDelaySeconds;
                     case AimModel_FieldIndex.ConeOfFireSneakMult:
@@ -533,10 +533,10 @@ namespace Mutagen.Bethesda.Starfield
                         return RecoilDiminishSpringForce;
                     case AimModel_FieldIndex.RecoilDiminishSightsMult:
                         return RecoilDiminishSightsMult;
-                    case AimModel_FieldIndex.RecoilDegreesPerShotX:
-                        return RecoilDegreesPerShotX;
-                    case AimModel_FieldIndex.RecoilDegreesPerShotY:
-                        return RecoilDegreesPerShotY;
+                    case AimModel_FieldIndex.RecoilMinDegreesPerShot:
+                        return RecoilMinDegreesPerShot;
+                    case AimModel_FieldIndex.RecoilMaxDegreesPerShot:
+                        return RecoilMaxDegreesPerShot;
                     case AimModel_FieldIndex.RecoilHipMult:
                         return RecoilHipMult;
                     case AimModel_FieldIndex.RecoilShotsForRunaway:
@@ -563,17 +563,17 @@ namespace Mutagen.Bethesda.Starfield
                 AimModel_FieldIndex enu = (AimModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case AimModel_FieldIndex.ConeOfFireDegreesX:
-                        this.ConeOfFireDegreesX = ex;
+                    case AimModel_FieldIndex.ConeOfFireMinDegrees:
+                        this.ConeOfFireMinDegrees = ex;
                         break;
-                    case AimModel_FieldIndex.ConeOfFireDegreesY:
-                        this.ConeOfFireDegreesY = ex;
+                    case AimModel_FieldIndex.ConeOfFireMaxDegrees:
+                        this.ConeOfFireMaxDegrees = ex;
                         break;
                     case AimModel_FieldIndex.ConeOfFireIncreasePerShot:
                         this.ConeOfFireIncreasePerShot = ex;
                         break;
-                    case AimModel_FieldIndex.ConeOfFireIncreasePerSec:
-                        this.ConeOfFireIncreasePerSec = ex;
+                    case AimModel_FieldIndex.ConeOfFireDecreasePerSec:
+                        this.ConeOfFireDecreasePerSec = ex;
                         break;
                     case AimModel_FieldIndex.ConeOfFireDecreaseDelaySeconds:
                         this.ConeOfFireDecreaseDelaySeconds = ex;
@@ -587,11 +587,11 @@ namespace Mutagen.Bethesda.Starfield
                     case AimModel_FieldIndex.RecoilDiminishSightsMult:
                         this.RecoilDiminishSightsMult = ex;
                         break;
-                    case AimModel_FieldIndex.RecoilDegreesPerShotX:
-                        this.RecoilDegreesPerShotX = ex;
+                    case AimModel_FieldIndex.RecoilMinDegreesPerShot:
+                        this.RecoilMinDegreesPerShot = ex;
                         break;
-                    case AimModel_FieldIndex.RecoilDegreesPerShotY:
-                        this.RecoilDegreesPerShotY = ex;
+                    case AimModel_FieldIndex.RecoilMaxDegreesPerShot:
+                        this.RecoilMaxDegreesPerShot = ex;
                         break;
                     case AimModel_FieldIndex.RecoilHipMult:
                         this.RecoilHipMult = ex;
@@ -628,17 +628,17 @@ namespace Mutagen.Bethesda.Starfield
                 AimModel_FieldIndex enu = (AimModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case AimModel_FieldIndex.ConeOfFireDegreesX:
-                        this.ConeOfFireDegreesX = (Exception?)obj;
+                    case AimModel_FieldIndex.ConeOfFireMinDegrees:
+                        this.ConeOfFireMinDegrees = (Exception?)obj;
                         break;
-                    case AimModel_FieldIndex.ConeOfFireDegreesY:
-                        this.ConeOfFireDegreesY = (Exception?)obj;
+                    case AimModel_FieldIndex.ConeOfFireMaxDegrees:
+                        this.ConeOfFireMaxDegrees = (Exception?)obj;
                         break;
                     case AimModel_FieldIndex.ConeOfFireIncreasePerShot:
                         this.ConeOfFireIncreasePerShot = (Exception?)obj;
                         break;
-                    case AimModel_FieldIndex.ConeOfFireIncreasePerSec:
-                        this.ConeOfFireIncreasePerSec = (Exception?)obj;
+                    case AimModel_FieldIndex.ConeOfFireDecreasePerSec:
+                        this.ConeOfFireDecreasePerSec = (Exception?)obj;
                         break;
                     case AimModel_FieldIndex.ConeOfFireDecreaseDelaySeconds:
                         this.ConeOfFireDecreaseDelaySeconds = (Exception?)obj;
@@ -652,11 +652,11 @@ namespace Mutagen.Bethesda.Starfield
                     case AimModel_FieldIndex.RecoilDiminishSightsMult:
                         this.RecoilDiminishSightsMult = (Exception?)obj;
                         break;
-                    case AimModel_FieldIndex.RecoilDegreesPerShotX:
-                        this.RecoilDegreesPerShotX = (Exception?)obj;
+                    case AimModel_FieldIndex.RecoilMinDegreesPerShot:
+                        this.RecoilMinDegreesPerShot = (Exception?)obj;
                         break;
-                    case AimModel_FieldIndex.RecoilDegreesPerShotY:
-                        this.RecoilDegreesPerShotY = (Exception?)obj;
+                    case AimModel_FieldIndex.RecoilMaxDegreesPerShot:
+                        this.RecoilMaxDegreesPerShot = (Exception?)obj;
                         break;
                     case AimModel_FieldIndex.RecoilHipMult:
                         this.RecoilHipMult = (Exception?)obj;
@@ -691,16 +691,16 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (ConeOfFireDegreesX != null) return true;
-                if (ConeOfFireDegreesY != null) return true;
+                if (ConeOfFireMinDegrees != null) return true;
+                if (ConeOfFireMaxDegrees != null) return true;
                 if (ConeOfFireIncreasePerShot != null) return true;
-                if (ConeOfFireIncreasePerSec != null) return true;
+                if (ConeOfFireDecreasePerSec != null) return true;
                 if (ConeOfFireDecreaseDelaySeconds != null) return true;
                 if (ConeOfFireSneakMult != null) return true;
                 if (RecoilDiminishSpringForce != null) return true;
                 if (RecoilDiminishSightsMult != null) return true;
-                if (RecoilDegreesPerShotX != null) return true;
-                if (RecoilDegreesPerShotY != null) return true;
+                if (RecoilMinDegreesPerShot != null) return true;
+                if (RecoilMaxDegreesPerShot != null) return true;
                 if (RecoilHipMult != null) return true;
                 if (RecoilShotsForRunaway != null) return true;
                 if (RecoilArc != null) return true;
@@ -736,16 +736,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(ConeOfFireDegreesX, "ConeOfFireDegreesX");
+                    sb.AppendItem(ConeOfFireMinDegrees, "ConeOfFireMinDegrees");
                 }
                 {
-                    sb.AppendItem(ConeOfFireDegreesY, "ConeOfFireDegreesY");
+                    sb.AppendItem(ConeOfFireMaxDegrees, "ConeOfFireMaxDegrees");
                 }
                 {
                     sb.AppendItem(ConeOfFireIncreasePerShot, "ConeOfFireIncreasePerShot");
                 }
                 {
-                    sb.AppendItem(ConeOfFireIncreasePerSec, "ConeOfFireIncreasePerSec");
+                    sb.AppendItem(ConeOfFireDecreasePerSec, "ConeOfFireDecreasePerSec");
                 }
                 {
                     sb.AppendItem(ConeOfFireDecreaseDelaySeconds, "ConeOfFireDecreaseDelaySeconds");
@@ -760,10 +760,10 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(RecoilDiminishSightsMult, "RecoilDiminishSightsMult");
                 }
                 {
-                    sb.AppendItem(RecoilDegreesPerShotX, "RecoilDegreesPerShotX");
+                    sb.AppendItem(RecoilMinDegreesPerShot, "RecoilMinDegreesPerShot");
                 }
                 {
-                    sb.AppendItem(RecoilDegreesPerShotY, "RecoilDegreesPerShotY");
+                    sb.AppendItem(RecoilMaxDegreesPerShot, "RecoilMaxDegreesPerShot");
                 }
                 {
                     sb.AppendItem(RecoilHipMult, "RecoilHipMult");
@@ -797,16 +797,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.ConeOfFireDegreesX = this.ConeOfFireDegreesX.Combine(rhs.ConeOfFireDegreesX);
-                ret.ConeOfFireDegreesY = this.ConeOfFireDegreesY.Combine(rhs.ConeOfFireDegreesY);
+                ret.ConeOfFireMinDegrees = this.ConeOfFireMinDegrees.Combine(rhs.ConeOfFireMinDegrees);
+                ret.ConeOfFireMaxDegrees = this.ConeOfFireMaxDegrees.Combine(rhs.ConeOfFireMaxDegrees);
                 ret.ConeOfFireIncreasePerShot = this.ConeOfFireIncreasePerShot.Combine(rhs.ConeOfFireIncreasePerShot);
-                ret.ConeOfFireIncreasePerSec = this.ConeOfFireIncreasePerSec.Combine(rhs.ConeOfFireIncreasePerSec);
+                ret.ConeOfFireDecreasePerSec = this.ConeOfFireDecreasePerSec.Combine(rhs.ConeOfFireDecreasePerSec);
                 ret.ConeOfFireDecreaseDelaySeconds = this.ConeOfFireDecreaseDelaySeconds.Combine(rhs.ConeOfFireDecreaseDelaySeconds);
                 ret.ConeOfFireSneakMult = this.ConeOfFireSneakMult.Combine(rhs.ConeOfFireSneakMult);
                 ret.RecoilDiminishSpringForce = this.RecoilDiminishSpringForce.Combine(rhs.RecoilDiminishSpringForce);
                 ret.RecoilDiminishSightsMult = this.RecoilDiminishSightsMult.Combine(rhs.RecoilDiminishSightsMult);
-                ret.RecoilDegreesPerShotX = this.RecoilDegreesPerShotX.Combine(rhs.RecoilDegreesPerShotX);
-                ret.RecoilDegreesPerShotY = this.RecoilDegreesPerShotY.Combine(rhs.RecoilDegreesPerShotY);
+                ret.RecoilMinDegreesPerShot = this.RecoilMinDegreesPerShot.Combine(rhs.RecoilMinDegreesPerShot);
+                ret.RecoilMaxDegreesPerShot = this.RecoilMaxDegreesPerShot.Combine(rhs.RecoilMaxDegreesPerShot);
                 ret.RecoilHipMult = this.RecoilHipMult.Combine(rhs.RecoilHipMult);
                 ret.RecoilShotsForRunaway = this.RecoilShotsForRunaway.Combine(rhs.RecoilShotsForRunaway);
                 ret.RecoilArc = this.RecoilArc.Combine(rhs.RecoilArc);
@@ -837,16 +837,16 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool ConeOfFireDegreesX;
-            public bool ConeOfFireDegreesY;
+            public bool ConeOfFireMinDegrees;
+            public bool ConeOfFireMaxDegrees;
             public bool ConeOfFireIncreasePerShot;
-            public bool ConeOfFireIncreasePerSec;
+            public bool ConeOfFireDecreasePerSec;
             public bool ConeOfFireDecreaseDelaySeconds;
             public bool ConeOfFireSneakMult;
             public bool RecoilDiminishSpringForce;
             public bool RecoilDiminishSightsMult;
-            public bool RecoilDegreesPerShotX;
-            public bool RecoilDegreesPerShotY;
+            public bool RecoilMinDegreesPerShot;
+            public bool RecoilMaxDegreesPerShot;
             public bool RecoilHipMult;
             public bool RecoilShotsForRunaway;
             public bool RecoilArc;
@@ -863,16 +863,16 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.ConeOfFireDegreesX = defaultOn;
-                this.ConeOfFireDegreesY = defaultOn;
+                this.ConeOfFireMinDegrees = defaultOn;
+                this.ConeOfFireMaxDegrees = defaultOn;
                 this.ConeOfFireIncreasePerShot = defaultOn;
-                this.ConeOfFireIncreasePerSec = defaultOn;
+                this.ConeOfFireDecreasePerSec = defaultOn;
                 this.ConeOfFireDecreaseDelaySeconds = defaultOn;
                 this.ConeOfFireSneakMult = defaultOn;
                 this.RecoilDiminishSpringForce = defaultOn;
                 this.RecoilDiminishSightsMult = defaultOn;
-                this.RecoilDegreesPerShotX = defaultOn;
-                this.RecoilDegreesPerShotY = defaultOn;
+                this.RecoilMinDegreesPerShot = defaultOn;
+                this.RecoilMaxDegreesPerShot = defaultOn;
                 this.RecoilHipMult = defaultOn;
                 this.RecoilShotsForRunaway = defaultOn;
                 this.RecoilArc = defaultOn;
@@ -888,16 +888,16 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((ConeOfFireDegreesX, null));
-                ret.Add((ConeOfFireDegreesY, null));
+                ret.Add((ConeOfFireMinDegrees, null));
+                ret.Add((ConeOfFireMaxDegrees, null));
                 ret.Add((ConeOfFireIncreasePerShot, null));
-                ret.Add((ConeOfFireIncreasePerSec, null));
+                ret.Add((ConeOfFireDecreasePerSec, null));
                 ret.Add((ConeOfFireDecreaseDelaySeconds, null));
                 ret.Add((ConeOfFireSneakMult, null));
                 ret.Add((RecoilDiminishSpringForce, null));
                 ret.Add((RecoilDiminishSightsMult, null));
-                ret.Add((RecoilDegreesPerShotX, null));
-                ret.Add((RecoilDegreesPerShotY, null));
+                ret.Add((RecoilMinDegreesPerShot, null));
+                ret.Add((RecoilMaxDegreesPerShot, null));
                 ret.Add((RecoilHipMult, null));
                 ret.Add((RecoilShotsForRunaway, null));
                 ret.Add((RecoilArc, null));
@@ -1055,16 +1055,16 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IAimModelInternal>,
         IStarfieldMajorRecordInternal
     {
-        new Single ConeOfFireDegreesX { get; set; }
-        new Single ConeOfFireDegreesY { get; set; }
+        new Single ConeOfFireMinDegrees { get; set; }
+        new Single ConeOfFireMaxDegrees { get; set; }
         new Single ConeOfFireIncreasePerShot { get; set; }
-        new Single ConeOfFireIncreasePerSec { get; set; }
+        new Single ConeOfFireDecreasePerSec { get; set; }
         new Single ConeOfFireDecreaseDelaySeconds { get; set; }
         new Single ConeOfFireSneakMult { get; set; }
         new Single RecoilDiminishSpringForce { get; set; }
         new Single RecoilDiminishSightsMult { get; set; }
-        new Single RecoilDegreesPerShotX { get; set; }
-        new Single RecoilDegreesPerShotY { get; set; }
+        new Single RecoilMinDegreesPerShot { get; set; }
+        new Single RecoilMaxDegreesPerShot { get; set; }
         new Single RecoilHipMult { get; set; }
         new UInt32 RecoilShotsForRunaway { get; set; }
         new Single RecoilArc { get; set; }
@@ -1090,16 +1090,16 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IAimModelGetter>
     {
         static new ILoquiRegistration StaticRegistration => AimModel_Registration.Instance;
-        Single ConeOfFireDegreesX { get; }
-        Single ConeOfFireDegreesY { get; }
+        Single ConeOfFireMinDegrees { get; }
+        Single ConeOfFireMaxDegrees { get; }
         Single ConeOfFireIncreasePerShot { get; }
-        Single ConeOfFireIncreasePerSec { get; }
+        Single ConeOfFireDecreasePerSec { get; }
         Single ConeOfFireDecreaseDelaySeconds { get; }
         Single ConeOfFireSneakMult { get; }
         Single RecoilDiminishSpringForce { get; }
         Single RecoilDiminishSightsMult { get; }
-        Single RecoilDegreesPerShotX { get; }
-        Single RecoilDegreesPerShotY { get; }
+        Single RecoilMinDegreesPerShot { get; }
+        Single RecoilMaxDegreesPerShot { get; }
         Single RecoilHipMult { get; }
         UInt32 RecoilShotsForRunaway { get; }
         Single RecoilArc { get; }
@@ -1286,16 +1286,16 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 6,
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
-        ConeOfFireDegreesX = 9,
-        ConeOfFireDegreesY = 10,
+        ConeOfFireMinDegrees = 9,
+        ConeOfFireMaxDegrees = 10,
         ConeOfFireIncreasePerShot = 11,
-        ConeOfFireIncreasePerSec = 12,
+        ConeOfFireDecreasePerSec = 12,
         ConeOfFireDecreaseDelaySeconds = 13,
         ConeOfFireSneakMult = 14,
         RecoilDiminishSpringForce = 15,
         RecoilDiminishSightsMult = 16,
-        RecoilDegreesPerShotX = 17,
-        RecoilDegreesPerShotY = 18,
+        RecoilMinDegreesPerShot = 17,
+        RecoilMaxDegreesPerShot = 18,
         RecoilHipMult = 19,
         RecoilShotsForRunaway = 20,
         RecoilArc = 21,
@@ -1394,16 +1394,16 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IAimModelInternal item)
         {
             ClearPartial();
-            item.ConeOfFireDegreesX = default(Single);
-            item.ConeOfFireDegreesY = default(Single);
+            item.ConeOfFireMinDegrees = default(Single);
+            item.ConeOfFireMaxDegrees = default(Single);
             item.ConeOfFireIncreasePerShot = default(Single);
-            item.ConeOfFireIncreasePerSec = default(Single);
+            item.ConeOfFireDecreasePerSec = default(Single);
             item.ConeOfFireDecreaseDelaySeconds = default(Single);
             item.ConeOfFireSneakMult = default(Single);
             item.RecoilDiminishSpringForce = default(Single);
             item.RecoilDiminishSightsMult = default(Single);
-            item.RecoilDegreesPerShotX = default(Single);
-            item.RecoilDegreesPerShotY = default(Single);
+            item.RecoilMinDegreesPerShot = default(Single);
+            item.RecoilMaxDegreesPerShot = default(Single);
             item.RecoilHipMult = default(Single);
             item.RecoilShotsForRunaway = default(UInt32);
             item.RecoilArc = default(Single);
@@ -1496,16 +1496,16 @@ namespace Mutagen.Bethesda.Starfield
             AimModel.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.ConeOfFireDegreesX = item.ConeOfFireDegreesX.EqualsWithin(rhs.ConeOfFireDegreesX);
-            ret.ConeOfFireDegreesY = item.ConeOfFireDegreesY.EqualsWithin(rhs.ConeOfFireDegreesY);
+            ret.ConeOfFireMinDegrees = item.ConeOfFireMinDegrees.EqualsWithin(rhs.ConeOfFireMinDegrees);
+            ret.ConeOfFireMaxDegrees = item.ConeOfFireMaxDegrees.EqualsWithin(rhs.ConeOfFireMaxDegrees);
             ret.ConeOfFireIncreasePerShot = item.ConeOfFireIncreasePerShot.EqualsWithin(rhs.ConeOfFireIncreasePerShot);
-            ret.ConeOfFireIncreasePerSec = item.ConeOfFireIncreasePerSec.EqualsWithin(rhs.ConeOfFireIncreasePerSec);
+            ret.ConeOfFireDecreasePerSec = item.ConeOfFireDecreasePerSec.EqualsWithin(rhs.ConeOfFireDecreasePerSec);
             ret.ConeOfFireDecreaseDelaySeconds = item.ConeOfFireDecreaseDelaySeconds.EqualsWithin(rhs.ConeOfFireDecreaseDelaySeconds);
             ret.ConeOfFireSneakMult = item.ConeOfFireSneakMult.EqualsWithin(rhs.ConeOfFireSneakMult);
             ret.RecoilDiminishSpringForce = item.RecoilDiminishSpringForce.EqualsWithin(rhs.RecoilDiminishSpringForce);
             ret.RecoilDiminishSightsMult = item.RecoilDiminishSightsMult.EqualsWithin(rhs.RecoilDiminishSightsMult);
-            ret.RecoilDegreesPerShotX = item.RecoilDegreesPerShotX.EqualsWithin(rhs.RecoilDegreesPerShotX);
-            ret.RecoilDegreesPerShotY = item.RecoilDegreesPerShotY.EqualsWithin(rhs.RecoilDegreesPerShotY);
+            ret.RecoilMinDegreesPerShot = item.RecoilMinDegreesPerShot.EqualsWithin(rhs.RecoilMinDegreesPerShot);
+            ret.RecoilMaxDegreesPerShot = item.RecoilMaxDegreesPerShot.EqualsWithin(rhs.RecoilMaxDegreesPerShot);
             ret.RecoilHipMult = item.RecoilHipMult.EqualsWithin(rhs.RecoilHipMult);
             ret.RecoilShotsForRunaway = item.RecoilShotsForRunaway == rhs.RecoilShotsForRunaway;
             ret.RecoilArc = item.RecoilArc.EqualsWithin(rhs.RecoilArc);
@@ -1563,21 +1563,21 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.ConeOfFireDegreesX ?? true)
+            if (printMask?.ConeOfFireMinDegrees ?? true)
             {
-                sb.AppendItem(item.ConeOfFireDegreesX, "ConeOfFireDegreesX");
+                sb.AppendItem(item.ConeOfFireMinDegrees, "ConeOfFireMinDegrees");
             }
-            if (printMask?.ConeOfFireDegreesY ?? true)
+            if (printMask?.ConeOfFireMaxDegrees ?? true)
             {
-                sb.AppendItem(item.ConeOfFireDegreesY, "ConeOfFireDegreesY");
+                sb.AppendItem(item.ConeOfFireMaxDegrees, "ConeOfFireMaxDegrees");
             }
             if (printMask?.ConeOfFireIncreasePerShot ?? true)
             {
                 sb.AppendItem(item.ConeOfFireIncreasePerShot, "ConeOfFireIncreasePerShot");
             }
-            if (printMask?.ConeOfFireIncreasePerSec ?? true)
+            if (printMask?.ConeOfFireDecreasePerSec ?? true)
             {
-                sb.AppendItem(item.ConeOfFireIncreasePerSec, "ConeOfFireIncreasePerSec");
+                sb.AppendItem(item.ConeOfFireDecreasePerSec, "ConeOfFireDecreasePerSec");
             }
             if (printMask?.ConeOfFireDecreaseDelaySeconds ?? true)
             {
@@ -1595,13 +1595,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.RecoilDiminishSightsMult, "RecoilDiminishSightsMult");
             }
-            if (printMask?.RecoilDegreesPerShotX ?? true)
+            if (printMask?.RecoilMinDegreesPerShot ?? true)
             {
-                sb.AppendItem(item.RecoilDegreesPerShotX, "RecoilDegreesPerShotX");
+                sb.AppendItem(item.RecoilMinDegreesPerShot, "RecoilMinDegreesPerShot");
             }
-            if (printMask?.RecoilDegreesPerShotY ?? true)
+            if (printMask?.RecoilMaxDegreesPerShot ?? true)
             {
-                sb.AppendItem(item.RecoilDegreesPerShotY, "RecoilDegreesPerShotY");
+                sb.AppendItem(item.RecoilMaxDegreesPerShot, "RecoilMaxDegreesPerShot");
             }
             if (printMask?.RecoilHipMult ?? true)
             {
@@ -1693,21 +1693,21 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireDegreesX) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireMinDegrees) ?? true))
             {
-                if (!lhs.ConeOfFireDegreesX.EqualsWithin(rhs.ConeOfFireDegreesX)) return false;
+                if (!lhs.ConeOfFireMinDegrees.EqualsWithin(rhs.ConeOfFireMinDegrees)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireDegreesY) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireMaxDegrees) ?? true))
             {
-                if (!lhs.ConeOfFireDegreesY.EqualsWithin(rhs.ConeOfFireDegreesY)) return false;
+                if (!lhs.ConeOfFireMaxDegrees.EqualsWithin(rhs.ConeOfFireMaxDegrees)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireIncreasePerShot) ?? true))
             {
                 if (!lhs.ConeOfFireIncreasePerShot.EqualsWithin(rhs.ConeOfFireIncreasePerShot)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireIncreasePerSec) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireDecreasePerSec) ?? true))
             {
-                if (!lhs.ConeOfFireIncreasePerSec.EqualsWithin(rhs.ConeOfFireIncreasePerSec)) return false;
+                if (!lhs.ConeOfFireDecreasePerSec.EqualsWithin(rhs.ConeOfFireDecreasePerSec)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireDecreaseDelaySeconds) ?? true))
             {
@@ -1725,13 +1725,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.RecoilDiminishSightsMult.EqualsWithin(rhs.RecoilDiminishSightsMult)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilDegreesPerShotX) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilMinDegreesPerShot) ?? true))
             {
-                if (!lhs.RecoilDegreesPerShotX.EqualsWithin(rhs.RecoilDegreesPerShotX)) return false;
+                if (!lhs.RecoilMinDegreesPerShot.EqualsWithin(rhs.RecoilMinDegreesPerShot)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilDegreesPerShotY) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilMaxDegreesPerShot) ?? true))
             {
-                if (!lhs.RecoilDegreesPerShotY.EqualsWithin(rhs.RecoilDegreesPerShotY)) return false;
+                if (!lhs.RecoilMaxDegreesPerShot.EqualsWithin(rhs.RecoilMaxDegreesPerShot)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilHipMult) ?? true))
             {
@@ -1793,16 +1793,16 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IAimModelGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.ConeOfFireDegreesX);
-            hash.Add(item.ConeOfFireDegreesY);
+            hash.Add(item.ConeOfFireMinDegrees);
+            hash.Add(item.ConeOfFireMaxDegrees);
             hash.Add(item.ConeOfFireIncreasePerShot);
-            hash.Add(item.ConeOfFireIncreasePerSec);
+            hash.Add(item.ConeOfFireDecreasePerSec);
             hash.Add(item.ConeOfFireDecreaseDelaySeconds);
             hash.Add(item.ConeOfFireSneakMult);
             hash.Add(item.RecoilDiminishSpringForce);
             hash.Add(item.RecoilDiminishSightsMult);
-            hash.Add(item.RecoilDegreesPerShotX);
-            hash.Add(item.RecoilDegreesPerShotY);
+            hash.Add(item.RecoilMinDegreesPerShot);
+            hash.Add(item.RecoilMaxDegreesPerShot);
             hash.Add(item.RecoilHipMult);
             hash.Add(item.RecoilShotsForRunaway);
             hash.Add(item.RecoilArc);
@@ -1936,21 +1936,21 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireDegreesX) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireMinDegrees) ?? true))
             {
-                item.ConeOfFireDegreesX = rhs.ConeOfFireDegreesX;
+                item.ConeOfFireMinDegrees = rhs.ConeOfFireMinDegrees;
             }
-            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireDegreesY) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireMaxDegrees) ?? true))
             {
-                item.ConeOfFireDegreesY = rhs.ConeOfFireDegreesY;
+                item.ConeOfFireMaxDegrees = rhs.ConeOfFireMaxDegrees;
             }
             if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireIncreasePerShot) ?? true))
             {
                 item.ConeOfFireIncreasePerShot = rhs.ConeOfFireIncreasePerShot;
             }
-            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireIncreasePerSec) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireDecreasePerSec) ?? true))
             {
-                item.ConeOfFireIncreasePerSec = rhs.ConeOfFireIncreasePerSec;
+                item.ConeOfFireDecreasePerSec = rhs.ConeOfFireDecreasePerSec;
             }
             if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.ConeOfFireDecreaseDelaySeconds) ?? true))
             {
@@ -1968,13 +1968,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.RecoilDiminishSightsMult = rhs.RecoilDiminishSightsMult;
             }
-            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilDegreesPerShotX) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilMinDegreesPerShot) ?? true))
             {
-                item.RecoilDegreesPerShotX = rhs.RecoilDegreesPerShotX;
+                item.RecoilMinDegreesPerShot = rhs.RecoilMinDegreesPerShot;
             }
-            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilDegreesPerShotY) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilMaxDegreesPerShot) ?? true))
             {
-                item.RecoilDegreesPerShotY = rhs.RecoilDegreesPerShotY;
+                item.RecoilMaxDegreesPerShot = rhs.RecoilMaxDegreesPerShot;
             }
             if ((copyMask?.GetShouldTranslate((int)AimModel_FieldIndex.RecoilHipMult) ?? true))
             {
@@ -2190,16 +2190,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ConeOfFireDegreesX);
+                    item: item.ConeOfFireMinDegrees);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ConeOfFireDegreesY);
+                    item: item.ConeOfFireMaxDegrees);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.ConeOfFireIncreasePerShot);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.ConeOfFireIncreasePerSec);
+                    item: item.ConeOfFireDecreasePerSec);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.ConeOfFireDecreaseDelaySeconds);
@@ -2214,10 +2214,10 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.RecoilDiminishSightsMult);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.RecoilDegreesPerShotX);
+                    item: item.RecoilMinDegreesPerShot);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.RecoilDegreesPerShotY);
+                    item: item.RecoilMaxDegreesPerShot);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.RecoilHipMult);
@@ -2321,20 +2321,20 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireDegreesX");
-                    item.ConeOfFireDegreesX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireMinDegrees");
+                    item.ConeOfFireMinDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireDegreesY");
-                    item.ConeOfFireDegreesY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireMaxDegrees");
+                    item.ConeOfFireMaxDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireIncreasePerShot");
                     item.ConeOfFireIncreasePerShot = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireIncreasePerSec");
-                    item.ConeOfFireIncreasePerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireDecreasePerSec");
+                    item.ConeOfFireDecreasePerSec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConeOfFireDecreaseDelaySeconds");
@@ -2353,12 +2353,12 @@ namespace Mutagen.Bethesda.Starfield
                     item.RecoilDiminishSightsMult = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilDegreesPerShotX");
-                    item.RecoilDegreesPerShotX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilMinDegreesPerShot");
+                    item.RecoilMinDegreesPerShot = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilDegreesPerShotY");
-                    item.RecoilDegreesPerShotY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilMaxDegreesPerShot");
+                    item.RecoilMaxDegreesPerShot = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RecoilHipMult");
@@ -2455,25 +2455,25 @@ namespace Mutagen.Bethesda.Starfield
 
         private RangeInt32? _ANAMLocation;
         public AimModel.ANAMDataType ANAMDataTypeState { get; private set; }
-        #region ConeOfFireDegreesX
-        private int _ConeOfFireDegreesXLocation => _ANAMLocation!.Value.Min;
-        private bool _ConeOfFireDegreesX_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireDegreesXLocation + 1 >= 4;
-        public Single ConeOfFireDegreesX => _ConeOfFireDegreesX_IsSet ? _recordData.Slice(_ConeOfFireDegreesXLocation, 4).Float() : default(Single);
+        #region ConeOfFireMinDegrees
+        private int _ConeOfFireMinDegreesLocation => _ANAMLocation!.Value.Min;
+        private bool _ConeOfFireMinDegrees_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireMinDegreesLocation + 1 >= 4;
+        public Single ConeOfFireMinDegrees => _ConeOfFireMinDegrees_IsSet ? _recordData.Slice(_ConeOfFireMinDegreesLocation, 4).Float() : default(Single);
         #endregion
-        #region ConeOfFireDegreesY
-        private int _ConeOfFireDegreesYLocation => _ANAMLocation!.Value.Min + 0x4;
-        private bool _ConeOfFireDegreesY_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireDegreesYLocation + 1 >= 4;
-        public Single ConeOfFireDegreesY => _ConeOfFireDegreesY_IsSet ? _recordData.Slice(_ConeOfFireDegreesYLocation, 4).Float() : default(Single);
+        #region ConeOfFireMaxDegrees
+        private int _ConeOfFireMaxDegreesLocation => _ANAMLocation!.Value.Min + 0x4;
+        private bool _ConeOfFireMaxDegrees_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireMaxDegreesLocation + 1 >= 4;
+        public Single ConeOfFireMaxDegrees => _ConeOfFireMaxDegrees_IsSet ? _recordData.Slice(_ConeOfFireMaxDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireIncreasePerShot
         private int _ConeOfFireIncreasePerShotLocation => _ANAMLocation!.Value.Min + 0x8;
         private bool _ConeOfFireIncreasePerShot_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireIncreasePerShotLocation + 1 >= 4;
         public Single ConeOfFireIncreasePerShot => _ConeOfFireIncreasePerShot_IsSet ? _recordData.Slice(_ConeOfFireIncreasePerShotLocation, 4).Float() : default(Single);
         #endregion
-        #region ConeOfFireIncreasePerSec
-        private int _ConeOfFireIncreasePerSecLocation => _ANAMLocation!.Value.Min + 0xC;
-        private bool _ConeOfFireIncreasePerSec_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireIncreasePerSecLocation + 1 >= 4;
-        public Single ConeOfFireIncreasePerSec => _ConeOfFireIncreasePerSec_IsSet ? _recordData.Slice(_ConeOfFireIncreasePerSecLocation, 4).Float() : default(Single);
+        #region ConeOfFireDecreasePerSec
+        private int _ConeOfFireDecreasePerSecLocation => _ANAMLocation!.Value.Min + 0xC;
+        private bool _ConeOfFireDecreasePerSec_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ConeOfFireDecreasePerSecLocation + 1 >= 4;
+        public Single ConeOfFireDecreasePerSec => _ConeOfFireDecreasePerSec_IsSet ? _recordData.Slice(_ConeOfFireDecreasePerSecLocation, 4).Float() : default(Single);
         #endregion
         #region ConeOfFireDecreaseDelaySeconds
         private int _ConeOfFireDecreaseDelaySecondsLocation => _ANAMLocation!.Value.Min + 0x10;
@@ -2495,15 +2495,15 @@ namespace Mutagen.Bethesda.Starfield
         private bool _RecoilDiminishSightsMult_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilDiminishSightsMultLocation + 1 >= 4;
         public Single RecoilDiminishSightsMult => _RecoilDiminishSightsMult_IsSet ? _recordData.Slice(_RecoilDiminishSightsMultLocation, 4).Float() : default(Single);
         #endregion
-        #region RecoilDegreesPerShotX
-        private int _RecoilDegreesPerShotXLocation => _ANAMLocation!.Value.Min + 0x20;
-        private bool _RecoilDegreesPerShotX_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilDegreesPerShotXLocation + 1 >= 4;
-        public Single RecoilDegreesPerShotX => _RecoilDegreesPerShotX_IsSet ? _recordData.Slice(_RecoilDegreesPerShotXLocation, 4).Float() : default(Single);
+        #region RecoilMinDegreesPerShot
+        private int _RecoilMinDegreesPerShotLocation => _ANAMLocation!.Value.Min + 0x20;
+        private bool _RecoilMinDegreesPerShot_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilMinDegreesPerShotLocation + 1 >= 4;
+        public Single RecoilMinDegreesPerShot => _RecoilMinDegreesPerShot_IsSet ? _recordData.Slice(_RecoilMinDegreesPerShotLocation, 4).Float() : default(Single);
         #endregion
-        #region RecoilDegreesPerShotY
-        private int _RecoilDegreesPerShotYLocation => _ANAMLocation!.Value.Min + 0x24;
-        private bool _RecoilDegreesPerShotY_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilDegreesPerShotYLocation + 1 >= 4;
-        public Single RecoilDegreesPerShotY => _RecoilDegreesPerShotY_IsSet ? _recordData.Slice(_RecoilDegreesPerShotYLocation, 4).Float() : default(Single);
+        #region RecoilMaxDegreesPerShot
+        private int _RecoilMaxDegreesPerShotLocation => _ANAMLocation!.Value.Min + 0x24;
+        private bool _RecoilMaxDegreesPerShot_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _RecoilMaxDegreesPerShotLocation + 1 >= 4;
+        public Single RecoilMaxDegreesPerShot => _RecoilMaxDegreesPerShot_IsSet ? _recordData.Slice(_RecoilMaxDegreesPerShotLocation, 4).Float() : default(Single);
         #endregion
         #region RecoilHipMult
         private int _RecoilHipMultLocation => _ANAMLocation!.Value.Min + 0x28;

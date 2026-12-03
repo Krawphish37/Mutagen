@@ -53,8 +53,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unknown1
-        public Single Unknown1 { get; set; } = default(Single);
+        #region Radius
+        public Single Radius { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -94,10 +94,10 @@ namespace Mutagen.Bethesda.Starfield
             IMask<TItem>
         {
             #region Ctors
-            public Mask(TItem Unknown1)
+            public Mask(TItem Radius)
             : base()
             {
-                this.Unknown1 = Unknown1;
+                this.Radius = Radius;
             }
 
             #pragma warning disable CS8618
@@ -109,7 +109,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown1;
+            public TItem Radius;
             #endregion
 
             #region Equals
@@ -123,13 +123,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
+                if (!object.Equals(this.Radius, rhs.Radius)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown1);
+                hash.Add(this.Radius);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -140,7 +140,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.Unknown1)) return false;
+                if (!eval(this.Radius)) return false;
                 return true;
             }
             #endregion
@@ -149,7 +149,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.Unknown1)) return true;
+                if (eval(this.Radius)) return true;
                 return false;
             }
             #endregion
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.Unknown1 = eval(this.Unknown1);
+                obj.Radius = eval(this.Radius);
             }
             #endregion
 
@@ -184,9 +184,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(VolumesUnknownEnderSingle.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.Radius ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(Radius, "Radius");
                     }
                 }
             }
@@ -199,7 +199,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? Unknown1;
+            public Exception? Radius;
             #endregion
 
             #region IErrorMask
@@ -208,8 +208,8 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderSingle_FieldIndex enu = (VolumesUnknownEnderSingle_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderSingle_FieldIndex.Unknown1:
-                        return Unknown1;
+                    case VolumesUnknownEnderSingle_FieldIndex.Radius:
+                        return Radius;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -220,8 +220,8 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderSingle_FieldIndex enu = (VolumesUnknownEnderSingle_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderSingle_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case VolumesUnknownEnderSingle_FieldIndex.Radius:
+                        this.Radius = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -234,8 +234,8 @@ namespace Mutagen.Bethesda.Starfield
                 VolumesUnknownEnderSingle_FieldIndex enu = (VolumesUnknownEnderSingle_FieldIndex)index;
                 switch (enu)
                 {
-                    case VolumesUnknownEnderSingle_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case VolumesUnknownEnderSingle_FieldIndex.Radius:
+                        this.Radius = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -246,7 +246,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown1 != null) return true;
+                if (Radius != null) return true;
                 return false;
             }
             #endregion
@@ -274,7 +274,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(Radius, "Radius");
                 }
             }
             #endregion
@@ -284,7 +284,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
+                ret.Radius = this.Radius.Combine(rhs.Radius);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -307,7 +307,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool Unknown1;
+            public bool Radius;
             #endregion
 
             #region Ctors
@@ -316,7 +316,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Unknown1 = defaultOn;
+                this.Radius = defaultOn;
             }
 
             #endregion
@@ -324,7 +324,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Unknown1, null));
+                ret.Add((Radius, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -396,7 +396,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IVolumesUnknownEnderSingle>,
         IVolumesUnknownEnderSingleGetter
     {
-        new Single Unknown1 { get; set; }
+        new Single Radius { get; set; }
     }
 
     public partial interface IVolumesUnknownEnderSingleGetter :
@@ -405,7 +405,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IVolumesUnknownEnderSingleGetter>
     {
         static new ILoquiRegistration StaticRegistration => VolumesUnknownEnderSingle_Registration.Instance;
-        Single Unknown1 { get; }
+        Single Radius { get; }
 
     }
 
@@ -550,7 +550,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum VolumesUnknownEnderSingle_FieldIndex
     {
-        Unknown1 = 0,
+        Radius = 0,
     }
     #endregion
 
@@ -629,7 +629,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IVolumesUnknownEnderSingle item)
         {
             ClearPartial();
-            item.Unknown1 = default(Single);
+            item.Radius = default(Single);
             base.Clear(item);
         }
         
@@ -696,7 +696,7 @@ namespace Mutagen.Bethesda.Starfield
             VolumesUnknownEnderSingle.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
+            ret.Radius = item.Radius.EqualsWithin(rhs.Radius);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -746,9 +746,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.Radius ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.Radius, "Radius");
             }
         }
         
@@ -769,9 +769,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAVolumesUnknownEnderGetter)lhs, (IAVolumesUnknownEnderGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderSingle_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VolumesUnknownEnderSingle_FieldIndex.Radius) ?? true))
             {
-                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
+                if (!lhs.Radius.EqualsWithin(rhs.Radius)) return false;
             }
             return true;
         }
@@ -790,7 +790,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IVolumesUnknownEnderSingleGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown1);
+            hash.Add(item.Radius);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -835,9 +835,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderSingle_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VolumesUnknownEnderSingle_FieldIndex.Radius) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.Radius = rhs.Radius;
             }
             DeepCopyInCustom(
                 item: item,
@@ -961,7 +961,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown1);
+                item: item.Radius);
         }
 
         public void Write(
@@ -1006,8 +1006,8 @@ namespace Mutagen.Bethesda.Starfield
             IVolumesUnknownEnderSingle item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Radius");
+            item.Radius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1055,7 +1055,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Single Unknown1 => _structData.Slice(0x0, 0x4).Float();
+        public Single Radius => _structData.Slice(0x0, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

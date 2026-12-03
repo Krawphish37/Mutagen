@@ -37,6 +37,7 @@ public partial class RecordTypeInts
     public const int ABOD = 0x444F4241;
     public const int ACAC = 0x43414341;
     public const int ACBS = 0x53424341;
+    public const int ACEC = 0x43454341;
     public const int ACEP = 0x50454341;
     public const int ACHR = 0x52484341;
     public const int ACID = 0x44494341;
@@ -871,6 +872,7 @@ public partial class RecordTypeInts
     public const int RADR = 0x52444152;
     public const int RANG = 0x474E4152;
     public const int RBPC = 0x43504252;
+    public const int RCEC = 0x43454352;
     public const int RCEX = 0x58454352;
     public const int RCLR = 0x524C4352;
     public const int RCPR = 0x52504352;
@@ -1254,7 +1256,9 @@ public partial class RecordTypeInts
     public const int WSCP = 0x50435357;
     public const int WSDM = 0x4D445357;
     public const int WSED = 0x44455357;
+    public const int WSLD = 0x444C5357;
     public const int WSLM = 0x4D4C5357;
+    public const int WSLS = 0x534C5357;
     public const int WSLT = 0x544C5357;
     public const int WSLV = 0x564C5357;
     public const int WSPD = 0x44505357;

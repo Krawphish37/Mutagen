@@ -76,6 +76,20 @@ namespace Mutagen.Bethesda.Starfield
         IVirtualMachineAdapterGetter? IScriptedGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         #endregion
+        #region SwapMap
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<ObjectSwapItem> _SwapMap = new ExtendedList<ObjectSwapItem>();
+        public ExtendedList<ObjectSwapItem> SwapMap
+        {
+            get => this._SwapMap;
+            init => this._SwapMap = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IObjectSwapItemGetter> IObjectSwapGetter.SwapMap => _SwapMap;
+        #endregion
+
+        #endregion
 
         #region To String
 
@@ -102,6 +116,7 @@ namespace Mutagen.Bethesda.Starfield
             : base(initialValue)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
+                this.SwapMap = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectSwapItem.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
@@ -114,7 +129,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem VirtualMachineAdapter)
+                TItem VirtualMachineAdapter,
+                TItem SwapMap)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -127,6 +143,7 @@ namespace Mutagen.Bethesda.Starfield
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
+                this.SwapMap = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectSwapItem.Mask<TItem>?>>?>(SwapMap, []);
             }
 
             #pragma warning disable CS8618
@@ -139,6 +156,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectSwapItem.Mask<TItem>?>>?>? SwapMap;
             #endregion
 
             #region Equals
@@ -153,12 +171,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
+                if (!object.Equals(this.SwapMap, rhs.SwapMap)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
+                hash.Add(this.SwapMap);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -174,6 +194,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.VirtualMachineAdapter.Overall)) return false;
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
                 }
+                if (this.SwapMap != null)
+                {
+                    if (!eval(this.SwapMap.Overall)) return false;
+                    if (this.SwapMap.Specific != null)
+                    {
+                        foreach (var item in this.SwapMap.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -186,6 +218,18 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (eval(this.VirtualMachineAdapter.Overall)) return true;
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
+                }
+                if (this.SwapMap != null)
+                {
+                    if (eval(this.SwapMap.Overall)) return true;
+                    if (this.SwapMap.Specific != null)
+                    {
+                        foreach (var item in this.SwapMap.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
                 }
                 return false;
             }
@@ -203,6 +247,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, VirtualMachineAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
+                if (SwapMap != null)
+                {
+                    obj.SwapMap = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ObjectSwapItem.Mask<R>?>>?>(eval(this.SwapMap.Overall), []);
+                    if (SwapMap.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, ObjectSwapItem.Mask<R>?>>();
+                        obj.SwapMap.Specific = l;
+                        foreach (var item in SwapMap.Specific)
+                        {
+                            MaskItemIndexed<R, ObjectSwapItem.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, ObjectSwapItem.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -225,6 +284,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         VirtualMachineAdapter?.Print(sb);
                     }
+                    if ((printMask?.SwapMap?.Overall ?? true)
+                        && SwapMap is {} SwapMapItem)
+                    {
+                        sb.AppendLine("SwapMap =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(SwapMapItem.Overall);
+                            if (SwapMapItem.Specific != null)
+                            {
+                                foreach (var subItem in SwapMapItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -237,6 +315,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectSwapItem.ErrorMask?>>?>? SwapMap;
             #endregion
 
             #region IErrorMask
@@ -247,6 +326,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case ObjectSwap_FieldIndex.VirtualMachineAdapter:
                         return VirtualMachineAdapter;
+                    case ObjectSwap_FieldIndex.SwapMap:
+                        return SwapMap;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -259,6 +340,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case ObjectSwap_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = new MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>(ex, null);
+                        break;
+                    case ObjectSwap_FieldIndex.SwapMap:
+                        this.SwapMap = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectSwapItem.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -274,6 +358,9 @@ namespace Mutagen.Bethesda.Starfield
                     case ObjectSwap_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = (MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>?)obj;
                         break;
+                    case ObjectSwap_FieldIndex.SwapMap:
+                        this.SwapMap = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectSwapItem.ErrorMask?>>?>)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -284,6 +371,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
+                if (SwapMap != null) return true;
                 return false;
             }
             #endregion
@@ -311,6 +399,24 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 VirtualMachineAdapter?.Print(sb);
+                if (SwapMap is {} SwapMapItem)
+                {
+                    sb.AppendLine("SwapMap =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(SwapMapItem.Overall);
+                        if (SwapMapItem.Specific != null)
+                        {
+                            foreach (var subItem in SwapMapItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -320,6 +426,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
+                ret.SwapMap = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectSwapItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.SwapMap?.Overall, rhs.SwapMap?.Overall), Noggog.ExceptionExt.Combine(this.SwapMap?.Specific, rhs.SwapMap?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -343,6 +450,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             #region Members
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
+            public ObjectSwapItem.TranslationMask? SwapMap;
             #endregion
 
             #region Ctors
@@ -359,6 +467,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
+                ret.Add((SwapMap == null ? DefaultOn : !SwapMap.GetCrystal().CopyNothing, SwapMap?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -512,6 +621,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
         /// </summary>
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
+        new ExtendedList<ObjectSwapItem> SwapMap { get; }
     }
 
     public partial interface IObjectSwapInternal :
@@ -538,6 +648,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IVirtualMachineAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
+        IReadOnlyList<IObjectSwapItemGetter> SwapMap { get; }
 
     }
 
@@ -717,6 +828,7 @@ namespace Mutagen.Bethesda.Starfield
         Version2 = 7,
         StarfieldMajorRecordFlags = 8,
         VirtualMachineAdapter = 9,
+        SwapMap = 10,
     }
     #endregion
 
@@ -727,9 +839,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 1;
+        public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 11;
 
         public static readonly Type MaskType = typeof(ObjectSwap.Mask<>);
 
@@ -763,7 +875,9 @@ namespace Mutagen.Bethesda.Starfield
             var all = RecordCollection.Factory(
                 RecordTypes.OSWP,
                 RecordTypes.VMAD,
-                RecordTypes.XXXX);
+                RecordTypes.XXXX,
+                RecordTypes.KNAM,
+                RecordTypes.VNAM);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -809,6 +923,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
+            item.SwapMap.Clear();
             base.Clear(item);
         }
         
@@ -827,6 +942,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
+            obj.SwapMap.RemapLinks(mapping);
         }
         
         #endregion
@@ -899,6 +1015,10 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
+            ret.SwapMap = item.SwapMap.CollectionEqualsHelper(
+                rhs.SwapMap,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -952,6 +1072,20 @@ namespace Mutagen.Bethesda.Starfield
                 && item.VirtualMachineAdapter is {} VirtualMachineAdapterItem)
             {
                 VirtualMachineAdapterItem?.Print(sb, "VirtualMachineAdapter");
+            }
+            if (printMask?.SwapMap?.Overall ?? true)
+            {
+                sb.AppendLine("SwapMap =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.SwapMap)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
         }
         
@@ -1019,6 +1153,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isVirtualMachineAdapterEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)ObjectSwap_FieldIndex.SwapMap) ?? true))
+            {
+                if (!lhs.SwapMap.SequenceEqual(rhs.SwapMap, (l, r) => ((ObjectSwapItemCommon)((IObjectSwapItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)ObjectSwap_FieldIndex.SwapMap)))) return false;
+            }
             return true;
         }
         
@@ -1050,6 +1188,10 @@ namespace Mutagen.Bethesda.Starfield
             if (item.VirtualMachineAdapter is {} VirtualMachineAdapteritem)
             {
                 hash.Add(VirtualMachineAdapteritem);
+            }
+            foreach (var subItem in item.SwapMap)
+            {
+                hash.Add(subItem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1086,6 +1228,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     yield return item;
                 }
+            }
+            foreach (var item in obj.SwapMap.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             yield break;
         }
@@ -1198,6 +1344,30 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         item.VirtualMachineAdapter = default;
                     }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)ObjectSwap_FieldIndex.SwapMap) ?? true))
+            {
+                errorMask?.PushIndex((int)ObjectSwap_FieldIndex.SwapMap);
+                try
+                {
+                    item.SwapMap.SetTo(
+                        rhs.SwapMap
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -1385,6 +1555,17 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectSwapItemGetter>.Instance.Write(
+                writer: writer,
+                items: item.SwapMap,
+                transl: (MutagenWriter subWriter, IObjectSwapItemGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((ObjectSwapItemBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
         }
 
         public void Write(
@@ -1462,6 +1643,19 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ObjectSwap_FieldIndex.VirtualMachineAdapter;
                 }
+                case RecordTypeInts.KNAM:
+                case RecordTypeInts.VNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SwapMap");
+                    item.SwapMap.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectSwapItem>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: ObjectSwapItem_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: ObjectSwapItem.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)ObjectSwap_FieldIndex.SwapMap;
+                }
                 case RecordTypeInts.XXXX:
                 {
                     var overflowHeader = frame.ReadSubrecord();
@@ -1532,6 +1726,7 @@ namespace Mutagen.Bethesda.Starfield
         public IVirtualMachineAdapterGetter? VirtualMachineAdapter => _VirtualMachineAdapterLocation.HasValue ? VirtualMachineAdapterBinaryOverlay.VirtualMachineAdapterFactory(_recordData.Slice(_VirtualMachineAdapterLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_VirtualMachineAdapterLengthOverride)) : default;
         IAVirtualMachineAdapterGetter? IHaveVirtualMachineAdapterGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
+        public IReadOnlyList<IObjectSwapItemGetter> SwapMap { get; private set; } = [];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1610,6 +1805,16 @@ namespace Mutagen.Bethesda.Starfield
                         stream.Position += lastParsed.LengthOverride.Value;
                     }
                     return (int)ObjectSwap_FieldIndex.VirtualMachineAdapter;
+                }
+                case RecordTypeInts.KNAM:
+                case RecordTypeInts.VNAM:
+                {
+                    this.SwapMap = this.ParseRepeatedTypelessSubrecord<IObjectSwapItemGetter>(
+                        stream: stream,
+                        translationParams: translationParams,
+                        trigger: ObjectSwapItem_Registration.TriggerSpecs,
+                        factory: ObjectSwapItemBinaryOverlay.ObjectSwapItemFactory);
+                    return (int)ObjectSwap_FieldIndex.SwapMap;
                 }
                 case RecordTypeInts.XXXX:
                 {

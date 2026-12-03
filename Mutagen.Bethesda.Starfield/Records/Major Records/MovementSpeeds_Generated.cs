@@ -51,8 +51,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unknown
-        public Single Unknown { get; set; } = default(Single);
+        #region Stand
+        public Single Stand { get; set; } = default(Single);
         #endregion
         #region Walk
         public Single Walk { get; set; } = default(Single);
@@ -111,7 +111,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Unknown = initialValue;
+                this.Stand = initialValue;
                 this.Walk = initialValue;
                 this.Jog = initialValue;
                 this.Run = initialValue;
@@ -121,7 +121,7 @@ namespace Mutagen.Bethesda.Starfield
             }
 
             public Mask(
-                TItem Unknown,
+                TItem Stand,
                 TItem Walk,
                 TItem Jog,
                 TItem Run,
@@ -129,7 +129,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Acceleration,
                 TItem Deceleration)
             {
-                this.Unknown = Unknown;
+                this.Stand = Stand;
                 this.Walk = Walk;
                 this.Jog = Jog;
                 this.Run = Run;
@@ -147,7 +147,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown;
+            public TItem Stand;
             public TItem Walk;
             public TItem Jog;
             public TItem Run;
@@ -166,7 +166,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Stand, rhs.Stand)) return false;
                 if (!object.Equals(this.Walk, rhs.Walk)) return false;
                 if (!object.Equals(this.Jog, rhs.Jog)) return false;
                 if (!object.Equals(this.Run, rhs.Run)) return false;
@@ -178,7 +178,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown);
+                hash.Add(this.Stand);
                 hash.Add(this.Walk);
                 hash.Add(this.Jog);
                 hash.Add(this.Run);
@@ -193,7 +193,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Stand)) return false;
                 if (!eval(this.Walk)) return false;
                 if (!eval(this.Jog)) return false;
                 if (!eval(this.Run)) return false;
@@ -207,7 +207,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Stand)) return true;
                 if (eval(this.Walk)) return true;
                 if (eval(this.Jog)) return true;
                 if (eval(this.Run)) return true;
@@ -228,7 +228,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Unknown = eval(this.Unknown);
+                obj.Stand = eval(this.Stand);
                 obj.Walk = eval(this.Walk);
                 obj.Jog = eval(this.Jog);
                 obj.Run = eval(this.Run);
@@ -253,9 +253,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(MovementSpeeds.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Stand ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Stand, "Stand");
                     }
                     if (printMask?.Walk ?? true)
                     {
@@ -305,7 +305,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Unknown;
+            public Exception? Stand;
             public Exception? Walk;
             public Exception? Jog;
             public Exception? Run;
@@ -320,8 +320,8 @@ namespace Mutagen.Bethesda.Starfield
                 MovementSpeeds_FieldIndex enu = (MovementSpeeds_FieldIndex)index;
                 switch (enu)
                 {
-                    case MovementSpeeds_FieldIndex.Unknown:
-                        return Unknown;
+                    case MovementSpeeds_FieldIndex.Stand:
+                        return Stand;
                     case MovementSpeeds_FieldIndex.Walk:
                         return Walk;
                     case MovementSpeeds_FieldIndex.Jog:
@@ -344,8 +344,8 @@ namespace Mutagen.Bethesda.Starfield
                 MovementSpeeds_FieldIndex enu = (MovementSpeeds_FieldIndex)index;
                 switch (enu)
                 {
-                    case MovementSpeeds_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case MovementSpeeds_FieldIndex.Stand:
+                        this.Stand = ex;
                         break;
                     case MovementSpeeds_FieldIndex.Walk:
                         this.Walk = ex;
@@ -375,8 +375,8 @@ namespace Mutagen.Bethesda.Starfield
                 MovementSpeeds_FieldIndex enu = (MovementSpeeds_FieldIndex)index;
                 switch (enu)
                 {
-                    case MovementSpeeds_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case MovementSpeeds_FieldIndex.Stand:
+                        this.Stand = (Exception?)obj;
                         break;
                     case MovementSpeeds_FieldIndex.Walk:
                         this.Walk = (Exception?)obj;
@@ -404,7 +404,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown != null) return true;
+                if (Stand != null) return true;
                 if (Walk != null) return true;
                 if (Jog != null) return true;
                 if (Run != null) return true;
@@ -437,7 +437,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Stand, "Stand");
                 }
                 {
                     sb.AppendItem(Walk, "Walk");
@@ -465,7 +465,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Stand = this.Stand.Combine(rhs.Stand);
                 ret.Walk = this.Walk.Combine(rhs.Walk);
                 ret.Jog = this.Jog.Combine(rhs.Jog);
                 ret.Run = this.Run.Combine(rhs.Run);
@@ -495,7 +495,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Unknown;
+            public bool Stand;
             public bool Walk;
             public bool Jog;
             public bool Run;
@@ -511,7 +511,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Unknown = defaultOn;
+                this.Stand = defaultOn;
                 this.Walk = defaultOn;
                 this.Jog = defaultOn;
                 this.Run = defaultOn;
@@ -533,7 +533,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Unknown, null));
+                ret.Add((Stand, null));
                 ret.Add((Walk, null));
                 ret.Add((Jog, null));
                 ret.Add((Run, null));
@@ -612,7 +612,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IMovementSpeeds>,
         IMovementSpeedsGetter
     {
-        new Single Unknown { get; set; }
+        new Single Stand { get; set; }
         new Single Walk { get; set; }
         new Single Jog { get; set; }
         new Single Run { get; set; }
@@ -633,7 +633,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => MovementSpeeds_Registration.Instance;
-        Single Unknown { get; }
+        Single Stand { get; }
         Single Walk { get; }
         Single Jog { get; }
         Single Run { get; }
@@ -809,7 +809,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum MovementSpeeds_FieldIndex
     {
-        Unknown = 0,
+        Stand = 0,
         Walk = 1,
         Jog = 2,
         Run = 3,
@@ -894,7 +894,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IMovementSpeeds item)
         {
             ClearPartial();
-            item.Unknown = default(Single);
+            item.Stand = default(Single);
             item.Walk = default(Single);
             item.Jog = default(Single);
             item.Run = default(Single);
@@ -950,7 +950,7 @@ namespace Mutagen.Bethesda.Starfield
             MovementSpeeds.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown = item.Unknown.EqualsWithin(rhs.Unknown);
+            ret.Stand = item.Stand.EqualsWithin(rhs.Stand);
             ret.Walk = item.Walk.EqualsWithin(rhs.Walk);
             ret.Jog = item.Jog.EqualsWithin(rhs.Jog);
             ret.Run = item.Run.EqualsWithin(rhs.Run);
@@ -1001,9 +1001,9 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             MovementSpeeds.Mask<bool>? printMask = null)
         {
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Stand ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Stand, "Stand");
             }
             if (printMask?.Walk ?? true)
             {
@@ -1038,9 +1038,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)MovementSpeeds_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MovementSpeeds_FieldIndex.Stand) ?? true))
             {
-                if (!lhs.Unknown.EqualsWithin(rhs.Unknown)) return false;
+                if (!lhs.Stand.EqualsWithin(rhs.Stand)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MovementSpeeds_FieldIndex.Walk) ?? true))
             {
@@ -1072,7 +1072,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IMovementSpeedsGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown);
+            hash.Add(item.Stand);
             hash.Add(item.Walk);
             hash.Add(item.Jog);
             hash.Add(item.Run);
@@ -1111,9 +1111,9 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)MovementSpeeds_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MovementSpeeds_FieldIndex.Stand) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Stand = rhs.Stand;
             }
             if ((copyMask?.GetShouldTranslate((int)MovementSpeeds_FieldIndex.Walk) ?? true))
             {
@@ -1249,7 +1249,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown);
+                item: item.Stand);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Walk);
@@ -1301,8 +1301,8 @@ namespace Mutagen.Bethesda.Starfield
             IMovementSpeeds item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Stand");
+            item.Stand = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Walk");
             item.Walk = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1387,7 +1387,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public Single Unknown => _structData.Slice(0x0, 0x4).Float();
+        public Single Stand => _structData.Slice(0x0, 0x4).Float();
         public Single Walk => _structData.Slice(0x4, 0x4).Float();
         public Single Jog => _structData.Slice(0x8, 0x4).Float();
         public Single Run => _structData.Slice(0xC, 0x4).Float();

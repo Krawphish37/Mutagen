@@ -762,10 +762,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IWeaponBarrelModelGetter> IWeaponGetter.WeaponBarrel => this.WeaponBarrel;
         #endregion
-        #region General
-        public TranslatedString? General { get; set; }
+        #region Abbreviation
+        public TranslatedString? Abbreviation { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ITranslatedStringGetter? IWeaponGetter.General => this.General;
+        ITranslatedStringGetter? IWeaponGetter.Abbreviation => this.Abbreviation;
         #endregion
         #region AttackSpeed
         public Weapon.AttackSpeedEnum AttackSpeed { get; set; } = default(Weapon.AttackSpeedEnum);
@@ -1104,7 +1104,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.BaseSpeed = initialValue;
                 this.AttackOxygenCost = initialValue;
                 this.WeaponBarrel = initialValue;
-                this.General = initialValue;
+                this.Abbreviation = initialValue;
                 this.AttackSpeed = initialValue;
                 this.MeleeBashDamage = initialValue;
                 this.MeleeReach = initialValue;
@@ -1283,7 +1283,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem BaseSpeed,
                 TItem AttackOxygenCost,
                 TItem WeaponBarrel,
-                TItem General,
+                TItem Abbreviation,
                 TItem AttackSpeed,
                 TItem MeleeBashDamage,
                 TItem MeleeReach,
@@ -1461,7 +1461,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.BaseSpeed = BaseSpeed;
                 this.AttackOxygenCost = AttackOxygenCost;
                 this.WeaponBarrel = WeaponBarrel;
-                this.General = General;
+                this.Abbreviation = Abbreviation;
                 this.AttackSpeed = AttackSpeed;
                 this.MeleeBashDamage = MeleeBashDamage;
                 this.MeleeReach = MeleeReach;
@@ -1639,7 +1639,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem BaseSpeed;
             public TItem AttackOxygenCost;
             public TItem WeaponBarrel;
-            public TItem General;
+            public TItem Abbreviation;
             public TItem AttackSpeed;
             public TItem MeleeBashDamage;
             public TItem MeleeReach;
@@ -1819,7 +1819,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.BaseSpeed, rhs.BaseSpeed)) return false;
                 if (!object.Equals(this.AttackOxygenCost, rhs.AttackOxygenCost)) return false;
                 if (!object.Equals(this.WeaponBarrel, rhs.WeaponBarrel)) return false;
-                if (!object.Equals(this.General, rhs.General)) return false;
+                if (!object.Equals(this.Abbreviation, rhs.Abbreviation)) return false;
                 if (!object.Equals(this.AttackSpeed, rhs.AttackSpeed)) return false;
                 if (!object.Equals(this.MeleeBashDamage, rhs.MeleeBashDamage)) return false;
                 if (!object.Equals(this.MeleeReach, rhs.MeleeReach)) return false;
@@ -1991,7 +1991,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.BaseSpeed);
                 hash.Add(this.AttackOxygenCost);
                 hash.Add(this.WeaponBarrel);
-                hash.Add(this.General);
+                hash.Add(this.Abbreviation);
                 hash.Add(this.AttackSpeed);
                 hash.Add(this.MeleeBashDamage);
                 hash.Add(this.MeleeReach);
@@ -2277,7 +2277,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.BaseSpeed)) return false;
                 if (!eval(this.AttackOxygenCost)) return false;
                 if (!eval(this.WeaponBarrel)) return false;
-                if (!eval(this.General)) return false;
+                if (!eval(this.Abbreviation)) return false;
                 if (!eval(this.AttackSpeed)) return false;
                 if (!eval(this.MeleeBashDamage)) return false;
                 if (!eval(this.MeleeReach)) return false;
@@ -2565,7 +2565,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.BaseSpeed)) return true;
                 if (eval(this.AttackOxygenCost)) return true;
                 if (eval(this.WeaponBarrel)) return true;
-                if (eval(this.General)) return true;
+                if (eval(this.Abbreviation)) return true;
                 if (eval(this.AttackSpeed)) return true;
                 if (eval(this.MeleeBashDamage)) return true;
                 if (eval(this.MeleeReach)) return true;
@@ -2819,7 +2819,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.BaseSpeed = eval(this.BaseSpeed);
                 obj.AttackOxygenCost = eval(this.AttackOxygenCost);
                 obj.WeaponBarrel = eval(this.WeaponBarrel);
-                obj.General = eval(this.General);
+                obj.Abbreviation = eval(this.Abbreviation);
                 obj.AttackSpeed = eval(this.AttackSpeed);
                 obj.MeleeBashDamage = eval(this.MeleeBashDamage);
                 obj.MeleeReach = eval(this.MeleeReach);
@@ -3449,9 +3449,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(WeaponBarrel, "WeaponBarrel");
                     }
-                    if (printMask?.General ?? true)
+                    if (printMask?.Abbreviation ?? true)
                     {
-                        sb.AppendItem(General, "General");
+                        sb.AppendItem(Abbreviation, "Abbreviation");
                     }
                     if (printMask?.AttackSpeed ?? true)
                     {
@@ -3762,7 +3762,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? BaseSpeed;
             public Exception? AttackOxygenCost;
             public Exception? WeaponBarrel;
-            public Exception? General;
+            public Exception? Abbreviation;
             public Exception? AttackSpeed;
             public Exception? MeleeBashDamage;
             public Exception? MeleeReach;
@@ -4059,8 +4059,8 @@ namespace Mutagen.Bethesda.Starfield
                         return AttackOxygenCost;
                     case Weapon_FieldIndex.WeaponBarrel:
                         return WeaponBarrel;
-                    case Weapon_FieldIndex.General:
-                        return General;
+                    case Weapon_FieldIndex.Abbreviation:
+                        return Abbreviation;
                     case Weapon_FieldIndex.AttackSpeed:
                         return AttackSpeed;
                     case Weapon_FieldIndex.MeleeBashDamage:
@@ -4525,8 +4525,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.WeaponBarrel:
                         this.WeaponBarrel = ex;
                         break;
-                    case Weapon_FieldIndex.General:
-                        this.General = ex;
+                    case Weapon_FieldIndex.Abbreviation:
+                        this.Abbreviation = ex;
                         break;
                     case Weapon_FieldIndex.AttackSpeed:
                         this.AttackSpeed = ex;
@@ -5037,8 +5037,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.WeaponBarrel:
                         this.WeaponBarrel = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.General:
-                        this.General = (Exception?)obj;
+                    case Weapon_FieldIndex.Abbreviation:
+                        this.Abbreviation = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.AttackSpeed:
                         this.AttackSpeed = (Exception?)obj;
@@ -5303,7 +5303,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (BaseSpeed != null) return true;
                 if (AttackOxygenCost != null) return true;
                 if (WeaponBarrel != null) return true;
-                if (General != null) return true;
+                if (Abbreviation != null) return true;
                 if (AttackSpeed != null) return true;
                 if (MeleeBashDamage != null) return true;
                 if (MeleeReach != null) return true;
@@ -5792,7 +5792,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(WeaponBarrel, "WeaponBarrel");
                 }
                 {
-                    sb.AppendItem(General, "General");
+                    sb.AppendItem(Abbreviation, "Abbreviation");
                 }
                 {
                     sb.AppendItem(AttackSpeed, "AttackSpeed");
@@ -6054,7 +6054,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.BaseSpeed = this.BaseSpeed.Combine(rhs.BaseSpeed);
                 ret.AttackOxygenCost = this.AttackOxygenCost.Combine(rhs.AttackOxygenCost);
                 ret.WeaponBarrel = this.WeaponBarrel.Combine(rhs.WeaponBarrel);
-                ret.General = this.General.Combine(rhs.General);
+                ret.Abbreviation = this.Abbreviation.Combine(rhs.Abbreviation);
                 ret.AttackSpeed = this.AttackSpeed.Combine(rhs.AttackSpeed);
                 ret.MeleeBashDamage = this.MeleeBashDamage.Combine(rhs.MeleeBashDamage);
                 ret.MeleeReach = this.MeleeReach.Combine(rhs.MeleeReach);
@@ -6243,7 +6243,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool BaseSpeed;
             public bool AttackOxygenCost;
             public bool WeaponBarrel;
-            public bool General;
+            public bool Abbreviation;
             public bool AttackSpeed;
             public bool MeleeBashDamage;
             public bool MeleeReach;
@@ -6401,7 +6401,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.BaseSpeed = defaultOn;
                 this.AttackOxygenCost = defaultOn;
                 this.WeaponBarrel = defaultOn;
-                this.General = defaultOn;
+                this.Abbreviation = defaultOn;
                 this.AttackSpeed = defaultOn;
                 this.MeleeBashDamage = defaultOn;
                 this.MeleeReach = defaultOn;
@@ -6574,7 +6574,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((BaseSpeed, null));
                 ret.Add((AttackOxygenCost, null));
                 ret.Add((WeaponBarrel, null));
-                ret.Add((General, null));
+                ret.Add((Abbreviation, null));
                 ret.Add((AttackSpeed, null));
                 ret.Add((MeleeBashDamage, null));
                 ret.Add((MeleeReach, null));
@@ -6931,7 +6931,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single BaseSpeed { get; set; }
         new Single AttackOxygenCost { get; set; }
         new IFormLink<IWeaponBarrelModelGetter> WeaponBarrel { get; set; }
-        new TranslatedString? General { get; set; }
+        new TranslatedString? Abbreviation { get; set; }
         new Weapon.AttackSpeedEnum AttackSpeed { get; set; }
         new Single MeleeBashDamage { get; set; }
         new Single MeleeReach { get; set; }
@@ -7164,7 +7164,7 @@ namespace Mutagen.Bethesda.Starfield
         Single BaseSpeed { get; }
         Single AttackOxygenCost { get; }
         IFormLinkGetter<IWeaponBarrelModelGetter> WeaponBarrel { get; }
-        ITranslatedStringGetter? General { get; }
+        ITranslatedStringGetter? Abbreviation { get; }
         Weapon.AttackSpeedEnum AttackSpeed { get; }
         Single MeleeBashDamage { get; }
         Single MeleeReach { get; }
@@ -7513,7 +7513,7 @@ namespace Mutagen.Bethesda.Starfield
         BaseSpeed = 128,
         AttackOxygenCost = 129,
         WeaponBarrel = 130,
-        General = 131,
+        Abbreviation = 131,
         AttackSpeed = 132,
         MeleeBashDamage = 133,
         MeleeReach = 134,
@@ -7826,7 +7826,7 @@ namespace Mutagen.Bethesda.Starfield
             item.BaseSpeed = default(Single);
             item.AttackOxygenCost = default(Single);
             item.WeaponBarrel.Clear();
-            item.General = default;
+            item.Abbreviation = default;
             item.AttackSpeed = default(Weapon.AttackSpeedEnum);
             item.MeleeBashDamage = default(Single);
             item.MeleeReach = default(Single);
@@ -8199,7 +8199,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.BaseSpeed = item.BaseSpeed.EqualsWithin(rhs.BaseSpeed);
             ret.AttackOxygenCost = item.AttackOxygenCost.EqualsWithin(rhs.AttackOxygenCost);
             ret.WeaponBarrel = item.WeaponBarrel.Equals(rhs.WeaponBarrel);
-            ret.General = object.Equals(item.General, rhs.General);
+            ret.Abbreviation = object.Equals(item.Abbreviation, rhs.Abbreviation);
             ret.AttackSpeed = item.AttackSpeed == rhs.AttackSpeed;
             ret.MeleeBashDamage = item.MeleeBashDamage.EqualsWithin(rhs.MeleeBashDamage);
             ret.MeleeReach = item.MeleeReach.EqualsWithin(rhs.MeleeReach);
@@ -8850,10 +8850,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.WeaponBarrel.FormKey, "WeaponBarrel");
             }
-            if ((printMask?.General ?? true)
-                && item.General is {} GeneralItem)
+            if ((printMask?.Abbreviation ?? true)
+                && item.Abbreviation is {} AbbreviationItem)
             {
-                sb.AppendItem(GeneralItem, "General");
+                sb.AppendItem(AbbreviationItem, "Abbreviation");
             }
             if (printMask?.AttackSpeed ?? true)
             {
@@ -9635,9 +9635,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.WeaponBarrel.Equals(rhs.WeaponBarrel)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.General) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.Abbreviation) ?? true))
             {
-                if (!object.Equals(lhs.General, rhs.General)) return false;
+                if (!object.Equals(lhs.Abbreviation, rhs.Abbreviation)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttackSpeed) ?? true))
             {
@@ -10029,9 +10029,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.BaseSpeed);
             hash.Add(item.AttackOxygenCost);
             hash.Add(item.WeaponBarrel);
-            if (item.General is {} Generalitem)
+            if (item.Abbreviation is {} Abbreviationitem)
             {
-                hash.Add(Generalitem);
+                hash.Add(Abbreviationitem);
             }
             hash.Add(item.AttackSpeed);
             hash.Add(item.MeleeBashDamage);
@@ -11275,9 +11275,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.WeaponBarrel.SetTo(rhs.WeaponBarrel.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.General) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.Abbreviation) ?? true))
             {
-                item.General = rhs.General?.DeepCopy();
+                item.Abbreviation = rhs.Abbreviation?.DeepCopy();
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttackSpeed) ?? true))
             {
@@ -12090,7 +12090,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.General,
+                item: item.Abbreviation,
                 header: translationParams.ConvertToCustom(RecordTypes.WABB),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
@@ -13049,16 +13049,16 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WABB:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "General");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Abbreviation");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.General = StringBinaryTranslation.Instance.Parse(
+                    item.Abbreviation = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         eager: true,
                         source: StringsSource.Normal,
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.General;
+                    return (int)Weapon_FieldIndex.Abbreviation;
                 }
                 case RecordTypeInts.WMEL:
                 {
@@ -13944,9 +13944,9 @@ namespace Mutagen.Bethesda.Starfield
         private bool _WeaponBarrel_IsSet => _WGENLocation.HasValue && _WGENLocation!.Value.Max - _WeaponBarrelLocation + 1 >= 4;
         public IFormLinkGetter<IWeaponBarrelModelGetter> WeaponBarrel => _WeaponBarrel_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IWeaponBarrelModelGetter>(_package, _recordData.Span.Slice(_WeaponBarrelLocation, 0x4), isSet: _WeaponBarrel_IsSet) : FormLink<IWeaponBarrelModelGetter>.Null;
         #endregion
-        #region General
-        private int? _GeneralLocation;
-        public ITranslatedStringGetter? General => _GeneralLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _GeneralLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region Abbreviation
+        private int? _AbbreviationLocation;
+        public ITranslatedStringGetter? Abbreviation => _AbbreviationLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _AbbreviationLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
         private RangeInt32? _WMELLocation;
         #region AttackSpeed
@@ -14510,8 +14510,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.WABB:
                 {
-                    _GeneralLocation = (stream.Position - offset);
-                    return (int)Weapon_FieldIndex.General;
+                    _AbbreviationLocation = (stream.Position - offset);
+                    return (int)Weapon_FieldIndex.Abbreviation;
                 }
                 case RecordTypeInts.WMEL:
                 {

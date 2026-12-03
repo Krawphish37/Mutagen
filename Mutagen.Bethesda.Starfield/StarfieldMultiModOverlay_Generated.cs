@@ -1076,7 +1076,7 @@ internal class MergedStarfieldModHeader : IStarfieldModHeaderGetter
     public String? Branch => _sources[0].Branch;
     public Int32? INTV => _sources[0].INTV;
     public Int32? InteriorCellCount => _sources[0].InteriorCellCount;
-    public ReadOnlyMemorySlice<Byte>? CHGL => _sources[0].CHGL;
+    public UInt32? Changelist => _sources[0].Changelist;
 
     public ILoquiRegistration Registration => IStarfieldModHeaderGetter.StaticRegistration;
     public object CommonInstance() => StarfieldModHeaderCommon.Instance;

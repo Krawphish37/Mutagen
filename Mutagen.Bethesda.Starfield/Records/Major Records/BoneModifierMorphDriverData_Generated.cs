@@ -63,7 +63,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single OuterRadius { get; set; } = default(Single);
         #endregion
         #region Axis
-        public Axis Axis { get; set; } = default(Axis);
+        public BoneModifierAxis Axis { get; set; } = default(BoneModifierAxis);
         #endregion
 
         #region To String
@@ -511,7 +511,7 @@ namespace Mutagen.Bethesda.Starfield
         new P3Float Vector { get; set; }
         new Single InnerRadius { get; set; }
         new Single OuterRadius { get; set; }
-        new Axis Axis { get; set; }
+        new BoneModifierAxis Axis { get; set; }
     }
 
     public partial interface IBoneModifierMorphDriverDataGetter :
@@ -523,7 +523,7 @@ namespace Mutagen.Bethesda.Starfield
         P3Float Vector { get; }
         Single InnerRadius { get; }
         Single OuterRadius { get; }
-        Axis Axis { get; }
+        BoneModifierAxis Axis { get; }
 
     }
 
@@ -756,7 +756,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Vector = default(P3Float);
             item.InnerRadius = default(Single);
             item.OuterRadius = default(Single);
-            item.Axis = default(Axis);
+            item.Axis = default(BoneModifierAxis);
             base.Clear(item);
         }
         
@@ -1146,7 +1146,7 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.OuterRadius);
-            EnumBinaryTranslation<Axis, MutagenFrame, MutagenWriter>.Instance.Write(
+            EnumBinaryTranslation<BoneModifierAxis, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Axis,
                 length: 1);
@@ -1207,7 +1207,7 @@ namespace Mutagen.Bethesda.Starfield
             item.OuterRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Axis");
-            item.Axis = EnumBinaryTranslation<Axis, MutagenFrame, MutagenWriter>.Instance.Parse(
+            item.Axis = EnumBinaryTranslation<BoneModifierAxis, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1260,7 +1260,7 @@ namespace Mutagen.Bethesda.Starfield
         public P3Float Vector => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(TargetEndingPos + 0x4, 0xC));
         public Single InnerRadius => _structData.Slice(TargetEndingPos + 0x10, 0x4).Float();
         public Single OuterRadius => _structData.Slice(TargetEndingPos + 0x14, 0x4).Float();
-        public Axis Axis => (Axis)_structData.Span.Slice(TargetEndingPos + 0x18, 0x1)[0];
+        public BoneModifierAxis Axis => (BoneModifierAxis)_structData.Span.Slice(TargetEndingPos + 0x18, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -72,14 +72,14 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IVolumesMatrixGetter IVolumesComponentItemGetter.Translation => Translation;
         #endregion
-        #region Unknown1
-        public Single Unknown1 { get; set; } = default(Single);
+        #region ScaleX
+        public Single ScaleX { get; set; } = default(Single);
         #endregion
-        #region Unknown2
-        public Single Unknown2 { get; set; } = default(Single);
+        #region ScaleY
+        public Single ScaleY { get; set; } = default(Single);
         #endregion
-        #region Unknown3
-        public Single Unknown3 { get; set; } = default(Single);
+        #region ScaleZ
+        public Single ScaleZ { get; set; } = default(Single);
         #endregion
         #region Ender
         public AVolumesUnknownEnder Ender { get; set; } = default!;
@@ -129,9 +129,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.Row1 = new MaskItem<TItem, VolumesMatrix.Mask<TItem>?>(initialValue, new VolumesMatrix.Mask<TItem>(initialValue));
                 this.Row2 = new MaskItem<TItem, VolumesMatrix.Mask<TItem>?>(initialValue, new VolumesMatrix.Mask<TItem>(initialValue));
                 this.Translation = new MaskItem<TItem, VolumesMatrix.Mask<TItem>?>(initialValue, new VolumesMatrix.Mask<TItem>(initialValue));
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
-                this.Unknown3 = initialValue;
+                this.ScaleX = initialValue;
+                this.ScaleY = initialValue;
+                this.ScaleZ = initialValue;
                 this.Ender = new MaskItem<TItem, AVolumesUnknownEnder.Mask<TItem>?>(initialValue, new AVolumesUnknownEnder.Mask<TItem>(initialValue));
             }
 
@@ -140,18 +140,18 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Row1,
                 TItem Row2,
                 TItem Translation,
-                TItem Unknown1,
-                TItem Unknown2,
-                TItem Unknown3,
+                TItem ScaleX,
+                TItem ScaleY,
+                TItem ScaleZ,
                 TItem Ender)
             {
                 this.Row0 = new MaskItem<TItem, VolumesMatrix.Mask<TItem>?>(Row0, new VolumesMatrix.Mask<TItem>(Row0));
                 this.Row1 = new MaskItem<TItem, VolumesMatrix.Mask<TItem>?>(Row1, new VolumesMatrix.Mask<TItem>(Row1));
                 this.Row2 = new MaskItem<TItem, VolumesMatrix.Mask<TItem>?>(Row2, new VolumesMatrix.Mask<TItem>(Row2));
                 this.Translation = new MaskItem<TItem, VolumesMatrix.Mask<TItem>?>(Translation, new VolumesMatrix.Mask<TItem>(Translation));
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
-                this.Unknown3 = Unknown3;
+                this.ScaleX = ScaleX;
+                this.ScaleY = ScaleY;
+                this.ScaleZ = ScaleZ;
                 this.Ender = new MaskItem<TItem, AVolumesUnknownEnder.Mask<TItem>?>(Ender, new AVolumesUnknownEnder.Mask<TItem>(Ender));
             }
 
@@ -168,9 +168,9 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, VolumesMatrix.Mask<TItem>?>? Row1 { get; set; }
             public MaskItem<TItem, VolumesMatrix.Mask<TItem>?>? Row2 { get; set; }
             public MaskItem<TItem, VolumesMatrix.Mask<TItem>?>? Translation { get; set; }
-            public TItem Unknown1;
-            public TItem Unknown2;
-            public TItem Unknown3;
+            public TItem ScaleX;
+            public TItem ScaleY;
+            public TItem ScaleZ;
             public MaskItem<TItem, AVolumesUnknownEnder.Mask<TItem>?>? Ender { get; set; }
             #endregion
 
@@ -188,9 +188,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Row1, rhs.Row1)) return false;
                 if (!object.Equals(this.Row2, rhs.Row2)) return false;
                 if (!object.Equals(this.Translation, rhs.Translation)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.ScaleX, rhs.ScaleX)) return false;
+                if (!object.Equals(this.ScaleY, rhs.ScaleY)) return false;
+                if (!object.Equals(this.ScaleZ, rhs.ScaleZ)) return false;
                 if (!object.Equals(this.Ender, rhs.Ender)) return false;
                 return true;
             }
@@ -201,9 +201,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Row1);
                 hash.Add(this.Row2);
                 hash.Add(this.Translation);
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
-                hash.Add(this.Unknown3);
+                hash.Add(this.ScaleX);
+                hash.Add(this.ScaleY);
+                hash.Add(this.ScaleZ);
                 hash.Add(this.Ender);
                 return hash.ToHashCode();
             }
@@ -233,9 +233,9 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Translation.Overall)) return false;
                     if (this.Translation.Specific != null && !this.Translation.Specific.All(eval)) return false;
                 }
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.ScaleX)) return false;
+                if (!eval(this.ScaleY)) return false;
+                if (!eval(this.ScaleZ)) return false;
                 if (Ender != null)
                 {
                     if (!eval(this.Ender.Overall)) return false;
@@ -268,9 +268,9 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Translation.Overall)) return true;
                     if (this.Translation.Specific != null && this.Translation.Specific.Any(eval)) return true;
                 }
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
-                if (eval(this.Unknown3)) return true;
+                if (eval(this.ScaleX)) return true;
+                if (eval(this.ScaleY)) return true;
+                if (eval(this.ScaleZ)) return true;
                 if (Ender != null)
                 {
                     if (eval(this.Ender.Overall)) return true;
@@ -294,9 +294,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Row1 = this.Row1 == null ? null : new MaskItem<R, VolumesMatrix.Mask<R>?>(eval(this.Row1.Overall), this.Row1.Specific?.Translate(eval));
                 obj.Row2 = this.Row2 == null ? null : new MaskItem<R, VolumesMatrix.Mask<R>?>(eval(this.Row2.Overall), this.Row2.Specific?.Translate(eval));
                 obj.Translation = this.Translation == null ? null : new MaskItem<R, VolumesMatrix.Mask<R>?>(eval(this.Translation.Overall), this.Translation.Specific?.Translate(eval));
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
-                obj.Unknown3 = eval(this.Unknown3);
+                obj.ScaleX = eval(this.ScaleX);
+                obj.ScaleY = eval(this.ScaleY);
+                obj.ScaleZ = eval(this.ScaleZ);
                 obj.Ender = this.Ender == null ? null : new MaskItem<R, AVolumesUnknownEnder.Mask<R>?>(eval(this.Ender.Overall), this.Ender.Specific?.Translate(eval));
             }
             #endregion
@@ -332,17 +332,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Translation?.Print(sb);
                     }
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.ScaleX ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(ScaleX, "ScaleX");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.ScaleY ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(ScaleY, "ScaleY");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.ScaleZ ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(ScaleZ, "ScaleZ");
                     }
                     if (printMask?.Ender?.Overall ?? true)
                     {
@@ -376,9 +376,9 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, VolumesMatrix.ErrorMask?>? Row1;
             public MaskItem<Exception?, VolumesMatrix.ErrorMask?>? Row2;
             public MaskItem<Exception?, VolumesMatrix.ErrorMask?>? Translation;
-            public Exception? Unknown1;
-            public Exception? Unknown2;
-            public Exception? Unknown3;
+            public Exception? ScaleX;
+            public Exception? ScaleY;
+            public Exception? ScaleZ;
             public MaskItem<Exception?, AVolumesUnknownEnder.ErrorMask?>? Ender;
             #endregion
 
@@ -396,12 +396,12 @@ namespace Mutagen.Bethesda.Starfield
                         return Row2;
                     case VolumesComponentItem_FieldIndex.Translation:
                         return Translation;
-                    case VolumesComponentItem_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case VolumesComponentItem_FieldIndex.Unknown2:
-                        return Unknown2;
-                    case VolumesComponentItem_FieldIndex.Unknown3:
-                        return Unknown3;
+                    case VolumesComponentItem_FieldIndex.ScaleX:
+                        return ScaleX;
+                    case VolumesComponentItem_FieldIndex.ScaleY:
+                        return ScaleY;
+                    case VolumesComponentItem_FieldIndex.ScaleZ:
+                        return ScaleZ;
                     case VolumesComponentItem_FieldIndex.Ender:
                         return Ender;
                     default:
@@ -426,14 +426,14 @@ namespace Mutagen.Bethesda.Starfield
                     case VolumesComponentItem_FieldIndex.Translation:
                         this.Translation = new MaskItem<Exception?, VolumesMatrix.ErrorMask?>(ex, null);
                         break;
-                    case VolumesComponentItem_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case VolumesComponentItem_FieldIndex.ScaleX:
+                        this.ScaleX = ex;
                         break;
-                    case VolumesComponentItem_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case VolumesComponentItem_FieldIndex.ScaleY:
+                        this.ScaleY = ex;
                         break;
-                    case VolumesComponentItem_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case VolumesComponentItem_FieldIndex.ScaleZ:
+                        this.ScaleZ = ex;
                         break;
                     case VolumesComponentItem_FieldIndex.Ender:
                         this.Ender = new MaskItem<Exception?, AVolumesUnknownEnder.ErrorMask?>(ex, null);
@@ -460,14 +460,14 @@ namespace Mutagen.Bethesda.Starfield
                     case VolumesComponentItem_FieldIndex.Translation:
                         this.Translation = (MaskItem<Exception?, VolumesMatrix.ErrorMask?>?)obj;
                         break;
-                    case VolumesComponentItem_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case VolumesComponentItem_FieldIndex.ScaleX:
+                        this.ScaleX = (Exception?)obj;
                         break;
-                    case VolumesComponentItem_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case VolumesComponentItem_FieldIndex.ScaleY:
+                        this.ScaleY = (Exception?)obj;
                         break;
-                    case VolumesComponentItem_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case VolumesComponentItem_FieldIndex.ScaleZ:
+                        this.ScaleZ = (Exception?)obj;
                         break;
                     case VolumesComponentItem_FieldIndex.Ender:
                         this.Ender = (MaskItem<Exception?, AVolumesUnknownEnder.ErrorMask?>?)obj;
@@ -484,9 +484,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (Row1 != null) return true;
                 if (Row2 != null) return true;
                 if (Translation != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
-                if (Unknown3 != null) return true;
+                if (ScaleX != null) return true;
+                if (ScaleY != null) return true;
+                if (ScaleZ != null) return true;
                 if (Ender != null) return true;
                 return false;
             }
@@ -518,13 +518,13 @@ namespace Mutagen.Bethesda.Starfield
                 Row2?.Print(sb);
                 Translation?.Print(sb);
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(ScaleX, "ScaleX");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(ScaleY, "ScaleY");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(ScaleZ, "ScaleZ");
                 }
                 Ender?.Print(sb);
             }
@@ -539,9 +539,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Row1 = this.Row1.Combine(rhs.Row1, (l, r) => l.Combine(r));
                 ret.Row2 = this.Row2.Combine(rhs.Row2, (l, r) => l.Combine(r));
                 ret.Translation = this.Translation.Combine(rhs.Translation, (l, r) => l.Combine(r));
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.ScaleX = this.ScaleX.Combine(rhs.ScaleX);
+                ret.ScaleY = this.ScaleY.Combine(rhs.ScaleY);
+                ret.ScaleZ = this.ScaleZ.Combine(rhs.ScaleZ);
                 ret.Ender = this.Ender.Combine(rhs.Ender, (l, r) => l.Combine(r));
                 return ret;
             }
@@ -570,9 +570,9 @@ namespace Mutagen.Bethesda.Starfield
             public VolumesMatrix.TranslationMask? Row1;
             public VolumesMatrix.TranslationMask? Row2;
             public VolumesMatrix.TranslationMask? Translation;
-            public bool Unknown1;
-            public bool Unknown2;
-            public bool Unknown3;
+            public bool ScaleX;
+            public bool ScaleY;
+            public bool ScaleZ;
             public AVolumesUnknownEnder.TranslationMask? Ender;
             #endregion
 
@@ -583,9 +583,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
-                this.Unknown3 = defaultOn;
+                this.ScaleX = defaultOn;
+                this.ScaleY = defaultOn;
+                this.ScaleZ = defaultOn;
             }
 
             #endregion
@@ -605,9 +605,9 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Row1 != null ? Row1.OnOverall : DefaultOn, Row1?.GetCrystal()));
                 ret.Add((Row2 != null ? Row2.OnOverall : DefaultOn, Row2?.GetCrystal()));
                 ret.Add((Translation != null ? Translation.OnOverall : DefaultOn, Translation?.GetCrystal()));
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
-                ret.Add((Unknown3, null));
+                ret.Add((ScaleX, null));
+                ret.Add((ScaleY, null));
+                ret.Add((ScaleZ, null));
                 ret.Add((Ender != null ? Ender.OnOverall : DefaultOn, Ender?.GetCrystal()));
             }
 
@@ -685,9 +685,9 @@ namespace Mutagen.Bethesda.Starfield
         new VolumesMatrix Row1 { get; set; }
         new VolumesMatrix Row2 { get; set; }
         new VolumesMatrix Translation { get; set; }
-        new Single Unknown1 { get; set; }
-        new Single Unknown2 { get; set; }
-        new Single Unknown3 { get; set; }
+        new Single ScaleX { get; set; }
+        new Single ScaleY { get; set; }
+        new Single ScaleZ { get; set; }
         new AVolumesUnknownEnder Ender { get; set; }
     }
 
@@ -707,9 +707,9 @@ namespace Mutagen.Bethesda.Starfield
         IVolumesMatrixGetter Row1 { get; }
         IVolumesMatrixGetter Row2 { get; }
         IVolumesMatrixGetter Translation { get; }
-        Single Unknown1 { get; }
-        Single Unknown2 { get; }
-        Single Unknown3 { get; }
+        Single ScaleX { get; }
+        Single ScaleY { get; }
+        Single ScaleZ { get; }
         IAVolumesUnknownEnderGetter Ender { get; }
 
     }
@@ -884,9 +884,9 @@ namespace Mutagen.Bethesda.Starfield
         Row1 = 1,
         Row2 = 2,
         Translation = 3,
-        Unknown1 = 4,
-        Unknown2 = 5,
-        Unknown3 = 6,
+        ScaleX = 4,
+        ScaleY = 5,
+        ScaleZ = 6,
         Ender = 7,
     }
     #endregion
@@ -970,9 +970,9 @@ namespace Mutagen.Bethesda.Starfield
             item.Row1.Clear();
             item.Row2.Clear();
             item.Translation.Clear();
-            item.Unknown1 = default(Single);
-            item.Unknown2 = default(Single);
-            item.Unknown3 = default(Single);
+            item.ScaleX = default(Single);
+            item.ScaleY = default(Single);
+            item.ScaleZ = default(Single);
             item.Ender.Clear();
         }
         
@@ -1027,9 +1027,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.Row1 = MaskItemExt.Factory(item.Row1.GetEqualsMask(rhs.Row1, include), include);
             ret.Row2 = MaskItemExt.Factory(item.Row2.GetEqualsMask(rhs.Row2, include), include);
             ret.Translation = MaskItemExt.Factory(item.Translation.GetEqualsMask(rhs.Translation, include), include);
-            ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
-            ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
-            ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
+            ret.ScaleX = item.ScaleX.EqualsWithin(rhs.ScaleX);
+            ret.ScaleY = item.ScaleY.EqualsWithin(rhs.ScaleY);
+            ret.ScaleZ = item.ScaleZ.EqualsWithin(rhs.ScaleZ);
             ret.Ender = MaskItemExt.Factory(item.Ender.GetEqualsMask(rhs.Ender, include), include);
         }
         
@@ -1091,17 +1091,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Translation?.Print(sb, "Translation");
             }
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.ScaleX ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.ScaleX, "ScaleX");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.ScaleY ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.ScaleY, "ScaleY");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.ScaleZ ?? true)
             {
-                sb.AppendItem(item.Unknown3, "Unknown3");
+                sb.AppendItem(item.ScaleZ, "ScaleZ");
             }
             if (printMask?.Ender?.Overall ?? true)
             {
@@ -1148,17 +1148,17 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isTranslationEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.ScaleX) ?? true))
             {
-                if (!lhs.Unknown1.EqualsWithin(rhs.Unknown1)) return false;
+                if (!lhs.ScaleX.EqualsWithin(rhs.ScaleX)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.ScaleY) ?? true))
             {
-                if (!lhs.Unknown2.EqualsWithin(rhs.Unknown2)) return false;
+                if (!lhs.ScaleY.EqualsWithin(rhs.ScaleY)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.ScaleZ) ?? true))
             {
-                if (!lhs.Unknown3.EqualsWithin(rhs.Unknown3)) return false;
+                if (!lhs.ScaleZ.EqualsWithin(rhs.ScaleZ)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Ender) ?? true))
             {
@@ -1178,9 +1178,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Row1);
             hash.Add(item.Row2);
             hash.Add(item.Translation);
-            hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
-            hash.Add(item.Unknown3);
+            hash.Add(item.ScaleX);
+            hash.Add(item.ScaleY);
+            hash.Add(item.ScaleZ);
             hash.Add(item.Ender);
             return hash.ToHashCode();
         }
@@ -1302,17 +1302,17 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.ScaleX) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.ScaleX = rhs.ScaleX;
             }
-            if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.ScaleY) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.ScaleY = rhs.ScaleY;
             }
-            if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.ScaleZ) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3;
+                item.ScaleZ = rhs.ScaleZ;
             }
             if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Ender) ?? true))
             {
@@ -1465,13 +1465,13 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown1);
+                item: item.ScaleX);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown2);
+                item: item.ScaleY);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown3);
+                item: item.ScaleZ);
             VolumesComponentItemBinaryWriteTranslation.WriteBinaryEnder(
                 writer: writer,
                 item: item);
@@ -1551,14 +1551,14 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Translation");
             item.Translation = Mutagen.Bethesda.Starfield.VolumesMatrix.CreateFromBinary(frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScaleX");
+            item.ScaleX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScaleY");
+            item.ScaleY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
-            item.Unknown3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScaleZ");
+            item.ScaleZ = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Ender");
             VolumesComponentItemBinaryCreateTranslation.FillBinaryEnderCustom(
@@ -1647,9 +1647,9 @@ namespace Mutagen.Bethesda.Starfield
         public IVolumesMatrixGetter Row1 => VolumesMatrixBinaryOverlay.VolumesMatrixFactory(_structData.Slice(0x14), _package, default(TypedParseParams));
         public IVolumesMatrixGetter Row2 => VolumesMatrixBinaryOverlay.VolumesMatrixFactory(_structData.Slice(0x24), _package, default(TypedParseParams));
         public IVolumesMatrixGetter Translation => VolumesMatrixBinaryOverlay.VolumesMatrixFactory(_structData.Slice(0x34), _package, default(TypedParseParams));
-        public Single Unknown1 => _structData.Slice(0x44, 0x4).Float();
-        public Single Unknown2 => _structData.Slice(0x48, 0x4).Float();
-        public Single Unknown3 => _structData.Slice(0x4C, 0x4).Float();
+        public Single ScaleX => _structData.Slice(0x44, 0x4).Float();
+        public Single ScaleY => _structData.Slice(0x48, 0x4).Float();
+        public Single ScaleZ => _structData.Slice(0x4C, 0x4).Float();
         #region Ender
         public partial IAVolumesUnknownEnderGetter GetEnderCustom(int location);
         public IAVolumesUnknownEnderGetter Ender => GetEnderCustom(location: 0x50);

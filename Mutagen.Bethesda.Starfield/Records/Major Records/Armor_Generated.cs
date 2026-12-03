@@ -173,6 +173,11 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IObjectEffectGetter> IArmorGetter.ObjectEffect => this.ObjectEffect;
         #endregion
+        #region EnchantmentAmount
+        public UInt16? EnchantmentAmount { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        UInt16? IArmorGetter.EnchantmentAmount => this.EnchantmentAmount;
+        #endregion
         #region WorldModel
         public IGenderedItem<Model?>? WorldModel { get; set; }
         IGenderedItemGetter<IModelGetter?>? IArmorGetter.WorldModel => this.WorldModel;
@@ -437,6 +442,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Name = initialValue;
                 this.ObjectEffect = initialValue;
+                this.EnchantmentAmount = initialValue;
                 this.WorldModel = new MaskItem<TItem, GenderedItem<MaskItem<TItem, Model.Mask<TItem>?>?>?>(initialValue, default);
                 this.FirstPersonFlags = initialValue;
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(initialValue, new Destructible.Mask<TItem>(initialValue));
@@ -481,6 +487,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Components,
                 TItem Name,
                 TItem ObjectEffect,
+                TItem EnchantmentAmount,
                 TItem WorldModel,
                 TItem FirstPersonFlags,
                 TItem Destructible,
@@ -524,6 +531,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Name = Name;
                 this.ObjectEffect = ObjectEffect;
+                this.EnchantmentAmount = EnchantmentAmount;
                 this.WorldModel = new MaskItem<TItem, GenderedItem<MaskItem<TItem, Model.Mask<TItem>?>?>?>(WorldModel, default);
                 this.FirstPersonFlags = FirstPersonFlags;
                 this.Destructible = new MaskItem<TItem, Destructible.Mask<TItem>?>(Destructible, new Destructible.Mask<TItem>(Destructible));
@@ -567,6 +575,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Name;
             public TItem ObjectEffect;
+            public TItem EnchantmentAmount;
             public MaskItem<TItem, GenderedItem<MaskItem<TItem, Model.Mask<TItem>?>?>?>? WorldModel;
             public TItem FirstPersonFlags;
             public MaskItem<TItem, Destructible.Mask<TItem>?>? Destructible { get; set; }
@@ -612,6 +621,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.ObjectEffect, rhs.ObjectEffect)) return false;
+                if (!object.Equals(this.EnchantmentAmount, rhs.EnchantmentAmount)) return false;
                 if (!object.Equals(this.WorldModel, rhs.WorldModel)) return false;
                 if (!object.Equals(this.FirstPersonFlags, rhs.FirstPersonFlags)) return false;
                 if (!object.Equals(this.Destructible, rhs.Destructible)) return false;
@@ -649,6 +659,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Components);
                 hash.Add(this.Name);
                 hash.Add(this.ObjectEffect);
+                hash.Add(this.EnchantmentAmount);
                 hash.Add(this.WorldModel);
                 hash.Add(this.FirstPersonFlags);
                 hash.Add(this.Destructible);
@@ -714,6 +725,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Name)) return false;
                 if (!eval(this.ObjectEffect)) return false;
+                if (!eval(this.EnchantmentAmount)) return false;
                 if (!GenderedItem.AllMask(
                     this.WorldModel,
                     eval: eval)) return false;
@@ -852,6 +864,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Name)) return true;
                 if (eval(this.ObjectEffect)) return true;
+                if (eval(this.EnchantmentAmount)) return true;
                 if (GenderedItem.AnyMask(
                     this.WorldModel,
                     eval: eval)) return true;
@@ -988,6 +1001,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.Name = eval(this.Name);
                 obj.ObjectEffect = eval(this.ObjectEffect);
+                obj.EnchantmentAmount = eval(this.EnchantmentAmount);
                 obj.WorldModel = GenderedItem.TranslateHelper(
                     this.WorldModel,
                     eval,
@@ -1144,6 +1158,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.ObjectEffect ?? true)
                     {
                         sb.AppendItem(ObjectEffect, "ObjectEffect");
+                    }
+                    if (printMask?.EnchantmentAmount ?? true)
+                    {
+                        sb.AppendItem(EnchantmentAmount, "EnchantmentAmount");
                     }
                     if (WorldModel != null
                         && (printMask?.WorldModel?.Overall ?? true))
@@ -1343,6 +1361,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Name;
             public Exception? ObjectEffect;
+            public Exception? EnchantmentAmount;
             public MaskItem<Exception?, GenderedItem<Exception?>?>? WorldModel;
             public Exception? FirstPersonFlags;
             public MaskItem<Exception?, Destructible.ErrorMask?>? Destructible;
@@ -1390,6 +1409,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Name;
                     case Armor_FieldIndex.ObjectEffect:
                         return ObjectEffect;
+                    case Armor_FieldIndex.EnchantmentAmount:
+                        return EnchantmentAmount;
                     case Armor_FieldIndex.WorldModel:
                         return WorldModel;
                     case Armor_FieldIndex.FirstPersonFlags:
@@ -1470,6 +1491,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Armor_FieldIndex.ObjectEffect:
                         this.ObjectEffect = ex;
+                        break;
+                    case Armor_FieldIndex.EnchantmentAmount:
+                        this.EnchantmentAmount = ex;
                         break;
                     case Armor_FieldIndex.WorldModel:
                         this.WorldModel = new MaskItem<Exception?, GenderedItem<Exception?>?>(ex, null);
@@ -1578,6 +1602,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Armor_FieldIndex.ObjectEffect:
                         this.ObjectEffect = (Exception?)obj;
                         break;
+                    case Armor_FieldIndex.EnchantmentAmount:
+                        this.EnchantmentAmount = (Exception?)obj;
+                        break;
                     case Armor_FieldIndex.WorldModel:
                         this.WorldModel = (MaskItem<Exception?, GenderedItem<Exception?>?>?)obj;
                         break;
@@ -1669,6 +1696,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Components != null) return true;
                 if (Name != null) return true;
                 if (ObjectEffect != null) return true;
+                if (EnchantmentAmount != null) return true;
                 if (WorldModel != null) return true;
                 if (FirstPersonFlags != null) return true;
                 if (Destructible != null) return true;
@@ -1749,6 +1777,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(ObjectEffect, "ObjectEffect");
+                }
+                {
+                    sb.AppendItem(EnchantmentAmount, "EnchantmentAmount");
                 }
                 if (WorldModel != null)
                 {
@@ -1910,6 +1941,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.ObjectEffect = this.ObjectEffect.Combine(rhs.ObjectEffect);
+                ret.EnchantmentAmount = this.EnchantmentAmount.Combine(rhs.EnchantmentAmount);
                 ret.WorldModel = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.WorldModel?.Overall, rhs.WorldModel?.Overall), GenderedItem.Combine(this.WorldModel?.Specific, rhs.WorldModel?.Specific));
                 ret.FirstPersonFlags = this.FirstPersonFlags.Combine(rhs.FirstPersonFlags);
                 ret.Destructible = this.Destructible.Combine(rhs.Destructible, (l, r) => l.Combine(r));
@@ -1964,6 +1996,7 @@ namespace Mutagen.Bethesda.Starfield
             public AComponent.TranslationMask? Components;
             public bool Name;
             public bool ObjectEffect;
+            public bool EnchantmentAmount;
             public GenderedItem<Model.TranslationMask>? WorldModel;
             public bool FirstPersonFlags;
             public Destructible.TranslationMask? Destructible;
@@ -2000,6 +2033,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = defaultOn;
                 this.Name = defaultOn;
                 this.ObjectEffect = defaultOn;
+                this.EnchantmentAmount = defaultOn;
                 this.FirstPersonFlags = defaultOn;
                 this.EquipmentType = defaultOn;
                 this.BlockBashImpactDataSet = defaultOn;
@@ -2030,6 +2064,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((ObjectEffect, null));
+                ret.Add((EnchantmentAmount, null));
                 ret.Add(GenderedItem.GetCrystalMask(WorldModel, DefaultOn, m => m.OnOverall));
                 ret.Add((FirstPersonFlags, null));
                 ret.Add((Destructible != null ? Destructible.OnOverall : DefaultOn, Destructible?.GetCrystal()));
@@ -2211,6 +2246,7 @@ namespace Mutagen.Bethesda.Starfield
         IBaseObject,
         IBindableEquipment,
         IConstructibleObjectTarget,
+        IEnchantable,
         IExplodeSpawn,
         IFormLinkContainer,
         IHasDestructible,
@@ -2245,6 +2281,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new TranslatedString? Name { get; set; }
         new IFormLinkNullable<IObjectEffectGetter> ObjectEffect { get; set; }
+        new UInt16? EnchantmentAmount { get; set; }
         new IGenderedItem<Model?>? WorldModel { get; set; }
         new FirstPersonFlag? FirstPersonFlags { get; set; }
         /// <summary>
@@ -2298,6 +2335,7 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryItem,
         IBindableEquipmentGetter,
         IConstructibleObjectTargetGetter,
+        IEnchantableGetter,
         IExplodeSpawnGetter,
         IFormLinkContainerGetter,
         IHasDestructibleGetter,
@@ -2339,6 +2377,7 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter? Name { get; }
         #endregion
         IFormLinkNullableGetter<IObjectEffectGetter> ObjectEffect { get; }
+        UInt16? EnchantmentAmount { get; }
         IGenderedItemGetter<IModelGetter?>? WorldModel { get; }
         FirstPersonFlag? FirstPersonFlags { get; }
         #region Destructible
@@ -2563,31 +2602,32 @@ namespace Mutagen.Bethesda.Starfield
         Components = 13,
         Name = 14,
         ObjectEffect = 15,
-        WorldModel = 16,
-        FirstPersonFlags = 17,
-        Destructible = 18,
-        PickupSound = 19,
-        DropdownSound = 20,
-        EquipmentType = 21,
-        BlockBashImpactDataSet = 22,
-        AlternateBlockMaterial = 23,
-        Race = 24,
-        Keywords = 25,
-        Description = 26,
-        InstanceNaming = 27,
-        Armatures = 28,
-        Value = 29,
-        Weight = 30,
-        Health = 31,
-        ArmorRating = 32,
-        BaseAddonIndex = 33,
-        StaggerRating = 34,
-        Unused = 35,
-        Resistances = 36,
-        AttachParentSlots = 37,
-        ObjectTemplates = 38,
-        Voice = 39,
-        Foley = 40,
+        EnchantmentAmount = 16,
+        WorldModel = 17,
+        FirstPersonFlags = 18,
+        Destructible = 19,
+        PickupSound = 20,
+        DropdownSound = 21,
+        EquipmentType = 22,
+        BlockBashImpactDataSet = 23,
+        AlternateBlockMaterial = 24,
+        Race = 25,
+        Keywords = 26,
+        Description = 27,
+        InstanceNaming = 28,
+        Armatures = 29,
+        Value = 30,
+        Weight = 31,
+        Health = 32,
+        ArmorRating = 33,
+        BaseAddonIndex = 34,
+        StaggerRating = 35,
+        Unused = 36,
+        Resistances = 37,
+        AttachParentSlots = 38,
+        ObjectTemplates = 39,
+        Voice = 40,
+        Foley = 41,
     }
     #endregion
 
@@ -2598,9 +2638,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 32;
+        public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 41;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Armor.Mask<>);
 
@@ -2642,6 +2682,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.BFCE,
                 RecordTypes.FULL,
                 RecordTypes.EITM,
+                RecordTypes.EAMT,
                 RecordTypes.MOD2,
                 RecordTypes.MOD4,
                 RecordTypes.MO2T,
@@ -2764,6 +2805,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Components.Clear();
             item.Name = default;
             item.ObjectEffect.Clear();
+            item.EnchantmentAmount = default;
             item.WorldModel = null;
             item.FirstPersonFlags = default;
             item.Destructible = null;
@@ -2949,6 +2991,7 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.ObjectEffect = item.ObjectEffect.Equals(rhs.ObjectEffect);
+            ret.EnchantmentAmount = item.EnchantmentAmount == rhs.EnchantmentAmount;
             ret.WorldModel = GenderedItem.EqualityMaskHelper(
                 lhs: item.WorldModel,
                 rhs: rhs.WorldModel,
@@ -3102,6 +3145,11 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.ObjectEffect ?? true)
             {
                 sb.AppendItem(item.ObjectEffect.FormKeyNullable, "ObjectEffect");
+            }
+            if ((printMask?.EnchantmentAmount ?? true)
+                && item.EnchantmentAmount is {} EnchantmentAmountItem)
+            {
+                sb.AppendItem(EnchantmentAmountItem, "EnchantmentAmount");
             }
             if ((printMask?.WorldModel?.Overall ?? true)
                 && item.WorldModel is {} WorldModelItem)
@@ -3363,6 +3411,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ObjectEffect.Equals(rhs.ObjectEffect)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.EnchantmentAmount) ?? true))
+            {
+                if (lhs.EnchantmentAmount != rhs.EnchantmentAmount) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Armor_FieldIndex.WorldModel) ?? true))
             {
                 if (!Equals(lhs.WorldModel, rhs.WorldModel)) return false;
@@ -3530,6 +3582,10 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Nameitem);
             }
             hash.Add(item.ObjectEffect);
+            if (item.EnchantmentAmount is {} EnchantmentAmountitem)
+            {
+                hash.Add(EnchantmentAmountitem);
+            }
             if (item.WorldModel is {} WorldModelitem)
             {
                 hash.Add(HashCode.Combine(WorldModelitem.Male, WorldModelitem.Female));
@@ -3971,6 +4027,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.ObjectEffect) ?? true))
             {
                 item.ObjectEffect.SetTo(rhs.ObjectEffect.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.EnchantmentAmount) ?? true))
+            {
+                item.EnchantmentAmount = rhs.EnchantmentAmount;
             }
             if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.WorldModel) ?? true))
             {
@@ -4535,6 +4595,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.ObjectEffect,
                 header: translationParams.ConvertToCustom(RecordTypes.EITM));
+            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.EnchantmentAmount,
+                header: translationParams.ConvertToCustom(RecordTypes.EAMT));
             GenderedItemBinaryTranslation.Write(
                 writer: writer,
                 item: item.WorldModel,
@@ -4835,6 +4899,14 @@ namespace Mutagen.Bethesda.Starfield
                     item.ObjectEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.ObjectEffect;
+                }
+                case RecordTypeInts.EAMT:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EnchantmentAmount");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.EnchantmentAmount = frame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Armor_FieldIndex.EnchantmentAmount;
                 }
                 case RecordTypeInts.MOD2:
                 case RecordTypeInts.MOD4:
@@ -5179,6 +5251,10 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ObjectEffectLocation;
         public IFormLinkNullableGetter<IObjectEffectGetter> ObjectEffect => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IObjectEffectGetter>(_package, _recordData, _ObjectEffectLocation);
         #endregion
+        #region EnchantmentAmount
+        private int? _EnchantmentAmountLocation;
+        public UInt16? EnchantmentAmount => _EnchantmentAmountLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EnchantmentAmountLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
+        #endregion
         #region WorldModel
         private IGenderedItemGetter<IModelGetter?>? _WorldModelOverlay;
         public IGenderedItemGetter<IModelGetter?>? WorldModel => _WorldModelOverlay;
@@ -5373,6 +5449,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _ObjectEffectLocation = (stream.Position - offset);
                     return (int)Armor_FieldIndex.ObjectEffect;
+                }
+                case RecordTypeInts.EAMT:
+                {
+                    _EnchantmentAmountLocation = (stream.Position - offset);
+                    return (int)Armor_FieldIndex.EnchantmentAmount;
                 }
                 case RecordTypeInts.MOD2:
                 case RecordTypeInts.MOD4:

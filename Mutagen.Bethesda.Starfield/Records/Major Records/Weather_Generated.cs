@@ -356,6 +356,20 @@ namespace Mutagen.Bethesda.Starfield
         #region WindTurbulance
         public Percent WindTurbulance { get; set; } = default(Percent);
         #endregion
+        #region Sounds
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<WeatherSound>? _Sounds;
+        public ExtendedList<WeatherSound>? Sounds
+        {
+            get => this._Sounds;
+            set => this._Sounds = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IWeatherSoundGetter>? IWeatherGetter.Sounds => _Sounds;
+        #endregion
+
+        #endregion
         #region SkyStatics
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<IFormLinkGetter<IStaticGetter>> _SkyStatics = new ExtendedList<IFormLinkGetter<IStaticGetter>>();
@@ -600,6 +614,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.WindDirection = initialValue;
                 this.WindDirectionRange = initialValue;
                 this.WindTurbulance = initialValue;
+                this.Sounds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WeatherSound.Mask<TItem>?>>?>(initialValue, []);
                 this.SkyStatics = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.ImageSpaceSunrise = initialValue;
                 this.ImageSpaceDay = initialValue;
@@ -689,6 +704,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem WindDirection,
                 TItem WindDirectionRange,
                 TItem WindTurbulance,
+                TItem Sounds,
                 TItem SkyStatics,
                 TItem ImageSpaceSunrise,
                 TItem ImageSpaceDay,
@@ -777,6 +793,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.WindDirection = WindDirection;
                 this.WindDirectionRange = WindDirectionRange;
                 this.WindTurbulance = WindTurbulance;
+                this.Sounds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WeatherSound.Mask<TItem>?>>?>(Sounds, []);
                 this.SkyStatics = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SkyStatics, []);
                 this.ImageSpaceSunrise = ImageSpaceSunrise;
                 this.ImageSpaceDay = ImageSpaceDay;
@@ -865,6 +882,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem WindDirection;
             public TItem WindDirectionRange;
             public TItem WindTurbulance;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, WeatherSound.Mask<TItem>?>>?>? Sounds;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SkyStatics;
             public TItem ImageSpaceSunrise;
             public TItem ImageSpaceDay;
@@ -955,6 +973,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.WindDirection, rhs.WindDirection)) return false;
                 if (!object.Equals(this.WindDirectionRange, rhs.WindDirectionRange)) return false;
                 if (!object.Equals(this.WindTurbulance, rhs.WindTurbulance)) return false;
+                if (!object.Equals(this.Sounds, rhs.Sounds)) return false;
                 if (!object.Equals(this.SkyStatics, rhs.SkyStatics)) return false;
                 if (!object.Equals(this.ImageSpaceSunrise, rhs.ImageSpaceSunrise)) return false;
                 if (!object.Equals(this.ImageSpaceDay, rhs.ImageSpaceDay)) return false;
@@ -1037,6 +1056,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.WindDirection);
                 hash.Add(this.WindDirectionRange);
                 hash.Add(this.WindTurbulance);
+                hash.Add(this.Sounds);
                 hash.Add(this.SkyStatics);
                 hash.Add(this.ImageSpaceSunrise);
                 hash.Add(this.ImageSpaceDay);
@@ -1231,6 +1251,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.WindDirection)) return false;
                 if (!eval(this.WindDirectionRange)) return false;
                 if (!eval(this.WindTurbulance)) return false;
+                if (this.Sounds != null)
+                {
+                    if (!eval(this.Sounds.Overall)) return false;
+                    if (this.Sounds.Specific != null)
+                    {
+                        foreach (var item in this.Sounds.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.SkyStatics != null)
                 {
                     if (!eval(this.SkyStatics.Overall)) return false;
@@ -1449,6 +1481,18 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.WindDirection)) return true;
                 if (eval(this.WindDirectionRange)) return true;
                 if (eval(this.WindTurbulance)) return true;
+                if (this.Sounds != null)
+                {
+                    if (eval(this.Sounds.Overall)) return true;
+                    if (this.Sounds.Specific != null)
+                    {
+                        foreach (var item in this.Sounds.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.SkyStatics != null)
                 {
                     if (eval(this.SkyStatics.Overall)) return true;
@@ -1607,6 +1651,21 @@ namespace Mutagen.Bethesda.Starfield
                 obj.WindDirection = eval(this.WindDirection);
                 obj.WindDirectionRange = eval(this.WindDirectionRange);
                 obj.WindTurbulance = eval(this.WindTurbulance);
+                if (Sounds != null)
+                {
+                    obj.Sounds = new MaskItem<R, IEnumerable<MaskItemIndexed<R, WeatherSound.Mask<R>?>>?>(eval(this.Sounds.Overall), []);
+                    if (Sounds.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, WeatherSound.Mask<R>?>>();
+                        obj.Sounds.Specific = l;
+                        foreach (var item in Sounds.Specific)
+                        {
+                            MaskItemIndexed<R, WeatherSound.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, WeatherSound.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
                 if (SkyStatics != null)
                 {
                     obj.SkyStatics = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SkyStatics.Overall), []);
@@ -1947,6 +2006,25 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(WindTurbulance, "WindTurbulance");
                     }
+                    if ((printMask?.Sounds?.Overall ?? true)
+                        && Sounds is {} SoundsItem)
+                    {
+                        sb.AppendLine("Sounds =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(SoundsItem.Overall);
+                            if (SoundsItem.Specific != null)
+                            {
+                                foreach (var subItem in SoundsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if ((printMask?.SkyStatics?.Overall ?? true)
                         && SkyStatics is {} SkyStaticsItem)
                     {
@@ -2100,6 +2178,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? WindDirection;
             public Exception? WindDirectionRange;
             public Exception? WindTurbulance;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WeatherSound.ErrorMask?>>?>? Sounds;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SkyStatics;
             public Exception? ImageSpaceSunrise;
             public Exception? ImageSpaceDay;
@@ -2246,6 +2325,8 @@ namespace Mutagen.Bethesda.Starfield
                         return WindDirectionRange;
                     case Weather_FieldIndex.WindTurbulance:
                         return WindTurbulance;
+                    case Weather_FieldIndex.Sounds:
+                        return Sounds;
                     case Weather_FieldIndex.SkyStatics:
                         return SkyStatics;
                     case Weather_FieldIndex.ImageSpaceSunrise:
@@ -2470,6 +2551,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Weather_FieldIndex.WindTurbulance:
                         this.WindTurbulance = ex;
+                        break;
+                    case Weather_FieldIndex.Sounds:
+                        this.Sounds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WeatherSound.ErrorMask?>>?>(ex, null);
                         break;
                     case Weather_FieldIndex.SkyStatics:
                         this.SkyStatics = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -2713,6 +2797,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Weather_FieldIndex.WindTurbulance:
                         this.WindTurbulance = (Exception?)obj;
                         break;
+                    case Weather_FieldIndex.Sounds:
+                        this.Sounds = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WeatherSound.ErrorMask?>>?>)obj;
+                        break;
                     case Weather_FieldIndex.SkyStatics:
                         this.SkyStatics = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
@@ -2831,6 +2918,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (WindDirection != null) return true;
                 if (WindDirectionRange != null) return true;
                 if (WindTurbulance != null) return true;
+                if (Sounds != null) return true;
                 if (SkyStatics != null) return true;
                 if (ImageSpaceSunrise != null) return true;
                 if (ImageSpaceDay != null) return true;
@@ -3067,6 +3155,24 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(WindTurbulance, "WindTurbulance");
                 }
+                if (Sounds is {} SoundsItem)
+                {
+                    sb.AppendLine("Sounds =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(SoundsItem.Overall);
+                        if (SoundsItem.Specific != null)
+                        {
+                            foreach (var subItem in SoundsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
                 if (SkyStatics is {} SkyStaticsItem)
                 {
                     sb.AppendLine("SkyStatics =>");
@@ -3193,6 +3299,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.WindDirection = this.WindDirection.Combine(rhs.WindDirection);
                 ret.WindDirectionRange = this.WindDirectionRange.Combine(rhs.WindDirectionRange);
                 ret.WindTurbulance = this.WindTurbulance.Combine(rhs.WindTurbulance);
+                ret.Sounds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, WeatherSound.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Sounds?.Overall, rhs.Sounds?.Overall), Noggog.ExceptionExt.Combine(this.Sounds?.Specific, rhs.Sounds?.Specific));
                 ret.SkyStatics = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SkyStatics?.Overall, rhs.SkyStatics?.Overall), Noggog.ExceptionExt.Combine(this.SkyStatics?.Specific, rhs.SkyStatics?.Specific));
                 ret.ImageSpaceSunrise = this.ImageSpaceSunrise.Combine(rhs.ImageSpaceSunrise);
                 ret.ImageSpaceDay = this.ImageSpaceDay.Combine(rhs.ImageSpaceDay);
@@ -3292,6 +3399,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool WindDirection;
             public bool WindDirectionRange;
             public bool WindTurbulance;
+            public WeatherSound.TranslationMask? Sounds;
             public bool SkyStatics;
             public bool ImageSpaceSunrise;
             public bool ImageSpaceDay;
@@ -3437,6 +3545,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((WindDirection, null));
                 ret.Add((WindDirectionRange, null));
                 ret.Add((WindTurbulance, null));
+                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal()));
                 ret.Add((SkyStatics, null));
                 ret.Add((ImageSpaceSunrise, null));
                 ret.Add((ImageSpaceDay, null));
@@ -3670,6 +3779,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single WindDirection { get; set; }
         new Single WindDirectionRange { get; set; }
         new Percent WindTurbulance { get; set; }
+        new ExtendedList<WeatherSound>? Sounds { get; set; }
         new ExtendedList<IFormLinkGetter<IStaticGetter>> SkyStatics { get; }
         new IFormLink<IImageSpaceGetter> ImageSpaceSunrise { get; set; }
         new IFormLink<IImageSpaceGetter> ImageSpaceDay { get; set; }
@@ -3772,6 +3882,7 @@ namespace Mutagen.Bethesda.Starfield
         Single WindDirection { get; }
         Single WindDirectionRange { get; }
         Percent WindTurbulance { get; }
+        IReadOnlyList<IWeatherSoundGetter>? Sounds { get; }
         IReadOnlyList<IFormLinkGetter<IStaticGetter>> SkyStatics { get; }
         IFormLinkGetter<IImageSpaceGetter> ImageSpaceSunrise { get; }
         IFormLinkGetter<IImageSpaceGetter> ImageSpaceDay { get; }
@@ -4027,22 +4138,23 @@ namespace Mutagen.Bethesda.Starfield
         WindDirection = 67,
         WindDirectionRange = 68,
         WindTurbulance = 69,
-        SkyStatics = 70,
-        ImageSpaceSunrise = 71,
-        ImageSpaceDay = 72,
-        ImageSpaceSunset = 73,
-        ImageSpaceNight = 74,
-        ImageSpaceEarlySunrise = 75,
-        ImageSpaceLateSunrise = 76,
-        ImageSpaceEarlySunset = 77,
-        ImageSpaceLateSunset = 78,
-        VolumetricLighting = 79,
-        DirectionalAmbientLightingColors = 80,
-        Aurora = 81,
-        SunGlareLensFlare = 82,
-        Magic = 83,
-        VolatilityMult = 84,
-        VisibilityMult = 85,
+        Sounds = 70,
+        SkyStatics = 71,
+        ImageSpaceSunrise = 72,
+        ImageSpaceDay = 73,
+        ImageSpaceSunset = 74,
+        ImageSpaceNight = 75,
+        ImageSpaceEarlySunrise = 76,
+        ImageSpaceLateSunrise = 77,
+        ImageSpaceEarlySunset = 78,
+        ImageSpaceLateSunset = 79,
+        VolumetricLighting = 80,
+        DirectionalAmbientLightingColors = 81,
+        Aurora = 82,
+        SunGlareLensFlare = 83,
+        Magic = 84,
+        VolatilityMult = 85,
+        VisibilityMult = 86,
     }
     #endregion
 
@@ -4053,9 +4165,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 77;
+        public const ushort AdditionalFieldCount = 78;
 
-        public const ushort FieldCount = 86;
+        public const ushort FieldCount = 87;
 
         public static readonly Type MaskType = typeof(Weather.Mask<>);
 
@@ -4103,6 +4215,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.FNAM,
                 RecordTypes.DATA,
                 RecordTypes.NAM1,
+                RecordTypes.WSLD,
+                RecordTypes.WSLS,
                 RecordTypes.TNAM,
                 RecordTypes.IMSP,
                 RecordTypes.HNAM,
@@ -4223,6 +4337,7 @@ namespace Mutagen.Bethesda.Starfield
             item.WindDirection = default(Single);
             item.WindDirectionRange = default(Single);
             item.WindTurbulance = default(Percent);
+            item.Sounds = null;
             item.SkyStatics.Clear();
             item.ImageSpaceSunrise.Clear();
             item.ImageSpaceDay.Clear();
@@ -4260,6 +4375,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Precipitation.Relink(mapping);
             obj.CameraEffect.Relink(mapping);
             obj.CloudType.Relink(mapping);
+            obj.Sounds?.RemapLinks(mapping);
             obj.SkyStatics.RemapLinks(mapping);
             obj.ImageSpaceSunrise.Relink(mapping);
             obj.ImageSpaceDay.Relink(mapping);
@@ -4437,6 +4553,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.WindDirection = item.WindDirection.EqualsWithin(rhs.WindDirection);
             ret.WindDirectionRange = item.WindDirectionRange.EqualsWithin(rhs.WindDirectionRange);
             ret.WindTurbulance = item.WindTurbulance.Equals(rhs.WindTurbulance);
+            ret.Sounds = item.Sounds.CollectionEqualsHelper(
+                rhs.Sounds,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.SkyStatics = item.SkyStatics.CollectionEqualsHelper(
                 rhs.SkyStatics,
                 (l, r) => object.Equals(l, r),
@@ -4797,6 +4917,21 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.WindTurbulance ?? true)
             {
                 sb.AppendItem(item.WindTurbulance, "WindTurbulance");
+            }
+            if ((printMask?.Sounds?.Overall ?? true)
+                && item.Sounds is {} SoundsItem)
+            {
+                sb.AppendLine("Sounds =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in SoundsItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
             if (printMask?.SkyStatics?.Overall ?? true)
             {
@@ -5256,6 +5391,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.WindTurbulance.Equals(rhs.WindTurbulance)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.Sounds) ?? true))
+            {
+                if (!lhs.Sounds.SequenceEqualNullable(rhs.Sounds, (l, r) => ((WeatherSoundCommon)((IWeatherSoundGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weather_FieldIndex.Sounds)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyStatics) ?? true))
             {
                 if (!lhs.SkyStatics.SequenceEqualNullable(rhs.SkyStatics)) return false;
@@ -5443,6 +5582,13 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.WindDirection);
             hash.Add(item.WindDirectionRange);
             hash.Add(item.WindTurbulance);
+            if (item.Sounds is {} Soundsitem)
+            {
+                foreach (var subItem in Soundsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             foreach (var subItem in item.SkyStatics)
             {
                 hash.Add(subItem);
@@ -5527,6 +5673,13 @@ namespace Mutagen.Bethesda.Starfield
             if (FormLinkInformation.TryFactory(obj.CloudType, out var CloudTypeInfo))
             {
                 yield return CloudTypeInfo;
+            }
+            if (obj.Sounds is {} SoundsItem)
+            {
+                foreach (var item in SoundsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
             }
             foreach (var item in obj.SkyStatics)
             {
@@ -6293,6 +6446,38 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.WindTurbulance = rhs.WindTurbulance;
             }
+            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.Sounds) ?? true))
+            {
+                errorMask?.PushIndex((int)Weather_FieldIndex.Sounds);
+                try
+                {
+                    if ((rhs.Sounds != null))
+                    {
+                        item.Sounds = 
+                            rhs.Sounds
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<WeatherSound>();
+                    }
+                    else
+                    {
+                        item.Sounds = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyStatics) ?? true))
             {
                 errorMask?.PushIndex((int)Weather_FieldIndex.SkyStatics);
@@ -6906,6 +7091,19 @@ namespace Mutagen.Bethesda.Starfield
             WeatherBinaryWriteTranslation.WriteBinaryDisabledCloudLayers(
                 writer: writer,
                 item: item);
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IWeatherSoundGetter>.Instance.WriteWithCounter(
+                writer: writer,
+                items: item.Sounds,
+                counterType: RecordTypes.WSLS,
+                counterLength: 4,
+                transl: (MutagenWriter subWriter, IWeatherSoundGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((WeatherSoundBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IStaticGetter>>.Instance.Write(
                 writer: writer,
                 items: item.SkyStatics,
@@ -7497,6 +7695,22 @@ namespace Mutagen.Bethesda.Starfield
                         lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
+                case RecordTypeInts.WSLD:
+                case RecordTypeInts.WSLS:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Sounds");
+                    item.Sounds = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<WeatherSound>.Instance.ParsePerItem(
+                            reader: frame,
+                            countLengthLength: 4,
+                            countRecord: RecordTypes.WSLS,
+                            triggeringRecord: WeatherSound_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: WeatherSound.TryCreateFromBinary)
+                        .CastExtendedList<WeatherSound>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Weather_FieldIndex.Sounds;
+                }
                 case RecordTypeInts.TNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "SkyStatics");
@@ -8047,6 +8261,7 @@ namespace Mutagen.Bethesda.Starfield
             int offset,
             PreviousParse lastParsed);
         #endregion
+        public IReadOnlyList<IWeatherSoundGetter>? Sounds { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IStaticGetter>> SkyStatics { get; private set; } = [];
         private RangeInt32? _IMSPLocation;
         #region ImageSpaceSunrise
@@ -8277,6 +8492,20 @@ namespace Mutagen.Bethesda.Starfield
                         stream,
                         offset,
                         lastParsed: lastParsed);
+                }
+                case RecordTypeInts.WSLD:
+                case RecordTypeInts.WSLS:
+                {
+                    this.Sounds = BinaryOverlayList.FactoryByCountPerItem<IWeatherSoundGetter>(
+                        stream: stream,
+                        package: _package,
+                        itemLength: 0x2C,
+                        countLength: 4,
+                        countType: RecordTypes.WSLS,
+                        trigger: RecordTypes.WSLD,
+                        getter: (s, p) => WeatherSoundBinaryOverlay.WeatherSoundFactory(s, p),
+                        skipHeader: false);
+                    return (int)Weather_FieldIndex.Sounds;
                 }
                 case RecordTypeInts.TNAM:
                 {

@@ -100,6 +100,53 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? ILoadScreenGetter.Loadscreen => this.Loadscreen;
         #endregion
+        #region LoadingScreenNif
+        private readonly IFormLinkNullable<IStarfieldMajorRecordGetter> _LoadingScreenNif = new FormLinkNullable<IStarfieldMajorRecordGetter>();
+        public IFormLinkNullable<IStarfieldMajorRecordGetter> LoadingScreenNif
+        {
+            get => _LoadingScreenNif;
+            set => _LoadingScreenNif.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<IStarfieldMajorRecordGetter> ILoadScreenGetter.LoadingScreenNif => this.LoadingScreenNif;
+        #endregion
+        #region Transform
+        private readonly IFormLinkNullable<ITransformGetter> _Transform = new FormLinkNullable<ITransformGetter>();
+        public IFormLinkNullable<ITransformGetter> Transform
+        {
+            get => _Transform;
+            set => _Transform.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<ITransformGetter> ILoadScreenGetter.Transform => this.Transform;
+        #endregion
+        #region Rotation
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LoadScreenRotation? _Rotation;
+        public LoadScreenRotation? Rotation
+        {
+            get => _Rotation;
+            set => _Rotation = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ILoadScreenRotationGetter? ILoadScreenGetter.Rotation => this.Rotation;
+        #endregion
+        #region Zoom
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private LoadScreenZoom? _Zoom;
+        public LoadScreenZoom? Zoom
+        {
+            get => _Zoom;
+            set => _Zoom = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ILoadScreenZoomGetter? ILoadScreenGetter.Zoom => this.Zoom;
+        #endregion
+        #region CameraPath
+        public String? CameraPath { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ILoadScreenGetter.CameraPath => this.CameraPath;
+        #endregion
 
         #region To String
 
@@ -129,6 +176,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.Loadscreen = initialValue;
+                this.LoadingScreenNif = initialValue;
+                this.Transform = initialValue;
+                this.Rotation = new MaskItem<TItem, LoadScreenRotation.Mask<TItem>?>(initialValue, new LoadScreenRotation.Mask<TItem>(initialValue));
+                this.Zoom = new MaskItem<TItem, LoadScreenZoom.Mask<TItem>?>(initialValue, new LoadScreenZoom.Mask<TItem>(initialValue));
+                this.CameraPath = initialValue;
             }
 
             public Mask(
@@ -144,7 +196,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VirtualMachineAdapter,
                 TItem Description,
                 TItem Conditions,
-                TItem Loadscreen)
+                TItem Loadscreen,
+                TItem LoadingScreenNif,
+                TItem Transform,
+                TItem Rotation,
+                TItem Zoom,
+                TItem CameraPath)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -160,6 +217,11 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = Description;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.Loadscreen = Loadscreen;
+                this.LoadingScreenNif = LoadingScreenNif;
+                this.Transform = Transform;
+                this.Rotation = new MaskItem<TItem, LoadScreenRotation.Mask<TItem>?>(Rotation, new LoadScreenRotation.Mask<TItem>(Rotation));
+                this.Zoom = new MaskItem<TItem, LoadScreenZoom.Mask<TItem>?>(Zoom, new LoadScreenZoom.Mask<TItem>(Zoom));
+                this.CameraPath = CameraPath;
             }
 
             #pragma warning disable CS8618
@@ -175,6 +237,11 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Description;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public TItem Loadscreen;
+            public TItem LoadingScreenNif;
+            public TItem Transform;
+            public MaskItem<TItem, LoadScreenRotation.Mask<TItem>?>? Rotation { get; set; }
+            public MaskItem<TItem, LoadScreenZoom.Mask<TItem>?>? Zoom { get; set; }
+            public TItem CameraPath;
             #endregion
 
             #region Equals
@@ -192,6 +259,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.Loadscreen, rhs.Loadscreen)) return false;
+                if (!object.Equals(this.LoadingScreenNif, rhs.LoadingScreenNif)) return false;
+                if (!object.Equals(this.Transform, rhs.Transform)) return false;
+                if (!object.Equals(this.Rotation, rhs.Rotation)) return false;
+                if (!object.Equals(this.Zoom, rhs.Zoom)) return false;
+                if (!object.Equals(this.CameraPath, rhs.CameraPath)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -201,6 +273,11 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Description);
                 hash.Add(this.Conditions);
                 hash.Add(this.Loadscreen);
+                hash.Add(this.LoadingScreenNif);
+                hash.Add(this.Transform);
+                hash.Add(this.Rotation);
+                hash.Add(this.Zoom);
+                hash.Add(this.CameraPath);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -230,6 +307,19 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Loadscreen)) return false;
+                if (!eval(this.LoadingScreenNif)) return false;
+                if (!eval(this.Transform)) return false;
+                if (Rotation != null)
+                {
+                    if (!eval(this.Rotation.Overall)) return false;
+                    if (this.Rotation.Specific != null && !this.Rotation.Specific.All(eval)) return false;
+                }
+                if (Zoom != null)
+                {
+                    if (!eval(this.Zoom.Overall)) return false;
+                    if (this.Zoom.Specific != null && !this.Zoom.Specific.All(eval)) return false;
+                }
+                if (!eval(this.CameraPath)) return false;
                 return true;
             }
             #endregion
@@ -257,6 +347,19 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Loadscreen)) return true;
+                if (eval(this.LoadingScreenNif)) return true;
+                if (eval(this.Transform)) return true;
+                if (Rotation != null)
+                {
+                    if (eval(this.Rotation.Overall)) return true;
+                    if (this.Rotation.Specific != null && this.Rotation.Specific.Any(eval)) return true;
+                }
+                if (Zoom != null)
+                {
+                    if (eval(this.Zoom.Overall)) return true;
+                    if (this.Zoom.Specific != null && this.Zoom.Specific.Any(eval)) return true;
+                }
+                if (eval(this.CameraPath)) return true;
                 return false;
             }
             #endregion
@@ -290,6 +393,11 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Loadscreen = eval(this.Loadscreen);
+                obj.LoadingScreenNif = eval(this.LoadingScreenNif);
+                obj.Transform = eval(this.Transform);
+                obj.Rotation = this.Rotation == null ? null : new MaskItem<R, LoadScreenRotation.Mask<R>?>(eval(this.Rotation.Overall), this.Rotation.Specific?.Translate(eval));
+                obj.Zoom = this.Zoom == null ? null : new MaskItem<R, LoadScreenZoom.Mask<R>?>(eval(this.Zoom.Overall), this.Zoom.Specific?.Translate(eval));
+                obj.CameraPath = eval(this.CameraPath);
             }
             #endregion
 
@@ -339,6 +447,26 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Loadscreen, "Loadscreen");
                     }
+                    if (printMask?.LoadingScreenNif ?? true)
+                    {
+                        sb.AppendItem(LoadingScreenNif, "LoadingScreenNif");
+                    }
+                    if (printMask?.Transform ?? true)
+                    {
+                        sb.AppendItem(Transform, "Transform");
+                    }
+                    if (printMask?.Rotation?.Overall ?? true)
+                    {
+                        Rotation?.Print(sb);
+                    }
+                    if (printMask?.Zoom?.Overall ?? true)
+                    {
+                        Zoom?.Print(sb);
+                    }
+                    if (printMask?.CameraPath ?? true)
+                    {
+                        sb.AppendItem(CameraPath, "CameraPath");
+                    }
                 }
             }
             #endregion
@@ -354,6 +482,11 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Description;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public Exception? Loadscreen;
+            public Exception? LoadingScreenNif;
+            public Exception? Transform;
+            public MaskItem<Exception?, LoadScreenRotation.ErrorMask?>? Rotation;
+            public MaskItem<Exception?, LoadScreenZoom.ErrorMask?>? Zoom;
+            public Exception? CameraPath;
             #endregion
 
             #region IErrorMask
@@ -370,6 +503,16 @@ namespace Mutagen.Bethesda.Starfield
                         return Conditions;
                     case LoadScreen_FieldIndex.Loadscreen:
                         return Loadscreen;
+                    case LoadScreen_FieldIndex.LoadingScreenNif:
+                        return LoadingScreenNif;
+                    case LoadScreen_FieldIndex.Transform:
+                        return Transform;
+                    case LoadScreen_FieldIndex.Rotation:
+                        return Rotation;
+                    case LoadScreen_FieldIndex.Zoom:
+                        return Zoom;
+                    case LoadScreen_FieldIndex.CameraPath:
+                        return CameraPath;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -391,6 +534,21 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case LoadScreen_FieldIndex.Loadscreen:
                         this.Loadscreen = ex;
+                        break;
+                    case LoadScreen_FieldIndex.LoadingScreenNif:
+                        this.LoadingScreenNif = ex;
+                        break;
+                    case LoadScreen_FieldIndex.Transform:
+                        this.Transform = ex;
+                        break;
+                    case LoadScreen_FieldIndex.Rotation:
+                        this.Rotation = new MaskItem<Exception?, LoadScreenRotation.ErrorMask?>(ex, null);
+                        break;
+                    case LoadScreen_FieldIndex.Zoom:
+                        this.Zoom = new MaskItem<Exception?, LoadScreenZoom.ErrorMask?>(ex, null);
+                        break;
+                    case LoadScreen_FieldIndex.CameraPath:
+                        this.CameraPath = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -415,6 +573,21 @@ namespace Mutagen.Bethesda.Starfield
                     case LoadScreen_FieldIndex.Loadscreen:
                         this.Loadscreen = (Exception?)obj;
                         break;
+                    case LoadScreen_FieldIndex.LoadingScreenNif:
+                        this.LoadingScreenNif = (Exception?)obj;
+                        break;
+                    case LoadScreen_FieldIndex.Transform:
+                        this.Transform = (Exception?)obj;
+                        break;
+                    case LoadScreen_FieldIndex.Rotation:
+                        this.Rotation = (MaskItem<Exception?, LoadScreenRotation.ErrorMask?>?)obj;
+                        break;
+                    case LoadScreen_FieldIndex.Zoom:
+                        this.Zoom = (MaskItem<Exception?, LoadScreenZoom.ErrorMask?>?)obj;
+                        break;
+                    case LoadScreen_FieldIndex.CameraPath:
+                        this.CameraPath = (Exception?)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -428,6 +601,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (Description != null) return true;
                 if (Conditions != null) return true;
                 if (Loadscreen != null) return true;
+                if (LoadingScreenNif != null) return true;
+                if (Transform != null) return true;
+                if (Rotation != null) return true;
+                if (Zoom != null) return true;
+                if (CameraPath != null) return true;
                 return false;
             }
             #endregion
@@ -479,6 +657,17 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Loadscreen, "Loadscreen");
                 }
+                {
+                    sb.AppendItem(LoadingScreenNif, "LoadingScreenNif");
+                }
+                {
+                    sb.AppendItem(Transform, "Transform");
+                }
+                Rotation?.Print(sb);
+                Zoom?.Print(sb);
+                {
+                    sb.AppendItem(CameraPath, "CameraPath");
+                }
             }
             #endregion
 
@@ -491,6 +680,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.Loadscreen = this.Loadscreen.Combine(rhs.Loadscreen);
+                ret.LoadingScreenNif = this.LoadingScreenNif.Combine(rhs.LoadingScreenNif);
+                ret.Transform = this.Transform.Combine(rhs.Transform);
+                ret.Rotation = this.Rotation.Combine(rhs.Rotation, (l, r) => l.Combine(r));
+                ret.Zoom = this.Zoom.Combine(rhs.Zoom, (l, r) => l.Combine(r));
+                ret.CameraPath = this.CameraPath.Combine(rhs.CameraPath);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -517,6 +711,11 @@ namespace Mutagen.Bethesda.Starfield
             public bool Description;
             public Condition.TranslationMask? Conditions;
             public bool Loadscreen;
+            public bool LoadingScreenNif;
+            public bool Transform;
+            public LoadScreenRotation.TranslationMask? Rotation;
+            public LoadScreenZoom.TranslationMask? Zoom;
+            public bool CameraPath;
             #endregion
 
             #region Ctors
@@ -527,6 +726,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Description = defaultOn;
                 this.Loadscreen = defaultOn;
+                this.LoadingScreenNif = defaultOn;
+                this.Transform = defaultOn;
+                this.CameraPath = defaultOn;
             }
 
             #endregion
@@ -538,6 +740,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Description, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((Loadscreen, null));
+                ret.Add((LoadingScreenNif, null));
+                ret.Add((Transform, null));
+                ret.Add((Rotation != null ? Rotation.OnOverall : DefaultOn, Rotation?.GetCrystal()));
+                ret.Add((Zoom != null ? Zoom.OnOverall : DefaultOn, Zoom?.GetCrystal()));
+                ret.Add((CameraPath, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -699,6 +906,11 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString Description { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new String? Loadscreen { get; set; }
+        new IFormLinkNullable<IStarfieldMajorRecordGetter> LoadingScreenNif { get; set; }
+        new IFormLinkNullable<ITransformGetter> Transform { get; set; }
+        new LoadScreenRotation? Rotation { get; set; }
+        new LoadScreenZoom? Zoom { get; set; }
+        new String? CameraPath { get; set; }
         #region Mutagen
         new LoadScreen.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -732,6 +944,11 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter Description { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         String? Loadscreen { get; }
+        IFormLinkNullableGetter<IStarfieldMajorRecordGetter> LoadingScreenNif { get; }
+        IFormLinkNullableGetter<ITransformGetter> Transform { get; }
+        ILoadScreenRotationGetter? Rotation { get; }
+        ILoadScreenZoomGetter? Zoom { get; }
+        String? CameraPath { get; }
 
         #region Mutagen
         LoadScreen.MajorFlag MajorFlags { get; }
@@ -918,6 +1135,11 @@ namespace Mutagen.Bethesda.Starfield
         Description = 10,
         Conditions = 11,
         Loadscreen = 12,
+        LoadingScreenNif = 13,
+        Transform = 14,
+        Rotation = 15,
+        Zoom = 16,
+        CameraPath = 17,
     }
     #endregion
 
@@ -928,9 +1150,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 13;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(LoadScreen.Mask<>);
 
@@ -970,7 +1192,12 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.CITC,
                 RecordTypes.CIS1,
                 RecordTypes.CIS2,
-                RecordTypes.ICON);
+                RecordTypes.ICON,
+                RecordTypes.NNAM,
+                RecordTypes.TNAM,
+                RecordTypes.ONAM,
+                RecordTypes.ZNAM,
+                RecordTypes.MOD2);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1019,6 +1246,11 @@ namespace Mutagen.Bethesda.Starfield
             item.Description.Clear();
             item.Conditions.Clear();
             item.Loadscreen = default;
+            item.LoadingScreenNif.Clear();
+            item.Transform.Clear();
+            item.Rotation = null;
+            item.Zoom = null;
+            item.CameraPath = default;
             base.Clear(item);
         }
         
@@ -1038,6 +1270,8 @@ namespace Mutagen.Bethesda.Starfield
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
             obj.Conditions.RemapLinks(mapping);
+            obj.LoadingScreenNif.Relink(mapping);
+            obj.Transform.Relink(mapping);
         }
         
         #endregion
@@ -1116,6 +1350,19 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Loadscreen = string.Equals(item.Loadscreen, rhs.Loadscreen);
+            ret.LoadingScreenNif = item.LoadingScreenNif.Equals(rhs.LoadingScreenNif);
+            ret.Transform = item.Transform.Equals(rhs.Transform);
+            ret.Rotation = EqualsMaskHelper.EqualsHelper(
+                item.Rotation,
+                rhs.Rotation,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
+            ret.Zoom = EqualsMaskHelper.EqualsHelper(
+                item.Zoom,
+                rhs.Zoom,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
+            ret.CameraPath = string.Equals(item.CameraPath, rhs.CameraPath);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1192,6 +1439,29 @@ namespace Mutagen.Bethesda.Starfield
                 && item.Loadscreen is {} LoadscreenItem)
             {
                 sb.AppendItem(LoadscreenItem, "Loadscreen");
+            }
+            if (printMask?.LoadingScreenNif ?? true)
+            {
+                sb.AppendItem(item.LoadingScreenNif.FormKeyNullable, "LoadingScreenNif");
+            }
+            if (printMask?.Transform ?? true)
+            {
+                sb.AppendItem(item.Transform.FormKeyNullable, "Transform");
+            }
+            if ((printMask?.Rotation?.Overall ?? true)
+                && item.Rotation is {} RotationItem)
+            {
+                RotationItem?.Print(sb, "Rotation");
+            }
+            if ((printMask?.Zoom?.Overall ?? true)
+                && item.Zoom is {} ZoomItem)
+            {
+                ZoomItem?.Print(sb, "Zoom");
+            }
+            if ((printMask?.CameraPath ?? true)
+                && item.CameraPath is {} CameraPathItem)
+            {
+                sb.AppendItem(CameraPathItem, "CameraPath");
             }
         }
         
@@ -1271,6 +1541,34 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Loadscreen, rhs.Loadscreen)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.LoadingScreenNif) ?? true))
+            {
+                if (!lhs.LoadingScreenNif.Equals(rhs.LoadingScreenNif)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.Transform) ?? true))
+            {
+                if (!lhs.Transform.Equals(rhs.Transform)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.Rotation) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.Rotation, rhs.Rotation, out var lhsRotation, out var rhsRotation, out var isRotationEqual))
+                {
+                    if (!((LoadScreenRotationCommon)((ILoadScreenRotationGetter)lhsRotation).CommonInstance()!).Equals(lhsRotation, rhsRotation, equalsMask?.GetSubCrystal((int)LoadScreen_FieldIndex.Rotation))) return false;
+                }
+                else if (!isRotationEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.Zoom) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.Zoom, rhs.Zoom, out var lhsZoom, out var rhsZoom, out var isZoomEqual))
+                {
+                    if (!((LoadScreenZoomCommon)((ILoadScreenZoomGetter)lhsZoom).CommonInstance()!).Equals(lhsZoom, rhsZoom, equalsMask?.GetSubCrystal((int)LoadScreen_FieldIndex.Zoom))) return false;
+                }
+                else if (!isZoomEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.CameraPath) ?? true))
+            {
+                if (!string.Equals(lhs.CameraPath, rhs.CameraPath)) return false;
+            }
             return true;
         }
         
@@ -1312,6 +1610,20 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Loadscreenitem);
             }
+            hash.Add(item.LoadingScreenNif);
+            hash.Add(item.Transform);
+            if (item.Rotation is {} Rotationitem)
+            {
+                hash.Add(Rotationitem);
+            }
+            if (item.Zoom is {} Zoomitem)
+            {
+                hash.Add(Zoomitem);
+            }
+            if (item.CameraPath is {} CameraPathitem)
+            {
+                hash.Add(CameraPathitem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1351,6 +1663,14 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
+            }
+            if (FormLinkInformation.TryFactory(obj.LoadingScreenNif, out var LoadingScreenNifInfo))
+            {
+                yield return LoadingScreenNifInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.Transform, out var TransformInfo))
+            {
+                yield return TransformInfo;
             }
             yield break;
         }
@@ -1505,6 +1825,70 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.Loadscreen) ?? true))
             {
                 item.Loadscreen = rhs.Loadscreen;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.LoadingScreenNif) ?? true))
+            {
+                item.LoadingScreenNif.SetTo(rhs.LoadingScreenNif.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.Transform) ?? true))
+            {
+                item.Transform.SetTo(rhs.Transform.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.Rotation) ?? true))
+            {
+                errorMask?.PushIndex((int)LoadScreen_FieldIndex.Rotation);
+                try
+                {
+                    if(rhs.Rotation is {} rhsRotation)
+                    {
+                        item.Rotation = rhsRotation.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)LoadScreen_FieldIndex.Rotation));
+                    }
+                    else
+                    {
+                        item.Rotation = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.Zoom) ?? true))
+            {
+                errorMask?.PushIndex((int)LoadScreen_FieldIndex.Zoom);
+                try
+                {
+                    if(rhs.Zoom is {} rhsZoom)
+                    {
+                        item.Zoom = rhsZoom.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)LoadScreen_FieldIndex.Zoom));
+                    }
+                    else
+                    {
+                        item.Zoom = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)LoadScreen_FieldIndex.CameraPath) ?? true))
+            {
+                item.CameraPath = rhs.CameraPath;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1704,6 +2088,33 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Loadscreen,
                 header: translationParams.ConvertToCustom(RecordTypes.ICON),
                 binaryType: StringBinaryType.NullTerminate);
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.LoadingScreenNif,
+                header: translationParams.ConvertToCustom(RecordTypes.NNAM));
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Transform,
+                header: translationParams.ConvertToCustom(RecordTypes.TNAM));
+            if (item.Rotation is {} RotationItem)
+            {
+                ((LoadScreenRotationBinaryWriteTranslation)((IBinaryItem)RotationItem).BinaryWriteTranslator).Write(
+                    item: RotationItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
+            if (item.Zoom is {} ZoomItem)
+            {
+                ((LoadScreenZoomBinaryWriteTranslation)((IBinaryItem)ZoomItem).BinaryWriteTranslator).Write(
+                    item: ZoomItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.CameraPath,
+                header: translationParams.ConvertToCustom(RecordTypes.MOD2),
+                binaryType: StringBinaryType.NullTerminate);
         }
 
         public void Write(
@@ -1817,6 +2228,47 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LoadScreen_FieldIndex.Loadscreen;
                 }
+                case RecordTypeInts.NNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LoadingScreenNif");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.LoadingScreenNif.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LoadScreen_FieldIndex.LoadingScreenNif;
+                }
+                case RecordTypeInts.TNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Transform");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Transform.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LoadScreen_FieldIndex.Transform;
+                }
+                case RecordTypeInts.ONAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Rotation");
+                    item.Rotation = Mutagen.Bethesda.Starfield.LoadScreenRotation.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LoadScreen_FieldIndex.Rotation;
+                }
+                case RecordTypeInts.ZNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Zoom");
+                    item.Zoom = Mutagen.Bethesda.Starfield.LoadScreenZoom.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LoadScreen_FieldIndex.Zoom;
+                }
+                case RecordTypeInts.MOD2:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CameraPath");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.CameraPath = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LoadScreen_FieldIndex.CameraPath;
+                }
                 case RecordTypeInts.XXXX:
                 {
                     var overflowHeader = frame.ReadSubrecord();
@@ -1896,6 +2348,26 @@ namespace Mutagen.Bethesda.Starfield
         #region Loadscreen
         private int? _LoadscreenLocation;
         public String? Loadscreen => _LoadscreenLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LoadscreenLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region LoadingScreenNif
+        private int? _LoadingScreenNifLocation;
+        public IFormLinkNullableGetter<IStarfieldMajorRecordGetter> LoadingScreenNif => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IStarfieldMajorRecordGetter>(_package, _recordData, _LoadingScreenNifLocation);
+        #endregion
+        #region Transform
+        private int? _TransformLocation;
+        public IFormLinkNullableGetter<ITransformGetter> Transform => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ITransformGetter>(_package, _recordData, _TransformLocation);
+        #endregion
+        #region Rotation
+        private RangeInt32? _RotationLocation;
+        public ILoadScreenRotationGetter? Rotation => _RotationLocation.HasValue ? LoadScreenRotationBinaryOverlay.LoadScreenRotationFactory(_recordData.Slice(_RotationLocation!.Value.Min), _package) : default;
+        #endregion
+        #region Zoom
+        private RangeInt32? _ZoomLocation;
+        public ILoadScreenZoomGetter? Zoom => _ZoomLocation.HasValue ? LoadScreenZoomBinaryOverlay.LoadScreenZoomFactory(_recordData.Slice(_ZoomLocation!.Value.Min), _package) : default;
+        #endregion
+        #region CameraPath
+        private int? _CameraPathLocation;
+        public String? CameraPath => _CameraPathLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CameraPathLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2000,6 +2472,31 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _LoadscreenLocation = (stream.Position - offset);
                     return (int)LoadScreen_FieldIndex.Loadscreen;
+                }
+                case RecordTypeInts.NNAM:
+                {
+                    _LoadingScreenNifLocation = (stream.Position - offset);
+                    return (int)LoadScreen_FieldIndex.LoadingScreenNif;
+                }
+                case RecordTypeInts.TNAM:
+                {
+                    _TransformLocation = (stream.Position - offset);
+                    return (int)LoadScreen_FieldIndex.Transform;
+                }
+                case RecordTypeInts.ONAM:
+                {
+                    _RotationLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    return (int)LoadScreen_FieldIndex.Rotation;
+                }
+                case RecordTypeInts.ZNAM:
+                {
+                    _ZoomLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    return (int)LoadScreen_FieldIndex.Zoom;
+                }
+                case RecordTypeInts.MOD2:
+                {
+                    _CameraPathLocation = (stream.Position - offset);
+                    return (int)LoadScreen_FieldIndex.CameraPath;
                 }
                 case RecordTypeInts.XXXX:
                 {

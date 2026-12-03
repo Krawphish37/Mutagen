@@ -54,15 +54,15 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region UnusedWorldspaceParent
-        private readonly IFormLink<IWorldspaceGetter> _UnusedWorldspaceParent = new FormLink<IWorldspaceGetter>();
-        public IFormLink<IWorldspaceGetter> UnusedWorldspaceParent
+        #region ParentWorld
+        private readonly IFormLink<IWorldspaceGetter> _ParentWorld = new FormLink<IWorldspaceGetter>();
+        public IFormLink<IWorldspaceGetter> ParentWorld
         {
-            get => _UnusedWorldspaceParent;
-            set => _UnusedWorldspaceParent.SetTo(value);
+            get => _ParentWorld;
+            set => _ParentWorld.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IWorldspaceGetter> ICellNavmeshParentGetter.UnusedWorldspaceParent => this.UnusedWorldspaceParent;
+        IFormLinkGetter<IWorldspaceGetter> ICellNavmeshParentGetter.ParentWorld => this.ParentWorld;
         #endregion
         #region Parent
         private readonly IFormLink<ICellGetter> _Parent = new FormLink<ICellGetter>();
@@ -115,16 +115,16 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.UnusedWorldspaceParent = initialValue;
+                this.ParentWorld = initialValue;
                 this.Parent = initialValue;
             }
 
             public Mask(
-                TItem UnusedWorldspaceParent,
+                TItem ParentWorld,
                 TItem Parent)
             : base()
             {
-                this.UnusedWorldspaceParent = UnusedWorldspaceParent;
+                this.ParentWorld = ParentWorld;
                 this.Parent = Parent;
             }
 
@@ -137,7 +137,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem UnusedWorldspaceParent;
+            public TItem ParentWorld;
             public TItem Parent;
             #endregion
 
@@ -152,14 +152,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.UnusedWorldspaceParent, rhs.UnusedWorldspaceParent)) return false;
+                if (!object.Equals(this.ParentWorld, rhs.ParentWorld)) return false;
                 if (!object.Equals(this.Parent, rhs.Parent)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.UnusedWorldspaceParent);
+                hash.Add(this.ParentWorld);
                 hash.Add(this.Parent);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -171,7 +171,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.UnusedWorldspaceParent)) return false;
+                if (!eval(this.ParentWorld)) return false;
                 if (!eval(this.Parent)) return false;
                 return true;
             }
@@ -181,7 +181,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.UnusedWorldspaceParent)) return true;
+                if (eval(this.ParentWorld)) return true;
                 if (eval(this.Parent)) return true;
                 return false;
             }
@@ -198,7 +198,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.UnusedWorldspaceParent = eval(this.UnusedWorldspaceParent);
+                obj.ParentWorld = eval(this.ParentWorld);
                 obj.Parent = eval(this.Parent);
             }
             #endregion
@@ -218,9 +218,9 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(CellNavmeshParent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.UnusedWorldspaceParent ?? true)
+                    if (printMask?.ParentWorld ?? true)
                     {
-                        sb.AppendItem(UnusedWorldspaceParent, "UnusedWorldspaceParent");
+                        sb.AppendItem(ParentWorld, "ParentWorld");
                     }
                     if (printMask?.Parent ?? true)
                     {
@@ -237,7 +237,7 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? UnusedWorldspaceParent;
+            public Exception? ParentWorld;
             public Exception? Parent;
             #endregion
 
@@ -247,8 +247,8 @@ namespace Mutagen.Bethesda.Starfield
                 CellNavmeshParent_FieldIndex enu = (CellNavmeshParent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellNavmeshParent_FieldIndex.UnusedWorldspaceParent:
-                        return UnusedWorldspaceParent;
+                    case CellNavmeshParent_FieldIndex.ParentWorld:
+                        return ParentWorld;
                     case CellNavmeshParent_FieldIndex.Parent:
                         return Parent;
                     default:
@@ -261,8 +261,8 @@ namespace Mutagen.Bethesda.Starfield
                 CellNavmeshParent_FieldIndex enu = (CellNavmeshParent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellNavmeshParent_FieldIndex.UnusedWorldspaceParent:
-                        this.UnusedWorldspaceParent = ex;
+                    case CellNavmeshParent_FieldIndex.ParentWorld:
+                        this.ParentWorld = ex;
                         break;
                     case CellNavmeshParent_FieldIndex.Parent:
                         this.Parent = ex;
@@ -278,8 +278,8 @@ namespace Mutagen.Bethesda.Starfield
                 CellNavmeshParent_FieldIndex enu = (CellNavmeshParent_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellNavmeshParent_FieldIndex.UnusedWorldspaceParent:
-                        this.UnusedWorldspaceParent = (Exception?)obj;
+                    case CellNavmeshParent_FieldIndex.ParentWorld:
+                        this.ParentWorld = (Exception?)obj;
                         break;
                     case CellNavmeshParent_FieldIndex.Parent:
                         this.Parent = (Exception?)obj;
@@ -293,7 +293,7 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (UnusedWorldspaceParent != null) return true;
+                if (ParentWorld != null) return true;
                 if (Parent != null) return true;
                 return false;
             }
@@ -322,7 +322,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(UnusedWorldspaceParent, "UnusedWorldspaceParent");
+                    sb.AppendItem(ParentWorld, "ParentWorld");
                 }
                 {
                     sb.AppendItem(Parent, "Parent");
@@ -335,7 +335,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.UnusedWorldspaceParent = this.UnusedWorldspaceParent.Combine(rhs.UnusedWorldspaceParent);
+                ret.ParentWorld = this.ParentWorld.Combine(rhs.ParentWorld);
                 ret.Parent = this.Parent.Combine(rhs.Parent);
                 return ret;
             }
@@ -359,7 +359,7 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool UnusedWorldspaceParent;
+            public bool ParentWorld;
             public bool Parent;
             #endregion
 
@@ -369,7 +369,7 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.UnusedWorldspaceParent = defaultOn;
+                this.ParentWorld = defaultOn;
                 this.Parent = defaultOn;
             }
 
@@ -378,7 +378,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((UnusedWorldspaceParent, null));
+                ret.Add((ParentWorld, null));
                 ret.Add((Parent, null));
             }
 
@@ -457,7 +457,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkContainer,
         ILoquiObjectSetter<ICellNavmeshParent>
     {
-        new IFormLink<IWorldspaceGetter> UnusedWorldspaceParent { get; set; }
+        new IFormLink<IWorldspaceGetter> ParentWorld { get; set; }
         new IFormLink<ICellGetter> Parent { get; set; }
     }
 
@@ -468,7 +468,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<ICellNavmeshParentGetter>
     {
         static new ILoquiRegistration StaticRegistration => CellNavmeshParent_Registration.Instance;
-        IFormLinkGetter<IWorldspaceGetter> UnusedWorldspaceParent { get; }
+        IFormLinkGetter<IWorldspaceGetter> ParentWorld { get; }
         IFormLinkGetter<ICellGetter> Parent { get; }
 
     }
@@ -614,7 +614,7 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum CellNavmeshParent_FieldIndex
     {
-        UnusedWorldspaceParent = 0,
+        ParentWorld = 0,
         Parent = 1,
     }
     #endregion
@@ -694,7 +694,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ICellNavmeshParent item)
         {
             ClearPartial();
-            item.UnusedWorldspaceParent.Clear();
+            item.ParentWorld.Clear();
             item.Parent.Clear();
             base.Clear(item);
         }
@@ -708,7 +708,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(ICellNavmeshParent obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
-            obj.UnusedWorldspaceParent.Relink(mapping);
+            obj.ParentWorld.Relink(mapping);
             obj.Parent.Relink(mapping);
         }
         
@@ -765,7 +765,7 @@ namespace Mutagen.Bethesda.Starfield
             CellNavmeshParent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.UnusedWorldspaceParent = item.UnusedWorldspaceParent.Equals(rhs.UnusedWorldspaceParent);
+            ret.ParentWorld = item.ParentWorld.Equals(rhs.ParentWorld);
             ret.Parent = item.Parent.Equals(rhs.Parent);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -816,9 +816,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.UnusedWorldspaceParent ?? true)
+            if (printMask?.ParentWorld ?? true)
             {
-                sb.AppendItem(item.UnusedWorldspaceParent.FormKey, "UnusedWorldspaceParent");
+                sb.AppendItem(item.ParentWorld.FormKey, "ParentWorld");
             }
             if (printMask?.Parent ?? true)
             {
@@ -843,9 +843,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IANavmeshParentGetter)lhs, (IANavmeshParentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)CellNavmeshParent_FieldIndex.UnusedWorldspaceParent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CellNavmeshParent_FieldIndex.ParentWorld) ?? true))
             {
-                if (!lhs.UnusedWorldspaceParent.Equals(rhs.UnusedWorldspaceParent)) return false;
+                if (!lhs.ParentWorld.Equals(rhs.ParentWorld)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CellNavmeshParent_FieldIndex.Parent) ?? true))
             {
@@ -868,7 +868,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ICellNavmeshParentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.UnusedWorldspaceParent);
+            hash.Add(item.ParentWorld);
             hash.Add(item.Parent);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -894,7 +894,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            yield return FormLinkInformation.Factory(obj.UnusedWorldspaceParent);
+            yield return FormLinkInformation.Factory(obj.ParentWorld);
             yield return FormLinkInformation.Factory(obj.Parent);
             yield break;
         }
@@ -920,9 +920,9 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)CellNavmeshParent_FieldIndex.UnusedWorldspaceParent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CellNavmeshParent_FieldIndex.ParentWorld) ?? true))
             {
-                item.UnusedWorldspaceParent.SetTo(rhs.UnusedWorldspaceParent.FormKey);
+                item.ParentWorld.SetTo(rhs.ParentWorld.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)CellNavmeshParent_FieldIndex.Parent) ?? true))
             {
@@ -1050,7 +1050,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnusedWorldspaceParent);
+                item: item.ParentWorld);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Parent);
@@ -1098,8 +1098,8 @@ namespace Mutagen.Bethesda.Starfield
             ICellNavmeshParent item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnusedWorldspaceParent");
-            item.UnusedWorldspaceParent.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ParentWorld");
+            item.ParentWorld.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Parent");
             item.Parent.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
@@ -1151,7 +1151,7 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<IWorldspaceGetter> UnusedWorldspaceParent => FormLinkBinaryTranslation.Instance.OverlayFactory<IWorldspaceGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public IFormLinkGetter<IWorldspaceGetter> ParentWorld => FormLinkBinaryTranslation.Instance.OverlayFactory<IWorldspaceGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public IFormLinkGetter<ICellGetter> Parent => FormLinkBinaryTranslation.Instance.OverlayFactory<ICellGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -193,17 +193,17 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IQuestGetter> IQuestGetter.SourceQuest => this.SourceQuest;
         #endregion
-        #region QDUPs
+        #region Dialogue
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? _QDUPs;
-        public ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? QDUPs
+        private ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? _Dialogue;
+        public ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? Dialogue
         {
-            get => this._QDUPs;
-            set => this._QDUPs = value;
+            get => this._Dialogue;
+            set => this._Dialogue = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? IQuestGetter.QDUPs => _QDUPs;
+        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? IQuestGetter.Dialogue => _Dialogue;
         #endregion
 
         #endregion
@@ -245,17 +245,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region UnusedConditions
+        #region StoryManagerConditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<Condition>? _UnusedConditions;
-        public ExtendedList<Condition>? UnusedConditions
+        private ExtendedList<Condition>? _StoryManagerConditions;
+        public ExtendedList<Condition>? StoryManagerConditions
         {
-            get => this._UnusedConditions;
-            set => this._UnusedConditions = value;
+            get => this._StoryManagerConditions;
+            set => this._StoryManagerConditions = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IConditionGetter>? IQuestGetter.UnusedConditions => _UnusedConditions;
+        IReadOnlyList<IConditionGetter>? IQuestGetter.StoryManagerConditions => _StoryManagerConditions;
         #endregion
 
         #endregion
@@ -459,12 +459,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.Location = initialValue;
                 this.QuestTimeLimit = initialValue;
                 this.SourceQuest = initialValue;
-                this.QDUPs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.Dialogue = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.TextDisplayGlobals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Filter = initialValue;
                 this.Summary = initialValue;
                 this.DialogConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
-                this.UnusedConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
+                this.StoryManagerConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>(initialValue, []);
                 this.Objectives = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>(initialValue, []);
                 this.NextAliasID = initialValue;
@@ -503,12 +503,12 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Location,
                 TItem QuestTimeLimit,
                 TItem SourceQuest,
-                TItem QDUPs,
+                TItem Dialogue,
                 TItem TextDisplayGlobals,
                 TItem Filter,
                 TItem Summary,
                 TItem DialogConditions,
-                TItem UnusedConditions,
+                TItem StoryManagerConditions,
                 TItem Stages,
                 TItem Objectives,
                 TItem NextAliasID,
@@ -546,12 +546,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.Location = Location;
                 this.QuestTimeLimit = QuestTimeLimit;
                 this.SourceQuest = SourceQuest;
-                this.QDUPs = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(QDUPs, []);
+                this.Dialogue = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Dialogue, []);
                 this.TextDisplayGlobals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(TextDisplayGlobals, []);
                 this.Filter = Filter;
                 this.Summary = Summary;
                 this.DialogConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(DialogConditions, []);
-                this.UnusedConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(UnusedConditions, []);
+                this.StoryManagerConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(StoryManagerConditions, []);
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>(Stages, []);
                 this.Objectives = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>(Objectives, []);
                 this.NextAliasID = NextAliasID;
@@ -589,12 +589,12 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Location;
             public TItem QuestTimeLimit;
             public TItem SourceQuest;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? QDUPs;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Dialogue;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? TextDisplayGlobals;
             public TItem Filter;
             public TItem Summary;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? DialogConditions;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? UnusedConditions;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? StoryManagerConditions;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>? Stages;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>? Objectives;
             public TItem NextAliasID;
@@ -634,12 +634,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Location, rhs.Location)) return false;
                 if (!object.Equals(this.QuestTimeLimit, rhs.QuestTimeLimit)) return false;
                 if (!object.Equals(this.SourceQuest, rhs.SourceQuest)) return false;
-                if (!object.Equals(this.QDUPs, rhs.QDUPs)) return false;
+                if (!object.Equals(this.Dialogue, rhs.Dialogue)) return false;
                 if (!object.Equals(this.TextDisplayGlobals, rhs.TextDisplayGlobals)) return false;
                 if (!object.Equals(this.Filter, rhs.Filter)) return false;
                 if (!object.Equals(this.Summary, rhs.Summary)) return false;
                 if (!object.Equals(this.DialogConditions, rhs.DialogConditions)) return false;
-                if (!object.Equals(this.UnusedConditions, rhs.UnusedConditions)) return false;
+                if (!object.Equals(this.StoryManagerConditions, rhs.StoryManagerConditions)) return false;
                 if (!object.Equals(this.Stages, rhs.Stages)) return false;
                 if (!object.Equals(this.Objectives, rhs.Objectives)) return false;
                 if (!object.Equals(this.NextAliasID, rhs.NextAliasID)) return false;
@@ -671,12 +671,12 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Location);
                 hash.Add(this.QuestTimeLimit);
                 hash.Add(this.SourceQuest);
-                hash.Add(this.QDUPs);
+                hash.Add(this.Dialogue);
                 hash.Add(this.TextDisplayGlobals);
                 hash.Add(this.Filter);
                 hash.Add(this.Summary);
                 hash.Add(this.DialogConditions);
-                hash.Add(this.UnusedConditions);
+                hash.Add(this.StoryManagerConditions);
                 hash.Add(this.Stages);
                 hash.Add(this.Objectives);
                 hash.Add(this.NextAliasID);
@@ -732,12 +732,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Location)) return false;
                 if (!eval(this.QuestTimeLimit)) return false;
                 if (!eval(this.SourceQuest)) return false;
-                if (this.QDUPs != null)
+                if (this.Dialogue != null)
                 {
-                    if (!eval(this.QDUPs.Overall)) return false;
-                    if (this.QDUPs.Specific != null)
+                    if (!eval(this.Dialogue.Overall)) return false;
+                    if (this.Dialogue.Specific != null)
                     {
-                        foreach (var item in this.QDUPs.Specific)
+                        foreach (var item in this.Dialogue.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -768,12 +768,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.UnusedConditions != null)
+                if (this.StoryManagerConditions != null)
                 {
-                    if (!eval(this.UnusedConditions.Overall)) return false;
-                    if (this.UnusedConditions.Specific != null)
+                    if (!eval(this.StoryManagerConditions.Overall)) return false;
+                    if (this.StoryManagerConditions.Specific != null)
                     {
-                        foreach (var item in this.UnusedConditions.Specific)
+                        foreach (var item in this.StoryManagerConditions.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -920,12 +920,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Location)) return true;
                 if (eval(this.QuestTimeLimit)) return true;
                 if (eval(this.SourceQuest)) return true;
-                if (this.QDUPs != null)
+                if (this.Dialogue != null)
                 {
-                    if (eval(this.QDUPs.Overall)) return true;
-                    if (this.QDUPs.Specific != null)
+                    if (eval(this.Dialogue.Overall)) return true;
+                    if (this.Dialogue.Specific != null)
                     {
-                        foreach (var item in this.QDUPs.Specific)
+                        foreach (var item in this.Dialogue.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -956,12 +956,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.UnusedConditions != null)
+                if (this.StoryManagerConditions != null)
                 {
-                    if (eval(this.UnusedConditions.Overall)) return true;
-                    if (this.UnusedConditions.Specific != null)
+                    if (eval(this.StoryManagerConditions.Overall)) return true;
+                    if (this.StoryManagerConditions.Specific != null)
                     {
-                        foreach (var item in this.UnusedConditions.Specific)
+                        foreach (var item in this.StoryManagerConditions.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1110,14 +1110,14 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Location = eval(this.Location);
                 obj.QuestTimeLimit = eval(this.QuestTimeLimit);
                 obj.SourceQuest = eval(this.SourceQuest);
-                if (QDUPs != null)
+                if (Dialogue != null)
                 {
-                    obj.QDUPs = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.QDUPs.Overall), []);
-                    if (QDUPs.Specific != null)
+                    obj.Dialogue = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Dialogue.Overall), []);
+                    if (Dialogue.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.QDUPs.Specific = l;
-                        foreach (var item in QDUPs.Specific)
+                        obj.Dialogue.Specific = l;
+                        foreach (var item in Dialogue.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -1155,14 +1155,14 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (UnusedConditions != null)
+                if (StoryManagerConditions != null)
                 {
-                    obj.UnusedConditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.UnusedConditions.Overall), []);
-                    if (UnusedConditions.Specific != null)
+                    obj.StoryManagerConditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.StoryManagerConditions.Overall), []);
+                    if (StoryManagerConditions.Specific != null)
                     {
                         var l = new List<MaskItemIndexed<R, Condition.Mask<R>?>>();
-                        obj.UnusedConditions.Specific = l;
-                        foreach (var item in UnusedConditions.Specific)
+                        obj.StoryManagerConditions.Specific = l;
+                        foreach (var item in StoryManagerConditions.Specific)
                         {
                             MaskItemIndexed<R, Condition.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, Condition.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
@@ -1370,16 +1370,16 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SourceQuest, "SourceQuest");
                     }
-                    if ((printMask?.QDUPs?.Overall ?? true)
-                        && QDUPs is {} QDUPsItem)
+                    if ((printMask?.Dialogue?.Overall ?? true)
+                        && Dialogue is {} DialogueItem)
                     {
-                        sb.AppendLine("QDUPs =>");
+                        sb.AppendLine("Dialogue =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(QDUPsItem.Overall);
-                            if (QDUPsItem.Specific != null)
+                            sb.AppendItem(DialogueItem.Overall);
+                            if (DialogueItem.Specific != null)
                             {
-                                foreach (var subItem in QDUPsItem.Specific)
+                                foreach (var subItem in DialogueItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1439,16 +1439,16 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.UnusedConditions?.Overall ?? true)
-                        && UnusedConditions is {} UnusedConditionsItem)
+                    if ((printMask?.StoryManagerConditions?.Overall ?? true)
+                        && StoryManagerConditions is {} StoryManagerConditionsItem)
                     {
-                        sb.AppendLine("UnusedConditions =>");
+                        sb.AppendLine("StoryManagerConditions =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(UnusedConditionsItem.Overall);
-                            if (UnusedConditionsItem.Specific != null)
+                            sb.AppendItem(StoryManagerConditionsItem.Overall);
+                            if (StoryManagerConditionsItem.Specific != null)
                             {
-                                foreach (var subItem in UnusedConditionsItem.Specific)
+                                foreach (var subItem in StoryManagerConditionsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1665,12 +1665,12 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Location;
             public Exception? QuestTimeLimit;
             public Exception? SourceQuest;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? QDUPs;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Dialogue;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? TextDisplayGlobals;
             public Exception? Filter;
             public Exception? Summary;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? DialogConditions;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? UnusedConditions;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? StoryManagerConditions;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>? Stages;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestObjective.ErrorMask?>>?>? Objectives;
             public Exception? NextAliasID;
@@ -1715,8 +1715,8 @@ namespace Mutagen.Bethesda.Starfield
                         return QuestTimeLimit;
                     case Quest_FieldIndex.SourceQuest:
                         return SourceQuest;
-                    case Quest_FieldIndex.QDUPs:
-                        return QDUPs;
+                    case Quest_FieldIndex.Dialogue:
+                        return Dialogue;
                     case Quest_FieldIndex.TextDisplayGlobals:
                         return TextDisplayGlobals;
                     case Quest_FieldIndex.Filter:
@@ -1725,8 +1725,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Summary;
                     case Quest_FieldIndex.DialogConditions:
                         return DialogConditions;
-                    case Quest_FieldIndex.UnusedConditions:
-                        return UnusedConditions;
+                    case Quest_FieldIndex.StoryManagerConditions:
+                        return StoryManagerConditions;
                     case Quest_FieldIndex.Stages:
                         return Stages;
                     case Quest_FieldIndex.Objectives:
@@ -1799,8 +1799,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Quest_FieldIndex.SourceQuest:
                         this.SourceQuest = ex;
                         break;
-                    case Quest_FieldIndex.QDUPs:
-                        this.QDUPs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Quest_FieldIndex.Dialogue:
+                        this.Dialogue = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     case Quest_FieldIndex.TextDisplayGlobals:
                         this.TextDisplayGlobals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -1814,8 +1814,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Quest_FieldIndex.DialogConditions:
                         this.DialogConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
                         break;
-                    case Quest_FieldIndex.UnusedConditions:
-                        this.UnusedConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
+                    case Quest_FieldIndex.StoryManagerConditions:
+                        this.StoryManagerConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
                         break;
                     case Quest_FieldIndex.Stages:
                         this.Stages = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>(ex, null);
@@ -1906,8 +1906,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Quest_FieldIndex.SourceQuest:
                         this.SourceQuest = (Exception?)obj;
                         break;
-                    case Quest_FieldIndex.QDUPs:
-                        this.QDUPs = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Quest_FieldIndex.Dialogue:
+                        this.Dialogue = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     case Quest_FieldIndex.TextDisplayGlobals:
                         this.TextDisplayGlobals = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -1921,8 +1921,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Quest_FieldIndex.DialogConditions:
                         this.DialogConditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
                         break;
-                    case Quest_FieldIndex.UnusedConditions:
-                        this.UnusedConditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
+                    case Quest_FieldIndex.StoryManagerConditions:
+                        this.StoryManagerConditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
                         break;
                     case Quest_FieldIndex.Stages:
                         this.Stages = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>)obj;
@@ -1991,12 +1991,12 @@ namespace Mutagen.Bethesda.Starfield
                 if (Location != null) return true;
                 if (QuestTimeLimit != null) return true;
                 if (SourceQuest != null) return true;
-                if (QDUPs != null) return true;
+                if (Dialogue != null) return true;
                 if (TextDisplayGlobals != null) return true;
                 if (Filter != null) return true;
                 if (Summary != null) return true;
                 if (DialogConditions != null) return true;
-                if (UnusedConditions != null) return true;
+                if (StoryManagerConditions != null) return true;
                 if (Stages != null) return true;
                 if (Objectives != null) return true;
                 if (NextAliasID != null) return true;
@@ -2080,15 +2080,15 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(SourceQuest, "SourceQuest");
                 }
-                if (QDUPs is {} QDUPsItem)
+                if (Dialogue is {} DialogueItem)
                 {
-                    sb.AppendLine("QDUPs =>");
+                    sb.AppendLine("Dialogue =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(QDUPsItem.Overall);
-                        if (QDUPsItem.Specific != null)
+                        sb.AppendItem(DialogueItem.Overall);
+                        if (DialogueItem.Specific != null)
                         {
-                            foreach (var subItem in QDUPsItem.Specific)
+                            foreach (var subItem in DialogueItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -2144,15 +2144,15 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (UnusedConditions is {} UnusedConditionsItem)
+                if (StoryManagerConditions is {} StoryManagerConditionsItem)
                 {
-                    sb.AppendLine("UnusedConditions =>");
+                    sb.AppendLine("StoryManagerConditions =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(UnusedConditionsItem.Overall);
-                        if (UnusedConditionsItem.Specific != null)
+                        sb.AppendItem(StoryManagerConditionsItem.Overall);
+                        if (StoryManagerConditionsItem.Specific != null)
                         {
-                            foreach (var subItem in UnusedConditionsItem.Specific)
+                            foreach (var subItem in StoryManagerConditionsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -2350,12 +2350,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Location = this.Location.Combine(rhs.Location);
                 ret.QuestTimeLimit = this.QuestTimeLimit.Combine(rhs.QuestTimeLimit);
                 ret.SourceQuest = this.SourceQuest.Combine(rhs.SourceQuest);
-                ret.QDUPs = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.QDUPs?.Overall, rhs.QDUPs?.Overall), Noggog.ExceptionExt.Combine(this.QDUPs?.Specific, rhs.QDUPs?.Specific));
+                ret.Dialogue = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Dialogue?.Overall, rhs.Dialogue?.Overall), Noggog.ExceptionExt.Combine(this.Dialogue?.Specific, rhs.Dialogue?.Specific));
                 ret.TextDisplayGlobals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.TextDisplayGlobals?.Overall, rhs.TextDisplayGlobals?.Overall), Noggog.ExceptionExt.Combine(this.TextDisplayGlobals?.Specific, rhs.TextDisplayGlobals?.Specific));
                 ret.Filter = this.Filter.Combine(rhs.Filter);
                 ret.Summary = this.Summary.Combine(rhs.Summary);
                 ret.DialogConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DialogConditions?.Overall, rhs.DialogConditions?.Overall), Noggog.ExceptionExt.Combine(this.DialogConditions?.Specific, rhs.DialogConditions?.Specific));
-                ret.UnusedConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.UnusedConditions?.Overall, rhs.UnusedConditions?.Overall), Noggog.ExceptionExt.Combine(this.UnusedConditions?.Specific, rhs.UnusedConditions?.Specific));
+                ret.StoryManagerConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.StoryManagerConditions?.Overall, rhs.StoryManagerConditions?.Overall), Noggog.ExceptionExt.Combine(this.StoryManagerConditions?.Specific, rhs.StoryManagerConditions?.Specific));
                 ret.Stages = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Stages?.Overall, rhs.Stages?.Overall), Noggog.ExceptionExt.Combine(this.Stages?.Specific, rhs.Stages?.Specific));
                 ret.Objectives = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestObjective.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Objectives?.Overall, rhs.Objectives?.Overall), Noggog.ExceptionExt.Combine(this.Objectives?.Specific, rhs.Objectives?.Specific));
                 ret.NextAliasID = this.NextAliasID.Combine(rhs.NextAliasID);
@@ -2404,12 +2404,12 @@ namespace Mutagen.Bethesda.Starfield
             public bool Location;
             public bool QuestTimeLimit;
             public bool SourceQuest;
-            public bool QDUPs;
+            public bool Dialogue;
             public bool TextDisplayGlobals;
             public bool Filter;
             public bool Summary;
             public Condition.TranslationMask? DialogConditions;
-            public Condition.TranslationMask? UnusedConditions;
+            public Condition.TranslationMask? StoryManagerConditions;
             public QuestStage.TranslationMask? Stages;
             public QuestObjective.TranslationMask? Objectives;
             public bool NextAliasID;
@@ -2441,7 +2441,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Location = defaultOn;
                 this.QuestTimeLimit = defaultOn;
                 this.SourceQuest = defaultOn;
-                this.QDUPs = defaultOn;
+                this.Dialogue = defaultOn;
                 this.TextDisplayGlobals = defaultOn;
                 this.Filter = defaultOn;
                 this.Summary = defaultOn;
@@ -2471,12 +2471,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Location, null));
                 ret.Add((QuestTimeLimit, null));
                 ret.Add((SourceQuest, null));
-                ret.Add((QDUPs, null));
+                ret.Add((Dialogue, null));
                 ret.Add((TextDisplayGlobals, null));
                 ret.Add((Filter, null));
                 ret.Add((Summary, null));
                 ret.Add((DialogConditions == null ? DefaultOn : !DialogConditions.GetCrystal().CopyNothing, DialogConditions?.GetCrystal()));
-                ret.Add((UnusedConditions == null ? DefaultOn : !UnusedConditions.GetCrystal().CopyNothing, UnusedConditions?.GetCrystal()));
+                ret.Add((StoryManagerConditions == null ? DefaultOn : !StoryManagerConditions.GetCrystal().CopyNothing, StoryManagerConditions?.GetCrystal()));
                 ret.Add((Stages == null ? DefaultOn : !Stages.GetCrystal().CopyNothing, Stages?.GetCrystal()));
                 ret.Add((Objectives == null ? DefaultOn : !Objectives.GetCrystal().CopyNothing, Objectives?.GetCrystal()));
                 ret.Add((NextAliasID, null));
@@ -2711,12 +2711,12 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
         new IFormLinkNullable<IGlobalGetter> QuestTimeLimit { get; set; }
         new IFormLinkNullable<IQuestGetter> SourceQuest { get; set; }
-        new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? QDUPs { get; set; }
+        new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? Dialogue { get; set; }
         new ExtendedList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; }
         new String? Filter { get; set; }
         new String? Summary { get; set; }
         new ExtendedList<Condition> DialogConditions { get; }
-        new ExtendedList<Condition>? UnusedConditions { get; set; }
+        new ExtendedList<Condition>? StoryManagerConditions { get; set; }
         new ExtendedList<QuestStage> Stages { get; }
         new ExtendedList<QuestObjective> Objectives { get; }
         new UInt32? NextAliasID { get; set; }
@@ -2786,12 +2786,12 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
         IFormLinkNullableGetter<IGlobalGetter> QuestTimeLimit { get; }
         IFormLinkNullableGetter<IQuestGetter> SourceQuest { get; }
-        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? QDUPs { get; }
+        IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? Dialogue { get; }
         IReadOnlyList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; }
         String? Filter { get; }
         String? Summary { get; }
         IReadOnlyList<IConditionGetter> DialogConditions { get; }
-        IReadOnlyList<IConditionGetter>? UnusedConditions { get; }
+        IReadOnlyList<IConditionGetter>? StoryManagerConditions { get; }
         IReadOnlyList<IQuestStageGetter> Stages { get; }
         IReadOnlyList<IQuestObjectiveGetter> Objectives { get; }
         UInt32? NextAliasID { get; }
@@ -3231,12 +3231,12 @@ namespace Mutagen.Bethesda.Starfield
         Location = 16,
         QuestTimeLimit = 17,
         SourceQuest = 18,
-        QDUPs = 19,
+        Dialogue = 19,
         TextDisplayGlobals = 20,
         Filter = 21,
         Summary = 22,
         DialogConditions = 23,
-        UnusedConditions = 24,
+        StoryManagerConditions = 24,
         Stages = 25,
         Objectives = 26,
         NextAliasID = 27,
@@ -3641,12 +3641,12 @@ namespace Mutagen.Bethesda.Starfield
             item.Location.Clear();
             item.QuestTimeLimit.Clear();
             item.SourceQuest.Clear();
-            item.QDUPs = null;
+            item.Dialogue = null;
             item.TextDisplayGlobals.Clear();
             item.Filter = default;
             item.Summary = default;
             item.DialogConditions.Clear();
-            item.UnusedConditions = null;
+            item.StoryManagerConditions = null;
             item.Stages.Clear();
             item.Objectives.Clear();
             item.NextAliasID = default;
@@ -3687,10 +3687,10 @@ namespace Mutagen.Bethesda.Starfield
             obj.Location.Relink(mapping);
             obj.QuestTimeLimit.Relink(mapping);
             obj.SourceQuest.Relink(mapping);
-            obj.QDUPs?.RemapLinks(mapping);
+            obj.Dialogue?.RemapLinks(mapping);
             obj.TextDisplayGlobals.RemapLinks(mapping);
             obj.DialogConditions.RemapLinks(mapping);
-            obj.UnusedConditions?.RemapLinks(mapping);
+            obj.StoryManagerConditions?.RemapLinks(mapping);
             obj.Stages.RemapLinks(mapping);
             obj.Objectives.RemapLinks(mapping);
             obj.Aliases?.RemapLinks(mapping);
@@ -4184,8 +4184,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.Location = item.Location.Equals(rhs.Location);
             ret.QuestTimeLimit = item.QuestTimeLimit.Equals(rhs.QuestTimeLimit);
             ret.SourceQuest = item.SourceQuest.Equals(rhs.SourceQuest);
-            ret.QDUPs = item.QDUPs.CollectionEqualsHelper(
-                rhs.QDUPs,
+            ret.Dialogue = item.Dialogue.CollectionEqualsHelper(
+                rhs.Dialogue,
                 (l, r) => object.Equals(l, r),
                 include);
             ret.TextDisplayGlobals = item.TextDisplayGlobals.CollectionEqualsHelper(
@@ -4198,8 +4198,8 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.DialogConditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.UnusedConditions = item.UnusedConditions.CollectionEqualsHelper(
-                rhs.UnusedConditions,
+            ret.StoryManagerConditions = item.StoryManagerConditions.CollectionEqualsHelper(
+                rhs.StoryManagerConditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Stages = item.Stages.CollectionEqualsHelper(
@@ -4345,13 +4345,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.SourceQuest.FormKeyNullable, "SourceQuest");
             }
-            if ((printMask?.QDUPs?.Overall ?? true)
-                && item.QDUPs is {} QDUPsItem)
+            if ((printMask?.Dialogue?.Overall ?? true)
+                && item.Dialogue is {} DialogueItem)
             {
-                sb.AppendLine("QDUPs =>");
+                sb.AppendLine("Dialogue =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in QDUPsItem)
+                    foreach (var subItem in DialogueItem)
                     {
                         using (sb.Brace())
                         {
@@ -4398,13 +4398,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.UnusedConditions?.Overall ?? true)
-                && item.UnusedConditions is {} UnusedConditionsItem)
+            if ((printMask?.StoryManagerConditions?.Overall ?? true)
+                && item.StoryManagerConditions is {} StoryManagerConditionsItem)
             {
-                sb.AppendLine("UnusedConditions =>");
+                sb.AppendLine("StoryManagerConditions =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in UnusedConditionsItem)
+                    foreach (var subItem in StoryManagerConditionsItem)
                     {
                         using (sb.Brace())
                         {
@@ -4669,9 +4669,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.SourceQuest.Equals(rhs.SourceQuest)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.QDUPs) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.Dialogue) ?? true))
             {
-                if (!lhs.QDUPs.SequenceEqualNullable(rhs.QDUPs)) return false;
+                if (!lhs.Dialogue.SequenceEqualNullable(rhs.Dialogue)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.TextDisplayGlobals) ?? true))
             {
@@ -4689,9 +4689,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.DialogConditions.SequenceEqual(rhs.DialogConditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Quest_FieldIndex.DialogConditions)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.UnusedConditions) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.StoryManagerConditions) ?? true))
             {
-                if (!lhs.UnusedConditions.SequenceEqualNullable(rhs.UnusedConditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Quest_FieldIndex.UnusedConditions)))) return false;
+                if (!lhs.StoryManagerConditions.SequenceEqualNullable(rhs.StoryManagerConditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Quest_FieldIndex.StoryManagerConditions)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.Stages) ?? true))
             {
@@ -4810,9 +4810,9 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Location);
             hash.Add(item.QuestTimeLimit);
             hash.Add(item.SourceQuest);
-            if (item.QDUPs is {} QDUPsitem)
+            if (item.Dialogue is {} Dialogueitem)
             {
-                foreach (var subItem in QDUPsitem)
+                foreach (var subItem in Dialogueitem)
                 {
                     hash.Add(subItem);
                 }
@@ -4833,9 +4833,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            if (item.UnusedConditions is {} UnusedConditionsitem)
+            if (item.StoryManagerConditions is {} StoryManagerConditionsitem)
             {
-                foreach (var subItem in UnusedConditionsitem)
+                foreach (var subItem in StoryManagerConditionsitem)
                 {
                     hash.Add(subItem);
                 }
@@ -4959,9 +4959,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return SourceQuestInfo;
             }
-            if (obj.QDUPs is {} QDUPsItem)
+            if (obj.Dialogue is {} DialogueItem)
             {
-                foreach (var item in QDUPsItem)
+                foreach (var item in DialogueItem)
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -4974,9 +4974,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            if (obj.UnusedConditions is {} UnusedConditionsItem)
+            if (obj.StoryManagerConditions is {} StoryManagerConditionsItem)
             {
-                foreach (var item in UnusedConditionsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+                foreach (var item in StoryManagerConditionsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -5820,21 +5820,21 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SourceQuest.SetTo(rhs.SourceQuest.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.QDUPs) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.Dialogue) ?? true))
             {
-                errorMask?.PushIndex((int)Quest_FieldIndex.QDUPs);
+                errorMask?.PushIndex((int)Quest_FieldIndex.Dialogue);
                 try
                 {
-                    if ((rhs.QDUPs != null))
+                    if ((rhs.Dialogue != null))
                     {
-                        item.QDUPs = 
-                            rhs.QDUPs
+                        item.Dialogue = 
+                            rhs.Dialogue
                                 .Select(b => (IFormLinkGetter<IStarfieldMajorRecordGetter>)new FormLink<IStarfieldMajorRecordGetter>(b.FormKey))
                             .ToExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>();
                     }
                     else
                     {
-                        item.QDUPs = null;
+                        item.Dialogue = null;
                     }
                 }
                 catch (Exception ex)
@@ -5898,15 +5898,15 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.UnusedConditions) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.StoryManagerConditions) ?? true))
             {
-                errorMask?.PushIndex((int)Quest_FieldIndex.UnusedConditions);
+                errorMask?.PushIndex((int)Quest_FieldIndex.StoryManagerConditions);
                 try
                 {
-                    if ((rhs.UnusedConditions != null))
+                    if ((rhs.StoryManagerConditions != null))
                     {
-                        item.UnusedConditions = 
-                            rhs.UnusedConditions
+                        item.StoryManagerConditions = 
+                            rhs.StoryManagerConditions
                             .Select(r =>
                             {
                                 return r.DeepCopy(
@@ -5917,7 +5917,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else
                     {
-                        item.UnusedConditions = null;
+                        item.StoryManagerConditions = null;
                     }
                 }
                 catch (Exception ex)
@@ -6400,7 +6400,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.QSRC));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IStarfieldMajorRecordGetter>>.Instance.Write(
                 writer: writer,
-                items: item.QDUPs,
+                items: item.Dialogue,
                 recordType: translationParams.ConvertToCustom(RecordTypes.QDUP),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IStarfieldMajorRecordGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -6431,7 +6431,7 @@ namespace Mutagen.Bethesda.Starfield
             QuestBinaryWriteTranslation.WriteBinaryDialogConditions(
                 writer: writer,
                 item: item);
-            QuestBinaryWriteTranslation.WriteBinaryUnusedConditionsLogic(
+            QuestBinaryWriteTranslation.WriteBinaryStoryManagerConditionsLogic(
                 writer: writer,
                 item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IQuestStageGetter>.Instance.Write(
@@ -6521,15 +6521,15 @@ namespace Mutagen.Bethesda.Starfield
                 item: item);
         }
 
-        public static partial void WriteBinaryUnusedConditionsLogicCustom(
+        public static partial void WriteBinaryStoryManagerConditionsLogicCustom(
             MutagenWriter writer,
             IQuestGetter item);
 
-        public static void WriteBinaryUnusedConditionsLogic(
+        public static void WriteBinaryStoryManagerConditionsLogic(
             MutagenWriter writer,
             IQuestGetter item)
         {
-            WriteBinaryUnusedConditionsLogicCustom(
+            WriteBinaryStoryManagerConditionsLogicCustom(
                 writer: writer,
                 item: item);
         }
@@ -6720,15 +6720,15 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.QDUP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "QDUPs");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Dialogue");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.QDUPs = 
+                    item.Dialogue = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IStarfieldMajorRecordGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Quest_FieldIndex.QDUPs;
+                    return (int)Quest_FieldIndex.Dialogue;
                 }
                 case RecordTypeInts.QTGL:
                 {
@@ -6775,8 +6775,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NEXT:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "UnusedConditionsLogic");
-                    return QuestBinaryCreateTranslation.FillBinaryUnusedConditionsLogicCustom(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "StoryManagerConditionsLogic");
+                    return QuestBinaryCreateTranslation.FillBinaryStoryManagerConditionsLogicCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
                         item: item,
                         lastParsed: lastParsed);
@@ -6925,7 +6925,7 @@ namespace Mutagen.Bethesda.Starfield
             IQuestInternal item,
             PreviousParse lastParsed);
 
-        public static partial ParseResult FillBinaryUnusedConditionsLogicCustom(
+        public static partial ParseResult FillBinaryStoryManagerConditionsLogicCustom(
             MutagenFrame frame,
             IQuestInternal item,
             PreviousParse lastParsed);
@@ -7037,7 +7037,7 @@ namespace Mutagen.Bethesda.Starfield
         private int? _SourceQuestLocation;
         public IFormLinkNullableGetter<IQuestGetter> SourceQuest => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _SourceQuestLocation);
         #endregion
-        public IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? QDUPs { get; private set; }
+        public IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? Dialogue { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; private set; } = [];
         #region Filter
         private int? _FilterLocation;
@@ -7055,8 +7055,8 @@ namespace Mutagen.Bethesda.Starfield
             RecordType type,
             PreviousParse lastParsed);
         #endregion
-        #region UnusedConditionsLogic
-        public partial ParseResult UnusedConditionsLogicCustomParse(
+        #region StoryManagerConditionsLogic
+        public partial ParseResult StoryManagerConditionsLogicCustomParse(
             OverlayStream stream,
             int offset,
             PreviousParse lastParsed);
@@ -7229,13 +7229,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.QDUP:
                 {
-                    this.QDUPs = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IStarfieldMajorRecordGetter>>(
+                    this.Dialogue = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IStarfieldMajorRecordGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(p, s));
-                    return (int)Quest_FieldIndex.QDUPs;
+                    return (int)Quest_FieldIndex.Dialogue;
                 }
                 case RecordTypeInts.QTGL:
                 {
@@ -7273,7 +7273,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NEXT:
                 {
-                    return UnusedConditionsLogicCustomParse(
+                    return StoryManagerConditionsLogicCustomParse(
                         stream,
                         offset,
                         lastParsed: lastParsed);
