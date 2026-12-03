@@ -6,7 +6,8 @@
       <RefList name="Components" refName="AComponent" />
       <Color name="Color" recordType="CNAM" binaryType="Alpha" />
       <Enum name="Type" enumName="Keyword.TypeEnum" byteLength="4" recordType="TNAM" />
-      <ByteArray name="FNAM" recordType="FNAM" unknown="true" />
+      <!-- The keyword's form link type (see Keyword). The game does not read it. -->
+      <RefDirect name="FormLinkTarget" refName="KeywordFormLinkTarget" />
     </Fields>
     <LinkInterface>ILocationRecord</LinkInterface>
   </Object>

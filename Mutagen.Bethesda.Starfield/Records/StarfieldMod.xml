@@ -182,7 +182,7 @@
       <Group name="ActorValueModulations" refName="ActorValueModulation" />
       <Group name="Challenges" refName="Challenge" />
       <Group name="FacialExpressions" refName="FacialExpression" />
-      <Group name="PERS" refName="PERS" />
+      <Group name="PersistentIds" refName="PersistentIdsForm" />
       <!-- GPOF/GPOG after AVMD (SFBGS00D.esm, SFBGS050.esm, darkstar.esm all write AVMD, GPOF, GPOG) and before GWED (SFBGS00D.esm); xEdit's group order agrees -->
       <Group name="GameplayOptions" refName="GameplayOption" />
       <Group name="GameplayOptionsGroups" refName="GameplayOptionsGroup" />

@@ -28,8 +28,10 @@
       <RefDirect name="MaxHeightData" refName="CellMaxHeightData" />
       <FormLink name="LightingTemplate" refName="LightingTemplate" recordType="LTMP" />
       <Float name="WaterHeight" recordType="XCLW" />
-      <Float name="XILS" recordType="XILS" unknown="true" />
-      <RefList name="XCLAs" refName="CellXCLAItem" />
+      <!-- Editor data: the game has no reader for it. Default 1.0 in the Creation Kit. -->
+      <Float name="IndirectLightingIntensityScale" recordType="XILS" />
+      <!-- Editor data: the game has no reader for XCLA or XCLD. -->
+      <RefList name="LightLayers" refName="CellLightLayer" />
       <FormLink name="ImageSpace" refName="ImageSpace" recordType="XCIM" />
       <FormLink name="CellSkyRegion" refName="Region" recordType="XCCM" />
       <FormLink name="Location" refName="Location" recordType="XLCN" />
@@ -121,10 +123,10 @@
       <Int32 name="LinkedNode" />
     </Fields>
   </Object>
-  <Object name="CellXCLAItem" objType="Subrecord">
+  <Object name="CellLightLayer" objType="Subrecord">
     <Fields>
-      <Int32 name="XCLA" recordType="XCLA" unknown="true" />
-      <String name="XCLD" recordType="XCLD" unknown="true" />
+      <Int32 name="Number" recordType="XCLA" />
+      <String name="Name" recordType="XCLD" />
     </Fields>
   </Object>
   <Object name="CellMaxHeightData" recordType="MHDT" objType="Subrecord">

@@ -5,7 +5,9 @@
       <Int32 name="Index" />
       <P3Float name="From" />
       <P3Float name="To" />
-      <P3Float name="UnknownVector" />
+      <!-- Read by the game. On a jump (no Traversal: the Jump flag) X is the jump's horizontal speed, Y its vertical
+           launch speed and Z its launch angle in radians (atan2(Y, X)). Otherwise a position, nearly always zero. -->
+      <P3Float name="JumpVector" />
       <Enum name="Flags" enumName="TraversalReference.Flag" byteLength="4" binary="NoGeneration" layoutOffset="40" layoutDroppedBits="2" />
       <FormLink name="Traversal" refName="Traversal" binary="Custom" fills="Traversal,Flags,StartHeading,EndHeading,StartSpaceRadius,EndSpaceRadius" nullable="true" layoutOffset="44" layoutPresentWhen="field:Flags:bit=2:clear" />
       <!-- Four half-precision floats: the headings in radians (0x4248 = 3.14, 0x3E48 = 1.57), the radii in game units

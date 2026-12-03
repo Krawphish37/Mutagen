@@ -56,7 +56,7 @@ public class CreationKitNameTests
             var comp = gbfm.Components.OfType<IExternalDataSourceComponentGetter>().Single();
             comp.TemplateSubdata.ShouldBe("UC CITIZEN");
             comp.Sources.Count.ShouldBe(9);
-            comp.EXASs.ShouldBe(new[] { "BGSKeywordForm_Component", "TESContainer_Component" });
+            comp.ComponentNames.ShouldBe(new[] { "BGSKeywordForm_Component", "TESContainer_Component" });
             var written = GameConstants.Starfield.MajorRecord(Write(w => gbfm.WriteToBinary(w)));
             Contains(written.Content.ToArray(), component).ShouldBeTrue();
         }

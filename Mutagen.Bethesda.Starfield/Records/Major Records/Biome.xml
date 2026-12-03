@@ -145,7 +145,8 @@
   <Object name="BiomeProceduralObjectGeneration" objType="Subrecord" >
     <Fields>
       <String name="ProceduralObjectGenerationMaskName" recordType="FNAM" />
-      <Int32 name="BNAM" recordType="BNAM" unknown="true" />
+      <!-- The object entries after it are taken in only while it is on; 1 on every one in the data -->
+      <Bool name="ObjectsEnabled" recordType="BNAM" byteLength="4" />
       <RefList name="Objects" refName="BiomeObject" />
       <RefDirect name="Footprints" refName="BiomeFootprints" nullable="False" />
     </Fields>

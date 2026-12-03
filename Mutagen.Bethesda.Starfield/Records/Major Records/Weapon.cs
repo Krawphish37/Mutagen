@@ -119,9 +119,13 @@ public partial class Weapon
         AimModelRecoilDiminishSightsMult = RecordTypeInts.WRC2,
         AimModelRecoilMaxDegreePerShot = RecordTypeInts.WRC3,
         AimModelRecoilMultiplierHipFire = RecordTypeInts.WRC5,
-        // No member for WRC4, WRC6 and PUSE: the game's table has each twice (WRC4 fAimModelRecoilMinDegPerShot /
-        // fAimModelRecoilArcDeg, WRC6 fAimModelConeSneakMultiplier / uAimModelRecoilShotsForRunaway, PUSE bUsePower /
-        // bConsumeAmmo) and which one the game uses is unproven; the raw value still reads and writes (C216)
+        // The game's table has WRC4, WRC6 and PUSE twice (WRC4 fAimModelRecoilMinDegPerShot / fAimModelRecoilArcDeg,
+        // WRC6 fAimModelConeSneakMultiplier / uAimModelRecoilShotsForRunaway, PUSE bUsePower / bConsumeAmmo). The game
+        // finds a property by walking the table from the start and taking the first match, so each code means its
+        // first entry; the second cannot be reached by its code.
+        AimModelRecoilMinDegreePerShot = RecordTypeInts.WRC4,
+        AimModelConeSneakMultiplier = RecordTypeInts.WRC6,
+        UsePower = RecordTypeInts.PUSE,
         // Slots the game keeps with no value, by the game's names (iDEPRECATED2 .. bDEPRECATED10, pwDEPRECATED) (C216)
         Deprecated2 = RecordTypeInts.W002,
         Deprecated3 = RecordTypeInts.W003,

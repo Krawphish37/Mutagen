@@ -38,7 +38,7 @@ public class ScenePhaseFragmentTests
             frags.ShouldNotBeEmpty();
             foreach (var frag in frags)
             {
-                frag.Unknown.ShouldBe((byte)1);
+                frag.Unused.ShouldBe((byte)1);
             }
             frags.Single(f => f.FragmentName == "Fragment_Phase_02_End").Index.ShouldBe(1u);
             WritesBack(scen, Goodbye);

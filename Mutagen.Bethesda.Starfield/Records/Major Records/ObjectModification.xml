@@ -117,7 +117,7 @@
     <AdditionalContainedRecordType>PBAV</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>PFCT</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>PRCD</AdditionalContainedRecordType>
-    <!-- the game's weapon property table has PUSE twice: bUsePower, then bConsumeAmmo; which one the game uses for the ID is unproven, so Weapon.Property has no member for it (C216) -->
+    <!-- the game's weapon property table has PUSE twice: bUsePower, then bConsumeAmmo; the game takes the first match, so it is Weapon.Property.UsePower -->
     <AdditionalContainedRecordType>PUSE</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>SCRI</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>SDMG</AdditionalContainedRecordType>
@@ -201,10 +201,10 @@
     <AdditionalContainedRecordType>WRC1</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>WRC2</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>WRC3</AdditionalContainedRecordType>
-    <!-- the game's weapon property table has WRC4 twice: fAimModelRecoilMinDegPerShot, then fAimModelRecoilArcDeg; which one the game uses for the ID is unproven, so Weapon.Property has no member for it (C216) -->
+    <!-- the game's weapon property table has WRC4 twice: fAimModelRecoilMinDegPerShot, then fAimModelRecoilArcDeg; the game takes the first match, so it is Weapon.Property.AimModelRecoilMinDegreePerShot -->
     <AdditionalContainedRecordType>WRC4</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>WRC5</AdditionalContainedRecordType>
-    <!-- the game's weapon property table has WRC6 twice: fAimModelConeSneakMultiplier, then uAimModelRecoilShotsForRunaway; which one the game uses for the ID is unproven, so Weapon.Property has no member for it (C216) -->
+    <!-- the game's weapon property table has WRC6 twice: fAimModelConeSneakMultiplier, then uAimModelRecoilShotsForRunaway; the game takes the first match, so it is Weapon.Property.AimModelConeSneakMultiplier -->
     <AdditionalContainedRecordType>WRC6</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>WRC8</AdditionalContainedRecordType>
     <AdditionalContainedRecordType>WREA</AdditionalContainedRecordType>

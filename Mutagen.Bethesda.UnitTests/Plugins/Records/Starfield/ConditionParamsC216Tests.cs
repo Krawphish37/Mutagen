@@ -97,9 +97,9 @@ public class ConditionParamsC216Tests
         ((int)Weapon.Property.DeprecatedZFPF).ShouldBe(Id("ZFPF"));
         ((int)Npc.Property.Deprecated).ShouldBe(Id("NMSW"));
         ((int)SpaceshipModification.Property.Deprecated).ShouldBe(Id("SMSW"));
-        // the IDs the game's table has twice stay without a member
-        Enum.IsDefined(typeof(Weapon.Property), Id("WRC4")).ShouldBeFalse();
-        Enum.IsDefined(typeof(Weapon.Property), Id("WRC6")).ShouldBeFalse();
-        Enum.IsDefined(typeof(Weapon.Property), Id("PUSE")).ShouldBeFalse();
+        // the IDs the game's table has twice mean their first entry: the game takes the first match
+        ((int)Weapon.Property.AimModelRecoilMinDegreePerShot).ShouldBe(Id("WRC4"));
+        ((int)Weapon.Property.AimModelConeSneakMultiplier).ShouldBe(Id("WRC6"));
+        ((int)Weapon.Property.UsePower).ShouldBe(Id("PUSE"));
     }
 }

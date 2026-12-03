@@ -16,4 +16,27 @@ public partial class NavmeshTriangle
         Found = 0x0800,
         Unknown12 = 0x1000,
     }
+
+    /// <summary>
+    /// The byte before Flags. Water, HeightCheck and ShoreWater are confirmed in the game's code;
+    /// the others are the names of the Creation Kit's Navmesh window for the same bits.
+    /// </summary>
+    [Flags]
+    public enum PathingFlag
+    {
+        NoLargeCreature = 0x01,
+        Preferred = 0x02,
+        Water = 0x04,
+        /// <summary>
+        /// Set by the game, cleared on load: never stored
+        /// </summary>
+        Door = 0x08,
+        Layer = 0x10,
+        HighCostPath = 0x20,
+        HeightCheck = 0x40,
+        /// <summary>
+        /// Set by the game's navmesh builder on a water triangle that the waterline crosses
+        /// </summary>
+        ShoreWater = 0x80,
+    }
 }

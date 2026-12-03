@@ -650,11 +650,11 @@
 
   <!-- VMAD: the script adapter, on any record that has one. Version, object format, the scripts, then (by adapter
        type, only when bytes are left) the fragments. A script with an empty name has nothing after it. Object values
-       are FormID + alias + unused in object format 1, unused + alias + FormID in format 2. -->
+       are FormID + alias + handle kind in object format 1, handle kind + alias + FormID in format 2. -->
   <Define name="ScriptObject">
     <Switch on="objectFormat">
-      <Case value="2"><U16 field="Unused" /><I16 field="Alias" /><FormID field="Object" /></Case>
-      <Case value="1"><FormID field="Object" /><I16 field="Alias" /><U16 field="Unused" /></Case>
+      <Case value="2"><U16 field="HandleKind" /><I16 field="Alias" /><FormID field="Object" /></Case>
+      <Case value="1"><FormID field="Object" /><I16 field="Alias" /><U16 field="HandleKind" /></Case>
     </Switch>
   </Define>
   <Define name="ScriptProperty">
@@ -740,7 +740,7 @@
             <U16 name="fragmentCount" />
             <Object field="Script"><Use name="ScriptEntry" /></Object>
             <Repeat count="$fragmentCount" field="Fragments">
-              <U32 field="Stage" /><U32 field="StageIndex" /><I8 field="Unknown2" />
+              <U32 field="Stage" /><U32 field="StageIndex" /><I8 field="Unused" />
               <WString field="ScriptName" /><WString field="FragmentName" />
             </Repeat>
             <U16 name="aliasCount" />
@@ -768,7 +768,7 @@
               <Use name="ScriptFragments" />
               <U16 name="phaseCount" />
               <Repeat count="$phaseCount" field="PhaseFragments">
-                <U8 field="Flags" /><U32 field="Index" /><U8 field="Unknown" />
+                <U8 field="Kind" /><U32 field="Index" /><U8 field="Unused" />
                 <WString field="ScriptName" /><WString field="FragmentName" />
               </Repeat>
             </Object>
@@ -789,7 +789,7 @@
               <Object field="Script"><Use name="ScriptEntry" /></Object>
               <U16 name="fragmentCount" />
               <Repeat count="$fragmentCount" field="Fragments">
-                <U32 field="Index" /><I8 field="Unknown2" /><WString field="ScriptName" /><WString field="FragmentName" />
+                <U32 field="Index" /><I8 field="Unused" /><WString field="ScriptName" /><WString field="FragmentName" />
               </Repeat>
             </Object>
           </IfMore>
@@ -801,7 +801,7 @@
               <Object field="Script"><Use name="ScriptEntry" /></Object>
               <U16 name="fragmentCount" />
               <Repeat count="$fragmentCount" field="Fragments">
-                <U32 field="FragmentIndex" /><I8 field="Unknown2" /><WString field="ScriptName" /><WString field="FragmentName" />
+                <U32 field="FragmentIndex" /><I8 field="Unused" /><WString field="ScriptName" /><WString field="FragmentName" />
               </Repeat>
             </Object>
           </IfMore>
@@ -919,7 +919,7 @@
        PlacedObjectBinaryCreateTranslation.FillBinaryTraversalsCustom, TraversalReferenceBinaryCreateTranslation.Parse
        and FillBinaryTraversalCustom (Records/Common Subrecords/TraversalReference.cs): entries while what is left holds a
        whole one (HoldsEntry) that doesn't start with 16 zero bytes (Index and From zero: Zeroed); the rest is fluff,
-       its length kept as NumTraversalFluffBytes. An entry: Index, From, To and UnknownVector by the generated
+       its length kept as NumTraversalFluffBytes. An entry: Index, From, To and JumpVector by the generated
        reader; then the flags (bit 2 set: no traversal FormID follows; Mutagen keeps the flags without it), the FormID
        when bit 2 is clear, and four halves. -->
   <Define name="Traversals">
@@ -928,7 +928,7 @@
         <I32 field="Index" />
         <P3F32 field="From" />
         <P3F32 field="To" />
-        <P3F32 field="UnknownVector" />
+        <P3F32 field="JumpVector" />
         <U32 name="traversalFlags" field="Flags" encoding="drop:2" />
         <Switch on="traversalFlags" mask="0x4">
           <Case value="0"><FormID field="Traversal" /></Case>
@@ -958,11 +958,12 @@
     </Object>
   </Record>
   <!-- C84: XTRV, a placed object's traversal (XTRV.xml, the generated reader of the XTRV subrecord object): the
-       traversal's FormID, then the rest of the subrecord as Unknown. -->
+       traversal's FormID, then from form version 495 the rest of the subrecord as Unknown. (Below 495 it is one traversal
+       entry with named members; no plugin has an XTRV, and this layout does not describe that form.) -->
   <AnyRecord sig="XTRV">
     <Sub sig="XTRV" field="XTRV">
       <FormID field="Traversal" />
-      <Bytes field="Unknown" />
+      <Versioning formVersion="495"><Bytes field="Unknown" /></Versioning>
     </Sub>
   </AnyRecord>
   <!-- C84: a placed object's XCZA subrecords (PlacedObject.xml). An XCZA belongs to what comes before it:
@@ -1010,7 +1011,7 @@
         <FormID field="Traversal" />
         <P3F32 field="FromPosition" />
         <P3F32 field="ToPosition" />
-        <P3F32 field="UnknownVector" />
+        <P3F32 field="JumpVector" />
         <U32 field="Flags" />
         <FormID field="FromNavmesh" />
         <FormID field="ToNavmesh" />
@@ -1044,10 +1045,10 @@
     </SubRepeat>
   </Record>
 
-  <!-- PERS: PERSBinaryCreateTranslation.FillBinaryItemsParseCustom (Records/Major Records/PERS.cs): each DAT2 (its length
+  <!-- PERS: PersistentIdsFormBinaryCreateTranslation.FillBinaryItemsParseCustom (Records/Major Records/PersistentIdsForm.cs): each DAT2 (its length
        from the XXXX before it when there is one) is one Items item, whose Items are PERSItem entries of 12 bytes (the
        record's FormID, two uint32) to the end of the DAT2. -->
-  <Record sig="PERS" object="PERS">
+  <Record sig="PERS" object="PersistentIdsForm">
     <SubRepeat sig="DAT2" field="Items">
       <Repeat count="end" field="Items">
         <FormID field="Record" />

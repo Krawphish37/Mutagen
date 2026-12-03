@@ -12,15 +12,18 @@ namespace Mutagen.Bethesda.Starfield;
 public partial class TraversalReference
 {
     /// <summary>
-    /// NoTraversalFormID is implicit depending on whether Traversal is null,
+    /// Jump is implicit depending on whether Traversal is null,
     /// and is not kept on the Flags property
     /// </summary>
     [Flags]
     public enum Flag
     {
-        Unknown0 = 0x1,
-        Unknown1 = 0x2,
-        NoTraversalFormID = 0x4
+        ActivatorMustBeOpened = 0x1,
+        ActivatorMustBeClosed = 0x2,
+        /// <summary>
+        /// A jump carries its parameters in the entry (JumpVector) and has no traversal form
+        /// </summary>
+        Jump = 0x4
     }
 }
 
@@ -67,7 +70,7 @@ partial class TraversalReferenceBinaryCreateTranslation
     }
 
     public static TraversalReference.Flag GetFlags(int flags) =>
-        ((TraversalReference.Flag)flags).SetFlag(TraversalReference.Flag.NoTraversalFormID, false);
+        ((TraversalReference.Flag)flags).SetFlag(TraversalReference.Flag.Jump, false);
 
     public static partial void FillBinaryTraversalCustom(
         MutagenFrame frame,
@@ -149,7 +152,7 @@ partial class TraversalReferenceBinaryWriteTranslation
         ITraversalReferenceGetter item)
     {
         var trav = item.Traversal;
-        var flags = item.Flags.SetFlag(TraversalReference.Flag.NoTraversalFormID, trav.IsNull);
+        var flags = item.Flags.SetFlag(TraversalReference.Flag.Jump, trav.IsNull);
         writer.Write((int)flags);
         if (!trav.IsNull)
         {

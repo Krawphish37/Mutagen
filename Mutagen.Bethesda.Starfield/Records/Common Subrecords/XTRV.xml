@@ -2,8 +2,42 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="XTRV" objType="Subrecord" recordType="XTRV" >
     <Fields>
+      <!-- The older form of XTV2; no plugin has the subrecord. Before form version 495 it is one traversal entry: the
+           members of TraversalReference, with the heading and radius values as floats (the radii from form version 432).
+           From 495 the game reads it as it reads XTV2; there the bytes after the first four are kept as Unknown. -->
       <FormLink name="Traversal" refName="Traversal" />
-      <ByteArray name="Unknown" unknown="true" />
+      <Int32 name="Index">
+        <Versioning formVersion="495" action="Remove" />
+      </Int32>
+      <P3Float name="From">
+        <Versioning formVersion="495" action="Remove" />
+      </P3Float>
+      <P3Float name="To">
+        <Versioning formVersion="495" action="Remove" />
+      </P3Float>
+      <P3Float name="JumpVector">
+        <Versioning formVersion="495" action="Remove" />
+      </P3Float>
+      <Enum name="Flags" enumName="TraversalReference.Flag" byteLength="4">
+        <Versioning formVersion="495" action="Remove" />
+      </Enum>
+      <Float name="StartHeading">
+        <Versioning formVersion="495" action="Remove" />
+      </Float>
+      <Float name="EndHeading">
+        <Versioning formVersion="495" action="Remove" />
+      </Float>
+      <Float name="StartSpaceRadius">
+        <Versioning formVersion="432" action="Add" />
+        <Versioning formVersion="495" action="Remove" />
+      </Float>
+      <Float name="EndSpaceRadius">
+        <Versioning formVersion="432" action="Add" />
+        <Versioning formVersion="495" action="Remove" />
+      </Float>
+      <ByteArray name="Unknown" unknown="true">
+        <Versioning formVersion="495" action="Add" />
+      </ByteArray>
     </Fields>
   </Object>
 </Loqui>

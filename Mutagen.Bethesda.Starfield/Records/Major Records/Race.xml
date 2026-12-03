@@ -238,7 +238,8 @@
   </Object>
   <Object name="Chargen" objType="Subrecord" markerType="NAM0">
     <Fields>
-      <ByteArray name="NNAM" recordType="NNAM" />
+      <!-- Fallout 4's Neck Fat Adjustment Scales, unused by the game. The Creation Kit sets Y and Z only: X holds leftover bytes. -->
+      <P3Float name="NeckFatAdjustmentScales" recordType="NNAM" />
       <List name="RacePresets" >
         <FormLink refName="Npc" recordType="RPRM" />
       </List>
@@ -258,16 +259,17 @@
   <Object name="FaceMorph" objType="Subrecord">
     <Fields>
       <UInt32 name="Index" recordType="FMRI" />
-      <String name="FMRU" recordType="FMRU" unknown="true" />
+      <String name="EditorName" recordType="FMRU" />
       <String name="Name" recordType="FMRN" translated="Normal" />
-      <String name="FMRS" recordType="FMRS" unknown="true" />
+      <!-- The base name of a preset's face textures: <name>_normal.dds, <name>_rough.dds, <name>_ao.dds -->
+      <String name="FaceTextureName" recordType="FMRS" />
       <RefList name="Items" refName="FaceMorphItem" />
     </Fields>
   </Object>
   <Object name="FaceMorphItem" objType="Subrecord">
     <Fields>
       <UInt32 name="Index" recordType="FMSR" />
-      <String name="FMRU" recordType="FMRU" unknown="true" />
+      <String name="EditorName" recordType="FMRU" />
       <String name="Name" recordType="FMRN" translated="Normal" />
     </Fields>
   </Object>
