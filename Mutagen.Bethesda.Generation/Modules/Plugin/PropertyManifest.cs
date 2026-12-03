@@ -141,12 +141,15 @@ internal static class PropertyManifest
             return d.Binary is BinaryGenerationType.Normal or BinaryGenerationType.Custom
                    && d.RecordType == null && !d.HasTrigger;
         }
+        // A field a later form version removes isn't in every file's bytes: it has no fixed place
+        static bool RemovedByAVersion(TypeGeneration f) => f.GetFieldData().Versioning.Any(v => v.Action == VersionAction.Remove);
         // (none for an object entered by hand: its generated reader doesn't place its fields)
         if (enteredBy == null && obj.GetObjectType() != ObjectType.Record)
         {
             await foreach (var len in module.IteratePassedLengths(obj, forOverlay: true, expand: SetMarkerType.ExpandSets.FalseAndInclude))
             {
                 if (!ReadInOrder(len.Field)) continue;
+                if (RemovedByAVersion(len.Field)) continue;
                 if (FixedOffset(len) is { } off) offsets[len.Field] = (off, len.FieldLength);
             }
         }
@@ -155,6 +158,7 @@ internal static class PropertyManifest
             await foreach (var len in module.IteratePassedLengths(obj, dataType.SubFields, forOverlay: true))
             {
                 if (len.Field.GetFieldData().Binary is not (BinaryGenerationType.Normal or BinaryGenerationType.Custom)) continue;
+                if (RemovedByAVersion(len.Field)) continue;
                 if (FixedOffset(len) is { } off) offsets[len.Field] = (off, len.FieldLength);
             }
         }

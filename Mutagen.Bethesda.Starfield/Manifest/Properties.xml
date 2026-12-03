@@ -6461,7 +6461,7 @@
     <Property name="Type" type="MagicEffectSound.SoundType" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="Sound" type="SoundReference" field="Loqui" nullable="false" binary="Normal" offset="1" length="40" />
     <Break />
-    <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="41" length="3" />
+    <Property name="Unused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" />
   </Object>
   <Object name="MagicEffectSpawnHazardArchetype" baseClass="AMagicEffectArchetype" objType="Subrecord" enteredBy="MagicEffect.Archetype">
     <Property name="Association" type="IFormLink&lt;IHazardGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="MagicEffect.Archetype" />
@@ -9213,7 +9213,7 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
-    <Property name="UnusedDNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DNAM" offset="0" length="8" />
+    <Property name="UnusedDNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DNAM" />
     <Property name="LeafAmplitude" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" />
     <Property name="LeafFrequency" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" />
     <Property name="AmbientSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="STLS" />
@@ -10430,7 +10430,7 @@
   </Object>
   <Object name="XTRV" objType="Subrecord" recordTypes="XTRV">
     <Property name="Traversal" type="IFormLink&lt;ITraversalGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Index" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Index" type="Int32" field="Int32" nullable="false" binary="Normal" />
     <Property name="From" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="To" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="JumpVector" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
