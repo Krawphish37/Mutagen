@@ -1444,12 +1444,12 @@
     <Property name="SpaceManeuverTypes" type="IFormLink&lt;ICombatStyleGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="64" length="4" />
   </Object>
   <Object name="Condition" objType="Subrecord" abstract="true" recordTypes="CTDA">
-    <Property name="CompareOperator" type="CompareOperator" field="Enum" nullable="false" binary="NoGeneration" offset="0" filledBy="Flags" />
+    <Property name="CompareOperator" type="CompareOperator" field="Enum" nullable="false" binary="NoGeneration" filledBy="Flags" />
     <Property name="Flags" type="Condition.Flag" field="Enum" nullable="false" binary="Custom" offset="0" length="1" reader="Flags" fills="Flags,CompareOperator" />
     <Property name="Unused1" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
     <Step name="FunctionParse" fills="ComparisonValue,Unused2,Data" offset="4" />
-    <Property name="Unused2" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" offset="10" filledBy="FunctionParse" />
-    <Property name="Data" type="ConditionData" field="Loqui" nullable="false" binary="NoGeneration" offset="12" filledBy="FunctionParse" classMember="handWritten" />
+    <Property name="Unused2" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" filledBy="FunctionParse" />
+    <Property name="Data" type="ConditionData" field="Loqui" nullable="false" binary="NoGeneration" filledBy="FunctionParse" classMember="handWritten" />
   </Object>
   <Object name="ConditionData" objType="Subrecord" abstract="true">
     <Property name="RunOnType" type="Condition.RunOnType" field="Enum" nullable="false" binary="NoGeneration" />
@@ -8617,8 +8617,8 @@
   </Object>
   <Object name="RegionData" objType="Subrecord" abstract="true" recordTypes="RDAT">
     <Step name="HeaderLogic" fills="Flags,Priority" subrecords="RDAT" />
-    <Property name="Flags" type="RegionData.RegionDataFlag" field="Enum" nullable="false" binary="NoGeneration" offset="4" filledBy="HeaderLogic" />
-    <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" offset="5" filledBy="HeaderLogic" />
+    <Property name="Flags" type="RegionData.RegionDataFlag" field="Enum" nullable="false" binary="NoGeneration" filledBy="HeaderLogic" />
+    <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="HeaderLogic" />
     <Property name="DataType" type="RegionData.RegionDataType" from="class" subrecord="RDAT" offset="0" length="4" note="the class, picked from RDAT 0-3" derived="handWritten" />
   </Object>
   <Object name="RegionSounds" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT" />

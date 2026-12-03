@@ -170,8 +170,10 @@ internal static class PropertyManifest
 
         // A struct object's own fields can be placed by the XML's layoutOffset too (DeclaredPlace), where a step of the
         // object itself takes the generated reader's fixed offsets away (MagicEffectSound's TypeParse). Not where
-        // another object's reader fills the fields (ConditionData: its layoutOffsets are places in Condition's CTDA)
+        // another object's reader fills the fields (ConditionData: its layoutOffsets are places in Condition's CTDA),
+        // nor in a class hierarchy (Condition: its operator shares a byte with its flags, and its kinds add fields)
         var structObject = enteredBy == null && obj.GetObjectType() != ObjectType.Record
+                           && !obj.Abstract && !obj.HasLoquiBaseObject
                            && obj.Fields.Any(f => f is CustomLogic);
         foreach (var field in obj.Fields)
         {
