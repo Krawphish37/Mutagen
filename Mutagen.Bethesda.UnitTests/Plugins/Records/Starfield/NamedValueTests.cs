@@ -25,14 +25,15 @@ public class NamedValueTests
     private static byte[] Sub(MajorRecordFrame record, string sig) => record.FindSubrecord(new RecordType(sig)).Content.ToArray();
     private static byte[] All(MajorRecordFrame record) => record.HeaderAndContentData.ToArray();
 
-    // ONAM is the part's base and a second form ID; both go through the form ID translation, so both are links
+    // ONAM is the part's base and a second form ID, the material swap of Fallout 76, which Starfield keeps and never uses;
+    // both go through the form ID translation, so both are links
     [Fact]
     public void StaticPart_SecondFormId()
     {
         var collection = new StaticCollection(Key(0x800), StarfieldRelease.Starfield);
         var part = new StaticPart();
         part.Static.SetTo(Key(0x111));
-        part.Unknown.SetTo(Key(0x222));
+        part.UnusedMaterialSwap.SetTo(Key(0x222));
         collection.Parts.Add(part);
         var written = Written(collection);
         Sub(written, "ONAM").ShouldBe(Cat(U32(0x111), U32(0x222)));
@@ -40,7 +41,7 @@ public class NamedValueTests
         {
             var one = read.Parts.ShouldHaveSingleItem();
             one.Static.FormKey.ID.ShouldBe(0x111u);
-            one.Unknown.FormKey.ID.ShouldBe(0x222u);
+            one.UnusedMaterialSwap.FormKey.ID.ShouldBe(0x222u);
             read.EnumerateFormLinks().Select(l => l.FormKey.ID).ShouldContain(0x222u);
         }
     }
@@ -59,7 +60,7 @@ public class NamedValueTests
         {
             var one = read.Parts.ShouldHaveSingleItem();
             one.Static.FormKey.ID.ShouldBe(0x111u);
-            one.Unknown.IsNull.ShouldBeTrue();
+            one.UnusedMaterialSwap.IsNull.ShouldBeTrue();
         }
     }
 

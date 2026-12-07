@@ -9442,7 +9442,7 @@
   </Object>
   <Object name="StaticPart" objType="Subrecord" recordTypes="ONAM">
     <Property name="Static" type="IFormLink&lt;IStaticTargetGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ONAM" offset="0" length="4" />
-    <Property name="Unknown" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ONAM" offset="4" length="4" />
+    <Property name="UnusedMaterialSwap" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ONAM" offset="4" length="4" />
     <Property name="Placements" type="ExtendedList&lt;StaticPlacement&gt;" field="List" nullable="true" binary="Normal" subrecords="DATA" />
     <Property name="ONAMDataTypeState" type="StaticPart.ONAMDataType" field="Enum" nullable="false" derived="DataType" from="ONAM" />
   </Object>

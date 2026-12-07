@@ -26,12 +26,17 @@
             <Interface>IStaticTarget</Interface>
           </FormLink>
           <!-- ONAM is the part's base and, when it is 8 bytes, a second form ID: the game and the Creation Kit both
-               put these four bytes through the form ID translation (+A3A380). The two together are the key of the
-               collection's table of parts. Nothing in either program looks the second form up, so what it names is
-               not shown; in Fallout 76 the same place is the part's material swap. 0 on all 83 parts in Data
-               (roundtrip/overnight/un-b). -->
+               put these four bytes through the form ID translation (+A3A380), and the two together are the key of
+               the collection's table of parts (roundtrip/overnight/un-b).
+               The second ID is the part's material swap of Fallout 76 (Fallout 4 has the static alone; xEdit's
+               Fallout 76 definition has a material swap here, present when ONAM is 8 bytes). Starfield has no
+               material swap record (its type table goes from OMOD to ZOOM where Fallout 4 has MSWP between), so
+               there is nothing the link can name, and nothing uses it: the game (+A3D4F0) and the Creation Kit
+               (+2CD81A0) build a part from its placements and the static's own layered swaps, and the Creation
+               Kit writes 0 when it adds a part (+2CE73D0). Both programs still keep it and write it back.
+               0 on all 83 parts in Data (roundtrip/overnight/un-e). -->
           <Break />
-          <FormLink name="Unknown" refName="StarfieldMajorRecord" unknown="true" />
+          <FormLink name="UnusedMaterialSwap" refName="StarfieldMajorRecord" />
         </Fields>
       </Data>
       <RefList name="Placements" refName="StaticPlacement" recordType="DATA" />

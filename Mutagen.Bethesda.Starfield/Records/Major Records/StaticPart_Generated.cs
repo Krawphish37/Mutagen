@@ -63,15 +63,15 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IStaticTargetGetter> IStaticPartGetter.Static => this.Static;
         #endregion
-        #region Unknown
-        private readonly IFormLink<IStarfieldMajorRecordGetter> _Unknown = new FormLink<IStarfieldMajorRecordGetter>();
-        public IFormLink<IStarfieldMajorRecordGetter> Unknown
+        #region UnusedMaterialSwap
+        private readonly IFormLink<IStarfieldMajorRecordGetter> _UnusedMaterialSwap = new FormLink<IStarfieldMajorRecordGetter>();
+        public IFormLink<IStarfieldMajorRecordGetter> UnusedMaterialSwap
         {
-            get => _Unknown;
-            set => _Unknown.SetTo(value);
+            get => _UnusedMaterialSwap;
+            set => _UnusedMaterialSwap.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IStarfieldMajorRecordGetter> IStaticPartGetter.Unknown => this.Unknown;
+        IFormLinkGetter<IStarfieldMajorRecordGetter> IStaticPartGetter.UnusedMaterialSwap => this.UnusedMaterialSwap;
         #endregion
         #region Placements
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -130,19 +130,19 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Static = initialValue;
-                this.Unknown = initialValue;
+                this.UnusedMaterialSwap = initialValue;
                 this.Placements = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, StaticPlacement.Mask<TItem>?>>?>(initialValue, []);
                 this.ONAMDataTypeState = initialValue;
             }
 
             public Mask(
                 TItem Static,
-                TItem Unknown,
+                TItem UnusedMaterialSwap,
                 TItem Placements,
                 TItem ONAMDataTypeState)
             {
                 this.Static = Static;
-                this.Unknown = Unknown;
+                this.UnusedMaterialSwap = UnusedMaterialSwap;
                 this.Placements = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, StaticPlacement.Mask<TItem>?>>?>(Placements, []);
                 this.ONAMDataTypeState = ONAMDataTypeState;
             }
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Static;
-            public TItem Unknown;
+            public TItem UnusedMaterialSwap;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, StaticPlacement.Mask<TItem>?>>?>? Placements;
             public TItem ONAMDataTypeState;
             #endregion
@@ -173,7 +173,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Static, rhs.Static)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.UnusedMaterialSwap, rhs.UnusedMaterialSwap)) return false;
                 if (!object.Equals(this.Placements, rhs.Placements)) return false;
                 if (!object.Equals(this.ONAMDataTypeState, rhs.ONAMDataTypeState)) return false;
                 return true;
@@ -182,7 +182,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 var hash = new HashCode();
                 hash.Add(this.Static);
-                hash.Add(this.Unknown);
+                hash.Add(this.UnusedMaterialSwap);
                 hash.Add(this.Placements);
                 hash.Add(this.ONAMDataTypeState);
                 return hash.ToHashCode();
@@ -194,7 +194,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Static)) return false;
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.UnusedMaterialSwap)) return false;
                 if (this.Placements != null)
                 {
                     if (!eval(this.Placements.Overall)) return false;
@@ -216,7 +216,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Static)) return true;
-                if (eval(this.Unknown)) return true;
+                if (eval(this.UnusedMaterialSwap)) return true;
                 if (this.Placements != null)
                 {
                     if (eval(this.Placements.Overall)) return true;
@@ -245,7 +245,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Static = eval(this.Static);
-                obj.Unknown = eval(this.Unknown);
+                obj.UnusedMaterialSwap = eval(this.UnusedMaterialSwap);
                 if (Placements != null)
                 {
                     obj.Placements = new MaskItem<R, IEnumerable<MaskItemIndexed<R, StaticPlacement.Mask<R>?>>?>(eval(this.Placements.Overall), []);
@@ -284,9 +284,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Static, "Static");
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.UnusedMaterialSwap ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(UnusedMaterialSwap, "UnusedMaterialSwap");
                     }
                     if ((printMask?.Placements?.Overall ?? true)
                         && Placements is {} PlacementsItem)
@@ -336,7 +336,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Static;
-            public Exception? Unknown;
+            public Exception? UnusedMaterialSwap;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, StaticPlacement.ErrorMask?>>?>? Placements;
             public Exception? ONAMDataTypeState;
             #endregion
@@ -349,8 +349,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case StaticPart_FieldIndex.Static:
                         return Static;
-                    case StaticPart_FieldIndex.Unknown:
-                        return Unknown;
+                    case StaticPart_FieldIndex.UnusedMaterialSwap:
+                        return UnusedMaterialSwap;
                     case StaticPart_FieldIndex.Placements:
                         return Placements;
                     case StaticPart_FieldIndex.ONAMDataTypeState:
@@ -368,8 +368,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StaticPart_FieldIndex.Static:
                         this.Static = ex;
                         break;
-                    case StaticPart_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case StaticPart_FieldIndex.UnusedMaterialSwap:
+                        this.UnusedMaterialSwap = ex;
                         break;
                     case StaticPart_FieldIndex.Placements:
                         this.Placements = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, StaticPlacement.ErrorMask?>>?>(ex, null);
@@ -390,8 +390,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StaticPart_FieldIndex.Static:
                         this.Static = (Exception?)obj;
                         break;
-                    case StaticPart_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case StaticPart_FieldIndex.UnusedMaterialSwap:
+                        this.UnusedMaterialSwap = (Exception?)obj;
                         break;
                     case StaticPart_FieldIndex.Placements:
                         this.Placements = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, StaticPlacement.ErrorMask?>>?>)obj;
@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Static != null) return true;
-                if (Unknown != null) return true;
+                if (UnusedMaterialSwap != null) return true;
                 if (Placements != null) return true;
                 if (ONAMDataTypeState != null) return true;
                 return false;
@@ -440,7 +440,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Static, "Static");
                 }
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(UnusedMaterialSwap, "UnusedMaterialSwap");
                 }
                 if (Placements is {} PlacementsItem)
                 {
@@ -472,7 +472,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Static = this.Static.Combine(rhs.Static);
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.UnusedMaterialSwap = this.UnusedMaterialSwap.Combine(rhs.UnusedMaterialSwap);
                 ret.Placements = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, StaticPlacement.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Placements?.Overall, rhs.Placements?.Overall), Noggog.ExceptionExt.Combine(this.Placements?.Specific, rhs.Placements?.Specific));
                 ret.ONAMDataTypeState = this.ONAMDataTypeState.Combine(rhs.ONAMDataTypeState);
                 return ret;
@@ -499,7 +499,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Static;
-            public bool Unknown;
+            public bool UnusedMaterialSwap;
             public StaticPlacement.TranslationMask? Placements;
             public bool ONAMDataTypeState;
             #endregion
@@ -512,7 +512,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Static = defaultOn;
-                this.Unknown = defaultOn;
+                this.UnusedMaterialSwap = defaultOn;
                 this.ONAMDataTypeState = defaultOn;
             }
 
@@ -530,7 +530,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Static, null));
-                ret.Add((Unknown, null));
+                ret.Add((UnusedMaterialSwap, null));
                 ret.Add((Placements == null ? DefaultOn : !Placements.GetCrystal().CopyNothing, Placements?.GetCrystal()));
                 ret.Add((ONAMDataTypeState, null));
             }
@@ -617,7 +617,7 @@ namespace Mutagen.Bethesda.Starfield
         IStaticPartGetter
     {
         new IFormLink<IStaticTargetGetter> Static { get; set; }
-        new IFormLink<IStarfieldMajorRecordGetter> Unknown { get; set; }
+        new IFormLink<IStarfieldMajorRecordGetter> UnusedMaterialSwap { get; set; }
         new ExtendedList<StaticPlacement>? Placements { get; set; }
         new StaticPart.ONAMDataType ONAMDataTypeState { get; set; }
     }
@@ -636,7 +636,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => StaticPart_Registration.Instance;
         IFormLinkGetter<IStaticTargetGetter> Static { get; }
-        IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown { get; }
+        IFormLinkGetter<IStarfieldMajorRecordGetter> UnusedMaterialSwap { get; }
         IReadOnlyList<IStaticPlacementGetter>? Placements { get; }
         StaticPart.ONAMDataType ONAMDataTypeState { get; }
 
@@ -809,7 +809,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum StaticPart_FieldIndex
     {
         Static = 0,
-        Unknown = 1,
+        UnusedMaterialSwap = 1,
         Placements = 2,
         ONAMDataTypeState = 3,
     }
@@ -903,7 +903,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Static.Clear();
-            item.Unknown.Clear();
+            item.UnusedMaterialSwap.Clear();
             item.Placements = null;
             item.ONAMDataTypeState = default(StaticPart.ONAMDataType);
         }
@@ -912,7 +912,7 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IStaticPart obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.Static.Relink(mapping);
-            obj.Unknown.Relink(mapping);
+            obj.UnusedMaterialSwap.Relink(mapping);
         }
         
         #endregion
@@ -959,7 +959,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Static = item.Static.Equals(rhs.Static);
-            ret.Unknown = item.Unknown.Equals(rhs.Unknown);
+            ret.UnusedMaterialSwap = item.UnusedMaterialSwap.Equals(rhs.UnusedMaterialSwap);
             ret.Placements = item.Placements.CollectionEqualsHelper(
                 rhs.Placements,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1013,9 +1013,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Static.FormKey, "Static");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.UnusedMaterialSwap ?? true)
             {
-                sb.AppendItem(item.Unknown.FormKey, "Unknown");
+                sb.AppendItem(item.UnusedMaterialSwap.FormKey, "UnusedMaterialSwap");
             }
             if ((printMask?.Placements?.Overall ?? true)
                 && item.Placements is {} PlacementsItem)
@@ -1049,9 +1049,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Static.Equals(rhs.Static)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StaticPart_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StaticPart_FieldIndex.UnusedMaterialSwap) ?? true))
             {
-                if (!lhs.Unknown.Equals(rhs.Unknown)) return false;
+                if (!lhs.UnusedMaterialSwap.Equals(rhs.UnusedMaterialSwap)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StaticPart_FieldIndex.Placements) ?? true))
             {
@@ -1068,7 +1068,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Static);
-            hash.Add(item.Unknown);
+            hash.Add(item.UnusedMaterialSwap);
             if (item.Placements is {} Placementsitem)
             {
                 foreach (var subItem in Placementsitem)
@@ -1092,7 +1092,7 @@ namespace Mutagen.Bethesda.Starfield
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IStaticPartGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.Static);
-            yield return FormLinkInformation.Factory(obj.Unknown);
+            yield return FormLinkInformation.Factory(obj.UnusedMaterialSwap);
             yield break;
         }
         
@@ -1115,9 +1115,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Static.SetTo(rhs.Static.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)StaticPart_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StaticPart_FieldIndex.UnusedMaterialSwap) ?? true))
             {
-                item.Unknown.SetTo(rhs.Unknown.FormKey);
+                item.UnusedMaterialSwap.SetTo(rhs.UnusedMaterialSwap.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)StaticPart_FieldIndex.Placements) ?? true))
             {
@@ -1279,7 +1279,7 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     FormLinkBinaryTranslation.Instance.Write(
                         writer: writer,
-                        item: item.Unknown);
+                        item: item.UnusedMaterialSwap);
                 }
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IStaticPlacementGetter>.Instance.Write(
@@ -1347,7 +1347,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ONAM:
                 {
-                    if (lastParsed.ShortCircuit((int)StaticPart_FieldIndex.Unknown, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)StaticPart_FieldIndex.UnusedMaterialSwap, translationParams)) return ParseResult.Stop;
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
@@ -1360,10 +1360,10 @@ namespace Mutagen.Bethesda.Starfield
                         return (int)StaticPart_FieldIndex.Static;
                     }
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnusedMaterialSwap");
+                    item.UnusedMaterialSwap.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)StaticPart_FieldIndex.Unknown;
+                    return (int)StaticPart_FieldIndex.UnusedMaterialSwap;
                 }
                 case RecordTypeInts.DATA:
                 {
@@ -1453,10 +1453,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Static_IsSet => _ONAMLocation.HasValue && _ONAMLocation!.Value.Max - _StaticLocation + 1 >= 4;
         public IFormLinkGetter<IStaticTargetGetter> Static => _Static_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IStaticTargetGetter>(_package, _recordData.Span.Slice(_StaticLocation, 0x4), isSet: _Static_IsSet) : FormLink<IStaticTargetGetter>.Null;
         #endregion
-        #region Unknown
-        private int _UnknownLocation => _ONAMLocation!.Value.Min + 0x4;
-        private bool _Unknown_IsSet => _ONAMLocation.HasValue && !ONAMDataTypeState.HasFlag(StaticPart.ONAMDataType.Break0) && _ONAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
-        public IFormLinkGetter<IStarfieldMajorRecordGetter> Unknown => _Unknown_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _recordData.Span.Slice(_UnknownLocation, 0x4), isSet: _Unknown_IsSet) : FormLink<IStarfieldMajorRecordGetter>.Null;
+        #region UnusedMaterialSwap
+        private int _UnusedMaterialSwapLocation => _ONAMLocation!.Value.Min + 0x4;
+        private bool _UnusedMaterialSwap_IsSet => _ONAMLocation.HasValue && !ONAMDataTypeState.HasFlag(StaticPart.ONAMDataType.Break0) && _ONAMLocation!.Value.Max - _UnusedMaterialSwapLocation + 1 >= 4;
+        public IFormLinkGetter<IStarfieldMajorRecordGetter> UnusedMaterialSwap => _UnusedMaterialSwap_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _recordData.Span.Slice(_UnusedMaterialSwapLocation, 0x4), isSet: _UnusedMaterialSwap_IsSet) : FormLink<IStarfieldMajorRecordGetter>.Null;
         #endregion
         public IReadOnlyList<IStaticPlacementGetter>? Placements { get; private set; }
         partial void CustomFactoryEnd(
@@ -1524,14 +1524,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 case RecordTypeInts.ONAM:
                 {
-                    if (lastParsed.ShortCircuit((int)StaticPart_FieldIndex.Unknown, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)StaticPart_FieldIndex.UnusedMaterialSwap, translationParams)) return ParseResult.Stop;
                     _ONAMLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
                     var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
                     if (subLen <= 0x4)
                     {
                         this.ONAMDataTypeState |= StaticPart.ONAMDataType.Break0;
                     }
-                    return (int)StaticPart_FieldIndex.Unknown;
+                    return (int)StaticPart_FieldIndex.UnusedMaterialSwap;
                 }
                 case RecordTypeInts.DATA:
                 {
