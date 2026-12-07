@@ -312,6 +312,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - MiscItem
 - MoveableStatic
 - Static
+- StaticCollection
 - Terminal
 - Weapon
 ### ITraversalTarget
@@ -626,6 +627,7 @@ A `FormLink<IItem>` could then point to all those record types by pointing to th
 - IBaseObject
 - IExplodeSpawn
 - IPlaceableObject
+- IStaticTarget
 ### TalkingActivator
 - IBaseObject
 - IExplodeSpawn

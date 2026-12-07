@@ -1027,6 +1027,7 @@ namespace Mutagen.Bethesda.Starfield
         IScripted,
         IStarfieldMajorRecordInternal,
         IStaticCollectionGetter,
+        IStaticTarget,
         ITranslatedNamed,
         ITranslatedNamedRequired
     {
@@ -1081,6 +1082,7 @@ namespace Mutagen.Bethesda.Starfield
         IObjectBoundedGetter,
         IPlaceableObjectGetter,
         IScriptedGetter,
+        IStaticTargetGetter,
         ITranslatedNamedGetter,
         ITranslatedNamedRequiredGetter
     {

@@ -16,28 +16,41 @@ public partial class NavigationMapInfo
         IsIsland = 0x20,
         NotEdited = 0x40,
     }
+
+    /// <summary>
+    /// A side of the navmesh's cell. The game numbers them 0 to 3: the low-Y border, the high-X border,
+    /// the high-Y border and the low-X border. The compass names take +Y as north.
+    /// </summary>
+    [Flags]
+    public enum CellBorderSide : byte
+    {
+        South = 0x01,
+        East = 0x02,
+        North = 0x04,
+        West = 0x08,
+    }
 }
 
 // The end of NVMI, after the traversals, per xEdit:
 // - Has Island Data (1 byte), then the island data when it is not 0;
 // - the pathing cell: CRC, Parent World, then the Parent Cell when Parent World is null, else the grid (Y then X);
-// - one unknown byte and a UInt32-counted second list of linked doors (empty everywhere in Starfield.esm):
+// - the cell border sides (one byte) and a UInt32-counted second list of linked doors (empty everywhere in Starfield.esm):
 //   each a Type and, when the Type is not 0, the door.
 // Starfield.esm: all 56,631 NVMI end exactly there; the has-byte is 0 or 1.
 partial class NavigationMapInfoBinaryCreateTranslation
 {
     public static partial void FillBinaryIslandAndPathingLogicCustom(MutagenFrame frame, INavigationMapInfo item)
     {
-        ReadTail(frame, out var island, out var cell, out var unknownByte, out var dynamicDoors);
+        ReadTail(frame, out var island, out var cell, out var borderSides, out var dynamicDoors);
         item.IslandData = island;
         item.PathingCell = cell;
-        item.UnknownByte = unknownByte;
+        item.CellBorderSides = borderSides;
         item.DynamicLinkedDoors.SetTo(dynamicDoors);
     }
 
-    internal static void ReadTail(MutagenFrame frame, out NavmeshIslandData? island, out NavmeshPathingCell cell, out byte unknownByte, out List<LinkedDoor> dynamicDoors)
+    internal static void ReadTail(MutagenFrame frame, out NavmeshIslandData? island, out NavmeshPathingCell cell, out NavigationMapInfo.CellBorderSide borderSides, out List<LinkedDoor> dynamicDoors)
     {
-        // C60: noted with the names the caller gives them (IslandData, PathingCell, UnknownByte, DynamicLinkedDoors)
+        // C60: noted with the names the caller gives them (IslandData, PathingCell, CellBorderSides, DynamicLinkedDoors)
         if (frame.ReadUInt8() != 0)
         {
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IslandData");
@@ -67,8 +80,8 @@ partial class NavigationMapInfoBinaryCreateTranslation
             ValuePositionRecorder.Value(frame, "PathingCell.Grid", at, converted: true);
         }
         at = ValuePositionRecorder.Here(frame);
-        unknownByte = frame.ReadUInt8();
-        ValuePositionRecorder.Value(frame, "UnknownByte", at);
+        borderSides = (NavigationMapInfo.CellBorderSide)frame.ReadUInt8();
+        ValuePositionRecorder.Value(frame, "CellBorderSides", at);
         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "DynamicLinkedDoors");
         at = ValuePositionRecorder.Here(frame);
         var count = checked((int)frame.ReadUInt32());
@@ -118,7 +131,7 @@ partial class NavigationMapInfoBinaryWriteTranslation
         {
             P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, cell.Grid, swapCoords: true);
         }
-        writer.Write(item.UnknownByte);
+        writer.Write((byte)item.CellBorderSides);
         writer.Write(item.DynamicLinkedDoors.Count);
         foreach (var door in item.DynamicLinkedDoors)
         {
@@ -135,16 +148,16 @@ partial class NavigationMapInfoBinaryOverlay
 {
     public INavmeshIslandDataGetter? IslandData { get; private set; }
     public INavmeshPathingCellGetter PathingCell { get; private set; } = null!;
-    public byte UnknownByte { get; private set; }
+    public NavigationMapInfo.CellBorderSide CellBorderSides { get; private set; }
     public IReadOnlyList<ILinkedDoorGetter> DynamicLinkedDoors { get; private set; } = Array.Empty<ILinkedDoorGetter>();
 
     partial void CustomFactoryEnd(OverlayStream stream, int finalPos, int offset)
     {
         var frame = new MutagenFrame(new MutagenMemoryReadStream(_structData.Slice(TraversalsEndingPos), _package.MetaData));
-        NavigationMapInfoBinaryCreateTranslation.ReadTail(frame, out var island, out var cell, out var unknownByte, out var dynamicDoors);
+        NavigationMapInfoBinaryCreateTranslation.ReadTail(frame, out var island, out var cell, out var borderSides, out var dynamicDoors);
         IslandData = island;
         PathingCell = cell;
-        UnknownByte = unknownByte;
+        CellBorderSides = borderSides;
         DynamicLinkedDoors = dynamicDoors;
         IslandAndPathingLogicEndingPos = TraversalsEndingPos + checked((int)frame.Position);
     }

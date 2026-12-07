@@ -144,8 +144,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         INavmeshPathingCellGetter INavigationMapInfoGetter.PathingCell => PathingCell;
         #endregion
-        #region UnknownByte
-        public Byte UnknownByte { get; set; } = default(Byte);
+        #region CellBorderSides
+        public NavigationMapInfo.CellBorderSide CellBorderSides { get; set; } = default(NavigationMapInfo.CellBorderSide);
         #endregion
         #region DynamicLinkedDoors
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -221,7 +221,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Traversals = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshTraversal.Mask<TItem>?>>?>(initialValue, []);
                 this.IslandData = new MaskItem<TItem, NavmeshIslandData.Mask<TItem>?>(initialValue, new NavmeshIslandData.Mask<TItem>(initialValue));
                 this.PathingCell = new MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>(initialValue, new NavmeshPathingCell.Mask<TItem>(initialValue));
-                this.UnknownByte = initialValue;
+                this.CellBorderSides = initialValue;
                 this.DynamicLinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(initialValue, []);
                 this.Unknown = initialValue;
             }
@@ -237,7 +237,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Traversals,
                 TItem IslandData,
                 TItem PathingCell,
-                TItem UnknownByte,
+                TItem CellBorderSides,
                 TItem DynamicLinkedDoors,
                 TItem Unknown)
             {
@@ -251,7 +251,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Traversals = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshTraversal.Mask<TItem>?>>?>(Traversals, []);
                 this.IslandData = new MaskItem<TItem, NavmeshIslandData.Mask<TItem>?>(IslandData, new NavmeshIslandData.Mask<TItem>(IslandData));
                 this.PathingCell = new MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>(PathingCell, new NavmeshPathingCell.Mask<TItem>(PathingCell));
-                this.UnknownByte = UnknownByte;
+                this.CellBorderSides = CellBorderSides;
                 this.DynamicLinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(DynamicLinkedDoors, []);
                 this.Unknown = Unknown;
             }
@@ -275,7 +275,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshTraversal.Mask<TItem>?>>?>? Traversals;
             public MaskItem<TItem, NavmeshIslandData.Mask<TItem>?>? IslandData { get; set; }
             public MaskItem<TItem, NavmeshPathingCell.Mask<TItem>?>? PathingCell { get; set; }
-            public TItem UnknownByte;
+            public TItem CellBorderSides;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>? DynamicLinkedDoors;
             public TItem Unknown;
             #endregion
@@ -300,7 +300,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Traversals, rhs.Traversals)) return false;
                 if (!object.Equals(this.IslandData, rhs.IslandData)) return false;
                 if (!object.Equals(this.PathingCell, rhs.PathingCell)) return false;
-                if (!object.Equals(this.UnknownByte, rhs.UnknownByte)) return false;
+                if (!object.Equals(this.CellBorderSides, rhs.CellBorderSides)) return false;
                 if (!object.Equals(this.DynamicLinkedDoors, rhs.DynamicLinkedDoors)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
@@ -318,7 +318,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Traversals);
                 hash.Add(this.IslandData);
                 hash.Add(this.PathingCell);
-                hash.Add(this.UnknownByte);
+                hash.Add(this.CellBorderSides);
                 hash.Add(this.DynamicLinkedDoors);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
@@ -389,7 +389,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.PathingCell.Overall)) return false;
                     if (this.PathingCell.Specific != null && !this.PathingCell.Specific.All(eval)) return false;
                 }
-                if (!eval(this.UnknownByte)) return false;
+                if (!eval(this.CellBorderSides)) return false;
                 if (this.DynamicLinkedDoors != null)
                 {
                     if (!eval(this.DynamicLinkedDoors.Overall)) return false;
@@ -470,7 +470,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.PathingCell.Overall)) return true;
                     if (this.PathingCell.Specific != null && this.PathingCell.Specific.Any(eval)) return true;
                 }
-                if (eval(this.UnknownByte)) return true;
+                if (eval(this.CellBorderSides)) return true;
                 if (this.DynamicLinkedDoors != null)
                 {
                     if (eval(this.DynamicLinkedDoors.Overall)) return true;
@@ -562,7 +562,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.IslandData = this.IslandData == null ? null : new MaskItem<R, NavmeshIslandData.Mask<R>?>(eval(this.IslandData.Overall), this.IslandData.Specific?.Translate(eval));
                 obj.PathingCell = this.PathingCell == null ? null : new MaskItem<R, NavmeshPathingCell.Mask<R>?>(eval(this.PathingCell.Overall), this.PathingCell.Specific?.Translate(eval));
-                obj.UnknownByte = eval(this.UnknownByte);
+                obj.CellBorderSides = eval(this.CellBorderSides);
                 if (DynamicLinkedDoors != null)
                 {
                     obj.DynamicLinkedDoors = new MaskItem<R, IEnumerable<MaskItemIndexed<R, LinkedDoor.Mask<R>?>>?>(eval(this.DynamicLinkedDoors.Overall), []);
@@ -701,9 +701,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         PathingCell?.Print(sb);
                     }
-                    if (printMask?.UnknownByte ?? true)
+                    if (printMask?.CellBorderSides ?? true)
                     {
-                        sb.AppendItem(UnknownByte, "UnknownByte");
+                        sb.AppendItem(CellBorderSides, "CellBorderSides");
                     }
                     if ((printMask?.DynamicLinkedDoors?.Overall ?? true)
                         && DynamicLinkedDoors is {} DynamicLinkedDoorsItem)
@@ -762,7 +762,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshTraversal.ErrorMask?>>?>? Traversals;
             public MaskItem<Exception?, NavmeshIslandData.ErrorMask?>? IslandData;
             public MaskItem<Exception?, NavmeshPathingCell.ErrorMask?>? PathingCell;
-            public Exception? UnknownByte;
+            public Exception? CellBorderSides;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>? DynamicLinkedDoors;
             public Exception? Unknown;
             #endregion
@@ -793,8 +793,8 @@ namespace Mutagen.Bethesda.Starfield
                         return IslandData;
                     case NavigationMapInfo_FieldIndex.PathingCell:
                         return PathingCell;
-                    case NavigationMapInfo_FieldIndex.UnknownByte:
-                        return UnknownByte;
+                    case NavigationMapInfo_FieldIndex.CellBorderSides:
+                        return CellBorderSides;
                     case NavigationMapInfo_FieldIndex.DynamicLinkedDoors:
                         return DynamicLinkedDoors;
                     case NavigationMapInfo_FieldIndex.Unknown:
@@ -839,8 +839,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfo_FieldIndex.PathingCell:
                         this.PathingCell = new MaskItem<Exception?, NavmeshPathingCell.ErrorMask?>(ex, null);
                         break;
-                    case NavigationMapInfo_FieldIndex.UnknownByte:
-                        this.UnknownByte = ex;
+                    case NavigationMapInfo_FieldIndex.CellBorderSides:
+                        this.CellBorderSides = ex;
                         break;
                     case NavigationMapInfo_FieldIndex.DynamicLinkedDoors:
                         this.DynamicLinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(ex, null);
@@ -888,8 +888,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavigationMapInfo_FieldIndex.PathingCell:
                         this.PathingCell = (MaskItem<Exception?, NavmeshPathingCell.ErrorMask?>?)obj;
                         break;
-                    case NavigationMapInfo_FieldIndex.UnknownByte:
-                        this.UnknownByte = (Exception?)obj;
+                    case NavigationMapInfo_FieldIndex.CellBorderSides:
+                        this.CellBorderSides = (Exception?)obj;
                         break;
                     case NavigationMapInfo_FieldIndex.DynamicLinkedDoors:
                         this.DynamicLinkedDoors = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>)obj;
@@ -915,7 +915,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Traversals != null) return true;
                 if (IslandData != null) return true;
                 if (PathingCell != null) return true;
-                if (UnknownByte != null) return true;
+                if (CellBorderSides != null) return true;
                 if (DynamicLinkedDoors != null) return true;
                 if (Unknown != null) return true;
                 return false;
@@ -1034,7 +1034,7 @@ namespace Mutagen.Bethesda.Starfield
                 IslandData?.Print(sb);
                 PathingCell?.Print(sb);
                 {
-                    sb.AppendItem(UnknownByte, "UnknownByte");
+                    sb.AppendItem(CellBorderSides, "CellBorderSides");
                 }
                 if (DynamicLinkedDoors is {} DynamicLinkedDoorsItem)
                 {
@@ -1075,7 +1075,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Traversals = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshTraversal.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Traversals?.Overall, rhs.Traversals?.Overall), Noggog.ExceptionExt.Combine(this.Traversals?.Specific, rhs.Traversals?.Specific));
                 ret.IslandData = this.IslandData.Combine(rhs.IslandData, (l, r) => l.Combine(r));
                 ret.PathingCell = this.PathingCell.Combine(rhs.PathingCell, (l, r) => l.Combine(r));
-                ret.UnknownByte = this.UnknownByte.Combine(rhs.UnknownByte);
+                ret.CellBorderSides = this.CellBorderSides.Combine(rhs.CellBorderSides);
                 ret.DynamicLinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DynamicLinkedDoors?.Overall, rhs.DynamicLinkedDoors?.Overall), Noggog.ExceptionExt.Combine(this.DynamicLinkedDoors?.Specific, rhs.DynamicLinkedDoors?.Specific));
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
@@ -1111,7 +1111,7 @@ namespace Mutagen.Bethesda.Starfield
             public NavmeshTraversal.TranslationMask? Traversals;
             public NavmeshIslandData.TranslationMask? IslandData;
             public NavmeshPathingCell.TranslationMask? PathingCell;
-            public bool UnknownByte;
+            public bool CellBorderSides;
             public LinkedDoor.TranslationMask? DynamicLinkedDoors;
             public bool Unknown;
             #endregion
@@ -1129,7 +1129,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.PreferredPercent = defaultOn;
                 this.MergedTo = defaultOn;
                 this.PreferredMerges = defaultOn;
-                this.UnknownByte = defaultOn;
+                this.CellBorderSides = defaultOn;
                 this.Unknown = defaultOn;
             }
 
@@ -1156,7 +1156,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Traversals == null ? DefaultOn : !Traversals.GetCrystal().CopyNothing, Traversals?.GetCrystal()));
                 ret.Add((IslandData != null ? IslandData.OnOverall : DefaultOn, IslandData?.GetCrystal()));
                 ret.Add((PathingCell != null ? PathingCell.OnOverall : DefaultOn, PathingCell?.GetCrystal()));
-                ret.Add((UnknownByte, null));
+                ret.Add((CellBorderSides, null));
                 ret.Add((DynamicLinkedDoors == null ? DefaultOn : !DynamicLinkedDoors.GetCrystal().CopyNothing, DynamicLinkedDoors?.GetCrystal()));
                 ret.Add((Unknown, null));
             }
@@ -1247,7 +1247,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<NavmeshTraversal> Traversals { get; }
         new NavmeshIslandData? IslandData { get; set; }
         new NavmeshPathingCell PathingCell { get; set; }
-        new Byte UnknownByte { get; set; }
+        new NavigationMapInfo.CellBorderSide CellBorderSides { get; set; }
         new ExtendedList<LinkedDoor> DynamicLinkedDoors { get; }
         new MemorySlice<Byte> Unknown { get; set; }
     }
@@ -1275,7 +1275,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<INavmeshTraversalGetter> Traversals { get; }
         INavmeshIslandDataGetter? IslandData { get; }
         INavmeshPathingCellGetter PathingCell { get; }
-        Byte UnknownByte { get; }
+        NavigationMapInfo.CellBorderSide CellBorderSides { get; }
         IReadOnlyList<ILinkedDoorGetter> DynamicLinkedDoors { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 
@@ -1457,7 +1457,7 @@ namespace Mutagen.Bethesda.Starfield
         Traversals = 7,
         IslandData = 8,
         PathingCell = 9,
-        UnknownByte = 10,
+        CellBorderSides = 10,
         DynamicLinkedDoors = 11,
         Unknown = 12,
     }
@@ -1555,7 +1555,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Traversals.Clear();
             item.IslandData = null;
             item.PathingCell.Clear();
-            item.UnknownByte = default(Byte);
+            item.CellBorderSides = default(NavigationMapInfo.CellBorderSide);
             item.DynamicLinkedDoors.Clear();
             item.Unknown = [];
         }
@@ -1644,7 +1644,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.PathingCell = MaskItemExt.Factory(item.PathingCell.GetEqualsMask(rhs.PathingCell, include), include);
-            ret.UnknownByte = item.UnknownByte == rhs.UnknownByte;
+            ret.CellBorderSides = item.CellBorderSides == rhs.CellBorderSides;
             ret.DynamicLinkedDoors = item.DynamicLinkedDoors.CollectionEqualsHelper(
                 rhs.DynamicLinkedDoors,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1775,9 +1775,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.PathingCell?.Print(sb, "PathingCell");
             }
-            if (printMask?.UnknownByte ?? true)
+            if (printMask?.CellBorderSides ?? true)
             {
-                sb.AppendItem(item.UnknownByte, "UnknownByte");
+                sb.AppendItem(item.CellBorderSides, "CellBorderSides");
             }
             if (printMask?.DynamicLinkedDoors?.Overall ?? true)
             {
@@ -1854,9 +1854,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isPathingCellEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.UnknownByte) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.CellBorderSides) ?? true))
             {
-                if (lhs.UnknownByte != rhs.UnknownByte) return false;
+                if (lhs.CellBorderSides != rhs.CellBorderSides) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.DynamicLinkedDoors) ?? true))
             {
@@ -1897,7 +1897,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(IslandDataitem);
             }
             hash.Add(item.PathingCell);
-            hash.Add(item.UnknownByte);
+            hash.Add(item.CellBorderSides);
             foreach (var subItem in item.DynamicLinkedDoors)
             {
                 hash.Add(subItem);
@@ -2110,9 +2110,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.UnknownByte) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.CellBorderSides) ?? true))
             {
-                item.UnknownByte = rhs.UnknownByte;
+                item.CellBorderSides = rhs.CellBorderSides;
             }
             if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.DynamicLinkedDoors) ?? true))
             {

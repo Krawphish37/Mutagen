@@ -1072,7 +1072,7 @@
           <Default><Null field="ParentCell" /><Object field="Grid"><I16 field="Y" /><I16 field="X" /></Object></Default>
         </Switch>
       </Object>
-      <U8 field="UnknownByte" />
+      <U8 field="CellBorderSides" />
       <U32 name="dynamicDoors" />
       <Repeat count="$dynamicDoors" field="DynamicLinkedDoors">
         <U32 name="dynamicDoorType" field="Type" />

@@ -180,7 +180,7 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="false" binary="Normal" subrecords="DESC" />
     <Property name="ProgressionEvalutor" type="ExtendedList&lt;ProgressionEvaluatorArgument&gt;" field="List" nullable="false" binary="Normal" subrecords="DNAM,CTDA,CITC" />
-    <Property name="ANAM" type="String" field="String" nullable="false" binary="Normal" subrecords="ANAM" />
+    <Property name="ID" type="String" field="String" nullable="false" binary="Normal" subrecords="ANAM" />
     <Property name="Configuration" type="String" field="String" nullable="false" binary="Custom" subrecords="ATAV" reader="Configuration" fills="Configuration,ConfigurationLinks" />
     <Property name="ConfigurationLinks" type="ExtendedList&lt;IFormLinkGetter&lt;IStarfieldMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="Configuration" />
   </Object>
@@ -6438,7 +6438,7 @@
     <Property name="Actor" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Location" type="IFormLink&lt;IComplexLocationGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Grid" type="P2Int16" field="P2Int16" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="BlueprintPartOrigin" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="LocationReferenceType" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="LCRT">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
@@ -6825,10 +6825,10 @@
     <Property name="PreferredMerges" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="LinkedDoors" type="ExtendedList&lt;LinkedDoor&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="Traversals" type="ExtendedList&lt;NavmeshTraversal&gt;" field="List" nullable="false" binary="Normal" />
-    <Step name="IslandAndPathingLogic" fills="IslandData,PathingCell,UnknownByte,DynamicLinkedDoors" />
+    <Step name="IslandAndPathingLogic" fills="IslandData,PathingCell,CellBorderSides,DynamicLinkedDoors" />
     <Property name="IslandData" type="NavmeshIslandData" field="Loqui" nullable="true" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
     <Property name="PathingCell" type="NavmeshPathingCell" field="Loqui" nullable="false" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
-    <Property name="UnknownByte" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
+    <Property name="CellBorderSides" type="NavigationMapInfo.CellBorderSide" field="Enum" nullable="false" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
     <Property name="DynamicLinkedDoors" type="ExtendedList&lt;LinkedDoor&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="IslandAndPathingLogic" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" />
   </Object>
@@ -9442,8 +9442,9 @@
   </Object>
   <Object name="StaticPart" objType="Subrecord" recordTypes="ONAM">
     <Property name="Static" type="IFormLink&lt;IStaticTargetGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ONAM" offset="0" length="4" />
-    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="ONAM" offset="4" length="4" />
+    <Property name="Unknown" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" data="ONAM" offset="4" length="4" />
     <Property name="Placements" type="ExtendedList&lt;StaticPlacement&gt;" field="List" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="ONAMDataTypeState" type="StaticPart.ONAMDataType" field="Enum" nullable="false" derived="DataType" from="ONAM" />
   </Object>
   <Object name="StaticPlacement" objType="Subrecord">
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />

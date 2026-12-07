@@ -15,6 +15,8 @@
     <LinkInterface>IBaseObject</LinkInterface>
     <LinkInterface>IPlaceableObject</LinkInterface>
     <LinkInterface>IExplodeSpawn</LinkInterface>
+    <!-- A part of a static collection may be another static collection: the game builds it by calling itself (+A3D4F0) -->
+    <LinkInterface>IStaticTarget</LinkInterface>
   </Object>
   <Object name="StaticPart" objType="Subrecord">
     <Fields>
@@ -23,7 +25,13 @@
           <FormLink name="Static">
             <Interface>IStaticTarget</Interface>
           </FormLink>
-          <Int32 name="Unknown" unknown="true" />
+          <!-- ONAM is the part's base and, when it is 8 bytes, a second form ID: the game and the Creation Kit both
+               put these four bytes through the form ID translation (+A3A380). The two together are the key of the
+               collection's table of parts. Nothing in either program looks the second form up, so what it names is
+               not shown; in Fallout 76 the same place is the part's material swap. 0 on all 83 parts in Data
+               (roundtrip/overnight/un-b). -->
+          <Break />
+          <FormLink name="Unknown" refName="StarfieldMajorRecord" unknown="true" />
         </Fields>
       </Data>
       <RefList name="Placements" refName="StaticPlacement" recordType="DATA" />

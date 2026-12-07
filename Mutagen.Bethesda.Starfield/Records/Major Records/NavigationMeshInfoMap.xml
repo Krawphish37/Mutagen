@@ -22,10 +22,14 @@
       <RefList name="LinkedDoors" refName="LinkedDoor" counterLength="4" />
       <RefList name="Traversals" refName="NavmeshTraversal" counterLength="4" />
       <!-- Island data (a has-byte, then the data), the pathing cell (world + grid, or a cell) and the 5-byte tail are read by custom logic: the cell part is a union. -->
-      <CustomLogic name="IslandAndPathingLogic" fills="IslandData,PathingCell,UnknownByte,DynamicLinkedDoors" />
+      <CustomLogic name="IslandAndPathingLogic" fills="IslandData,PathingCell,CellBorderSides,DynamicLinkedDoors" />
       <RefDirect name="IslandData" refName="NavmeshIslandData" nullable="True" binary="NoGeneration" />
       <RefDirect name="PathingCell" refName="NavmeshPathingCell" binary="NoGeneration" />
-      <UInt8 name="UnknownByte" binary="NoGeneration" />
+      <!-- The sides of its cell on which the navmesh reaches the cell's border: the Creation Kit's NavMesh Inspector
+           shows "On Cell Border" when any is set. On such a side the game does not treat an edge without a neighbour
+           as the navmesh's boundary, and it looks for the navmesh of the cell behind it (+6B15A0, +26B00E0). Read from
+           form version 300. 0 on every interior navmesh (roundtrip/overnight/un-a). -->
+      <Enum name="CellBorderSides" enumName="NavigationMapInfo.CellBorderSide" byteLength="1" binary="NoGeneration" />
       <!-- A second linked-door list: the game reads and walks it as LinkedDoors (behind a lock). An item whose Type is 0
            has no door after it. Empty in every plugin -->
       <RefList name="DynamicLinkedDoors" refName="LinkedDoor" binary="NoGeneration" />

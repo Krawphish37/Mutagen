@@ -627,6 +627,7 @@ internal class StarfieldLinkInterfaceMapping : IInterfaceMapping
                 MiscItem_Registration.Instance,
                 MoveableStatic_Registration.Instance,
                 Static_Registration.Instance,
+                StaticCollection_Registration.Instance,
                 Terminal_Registration.Instance,
                 Weapon_Registration.Instance,
             },

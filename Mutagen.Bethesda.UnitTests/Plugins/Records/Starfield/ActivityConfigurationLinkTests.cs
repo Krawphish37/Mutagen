@@ -25,7 +25,7 @@ public class ActivityConfigurationLinkTests
         var activity = new Activity
         {
             ActivityType = "Apply Magic Effect",
-            ANAM = "res:03C7E4D0:0005FB31:A19607F5",
+            ID = "res:03C7E4D0:0005FB31:A19607F5",
             Configuration = configuration,
         };
         foreach (var id in links)

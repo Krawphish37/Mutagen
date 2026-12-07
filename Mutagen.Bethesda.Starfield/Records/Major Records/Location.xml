@@ -92,7 +92,11 @@
         <Interface>IComplexLocation</Interface>
       </FormLink>
       <P2Int16 name="Grid" swapCoords="true" />
-      <Int32 name="Unknown" />
+      <!-- The reference's own blueprint part origin (REFR XBPO); -1 = none. The Creation Kit's location saver fills
+           it with the getter it uses for the special references below (CK +29B206E). -1 on all 15,107 entries in
+           Data, none of whose references has an XBPO; the game copies it and no reader of it on these lists was found
+           (roundtrip/overnight/un-c). -->
+      <Int32 name="BlueprintPartOrigin" default="-1" />
     </Fields>
   </Object>
   <Object name="LocationCellUniqueReference" objType="Subrecord">

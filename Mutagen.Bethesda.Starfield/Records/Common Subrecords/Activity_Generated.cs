@@ -112,8 +112,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region ANAM
-        public String ANAM { get; set; } = string.Empty;
+        #region ID
+        public String ID { get; set; } = string.Empty;
         #endregion
         #region Configuration
         public String Configuration { get; set; } = string.Empty;
@@ -175,7 +175,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = initialValue;
                 this.Description = initialValue;
                 this.ProgressionEvalutor = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ProgressionEvaluatorArgument.Mask<TItem>?>>?>(initialValue, []);
-                this.ANAM = initialValue;
+                this.ID = initialValue;
                 this.Configuration = initialValue;
                 this.ConfigurationLinks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Name,
                 TItem Description,
                 TItem ProgressionEvalutor,
-                TItem ANAM,
+                TItem ID,
                 TItem Configuration,
                 TItem ConfigurationLinks)
             {
@@ -193,7 +193,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = Name;
                 this.Description = Description;
                 this.ProgressionEvalutor = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ProgressionEvaluatorArgument.Mask<TItem>?>>?>(ProgressionEvalutor, []);
-                this.ANAM = ANAM;
+                this.ID = ID;
                 this.Configuration = Configuration;
                 this.ConfigurationLinks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ConfigurationLinks, []);
             }
@@ -211,7 +211,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Name;
             public TItem Description;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ProgressionEvaluatorArgument.Mask<TItem>?>>?>? ProgressionEvalutor;
-            public TItem ANAM;
+            public TItem ID;
             public TItem Configuration;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ConfigurationLinks;
             #endregion
@@ -230,7 +230,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.ProgressionEvalutor, rhs.ProgressionEvalutor)) return false;
-                if (!object.Equals(this.ANAM, rhs.ANAM)) return false;
+                if (!object.Equals(this.ID, rhs.ID)) return false;
                 if (!object.Equals(this.Configuration, rhs.Configuration)) return false;
                 if (!object.Equals(this.ConfigurationLinks, rhs.ConfigurationLinks)) return false;
                 return true;
@@ -242,7 +242,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Name);
                 hash.Add(this.Description);
                 hash.Add(this.ProgressionEvalutor);
-                hash.Add(this.ANAM);
+                hash.Add(this.ID);
                 hash.Add(this.Configuration);
                 hash.Add(this.ConfigurationLinks);
                 return hash.ToHashCode();
@@ -268,7 +268,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.ANAM)) return false;
+                if (!eval(this.ID)) return false;
                 if (!eval(this.Configuration)) return false;
                 if (this.ConfigurationLinks != null)
                 {
@@ -303,7 +303,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.ANAM)) return true;
+                if (eval(this.ID)) return true;
                 if (eval(this.Configuration)) return true;
                 if (this.ConfigurationLinks != null)
                 {
@@ -348,7 +348,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.ANAM = eval(this.ANAM);
+                obj.ID = eval(this.ID);
                 obj.Configuration = eval(this.Configuration);
                 if (ConfigurationLinks != null)
                 {
@@ -413,9 +413,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.ANAM ?? true)
+                    if (printMask?.ID ?? true)
                     {
-                        sb.AppendItem(ANAM, "ANAM");
+                        sb.AppendItem(ID, "ID");
                     }
                     if (printMask?.Configuration ?? true)
                     {
@@ -470,7 +470,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Name;
             public Exception? Description;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ProgressionEvaluatorArgument.ErrorMask?>>?>? ProgressionEvalutor;
-            public Exception? ANAM;
+            public Exception? ID;
             public Exception? Configuration;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ConfigurationLinks;
             #endregion
@@ -489,8 +489,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Description;
                     case Activity_FieldIndex.ProgressionEvalutor:
                         return ProgressionEvalutor;
-                    case Activity_FieldIndex.ANAM:
-                        return ANAM;
+                    case Activity_FieldIndex.ID:
+                        return ID;
                     case Activity_FieldIndex.Configuration:
                         return Configuration;
                     case Activity_FieldIndex.ConfigurationLinks:
@@ -517,8 +517,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Activity_FieldIndex.ProgressionEvalutor:
                         this.ProgressionEvalutor = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ProgressionEvaluatorArgument.ErrorMask?>>?>(ex, null);
                         break;
-                    case Activity_FieldIndex.ANAM:
-                        this.ANAM = ex;
+                    case Activity_FieldIndex.ID:
+                        this.ID = ex;
                         break;
                     case Activity_FieldIndex.Configuration:
                         this.Configuration = ex;
@@ -548,8 +548,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Activity_FieldIndex.ProgressionEvalutor:
                         this.ProgressionEvalutor = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ProgressionEvaluatorArgument.ErrorMask?>>?>)obj;
                         break;
-                    case Activity_FieldIndex.ANAM:
-                        this.ANAM = (Exception?)obj;
+                    case Activity_FieldIndex.ID:
+                        this.ID = (Exception?)obj;
                         break;
                     case Activity_FieldIndex.Configuration:
                         this.Configuration = (Exception?)obj;
@@ -569,7 +569,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Name != null) return true;
                 if (Description != null) return true;
                 if (ProgressionEvalutor != null) return true;
-                if (ANAM != null) return true;
+                if (ID != null) return true;
                 if (Configuration != null) return true;
                 if (ConfigurationLinks != null) return true;
                 return false;
@@ -625,7 +625,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(ANAM, "ANAM");
+                    sb.AppendItem(ID, "ID");
                 }
                 {
                     sb.AppendItem(Configuration, "Configuration");
@@ -662,7 +662,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.ProgressionEvalutor = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ProgressionEvaluatorArgument.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ProgressionEvalutor?.Overall, rhs.ProgressionEvalutor?.Overall), Noggog.ExceptionExt.Combine(this.ProgressionEvalutor?.Specific, rhs.ProgressionEvalutor?.Specific));
-                ret.ANAM = this.ANAM.Combine(rhs.ANAM);
+                ret.ID = this.ID.Combine(rhs.ID);
                 ret.Configuration = this.Configuration.Combine(rhs.Configuration);
                 ret.ConfigurationLinks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ConfigurationLinks?.Overall, rhs.ConfigurationLinks?.Overall), Noggog.ExceptionExt.Combine(this.ConfigurationLinks?.Specific, rhs.ConfigurationLinks?.Specific));
                 return ret;
@@ -692,7 +692,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Name;
             public bool Description;
             public ProgressionEvaluatorArgument.TranslationMask? ProgressionEvalutor;
-            public bool ANAM;
+            public bool ID;
             public bool Configuration;
             public bool ConfigurationLinks;
             #endregion
@@ -707,7 +707,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ActivityType = defaultOn;
                 this.Name = defaultOn;
                 this.Description = defaultOn;
-                this.ANAM = defaultOn;
+                this.ID = defaultOn;
                 this.Configuration = defaultOn;
                 this.ConfigurationLinks = defaultOn;
             }
@@ -729,7 +729,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Name, null));
                 ret.Add((Description, null));
                 ret.Add((ProgressionEvalutor == null ? DefaultOn : !ProgressionEvalutor.GetCrystal().CopyNothing, ProgressionEvalutor?.GetCrystal()));
-                ret.Add((ANAM, null));
+                ret.Add((ID, null));
                 ret.Add((Configuration, null));
                 ret.Add((ConfigurationLinks, null));
             }
@@ -821,7 +821,7 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString? Name { get; set; }
         new TranslatedString Description { get; set; }
         new ExtendedList<ProgressionEvaluatorArgument> ProgressionEvalutor { get; }
-        new String ANAM { get; set; }
+        new String ID { get; set; }
         new String Configuration { get; set; }
         new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ConfigurationLinks { get; }
     }
@@ -852,7 +852,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         ITranslatedStringGetter Description { get; }
         IReadOnlyList<IProgressionEvaluatorArgumentGetter> ProgressionEvalutor { get; }
-        String ANAM { get; }
+        String ID { get; }
         String Configuration { get; }
         IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>> ConfigurationLinks { get; }
 
@@ -1028,7 +1028,7 @@ namespace Mutagen.Bethesda.Starfield
         Name = 1,
         Description = 2,
         ProgressionEvalutor = 3,
-        ANAM = 4,
+        ID = 4,
         Configuration = 5,
         ConfigurationLinks = 6,
     }
@@ -1136,7 +1136,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Name = default;
             item.Description.Clear();
             item.ProgressionEvalutor.Clear();
-            item.ANAM = string.Empty;
+            item.ID = string.Empty;
             item.Configuration = string.Empty;
             item.ConfigurationLinks.Clear();
         }
@@ -1198,7 +1198,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.ProgressionEvalutor,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.ANAM = string.Equals(item.ANAM, rhs.ANAM);
+            ret.ID = string.Equals(item.ID, rhs.ID);
             ret.Configuration = string.Equals(item.Configuration, rhs.Configuration);
             ret.ConfigurationLinks = item.ConfigurationLinks.CollectionEqualsHelper(
                 rhs.ConfigurationLinks,
@@ -1275,9 +1275,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.ANAM ?? true)
+            if (printMask?.ID ?? true)
             {
-                sb.AppendItem(item.ANAM, "ANAM");
+                sb.AppendItem(item.ID, "ID");
             }
             if (printMask?.Configuration ?? true)
             {
@@ -1322,9 +1322,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.ProgressionEvalutor.SequenceEqual(rhs.ProgressionEvalutor, (l, r) => ((ProgressionEvaluatorArgumentCommon)((IProgressionEvaluatorArgumentGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Activity_FieldIndex.ProgressionEvalutor)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Activity_FieldIndex.ANAM) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Activity_FieldIndex.ID) ?? true))
             {
-                if (!string.Equals(lhs.ANAM, rhs.ANAM)) return false;
+                if (!string.Equals(lhs.ID, rhs.ID)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Activity_FieldIndex.Configuration) ?? true))
             {
@@ -1350,7 +1350,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            hash.Add(item.ANAM);
+            hash.Add(item.ID);
             hash.Add(item.Configuration);
             foreach (var subItem in item.ConfigurationLinks)
             {
@@ -1432,9 +1432,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Activity_FieldIndex.ANAM) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Activity_FieldIndex.ID) ?? true))
             {
-                item.ANAM = rhs.ANAM;
+                item.ID = rhs.ID;
             }
             if ((copyMask?.GetShouldTranslate((int)Activity_FieldIndex.Configuration) ?? true))
             {
@@ -1604,7 +1604,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.ANAM,
+                item: item.ID,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 binaryType: StringBinaryType.NullTerminate);
             ActivityBinaryWriteTranslation.WriteBinaryConfiguration(
@@ -1729,14 +1729,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ANAM");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ID");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ANAM = StringBinaryTranslation.Instance.Parse(
+                    item.ID = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Activity_FieldIndex.ANAM;
+                    return (int)Activity_FieldIndex.ID;
                 }
                 case RecordTypeInts.ATAV:
                 {
@@ -1848,9 +1848,9 @@ namespace Mutagen.Bethesda.Starfield
         public ITranslatedStringGetter Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : TranslatedString.Empty;
         #endregion
         public IReadOnlyList<IProgressionEvaluatorArgumentGetter> ProgressionEvalutor { get; private set; } = [];
-        #region ANAM
-        private int? _ANAMLocation;
-        public String ANAM => _ANAMLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
+        #region ID
+        private int? _IDLocation;
+        public String ID => _IDLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _IDLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         #endregion
         #region Configuration
         partial void ConfigurationCustomParse(
@@ -1952,8 +1952,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    _ANAMLocation = (stream.Position - offset);
-                    return (int)Activity_FieldIndex.ANAM;
+                    _IDLocation = (stream.Position - offset);
+                    return (int)Activity_FieldIndex.ID;
                 }
                 case RecordTypeInts.ATAV:
                 {
