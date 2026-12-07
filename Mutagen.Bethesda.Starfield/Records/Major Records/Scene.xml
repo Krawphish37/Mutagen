@@ -113,8 +113,10 @@
       <Int32 name="AliasID" recordType="ALID" />
       <UInt32 name="Index" recordType="INAM" />
       <Enum name="Flags" enumName="ASceneAction.Flag" byteLength="4" recordType="FNAM" />
-      <UInt32 name="StartPhase" recordType="SNAM" nullable="false" />
-      <UInt32 name="EndPhase" recordType="ENAM" nullable="false" />
+      <!-- Four bytes in the file, of which the scene action reader (+CBD600) keeps the low 16. The upper 16 are 0
+           on all 72,580 phase values in Data (the highest phase is 80); they are written as 0 -->
+      <UInt16 name="StartPhase" recordType="SNAM" nullable="false" binary="Custom" fills="StartPhase" layoutEncoding="uint32" />
+      <UInt16 name="EndPhase" recordType="ENAM" nullable="false" binary="Custom" fills="EndPhase" layoutEncoding="uint32" />
     </Fields>
   </Object>
   <Object name="DialogueSceneAction" objType="Subrecord" baseClass="ASceneAction" selectorValue="Dialogue">

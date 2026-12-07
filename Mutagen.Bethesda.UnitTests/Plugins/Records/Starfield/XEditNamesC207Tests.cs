@@ -8,7 +8,7 @@ using TempFile = Noggog.IO.TempFile;
 namespace Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield;
 
 // C207: xEdit's names for two unknown fields that the data bears out: AVMD TNAM is the record's Name (xEdit keys its
-// AVMD index on it; YNAM, also "Name" in xEdit, keeps its signature name), WRLD GNAM is the GravityScale float.
+// AVMD index on it; YNAM, also "Name" in xEdit, is EditorName), WRLD GNAM is the GravityScale float.
 // DestructibleData.Unknown and QuestReferenceAlias.ALFG stay unknown (see their xml comments).
 public class XEditNamesC207Tests
 {
@@ -20,7 +20,7 @@ public class XEditNamesC207Tests
         {
             EditorID = "SimpleGroup_Test_Colors",
             Type = ActorValueModulation.GroupType.Simple,
-            YNAM = "Test_Colors",
+            EditorName = "Test_Colors",
             Name = "Test_Colors_AK",
         };
         mod.ActorValueModulations.Add(avm);
@@ -37,7 +37,7 @@ public class XEditNamesC207Tests
         {
             var readAvm = read.ActorValueModulations.Records.Single();
             readAvm.Name.ShouldBe("Test_Colors_AK");
-            readAvm.YNAM.ShouldBe("Test_Colors");
+            readAvm.EditorName.ShouldBe("Test_Colors");
             ((INamedRequiredGetter)readAvm).Name.ShouldBe("Test_Colors_AK");
             read.Worldspaces.Records.Single().GravityScale.ShouldBe(0.5f);
         }

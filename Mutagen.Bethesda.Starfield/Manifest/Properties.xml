@@ -97,8 +97,8 @@
     <Property name="AliasID" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALID" />
     <Property name="Index" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="Flags" type="ASceneAction.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="StartPhase" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="SNAM" />
-    <Property name="EndPhase" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ENAM" />
+    <Property name="StartPhase" type="UInt16" field="UInt16" nullable="false" binary="Custom" subrecords="SNAM" reader="StartPhase" fills="StartPhase" />
+    <Property name="EndPhase" type="UInt16" field="UInt16" nullable="false" binary="Custom" subrecords="ENAM" reader="EndPhase" fills="EndPhase" />
   </Object>
   <Object name="AStoryManagerNode" baseClass="StarfieldMajorRecord" objType="Record" abstract="true" recordTypes="PNAM,SNAM,CTDA,CITC">
     <Property name="Parent" type="IFormLinkNullable&lt;IAStoryManagerNodeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
@@ -225,7 +225,7 @@
   <Object name="ActorValueModulation" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="AVMD">
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Type" type="ActorValueModulation.GroupType" field="Enum" nullable="false" binary="Normal" subrecords="MNAM" />
-    <Property name="YNAM" type="String" field="String" nullable="false" binary="Normal" subrecords="YNAM" />
+    <Property name="EditorName" type="String" field="String" nullable="false" binary="Normal" subrecords="YNAM" />
     <Property name="Name" type="String" field="String" nullable="false" binary="Normal" subrecords="TNAM" />
     <Property name="Entries" type="ExtendedList&lt;ActorValueModulationEntry&gt;" field="List" nullable="true" binary="Normal" subrecords="LNAM,ITMC" />
     <Property name="TextureType" type="ActorValueModulation.TextureTypeEnum" field="Enum" nullable="true" binary="Normal" subrecords="MODT" />

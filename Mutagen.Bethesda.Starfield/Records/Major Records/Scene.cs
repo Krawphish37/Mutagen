@@ -1,4 +1,5 @@
-﻿using Mutagen.Bethesda.Plugins;
+﻿using System.Buffers.Binary;
+using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -236,6 +237,72 @@ partial class SceneBinaryOverlay
         Actions = ret;
     }
 }
+partial class ASceneActionBinaryCreateTranslation
+{
+    private static ushort ReadPhase(MutagenFrame frame, string name)
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var subrecord = frame.ReadSubrecord();
+        // The game keeps the low 16 bits (+CBD600)
+        var value = unchecked((ushort)BinaryPrimitives.ReadUInt32LittleEndian(subrecord.Content));
+        if (at >= 0) ValuePositionRecorder.At(name, at + subrecord.HeaderLength, 4);
+        return value;
+    }
+
+    public static partial void FillBinaryStartPhaseCustom(MutagenFrame frame, IASceneAction item, PreviousParse lastParsed)
+    {
+        item.StartPhase = ReadPhase(frame, nameof(item.StartPhase));
+    }
+
+    public static partial void FillBinaryEndPhaseCustom(MutagenFrame frame, IASceneAction item, PreviousParse lastParsed)
+    {
+        item.EndPhase = ReadPhase(frame, nameof(item.EndPhase));
+    }
+}
+
+partial class ASceneActionBinaryWriteTranslation
+{
+    public static partial void WriteBinaryStartPhaseCustom(MutagenWriter writer, IASceneActionGetter item)
+    {
+        using (HeaderExport.Subrecord(writer, RecordTypes.SNAM))
+        {
+            writer.Write((uint)item.StartPhase);
+        }
+    }
+
+    public static partial void WriteBinaryEndPhaseCustom(MutagenWriter writer, IASceneActionGetter item)
+    {
+        using (HeaderExport.Subrecord(writer, RecordTypes.ENAM))
+        {
+            writer.Write((uint)item.EndPhase);
+        }
+    }
+}
+
+partial class ASceneActionBinaryOverlay
+{
+    int? _startPhaseLoc;
+    int? _endPhaseLoc;
+
+    private ushort Phase(int? loc) => loc == null
+        ? default
+        : unchecked((ushort)BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, loc.Value, _package.MetaData.Constants)));
+
+    public partial UInt16 GetStartPhaseCustom() => Phase(_startPhaseLoc);
+
+    public partial UInt16 GetEndPhaseCustom() => Phase(_endPhaseLoc);
+
+    partial void StartPhaseCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        _startPhaseLoc = stream.Position - offset;
+    }
+
+    partial void EndPhaseCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        _endPhaseLoc = stream.Position - offset;
+    }
+}
+
 public partial class FxSceneAction
 {
     // FLMV (xEdit)

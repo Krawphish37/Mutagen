@@ -83,10 +83,10 @@ namespace Mutagen.Bethesda.Starfield
         ASceneAction.Flag? IASceneActionGetter.Flags => this.Flags;
         #endregion
         #region StartPhase
-        public UInt32 StartPhase { get; set; } = default(UInt32);
+        public UInt16 StartPhase { get; set; } = default(UInt16);
         #endregion
         #region EndPhase
-        public UInt32 EndPhase { get; set; } = default(UInt32);
+        public UInt16 EndPhase { get; set; } = default(UInt16);
         #endregion
 
         #region To String
@@ -620,8 +620,8 @@ namespace Mutagen.Bethesda.Starfield
         new Int32? AliasID { get; set; }
         new UInt32? Index { get; set; }
         new ASceneAction.Flag? Flags { get; set; }
-        new UInt32 StartPhase { get; set; }
-        new UInt32 EndPhase { get; set; }
+        new UInt16 StartPhase { get; set; }
+        new UInt16 EndPhase { get; set; }
     }
 
     /// <summary>
@@ -651,8 +651,8 @@ namespace Mutagen.Bethesda.Starfield
         Int32? AliasID { get; }
         UInt32? Index { get; }
         ASceneAction.Flag? Flags { get; }
-        UInt32 StartPhase { get; }
-        UInt32 EndPhase { get; }
+        UInt16 StartPhase { get; }
+        UInt16 EndPhase { get; }
 
     }
 
@@ -929,8 +929,8 @@ namespace Mutagen.Bethesda.Starfield
             item.AliasID = default;
             item.Index = default;
             item.Flags = default;
-            item.StartPhase = default(UInt32);
-            item.EndPhase = default(UInt32);
+            item.StartPhase = default(UInt16);
+            item.EndPhase = default(UInt16);
         }
         
         #region Mutagen
@@ -1317,14 +1317,38 @@ namespace Mutagen.Bethesda.Starfield
                 item.Flags,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            ASceneActionBinaryWriteTranslation.WriteBinaryStartPhase(
                 writer: writer,
-                item: item.StartPhase,
-                header: translationParams.ConvertToCustom(RecordTypes.SNAM));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                item: item);
+            ASceneActionBinaryWriteTranslation.WriteBinaryEndPhase(
                 writer: writer,
-                item: item.EndPhase,
-                header: translationParams.ConvertToCustom(RecordTypes.ENAM));
+                item: item);
+        }
+
+        public static partial void WriteBinaryStartPhaseCustom(
+            MutagenWriter writer,
+            IASceneActionGetter item);
+
+        public static void WriteBinaryStartPhase(
+            MutagenWriter writer,
+            IASceneActionGetter item)
+        {
+            WriteBinaryStartPhaseCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryEndPhaseCustom(
+            MutagenWriter writer,
+            IASceneActionGetter item);
+
+        public static void WriteBinaryEndPhase(
+            MutagenWriter writer,
+            IASceneActionGetter item)
+        {
+            WriteBinaryEndPhaseCustom(
+                writer: writer,
+                item: item);
         }
 
         public virtual void Write(
@@ -1418,17 +1442,21 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartPhase");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.StartPhase = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "StartPhase");
+                    ASceneActionBinaryCreateTranslation.FillBinaryStartPhaseCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ASceneAction_FieldIndex.StartPhase;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EndPhase");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.EndPhase = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "EndPhase");
+                    ASceneActionBinaryCreateTranslation.FillBinaryEndPhaseCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ASceneAction_FieldIndex.EndPhase;
                 }
@@ -1436,6 +1464,16 @@ namespace Mutagen.Bethesda.Starfield
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryStartPhaseCustom(
+            MutagenFrame frame,
+            IASceneAction item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryEndPhaseCustom(
+            MutagenFrame frame,
+            IASceneAction item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1522,12 +1560,20 @@ namespace Mutagen.Bethesda.Starfield
         public ASceneAction.Flag? Flags => EnumBinaryTranslation<ASceneAction.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 4);
         #endregion
         #region StartPhase
-        private int? _StartPhaseLocation;
-        public UInt32 StartPhase => _StartPhaseLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _StartPhaseLocation.Value, _package.MetaData.Constants)) : default(UInt32);
+        partial void StartPhaseCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial UInt16 GetStartPhaseCustom();
+        public UInt16 StartPhase => GetStartPhaseCustom();
         #endregion
         #region EndPhase
-        private int? _EndPhaseLocation;
-        public UInt32 EndPhase => _EndPhaseLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EndPhaseLocation.Value, _package.MetaData.Constants)) : default(UInt32);
+        partial void EndPhaseCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial UInt16 GetEndPhaseCustom();
+        public UInt16 EndPhase => GetEndPhaseCustom();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1586,12 +1632,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    _StartPhaseLocation = (stream.Position - offset);
+                    StartPhaseCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)ASceneAction_FieldIndex.StartPhase;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    _EndPhaseLocation = (stream.Position - offset);
+                    EndPhaseCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)ASceneAction_FieldIndex.EndPhase;
                 }
                 default:

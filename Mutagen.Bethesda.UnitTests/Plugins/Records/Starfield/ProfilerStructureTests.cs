@@ -65,22 +65,23 @@ public class ProfilerStructureTests
         }
     }
 
-    // Below 0x174 the file has no strike angle (44 bytes) and half the hit cone. (The overlay reads ATKD at its current
-    // size only, as every fixed-size struct, so the short form is read by the full reader.)
+    // Below 0x174 the file has no strike angle (44 bytes) and half the hit cone, through both readers
     [Fact]
     public void AttackData_Below0x174_HitConeDoubled_StrikeAngleFromAttackAngle()
     {
         var atkd = Atkd(0, 30f, 20f, 0.5f, null);
         atkd.Length.ShouldBe(44);
-        var npc = Npc.CreateFromBinary(new Mutagen.Bethesda.Plugins.Binary.Streams.MutagenFrame(
-            new Mutagen.Bethesda.Plugins.Binary.Streams.MutagenMemoryReadStream(NpcWithAttack(atkd, 0x150), Meta())));
-        var data = npc.Attacks.ShouldHaveSingleItem().AttackData;
-        data.HitCone.ShouldBe(40f);
-        data.ActionPointsMult.ShouldBe(0.5f); // whole from 0x119
-        data.StrikeAngle.ShouldBe(30f);
-        npc.Attacks[0].AttackEvent.ShouldBe("attackStart");
-        // Written back at its own form version: the same 44 bytes
-        Written<INpcGetter>(npc, (n, w) => n.WriteToBinary(w)).FindSubrecord(new RecordType("ATKD")).Content.ToArray().ShouldBe(atkd);
+        var bytes = NpcWithAttack(atkd, 0x150);
+        foreach (var npc in ReadBoth<INpcGetter>(bytes, f => Npc.CreateFromBinary(f), (s, p) => NpcBinaryOverlay.NpcFactory(s, p)))
+        {
+            var data = npc.Attacks.ShouldHaveSingleItem().AttackData;
+            data.HitCone.ShouldBe(40f);
+            data.ActionPointsMult.ShouldBe(0.5f); // whole from 0x119
+            data.StrikeAngle.ShouldBe(30f);
+            npc.Attacks[0].AttackEvent.ShouldBe("attackStart");
+            // Written back at its own form version: the same 44 bytes
+            Written(npc, (n, w) => n.WriteToBinary(w)).FindSubrecord(new RecordType("ATKD")).Content.ToArray().ShouldBe(atkd);
+        }
     }
 
     [Fact]

@@ -337,7 +337,7 @@ public class CustomLogicFillsTests
     public void EveryCustomFieldAndCustomBinaryEnd_SaysWhatItFills()
     {
         var all = CustomFields().Concat(CustomBinaryEnds()).ToList();
-        all.Count.ShouldBe(76); // 76 with AttackData.HitCone, ActionPointsMult and StrikeAngle, EffectData.Area and NoteProgram.Form
+        all.Count.ShouldBe(78); // 78 with a scene action's StartPhase and EndPhase
         foreach (var f in all)
         {
             f.Fills.ShouldNotBeNull($"{f} has no fills attribute");

@@ -90,6 +90,7 @@ public class HandReadLayoutEncodingTests
         "RegionData.Flags", "RegionData.Priority", "GameSettingBool.Data",
         "LeveledBaseForm.ChanceNone", "LeveledItem.ChanceNone", "LeveledNpc.ChanceNone", "LeveledPackIn.ChanceNone", "LeveledSpaceCell.ChanceNone",
         "FindMatchingRefNearAlias.AliasID", "Subgraph.Role", "Subgraph.Perspective",
+        "ASceneAction.StartPhase", "ASceneAction.EndPhase",
         "Package.PackageTemplate", "Package.DataInputVersion", "ColorRecord.Flags",
         "Npc.Flags", "Npc.Level", "PcLevelMult.LevelMult",
         "TraversalReference.Flags", "TraversalReference.Traversal",
@@ -614,6 +615,30 @@ public class HandReadLayoutEncodingTests
         alna.Length.ShouldBe(4);
         I32(alna, 0).ShouldBe(-3);
         FindMatchingRefNearAlias.CreateFromBinary(Frame(bytes)).AliasID.ShouldBe((short)-3);
+    }
+
+    // A scene action's phases are 16-bit values in four bytes: the game keeps the low 16 (+CBD600)
+    [Fact]
+    public void SceneActionPhasesAreUInt32sInTheFile()
+    {
+        Attr("ASceneAction.StartPhase", "layoutEncoding").ShouldBe("uint32");
+        Attr("ASceneAction.EndPhase", "layoutEncoding").ShouldBe("uint32");
+        var action = new PackageSceneAction { Name = "a", StartPhase = 3, EndPhase = 80 };
+        var bytes = WriteObject(w => action.WriteToBinary(w));
+        var snam = Subrecords(bytes).Single(s => s.Sig == "SNAM").Data;
+        var enam = Subrecords(bytes).Single(s => s.Sig == "ENAM").Data;
+        snam.Length.ShouldBe(4);
+        enam.Length.ShouldBe(4);
+        I32(snam, 0).ShouldBe(3);
+        I32(enam, 0).ShouldBe(80);
+        var read = PackageSceneAction.CreateFromBinary(Frame(bytes));
+        read.StartPhase.ShouldBe((ushort)3);
+        read.EndPhase.ShouldBe((ushort)80);
+        // The upper 16 bits are dropped, as the game drops them
+        bytes[bytes.AsSpan().IndexOf("SNAM"u8) + 6 + 2] = 0x7F;
+        var cut = Subrecords(bytes).Single(s => s.Sig == "SNAM").Data;
+        I32(cut, 0).ShouldBe(0x7F0003);
+        PackageSceneAction.CreateFromBinary(Frame(bytes)).StartPhase.ShouldBe((ushort)3);
     }
 
     [Fact]
