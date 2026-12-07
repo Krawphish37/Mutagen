@@ -31,8 +31,9 @@
         <Interface>INpcTemplateTarget</Interface>
       </FormLink>
       <FormLink name="LegendaryChance" refName="Global" recordType="LTPC" />
-      <!-- CRET: four bytes the NPC loader keeps with the actor base data (not a form link). No NPC_ in Data has it and
-           no editor names it. -->
+      <!-- CRET: four bytes the NPC loader keeps with the actor base data (not a form link). The game only copies
+           them. The Creation Kit tests single bits of it together with the CREA list and writes it only when it is
+           not zero; what a bit stands for is not shown (roundtrip/overnight/ur-a). No NPC_ in Data has it. -->
       <UInt32 name="CRET" recordType="CRET" unknown="true" />
       <RefDirect name="TemplateActors" refName="TemplateActors" />
       <FormLink name="Race" refName="Race" recordType="RNAM" nullable="False" />
@@ -85,9 +86,10 @@
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <!-- APGD: pairs of a keyword and a 4-byte value, which the attach-parent reader (+42D0B0) keeps in a table
-           beside the slots. No plugin in Data has it; what the value is for is not known. -->
-      <RefList name="AttachParentSlotValues" refName="AttachParentSlotValue" recordType="APGD" />
+      <!-- APGD: pairs of a slot keyword and a group number, which the attach-parent reader (+42D0B0) keeps in a
+           table beside the slots. When a mod takes a slot, the slots with the same non-zero number are taken with
+           it (+404160): slots of one group exclude each other. No plugin in Data has it. -->
+      <RefList name="AttachParentSlotGroups" refName="AttachParentSlotGroup" recordType="APGD" />
       <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" >
         <Ref>
           <Direct refName="ObjectTemplate">

@@ -46,8 +46,10 @@
       <List name="Keywords" counterLength="4">
         <FormLink refName="Keyword" />
       </List>
-      <!-- Four bytes the game copies and does not use. Name and type: xEdit Fallout 76. -->
-      <Float name="Chance" />
+      <!-- Four bytes the game copies. Nothing reads them, nor the list of sounds itself once it is gathered for
+           the player's region (roundtrip/overnight/ur-c), so the type is not shown. xEdit's Fallout 76 definition
+           has a float "Chance" here. -->
+      <UInt32 name="Unused" />
     </Fields>
   </Object>
   <Object name="RegionMap" objType="Subrecord" baseClass="RegionData">

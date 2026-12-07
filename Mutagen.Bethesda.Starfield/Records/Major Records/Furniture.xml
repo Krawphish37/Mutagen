@@ -37,9 +37,11 @@
            the form ID from the next 4 (+3796E0). A 4-byte NAM1 gives the game no link. No FURN in Data has NAM1. -->
       <RefDirect name="AssociatedForm" refName="FurnitureAssociatedForm" />
       <FormLink name="FurnitureTemplate" refName="Furniture" recordType="FTMP" />
-      <!-- NAM0: four bytes the furniture sub-loader (+A5C3C0) keeps in a table of markers (0 removes the entry). Name:
-           xEdit Fallout 4 "Disabled Entry Points". No FURN in Data has it. -->
-      <UInt32 name="DisabledEntryPoints" recordType="NAM0" />
+      <!-- NAM0: four bytes the furniture sub-loader (+A5C3C0) keeps in a table at +0x230, always under the key
+           0xFFFFFFFF (0 removes the entry). Nothing in the game reads the table (roundtrip/overnight/ur-b). The
+           Creation Kit writes one NAM0 after each ENAM marker index, as Fallout 4 did for its "Disabled Entry
+           Points"; that the value still means that is not shown. No FURN in Data has it. -->
+      <UInt32 name="NAM0" recordType="NAM0" unknown="true" />
       <RefList name="MarkerEntryPoints" refName="FurnitureMarkerEntryPoints" />
       <String name="MarkerModel" recordType="XMRK" />
       <RefList name="MarkerParameters" refName="FurnitureMarkerParameters" recordType="SNAM" />
@@ -48,9 +50,10 @@
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <!-- APGD: pairs of a keyword and a 4-byte value, which the attach-parent reader (+42D0B0) keeps in a table
-           beside the slots. No plugin in Data has it; what the value is for is not known. -->
-      <RefList name="AttachParentSlotValues" refName="AttachParentSlotValue" recordType="APGD" />
+      <!-- APGD: pairs of a slot keyword and a group number, which the attach-parent reader (+42D0B0) keeps in a
+           table beside the slots. When a mod takes a slot, the slots with the same non-zero number are taken with
+           it (+404160): slots of one group exclude each other. No plugin in Data has it. -->
+      <RefList name="AttachParentSlotGroups" refName="AttachParentSlotGroup" recordType="APGD" />
       <RefDirect name="ActivateSound" refName="SoundReference" recordType="ACSH" />
       <RefDirect name="RadioReceiver" refName="RadioReceiver" />
     </Fields>

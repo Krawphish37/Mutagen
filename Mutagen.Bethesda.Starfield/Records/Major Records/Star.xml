@@ -17,8 +17,13 @@
       <RefDirect name="OrbitedData" refName="StarOrbitedData" />
       <RefDirect name="GalaxyTableRow" refName="StarGalaxyTableRow" />
       <Color name="Color" recordType="ENAM" />
+      <!-- SNAM: kept only if it is a star. The linked star becomes this star's parent body, and this star leaves
+           the list of star systems (roundtrip/overnight/ur-b). Name: xEdit. No STDT in Data has it. -->
       <FormLink name="BinaryStar" recordType="SNAM" refName="Star" />
       <FormLink name="SunPreset" recordType="PNAM" refName="SunPreset" />
+      <!-- HNAM: kept only if it is time-of-day data. The sky takes it for the current system's star when the
+           reference, the cell and the worldspace give none; without it the game picks one by the star's keywords
+           (+D763F0). No STDT in Data has it. -->
       <FormLink name="TimeOfDayData" recordType="HNAM" refName="TimeOfDayData" />
     </Fields>
   </Object>

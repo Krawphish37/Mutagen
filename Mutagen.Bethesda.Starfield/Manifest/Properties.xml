@@ -502,7 +502,7 @@
     <Property name="Resistances" type="ExtendedList&lt;DamageTypeValue&gt;" field="List" nullable="true" binary="Normal" subrecords="DAMA" />
     <Property name="ActorValueModifiers" type="ExtendedList&lt;ActorValueModifier&gt;" field="List" nullable="true" binary="Normal" subrecords="AVMG" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="AttachParentSlotValues" type="ExtendedList&lt;AttachParentSlotValue&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
+    <Property name="AttachParentSlotGroups" type="ExtendedList&lt;AttachParentSlotGroup&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
     <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Armor.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
     <Marker subrecord="STOP" />
     <Property name="Voice" type="ArmorSwitch" field="Loqui" nullable="true" binary="Normal" subrecords="AVSG" />
@@ -597,11 +597,11 @@
   </Object>
   <Object name="AttachParentArrayComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Slots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="SlotValues" type="ExtendedList&lt;AttachParentSlotValue&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
+    <Property name="SlotGroups" type="ExtendedList&lt;AttachParentSlotGroup&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
   </Object>
-  <Object name="AttachParentSlotValue" objType="Subrecord">
+  <Object name="AttachParentSlotGroup" objType="Subrecord">
     <Property name="Keyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Group" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="Attack" objType="Subrecord" recordTypes="ATKD,ATKE">
     <Property name="AttackData" type="AttackData" field="Loqui" nullable="true" binary="Normal" subrecords="ATKD" />
@@ -860,7 +860,7 @@
     <Property name="BODSRows" type="ExtendedList&lt;BlueprintComponentBODSRow&gt;" field="List" nullable="false" binary="Normal" subrecords="BODM" />
     <Property name="Flags" type="Byte" field="UInt8" nullable="true" binary="Normal" subrecords="BLUF" />
     <Property name="NextPartID" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="BOID" />
-    <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="BLUN" />
+    <Property name="BLUN" type="String" field="String" nullable="true" binary="Normal" subrecords="BLUN" />
     <Property name="BLUS" type="ExtendedList&lt;BlueprintComponentBLUSItem&gt;" field="List" nullable="true" binary="Normal" subrecords="BLUS" />
   </Object>
   <Object name="BlueprintComponentBLUSItem" objType="Subrecord">
@@ -1560,7 +1560,7 @@
     <Property name="NativeTerminal" type="IFormLinkNullable&lt;ITerminalMenuGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NTRM" />
     <Property name="Properties" type="ExtendedList&lt;ObjectProperty&gt;" field="List" nullable="true" binary="Normal" subrecords="PRPS" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="AttachParentSlotValues" type="ExtendedList&lt;AttachParentSlotValue&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
+    <Property name="AttachParentSlotGroups" type="ExtendedList&lt;AttachParentSlotGroup&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
     <Marker subrecord="STOP" />
     <Property name="OpenSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="WED0" />
     <Property name="CloseSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="WED1" />
@@ -2217,7 +2217,7 @@
     <Property name="HarvestSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="PFHS" />
     <Property name="Production" type="SeasonalIngredientProduction" field="Loqui" nullable="true" binary="Normal" subrecords="PFPC" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="AttachParentSlotValues" type="ExtendedList&lt;AttachParentSlotValue&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
+    <Property name="AttachParentSlotGroups" type="ExtendedList&lt;AttachParentSlotGroup&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
     <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;AObjectModification.NoneProperty&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
     <Marker subrecord="STOP" />
     <Property name="ActionKeyword" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ANAM" />
@@ -2314,13 +2314,13 @@
     <Property name="BenchType" type="Furniture.BenchTypes" field="Enum" nullable="true" binary="Normal" subrecords="WBDT" />
     <Property name="AssociatedForm" type="FurnitureAssociatedForm" field="Loqui" nullable="true" binary="Normal" subrecords="NAM1" />
     <Property name="FurnitureTemplate" type="IFormLinkNullable&lt;IFurnitureGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="FTMP" />
-    <Property name="DisabledEntryPoints" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NAM0" />
+    <Property name="NAM0" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="NAM0" />
     <Property name="MarkerEntryPoints" type="ExtendedList&lt;FurnitureMarkerEntryPoints&gt;" field="List" nullable="false" binary="Normal" subrecords="FNPR" />
     <Property name="MarkerModel" type="String" field="String" nullable="true" binary="Normal" subrecords="XMRK" />
     <Property name="MarkerParameters" type="ExtendedList&lt;FurnitureMarkerParameters&gt;" field="List" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="MarkerFiles" type="ExtendedList&lt;FurnitureMarkerFile&gt;" field="List" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="AttachParentSlotValues" type="ExtendedList&lt;AttachParentSlotValue&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
+    <Property name="AttachParentSlotGroups" type="ExtendedList&lt;AttachParentSlotGroup&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
     <Property name="ActivateSound" type="SoundReference" field="Loqui" nullable="true" binary="Normal" subrecords="ACSH" />
     <Property name="RadioReceiver" type="RadioReceiver" field="Loqui" nullable="true" binary="Normal" subrecords="RADR" />
     <Property name="MajorFlags" type="Furniture.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
@@ -7028,7 +7028,7 @@
     <Property name="ReactionRadiusBehaviors" type="ExtendedList&lt;NpcRDSA&gt;" field="List" nullable="true" binary="Normal" subrecords="RDSA" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="AttachParentSlotValues" type="ExtendedList&lt;AttachParentSlotValue&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
+    <Property name="AttachParentSlotGroups" type="ExtendedList&lt;AttachParentSlotGroup&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
     <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Npc.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
     <Property name="HasStopMarker" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="STOP" />
     <Property name="Class" type="IFormLinkNullable&lt;IClassGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="CNAM" />
@@ -7444,9 +7444,9 @@
   </Object>
   <Object name="PERSOldItem" objType="Subrecord">
     <Property name="Record" type="IFormLink&lt;IStarfieldMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="PersistentIdHigh" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="PersistentIdMiddle" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="PersistentIdLow" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Dir" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="File" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="Ext" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="PTTA" objType="Subrecord" recordTypes="PTTA">
     <Property name="InventoryIcon" type="IFormLink&lt;ITransformGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
@@ -8677,7 +8677,7 @@
   <Object name="RegionSound" objType="Subrecord" recordTypes="RDSN">
     <Property name="Sound" type="IFormLink&lt;IWWiseEventDataGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="4" />
-    <Property name="Chance" type="Single" field="Float" nullable="false" binary="Normal" />
+    <Property name="Unused" type="UInt32" field="UInt32" nullable="false" binary="Normal" />
   </Object>
   <Object name="RegionSounds" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">
     <Property name="Music" type="IFormLinkNullable&lt;IMusicTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RDMO" />
@@ -10222,7 +10222,7 @@
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="InstanceNaming" type="IFormLinkNullable&lt;IInstanceNamingRulesGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INRD" />
     <Property name="AttachParentSlots" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="APPR" />
-    <Property name="AttachParentSlotValues" type="ExtendedList&lt;AttachParentSlotValue&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
+    <Property name="AttachParentSlotGroups" type="ExtendedList&lt;AttachParentSlotGroup&gt;" field="List" nullable="true" binary="Normal" subrecords="APGD" />
     <Property name="ObjectTemplates" type="ExtendedList&lt;ObjectTemplate&lt;Weapon.Property&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="OBTE" />
     <Marker subrecord="STOP" />
     <Property name="EmbeddedWeaponMod" type="IFormLinkNullable&lt;IAObjectModificationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NNAM" />

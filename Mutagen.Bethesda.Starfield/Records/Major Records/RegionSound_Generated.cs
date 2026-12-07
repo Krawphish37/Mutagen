@@ -89,8 +89,8 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
         #endregion
-        #region Chance
-        public Single Chance { get; set; } = default(Single);
+        #region Unused
+        public UInt32 Unused { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -133,17 +133,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Sound = initialValue;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.Chance = initialValue;
+                this.Unused = initialValue;
             }
 
             public Mask(
                 TItem Sound,
                 TItem Keywords,
-                TItem Chance)
+                TItem Unused)
             {
                 this.Sound = Sound;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
-                this.Chance = Chance;
+                this.Unused = Unused;
             }
 
             #pragma warning disable CS8618
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem Sound;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
-            public TItem Chance;
+            public TItem Unused;
             #endregion
 
             #region Equals
@@ -172,7 +172,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.Sound, rhs.Sound)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
-                if (!object.Equals(this.Chance, rhs.Chance)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -180,7 +180,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Sound);
                 hash.Add(this.Keywords);
-                hash.Add(this.Chance);
+                hash.Add(this.Unused);
                 return hash.ToHashCode();
             }
 
@@ -201,7 +201,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.Chance)) return false;
+                if (!eval(this.Unused)) return false;
                 return true;
             }
             #endregion
@@ -221,7 +221,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.Chance)) return true;
+                if (eval(this.Unused)) return true;
                 return false;
             }
             #endregion
@@ -251,7 +251,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.Chance = eval(this.Chance);
+                obj.Unused = eval(this.Unused);
             }
             #endregion
 
@@ -295,9 +295,9 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.Chance ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Chance, "Chance");
+                        sb.AppendItem(Unused, "Unused");
                     }
                 }
             }
@@ -325,7 +325,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? Sound;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
-            public Exception? Chance;
+            public Exception? Unused;
             #endregion
 
             #region IErrorMask
@@ -338,8 +338,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Sound;
                     case RegionSound_FieldIndex.Keywords:
                         return Keywords;
-                    case RegionSound_FieldIndex.Chance:
-                        return Chance;
+                    case RegionSound_FieldIndex.Unused:
+                        return Unused;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -356,8 +356,8 @@ namespace Mutagen.Bethesda.Starfield
                     case RegionSound_FieldIndex.Keywords:
                         this.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case RegionSound_FieldIndex.Chance:
-                        this.Chance = ex;
+                    case RegionSound_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -375,8 +375,8 @@ namespace Mutagen.Bethesda.Starfield
                     case RegionSound_FieldIndex.Keywords:
                         this.Keywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case RegionSound_FieldIndex.Chance:
-                        this.Chance = (Exception?)obj;
+                    case RegionSound_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -388,7 +388,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Sound != null) return true;
                 if (Keywords != null) return true;
-                if (Chance != null) return true;
+                if (Unused != null) return true;
                 return false;
             }
             #endregion
@@ -438,7 +438,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(Chance, "Chance");
+                    sb.AppendItem(Unused, "Unused");
                 }
             }
             #endregion
@@ -450,7 +450,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Sound = this.Sound.Combine(rhs.Sound);
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
-                ret.Chance = this.Chance.Combine(rhs.Chance);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -476,7 +476,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool Sound;
             public bool Keywords;
-            public bool Chance;
+            public bool Unused;
             #endregion
 
             #region Ctors
@@ -488,7 +488,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Sound = defaultOn;
                 this.Keywords = defaultOn;
-                this.Chance = defaultOn;
+                this.Unused = defaultOn;
             }
 
             #endregion
@@ -506,7 +506,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Sound, null));
                 ret.Add((Keywords, null));
-                ret.Add((Chance, null));
+                ret.Add((Unused, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -591,7 +591,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>> Keywords { get; }
-        new Single Chance { get; set; }
+        new UInt32 Unused { get; set; }
     }
 
     public partial interface IRegionSoundGetter :
@@ -615,7 +615,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>> Keywords { get; }
         #endregion
-        Single Chance { get; }
+        UInt32 Unused { get; }
 
     }
 
@@ -787,7 +787,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         Sound = 0,
         Keywords = 1,
-        Chance = 2,
+        Unused = 2,
     }
     #endregion
 
@@ -875,7 +875,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Sound.Clear();
             item.Keywords.Clear();
-            item.Chance = default(Single);
+            item.Unused = default(UInt32);
         }
         
         #region Mutagen
@@ -936,7 +936,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Keywords,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.Chance = item.Chance.EqualsWithin(rhs.Chance);
+            ret.Unused = item.Unused == rhs.Unused;
         }
         
         public string Print(
@@ -999,9 +999,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if (printMask?.Chance ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Chance, "Chance");
+                sb.AppendItem(item.Unused, "Unused");
             }
         }
         
@@ -1020,9 +1020,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)RegionSound_FieldIndex.Chance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)RegionSound_FieldIndex.Unused) ?? true))
             {
-                if (!lhs.Chance.EqualsWithin(rhs.Chance)) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             return true;
         }
@@ -1035,7 +1035,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(subItem);
             }
-            hash.Add(item.Chance);
+            hash.Add(item.Unused);
             return hash.ToHashCode();
         }
         
@@ -1096,9 +1096,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)RegionSound_FieldIndex.Chance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)RegionSound_FieldIndex.Unused) ?? true))
             {
-                item.Chance = rhs.Chance;
+                item.Unused = rhs.Unused;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1221,9 +1221,7 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.Chance);
+            writer.Write(item.Unused);
         }
 
         public void Write(
@@ -1274,8 +1272,8 @@ namespace Mutagen.Bethesda.Starfield
                     reader: frame,
                     transl: FormLinkBinaryTranslation.Instance.Parse));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Chance");
-            item.Chance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+            item.Unused = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1349,7 +1347,7 @@ namespace Mutagen.Bethesda.Starfield
         protected int KeywordsEndingPos;
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
-        public Single Chance => _structData.Slice(KeywordsEndingPos, 0x4).Float();
+        public UInt32 Unused => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(KeywordsEndingPos, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

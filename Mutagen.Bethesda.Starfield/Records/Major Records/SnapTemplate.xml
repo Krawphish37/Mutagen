@@ -4,8 +4,9 @@
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <FormLink name="Parent" refName="SnapTemplate" recordType="PNAM" />
-      <!-- HNAM and GNAM: read by the STMP loader (+A351F0), named by xEdit; no STMP in Data has them. HNAM is what an
-           object of this template falls back to when it has no snap behavior of its own. GNAM is added to the
+      <!-- HNAM and GNAM: read by the STMP loader (+A351F0), named by xEdit; no STMP in Data has them. HNAM is kept
+           only if it is a snap behavior; an object of this template falls back to it when it has no snap behavior
+           of its own (+A31340). GNAM is added to the
            origin, and is taken from the parent template when absent. -->
       <FormLink name="SnapTemplateBehavior" refName="SnapTemplateBehavior" recordType="HNAM" />
       <RefList name="Nodes" refName="SnapNodeEntry" />

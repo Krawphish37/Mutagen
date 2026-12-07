@@ -62,14 +62,14 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IStarfieldMajorRecordGetter> IPERSOldItemGetter.Record => this.Record;
         #endregion
-        #region PersistentIdHigh
-        public UInt32 PersistentIdHigh { get; set; } = default(UInt32);
+        #region Dir
+        public UInt32 Dir { get; set; } = default(UInt32);
         #endregion
-        #region PersistentIdMiddle
-        public UInt32 PersistentIdMiddle { get; set; } = default(UInt32);
+        #region File
+        public UInt32 File { get; set; } = default(UInt32);
         #endregion
-        #region PersistentIdLow
-        public UInt32 PersistentIdLow { get; set; } = default(UInt32);
+        #region Ext
+        public UInt32 Ext { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -111,21 +111,21 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Record = initialValue;
-                this.PersistentIdHigh = initialValue;
-                this.PersistentIdMiddle = initialValue;
-                this.PersistentIdLow = initialValue;
+                this.Dir = initialValue;
+                this.File = initialValue;
+                this.Ext = initialValue;
             }
 
             public Mask(
                 TItem Record,
-                TItem PersistentIdHigh,
-                TItem PersistentIdMiddle,
-                TItem PersistentIdLow)
+                TItem Dir,
+                TItem File,
+                TItem Ext)
             {
                 this.Record = Record;
-                this.PersistentIdHigh = PersistentIdHigh;
-                this.PersistentIdMiddle = PersistentIdMiddle;
-                this.PersistentIdLow = PersistentIdLow;
+                this.Dir = Dir;
+                this.File = File;
+                this.Ext = Ext;
             }
 
             #pragma warning disable CS8618
@@ -138,9 +138,9 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Record;
-            public TItem PersistentIdHigh;
-            public TItem PersistentIdMiddle;
-            public TItem PersistentIdLow;
+            public TItem Dir;
+            public TItem File;
+            public TItem Ext;
             #endregion
 
             #region Equals
@@ -154,18 +154,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Record, rhs.Record)) return false;
-                if (!object.Equals(this.PersistentIdHigh, rhs.PersistentIdHigh)) return false;
-                if (!object.Equals(this.PersistentIdMiddle, rhs.PersistentIdMiddle)) return false;
-                if (!object.Equals(this.PersistentIdLow, rhs.PersistentIdLow)) return false;
+                if (!object.Equals(this.Dir, rhs.Dir)) return false;
+                if (!object.Equals(this.File, rhs.File)) return false;
+                if (!object.Equals(this.Ext, rhs.Ext)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Record);
-                hash.Add(this.PersistentIdHigh);
-                hash.Add(this.PersistentIdMiddle);
-                hash.Add(this.PersistentIdLow);
+                hash.Add(this.Dir);
+                hash.Add(this.File);
+                hash.Add(this.Ext);
                 return hash.ToHashCode();
             }
 
@@ -175,9 +175,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Record)) return false;
-                if (!eval(this.PersistentIdHigh)) return false;
-                if (!eval(this.PersistentIdMiddle)) return false;
-                if (!eval(this.PersistentIdLow)) return false;
+                if (!eval(this.Dir)) return false;
+                if (!eval(this.File)) return false;
+                if (!eval(this.Ext)) return false;
                 return true;
             }
             #endregion
@@ -186,9 +186,9 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Record)) return true;
-                if (eval(this.PersistentIdHigh)) return true;
-                if (eval(this.PersistentIdMiddle)) return true;
-                if (eval(this.PersistentIdLow)) return true;
+                if (eval(this.Dir)) return true;
+                if (eval(this.File)) return true;
+                if (eval(this.Ext)) return true;
                 return false;
             }
             #endregion
@@ -204,9 +204,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Record = eval(this.Record);
-                obj.PersistentIdHigh = eval(this.PersistentIdHigh);
-                obj.PersistentIdMiddle = eval(this.PersistentIdMiddle);
-                obj.PersistentIdLow = eval(this.PersistentIdLow);
+                obj.Dir = eval(this.Dir);
+                obj.File = eval(this.File);
+                obj.Ext = eval(this.Ext);
             }
             #endregion
 
@@ -229,17 +229,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Record, "Record");
                     }
-                    if (printMask?.PersistentIdHigh ?? true)
+                    if (printMask?.Dir ?? true)
                     {
-                        sb.AppendItem(PersistentIdHigh, "PersistentIdHigh");
+                        sb.AppendItem(Dir, "Dir");
                     }
-                    if (printMask?.PersistentIdMiddle ?? true)
+                    if (printMask?.File ?? true)
                     {
-                        sb.AppendItem(PersistentIdMiddle, "PersistentIdMiddle");
+                        sb.AppendItem(File, "File");
                     }
-                    if (printMask?.PersistentIdLow ?? true)
+                    if (printMask?.Ext ?? true)
                     {
-                        sb.AppendItem(PersistentIdLow, "PersistentIdLow");
+                        sb.AppendItem(Ext, "Ext");
                     }
                 }
             }
@@ -266,9 +266,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Record;
-            public Exception? PersistentIdHigh;
-            public Exception? PersistentIdMiddle;
-            public Exception? PersistentIdLow;
+            public Exception? Dir;
+            public Exception? File;
+            public Exception? Ext;
             #endregion
 
             #region IErrorMask
@@ -279,12 +279,12 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case PERSOldItem_FieldIndex.Record:
                         return Record;
-                    case PERSOldItem_FieldIndex.PersistentIdHigh:
-                        return PersistentIdHigh;
-                    case PERSOldItem_FieldIndex.PersistentIdMiddle:
-                        return PersistentIdMiddle;
-                    case PERSOldItem_FieldIndex.PersistentIdLow:
-                        return PersistentIdLow;
+                    case PERSOldItem_FieldIndex.Dir:
+                        return Dir;
+                    case PERSOldItem_FieldIndex.File:
+                        return File;
+                    case PERSOldItem_FieldIndex.Ext:
+                        return Ext;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -298,14 +298,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PERSOldItem_FieldIndex.Record:
                         this.Record = ex;
                         break;
-                    case PERSOldItem_FieldIndex.PersistentIdHigh:
-                        this.PersistentIdHigh = ex;
+                    case PERSOldItem_FieldIndex.Dir:
+                        this.Dir = ex;
                         break;
-                    case PERSOldItem_FieldIndex.PersistentIdMiddle:
-                        this.PersistentIdMiddle = ex;
+                    case PERSOldItem_FieldIndex.File:
+                        this.File = ex;
                         break;
-                    case PERSOldItem_FieldIndex.PersistentIdLow:
-                        this.PersistentIdLow = ex;
+                    case PERSOldItem_FieldIndex.Ext:
+                        this.Ext = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -320,14 +320,14 @@ namespace Mutagen.Bethesda.Starfield
                     case PERSOldItem_FieldIndex.Record:
                         this.Record = (Exception?)obj;
                         break;
-                    case PERSOldItem_FieldIndex.PersistentIdHigh:
-                        this.PersistentIdHigh = (Exception?)obj;
+                    case PERSOldItem_FieldIndex.Dir:
+                        this.Dir = (Exception?)obj;
                         break;
-                    case PERSOldItem_FieldIndex.PersistentIdMiddle:
-                        this.PersistentIdMiddle = (Exception?)obj;
+                    case PERSOldItem_FieldIndex.File:
+                        this.File = (Exception?)obj;
                         break;
-                    case PERSOldItem_FieldIndex.PersistentIdLow:
-                        this.PersistentIdLow = (Exception?)obj;
+                    case PERSOldItem_FieldIndex.Ext:
+                        this.Ext = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -338,9 +338,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Record != null) return true;
-                if (PersistentIdHigh != null) return true;
-                if (PersistentIdMiddle != null) return true;
-                if (PersistentIdLow != null) return true;
+                if (Dir != null) return true;
+                if (File != null) return true;
+                if (Ext != null) return true;
                 return false;
             }
             #endregion
@@ -370,13 +370,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Record, "Record");
                 }
                 {
-                    sb.AppendItem(PersistentIdHigh, "PersistentIdHigh");
+                    sb.AppendItem(Dir, "Dir");
                 }
                 {
-                    sb.AppendItem(PersistentIdMiddle, "PersistentIdMiddle");
+                    sb.AppendItem(File, "File");
                 }
                 {
-                    sb.AppendItem(PersistentIdLow, "PersistentIdLow");
+                    sb.AppendItem(Ext, "Ext");
                 }
             }
             #endregion
@@ -387,9 +387,9 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Record = this.Record.Combine(rhs.Record);
-                ret.PersistentIdHigh = this.PersistentIdHigh.Combine(rhs.PersistentIdHigh);
-                ret.PersistentIdMiddle = this.PersistentIdMiddle.Combine(rhs.PersistentIdMiddle);
-                ret.PersistentIdLow = this.PersistentIdLow.Combine(rhs.PersistentIdLow);
+                ret.Dir = this.Dir.Combine(rhs.Dir);
+                ret.File = this.File.Combine(rhs.File);
+                ret.Ext = this.Ext.Combine(rhs.Ext);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -414,9 +414,9 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Record;
-            public bool PersistentIdHigh;
-            public bool PersistentIdMiddle;
-            public bool PersistentIdLow;
+            public bool Dir;
+            public bool File;
+            public bool Ext;
             #endregion
 
             #region Ctors
@@ -427,9 +427,9 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Record = defaultOn;
-                this.PersistentIdHigh = defaultOn;
-                this.PersistentIdMiddle = defaultOn;
-                this.PersistentIdLow = defaultOn;
+                this.Dir = defaultOn;
+                this.File = defaultOn;
+                this.Ext = defaultOn;
             }
 
             #endregion
@@ -446,9 +446,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Record, null));
-                ret.Add((PersistentIdHigh, null));
-                ret.Add((PersistentIdMiddle, null));
-                ret.Add((PersistentIdLow, null));
+                ret.Add((Dir, null));
+                ret.Add((File, null));
+                ret.Add((Ext, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -528,9 +528,9 @@ namespace Mutagen.Bethesda.Starfield
         IPERSOldItemGetter
     {
         new IFormLink<IStarfieldMajorRecordGetter> Record { get; set; }
-        new UInt32 PersistentIdHigh { get; set; }
-        new UInt32 PersistentIdMiddle { get; set; }
-        new UInt32 PersistentIdLow { get; set; }
+        new UInt32 Dir { get; set; }
+        new UInt32 File { get; set; }
+        new UInt32 Ext { get; set; }
     }
 
     public partial interface IPERSOldItemGetter :
@@ -547,9 +547,9 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => PERSOldItem_Registration.Instance;
         IFormLinkGetter<IStarfieldMajorRecordGetter> Record { get; }
-        UInt32 PersistentIdHigh { get; }
-        UInt32 PersistentIdMiddle { get; }
-        UInt32 PersistentIdLow { get; }
+        UInt32 Dir { get; }
+        UInt32 File { get; }
+        UInt32 Ext { get; }
 
     }
 
@@ -720,9 +720,9 @@ namespace Mutagen.Bethesda.Starfield
     internal enum PERSOldItem_FieldIndex
     {
         Record = 0,
-        PersistentIdHigh = 1,
-        PersistentIdMiddle = 2,
-        PersistentIdLow = 3,
+        Dir = 1,
+        File = 2,
+        Ext = 3,
     }
     #endregion
 
@@ -802,9 +802,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Record.Clear();
-            item.PersistentIdHigh = default(UInt32);
-            item.PersistentIdMiddle = default(UInt32);
-            item.PersistentIdLow = default(UInt32);
+            item.Dir = default(UInt32);
+            item.File = default(UInt32);
+            item.Ext = default(UInt32);
         }
         
         #region Mutagen
@@ -856,9 +856,9 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Record = item.Record.Equals(rhs.Record);
-            ret.PersistentIdHigh = item.PersistentIdHigh == rhs.PersistentIdHigh;
-            ret.PersistentIdMiddle = item.PersistentIdMiddle == rhs.PersistentIdMiddle;
-            ret.PersistentIdLow = item.PersistentIdLow == rhs.PersistentIdLow;
+            ret.Dir = item.Dir == rhs.Dir;
+            ret.File = item.File == rhs.File;
+            ret.Ext = item.Ext == rhs.Ext;
         }
         
         public string Print(
@@ -907,17 +907,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Record.FormKey, "Record");
             }
-            if (printMask?.PersistentIdHigh ?? true)
+            if (printMask?.Dir ?? true)
             {
-                sb.AppendItem(item.PersistentIdHigh, "PersistentIdHigh");
+                sb.AppendItem(item.Dir, "Dir");
             }
-            if (printMask?.PersistentIdMiddle ?? true)
+            if (printMask?.File ?? true)
             {
-                sb.AppendItem(item.PersistentIdMiddle, "PersistentIdMiddle");
+                sb.AppendItem(item.File, "File");
             }
-            if (printMask?.PersistentIdLow ?? true)
+            if (printMask?.Ext ?? true)
             {
-                sb.AppendItem(item.PersistentIdLow, "PersistentIdLow");
+                sb.AppendItem(item.Ext, "Ext");
             }
         }
         
@@ -932,17 +932,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Record.Equals(rhs.Record)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.PersistentIdHigh) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Dir) ?? true))
             {
-                if (lhs.PersistentIdHigh != rhs.PersistentIdHigh) return false;
+                if (lhs.Dir != rhs.Dir) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.PersistentIdMiddle) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.File) ?? true))
             {
-                if (lhs.PersistentIdMiddle != rhs.PersistentIdMiddle) return false;
+                if (lhs.File != rhs.File) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.PersistentIdLow) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Ext) ?? true))
             {
-                if (lhs.PersistentIdLow != rhs.PersistentIdLow) return false;
+                if (lhs.Ext != rhs.Ext) return false;
             }
             return true;
         }
@@ -951,9 +951,9 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Record);
-            hash.Add(item.PersistentIdHigh);
-            hash.Add(item.PersistentIdMiddle);
-            hash.Add(item.PersistentIdLow);
+            hash.Add(item.Dir);
+            hash.Add(item.File);
+            hash.Add(item.Ext);
             return hash.ToHashCode();
         }
         
@@ -991,17 +991,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Record.SetTo(rhs.Record.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.PersistentIdHigh) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Dir) ?? true))
             {
-                item.PersistentIdHigh = rhs.PersistentIdHigh;
+                item.Dir = rhs.Dir;
             }
-            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.PersistentIdMiddle) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.File) ?? true))
             {
-                item.PersistentIdMiddle = rhs.PersistentIdMiddle;
+                item.File = rhs.File;
             }
-            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.PersistentIdLow) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PERSOldItem_FieldIndex.Ext) ?? true))
             {
-                item.PersistentIdLow = rhs.PersistentIdLow;
+                item.Ext = rhs.Ext;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1114,9 +1114,9 @@ namespace Mutagen.Bethesda.Starfield
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Record);
-            writer.Write(item.PersistentIdHigh);
-            writer.Write(item.PersistentIdMiddle);
-            writer.Write(item.PersistentIdLow);
+            writer.Write(item.Dir);
+            writer.Write(item.File);
+            writer.Write(item.Ext);
         }
 
         public void Write(
@@ -1153,14 +1153,14 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Record");
             item.Record.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PersistentIdHigh");
-            item.PersistentIdHigh = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Dir");
+            item.Dir = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PersistentIdMiddle");
-            item.PersistentIdMiddle = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "File");
+            item.File = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PersistentIdLow");
-            item.PersistentIdLow = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Ext");
+            item.Ext = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1229,9 +1229,9 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public IFormLinkGetter<IStarfieldMajorRecordGetter> Record => FormLinkBinaryTranslation.Instance.OverlayFactory<IStarfieldMajorRecordGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public UInt32 PersistentIdHigh => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
-        public UInt32 PersistentIdMiddle => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
-        public UInt32 PersistentIdLow => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
+        public UInt32 Dir => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public UInt32 File => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
+        public UInt32 Ext => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

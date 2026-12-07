@@ -19,15 +19,16 @@
       <List name="Slots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <!-- APGD: pairs of a keyword and a 4-byte value, which the attach-parent reader (+42D0B0) keeps in a table
-           beside the slots. No plugin in Data has it; what the value is for is not known. -->
-      <RefList name="SlotValues" refName="AttachParentSlotValue" recordType="APGD" />
+      <!-- APGD: pairs of a slot keyword and a group number, which the attach-parent reader (+42D0B0) keeps in a
+           table beside the slots. When a mod takes a slot, the slots with the same non-zero number are taken with
+           it (+404160): slots of one group exclude each other. No plugin in Data has it. -->
+      <RefList name="SlotGroups" refName="AttachParentSlotGroup" recordType="APGD" />
     </Fields>
   </Object>
-  <Object name="AttachParentSlotValue" objType="Subrecord" >
+  <Object name="AttachParentSlotGroup" objType="Subrecord" >
     <Fields>
       <FormLink name="Keyword" refName="Keyword" />
-      <UInt32 name="Value" />
+      <UInt32 name="Group" />
     </Fields>
   </Object>
   <Object name="ActivityTrackerComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSActivityTracker">
@@ -383,8 +384,9 @@
       <UInt8 name="Flags" recordType="BLUF" />
       <UInt32 name="NextPartID" recordType="BOID" />
       <!-- BLUN and BLUS: read by the blueprint reader (+45B9F0); no plugin in Data has them. BLUN is a string kept
-           with the component; what it is for is not known. -->
-      <String name="Name" recordType="BLUN" />
+           with the component. The game only copies both (roundtrip/overnight/ur-c), so what they are for is not
+           shown. -->
+      <String name="BLUN" recordType="BLUN" unknown="true" />
       <RefList name="BLUS" refName="BlueprintComponentBLUSItem" recordType="BLUS" unknown="true" />
     </Fields>
   </Object>

@@ -31,19 +31,19 @@ public class GameReadSubrecordTests
     [Fact]
     public void Furniture_NAM0_And_APGD()
     {
-        var furniture = new Furniture(Key(0x800), StarfieldRelease.Starfield) { DisabledEntryPoints = 0x00030000 };
-        var value = new AttachParentSlotValue { Value = 9 };
+        var furniture = new Furniture(Key(0x800), StarfieldRelease.Starfield) { NAM0 = 0x00030000 };
+        var value = new AttachParentSlotGroup { Group = 9 };
         value.Keyword.SetTo(Key(0x111));
-        furniture.AttachParentSlotValues = new() { value };
+        furniture.AttachParentSlotGroups = new() { value };
         var written = Written(furniture);
         Sub(written, "NAM0").ShouldBe(U32(0x00030000));
         Sub(written, "APGD").ShouldBe(Cat(U32(0x111), U32(9)));
         foreach (var read in ReadBoth<IFurnitureGetter>(All(written), f => Furniture.CreateFromBinary(f), (s, p) => FurnitureBinaryOverlay.FurnitureFactory(s, p)))
         {
-            read.DisabledEntryPoints.ShouldBe(0x00030000u);
-            var one = read.AttachParentSlotValues.ShouldNotBeNull().ShouldHaveSingleItem();
+            read.NAM0.ShouldBe(0x00030000u);
+            var one = read.AttachParentSlotGroups.ShouldNotBeNull().ShouldHaveSingleItem();
             one.Keyword.FormKey.ID.ShouldBe(0x111u);
-            one.Value.ShouldBe(9u);
+            one.Group.ShouldBe(9u);
         }
     }
 
@@ -232,7 +232,7 @@ public class GameReadSubrecordTests
     public void PersistentIds_PRID_SixteenByteEntries()
     {
         var form = new PersistentIdsForm(Key(0x800), StarfieldRelease.Starfield);
-        var item = new PERSOldItem { PersistentIdHigh = 1, PersistentIdMiddle = 2, PersistentIdLow = 3 };
+        var item = new PERSOldItem { Dir = 1, File = 2, Ext = 3 };
         item.Record.SetTo(Key(0x111));
         form.OldItems = new() { item };
         var written = Written(form);
@@ -241,9 +241,9 @@ public class GameReadSubrecordTests
         {
             var one = read.OldItems.ShouldNotBeNull().ShouldHaveSingleItem();
             one.Record.FormKey.ID.ShouldBe(0x111u);
-            one.PersistentIdHigh.ShouldBe(1u);
-            one.PersistentIdMiddle.ShouldBe(2u);
-            one.PersistentIdLow.ShouldBe(3u);
+            one.Dir.ShouldBe(1u);
+            one.File.ShouldBe(2u);
+            one.Ext.ShouldBe(3u);
         }
     }
 
@@ -257,12 +257,12 @@ public class GameReadSubrecordTests
             Sounds = new RegionSounds(),
         };
         region.Sounds.Music.SetTo(Key(0x111));
-        var sound = new RegionSound { Chance = 0.5f };
+        var sound = new RegionSound { Unused = 0x3F000000 };
         sound.Sound.SetTo(Key(0x222));
         sound.Keywords.Add(Key(0x333).ToLink<IKeywordGetter>());
         sound.Keywords.Add(Key(0x334).ToLink<IKeywordGetter>());
         region.Sounds.Sounds.Add(sound);
-        region.Sounds.Sounds.Add(new RegionSound { Chance = 1f });
+        region.Sounds.Sounds.Add(new RegionSound { Unused = 7 });
         var written = Written(region);
         var rdat = Subs(written, "RDAT");
         rdat.Length.ShouldBe(2);
@@ -272,8 +272,8 @@ public class GameReadSubrecordTests
         Sub(written, "RDMO").ShouldBe(U32(0x111));
         var rdsn = Subs(written, "RDSN");
         rdsn.Length.ShouldBe(2);
-        rdsn[0].ShouldBe(Cat(U32(0x222), U32(2), U32(0x333), U32(0x334), Floats(0.5f)));
-        rdsn[1].ShouldBe(Cat(U32(0), U32(0), Floats(1f)));
+        rdsn[0].ShouldBe(Cat(U32(0x222), U32(2), U32(0x333), U32(0x334), U32(0x3F000000)));
+        rdsn[1].ShouldBe(Cat(U32(0), U32(0), U32(7)));
         foreach (var read in ReadBoth<IRegionGetter>(All(written), f => Region.CreateFromBinary(f), (s, p) => RegionBinaryOverlay.RegionFactory(s, p)))
         {
             read.Weather.ShouldBeNull();
@@ -284,9 +284,9 @@ public class GameReadSubrecordTests
             sounds.Sounds.Count.ShouldBe(2);
             sounds.Sounds[0].Sound.FormKey.ID.ShouldBe(0x222u);
             sounds.Sounds[0].Keywords.Select(k => k.FormKey.ID).ShouldBe(new uint[] { 0x333, 0x334 });
-            sounds.Sounds[0].Chance.ShouldBe(0.5f);
+            sounds.Sounds[0].Unused.ShouldBe(0x3F000000u);
             sounds.Sounds[1].Keywords.Count.ShouldBe(0);
-            sounds.Sounds[1].Chance.ShouldBe(1f);
+            sounds.Sounds[1].Unused.ShouldBe(7u);
         }
     }
 
@@ -296,7 +296,7 @@ public class GameReadSubrecordTests
         var form = new GenericBaseForm(Key(0x800), StarfieldRelease.Starfield);
         form.Components.Add(new BlueprintComponent
         {
-            Name = "Frontier",
+            BLUN = "Frontier",
             BLUS = new()
             {
                 new BlueprintComponentBLUSItem { Unknown1 = new P3Float(1, 2, 3), Unknown2 = new P3Float(4, 5, 6) },
@@ -310,10 +310,10 @@ public class GameReadSubrecordTests
             DistantLodLevelCount = 3,
             DistantLodMeshes = new DistantLodMeshes { Level0 = "a.nif", Level3 = "d.nif" },
         });
-        var slots = new AttachParentArrayComponent { SlotValues = new() };
-        var value = new AttachParentSlotValue { Value = 4 };
+        var slots = new AttachParentArrayComponent { SlotGroups = new() };
+        var value = new AttachParentSlotGroup { Group = 4 };
         value.Keyword.SetTo(Key(0x111));
-        slots.SlotValues.Add(value);
+        slots.SlotGroups.Add(value);
         form.Components.Add(slots);
         var written = Written(form);
         Sub(written, "BLUN").ShouldBe(Zstring("Frontier"));
@@ -330,7 +330,7 @@ public class GameReadSubrecordTests
         foreach (var read in ReadBoth<IGenericBaseFormGetter>(All(written), f => GenericBaseForm.CreateFromBinary(f), (s, p) => GenericBaseFormBinaryOverlay.GenericBaseFormFactory(s, p)))
         {
             var blueprint = read.Components.OfType<IBlueprintComponentGetter>().ShouldHaveSingleItem();
-            blueprint.Name.ShouldBe("Frontier");
+            blueprint.BLUN.ShouldBe("Frontier");
             var blus = blueprint.BLUS.ShouldNotBeNull();
             blus.Count.ShouldBe(2);
             blus[1].Unknown1.ShouldBe(new P3Float(7, 8, 9));
@@ -343,9 +343,9 @@ public class GameReadSubrecordTests
             meshes.Level0.ShouldBe("a.nif");
             meshes.Level1.ShouldBe("");
             meshes.Level3.ShouldBe("d.nif");
-            var one = read.Components.OfType<IAttachParentArrayComponentGetter>().ShouldHaveSingleItem().SlotValues.ShouldNotBeNull().ShouldHaveSingleItem();
+            var one = read.Components.OfType<IAttachParentArrayComponentGetter>().ShouldHaveSingleItem().SlotGroups.ShouldNotBeNull().ShouldHaveSingleItem();
             one.Keyword.FormKey.ID.ShouldBe(0x111u);
-            one.Value.ShouldBe(4u);
+            one.Group.ShouldBe(4u);
         }
     }
 }

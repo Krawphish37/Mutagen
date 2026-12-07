@@ -84,7 +84,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             AtmosphereData_Registration.Instance,
             ATopicReference_Registration.Instance,
             AttachParentArrayComponent_Registration.Instance,
-            AttachParentSlotValue_Registration.Instance,
+            AttachParentSlotGroup_Registration.Instance,
             Attack_Registration.Instance,
             AttackData_Registration.Instance,
             AttractionRule_Registration.Instance,

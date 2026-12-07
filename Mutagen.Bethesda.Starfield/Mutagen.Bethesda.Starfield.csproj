@@ -7185,9 +7185,6 @@
     <Compile Include="Records\Major Records\ActorValueModifier_Generated.cs">
       <DependentUpon>Weapon.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Common Subrecords\AttachParentSlotValue_Generated.cs">
-      <DependentUpon>Component.xml</DependentUpon>
-    </Compile>
     <Compile Include="Records\Common Subrecords\DistantLodMeshes_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
@@ -7208,6 +7205,9 @@
     </Compile>
     <Compile Include="Records\Major Records\WorldspaceDefaultLevelData_Generated.cs">
       <DependentUpon>Worldspace.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\AttachParentSlotGroup_Generated.cs">
+      <DependentUpon>Component.xml</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>

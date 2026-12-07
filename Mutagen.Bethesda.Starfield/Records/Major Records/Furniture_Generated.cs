@@ -389,10 +389,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IFurnitureGetter> IFurnitureGetter.FurnitureTemplate => this.FurnitureTemplate;
         #endregion
-        #region DisabledEntryPoints
-        public UInt32? DisabledEntryPoints { get; set; }
+        #region NAM0
+        public UInt32? NAM0 { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? IFurnitureGetter.DisabledEntryPoints => this.DisabledEntryPoints;
+        UInt32? IFurnitureGetter.NAM0 => this.NAM0;
         #endregion
         #region MarkerEntryPoints
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -455,17 +455,17 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region AttachParentSlotValues
+        #region AttachParentSlotGroups
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<AttachParentSlotValue>? _AttachParentSlotValues;
-        public ExtendedList<AttachParentSlotValue>? AttachParentSlotValues
+        private ExtendedList<AttachParentSlotGroup>? _AttachParentSlotGroups;
+        public ExtendedList<AttachParentSlotGroup>? AttachParentSlotGroups
         {
-            get => this._AttachParentSlotValues;
-            set => this._AttachParentSlotValues = value;
+            get => this._AttachParentSlotGroups;
+            set => this._AttachParentSlotGroups = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IAttachParentSlotValueGetter>? IFurnitureGetter.AttachParentSlotValues => _AttachParentSlotValues;
+        IReadOnlyList<IAttachParentSlotGroupGetter>? IFurnitureGetter.AttachParentSlotGroups => _AttachParentSlotGroups;
         #endregion
 
         #endregion
@@ -545,13 +545,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.BenchType = initialValue;
                 this.AssociatedForm = new MaskItem<TItem, FurnitureAssociatedForm.Mask<TItem>?>(initialValue, new FurnitureAssociatedForm.Mask<TItem>(initialValue));
                 this.FurnitureTemplate = initialValue;
-                this.DisabledEntryPoints = initialValue;
+                this.NAM0 = initialValue;
                 this.MarkerEntryPoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>(initialValue, []);
                 this.MarkerModel = initialValue;
                 this.MarkerParameters = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerParameters.Mask<TItem>?>>?>(initialValue, []);
                 this.MarkerFiles = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerFile.Mask<TItem>?>>?>(initialValue, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(initialValue, []);
+                this.AttachParentSlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(initialValue, []);
                 this.ActivateSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.RadioReceiver = new MaskItem<TItem, RadioReceiver.Mask<TItem>?>(initialValue, new RadioReceiver.Mask<TItem>(initialValue));
             }
@@ -595,13 +595,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem BenchType,
                 TItem AssociatedForm,
                 TItem FurnitureTemplate,
-                TItem DisabledEntryPoints,
+                TItem NAM0,
                 TItem MarkerEntryPoints,
                 TItem MarkerModel,
                 TItem MarkerParameters,
                 TItem MarkerFiles,
                 TItem AttachParentSlots,
-                TItem AttachParentSlotValues,
+                TItem AttachParentSlotGroups,
                 TItem ActivateSound,
                 TItem RadioReceiver)
             : base(
@@ -644,13 +644,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.BenchType = BenchType;
                 this.AssociatedForm = new MaskItem<TItem, FurnitureAssociatedForm.Mask<TItem>?>(AssociatedForm, new FurnitureAssociatedForm.Mask<TItem>(AssociatedForm));
                 this.FurnitureTemplate = FurnitureTemplate;
-                this.DisabledEntryPoints = DisabledEntryPoints;
+                this.NAM0 = NAM0;
                 this.MarkerEntryPoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>(MarkerEntryPoints, []);
                 this.MarkerModel = MarkerModel;
                 this.MarkerParameters = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerParameters.Mask<TItem>?>>?>(MarkerParameters, []);
                 this.MarkerFiles = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerFile.Mask<TItem>?>>?>(MarkerFiles, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
-                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(AttachParentSlotValues, []);
+                this.AttachParentSlotGroups = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>(AttachParentSlotGroups, []);
                 this.ActivateSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(ActivateSound, new SoundReference.Mask<TItem>(ActivateSound));
                 this.RadioReceiver = new MaskItem<TItem, RadioReceiver.Mask<TItem>?>(RadioReceiver, new RadioReceiver.Mask<TItem>(RadioReceiver));
             }
@@ -693,13 +693,13 @@ namespace Mutagen.Bethesda.Starfield
             public TItem BenchType;
             public MaskItem<TItem, FurnitureAssociatedForm.Mask<TItem>?>? AssociatedForm { get; set; }
             public TItem FurnitureTemplate;
-            public TItem DisabledEntryPoints;
+            public TItem NAM0;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerEntryPoints.Mask<TItem>?>>?>? MarkerEntryPoints;
             public TItem MarkerModel;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerParameters.Mask<TItem>?>>?>? MarkerParameters;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, FurnitureMarkerFile.Mask<TItem>?>>?>? MarkerFiles;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>? AttachParentSlotValues;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotGroup.Mask<TItem>?>>?>? AttachParentSlotGroups;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? ActivateSound { get; set; }
             public MaskItem<TItem, RadioReceiver.Mask<TItem>?>? RadioReceiver { get; set; }
             #endregion
@@ -744,13 +744,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.BenchType, rhs.BenchType)) return false;
                 if (!object.Equals(this.AssociatedForm, rhs.AssociatedForm)) return false;
                 if (!object.Equals(this.FurnitureTemplate, rhs.FurnitureTemplate)) return false;
-                if (!object.Equals(this.DisabledEntryPoints, rhs.DisabledEntryPoints)) return false;
+                if (!object.Equals(this.NAM0, rhs.NAM0)) return false;
                 if (!object.Equals(this.MarkerEntryPoints, rhs.MarkerEntryPoints)) return false;
                 if (!object.Equals(this.MarkerModel, rhs.MarkerModel)) return false;
                 if (!object.Equals(this.MarkerParameters, rhs.MarkerParameters)) return false;
                 if (!object.Equals(this.MarkerFiles, rhs.MarkerFiles)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
-                if (!object.Equals(this.AttachParentSlotValues, rhs.AttachParentSlotValues)) return false;
+                if (!object.Equals(this.AttachParentSlotGroups, rhs.AttachParentSlotGroups)) return false;
                 if (!object.Equals(this.ActivateSound, rhs.ActivateSound)) return false;
                 if (!object.Equals(this.RadioReceiver, rhs.RadioReceiver)) return false;
                 return true;
@@ -787,13 +787,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.BenchType);
                 hash.Add(this.AssociatedForm);
                 hash.Add(this.FurnitureTemplate);
-                hash.Add(this.DisabledEntryPoints);
+                hash.Add(this.NAM0);
                 hash.Add(this.MarkerEntryPoints);
                 hash.Add(this.MarkerModel);
                 hash.Add(this.MarkerParameters);
                 hash.Add(this.MarkerFiles);
                 hash.Add(this.AttachParentSlots);
-                hash.Add(this.AttachParentSlotValues);
+                hash.Add(this.AttachParentSlotGroups);
                 hash.Add(this.ActivateSound);
                 hash.Add(this.RadioReceiver);
                 hash.Add(base.GetHashCode());
@@ -920,7 +920,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.AssociatedForm.Specific != null && !this.AssociatedForm.Specific.All(eval)) return false;
                 }
                 if (!eval(this.FurnitureTemplate)) return false;
-                if (!eval(this.DisabledEntryPoints)) return false;
+                if (!eval(this.NAM0)) return false;
                 if (this.MarkerEntryPoints != null)
                 {
                     if (!eval(this.MarkerEntryPoints.Overall)) return false;
@@ -969,12 +969,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.AttachParentSlotValues != null)
+                if (this.AttachParentSlotGroups != null)
                 {
-                    if (!eval(this.AttachParentSlotValues.Overall)) return false;
-                    if (this.AttachParentSlotValues.Specific != null)
+                    if (!eval(this.AttachParentSlotGroups.Overall)) return false;
+                    if (this.AttachParentSlotGroups.Specific != null)
                     {
-                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        foreach (var item in this.AttachParentSlotGroups.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1113,7 +1113,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.AssociatedForm.Specific != null && this.AssociatedForm.Specific.Any(eval)) return true;
                 }
                 if (eval(this.FurnitureTemplate)) return true;
-                if (eval(this.DisabledEntryPoints)) return true;
+                if (eval(this.NAM0)) return true;
                 if (this.MarkerEntryPoints != null)
                 {
                     if (eval(this.MarkerEntryPoints.Overall)) return true;
@@ -1162,12 +1162,12 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (this.AttachParentSlotValues != null)
+                if (this.AttachParentSlotGroups != null)
                 {
-                    if (eval(this.AttachParentSlotValues.Overall)) return true;
-                    if (this.AttachParentSlotValues.Specific != null)
+                    if (eval(this.AttachParentSlotGroups.Overall)) return true;
+                    if (this.AttachParentSlotGroups.Specific != null)
                     {
-                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        foreach (var item in this.AttachParentSlotGroups.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -1296,7 +1296,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.BenchType = eval(this.BenchType);
                 obj.AssociatedForm = this.AssociatedForm == null ? null : new MaskItem<R, FurnitureAssociatedForm.Mask<R>?>(eval(this.AssociatedForm.Overall), this.AssociatedForm.Specific?.Translate(eval));
                 obj.FurnitureTemplate = eval(this.FurnitureTemplate);
-                obj.DisabledEntryPoints = eval(this.DisabledEntryPoints);
+                obj.NAM0 = eval(this.NAM0);
                 if (MarkerEntryPoints != null)
                 {
                     obj.MarkerEntryPoints = new MaskItem<R, IEnumerable<MaskItemIndexed<R, FurnitureMarkerEntryPoints.Mask<R>?>>?>(eval(this.MarkerEntryPoints.Overall), []);
@@ -1357,16 +1357,16 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (AttachParentSlotValues != null)
+                if (AttachParentSlotGroups != null)
                 {
-                    obj.AttachParentSlotValues = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>?>(eval(this.AttachParentSlotValues.Overall), []);
-                    if (AttachParentSlotValues.Specific != null)
+                    obj.AttachParentSlotGroups = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>?>(eval(this.AttachParentSlotGroups.Overall), []);
+                    if (AttachParentSlotGroups.Specific != null)
                     {
-                        var l = new List<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>();
-                        obj.AttachParentSlotValues.Specific = l;
-                        foreach (var item in AttachParentSlotValues.Specific)
+                        var l = new List<MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>>();
+                        obj.AttachParentSlotGroups.Specific = l;
+                        foreach (var item in AttachParentSlotGroups.Specific)
                         {
-                            MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotGroup.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
                             l.Add(mask);
                         }
@@ -1587,9 +1587,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(FurnitureTemplate, "FurnitureTemplate");
                     }
-                    if (printMask?.DisabledEntryPoints ?? true)
+                    if (printMask?.NAM0 ?? true)
                     {
-                        sb.AppendItem(DisabledEntryPoints, "DisabledEntryPoints");
+                        sb.AppendItem(NAM0, "NAM0");
                     }
                     if ((printMask?.MarkerEntryPoints?.Overall ?? true)
                         && MarkerEntryPoints is {} MarkerEntryPointsItem)
@@ -1673,16 +1673,16 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if ((printMask?.AttachParentSlotValues?.Overall ?? true)
-                        && AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                    if ((printMask?.AttachParentSlotGroups?.Overall ?? true)
+                        && AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
                     {
-                        sb.AppendLine("AttachParentSlotValues =>");
+                        sb.AppendLine("AttachParentSlotGroups =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(AttachParentSlotValuesItem.Overall);
-                            if (AttachParentSlotValuesItem.Specific != null)
+                            sb.AppendItem(AttachParentSlotGroupsItem.Overall);
+                            if (AttachParentSlotGroupsItem.Specific != null)
                             {
-                                foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                                foreach (var subItem in AttachParentSlotGroupsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1740,13 +1740,13 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? BenchType;
             public MaskItem<Exception?, FurnitureAssociatedForm.ErrorMask?>? AssociatedForm;
             public Exception? FurnitureTemplate;
-            public Exception? DisabledEntryPoints;
+            public Exception? NAM0;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>? MarkerEntryPoints;
             public Exception? MarkerModel;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerParameters.ErrorMask?>>?>? MarkerParameters;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerFile.ErrorMask?>>?>? MarkerFiles;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>? AttachParentSlotValues;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>? AttachParentSlotGroups;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? ActivateSound;
             public MaskItem<Exception?, RadioReceiver.ErrorMask?>? RadioReceiver;
             #endregion
@@ -1815,8 +1815,8 @@ namespace Mutagen.Bethesda.Starfield
                         return AssociatedForm;
                     case Furniture_FieldIndex.FurnitureTemplate:
                         return FurnitureTemplate;
-                    case Furniture_FieldIndex.DisabledEntryPoints:
-                        return DisabledEntryPoints;
+                    case Furniture_FieldIndex.NAM0:
+                        return NAM0;
                     case Furniture_FieldIndex.MarkerEntryPoints:
                         return MarkerEntryPoints;
                     case Furniture_FieldIndex.MarkerModel:
@@ -1827,8 +1827,8 @@ namespace Mutagen.Bethesda.Starfield
                         return MarkerFiles;
                     case Furniture_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
-                    case Furniture_FieldIndex.AttachParentSlotValues:
-                        return AttachParentSlotValues;
+                    case Furniture_FieldIndex.AttachParentSlotGroups:
+                        return AttachParentSlotGroups;
                     case Furniture_FieldIndex.ActivateSound:
                         return ActivateSound;
                     case Furniture_FieldIndex.RadioReceiver:
@@ -1930,8 +1930,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Furniture_FieldIndex.FurnitureTemplate:
                         this.FurnitureTemplate = ex;
                         break;
-                    case Furniture_FieldIndex.DisabledEntryPoints:
-                        this.DisabledEntryPoints = ex;
+                    case Furniture_FieldIndex.NAM0:
+                        this.NAM0 = ex;
                         break;
                     case Furniture_FieldIndex.MarkerEntryPoints:
                         this.MarkerEntryPoints = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>(ex, null);
@@ -1948,8 +1948,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Furniture_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Furniture_FieldIndex.AttachParentSlotValues:
-                        this.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(ex, null);
+                    case Furniture_FieldIndex.AttachParentSlotGroups:
+                        this.AttachParentSlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(ex, null);
                         break;
                     case Furniture_FieldIndex.ActivateSound:
                         this.ActivateSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
@@ -2055,8 +2055,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Furniture_FieldIndex.FurnitureTemplate:
                         this.FurnitureTemplate = (Exception?)obj;
                         break;
-                    case Furniture_FieldIndex.DisabledEntryPoints:
-                        this.DisabledEntryPoints = (Exception?)obj;
+                    case Furniture_FieldIndex.NAM0:
+                        this.NAM0 = (Exception?)obj;
                         break;
                     case Furniture_FieldIndex.MarkerEntryPoints:
                         this.MarkerEntryPoints = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>)obj;
@@ -2073,8 +2073,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Furniture_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Furniture_FieldIndex.AttachParentSlotValues:
-                        this.AttachParentSlotValues = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>)obj;
+                    case Furniture_FieldIndex.AttachParentSlotGroups:
+                        this.AttachParentSlotGroups = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>)obj;
                         break;
                     case Furniture_FieldIndex.ActivateSound:
                         this.ActivateSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
@@ -2120,13 +2120,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (BenchType != null) return true;
                 if (AssociatedForm != null) return true;
                 if (FurnitureTemplate != null) return true;
-                if (DisabledEntryPoints != null) return true;
+                if (NAM0 != null) return true;
                 if (MarkerEntryPoints != null) return true;
                 if (MarkerModel != null) return true;
                 if (MarkerParameters != null) return true;
                 if (MarkerFiles != null) return true;
                 if (AttachParentSlots != null) return true;
-                if (AttachParentSlotValues != null) return true;
+                if (AttachParentSlotGroups != null) return true;
                 if (ActivateSound != null) return true;
                 if (RadioReceiver != null) return true;
                 return false;
@@ -2306,7 +2306,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(FurnitureTemplate, "FurnitureTemplate");
                 }
                 {
-                    sb.AppendItem(DisabledEntryPoints, "DisabledEntryPoints");
+                    sb.AppendItem(NAM0, "NAM0");
                 }
                 if (MarkerEntryPoints is {} MarkerEntryPointsItem)
                 {
@@ -2385,15 +2385,15 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                if (AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
                 {
-                    sb.AppendLine("AttachParentSlotValues =>");
+                    sb.AppendLine("AttachParentSlotGroups =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(AttachParentSlotValuesItem.Overall);
-                        if (AttachParentSlotValuesItem.Specific != null)
+                        sb.AppendItem(AttachParentSlotGroupsItem.Overall);
+                        if (AttachParentSlotGroupsItem.Specific != null)
                         {
-                            foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                            foreach (var subItem in AttachParentSlotGroupsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -2442,13 +2442,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.BenchType = this.BenchType.Combine(rhs.BenchType);
                 ret.AssociatedForm = this.AssociatedForm.Combine(rhs.AssociatedForm, (l, r) => l.Combine(r));
                 ret.FurnitureTemplate = this.FurnitureTemplate.Combine(rhs.FurnitureTemplate);
-                ret.DisabledEntryPoints = this.DisabledEntryPoints.Combine(rhs.DisabledEntryPoints);
+                ret.NAM0 = this.NAM0.Combine(rhs.NAM0);
                 ret.MarkerEntryPoints = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerEntryPoints.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MarkerEntryPoints?.Overall, rhs.MarkerEntryPoints?.Overall), Noggog.ExceptionExt.Combine(this.MarkerEntryPoints?.Specific, rhs.MarkerEntryPoints?.Specific));
                 ret.MarkerModel = this.MarkerModel.Combine(rhs.MarkerModel);
                 ret.MarkerParameters = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerParameters.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MarkerParameters?.Overall, rhs.MarkerParameters?.Overall), Noggog.ExceptionExt.Combine(this.MarkerParameters?.Specific, rhs.MarkerParameters?.Specific));
                 ret.MarkerFiles = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, FurnitureMarkerFile.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MarkerFiles?.Overall, rhs.MarkerFiles?.Overall), Noggog.ExceptionExt.Combine(this.MarkerFiles?.Specific, rhs.MarkerFiles?.Specific));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
-                ret.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Overall, rhs.AttachParentSlotValues?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Specific, rhs.AttachParentSlotValues?.Specific));
+                ret.AttachParentSlotGroups = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotGroup.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotGroups?.Overall, rhs.AttachParentSlotGroups?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotGroups?.Specific, rhs.AttachParentSlotGroups?.Specific));
                 ret.ActivateSound = this.ActivateSound.Combine(rhs.ActivateSound, (l, r) => l.Combine(r));
                 ret.RadioReceiver = this.RadioReceiver.Combine(rhs.RadioReceiver, (l, r) => l.Combine(r));
                 return ret;
@@ -2502,13 +2502,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool BenchType;
             public FurnitureAssociatedForm.TranslationMask? AssociatedForm;
             public bool FurnitureTemplate;
-            public bool DisabledEntryPoints;
+            public bool NAM0;
             public FurnitureMarkerEntryPoints.TranslationMask? MarkerEntryPoints;
             public bool MarkerModel;
             public FurnitureMarkerParameters.TranslationMask? MarkerParameters;
             public FurnitureMarkerFile.TranslationMask? MarkerFiles;
             public bool AttachParentSlots;
-            public AttachParentSlotValue.TranslationMask? AttachParentSlotValues;
+            public AttachParentSlotGroup.TranslationMask? AttachParentSlotGroups;
             public SoundReference.TranslationMask? ActivateSound;
             public RadioReceiver.TranslationMask? RadioReceiver;
             #endregion
@@ -2537,7 +2537,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ActivationAngleForSittingActor = defaultOn;
                 this.BenchType = defaultOn;
                 this.FurnitureTemplate = defaultOn;
-                this.DisabledEntryPoints = defaultOn;
+                this.NAM0 = defaultOn;
                 this.MarkerModel = defaultOn;
                 this.AttachParentSlots = defaultOn;
             }
@@ -2576,13 +2576,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((BenchType, null));
                 ret.Add((AssociatedForm != null ? AssociatedForm.OnOverall : DefaultOn, AssociatedForm?.GetCrystal()));
                 ret.Add((FurnitureTemplate, null));
-                ret.Add((DisabledEntryPoints, null));
+                ret.Add((NAM0, null));
                 ret.Add((MarkerEntryPoints == null ? DefaultOn : !MarkerEntryPoints.GetCrystal().CopyNothing, MarkerEntryPoints?.GetCrystal()));
                 ret.Add((MarkerModel, null));
                 ret.Add((MarkerParameters == null ? DefaultOn : !MarkerParameters.GetCrystal().CopyNothing, MarkerParameters?.GetCrystal()));
                 ret.Add((MarkerFiles == null ? DefaultOn : !MarkerFiles.GetCrystal().CopyNothing, MarkerFiles?.GetCrystal()));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((AttachParentSlotValues == null ? DefaultOn : !AttachParentSlotValues.GetCrystal().CopyNothing, AttachParentSlotValues?.GetCrystal()));
+                ret.Add((AttachParentSlotGroups == null ? DefaultOn : !AttachParentSlotGroups.GetCrystal().CopyNothing, AttachParentSlotGroups?.GetCrystal()));
                 ret.Add((ActivateSound != null ? ActivateSound.OnOverall : DefaultOn, ActivateSound?.GetCrystal()));
                 ret.Add((RadioReceiver != null ? RadioReceiver.OnOverall : DefaultOn, RadioReceiver?.GetCrystal()));
             }
@@ -2804,13 +2804,13 @@ namespace Mutagen.Bethesda.Starfield
         new Furniture.BenchTypes? BenchType { get; set; }
         new FurnitureAssociatedForm? AssociatedForm { get; set; }
         new IFormLinkNullable<IFurnitureGetter> FurnitureTemplate { get; set; }
-        new UInt32? DisabledEntryPoints { get; set; }
+        new UInt32? NAM0 { get; set; }
         new ExtendedList<FurnitureMarkerEntryPoints> MarkerEntryPoints { get; }
         new String? MarkerModel { get; set; }
         new ExtendedList<FurnitureMarkerParameters>? MarkerParameters { get; set; }
         new ExtendedList<FurnitureMarkerFile>? MarkerFiles { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
-        new ExtendedList<AttachParentSlotValue>? AttachParentSlotValues { get; set; }
+        new ExtendedList<AttachParentSlotGroup>? AttachParentSlotGroups { get; set; }
         new SoundReference? ActivateSound { get; set; }
         new RadioReceiver? RadioReceiver { get; set; }
         #region Mutagen
@@ -2910,13 +2910,13 @@ namespace Mutagen.Bethesda.Starfield
         Furniture.BenchTypes? BenchType { get; }
         IFurnitureAssociatedFormGetter? AssociatedForm { get; }
         IFormLinkNullableGetter<IFurnitureGetter> FurnitureTemplate { get; }
-        UInt32? DisabledEntryPoints { get; }
+        UInt32? NAM0 { get; }
         IReadOnlyList<IFurnitureMarkerEntryPointsGetter> MarkerEntryPoints { get; }
         String? MarkerModel { get; }
         IReadOnlyList<IFurnitureMarkerParametersGetter>? MarkerParameters { get; }
         IReadOnlyList<IFurnitureMarkerFileGetter>? MarkerFiles { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
-        IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; }
+        IReadOnlyList<IAttachParentSlotGroupGetter>? AttachParentSlotGroups { get; }
         ISoundReferenceGetter? ActivateSound { get; }
         IRadioReceiverGetter? RadioReceiver { get; }
 
@@ -3130,13 +3130,13 @@ namespace Mutagen.Bethesda.Starfield
         BenchType = 35,
         AssociatedForm = 36,
         FurnitureTemplate = 37,
-        DisabledEntryPoints = 38,
+        NAM0 = 38,
         MarkerEntryPoints = 39,
         MarkerModel = 40,
         MarkerParameters = 41,
         MarkerFiles = 42,
         AttachParentSlots = 43,
-        AttachParentSlotValues = 44,
+        AttachParentSlotGroups = 44,
         ActivateSound = 45,
         RadioReceiver = 46,
     }
@@ -3312,13 +3312,13 @@ namespace Mutagen.Bethesda.Starfield
             item.BenchType = default;
             item.AssociatedForm = null;
             item.FurnitureTemplate.Clear();
-            item.DisabledEntryPoints = default;
+            item.NAM0 = default;
             item.MarkerEntryPoints.Clear();
             item.MarkerModel = default;
             item.MarkerParameters = null;
             item.MarkerFiles = null;
             item.AttachParentSlots = null;
-            item.AttachParentSlotValues = null;
+            item.AttachParentSlotGroups = null;
             item.ActivateSound = null;
             item.RadioReceiver = null;
             base.Clear(item);
@@ -3356,7 +3356,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.FurnitureTemplate.Relink(mapping);
             obj.MarkerParameters?.RemapLinks(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
-            obj.AttachParentSlotValues?.RemapLinks(mapping);
+            obj.AttachParentSlotGroups?.RemapLinks(mapping);
             obj.ActivateSound?.RemapLinks(mapping);
         }
         
@@ -3537,7 +3537,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.FurnitureTemplate = item.FurnitureTemplate.Equals(rhs.FurnitureTemplate);
-            ret.DisabledEntryPoints = item.DisabledEntryPoints == rhs.DisabledEntryPoints;
+            ret.NAM0 = item.NAM0 == rhs.NAM0;
             ret.MarkerEntryPoints = item.MarkerEntryPoints.CollectionEqualsHelper(
                 rhs.MarkerEntryPoints,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -3555,8 +3555,8 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.AttachParentSlotValues = item.AttachParentSlotValues.CollectionEqualsHelper(
-                rhs.AttachParentSlotValues,
+            ret.AttachParentSlotGroups = item.AttachParentSlotGroups.CollectionEqualsHelper(
+                rhs.AttachParentSlotGroups,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.ActivateSound = EqualsMaskHelper.EqualsHelper(
@@ -3804,10 +3804,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.FurnitureTemplate.FormKeyNullable, "FurnitureTemplate");
             }
-            if ((printMask?.DisabledEntryPoints ?? true)
-                && item.DisabledEntryPoints is {} DisabledEntryPointsItem)
+            if ((printMask?.NAM0 ?? true)
+                && item.NAM0 is {} NAM0Item)
             {
-                sb.AppendItem(DisabledEntryPointsItem, "DisabledEntryPoints");
+                sb.AppendItem(NAM0Item, "NAM0");
             }
             if (printMask?.MarkerEntryPoints?.Overall ?? true)
             {
@@ -3873,13 +3873,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.AttachParentSlotValues?.Overall ?? true)
-                && item.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            if ((printMask?.AttachParentSlotGroups?.Overall ?? true)
+                && item.AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
             {
-                sb.AppendLine("AttachParentSlotValues =>");
+                sb.AppendLine("AttachParentSlotGroups =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in AttachParentSlotValuesItem)
+                    foreach (var subItem in AttachParentSlotGroupsItem)
                     {
                         using (sb.Brace())
                         {
@@ -4104,9 +4104,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.FurnitureTemplate.Equals(rhs.FurnitureTemplate)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.DisabledEntryPoints) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.NAM0) ?? true))
             {
-                if (lhs.DisabledEntryPoints != rhs.DisabledEntryPoints) return false;
+                if (lhs.NAM0 != rhs.NAM0) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.MarkerEntryPoints) ?? true))
             {
@@ -4128,9 +4128,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.AttachParentSlotValues) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.AttachParentSlotGroups) ?? true))
             {
-                if (!lhs.AttachParentSlotValues.SequenceEqualNullable(rhs.AttachParentSlotValues, (l, r) => ((AttachParentSlotValueCommon)((IAttachParentSlotValueGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Furniture_FieldIndex.AttachParentSlotValues)))) return false;
+                if (!lhs.AttachParentSlotGroups.SequenceEqualNullable(rhs.AttachParentSlotGroups, (l, r) => ((AttachParentSlotGroupCommon)((IAttachParentSlotGroupGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Furniture_FieldIndex.AttachParentSlotGroups)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.ActivateSound) ?? true))
             {
@@ -4280,9 +4280,9 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(AssociatedFormitem);
             }
             hash.Add(item.FurnitureTemplate);
-            if (item.DisabledEntryPoints is {} DisabledEntryPointsitem)
+            if (item.NAM0 is {} NAM0item)
             {
-                hash.Add(DisabledEntryPointsitem);
+                hash.Add(NAM0item);
             }
             foreach (var subItem in item.MarkerEntryPoints)
             {
@@ -4313,9 +4313,9 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
-            if (item.AttachParentSlotValues is {} AttachParentSlotValuesitem)
+            if (item.AttachParentSlotGroups is {} AttachParentSlotGroupsitem)
             {
-                foreach (var subItem in AttachParentSlotValuesitem)
+                foreach (var subItem in AttachParentSlotGroupsitem)
                 {
                     hash.Add(subItem);
                 }
@@ -4467,9 +4467,9 @@ namespace Mutagen.Bethesda.Starfield
                     yield return FormLinkInformation.Factory(item);
                 }
             }
-            if (obj.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            if (obj.AttachParentSlotGroups is {} AttachParentSlotGroupsItem)
             {
-                foreach (var item in AttachParentSlotValuesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+                foreach (var item in AttachParentSlotGroupsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -5015,9 +5015,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.FurnitureTemplate.SetTo(rhs.FurnitureTemplate.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Furniture_FieldIndex.DisabledEntryPoints) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Furniture_FieldIndex.NAM0) ?? true))
             {
-                item.DisabledEntryPoints = rhs.DisabledEntryPoints;
+                item.NAM0 = rhs.NAM0;
             }
             if ((copyMask?.GetShouldTranslate((int)Furniture_FieldIndex.MarkerEntryPoints) ?? true))
             {
@@ -5138,26 +5138,26 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Furniture_FieldIndex.AttachParentSlotValues) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Furniture_FieldIndex.AttachParentSlotGroups) ?? true))
             {
-                errorMask?.PushIndex((int)Furniture_FieldIndex.AttachParentSlotValues);
+                errorMask?.PushIndex((int)Furniture_FieldIndex.AttachParentSlotGroups);
                 try
                 {
-                    if ((rhs.AttachParentSlotValues != null))
+                    if ((rhs.AttachParentSlotGroups != null))
                     {
-                        item.AttachParentSlotValues = 
-                            rhs.AttachParentSlotValues
+                        item.AttachParentSlotGroups = 
+                            rhs.AttachParentSlotGroups
                             .Select(r =>
                             {
                                 return r.DeepCopy(
                                     errorMask: errorMask,
                                     default(TranslationCrystal));
                             })
-                            .ToExtendedList<AttachParentSlotValue>();
+                            .ToExtendedList<AttachParentSlotGroup>();
                     }
                     else
                     {
-                        item.AttachParentSlotValues = null;
+                        item.AttachParentSlotGroups = null;
                     }
                 }
                 catch (Exception ex)
@@ -5580,7 +5580,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.FTMP));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.DisabledEntryPoints,
+                item: item.NAM0,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM0));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFurnitureMarkerEntryPointsGetter>.Instance.Write(
                 writer: writer,
@@ -5632,14 +5632,14 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotValueGetter>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotGroupGetter>.Instance.Write(
                 writer: writer,
-                items: item.AttachParentSlotValues,
+                items: item.AttachParentSlotGroups,
                 recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
-                transl: (MutagenWriter subWriter, IAttachParentSlotValueGetter subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IAttachParentSlotGroupGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((AttachParentSlotValueBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                    ((AttachParentSlotGroupBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
                         item: Item,
                         writer: subWriter,
                         translationParams: conv);
@@ -6016,11 +6016,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM0:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisabledEntryPoints");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NAM0");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DisabledEntryPoints = frame.ReadUInt32();
+                    item.NAM0 = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Furniture_FieldIndex.DisabledEntryPoints;
+                    return (int)Furniture_FieldIndex.NAM0;
                 }
                 case RecordTypeInts.FNPR:
                 {
@@ -6083,15 +6083,15 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.APGD:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotValues");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotGroups");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.AttachParentSlotValues = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotValue>.Instance.Parse(
+                    item.AttachParentSlotGroups = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotGroup>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
-                            transl: AttachParentSlotValue.TryCreateFromBinary)
-                        .CastExtendedList<AttachParentSlotValue>();
+                            transl: AttachParentSlotGroup.TryCreateFromBinary)
+                        .CastExtendedList<AttachParentSlotGroup>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Furniture_FieldIndex.AttachParentSlotValues;
+                    return (int)Furniture_FieldIndex.AttachParentSlotGroups;
                 }
                 case RecordTypeInts.ACSH:
                 {
@@ -6285,9 +6285,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _FurnitureTemplateLocation;
         public IFormLinkNullableGetter<IFurnitureGetter> FurnitureTemplate => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IFurnitureGetter>(_package, _recordData, _FurnitureTemplateLocation);
         #endregion
-        #region DisabledEntryPoints
-        private int? _DisabledEntryPointsLocation;
-        public UInt32? DisabledEntryPoints => _DisabledEntryPointsLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DisabledEntryPointsLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region NAM0
+        private int? _NAM0Location;
+        public UInt32? NAM0 => _NAM0Location.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NAM0Location.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         public IReadOnlyList<IFurnitureMarkerEntryPointsGetter> MarkerEntryPoints { get; private set; } = [];
         #region MarkerModel
@@ -6297,7 +6297,7 @@ namespace Mutagen.Bethesda.Starfield
         public IReadOnlyList<IFurnitureMarkerParametersGetter>? MarkerParameters { get; private set; }
         public IReadOnlyList<IFurnitureMarkerFileGetter>? MarkerFiles { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
-        public IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; private set; }
+        public IReadOnlyList<IAttachParentSlotGroupGetter>? AttachParentSlotGroups { get; private set; }
         public ISoundReferenceGetter? ActivateSound { get; private set; }
         #region RadioReceiver
         private RangeInt32? _RadioReceiverLocation;
@@ -6574,8 +6574,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.NAM0:
                 {
-                    _DisabledEntryPointsLocation = (stream.Position - offset);
-                    return (int)Furniture_FieldIndex.DisabledEntryPoints;
+                    _NAM0Location = (stream.Position - offset);
+                    return (int)Furniture_FieldIndex.NAM0;
                 }
                 case RecordTypeInts.FNPR:
                 {
@@ -6628,13 +6628,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.APGD:
                 {
-                    this.AttachParentSlotValues = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotValueGetter>(
+                    this.AttachParentSlotGroups = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotGroupGetter>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 8,
-                        getter: (s, p) => AttachParentSlotValueBinaryOverlay.AttachParentSlotValueFactory(s, p));
-                    return (int)Furniture_FieldIndex.AttachParentSlotValues;
+                        getter: (s, p) => AttachParentSlotGroupBinaryOverlay.AttachParentSlotGroupFactory(s, p));
+                    return (int)Furniture_FieldIndex.AttachParentSlotGroups;
                 }
                 case RecordTypeInts.ACSH:
                 {
