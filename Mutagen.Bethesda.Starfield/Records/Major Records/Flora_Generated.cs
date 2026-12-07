@@ -312,6 +312,20 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
+        #region AttachParentSlotValues
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<AttachParentSlotValue>? _AttachParentSlotValues;
+        public ExtendedList<AttachParentSlotValue>? AttachParentSlotValues
+        {
+            get => this._AttachParentSlotValues;
+            set => this._AttachParentSlotValues = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IAttachParentSlotValueGetter>? IFloraGetter.AttachParentSlotValues => _AttachParentSlotValues;
+        #endregion
+
+        #endregion
         #region ObjectTemplates
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<ObjectTemplate<AObjectModification.NoneProperty>>? _ObjectTemplates;
@@ -430,6 +444,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.HarvestSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.Production = new MaskItem<TItem, SeasonalIngredientProduction.Mask<TItem>?>(initialValue, new SeasonalIngredientProduction.Mask<TItem>(initialValue));
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
                 this.ActionKeyword = initialValue;
                 this.DamageRequiredToHarvest = initialValue;
@@ -470,6 +485,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem HarvestSound,
                 TItem Production,
                 TItem AttachParentSlots,
+                TItem AttachParentSlotValues,
                 TItem ObjectTemplates,
                 TItem ActionKeyword,
                 TItem DamageRequiredToHarvest,
@@ -509,6 +525,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.HarvestSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(HarvestSound, new SoundReference.Mask<TItem>(HarvestSound));
                 this.Production = new MaskItem<TItem, SeasonalIngredientProduction.Mask<TItem>?>(Production, new SeasonalIngredientProduction.Mask<TItem>(Production));
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
+                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(AttachParentSlotValues, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
                 this.ActionKeyword = ActionKeyword;
                 this.DamageRequiredToHarvest = DamageRequiredToHarvest;
@@ -548,6 +565,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? HarvestSound { get; set; }
             public MaskItem<TItem, SeasonalIngredientProduction.Mask<TItem>?>? Production { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>? AttachParentSlotValues;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
             public TItem ActionKeyword;
             public TItem DamageRequiredToHarvest;
@@ -589,6 +607,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.HarvestSound, rhs.HarvestSound)) return false;
                 if (!object.Equals(this.Production, rhs.Production)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
+                if (!object.Equals(this.AttachParentSlotValues, rhs.AttachParentSlotValues)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
                 if (!object.Equals(this.ActionKeyword, rhs.ActionKeyword)) return false;
                 if (!object.Equals(this.DamageRequiredToHarvest, rhs.DamageRequiredToHarvest)) return false;
@@ -622,6 +641,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.HarvestSound);
                 hash.Add(this.Production);
                 hash.Add(this.AttachParentSlots);
+                hash.Add(this.AttachParentSlotValues);
                 hash.Add(this.ObjectTemplates);
                 hash.Add(this.ActionKeyword);
                 hash.Add(this.DamageRequiredToHarvest);
@@ -731,6 +751,18 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.AttachParentSlotValues != null)
+                {
+                    if (!eval(this.AttachParentSlotValues.Overall)) return false;
+                    if (this.AttachParentSlotValues.Specific != null)
+                    {
+                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -859,6 +891,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (this.AttachParentSlotValues != null)
+                {
+                    if (eval(this.AttachParentSlotValues.Overall)) return true;
+                    if (this.AttachParentSlotValues.Specific != null)
+                    {
+                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.ObjectTemplates != null)
                 {
                     if (eval(this.ObjectTemplates.Overall)) return true;
@@ -968,6 +1012,21 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
+                        }
+                    }
+                }
+                if (AttachParentSlotValues != null)
+                {
+                    obj.AttachParentSlotValues = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>?>(eval(this.AttachParentSlotValues.Overall), []);
+                    if (AttachParentSlotValues.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>();
+                        obj.AttachParentSlotValues.Specific = l;
+                        foreach (var item in AttachParentSlotValues.Specific)
+                        {
+                            MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
                         }
                     }
                 }
@@ -1152,6 +1211,25 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
+                    if ((printMask?.AttachParentSlotValues?.Overall ?? true)
+                        && AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                    {
+                        sb.AppendLine("AttachParentSlotValues =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(AttachParentSlotValuesItem.Overall);
+                            if (AttachParentSlotValuesItem.Specific != null)
+                            {
+                                foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if ((printMask?.ObjectTemplates?.Overall ?? true)
                         && ObjectTemplates is {} ObjectTemplatesItem)
                     {
@@ -1233,6 +1311,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, SoundReference.ErrorMask?>? HarvestSound;
             public MaskItem<Exception?, SeasonalIngredientProduction.ErrorMask?>? Production;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>? AttachParentSlotValues;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
             public Exception? ActionKeyword;
             public Exception? DamageRequiredToHarvest;
@@ -1288,6 +1367,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Production;
                     case Flora_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
+                    case Flora_FieldIndex.AttachParentSlotValues:
+                        return AttachParentSlotValues;
                     case Flora_FieldIndex.ObjectTemplates:
                         return ObjectTemplates;
                     case Flora_FieldIndex.ActionKeyword:
@@ -1372,6 +1453,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Flora_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case Flora_FieldIndex.AttachParentSlotValues:
+                        this.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(ex, null);
                         break;
                     case Flora_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(ex, null);
@@ -1468,6 +1552,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Flora_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
+                    case Flora_FieldIndex.AttachParentSlotValues:
+                        this.AttachParentSlotValues = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>)obj;
+                        break;
                     case Flora_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>)obj;
                         break;
@@ -1523,6 +1610,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (HarvestSound != null) return true;
                 if (Production != null) return true;
                 if (AttachParentSlots != null) return true;
+                if (AttachParentSlotValues != null) return true;
                 if (ObjectTemplates != null) return true;
                 if (ActionKeyword != null) return true;
                 if (DamageRequiredToHarvest != null) return true;
@@ -1663,6 +1751,24 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                {
+                    sb.AppendLine("AttachParentSlotValues =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(AttachParentSlotValuesItem.Overall);
+                        if (AttachParentSlotValuesItem.Specific != null)
+                        {
+                            foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
                 if (ObjectTemplates is {} ObjectTemplatesItem)
                 {
                     sb.AppendLine("ObjectTemplates =>");
@@ -1730,6 +1836,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.HarvestSound = this.HarvestSound.Combine(rhs.HarvestSound, (l, r) => l.Combine(r));
                 ret.Production = this.Production.Combine(rhs.Production, (l, r) => l.Combine(r));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
+                ret.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Overall, rhs.AttachParentSlotValues?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Specific, rhs.AttachParentSlotValues?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
                 ret.ActionKeyword = this.ActionKeyword.Combine(rhs.ActionKeyword);
                 ret.DamageRequiredToHarvest = this.DamageRequiredToHarvest.Combine(rhs.DamageRequiredToHarvest);
@@ -1780,6 +1887,7 @@ namespace Mutagen.Bethesda.Starfield
             public SoundReference.TranslationMask? HarvestSound;
             public SeasonalIngredientProduction.TranslationMask? Production;
             public bool AttachParentSlots;
+            public AttachParentSlotValue.TranslationMask? AttachParentSlotValues;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
             public bool ActionKeyword;
             public bool DamageRequiredToHarvest;
@@ -1839,6 +1947,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((HarvestSound != null ? HarvestSound.OnOverall : DefaultOn, HarvestSound?.GetCrystal()));
                 ret.Add((Production != null ? Production.OnOverall : DefaultOn, Production?.GetCrystal()));
                 ret.Add((AttachParentSlots, null));
+                ret.Add((AttachParentSlotValues == null ? DefaultOn : !AttachParentSlotValues.GetCrystal().CopyNothing, AttachParentSlotValues?.GetCrystal()));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
                 ret.Add((ActionKeyword, null));
                 ret.Add((DamageRequiredToHarvest, null));
@@ -2052,6 +2161,7 @@ namespace Mutagen.Bethesda.Starfield
         new SoundReference? HarvestSound { get; set; }
         new SeasonalIngredientProduction? Production { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
+        new ExtendedList<AttachParentSlotValue>? AttachParentSlotValues { get; set; }
         new ExtendedList<ObjectTemplate<AObjectModification.NoneProperty>>? ObjectTemplates { get; set; }
         new IFormLinkNullable<IKeywordGetter> ActionKeyword { get; set; }
         new Single DamageRequiredToHarvest { get; set; }
@@ -2144,6 +2254,7 @@ namespace Mutagen.Bethesda.Starfield
         ISoundReferenceGetter? HarvestSound { get; }
         ISeasonalIngredientProductionGetter? Production { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
+        IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; }
         IReadOnlyList<IObjectTemplateGetter<AObjectModification.NoneProperty>>? ObjectTemplates { get; }
         IFormLinkNullableGetter<IKeywordGetter> ActionKeyword { get; }
         Single DamageRequiredToHarvest { get; }
@@ -2350,15 +2461,16 @@ namespace Mutagen.Bethesda.Starfield
         HarvestSound = 25,
         Production = 26,
         AttachParentSlots = 27,
-        ObjectTemplates = 28,
-        ActionKeyword = 29,
-        DamageRequiredToHarvest = 30,
-        MaxHarvestCount = 31,
-        MinHarvestCount = 32,
-        MaxGlobal = 33,
-        MinGlobal = 34,
-        Explosion = 35,
-        HarvestLoopingSound = 36,
+        AttachParentSlotValues = 28,
+        ObjectTemplates = 29,
+        ActionKeyword = 30,
+        DamageRequiredToHarvest = 31,
+        MaxHarvestCount = 32,
+        MinHarvestCount = 33,
+        MaxGlobal = 34,
+        MinGlobal = 35,
+        Explosion = 36,
+        HarvestLoopingSound = 37,
     }
     #endregion
 
@@ -2369,9 +2481,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 28;
+        public const ushort AdditionalFieldCount = 29;
 
-        public const ushort FieldCount = 37;
+        public const ushort FieldCount = 38;
 
         public static readonly Type MaskType = typeof(Flora.Mask<>);
 
@@ -2435,6 +2547,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.PFHS,
                 RecordTypes.PFPC,
                 RecordTypes.APPR,
+                RecordTypes.APGD,
                 RecordTypes.OBTE,
                 RecordTypes.OBTF,
                 RecordTypes.OBTS,
@@ -2510,6 +2623,7 @@ namespace Mutagen.Bethesda.Starfield
             item.HarvestSound = null;
             item.Production = null;
             item.AttachParentSlots = null;
+            item.AttachParentSlotValues = null;
             item.ObjectTemplates = null;
             item.ActionKeyword.Clear();
             item.DamageRequiredToHarvest = default(Single);
@@ -2546,6 +2660,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Ingredient.Relink(mapping);
             obj.HarvestSound?.RemapLinks(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
+            obj.AttachParentSlotValues?.RemapLinks(mapping);
             obj.ObjectTemplates?.RemapLinks(mapping);
             obj.ActionKeyword.Relink(mapping);
             obj.MaxGlobal.Relink(mapping);
@@ -2717,6 +2832,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.AttachParentSlots = item.AttachParentSlots.CollectionEqualsHelper(
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
+                include);
+            ret.AttachParentSlotValues = item.AttachParentSlotValues.CollectionEqualsHelper(
+                rhs.AttachParentSlotValues,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.ObjectTemplates = item.ObjectTemplates.CollectionEqualsHelper(
                 rhs.ObjectTemplates,
@@ -2910,6 +3029,21 @@ namespace Mutagen.Bethesda.Starfield
                         using (sb.Brace())
                         {
                             sb.AppendItem(subItem.FormKey);
+                        }
+                    }
+                }
+            }
+            if ((printMask?.AttachParentSlotValues?.Overall ?? true)
+                && item.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            {
+                sb.AppendLine("AttachParentSlotValues =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in AttachParentSlotValuesItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
@@ -3128,6 +3262,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.AttachParentSlotValues) ?? true))
+            {
+                if (!lhs.AttachParentSlotValues.SequenceEqualNullable(rhs.AttachParentSlotValues, (l, r) => ((AttachParentSlotValueCommon)((IAttachParentSlotValueGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Flora_FieldIndex.AttachParentSlotValues)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.ObjectTemplates) ?? true))
             {
                 if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<AObjectModification.NoneProperty>)((IObjectTemplateGetter<AObjectModification.NoneProperty>)l).CommonInstance(typeof(AObjectModification.NoneProperty))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Flora_FieldIndex.ObjectTemplates)))) return false;
@@ -3272,6 +3410,13 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
+            if (item.AttachParentSlotValues is {} AttachParentSlotValuesitem)
+            {
+                foreach (var subItem in AttachParentSlotValuesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.ObjectTemplates is {} ObjectTemplatesitem)
             {
                 foreach (var subItem in ObjectTemplatesitem)
@@ -3380,6 +3525,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.AttachParentSlots is {} AttachParentSlotsItem)
             {
                 foreach (var item in AttachParentSlotsItem)
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
+            }
+            if (obj.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            {
+                foreach (var item in AttachParentSlotValuesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -3880,6 +4032,38 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
+            if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.AttachParentSlotValues) ?? true))
+            {
+                errorMask?.PushIndex((int)Flora_FieldIndex.AttachParentSlotValues);
+                try
+                {
+                    if ((rhs.AttachParentSlotValues != null))
+                    {
+                        item.AttachParentSlotValues = 
+                            rhs.AttachParentSlotValues
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<AttachParentSlotValue>();
+                    }
+                    else
+                    {
+                        item.AttachParentSlotValues = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)Flora_FieldIndex.ObjectTemplates) ?? true))
             {
                 errorMask?.PushIndex((int)Flora_FieldIndex.ObjectTemplates);
@@ -4269,6 +4453,18 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotValueGetter>.Instance.Write(
+                writer: writer,
+                items: item.AttachParentSlotValues,
+                recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
+                transl: (MutagenWriter subWriter, IAttachParentSlotValueGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((AttachParentSlotValueBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<AObjectModification.NoneProperty>>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.ObjectTemplates,
@@ -4578,6 +4774,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Flora_FieldIndex.AttachParentSlots;
                 }
+                case RecordTypeInts.APGD:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotValues");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.AttachParentSlotValues = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotValue>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: AttachParentSlotValue.TryCreateFromBinary)
+                        .CastExtendedList<AttachParentSlotValue>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Flora_FieldIndex.AttachParentSlotValues;
+                }
                 case RecordTypeInts.OBTE:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ObjectTemplates");
@@ -4796,6 +5004,7 @@ namespace Mutagen.Bethesda.Starfield
         public ISeasonalIngredientProductionGetter? Production => _ProductionLocation.HasValue ? SeasonalIngredientProductionBinaryOverlay.SeasonalIngredientProductionFactory(_recordData.Slice(_ProductionLocation!.Value.Min), _package) : default;
         #endregion
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
+        public IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; private set; }
         public IReadOnlyList<IObjectTemplateGetter<AObjectModification.NoneProperty>>? ObjectTemplates { get; private set; }
         #region ActionKeyword
         private int? _ActionKeywordLocation;
@@ -5035,6 +5244,16 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)Flora_FieldIndex.AttachParentSlots;
+                }
+                case RecordTypeInts.APGD:
+                {
+                    this.AttachParentSlotValues = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotValueGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 8,
+                        getter: (s, p) => AttachParentSlotValueBinaryOverlay.AttachParentSlotValueFactory(s, p));
+                    return (int)Flora_FieldIndex.AttachParentSlotValues;
                 }
                 case RecordTypeInts.OBTE:
                 {

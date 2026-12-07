@@ -17,6 +17,7 @@ partial class RegionData
     public enum RegionDataType
     {
         Weather = 3,
+        Map = 4,
         Sound = 7,
     }
 

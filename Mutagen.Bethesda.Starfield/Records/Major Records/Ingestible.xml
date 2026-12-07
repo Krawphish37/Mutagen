@@ -31,7 +31,15 @@
           <Enum name="Flags" enumName="Ingestible.Flag" byteLength="4" />
           <FormLink name="Addiction" refName="Spell" />
           <Float name="AddictionChance" />
-          <RefDirect name="ConsumeSound" refName="SoundReference" />
+          <!-- Below form version 296 ENIT is 20 bytes: the unpacker (+4EF6F0) skips four bytes here (Fallout 4 has the
+               consume sound's form in them; written as zero) and reads no sound. No plugin in Data has the old
+               form. -->
+          <Zero byteLength="4">
+            <Versioning formVersion="296" action="Remove" />
+          </Zero>
+          <RefDirect name="ConsumeSound" refName="SoundReference">
+            <Versioning formVersion="296" action="Add" />
+          </RefDirect>
         </Fields>
       </Data>
       <String name="AddictionName" recordType="DNAM" translated="Normal" />

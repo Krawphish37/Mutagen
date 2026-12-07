@@ -19,13 +19,18 @@
         <Fields>
           <UInt32 name="BaseCost" />
           <Enum name="Flags" enumName="Spell.Flag" byteLength="4" />
-          <Enum name="Type" enumName="Spell.SpellType" byteLength="1" />
-          <Float name="ChargeTime" />
-          <Enum name="CastType" enumName="CastType" byteLength="1" />
-          <Enum name="TargetType" enumName="TargetType" byteLength="1" />
-          <Float name="CastDuration" />
-          <Float name="Range" />
-          <FormLink name="CastingPerk" refName="Perk" />
+          <!-- The SPIT unpacker (+4FCFF0) decides by size alone: at 27 bytes Type, CastType and TargetType are one
+               byte each; at any other size each is the low byte of four (36 bytes in all). TailParse reads either;
+               Mutagen writes the 27-byte form, the only one in Data (1,181 SPIT). layoutOffset: the places in the
+               27-byte form. -->
+          <CustomLogic name="TailParse" fills="Type,ChargeTime,CastType,TargetType,CastDuration,Range,CastingPerk" />
+          <Enum name="Type" enumName="Spell.SpellType" byteLength="1" binary="NoGeneration" layoutOffset="8" layoutEncoding="uint8" />
+          <Float name="ChargeTime" binary="NoGeneration" layoutOffset="9" layoutEncoding="float" />
+          <Enum name="CastType" enumName="CastType" byteLength="1" binary="NoGeneration" layoutOffset="13" layoutEncoding="uint8" />
+          <Enum name="TargetType" enumName="TargetType" byteLength="1" binary="NoGeneration" layoutOffset="14" layoutEncoding="uint8" />
+          <Float name="CastDuration" binary="NoGeneration" layoutOffset="15" layoutEncoding="float" />
+          <Float name="Range" binary="NoGeneration" layoutOffset="19" layoutEncoding="float" />
+          <FormLink name="CastingPerk" refName="Perk" binary="NoGeneration" layoutOffset="23" />
         </Fields>
       </Data>
       <Int32 name="MAGF" recordType="MAGF" unknown="true" />

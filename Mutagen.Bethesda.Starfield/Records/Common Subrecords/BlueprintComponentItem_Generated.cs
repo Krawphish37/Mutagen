@@ -82,6 +82,18 @@ namespace Mutagen.Bethesda.Starfield
         #region PartID
         public UInt32 PartID { get; set; } = default(UInt32);
         #endregion
+        #region OldValue1
+        public P3Float OldValue1 { get; set; } = default(P3Float);
+        #endregion
+        #region OldValue2
+        public P3Float OldValue2 { get; set; } = default(P3Float);
+        #endregion
+        #region OldValue3
+        public P3Float OldValue3 { get; set; } = default(P3Float);
+        #endregion
+        #region OldValueFlags
+        public UInt32 OldValueFlags { get; set; } = default(UInt32);
+        #endregion
 
         #region To String
 
@@ -126,6 +138,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.Position = initialValue;
                 this.Rotation = initialValue;
                 this.PartID = initialValue;
+                this.OldValue1 = initialValue;
+                this.OldValue2 = initialValue;
+                this.OldValue3 = initialValue;
+                this.OldValueFlags = initialValue;
             }
 
             public Mask(
@@ -133,13 +149,21 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ConstructionObject,
                 TItem Position,
                 TItem Rotation,
-                TItem PartID)
+                TItem PartID,
+                TItem OldValue1,
+                TItem OldValue2,
+                TItem OldValue3,
+                TItem OldValueFlags)
             {
                 this.BaseItem = BaseItem;
                 this.ConstructionObject = ConstructionObject;
                 this.Position = Position;
                 this.Rotation = Rotation;
                 this.PartID = PartID;
+                this.OldValue1 = OldValue1;
+                this.OldValue2 = OldValue2;
+                this.OldValue3 = OldValue3;
+                this.OldValueFlags = OldValueFlags;
             }
 
             #pragma warning disable CS8618
@@ -156,6 +180,10 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Position;
             public TItem Rotation;
             public TItem PartID;
+            public TItem OldValue1;
+            public TItem OldValue2;
+            public TItem OldValue3;
+            public TItem OldValueFlags;
             #endregion
 
             #region Equals
@@ -173,6 +201,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Position, rhs.Position)) return false;
                 if (!object.Equals(this.Rotation, rhs.Rotation)) return false;
                 if (!object.Equals(this.PartID, rhs.PartID)) return false;
+                if (!object.Equals(this.OldValue1, rhs.OldValue1)) return false;
+                if (!object.Equals(this.OldValue2, rhs.OldValue2)) return false;
+                if (!object.Equals(this.OldValue3, rhs.OldValue3)) return false;
+                if (!object.Equals(this.OldValueFlags, rhs.OldValueFlags)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -183,6 +215,10 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Position);
                 hash.Add(this.Rotation);
                 hash.Add(this.PartID);
+                hash.Add(this.OldValue1);
+                hash.Add(this.OldValue2);
+                hash.Add(this.OldValue3);
+                hash.Add(this.OldValueFlags);
                 return hash.ToHashCode();
             }
 
@@ -196,6 +232,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Position)) return false;
                 if (!eval(this.Rotation)) return false;
                 if (!eval(this.PartID)) return false;
+                if (!eval(this.OldValue1)) return false;
+                if (!eval(this.OldValue2)) return false;
+                if (!eval(this.OldValue3)) return false;
+                if (!eval(this.OldValueFlags)) return false;
                 return true;
             }
             #endregion
@@ -208,6 +248,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Position)) return true;
                 if (eval(this.Rotation)) return true;
                 if (eval(this.PartID)) return true;
+                if (eval(this.OldValue1)) return true;
+                if (eval(this.OldValue2)) return true;
+                if (eval(this.OldValue3)) return true;
+                if (eval(this.OldValueFlags)) return true;
                 return false;
             }
             #endregion
@@ -227,6 +271,10 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Position = eval(this.Position);
                 obj.Rotation = eval(this.Rotation);
                 obj.PartID = eval(this.PartID);
+                obj.OldValue1 = eval(this.OldValue1);
+                obj.OldValue2 = eval(this.OldValue2);
+                obj.OldValue3 = eval(this.OldValue3);
+                obj.OldValueFlags = eval(this.OldValueFlags);
             }
             #endregion
 
@@ -265,6 +313,22 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(PartID, "PartID");
                     }
+                    if (printMask?.OldValue1 ?? true)
+                    {
+                        sb.AppendItem(OldValue1, "OldValue1");
+                    }
+                    if (printMask?.OldValue2 ?? true)
+                    {
+                        sb.AppendItem(OldValue2, "OldValue2");
+                    }
+                    if (printMask?.OldValue3 ?? true)
+                    {
+                        sb.AppendItem(OldValue3, "OldValue3");
+                    }
+                    if (printMask?.OldValueFlags ?? true)
+                    {
+                        sb.AppendItem(OldValueFlags, "OldValueFlags");
+                    }
                 }
             }
             #endregion
@@ -294,6 +358,10 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Position;
             public Exception? Rotation;
             public Exception? PartID;
+            public Exception? OldValue1;
+            public Exception? OldValue2;
+            public Exception? OldValue3;
+            public Exception? OldValueFlags;
             #endregion
 
             #region IErrorMask
@@ -312,6 +380,14 @@ namespace Mutagen.Bethesda.Starfield
                         return Rotation;
                     case BlueprintComponentItem_FieldIndex.PartID:
                         return PartID;
+                    case BlueprintComponentItem_FieldIndex.OldValue1:
+                        return OldValue1;
+                    case BlueprintComponentItem_FieldIndex.OldValue2:
+                        return OldValue2;
+                    case BlueprintComponentItem_FieldIndex.OldValue3:
+                        return OldValue3;
+                    case BlueprintComponentItem_FieldIndex.OldValueFlags:
+                        return OldValueFlags;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -336,6 +412,18 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case BlueprintComponentItem_FieldIndex.PartID:
                         this.PartID = ex;
+                        break;
+                    case BlueprintComponentItem_FieldIndex.OldValue1:
+                        this.OldValue1 = ex;
+                        break;
+                    case BlueprintComponentItem_FieldIndex.OldValue2:
+                        this.OldValue2 = ex;
+                        break;
+                    case BlueprintComponentItem_FieldIndex.OldValue3:
+                        this.OldValue3 = ex;
+                        break;
+                    case BlueprintComponentItem_FieldIndex.OldValueFlags:
+                        this.OldValueFlags = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -362,6 +450,18 @@ namespace Mutagen.Bethesda.Starfield
                     case BlueprintComponentItem_FieldIndex.PartID:
                         this.PartID = (Exception?)obj;
                         break;
+                    case BlueprintComponentItem_FieldIndex.OldValue1:
+                        this.OldValue1 = (Exception?)obj;
+                        break;
+                    case BlueprintComponentItem_FieldIndex.OldValue2:
+                        this.OldValue2 = (Exception?)obj;
+                        break;
+                    case BlueprintComponentItem_FieldIndex.OldValue3:
+                        this.OldValue3 = (Exception?)obj;
+                        break;
+                    case BlueprintComponentItem_FieldIndex.OldValueFlags:
+                        this.OldValueFlags = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -375,6 +475,10 @@ namespace Mutagen.Bethesda.Starfield
                 if (Position != null) return true;
                 if (Rotation != null) return true;
                 if (PartID != null) return true;
+                if (OldValue1 != null) return true;
+                if (OldValue2 != null) return true;
+                if (OldValue3 != null) return true;
+                if (OldValueFlags != null) return true;
                 return false;
             }
             #endregion
@@ -415,6 +519,18 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(PartID, "PartID");
                 }
+                {
+                    sb.AppendItem(OldValue1, "OldValue1");
+                }
+                {
+                    sb.AppendItem(OldValue2, "OldValue2");
+                }
+                {
+                    sb.AppendItem(OldValue3, "OldValue3");
+                }
+                {
+                    sb.AppendItem(OldValueFlags, "OldValueFlags");
+                }
             }
             #endregion
 
@@ -428,6 +544,10 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Position = this.Position.Combine(rhs.Position);
                 ret.Rotation = this.Rotation.Combine(rhs.Rotation);
                 ret.PartID = this.PartID.Combine(rhs.PartID);
+                ret.OldValue1 = this.OldValue1.Combine(rhs.OldValue1);
+                ret.OldValue2 = this.OldValue2.Combine(rhs.OldValue2);
+                ret.OldValue3 = this.OldValue3.Combine(rhs.OldValue3);
+                ret.OldValueFlags = this.OldValueFlags.Combine(rhs.OldValueFlags);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -456,6 +576,10 @@ namespace Mutagen.Bethesda.Starfield
             public bool Position;
             public bool Rotation;
             public bool PartID;
+            public bool OldValue1;
+            public bool OldValue2;
+            public bool OldValue3;
+            public bool OldValueFlags;
             #endregion
 
             #region Ctors
@@ -470,6 +594,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.Position = defaultOn;
                 this.Rotation = defaultOn;
                 this.PartID = defaultOn;
+                this.OldValue1 = defaultOn;
+                this.OldValue2 = defaultOn;
+                this.OldValue3 = defaultOn;
+                this.OldValueFlags = defaultOn;
             }
 
             #endregion
@@ -490,6 +618,10 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Position, null));
                 ret.Add((Rotation, null));
                 ret.Add((PartID, null));
+                ret.Add((OldValue1, null));
+                ret.Add((OldValue2, null));
+                ret.Add((OldValue3, null));
+                ret.Add((OldValueFlags, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -574,6 +706,10 @@ namespace Mutagen.Bethesda.Starfield
         new P3Float Position { get; set; }
         new P3Float Rotation { get; set; }
         new UInt32 PartID { get; set; }
+        new P3Float OldValue1 { get; set; }
+        new P3Float OldValue2 { get; set; }
+        new P3Float OldValue3 { get; set; }
+        new UInt32 OldValueFlags { get; set; }
     }
 
     public partial interface IBlueprintComponentItemGetter :
@@ -595,6 +731,10 @@ namespace Mutagen.Bethesda.Starfield
         P3Float Position { get; }
         P3Float Rotation { get; }
         UInt32 PartID { get; }
+        P3Float OldValue1 { get; }
+        P3Float OldValue2 { get; }
+        P3Float OldValue3 { get; }
+        UInt32 OldValueFlags { get; }
 
     }
 
@@ -769,6 +909,10 @@ namespace Mutagen.Bethesda.Starfield
         Position = 2,
         Rotation = 3,
         PartID = 4,
+        OldValue1 = 5,
+        OldValue2 = 6,
+        OldValue3 = 7,
+        OldValueFlags = 8,
     }
     #endregion
 
@@ -779,9 +923,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 9;
 
         public static readonly Type MaskType = typeof(BlueprintComponentItem.Mask<>);
 
@@ -852,6 +996,10 @@ namespace Mutagen.Bethesda.Starfield
             item.Position = default(P3Float);
             item.Rotation = default(P3Float);
             item.PartID = default(UInt32);
+            item.OldValue1 = default(P3Float);
+            item.OldValue2 = default(P3Float);
+            item.OldValue3 = default(P3Float);
+            item.OldValueFlags = default(UInt32);
         }
         
         #region Mutagen
@@ -908,6 +1056,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.Position = item.Position.Equals(rhs.Position);
             ret.Rotation = item.Rotation.Equals(rhs.Rotation);
             ret.PartID = item.PartID == rhs.PartID;
+            ret.OldValue1 = item.OldValue1.Equals(rhs.OldValue1);
+            ret.OldValue2 = item.OldValue2.Equals(rhs.OldValue2);
+            ret.OldValue3 = item.OldValue3.Equals(rhs.OldValue3);
+            ret.OldValueFlags = item.OldValueFlags == rhs.OldValueFlags;
         }
         
         public string Print(
@@ -972,6 +1124,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.PartID, "PartID");
             }
+            if (printMask?.OldValue1 ?? true)
+            {
+                sb.AppendItem(item.OldValue1, "OldValue1");
+            }
+            if (printMask?.OldValue2 ?? true)
+            {
+                sb.AppendItem(item.OldValue2, "OldValue2");
+            }
+            if (printMask?.OldValue3 ?? true)
+            {
+                sb.AppendItem(item.OldValue3, "OldValue3");
+            }
+            if (printMask?.OldValueFlags ?? true)
+            {
+                sb.AppendItem(item.OldValueFlags, "OldValueFlags");
+            }
         }
         
         #region Equals and Hash
@@ -1001,6 +1169,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.PartID != rhs.PartID) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.OldValue1) ?? true))
+            {
+                if (!lhs.OldValue1.Equals(rhs.OldValue1)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.OldValue2) ?? true))
+            {
+                if (!lhs.OldValue2.Equals(rhs.OldValue2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.OldValue3) ?? true))
+            {
+                if (!lhs.OldValue3.Equals(rhs.OldValue3)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.OldValueFlags) ?? true))
+            {
+                if (lhs.OldValueFlags != rhs.OldValueFlags) return false;
+            }
             return true;
         }
         
@@ -1012,6 +1196,10 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Position);
             hash.Add(item.Rotation);
             hash.Add(item.PartID);
+            hash.Add(item.OldValue1);
+            hash.Add(item.OldValue2);
+            hash.Add(item.OldValue3);
+            hash.Add(item.OldValueFlags);
             return hash.ToHashCode();
         }
         
@@ -1065,6 +1253,22 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.PartID) ?? true))
             {
                 item.PartID = rhs.PartID;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.OldValue1) ?? true))
+            {
+                item.OldValue1 = rhs.OldValue1;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.OldValue2) ?? true))
+            {
+                item.OldValue2 = rhs.OldValue2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.OldValue3) ?? true))
+            {
+                item.OldValue3 = rhs.OldValue3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentItem_FieldIndex.OldValueFlags) ?? true))
+            {
+                item.OldValueFlags = rhs.OldValueFlags;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1186,7 +1390,36 @@ namespace Mutagen.Bethesda.Starfield
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Rotation);
-            writer.Write(item.PartID);
+            if (writer.MetaData.FormVersion!.Value >= 182)
+            {
+                writer.Write(item.PartID);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 343 && writer.MetaData.FormVersion!.Value < 469)
+            {
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.OldValue1);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 343 && writer.MetaData.FormVersion!.Value < 469)
+            {
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.OldValue2);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 343 && writer.MetaData.FormVersion!.Value < 469)
+            {
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.OldValue3);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 380 && writer.MetaData.FormVersion!.Value < 469)
+            {
+                writer.Write(item.OldValueFlags);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 451 && writer.MetaData.FormVersion!.Value < 453)
+            {
+                writer.WriteZeros(84);
+            }
         }
 
         public void Write(
@@ -1232,9 +1465,40 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Rotation");
             item.Rotation = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PartID");
-            item.PartID = frame.ReadUInt32();
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 182)) ValuePositionRecorder.Field(frame, "PartID");
+            if (frame.MetaData.FormVersion!.Value >= 182)
+            {
+                item.PartID = frame.ReadUInt32();
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 182)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)) ValuePositionRecorder.Field(frame, "OldValue1");
+            if (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)
+            {
+                item.OldValue1 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)) ValuePositionRecorder.Field(frame, "OldValue2");
+            if (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)
+            {
+                item.OldValue2 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)) ValuePositionRecorder.Field(frame, "OldValue3");
+            if (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)
+            {
+                item.OldValue3 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 343 && frame.MetaData.FormVersion!.Value < 469)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 380 && frame.MetaData.FormVersion!.Value < 469)) ValuePositionRecorder.Field(frame, "OldValueFlags");
+            if (frame.MetaData.FormVersion!.Value >= 380 && frame.MetaData.FormVersion!.Value < 469)
+            {
+                item.OldValueFlags = frame.ReadUInt32();
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 380 && frame.MetaData.FormVersion!.Value < 469)) ValuePositionRecorder.End(frame);
+            if (frame.MetaData.FormVersion!.Value >= 451 && frame.MetaData.FormVersion!.Value < 453)
+            {
+                frame.SetPosition(frame.Position + 84);
+            }
         }
 
     }
@@ -1305,7 +1569,27 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkGetter<IConstructibleObjectGetter> ConstructionObject => FormLinkBinaryTranslation.Instance.OverlayFactory<IConstructibleObjectGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public P3Float Position => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0xC));
         public P3Float Rotation => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x14, 0xC));
-        public UInt32 PartID => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x20, 0x4));
+        #region PartID
+        public UInt32 PartID => _package.FormVersion!.FormVersion!.Value >= 182 ? BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x20, 0x4)) : default(UInt32);
+        int PartIDVersioningOffset => _package.FormVersion!.FormVersion!.Value < 182 ? -4 : 0;
+        #endregion
+        #region OldValue1
+        public P3Float OldValue1 => _package.FormVersion!.FormVersion!.Value >= 343 && _package.FormVersion!.FormVersion!.Value < 469 ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(PartIDVersioningOffset + 0x24, 0xC)) : default(P3Float);
+        int OldValue1VersioningOffset => PartIDVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 343 || _package.FormVersion!.FormVersion!.Value >= 469 ? -12 : 0);
+        #endregion
+        #region OldValue2
+        public P3Float OldValue2 => _package.FormVersion!.FormVersion!.Value >= 343 && _package.FormVersion!.FormVersion!.Value < 469 ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(OldValue1VersioningOffset + 0x30, 0xC)) : default(P3Float);
+        int OldValue2VersioningOffset => OldValue1VersioningOffset + (_package.FormVersion!.FormVersion!.Value < 343 || _package.FormVersion!.FormVersion!.Value >= 469 ? -12 : 0);
+        #endregion
+        #region OldValue3
+        public P3Float OldValue3 => _package.FormVersion!.FormVersion!.Value >= 343 && _package.FormVersion!.FormVersion!.Value < 469 ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(OldValue2VersioningOffset + 0x3C, 0xC)) : default(P3Float);
+        int OldValue3VersioningOffset => OldValue2VersioningOffset + (_package.FormVersion!.FormVersion!.Value < 343 || _package.FormVersion!.FormVersion!.Value >= 469 ? -12 : 0);
+        #endregion
+        #region OldValueFlags
+        public UInt32 OldValueFlags => _package.FormVersion!.FormVersion!.Value >= 380 && _package.FormVersion!.FormVersion!.Value < 469 ? BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(OldValue3VersioningOffset + 0x48, 0x4)) : default(UInt32);
+        int OldValueFlagsVersioningOffset => OldValue3VersioningOffset + (_package.FormVersion!.FormVersion!.Value < 380 || _package.FormVersion!.FormVersion!.Value >= 469 ? -4 : 0);
+        #endregion
+        int VersioningOffset => OldValueFlagsVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 451 || _package.FormVersion!.FormVersion!.Value >= 453 ? -84 : 0);
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1331,13 +1615,13 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x24,
+                length: 0xA0,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
             var ret = new BlueprintComponentItemBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x24;
+            stream.Position += ret.VersioningOffset + 0xA0;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

@@ -1181,8 +1181,18 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IResourceGenerationBiomeDataGetter Biome => ResourceGenerationBiomeDataBinaryOverlay.ResourceGenerationBiomeDataFactory(_structData, _package, default(TypedParseParams));
-        public IResourceGenerationCellDataGetter Cell => ResourceGenerationCellDataBinaryOverlay.ResourceGenerationCellDataFactory(_structData.Slice(0x118), _package, default(TypedParseParams));
+        #region Biome
+        public partial IResourceGenerationBiomeDataGetter GetBiomeCustom(int location);
+        public IResourceGenerationBiomeDataGetter Biome => GetBiomeCustom(location: 0x0);
+        protected int BiomeEndingPos;
+        partial void CustomBiomeEndPos();
+        #endregion
+        #region Cell
+        public partial IResourceGenerationCellDataGetter GetCellCustom(int location);
+        public IResourceGenerationCellDataGetter Cell => GetCellCustom(location: BiomeEndingPos);
+        protected int CellEndingPos;
+        partial void CustomCellEndPos();
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1208,13 +1218,12 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x230,
                 memoryPair: out var memoryPair,
-                offset: out var offset);
+                offset: out var offset,
+                finalPos: out var finalPos);
             var ret = new ResourceGenerationDataValuesBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x230 + package.MetaData.Constants.SubConstants.HeaderLength;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

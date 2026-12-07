@@ -31,6 +31,9 @@
         <Interface>INpcTemplateTarget</Interface>
       </FormLink>
       <FormLink name="LegendaryChance" refName="Global" recordType="LTPC" />
+      <!-- CRET: four bytes the NPC loader keeps with the actor base data (not a form link). No NPC_ in Data has it and
+           no editor names it. -->
+      <UInt32 name="CRET" recordType="CRET" unknown="true" />
       <RefDirect name="TemplateActors" refName="TemplateActors" />
       <FormLink name="Race" refName="Race" recordType="RNAM" nullable="False" />
       <List name="ActorEffect" >
@@ -82,6 +85,9 @@
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
+      <!-- APGD: pairs of a keyword and a 4-byte value, which the attach-parent reader (+42D0B0) keeps in a table
+           beside the slots. No plugin in Data has it; what the value is for is not known. -->
+      <RefList name="AttachParentSlotValues" refName="AttachParentSlotValue" recordType="APGD" />
       <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" >
         <Ref>
           <Direct refName="ObjectTemplate">

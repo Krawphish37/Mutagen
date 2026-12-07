@@ -38,7 +38,13 @@
       <RefList name="MarkerObjectKeywords" refName="BiomeMarkerType" />
       <RefList name="Terrain" refName="BiomeTerrain" />
       <String name="GroundLayerNormal" recordType="TX16" />
-      <RefDirect name="TerrainSettings" recordType="BTPS" refName="BiomeBTPS" nullable="False" />
+      <!-- Hand-read for the old forms: below form version 458 the loader (+9DF850) swaps the first six items after
+           reading (0 with 5, 1 with 4, 2 with 3), so the file has them as Solid, Talus, FlatInner, FlatOuter, Flow,
+           Base, Path. Below 385 an item is 24 bytes: the item reader (+9E1CC0) takes the four noise offsets and
+           scales, skips eight bytes (written as zero), and the other four values keep what the game's constructor
+           gives them: 0, 1, 0, 1. From 458 the subrecord is the object as defined. No plugin in Data has an old
+           form. -->
+      <RefDirect name="TerrainSettings" recordType="BTPS" refName="BiomeBTPS" nullable="False" binary="Custom" fills="TerrainSettings" />
       <RefDirect name="DistantView" recordType="BDFS" refName="BiomeDistantView" nullable="False" />
       <String name="GlobalLayerMaterial" recordType="EFSD" />
       <FormLink name="BlockDensityMultGlobal" recordType="NAM2" refName="Global" />

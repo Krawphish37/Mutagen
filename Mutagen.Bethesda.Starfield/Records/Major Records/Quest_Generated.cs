@@ -173,6 +173,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ILocationGetter> IQuestGetter.Location => this.Location;
         #endregion
+        #region QuestCompletionXp
+        private readonly IFormLinkNullable<IGlobalGetter> _QuestCompletionXp = new FormLinkNullable<IGlobalGetter>();
+        public IFormLinkNullable<IGlobalGetter> QuestCompletionXp
+        {
+            get => _QuestCompletionXp;
+            set => _QuestCompletionXp.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<IGlobalGetter> IQuestGetter.QuestCompletionXp => this.QuestCompletionXp;
+        #endregion
         #region QuestTimeLimit
         private readonly IFormLinkNullable<IGlobalGetter> _QuestTimeLimit = new FormLinkNullable<IGlobalGetter>();
         public IFormLinkNullable<IGlobalGetter> QuestTimeLimit
@@ -457,6 +467,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.QuestFaction = initialValue;
                 this.Event = initialValue;
                 this.Location = initialValue;
+                this.QuestCompletionXp = initialValue;
                 this.QuestTimeLimit = initialValue;
                 this.SourceQuest = initialValue;
                 this.Dialogue = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -501,6 +512,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem QuestFaction,
                 TItem Event,
                 TItem Location,
+                TItem QuestCompletionXp,
                 TItem QuestTimeLimit,
                 TItem SourceQuest,
                 TItem Dialogue,
@@ -544,6 +556,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.QuestFaction = QuestFaction;
                 this.Event = Event;
                 this.Location = Location;
+                this.QuestCompletionXp = QuestCompletionXp;
                 this.QuestTimeLimit = QuestTimeLimit;
                 this.SourceQuest = SourceQuest;
                 this.Dialogue = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Dialogue, []);
@@ -587,6 +600,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem QuestFaction;
             public TItem Event;
             public TItem Location;
+            public TItem QuestCompletionXp;
             public TItem QuestTimeLimit;
             public TItem SourceQuest;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Dialogue;
@@ -632,6 +646,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.QuestFaction, rhs.QuestFaction)) return false;
                 if (!object.Equals(this.Event, rhs.Event)) return false;
                 if (!object.Equals(this.Location, rhs.Location)) return false;
+                if (!object.Equals(this.QuestCompletionXp, rhs.QuestCompletionXp)) return false;
                 if (!object.Equals(this.QuestTimeLimit, rhs.QuestTimeLimit)) return false;
                 if (!object.Equals(this.SourceQuest, rhs.SourceQuest)) return false;
                 if (!object.Equals(this.Dialogue, rhs.Dialogue)) return false;
@@ -669,6 +684,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.QuestFaction);
                 hash.Add(this.Event);
                 hash.Add(this.Location);
+                hash.Add(this.QuestCompletionXp);
                 hash.Add(this.QuestTimeLimit);
                 hash.Add(this.SourceQuest);
                 hash.Add(this.Dialogue);
@@ -730,6 +746,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.QuestFaction)) return false;
                 if (!eval(this.Event)) return false;
                 if (!eval(this.Location)) return false;
+                if (!eval(this.QuestCompletionXp)) return false;
                 if (!eval(this.QuestTimeLimit)) return false;
                 if (!eval(this.SourceQuest)) return false;
                 if (this.Dialogue != null)
@@ -918,6 +935,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.QuestFaction)) return true;
                 if (eval(this.Event)) return true;
                 if (eval(this.Location)) return true;
+                if (eval(this.QuestCompletionXp)) return true;
                 if (eval(this.QuestTimeLimit)) return true;
                 if (eval(this.SourceQuest)) return true;
                 if (this.Dialogue != null)
@@ -1108,6 +1126,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.QuestFaction = eval(this.QuestFaction);
                 obj.Event = eval(this.Event);
                 obj.Location = eval(this.Location);
+                obj.QuestCompletionXp = eval(this.QuestCompletionXp);
                 obj.QuestTimeLimit = eval(this.QuestTimeLimit);
                 obj.SourceQuest = eval(this.SourceQuest);
                 if (Dialogue != null)
@@ -1361,6 +1380,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Location ?? true)
                     {
                         sb.AppendItem(Location, "Location");
+                    }
+                    if (printMask?.QuestCompletionXp ?? true)
+                    {
+                        sb.AppendItem(QuestCompletionXp, "QuestCompletionXp");
                     }
                     if (printMask?.QuestTimeLimit ?? true)
                     {
@@ -1663,6 +1686,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? QuestFaction;
             public Exception? Event;
             public Exception? Location;
+            public Exception? QuestCompletionXp;
             public Exception? QuestTimeLimit;
             public Exception? SourceQuest;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Dialogue;
@@ -1711,6 +1735,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Event;
                     case Quest_FieldIndex.Location:
                         return Location;
+                    case Quest_FieldIndex.QuestCompletionXp:
+                        return QuestCompletionXp;
                     case Quest_FieldIndex.QuestTimeLimit:
                         return QuestTimeLimit;
                     case Quest_FieldIndex.SourceQuest:
@@ -1792,6 +1818,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Quest_FieldIndex.Location:
                         this.Location = ex;
+                        break;
+                    case Quest_FieldIndex.QuestCompletionXp:
+                        this.QuestCompletionXp = ex;
                         break;
                     case Quest_FieldIndex.QuestTimeLimit:
                         this.QuestTimeLimit = ex;
@@ -1900,6 +1929,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Quest_FieldIndex.Location:
                         this.Location = (Exception?)obj;
                         break;
+                    case Quest_FieldIndex.QuestCompletionXp:
+                        this.QuestCompletionXp = (Exception?)obj;
+                        break;
                     case Quest_FieldIndex.QuestTimeLimit:
                         this.QuestTimeLimit = (Exception?)obj;
                         break;
@@ -1989,6 +2021,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (QuestFaction != null) return true;
                 if (Event != null) return true;
                 if (Location != null) return true;
+                if (QuestCompletionXp != null) return true;
                 if (QuestTimeLimit != null) return true;
                 if (SourceQuest != null) return true;
                 if (Dialogue != null) return true;
@@ -2073,6 +2106,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(Location, "Location");
+                }
+                {
+                    sb.AppendItem(QuestCompletionXp, "QuestCompletionXp");
                 }
                 {
                     sb.AppendItem(QuestTimeLimit, "QuestTimeLimit");
@@ -2348,6 +2384,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.QuestFaction = this.QuestFaction.Combine(rhs.QuestFaction);
                 ret.Event = this.Event.Combine(rhs.Event);
                 ret.Location = this.Location.Combine(rhs.Location);
+                ret.QuestCompletionXp = this.QuestCompletionXp.Combine(rhs.QuestCompletionXp);
                 ret.QuestTimeLimit = this.QuestTimeLimit.Combine(rhs.QuestTimeLimit);
                 ret.SourceQuest = this.SourceQuest.Combine(rhs.SourceQuest);
                 ret.Dialogue = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Dialogue?.Overall, rhs.Dialogue?.Overall), Noggog.ExceptionExt.Combine(this.Dialogue?.Specific, rhs.Dialogue?.Specific));
@@ -2402,6 +2439,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool QuestFaction;
             public bool Event;
             public bool Location;
+            public bool QuestCompletionXp;
             public bool QuestTimeLimit;
             public bool SourceQuest;
             public bool Dialogue;
@@ -2439,6 +2477,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.QuestFaction = defaultOn;
                 this.Event = defaultOn;
                 this.Location = defaultOn;
+                this.QuestCompletionXp = defaultOn;
                 this.QuestTimeLimit = defaultOn;
                 this.SourceQuest = defaultOn;
                 this.Dialogue = defaultOn;
@@ -2469,6 +2508,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((QuestFaction, null));
                 ret.Add((Event, null));
                 ret.Add((Location, null));
+                ret.Add((QuestCompletionXp, null));
                 ret.Add((QuestTimeLimit, null));
                 ret.Add((SourceQuest, null));
                 ret.Add((Dialogue, null));
@@ -2709,6 +2749,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<IKeywordGetter> QuestFaction { get; set; }
         new RecordType? Event { get; set; }
         new IFormLinkNullable<ILocationGetter> Location { get; set; }
+        new IFormLinkNullable<IGlobalGetter> QuestCompletionXp { get; set; }
         new IFormLinkNullable<IGlobalGetter> QuestTimeLimit { get; set; }
         new IFormLinkNullable<IQuestGetter> SourceQuest { get; set; }
         new ExtendedList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? Dialogue { get; set; }
@@ -2784,6 +2825,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<IKeywordGetter> QuestFaction { get; }
         RecordType? Event { get; }
         IFormLinkNullableGetter<ILocationGetter> Location { get; }
+        IFormLinkNullableGetter<IGlobalGetter> QuestCompletionXp { get; }
         IFormLinkNullableGetter<IGlobalGetter> QuestTimeLimit { get; }
         IFormLinkNullableGetter<IQuestGetter> SourceQuest { get; }
         IReadOnlyList<IFormLinkGetter<IStarfieldMajorRecordGetter>>? Dialogue { get; }
@@ -3229,30 +3271,31 @@ namespace Mutagen.Bethesda.Starfield
         QuestFaction = 14,
         Event = 15,
         Location = 16,
-        QuestTimeLimit = 17,
-        SourceQuest = 18,
-        Dialogue = 19,
-        TextDisplayGlobals = 20,
-        Filter = 21,
-        Summary = 22,
-        DialogConditions = 23,
-        StoryManagerConditions = 24,
-        Stages = 25,
-        Objectives = 26,
-        NextAliasID = 27,
-        Aliases = 28,
-        QuestGroup = 29,
-        SwfFile = 30,
-        MissionTypeKeyword = 31,
-        MissionBoardDescription = 32,
-        MissionBoardInfoPanels = 33,
-        Keywords = 34,
-        ScriptComment = 35,
-        Timestamp = 36,
-        UnusedGroupData = 37,
-        DialogBranches = 38,
-        DialogTopics = 39,
-        Scenes = 40,
+        QuestCompletionXp = 17,
+        QuestTimeLimit = 18,
+        SourceQuest = 19,
+        Dialogue = 20,
+        TextDisplayGlobals = 21,
+        Filter = 22,
+        Summary = 23,
+        DialogConditions = 24,
+        StoryManagerConditions = 25,
+        Stages = 26,
+        Objectives = 27,
+        NextAliasID = 28,
+        Aliases = 29,
+        QuestGroup = 30,
+        SwfFile = 31,
+        MissionTypeKeyword = 32,
+        MissionBoardDescription = 33,
+        MissionBoardInfoPanels = 34,
+        Keywords = 35,
+        ScriptComment = 36,
+        Timestamp = 37,
+        UnusedGroupData = 38,
+        DialogBranches = 39,
+        DialogTopics = 40,
+        Scenes = 41,
     }
     #endregion
 
@@ -3263,9 +3306,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 32;
+        public const ushort AdditionalFieldCount = 33;
 
-        public const ushort FieldCount = 41;
+        public const ushort FieldCount = 42;
 
         public static readonly Type MaskType = typeof(Quest.Mask<>);
 
@@ -3309,6 +3352,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.FTYP,
                 RecordTypes.ENAM,
                 RecordTypes.LNAM,
+                RecordTypes.XNAM,
                 RecordTypes.QTLM,
                 RecordTypes.QSRC,
                 RecordTypes.QDUP,
@@ -3570,7 +3614,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.SNOT,
                 RecordTypes.VNAM,
                 RecordTypes.BOLV,
-                RecordTypes.XNAM,
                 RecordTypes.SCPI,
                 RecordTypes.JNAM,
                 RecordTypes.SCPP,
@@ -3639,6 +3682,7 @@ namespace Mutagen.Bethesda.Starfield
             item.QuestFaction.Clear();
             item.Event = default;
             item.Location.Clear();
+            item.QuestCompletionXp.Clear();
             item.QuestTimeLimit.Clear();
             item.SourceQuest.Clear();
             item.Dialogue = null;
@@ -3685,6 +3729,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.QuestType.Relink(mapping);
             obj.QuestFaction.Relink(mapping);
             obj.Location.Relink(mapping);
+            obj.QuestCompletionXp.Relink(mapping);
             obj.QuestTimeLimit.Relink(mapping);
             obj.SourceQuest.Relink(mapping);
             obj.Dialogue?.RemapLinks(mapping);
@@ -4182,6 +4227,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.QuestFaction = item.QuestFaction.Equals(rhs.QuestFaction);
             ret.Event = item.Event == rhs.Event;
             ret.Location = item.Location.Equals(rhs.Location);
+            ret.QuestCompletionXp = item.QuestCompletionXp.Equals(rhs.QuestCompletionXp);
             ret.QuestTimeLimit = item.QuestTimeLimit.Equals(rhs.QuestTimeLimit);
             ret.SourceQuest = item.SourceQuest.Equals(rhs.SourceQuest);
             ret.Dialogue = item.Dialogue.CollectionEqualsHelper(
@@ -4336,6 +4382,10 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.Location ?? true)
             {
                 sb.AppendItem(item.Location.FormKeyNullable, "Location");
+            }
+            if (printMask?.QuestCompletionXp ?? true)
+            {
+                sb.AppendItem(item.QuestCompletionXp.FormKeyNullable, "QuestCompletionXp");
             }
             if (printMask?.QuestTimeLimit ?? true)
             {
@@ -4661,6 +4711,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Location.Equals(rhs.Location)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.QuestCompletionXp) ?? true))
+            {
+                if (!lhs.QuestCompletionXp.Equals(rhs.QuestCompletionXp)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.QuestTimeLimit) ?? true))
             {
                 if (!lhs.QuestTimeLimit.Equals(rhs.QuestTimeLimit)) return false;
@@ -4808,6 +4862,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(Eventitem);
             }
             hash.Add(item.Location);
+            hash.Add(item.QuestCompletionXp);
             hash.Add(item.QuestTimeLimit);
             hash.Add(item.SourceQuest);
             if (item.Dialogue is {} Dialogueitem)
@@ -4950,6 +5005,10 @@ namespace Mutagen.Bethesda.Starfield
             if (FormLinkInformation.TryFactory(obj.Location, out var LocationInfo))
             {
                 yield return LocationInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.QuestCompletionXp, out var QuestCompletionXpInfo))
+            {
+                yield return QuestCompletionXpInfo;
             }
             if (FormLinkInformation.TryFactory(obj.QuestTimeLimit, out var QuestTimeLimitInfo))
             {
@@ -5812,6 +5871,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Location.SetTo(rhs.Location.FormKeyNullable);
             }
+            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.QuestCompletionXp) ?? true))
+            {
+                item.QuestCompletionXp.SetTo(rhs.QuestCompletionXp.FormKeyNullable);
+            }
             if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.QuestTimeLimit) ?? true))
             {
                 item.QuestTimeLimit.SetTo(rhs.QuestTimeLimit.FormKeyNullable);
@@ -6392,6 +6455,10 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.LNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
+                item: item.QuestCompletionXp,
+                header: translationParams.ConvertToCustom(RecordTypes.XNAM));
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
                 item: item.QuestTimeLimit,
                 header: translationParams.ConvertToCustom(RecordTypes.QTLM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -6701,6 +6768,14 @@ namespace Mutagen.Bethesda.Starfield
                     item.Location.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.Location;
+                }
+                case RecordTypeInts.XNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "QuestCompletionXp");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.QuestCompletionXp.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Quest_FieldIndex.QuestCompletionXp;
                 }
                 case RecordTypeInts.QTLM:
                 {
@@ -7029,6 +7104,10 @@ namespace Mutagen.Bethesda.Starfield
         private int? _LocationLocation;
         public IFormLinkNullableGetter<ILocationGetter> Location => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILocationGetter>(_package, _recordData, _LocationLocation);
         #endregion
+        #region QuestCompletionXp
+        private int? _QuestCompletionXpLocation;
+        public IFormLinkNullableGetter<IGlobalGetter> QuestCompletionXp => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGlobalGetter>(_package, _recordData, _QuestCompletionXpLocation);
+        #endregion
         #region QuestTimeLimit
         private int? _QuestTimeLimitLocation;
         public IFormLinkNullableGetter<IGlobalGetter> QuestTimeLimit => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGlobalGetter>(_package, _recordData, _QuestTimeLimitLocation);
@@ -7216,6 +7295,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _LocationLocation = (stream.Position - offset);
                     return (int)Quest_FieldIndex.Location;
+                }
+                case RecordTypeInts.XNAM:
+                {
+                    _QuestCompletionXpLocation = (stream.Position - offset);
+                    return (int)Quest_FieldIndex.QuestCompletionXp;
                 }
                 case RecordTypeInts.QTLM:
                 {

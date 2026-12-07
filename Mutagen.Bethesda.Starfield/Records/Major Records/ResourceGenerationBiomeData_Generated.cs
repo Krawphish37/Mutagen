@@ -1467,18 +1467,27 @@ namespace Mutagen.Bethesda.Starfield
             ((ResourceGenerationBiomeTierBinaryWriteTranslation)((IBinaryItem)ExoticItem).BinaryWriteTranslator).Write(
                 item: ExoticItem,
                 writer: writer);
-            var UniqueItem = item.Unique;
-            ((ResourceGenerationBiomeTierBinaryWriteTranslation)((IBinaryItem)UniqueItem).BinaryWriteTranslator).Write(
-                item: UniqueItem,
-                writer: writer);
-            var SpecialItem = item.Special;
-            ((ResourceGenerationBiomeTierBinaryWriteTranslation)((IBinaryItem)SpecialItem).BinaryWriteTranslator).Write(
-                item: SpecialItem,
-                writer: writer);
-            var EverywhereItem = item.Everywhere;
-            ((ResourceGenerationBiomeTierBinaryWriteTranslation)((IBinaryItem)EverywhereItem).BinaryWriteTranslator).Write(
-                item: EverywhereItem,
-                writer: writer);
+            if (writer.MetaData.FormVersion!.Value >= 248)
+            {
+                var UniqueItem = item.Unique;
+                ((ResourceGenerationBiomeTierBinaryWriteTranslation)((IBinaryItem)UniqueItem).BinaryWriteTranslator).Write(
+                    item: UniqueItem,
+                    writer: writer);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 272)
+            {
+                var SpecialItem = item.Special;
+                ((ResourceGenerationBiomeTierBinaryWriteTranslation)((IBinaryItem)SpecialItem).BinaryWriteTranslator).Write(
+                    item: SpecialItem,
+                    writer: writer);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 275)
+            {
+                var EverywhereItem = item.Everywhere;
+                ((ResourceGenerationBiomeTierBinaryWriteTranslation)((IBinaryItem)EverywhereItem).BinaryWriteTranslator).Write(
+                    item: EverywhereItem,
+                    writer: writer);
+            }
         }
 
         public void Write(
@@ -1524,15 +1533,24 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Exotic");
             item.Exotic = Mutagen.Bethesda.Starfield.ResourceGenerationBiomeTier.CreateFromBinary(frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unique");
-            item.Unique = Mutagen.Bethesda.Starfield.ResourceGenerationBiomeTier.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Special");
-            item.Special = Mutagen.Bethesda.Starfield.ResourceGenerationBiomeTier.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Everywhere");
-            item.Everywhere = Mutagen.Bethesda.Starfield.ResourceGenerationBiomeTier.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 248)) ValuePositionRecorder.Field(frame, "Unique");
+            if (frame.MetaData.FormVersion!.Value >= 248)
+            {
+                item.Unique = Mutagen.Bethesda.Starfield.ResourceGenerationBiomeTier.CreateFromBinary(frame: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 248)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 272)) ValuePositionRecorder.Field(frame, "Special");
+            if (frame.MetaData.FormVersion!.Value >= 272)
+            {
+                item.Special = Mutagen.Bethesda.Starfield.ResourceGenerationBiomeTier.CreateFromBinary(frame: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 272)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 275)) ValuePositionRecorder.Field(frame, "Everywhere");
+            if (frame.MetaData.FormVersion!.Value >= 275)
+            {
+                item.Everywhere = Mutagen.Bethesda.Starfield.ResourceGenerationBiomeTier.CreateFromBinary(frame: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 275)) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1602,9 +1620,18 @@ namespace Mutagen.Bethesda.Starfield
         public IResourceGenerationBiomeTierGetter Uncommon => ResourceGenerationBiomeTierBinaryOverlay.ResourceGenerationBiomeTierFactory(_structData.Slice(0x28), _package, default(TypedParseParams));
         public IResourceGenerationBiomeTierGetter Rare => ResourceGenerationBiomeTierBinaryOverlay.ResourceGenerationBiomeTierFactory(_structData.Slice(0x50), _package, default(TypedParseParams));
         public IResourceGenerationBiomeTierGetter Exotic => ResourceGenerationBiomeTierBinaryOverlay.ResourceGenerationBiomeTierFactory(_structData.Slice(0x78), _package, default(TypedParseParams));
+        #region Unique
         public IResourceGenerationBiomeTierGetter Unique => ResourceGenerationBiomeTierBinaryOverlay.ResourceGenerationBiomeTierFactory(_structData.Slice(0xA0), _package, default(TypedParseParams));
-        public IResourceGenerationBiomeTierGetter Special => ResourceGenerationBiomeTierBinaryOverlay.ResourceGenerationBiomeTierFactory(_structData.Slice(0xC8), _package, default(TypedParseParams));
-        public IResourceGenerationBiomeTierGetter Everywhere => ResourceGenerationBiomeTierBinaryOverlay.ResourceGenerationBiomeTierFactory(_structData.Slice(0xF0), _package, default(TypedParseParams));
+        int UniqueVersioningOffset => _package.FormVersion!.FormVersion!.Value < 248 ? -40 : 0;
+        #endregion
+        #region Special
+        public IResourceGenerationBiomeTierGetter Special => ResourceGenerationBiomeTierBinaryOverlay.ResourceGenerationBiomeTierFactory(_structData.Slice(UniqueVersioningOffset + 0xC8), _package, default(TypedParseParams));
+        int SpecialVersioningOffset => UniqueVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 272 ? -40 : 0);
+        #endregion
+        #region Everywhere
+        public IResourceGenerationBiomeTierGetter Everywhere => ResourceGenerationBiomeTierBinaryOverlay.ResourceGenerationBiomeTierFactory(_structData.Slice(SpecialVersioningOffset + 0xF0), _package, default(TypedParseParams));
+        int EverywhereVersioningOffset => SpecialVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 275 ? -40 : 0);
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1636,7 +1663,7 @@ namespace Mutagen.Bethesda.Starfield
             var ret = new ResourceGenerationBiomeDataBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x118;
+            stream.Position += ret.EverywhereVersioningOffset + 0x118;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

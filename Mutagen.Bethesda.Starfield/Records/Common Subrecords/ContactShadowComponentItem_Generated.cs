@@ -1165,6 +1165,10 @@ namespace Mutagen.Bethesda.Starfield
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.FadeStart);
+            if (writer.MetaData.FormVersion!.Value < 416)
+            {
+                writer.WriteZeros(4);
+            }
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.MaxDistance);
@@ -1220,6 +1224,10 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FadeStart");
             item.FadeStart = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (frame.MetaData.FormVersion!.Value < 416)
+            {
+                frame.SetPosition(frame.Position + 4);
+            }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxDistance");
             item.MaxDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1294,8 +1302,9 @@ namespace Mutagen.Bethesda.Starfield
         public Single Thickness => _structData.Slice(0x0, 0x4).Float();
         public Single FadeLength => _structData.Slice(0x4, 0x4).Float();
         public Single FadeStart => _structData.Slice(0x8, 0x4).Float();
-        public Single MaxDistance => _structData.Slice(0xC, 0x4).Float();
-        public Single ProximityLimit => _structData.Slice(0x10, 0x4).Float();
+        int VersioningOffset => _package.FormVersion!.FormVersion!.Value >= 416 ? -4 : 0;
+        public Single MaxDistance => _structData.Slice(VersioningOffset + 0x10, 0x4).Float();
+        public Single ProximityLimit => _structData.Slice(VersioningOffset + 0x14, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1321,13 +1330,13 @@ namespace Mutagen.Bethesda.Starfield
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x14,
+                length: 0x18,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
             var ret = new ContactShadowComponentItemBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x14 + package.MetaData.Constants.SubConstants.HeaderLength;
+            stream.Position += 0x18 + package.MetaData.Constants.SubConstants.HeaderLength;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

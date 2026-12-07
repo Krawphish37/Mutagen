@@ -18,6 +18,11 @@
       <RefDirect name="GalaxyData" refName="GalaxyData" />
       <RefDirect name="Details" refName="PlanetDetails" />
       <RefDirect name="AtmosphereData" refName="AtmosphereData" />
+      <!-- JNAM: its presence gives the body the game's (empty) BSGalaxy::DynamicData component; the byte itself is
+           read and dropped. No PNDT in Data has it.
+           The loader also has a case for MNAM here: 112 bytes copied whole into BSGalaxy::PlayerKnowledge, pointers
+           included. A tool cannot produce that, so there is no field for it. -->
+      <UInt8 name="DynamicData" recordType="JNAM" />
       <RefDirect name="BiomeNoise" refName="BiomeNoise" />
       <Enum name="PlayerKnowledge" enumName="Planet.PlayerKnowledgeFlag" byteLength="4" recordType="NNAM" />
       <Marker name="BDED" recordType="BDED" />

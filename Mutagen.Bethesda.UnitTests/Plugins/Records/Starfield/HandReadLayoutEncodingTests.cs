@@ -91,6 +91,7 @@ public class HandReadLayoutEncodingTests
         "LeveledBaseForm.ChanceNone", "LeveledItem.ChanceNone", "LeveledNpc.ChanceNone", "LeveledPackIn.ChanceNone", "LeveledSpaceCell.ChanceNone",
         "FindMatchingRefNearAlias.AliasID", "Subgraph.Role", "Subgraph.Perspective",
         "ASceneAction.StartPhase", "ASceneAction.EndPhase",
+        "Spell.Type", "Spell.ChargeTime", "Spell.CastType", "Spell.TargetType", "Spell.CastDuration", "Spell.Range", "Spell.CastingPerk",
         "Package.PackageTemplate", "Package.DataInputVersion", "ColorRecord.Flags",
         "Npc.Flags", "Npc.Level", "PcLevelMult.LevelMult",
         "TraversalReference.Flags", "TraversalReference.Traversal",
@@ -284,6 +285,53 @@ public class HandReadLayoutEncodingTests
                     read.Archetype.GetType().Name.Replace("BinaryOverlay", "").ShouldBe(name);
                 }
             }
+        }
+    }
+
+    // A spell's data (SPIT) after BaseCost and Flags is read by the TailParse step, which takes the 27-byte form every
+    // file has and the 36-byte form the game also reads (three enums of four bytes each). The 27-byte form is the one
+    // written, so the XML declares its places.
+    [Fact]
+    public void SpellDataTailIsWhereTheXmlPlacesIt()
+    {
+        var mod = NewMod();
+        var spell = new Spell(mod)
+        {
+            BaseCost = 50,
+            Type = Spell.SpellType.Power,
+            ChargeTime = 1.5f,
+            CastType = (CastType)1,
+            TargetType = (TargetType)2,
+            CastDuration = 2.5f,
+            Range = 3.5f,
+        };
+        spell.CastingPerk.SetTo(new FormKey(TestModKey, 0x111));
+        mod.Spells.Add(spell);
+        using var written = new Written(mod);
+        var spit = Sub(written.Bytes, spell.FormKey, "SPIT");
+        spit.Length.ShouldBe(Spell.DataLength);
+        Attr("Spell.Type", "layoutEncoding").ShouldBe("uint8");
+        Attr("Spell.CastType", "layoutEncoding").ShouldBe("uint8");
+        Attr("Spell.TargetType", "layoutEncoding").ShouldBe("uint8");
+        Attr("Spell.ChargeTime", "layoutEncoding").ShouldBe("float");
+        Attr("Spell.CastDuration", "layoutEncoding").ShouldBe("float");
+        Attr("Spell.Range", "layoutEncoding").ShouldBe("float");
+        spit[Offset("Spell.Type")].ShouldBe((byte)2);
+        F(spit, Offset("Spell.ChargeTime")).ShouldBe(1.5f);
+        spit[Offset("Spell.CastType")].ShouldBe((byte)1);
+        spit[Offset("Spell.TargetType")].ShouldBe((byte)2);
+        F(spit, Offset("Spell.CastDuration")).ShouldBe(2.5f);
+        F(spit, Offset("Spell.Range")).ShouldBe(3.5f);
+        U32(spit, Offset("Spell.CastingPerk")).ShouldBe(0x111u);
+        foreach (var read in written.Both<ISpellGetter>(spell.FormKey))
+        {
+            read.Type.ShouldBe(Spell.SpellType.Power);
+            read.ChargeTime.ShouldBe(1.5f);
+            ((int)read.CastType).ShouldBe(1);
+            ((int)read.TargetType).ShouldBe(2);
+            read.CastDuration.ShouldBe(2.5f);
+            read.Range.ShouldBe(3.5f);
+            read.CastingPerk.FormKey.ID.ShouldBe(0x111u);
         }
     }
 

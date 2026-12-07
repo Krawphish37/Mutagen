@@ -13,8 +13,9 @@
   </Object>
   <Object name="ResourceGenerationDataValues" objType="Subrecord" recordType="DNAM" >
     <Fields>
-      <RefDirect name="Biome" refName="ResourceGenerationBiomeData" nullable="False" />
-      <RefDirect name="Cell" refName="ResourceGenerationCellData" nullable="False" />
+      <!-- The overlay is hand-written for the old forms, where a group has fewer tiers (see the groups) -->
+      <RefDirect name="Biome" refName="ResourceGenerationBiomeData" nullable="False" binaryOverlay="Custom" />
+      <RefDirect name="Cell" refName="ResourceGenerationCellData" nullable="False" binaryOverlay="Custom" />
     </Fields>
   </Object>
   <Object name="ResourceGenerationBiomeData" objType="Subrecord" >
@@ -23,9 +24,17 @@
       <RefDirect name="Uncommon" refName="ResourceGenerationBiomeTier" nullable="False" />
       <RefDirect name="Rare" refName="ResourceGenerationBiomeTier" nullable="False" />
       <RefDirect name="Exotic" refName="ResourceGenerationBiomeTier" nullable="False" />
-      <RefDirect name="Unique" refName="ResourceGenerationBiomeTier" nullable="False" />
-      <RefDirect name="Special" refName="ResourceGenerationBiomeTier" nullable="False" />
-      <RefDirect name="Everywhere" refName="ResourceGenerationBiomeTier" nullable="False" />
+      <!-- The loader (+9EED50) reads 4 tiers a group below form version 248, 5 below 272, 6 below 275 and 7 from
+           there; a tier the file lacks is all zeros. No plugin in Data has an old form. -->
+      <RefDirect name="Unique" refName="ResourceGenerationBiomeTier" nullable="False">
+        <Versioning formVersion="248" action="Add" />
+      </RefDirect>
+      <RefDirect name="Special" refName="ResourceGenerationBiomeTier" nullable="False">
+        <Versioning formVersion="272" action="Add" />
+      </RefDirect>
+      <RefDirect name="Everywhere" refName="ResourceGenerationBiomeTier" nullable="False">
+        <Versioning formVersion="275" action="Add" />
+      </RefDirect>
     </Fields>
   </Object>
   <Object name="ResourceGenerationBiomeCommonTier" objType="Subrecord" >
@@ -62,9 +71,17 @@
       <RefDirect name="Uncommon" refName="ResourceGenerationCellTier" nullable="False" />
       <RefDirect name="Rare" refName="ResourceGenerationCellTier" nullable="False" />
       <RefDirect name="Exotic" refName="ResourceGenerationCellTier" nullable="False" />
-      <RefDirect name="Unique" refName="ResourceGenerationCellTier" nullable="False" />
-      <RefDirect name="Special" refName="ResourceGenerationCellTier" nullable="False" />
-      <RefDirect name="Everywhere" refName="ResourceGenerationCellTier" nullable="False" />
+      <!-- The loader (+9EED50) reads 4 tiers a group below form version 248, 5 below 272, 6 below 275 and 7 from
+           there; a tier the file lacks is all zeros. No plugin in Data has an old form. -->
+      <RefDirect name="Unique" refName="ResourceGenerationCellTier" nullable="False">
+        <Versioning formVersion="248" action="Add" />
+      </RefDirect>
+      <RefDirect name="Special" refName="ResourceGenerationCellTier" nullable="False">
+        <Versioning formVersion="272" action="Add" />
+      </RefDirect>
+      <RefDirect name="Everywhere" refName="ResourceGenerationCellTier" nullable="False">
+        <Versioning formVersion="275" action="Add" />
+      </RefDirect>
     </Fields>
   </Object>
   <Object name="ResourceGenerationCellTier" objType="Subrecord" >

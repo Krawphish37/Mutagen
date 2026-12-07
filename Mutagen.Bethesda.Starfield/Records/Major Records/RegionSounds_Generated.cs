@@ -14,6 +14,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -53,6 +54,30 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
+        #region Music
+        private readonly IFormLinkNullable<IMusicTypeGetter> _Music = new FormLinkNullable<IMusicTypeGetter>();
+        public IFormLinkNullable<IMusicTypeGetter> Music
+        {
+            get => _Music;
+            set => _Music.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<IMusicTypeGetter> IRegionSoundsGetter.Music => this.Music;
+        #endregion
+        #region Sounds
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<RegionSound> _Sounds = new ExtendedList<RegionSound>();
+        public ExtendedList<RegionSound> Sounds
+        {
+            get => this._Sounds;
+            init => this._Sounds = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IRegionSoundGetter> IRegionSoundsGetter.Sounds => _Sounds;
+        #endregion
+
+        #endregion
 
         #region To String
 
@@ -94,15 +119,21 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
+                this.Music = initialValue;
+                this.Sounds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionSound.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
                 TItem Flags,
-                TItem Priority)
+                TItem Priority,
+                TItem Music,
+                TItem Sounds)
             : base(
                 Flags: Flags,
                 Priority: Priority)
             {
+                this.Music = Music;
+                this.Sounds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionSound.Mask<TItem>?>>?>(Sounds, []);
             }
 
             #pragma warning disable CS8618
@@ -111,6 +142,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             #pragma warning restore CS8618
 
+            #endregion
+
+            #region Members
+            public TItem Music;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionSound.Mask<TItem>?>>?>? Sounds;
             #endregion
 
             #region Equals
@@ -124,11 +160,15 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
+                if (!object.Equals(this.Music, rhs.Music)) return false;
+                if (!object.Equals(this.Sounds, rhs.Sounds)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Music);
+                hash.Add(this.Sounds);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -139,6 +179,19 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
+                if (!eval(this.Music)) return false;
+                if (this.Sounds != null)
+                {
+                    if (!eval(this.Sounds.Overall)) return false;
+                    if (this.Sounds.Specific != null)
+                    {
+                        foreach (var item in this.Sounds.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -147,6 +200,19 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
+                if (eval(this.Music)) return true;
+                if (this.Sounds != null)
+                {
+                    if (eval(this.Sounds.Overall)) return true;
+                    if (this.Sounds.Specific != null)
+                    {
+                        foreach (var item in this.Sounds.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return false;
             }
             #endregion
@@ -162,6 +228,22 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
+                obj.Music = eval(this.Music);
+                if (Sounds != null)
+                {
+                    obj.Sounds = new MaskItem<R, IEnumerable<MaskItemIndexed<R, RegionSound.Mask<R>?>>?>(eval(this.Sounds.Overall), []);
+                    if (Sounds.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, RegionSound.Mask<R>?>>();
+                        obj.Sounds.Specific = l;
+                        foreach (var item in Sounds.Specific)
+                        {
+                            MaskItemIndexed<R, RegionSound.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, RegionSound.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -180,6 +262,29 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(RegionSounds.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.Music ?? true)
+                    {
+                        sb.AppendItem(Music, "Music");
+                    }
+                    if ((printMask?.Sounds?.Overall ?? true)
+                        && Sounds is {} SoundsItem)
+                    {
+                        sb.AppendLine("Sounds =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(SoundsItem.Overall);
+                            if (SoundsItem.Specific != null)
+                            {
+                                foreach (var subItem in SoundsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -190,12 +295,21 @@ namespace Mutagen.Bethesda.Starfield
             RegionData.ErrorMask,
             IErrorMask<ErrorMask>
         {
+            #region Members
+            public Exception? Music;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionSound.ErrorMask?>>?>? Sounds;
+            #endregion
+
             #region IErrorMask
             public override object? GetNthMask(int index)
             {
                 RegionSounds_FieldIndex enu = (RegionSounds_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionSounds_FieldIndex.Music:
+                        return Music;
+                    case RegionSounds_FieldIndex.Sounds:
+                        return Sounds;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -206,6 +320,12 @@ namespace Mutagen.Bethesda.Starfield
                 RegionSounds_FieldIndex enu = (RegionSounds_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionSounds_FieldIndex.Music:
+                        this.Music = ex;
+                        break;
+                    case RegionSounds_FieldIndex.Sounds:
+                        this.Sounds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionSound.ErrorMask?>>?>(ex, null);
+                        break;
                     default:
                         base.SetNthException(index, ex);
                         break;
@@ -217,6 +337,12 @@ namespace Mutagen.Bethesda.Starfield
                 RegionSounds_FieldIndex enu = (RegionSounds_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionSounds_FieldIndex.Music:
+                        this.Music = (Exception?)obj;
+                        break;
+                    case RegionSounds_FieldIndex.Sounds:
+                        this.Sounds = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionSound.ErrorMask?>>?>)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -226,6 +352,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Music != null) return true;
+                if (Sounds != null) return true;
                 return false;
             }
             #endregion
@@ -252,6 +380,27 @@ namespace Mutagen.Bethesda.Starfield
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
+                {
+                    sb.AppendItem(Music, "Music");
+                }
+                if (Sounds is {} SoundsItem)
+                {
+                    sb.AppendLine("Sounds =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(SoundsItem.Overall);
+                        if (SoundsItem.Specific != null)
+                        {
+                            foreach (var subItem in SoundsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -260,6 +409,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Music = this.Music.Combine(rhs.Music);
+                ret.Sounds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionSound.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Sounds?.Overall, rhs.Sounds?.Overall), Noggog.ExceptionExt.Combine(this.Sounds?.Specific, rhs.Sounds?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -281,15 +432,28 @@ namespace Mutagen.Bethesda.Starfield
             RegionData.TranslationMask,
             ITranslationMask
         {
+            #region Members
+            public bool Music;
+            public RegionSound.TranslationMask? Sounds;
+            #endregion
+
             #region Ctors
             public TranslationMask(
                 bool defaultOn,
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
+                this.Music = defaultOn;
             }
 
             #endregion
+
+            protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
+            {
+                base.GetCrystal(ret);
+                ret.Add((Music, null));
+                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal()));
+            }
 
             public static implicit operator TranslationMask(bool defaultOn)
             {
@@ -297,6 +461,11 @@ namespace Mutagen.Bethesda.Starfield
             }
 
         }
+        #endregion
+
+        #region Mutagen
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => RegionSoundsCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => RegionSoundsSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
@@ -356,18 +525,24 @@ namespace Mutagen.Bethesda.Starfield
 
     #region Interface
     public partial interface IRegionSounds :
+        IFormLinkContainer,
         ILoquiObjectSetter<IRegionSounds>,
         IRegionData,
         IRegionSoundsGetter
     {
+        new IFormLinkNullable<IMusicTypeGetter> Music { get; set; }
+        new ExtendedList<RegionSound> Sounds { get; }
     }
 
     public partial interface IRegionSoundsGetter :
         IRegionDataGetter,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<IRegionSoundsGetter>
     {
         static new ILoquiRegistration StaticRegistration => RegionSounds_Registration.Instance;
+        IFormLinkNullableGetter<IMusicTypeGetter> Music { get; }
+        IReadOnlyList<IRegionSoundGetter> Sounds { get; }
 
     }
 
@@ -514,6 +689,8 @@ namespace Mutagen.Bethesda.Starfield
     {
         Flags = 0,
         Priority = 1,
+        Music = 2,
+        Sounds = 3,
     }
     #endregion
 
@@ -524,9 +701,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 0;
+        public const ushort AdditionalFieldCount = 2;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 4;
 
         public static readonly Type MaskType = typeof(RegionSounds.Mask<>);
 
@@ -556,8 +733,14 @@ namespace Mutagen.Bethesda.Starfield
         public static RecordTriggerSpecs TriggerSpecs => _recordSpecs.Value;
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
-            var all = RecordCollection.Factory(RecordTypes.RDAT);
-            return new RecordTriggerSpecs(allRecordTypes: all);
+            var triggers = RecordCollection.Factory(RecordTypes.RDAT);
+            var all = RecordCollection.Factory(
+                RecordTypes.RDAT,
+                RecordTypes.RDMO,
+                RecordTypes.RDSN);
+            return new RecordTriggerSpecs(
+                allRecordTypes: all,
+                triggeringRecordTypes: triggers);
         });
         public static readonly Type BinaryWriteTranslation = typeof(RegionSoundsBinaryWriteTranslation);
         #region Interface
@@ -599,6 +782,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IRegionSounds item)
         {
             ClearPartial();
+            item.Music.Clear();
+            item.Sounds.Clear();
             base.Clear(item);
         }
         
@@ -611,6 +796,8 @@ namespace Mutagen.Bethesda.Starfield
         public void RemapLinks(IRegionSounds obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
+            obj.Music.Relink(mapping);
+            obj.Sounds.RemapLinks(mapping);
         }
         
         #endregion
@@ -667,6 +854,11 @@ namespace Mutagen.Bethesda.Starfield
             RegionSounds.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Music = item.Music.Equals(rhs.Music);
+            ret.Sounds = item.Sounds.CollectionEqualsHelper(
+                rhs.Sounds,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -716,6 +908,24 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
+            if (printMask?.Music ?? true)
+            {
+                sb.AppendItem(item.Music.FormKeyNullable, "Music");
+            }
+            if (printMask?.Sounds?.Overall ?? true)
+            {
+                sb.AppendLine("Sounds =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.Sounds)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
+            }
         }
         
         public static RegionSounds_FieldIndex ConvertFieldIndex(RegionData_FieldIndex index)
@@ -739,6 +949,14 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IRegionDataGetter)lhs, (IRegionDataGetter)rhs, equalsMask)) return false;
+            if ((equalsMask?.GetShouldTranslate((int)RegionSounds_FieldIndex.Music) ?? true))
+            {
+                if (!lhs.Music.Equals(rhs.Music)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)RegionSounds_FieldIndex.Sounds) ?? true))
+            {
+                if (!lhs.Sounds.SequenceEqual(rhs.Sounds, (l, r) => ((RegionSoundCommon)((IRegionSoundGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)RegionSounds_FieldIndex.Sounds)))) return false;
+            }
             return true;
         }
         
@@ -756,6 +974,11 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IRegionSoundsGetter item)
         {
             var hash = new HashCode();
+            hash.Add(item.Music);
+            foreach (var subItem in item.Sounds)
+            {
+                hash.Add(subItem);
+            }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -779,6 +1002,14 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
+            }
+            if (FormLinkInformation.TryFactory(obj.Music, out var MusicInfo))
+            {
+                yield return MusicInfo;
+            }
+            foreach (var item in obj.Sounds.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
             }
             yield break;
         }
@@ -804,6 +1035,34 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
+            if ((copyMask?.GetShouldTranslate((int)RegionSounds_FieldIndex.Music) ?? true))
+            {
+                item.Music.SetTo(rhs.Music.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)RegionSounds_FieldIndex.Sounds) ?? true))
+            {
+                errorMask?.PushIndex((int)RegionSounds_FieldIndex.Sounds);
+                try
+                {
+                    item.Sounds.SetTo(
+                        rhs.Sounds
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,
@@ -920,6 +1179,32 @@ namespace Mutagen.Bethesda.Starfield
     {
         public new static readonly RegionSoundsBinaryWriteTranslation Instance = new();
 
+        public static void WriteRecordTypes(
+            IRegionSoundsGetter item,
+            MutagenWriter writer,
+            TypedWriteParams translationParams)
+        {
+            RegionDataBinaryWriteTranslation.WriteRecordTypes(
+                item: item,
+                writer: writer,
+                translationParams: translationParams);
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Music,
+                header: translationParams.ConvertToCustom(RecordTypes.RDMO));
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IRegionSoundGetter>.Instance.Write(
+                writer: writer,
+                items: item.Sounds,
+                transl: (MutagenWriter subWriter, IRegionSoundGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((RegionSoundBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
+        }
+
         public void Write(
             MutagenWriter writer,
             IRegionSoundsGetter item,
@@ -928,7 +1213,7 @@ namespace Mutagen.Bethesda.Starfield
             RegionDataBinaryWriteTranslation.WriteEmbedded(
                 item: item,
                 writer: writer);
-            RegionDataBinaryWriteTranslation.WriteRecordTypes(
+            WriteRecordTypes(
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
@@ -962,6 +1247,50 @@ namespace Mutagen.Bethesda.Starfield
     {
         public new static readonly RegionSoundsBinaryCreateTranslation Instance = new RegionSoundsBinaryCreateTranslation();
 
+        public static ParseResult FillBinaryRecordTypes(
+            IRegionSounds item,
+            MutagenFrame frame,
+            PreviousParse lastParsed,
+            Dictionary<RecordType, int>? recordParseCount,
+            RecordType nextRecordType,
+            int contentLength,
+            TypedParseParams translationParams = default)
+        {
+            nextRecordType = translationParams.ConvertToStandard(nextRecordType);
+            switch (nextRecordType.TypeInt)
+            {
+                case RecordTypeInts.RDMO:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Music");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Music.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)RegionSounds_FieldIndex.Music;
+                }
+                case RecordTypeInts.RDSN:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Sounds");
+                    item.Sounds.SetTo(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<RegionSound>.Instance.Parse(
+                            reader: frame,
+                            triggeringRecord: RegionSound_Registration.TriggerSpecs,
+                            translationParams: translationParams,
+                            transl: RegionSound.TryCreateFromBinary));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)RegionSounds_FieldIndex.Sounds;
+                }
+                default:
+                    return RegionDataBinaryCreateTranslation.FillBinaryRecordTypes(
+                        item: item,
+                        frame: frame,
+                        lastParsed: lastParsed,
+                        recordParseCount: recordParseCount,
+                        nextRecordType: nextRecordType,
+                        contentLength: contentLength,
+                        translationParams: translationParams.WithNoConverter());
+            }
+        }
+
     }
 
 }
@@ -994,6 +1323,7 @@ namespace Mutagen.Bethesda.Starfield
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => RegionSoundsCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => RegionSoundsBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -1006,6 +1336,11 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
+        #region Music
+        private int? _MusicLocation;
+        public IFormLinkNullableGetter<IMusicTypeGetter> Music => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IMusicTypeGetter>(_package, _recordData, _MusicLocation);
+        #endregion
+        public IReadOnlyList<IRegionSoundGetter> Sounds { get; private set; } = [];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1057,6 +1392,49 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
+        public override ParseResult FillRecordType(
+            OverlayStream stream,
+            int finalPos,
+            int offset,
+            RecordType type,
+            PreviousParse lastParsed,
+            Dictionary<RecordType, int>? recordParseCount,
+            TypedParseParams translationParams = default)
+        {
+            type = translationParams.ConvertToStandard(type);
+            switch (type.TypeInt)
+            {
+                case RecordTypeInts.RDMO:
+                {
+                    _MusicLocation = (stream.Position - offset);
+                    return (int)RegionSounds_FieldIndex.Music;
+                }
+                case RecordTypeInts.RDSN:
+                {
+                    this.Sounds = BinaryOverlayList.FactoryByArray<IRegionSoundGetter>(
+                        mem: stream.RemainingMemory,
+                        package: _package,
+                        translationParams: translationParams,
+                        getter: (s, p, recConv) => RegionSoundBinaryOverlay.RegionSoundFactory(new OverlayStream(s, p), p, recConv),
+                        locs: ParseRecordLocations(
+                            stream: stream,
+                            trigger: RegionSound_Registration.TriggerSpecs,
+                            triggersAlwaysAreNewRecords: true,
+                            constants: _package.MetaData.Constants.SubConstants,
+                            skipHeader: false));
+                    return (int)RegionSounds_FieldIndex.Sounds;
+                }
+                default:
+                    return base.FillRecordType(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset,
+                        type: type,
+                        lastParsed: lastParsed,
+                        recordParseCount: recordParseCount,
+                        translationParams: translationParams.WithNoConverter());
+            }
+        }
         #region To String
 
         public override void Print(

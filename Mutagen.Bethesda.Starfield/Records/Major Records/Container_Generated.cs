@@ -325,6 +325,20 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
+        #region AttachParentSlotValues
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<AttachParentSlotValue>? _AttachParentSlotValues;
+        public ExtendedList<AttachParentSlotValue>? AttachParentSlotValues
+        {
+            get => this._AttachParentSlotValues;
+            set => this._AttachParentSlotValues = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IAttachParentSlotValueGetter>? IContainerGetter.AttachParentSlotValues => _AttachParentSlotValues;
+        #endregion
+
+        #endregion
         #region OpenSound
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private SoundReference? _OpenSound;
@@ -401,6 +415,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NativeTerminal = initialValue;
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(initialValue, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(initialValue, []);
                 this.OpenSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.CloseSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.ContainsOnlyFilter = initialValue;
@@ -435,6 +450,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem NativeTerminal,
                 TItem Properties,
                 TItem AttachParentSlots,
+                TItem AttachParentSlotValues,
                 TItem OpenSound,
                 TItem CloseSound,
                 TItem ContainsOnlyFilter)
@@ -468,6 +484,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NativeTerminal = NativeTerminal;
                 this.Properties = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>(Properties, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
+                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(AttachParentSlotValues, []);
                 this.OpenSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(OpenSound, new SoundReference.Mask<TItem>(OpenSound));
                 this.CloseSound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(CloseSound, new SoundReference.Mask<TItem>(CloseSound));
                 this.ContainsOnlyFilter = ContainsOnlyFilter;
@@ -501,6 +518,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem NativeTerminal;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectProperty.Mask<TItem>?>>?>? Properties;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>? AttachParentSlotValues;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? OpenSound { get; set; }
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? CloseSound { get; set; }
             public TItem ContainsOnlyFilter;
@@ -536,6 +554,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.NativeTerminal, rhs.NativeTerminal)) return false;
                 if (!object.Equals(this.Properties, rhs.Properties)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
+                if (!object.Equals(this.AttachParentSlotValues, rhs.AttachParentSlotValues)) return false;
                 if (!object.Equals(this.OpenSound, rhs.OpenSound)) return false;
                 if (!object.Equals(this.CloseSound, rhs.CloseSound)) return false;
                 if (!object.Equals(this.ContainsOnlyFilter, rhs.ContainsOnlyFilter)) return false;
@@ -563,6 +582,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.NativeTerminal);
                 hash.Add(this.Properties);
                 hash.Add(this.AttachParentSlots);
+                hash.Add(this.AttachParentSlotValues);
                 hash.Add(this.OpenSound);
                 hash.Add(this.CloseSound);
                 hash.Add(this.ContainsOnlyFilter);
@@ -679,6 +699,18 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.AttachParentSlotValues != null)
+                {
+                    if (!eval(this.AttachParentSlotValues.Overall)) return false;
+                    if (this.AttachParentSlotValues.Specific != null)
+                    {
+                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -807,6 +839,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (this.AttachParentSlotValues != null)
+                {
+                    if (eval(this.AttachParentSlotValues.Overall)) return true;
+                    if (this.AttachParentSlotValues.Specific != null)
+                    {
+                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (OpenSound != null)
                 {
                     if (eval(this.OpenSound.Overall)) return true;
@@ -930,6 +974,21 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
+                        }
+                    }
+                }
+                if (AttachParentSlotValues != null)
+                {
+                    obj.AttachParentSlotValues = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>?>(eval(this.AttachParentSlotValues.Overall), []);
+                    if (AttachParentSlotValues.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>();
+                        obj.AttachParentSlotValues.Specific = l;
+                        foreach (var item in AttachParentSlotValues.Specific)
+                        {
+                            MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
                         }
                     }
                 }
@@ -1126,6 +1185,25 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
+                    if ((printMask?.AttachParentSlotValues?.Overall ?? true)
+                        && AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                    {
+                        sb.AppendLine("AttachParentSlotValues =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(AttachParentSlotValuesItem.Overall);
+                            if (AttachParentSlotValuesItem.Specific != null)
+                            {
+                                foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if (printMask?.OpenSound?.Overall ?? true)
                     {
                         OpenSound?.Print(sb);
@@ -1168,6 +1246,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? NativeTerminal;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>? Properties;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>? AttachParentSlotValues;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? OpenSound;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? CloseSound;
             public Exception? ContainsOnlyFilter;
@@ -1217,6 +1296,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Properties;
                     case Container_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
+                    case Container_FieldIndex.AttachParentSlotValues:
+                        return AttachParentSlotValues;
                     case Container_FieldIndex.OpenSound:
                         return OpenSound;
                     case Container_FieldIndex.CloseSound:
@@ -1289,6 +1370,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Container_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case Container_FieldIndex.AttachParentSlotValues:
+                        this.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(ex, null);
                         break;
                     case Container_FieldIndex.OpenSound:
                         this.OpenSound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
@@ -1367,6 +1451,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Container_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
+                    case Container_FieldIndex.AttachParentSlotValues:
+                        this.AttachParentSlotValues = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>)obj;
+                        break;
                     case Container_FieldIndex.OpenSound:
                         this.OpenSound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
@@ -1404,6 +1491,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (NativeTerminal != null) return true;
                 if (Properties != null) return true;
                 if (AttachParentSlots != null) return true;
+                if (AttachParentSlotValues != null) return true;
                 if (OpenSound != null) return true;
                 if (CloseSound != null) return true;
                 if (ContainsOnlyFilter != null) return true;
@@ -1574,6 +1662,24 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                {
+                    sb.AppendLine("AttachParentSlotValues =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(AttachParentSlotValuesItem.Overall);
+                        if (AttachParentSlotValuesItem.Specific != null)
+                        {
+                            foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
                 OpenSound?.Print(sb);
                 CloseSound?.Print(sb);
                 {
@@ -1606,6 +1712,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.NativeTerminal = this.NativeTerminal.Combine(rhs.NativeTerminal);
                 ret.Properties = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectProperty.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Properties?.Overall, rhs.Properties?.Overall), Noggog.ExceptionExt.Combine(this.Properties?.Specific, rhs.Properties?.Specific));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
+                ret.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Overall, rhs.AttachParentSlotValues?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Specific, rhs.AttachParentSlotValues?.Specific));
                 ret.OpenSound = this.OpenSound.Combine(rhs.OpenSound, (l, r) => l.Combine(r));
                 ret.CloseSound = this.CloseSound.Combine(rhs.CloseSound, (l, r) => l.Combine(r));
                 ret.ContainsOnlyFilter = this.ContainsOnlyFilter.Combine(rhs.ContainsOnlyFilter);
@@ -1650,6 +1757,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool NativeTerminal;
             public ObjectProperty.TranslationMask? Properties;
             public bool AttachParentSlots;
+            public AttachParentSlotValue.TranslationMask? AttachParentSlotValues;
             public SoundReference.TranslationMask? OpenSound;
             public SoundReference.TranslationMask? CloseSound;
             public bool ContainsOnlyFilter;
@@ -1698,6 +1806,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NativeTerminal, null));
                 ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
                 ret.Add((AttachParentSlots, null));
+                ret.Add((AttachParentSlotValues == null ? DefaultOn : !AttachParentSlotValues.GetCrystal().CopyNothing, AttachParentSlotValues?.GetCrystal()));
                 ret.Add((OpenSound != null ? OpenSound.OnOverall : DefaultOn, OpenSound?.GetCrystal()));
                 ret.Add((CloseSound != null ? CloseSound.OnOverall : DefaultOn, CloseSound?.GetCrystal()));
                 ret.Add((ContainsOnlyFilter, null));
@@ -1911,6 +2020,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<ITerminalMenuGetter> NativeTerminal { get; set; }
         new ExtendedList<ObjectProperty>? Properties { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
+        new ExtendedList<AttachParentSlotValue>? AttachParentSlotValues { get; set; }
         new SoundReference? OpenSound { get; set; }
         new SoundReference? CloseSound { get; set; }
         new IFormLinkNullable<IFormListGetter> ContainsOnlyFilter { get; set; }
@@ -2002,6 +2112,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<ITerminalMenuGetter> NativeTerminal { get; }
         IReadOnlyList<IObjectPropertyGetter>? Properties { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
+        IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; }
         ISoundReferenceGetter? OpenSound { get; }
         ISoundReferenceGetter? CloseSound { get; }
         IFormLinkNullableGetter<IFormListGetter> ContainsOnlyFilter { get; }
@@ -2206,9 +2317,10 @@ namespace Mutagen.Bethesda.Starfield
         NativeTerminal = 25,
         Properties = 26,
         AttachParentSlots = 27,
-        OpenSound = 28,
-        CloseSound = 29,
-        ContainsOnlyFilter = 30,
+        AttachParentSlotValues = 28,
+        OpenSound = 29,
+        CloseSound = 30,
+        ContainsOnlyFilter = 31,
     }
     #endregion
 
@@ -2219,9 +2331,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 22;
+        public const ushort AdditionalFieldCount = 23;
 
-        public const ushort FieldCount = 31;
+        public const ushort FieldCount = 32;
 
         public static readonly Type MaskType = typeof(Container.Mask<>);
 
@@ -2287,6 +2399,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.NTRM,
                 RecordTypes.PRPS,
                 RecordTypes.APPR,
+                RecordTypes.APGD,
                 RecordTypes.STOP,
                 RecordTypes.WED0,
                 RecordTypes.WED1,
@@ -2354,6 +2467,7 @@ namespace Mutagen.Bethesda.Starfield
             item.NativeTerminal.Clear();
             item.Properties = null;
             item.AttachParentSlots = null;
+            item.AttachParentSlotValues = null;
             item.OpenSound = null;
             item.CloseSound = null;
             item.ContainsOnlyFilter.Clear();
@@ -2387,6 +2501,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.NativeTerminal.Relink(mapping);
             obj.Properties?.RemapLinks(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
+            obj.AttachParentSlotValues?.RemapLinks(mapping);
             obj.OpenSound?.RemapLinks(mapping);
             obj.CloseSound?.RemapLinks(mapping);
             obj.ContainsOnlyFilter.Relink(mapping);
@@ -2553,6 +2668,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.AttachParentSlots = item.AttachParentSlots.CollectionEqualsHelper(
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
+                include);
+            ret.AttachParentSlotValues = item.AttachParentSlotValues.CollectionEqualsHelper(
+                rhs.AttachParentSlotValues,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.OpenSound = EqualsMaskHelper.EqualsHelper(
                 item.OpenSound,
@@ -2762,6 +2881,21 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
+            if ((printMask?.AttachParentSlotValues?.Overall ?? true)
+                && item.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            {
+                sb.AppendLine("AttachParentSlotValues =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in AttachParentSlotValuesItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
+            }
             if ((printMask?.OpenSound?.Overall ?? true)
                 && item.OpenSound is {} OpenSoundItem)
             {
@@ -2934,6 +3068,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Container_FieldIndex.AttachParentSlotValues) ?? true))
+            {
+                if (!lhs.AttachParentSlotValues.SequenceEqualNullable(rhs.AttachParentSlotValues, (l, r) => ((AttachParentSlotValueCommon)((IAttachParentSlotValueGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Container_FieldIndex.AttachParentSlotValues)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Container_FieldIndex.OpenSound) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.OpenSound, rhs.OpenSound, out var lhsOpenSound, out var rhsOpenSound, out var isOpenSoundEqual))
@@ -3055,6 +3193,13 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
+            if (item.AttachParentSlotValues is {} AttachParentSlotValuesitem)
+            {
+                foreach (var subItem in AttachParentSlotValuesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.OpenSound is {} OpenSounditem)
             {
                 hash.Add(OpenSounditem);
@@ -3170,6 +3315,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.AttachParentSlots is {} AttachParentSlotsItem)
             {
                 foreach (var item in AttachParentSlotsItem)
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
+            }
+            if (obj.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            {
+                foreach (var item in AttachParentSlotValuesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -3665,6 +3817,38 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
+            if ((copyMask?.GetShouldTranslate((int)Container_FieldIndex.AttachParentSlotValues) ?? true))
+            {
+                errorMask?.PushIndex((int)Container_FieldIndex.AttachParentSlotValues);
+                try
+                {
+                    if ((rhs.AttachParentSlotValues != null))
+                    {
+                        item.AttachParentSlotValues = 
+                            rhs.AttachParentSlotValues
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<AttachParentSlotValue>();
+                    }
+                    else
+                    {
+                        item.AttachParentSlotValues = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)Container_FieldIndex.OpenSound) ?? true))
             {
                 errorMask?.PushIndex((int)Container_FieldIndex.OpenSound);
@@ -4032,6 +4216,18 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotValueGetter>.Instance.Write(
+                writer: writer,
+                items: item.AttachParentSlotValues,
+                recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
+                transl: (MutagenWriter subWriter, IAttachParentSlotValueGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((AttachParentSlotValueBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             using (HeaderExport.Subrecord(writer, RecordTypes.STOP)) { }
             if (item.OpenSound is {} OpenSoundItem)
             {
@@ -4328,6 +4524,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Container_FieldIndex.AttachParentSlots;
                 }
+                case RecordTypeInts.APGD:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotValues");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.AttachParentSlotValues = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotValue>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: AttachParentSlotValue.TryCreateFromBinary)
+                        .CastExtendedList<AttachParentSlotValue>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Container_FieldIndex.AttachParentSlotValues;
+                }
                 case RecordTypeInts.STOP:
                 {
                     frame.ReadSubrecord();
@@ -4491,6 +4699,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         public IReadOnlyList<IObjectPropertyGetter>? Properties { get; private set; }
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
+        public IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; private set; }
         public ISoundReferenceGetter? OpenSound { get; private set; }
         public ISoundReferenceGetter? CloseSound { get; private set; }
         #region ContainsOnlyFilter
@@ -4716,6 +4925,16 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)Container_FieldIndex.AttachParentSlots;
+                }
+                case RecordTypeInts.APGD:
+                {
+                    this.AttachParentSlotValues = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotValueGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 8,
+                        getter: (s, p) => AttachParentSlotValueBinaryOverlay.AttachParentSlotValueFactory(s, p));
+                    return (int)Container_FieldIndex.AttachParentSlotValues;
                 }
                 case RecordTypeInts.STOP:
                 {

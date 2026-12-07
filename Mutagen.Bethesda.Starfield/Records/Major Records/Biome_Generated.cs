@@ -4349,14 +4349,9 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.GroundLayerNormal,
                 header: translationParams.ConvertToCustom(RecordTypes.TX16),
                 binaryType: StringBinaryType.NullTerminate);
-            var TerrainSettingsItem = item.TerrainSettings;
-            using (HeaderExport.Subrecord(writer, RecordTypes.BTPS))
-            {
-                ((BiomeBTPSBinaryWriteTranslation)((IBinaryItem)TerrainSettingsItem).BinaryWriteTranslator).Write(
-                    item: TerrainSettingsItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            BiomeBinaryWriteTranslation.WriteBinaryTerrainSettings(
+                writer: writer,
+                item: item);
             var DistantViewItem = item.DistantView;
             using (HeaderExport.Subrecord(writer, RecordTypes.BDFS))
             {
@@ -4382,6 +4377,19 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.ScanWorldspaceMultGlobal,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM4));
+        }
+
+        public static partial void WriteBinaryTerrainSettingsCustom(
+            MutagenWriter writer,
+            IBiomeGetter item);
+
+        public static void WriteBinaryTerrainSettings(
+            MutagenWriter writer,
+            IBiomeGetter item)
+        {
+            WriteBinaryTerrainSettingsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -4765,9 +4773,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BTPS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TerrainSettings");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength; // Skip header
-                    item.TerrainSettings = Mutagen.Bethesda.Starfield.BiomeBTPS.CreateFromBinary(frame: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "TerrainSettings");
+                    BiomeBinaryCreateTranslation.FillBinaryTerrainSettingsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Biome_FieldIndex.TerrainSettings;
                 }
@@ -4825,6 +4835,11 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryTerrainSettingsCustom(
+            MutagenFrame frame,
+            IBiomeInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -4965,8 +4980,12 @@ namespace Mutagen.Bethesda.Starfield
         public String? GroundLayerNormal => _GroundLayerNormalLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _GroundLayerNormalLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region TerrainSettings
-        private IBiomeBTPSGetter? _TerrainSettings;
-        public IBiomeBTPSGetter TerrainSettings => _TerrainSettings ?? new BiomeBTPS();
+        partial void TerrainSettingsCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial IBiomeBTPSGetter GetTerrainSettingsCustom();
+        public IBiomeBTPSGetter TerrainSettings => GetTerrainSettingsCustom();
         #endregion
         #region DistantView
         private IBiomeDistantViewGetter? _DistantView;
@@ -5299,11 +5318,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BTPS:
                 {
-                    stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                    this._TerrainSettings = BiomeBTPSBinaryOverlay.BiomeBTPSFactory(
-                        stream: stream,
-                        package: _package,
-                        translationParams: translationParams.DoNotShortCircuit());
+                    TerrainSettingsCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)Biome_FieldIndex.TerrainSettings;
                 }
                 case RecordTypeInts.BDFS:

@@ -1612,6 +1612,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     public IReadOnlyList<IAComponentGetter> Components => _primary.Components;
     public IReadOnlyList<IWorldspaceGridReferenceGetter> LargeReferences => _primary.LargeReferences;
     public ITranslatedStringGetter? Name => _primary.Name;
+    public P2Int16? FixedDimensionsCenterCell => _primary.FixedDimensionsCenterCell;
     public IFormLinkNullableGetter<ILocationGetter> EncounterLocation => _primary.EncounterLocation;
     public IFormLinkNullableGetter<ILocationGetter> Location => _primary.Location;
     public IFormLinkNullableGetter<IBiomeGetter> Biome => _primary.Biome;
@@ -1642,6 +1643,7 @@ internal class MergedWorldspace : IWorldspaceGetter
     public IReadOnlyList<P2Int16>? CellWaterHeightLocations => _primary.CellWaterHeightLocations;
     public IReadOnlyList<Single>? WaterHeights => _primary.WaterHeights;
     public Worldspace.NavmeshToolFlag? NavmeshToolFlags => _primary.NavmeshToolFlags;
+    public IWorldspaceDefaultLevelDataGetter? DefaultLevelData => _primary.DefaultLevelData;
     public IReadOnlyList<UInt32>? OffsetData => _primary.OffsetData;
     public IReadOnlyList<UInt32>? CellSizeData => _primary.CellSizeData;
     public ICellGetter? TopCell => _primary.TopCell;

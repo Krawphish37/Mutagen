@@ -1,0 +1,351 @@
+using System.Text;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Meta;
+using Mutagen.Bethesda.Starfield;
+using Noggog;
+using Shouldly;
+using Xunit;
+using static Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield.StarfieldTestRecords;
+
+namespace Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield;
+
+// Subrecords the game's loaders read that no plugin in the Data folder has (review roundtrip/overnight/ue). Each is
+// written from an object, checked in the bytes as the loader reads it, and read back with both readers.
+public class GameReadSubrecordTests
+{
+    private static FormKey Key(uint id) => new(TestModKey, id);
+    private static byte[] Floats(params float[] values) => values.SelectMany(BitConverter.GetBytes).ToArray();
+    private static byte[] U32(uint value) => BitConverter.GetBytes(value);
+    private static byte[] Cat(params byte[][] parts) => parts.SelectMany(x => x).ToArray();
+    private static byte[] Zstring(string s) => Encoding.ASCII.GetBytes(s + "\0");
+
+    private static MajorRecordFrame Written(IBinaryItem item) => GameConstants.Starfield.MajorRecord(Write(w => item.WriteToBinary(w)));
+    private static byte[] Sub(MajorRecordFrame record, string sig) => record.FindSubrecord(new RecordType(sig)).Content.ToArray();
+    private static byte[][] Subs(MajorRecordFrame record, string sig) =>
+        record.EnumerateSubrecords().Where(s => s.RecordType.Type == sig).Select(s => s.Content.ToArray()).ToArray();
+    private static byte[] All(MajorRecordFrame record) => record.HeaderAndContentData.ToArray();
+
+    [Fact]
+    public void Furniture_NAM0_And_APGD()
+    {
+        var furniture = new Furniture(Key(0x800), StarfieldRelease.Starfield) { DisabledEntryPoints = 0x00030000 };
+        var value = new AttachParentSlotValue { Value = 9 };
+        value.Keyword.SetTo(Key(0x111));
+        furniture.AttachParentSlotValues = new() { value };
+        var written = Written(furniture);
+        Sub(written, "NAM0").ShouldBe(U32(0x00030000));
+        Sub(written, "APGD").ShouldBe(Cat(U32(0x111), U32(9)));
+        foreach (var read in ReadBoth<IFurnitureGetter>(All(written), f => Furniture.CreateFromBinary(f), (s, p) => FurnitureBinaryOverlay.FurnitureFactory(s, p)))
+        {
+            read.DisabledEntryPoints.ShouldBe(0x00030000u);
+            var one = read.AttachParentSlotValues.ShouldNotBeNull().ShouldHaveSingleItem();
+            one.Keyword.FormKey.ID.ShouldBe(0x111u);
+            one.Value.ShouldBe(9u);
+        }
+    }
+
+    [Fact]
+    public void Npc_CRET_And_Quest_XNAM()
+    {
+        var npc = new Npc(Key(0x800), StarfieldRelease.Starfield) { CRET = 0x01020304 };
+        var written = Written(npc);
+        Sub(written, "CRET").ShouldBe(U32(0x01020304));
+        foreach (var read in ReadBoth<INpcGetter>(All(written), f => Npc.CreateFromBinary(f), (s, p) => NpcBinaryOverlay.NpcFactory(s, p)))
+        {
+            read.CRET.ShouldBe(0x01020304u);
+        }
+
+        var quest = new Quest(Key(0x801), StarfieldRelease.Starfield);
+        quest.QuestCompletionXp.SetTo(Key(0x222));
+        var writtenQuest = Written(quest);
+        Sub(writtenQuest, "XNAM").ShouldBe(U32(0x222));
+        foreach (var read in ReadBoth<IQuestGetter>(All(writtenQuest), f => Quest.CreateFromBinary(f), (s, p) => QuestBinaryOverlay.QuestFactory(s, p)))
+        {
+            read.QuestCompletionXp.FormKey.ID.ShouldBe(0x222u);
+        }
+    }
+
+    // JNAM sits between BDST and BDED: its presence is what the game takes
+    [Fact]
+    public void Planet_JNAM_InsideTheBodyBlock()
+    {
+        var planet = new Planet(Key(0x800), StarfieldRelease.Starfield) { DynamicData = 0 };
+        var written = Written(planet);
+        var sigs = written.EnumerateSubrecords().Select(s => s.RecordType.Type).ToList();
+        sigs.IndexOf("JNAM").ShouldBeGreaterThan(sigs.IndexOf("BDST"));
+        sigs.IndexOf("JNAM").ShouldBeLessThan(sigs.IndexOf("BDED"));
+        Sub(written, "JNAM").ShouldBe(new byte[] { 0 });
+        foreach (var read in ReadBoth<IPlanetGetter>(All(written), f => Planet.CreateFromBinary(f), (s, p) => PlanetBinaryOverlay.PlanetFactory(s, p)))
+        {
+            read.DynamicData.ShouldBe((byte)0);
+        }
+        var without = Written(new Planet(Key(0x801), StarfieldRelease.Starfield));
+        without.EnumerateSubrecords().Any(s => s.RecordType.Type == "JNAM").ShouldBeFalse();
+    }
+
+    [Fact]
+    public void SnapTemplate_HNAM_And_GNAM()
+    {
+        var template = new SnapTemplate(Key(0x800), StarfieldRelease.Starfield) { OriginOverride = new P3Float(1, 2, 3) };
+        template.SnapTemplateBehavior.SetTo(Key(0x111));
+        var written = Written(template);
+        Sub(written, "HNAM").ShouldBe(U32(0x111));
+        Sub(written, "GNAM").ShouldBe(Floats(1, 2, 3));
+        foreach (var read in ReadBoth<ISnapTemplateGetter>(All(written), f => SnapTemplate.CreateFromBinary(f), (s, p) => SnapTemplateBinaryOverlay.SnapTemplateFactory(s, p)))
+        {
+            read.SnapTemplateBehavior.FormKey.ID.ShouldBe(0x111u);
+            read.OriginOverride.ShouldBe(new P3Float(1, 2, 3));
+        }
+    }
+
+    // WLEV is a pair: four bytes (north-west cell and size), then one byte a cell
+    [Fact]
+    public void Worldspace_WCTR_And_TheWLEVPair()
+    {
+        var world = new Worldspace(Key(0x800), StarfieldRelease.Starfield)
+        {
+            FixedDimensionsCenterCell = new P2Int16(-3, 4),
+            DefaultLevelData = new WorldspaceDefaultLevelData
+            {
+                NorthWestCellX = -2,
+                NorthWestCellY = 5,
+                Width = 3,
+                Height = 2,
+                CellData = new byte[] { 1, 2, 3, 4, 5, 9 },
+            },
+        };
+        var written = Written(world);
+        Sub(written, "WCTR").ShouldBe(new byte[] { 0xFD, 0xFF, 0x04, 0x00 });
+        var wlev = Subs(written, "WLEV");
+        wlev.Length.ShouldBe(2);
+        wlev[0].ShouldBe(new byte[] { 0xFE, 0x05, 0x03, 0x02 });
+        wlev[1].ShouldBe(new byte[] { 1, 2, 3, 4, 5, 9 });
+        var sigs = written.EnumerateSubrecords().Select(s => s.RecordType.Type).ToList();
+        (sigs.LastIndexOf("WLEV") - sigs.IndexOf("WLEV")).ShouldBe(1);
+        foreach (var read in ReadBoth<IWorldspaceGetter>(All(written), f => Worldspace.CreateFromBinary(f), (s, p) => WorldspaceBinaryOverlay.WorldspaceFactory(s, p)))
+        {
+            read.FixedDimensionsCenterCell.ShouldBe(new P2Int16(-3, 4));
+            var level = read.DefaultLevelData.ShouldNotBeNull();
+            level.NorthWestCellX.ShouldBe((sbyte)-2);
+            level.NorthWestCellY.ShouldBe((sbyte)5);
+            level.Width.ShouldBe((byte)3);
+            level.Height.ShouldBe((byte)2);
+            level.CellData.ToArray().ShouldBe(new byte[] { 1, 2, 3, 4, 5, 9 });
+        }
+    }
+
+    [Fact]
+    public void IdleAnimation_NNAM_Resource_ENAM_Message_ICON_SNAM()
+    {
+        var idle = new IdleAnimation(Key(0x800), StarfieldRelease.Starfield) { NameUnlocalized = "Wave" };
+        var writtenIdle = Written(idle);
+        Sub(writtenIdle, "NNAM").ShouldBe(Zstring("Wave"));
+        foreach (var read in ReadBoth<IIdleAnimationGetter>(All(writtenIdle), f => IdleAnimation.CreateFromBinary(f), (s, p) => IdleAnimationBinaryOverlay.IdleAnimationFactory(s, p)))
+        {
+            read.NameUnlocalized.ShouldBe("Wave");
+        }
+
+        var resource = new Resource(Key(0x801), StarfieldRelease.Starfield) { VeinsHaveRoundedEndPoints = true };
+        var writtenResource = Written(resource);
+        Sub(writtenResource, "ENAM").Length.ShouldBe(0);
+        foreach (var read in ReadBoth<IResourceGetter>(All(writtenResource), f => Resource.CreateFromBinary(f), (s, p) => ResourceBinaryOverlay.ResourceFactory(s, p)))
+        {
+            read.VeinsHaveRoundedEndPoints.ShouldBeTrue();
+        }
+        Written(new Resource(Key(0x802), StarfieldRelease.Starfield))
+            .EnumerateSubrecords().Any(s => s.RecordType.Type == "ENAM").ShouldBeFalse();
+
+        var message = new Message(Key(0x803), StarfieldRelease.Starfield) { Icon = "icons\\a.dds", Swf = "menu.swf" };
+        var writtenMessage = Written(message);
+        Sub(writtenMessage, "ICON").ShouldBe(Zstring("icons\\a.dds"));
+        Sub(writtenMessage, "SNAM").ShouldBe(Zstring("menu.swf"));
+        foreach (var read in ReadBoth<IMessageGetter>(All(writtenMessage), f => Message.CreateFromBinary(f), (s, p) => MessageBinaryOverlay.MessageFactory(s, p)))
+        {
+            read.Icon.ShouldBe("icons\\a.dds");
+            read.Swf.ShouldBe("menu.swf");
+        }
+    }
+
+    // FNAM: 15 strings (a 4-byte length that counts the terminator, nothing after a zero length) and 28 4-byte values
+    [Fact]
+    public void Star_GNAM_CNAM_FNAM_SNAM_HNAM()
+    {
+        var star = new Star(Key(0x800), StarfieldRelease.Starfield)
+        {
+            GalaxyData = new GalaxyData { StarId = 1, PrimaryPlanetId = 2, PlanetId = 3 },
+            OrbitedData = new StarOrbitedData { GravityWell = 1.5, MassInKg = 2, RadiusInKm = 3, SurfaceGravity = 4 },
+            GalaxyTableRow = new StarGalaxyTableRow
+            {
+                CatalogueId = "HD 1",
+                SpectralClass = "G2",
+                Magnitude = 4.5f,
+                InnerHabitableZone = 1,
+                OuterHabitableZone = 2,
+                HIP = 71683,
+                TemperatureInK = 5790,
+                Unknown1 = 0x11,
+            },
+        };
+        star.BinaryStar.SetTo(Key(0x111));
+        star.TimeOfDayData.SetTo(Key(0x222));
+        var written = Written(star);
+        Sub(written, "GNAM").ShouldBe(Cat(U32(1), U32(2), U32(3)));
+        Sub(written, "CNAM").ShouldBe(Cat(BitConverter.GetBytes(1.5), Floats(2, 3, 4)));
+        Sub(written, "SNAM").ShouldBe(U32(0x111));
+        Sub(written, "HNAM").ShouldBe(U32(0x222));
+        var fnam = Sub(written, "FNAM");
+        // 13 empty strings, "HD 1" and "G2" with their terminators, then the 28 values
+        fnam.Length.ShouldBe(15 * 4 + 5 + 3 + 28 * 4);
+        var strings = Cat(new byte[12], U32(5), Zstring("HD 1"), new byte[16], U32(3), Zstring("G2"), new byte[24]);
+        fnam.AsSpan(0, strings.Length).ToArray().ShouldBe(strings);
+        var values = fnam.AsSpan(strings.Length).ToArray();
+        BitConverter.ToSingle(values, 0).ShouldBe(4.5f);
+        BitConverter.ToUInt32(values, 4).ShouldBe(0x11u);
+        BitConverter.ToSingle(values, 8 * 4).ShouldBe(1f);
+        BitConverter.ToSingle(values, 12 * 4).ShouldBe(2f);
+        BitConverter.ToUInt32(values, 25 * 4).ShouldBe(71683u);
+        BitConverter.ToUInt32(values, 27 * 4).ShouldBe(5790u);
+        foreach (var read in ReadBoth<IStarGetter>(All(written), f => Star.CreateFromBinary(f), (s, p) => StarBinaryOverlay.StarFactory(s, p)))
+        {
+            read.GalaxyData.ShouldNotBeNull().PlanetId.ShouldBe(3u);
+            var orbited = read.OrbitedData.ShouldNotBeNull();
+            orbited.GravityWell.ShouldBe(1.5);
+            orbited.SurfaceGravity.ShouldBe(4f);
+            var row = read.GalaxyTableRow.ShouldNotBeNull();
+            row.CatalogueId.ShouldBe("HD 1");
+            row.SpectralClass.ShouldBe("G2");
+            row.Magnitude.ShouldBe(4.5f);
+            row.Unknown1.ShouldBe(0x11u);
+            row.InnerHabitableZone.ShouldBe(1f);
+            row.OuterHabitableZone.ShouldBe(2f);
+            row.HIP.ShouldBe(71683u);
+            row.TemperatureInK.ShouldBe(5790u);
+            read.BinaryStar.FormKey.ID.ShouldBe(0x111u);
+            read.TimeOfDayData.FormKey.ID.ShouldBe(0x222u);
+        }
+    }
+
+    [Fact]
+    public void PersistentIds_PRID_SixteenByteEntries()
+    {
+        var form = new PersistentIdsForm(Key(0x800), StarfieldRelease.Starfield);
+        var item = new PERSOldItem { PersistentIdHigh = 1, PersistentIdMiddle = 2, PersistentIdLow = 3 };
+        item.Record.SetTo(Key(0x111));
+        form.OldItems = new() { item };
+        var written = Written(form);
+        Sub(written, "PRID").ShouldBe(Cat(U32(0x111), U32(1), U32(2), U32(3)));
+        foreach (var read in ReadBoth<IPersistentIdsFormGetter>(All(written), f => PersistentIdsForm.CreateFromBinary(f), (s, p) => PersistentIdsFormBinaryOverlay.PersistentIdsFormFactory(s, p)))
+        {
+            var one = read.OldItems.ShouldNotBeNull().ShouldHaveSingleItem();
+            one.Record.FormKey.ID.ShouldBe(0x111u);
+            one.PersistentIdHigh.ShouldBe(1u);
+            one.PersistentIdMiddle.ShouldBe(2u);
+            one.PersistentIdLow.ShouldBe(3u);
+        }
+    }
+
+    // Region data follows its RDAT: type 4 (map) with RDMP, type 7 (sound) with RDMO and one RDSN a sound
+    [Fact]
+    public void Region_MapData_RDMP_SoundData_RDMO_RDSN()
+    {
+        var region = new Region(Key(0x800), StarfieldRelease.Starfield)
+        {
+            Map = new RegionMap { Name = "Plains" },
+            Sounds = new RegionSounds(),
+        };
+        region.Sounds.Music.SetTo(Key(0x111));
+        var sound = new RegionSound { Chance = 0.5f };
+        sound.Sound.SetTo(Key(0x222));
+        sound.Keywords.Add(Key(0x333).ToLink<IKeywordGetter>());
+        sound.Keywords.Add(Key(0x334).ToLink<IKeywordGetter>());
+        region.Sounds.Sounds.Add(sound);
+        region.Sounds.Sounds.Add(new RegionSound { Chance = 1f });
+        var written = Written(region);
+        var rdat = Subs(written, "RDAT");
+        rdat.Length.ShouldBe(2);
+        BitConverter.ToUInt32(rdat[0], 0).ShouldBe(4u);
+        BitConverter.ToUInt32(rdat[1], 0).ShouldBe(7u);
+        Sub(written, "RDMP").ShouldBe(Zstring("Plains"));
+        Sub(written, "RDMO").ShouldBe(U32(0x111));
+        var rdsn = Subs(written, "RDSN");
+        rdsn.Length.ShouldBe(2);
+        rdsn[0].ShouldBe(Cat(U32(0x222), U32(2), U32(0x333), U32(0x334), Floats(0.5f)));
+        rdsn[1].ShouldBe(Cat(U32(0), U32(0), Floats(1f)));
+        foreach (var read in ReadBoth<IRegionGetter>(All(written), f => Region.CreateFromBinary(f), (s, p) => RegionBinaryOverlay.RegionFactory(s, p)))
+        {
+            read.Weather.ShouldBeNull();
+            read.Map.ShouldNotBeNull().Name!.String.ShouldBe("Plains");
+            read.Map!.DataType.ShouldBe(RegionData.RegionDataType.Map);
+            var sounds = read.Sounds.ShouldNotBeNull();
+            sounds.Music.FormKey.ID.ShouldBe(0x111u);
+            sounds.Sounds.Count.ShouldBe(2);
+            sounds.Sounds[0].Sound.FormKey.ID.ShouldBe(0x222u);
+            sounds.Sounds[0].Keywords.Select(k => k.FormKey.ID).ShouldBe(new uint[] { 0x333, 0x334 });
+            sounds.Sounds[0].Chance.ShouldBe(0.5f);
+            sounds.Sounds[1].Keywords.Count.ShouldBe(0);
+            sounds.Sounds[1].Chance.ShouldBe(1f);
+        }
+    }
+
+    [Fact]
+    public void Components_BLUN_BLUS_LOD_APGD()
+    {
+        var form = new GenericBaseForm(Key(0x800), StarfieldRelease.Starfield);
+        form.Components.Add(new BlueprintComponent
+        {
+            Name = "Frontier",
+            BLUS = new()
+            {
+                new BlueprintComponentBLUSItem { Unknown1 = new P3Float(1, 2, 3), Unknown2 = new P3Float(4, 5, 6) },
+                new BlueprintComponentBLUSItem { Unknown1 = new P3Float(7, 8, 9), Unknown2 = new P3Float(10, 11, 12) },
+            },
+        });
+        form.Components.Add(new LodOwnerComponent
+        {
+            SettingsTemplate = "Impostor",
+            SettingsTemplateType = LodOwnerComponent.SettingsTemplateTypeEnum.Remeshing,
+            DistantLodLevelCount = 3,
+            DistantLodMeshes = new DistantLodMeshes { Level0 = "a.nif", Level3 = "d.nif" },
+        });
+        var slots = new AttachParentArrayComponent { SlotValues = new() };
+        var value = new AttachParentSlotValue { Value = 4 };
+        value.Keyword.SetTo(Key(0x111));
+        slots.SlotValues.Add(value);
+        form.Components.Add(slots);
+        var written = Written(form);
+        Sub(written, "BLUN").ShouldBe(Zstring("Frontier"));
+        Sub(written, "BLUS").ShouldBe(Floats(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12));
+        Sub(written, "LODD").ShouldBe(Zstring("Impostor"));
+        Sub(written, "LODP").ShouldBe(U32(2));
+        Sub(written, "LODL").ShouldBe(U32(3));
+        var mnam = Sub(written, "MNAM");
+        mnam.Length.ShouldBe(4 * 260);
+        mnam.AsSpan(0, 6).ToArray().ShouldBe(Zstring("a.nif"));
+        mnam.AsSpan(260, 260).ToArray().ShouldAllBe(b => b == 0);
+        mnam.AsSpan(3 * 260, 6).ToArray().ShouldBe(Zstring("d.nif"));
+        Sub(written, "APGD").ShouldBe(Cat(U32(0x111), U32(4)));
+        foreach (var read in ReadBoth<IGenericBaseFormGetter>(All(written), f => GenericBaseForm.CreateFromBinary(f), (s, p) => GenericBaseFormBinaryOverlay.GenericBaseFormFactory(s, p)))
+        {
+            var blueprint = read.Components.OfType<IBlueprintComponentGetter>().ShouldHaveSingleItem();
+            blueprint.Name.ShouldBe("Frontier");
+            var blus = blueprint.BLUS.ShouldNotBeNull();
+            blus.Count.ShouldBe(2);
+            blus[1].Unknown1.ShouldBe(new P3Float(7, 8, 9));
+            blus[1].Unknown2.ShouldBe(new P3Float(10, 11, 12));
+            var lod = read.Components.OfType<ILodOwnerComponentGetter>().ShouldHaveSingleItem();
+            lod.SettingsTemplate.ShouldBe("Impostor");
+            lod.SettingsTemplateType.ShouldBe(LodOwnerComponent.SettingsTemplateTypeEnum.Remeshing);
+            lod.DistantLodLevelCount.ShouldBe(3u);
+            var meshes = lod.DistantLodMeshes.ShouldNotBeNull();
+            meshes.Level0.ShouldBe("a.nif");
+            meshes.Level1.ShouldBe("");
+            meshes.Level3.ShouldBe("d.nif");
+            var one = read.Components.OfType<IAttachParentArrayComponentGetter>().ShouldHaveSingleItem().SlotValues.ShouldNotBeNull().ShouldHaveSingleItem();
+            one.Keyword.FormKey.ID.ShouldBe(0x111u);
+            one.Value.ShouldBe(4u);
+        }
+    }
+}

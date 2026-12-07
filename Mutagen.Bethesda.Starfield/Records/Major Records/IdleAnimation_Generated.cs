@@ -147,6 +147,11 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
         #endregion
+        #region NameUnlocalized
+        public String? NameUnlocalized { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? IIdleAnimationGetter.NameUnlocalized => this.NameUnlocalized;
+        #endregion
 
         #region To String
 
@@ -180,6 +185,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = initialValue;
                 this.AnimationFile = initialValue;
                 this.Name = initialValue;
+                this.NameUnlocalized = initialValue;
             }
 
             public Mask(
@@ -199,7 +205,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem PreviousAnimation,
                 TItem Flags,
                 TItem AnimationFile,
-                TItem Name)
+                TItem Name,
+                TItem NameUnlocalized)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -219,6 +226,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = Flags;
                 this.AnimationFile = AnimationFile;
                 this.Name = Name;
+                this.NameUnlocalized = NameUnlocalized;
             }
 
             #pragma warning disable CS8618
@@ -238,6 +246,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Flags;
             public TItem AnimationFile;
             public TItem Name;
+            public TItem NameUnlocalized;
             #endregion
 
             #region Equals
@@ -259,6 +268,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.AnimationFile, rhs.AnimationFile)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
+                if (!object.Equals(this.NameUnlocalized, rhs.NameUnlocalized)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -272,6 +282,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Flags);
                 hash.Add(this.AnimationFile);
                 hash.Add(this.Name);
+                hash.Add(this.NameUnlocalized);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -301,6 +312,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.AnimationFile)) return false;
                 if (!eval(this.Name)) return false;
+                if (!eval(this.NameUnlocalized)) return false;
                 return true;
             }
             #endregion
@@ -328,6 +340,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Flags)) return true;
                 if (eval(this.AnimationFile)) return true;
                 if (eval(this.Name)) return true;
+                if (eval(this.NameUnlocalized)) return true;
                 return false;
             }
             #endregion
@@ -365,6 +378,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Flags = eval(this.Flags);
                 obj.AnimationFile = eval(this.AnimationFile);
                 obj.Name = eval(this.Name);
+                obj.NameUnlocalized = eval(this.NameUnlocalized);
             }
             #endregion
 
@@ -430,6 +444,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Name, "Name");
                     }
+                    if (printMask?.NameUnlocalized ?? true)
+                    {
+                        sb.AppendItem(NameUnlocalized, "NameUnlocalized");
+                    }
                 }
             }
             #endregion
@@ -449,6 +467,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Flags;
             public Exception? AnimationFile;
             public Exception? Name;
+            public Exception? NameUnlocalized;
             #endregion
 
             #region IErrorMask
@@ -473,6 +492,8 @@ namespace Mutagen.Bethesda.Starfield
                         return AnimationFile;
                     case IdleAnimation_FieldIndex.Name:
                         return Name;
+                    case IdleAnimation_FieldIndex.NameUnlocalized:
+                        return NameUnlocalized;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -506,6 +527,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case IdleAnimation_FieldIndex.Name:
                         this.Name = ex;
+                        break;
+                    case IdleAnimation_FieldIndex.NameUnlocalized:
+                        this.NameUnlocalized = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -542,6 +566,9 @@ namespace Mutagen.Bethesda.Starfield
                     case IdleAnimation_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
+                    case IdleAnimation_FieldIndex.NameUnlocalized:
+                        this.NameUnlocalized = (Exception?)obj;
+                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -559,6 +586,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Flags != null) return true;
                 if (AnimationFile != null) return true;
                 if (Name != null) return true;
+                if (NameUnlocalized != null) return true;
                 return false;
             }
             #endregion
@@ -624,6 +652,9 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     sb.AppendItem(Name, "Name");
                 }
+                {
+                    sb.AppendItem(NameUnlocalized, "NameUnlocalized");
+                }
             }
             #endregion
 
@@ -640,6 +671,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.AnimationFile = this.AnimationFile.Combine(rhs.AnimationFile);
                 ret.Name = this.Name.Combine(rhs.Name);
+                ret.NameUnlocalized = this.NameUnlocalized.Combine(rhs.NameUnlocalized);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -670,6 +702,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Flags;
             public bool AnimationFile;
             public bool Name;
+            public bool NameUnlocalized;
             #endregion
 
             #region Ctors
@@ -685,6 +718,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Flags = defaultOn;
                 this.AnimationFile = defaultOn;
                 this.Name = defaultOn;
+                this.NameUnlocalized = defaultOn;
             }
 
             #endregion
@@ -700,6 +734,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Flags, null));
                 ret.Add((AnimationFile, null));
                 ret.Add((Name, null));
+                ret.Add((NameUnlocalized, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -863,6 +898,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
+        new String? NameUnlocalized { get; set; }
     }
 
     public partial interface IIdleAnimationInternal :
@@ -899,6 +935,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
+        String? NameUnlocalized { get; }
 
     }
 
@@ -1085,6 +1122,7 @@ namespace Mutagen.Bethesda.Starfield
         Flags = 14,
         AnimationFile = 15,
         Name = 16,
+        NameUnlocalized = 17,
     }
     #endregion
 
@@ -1095,9 +1133,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 8;
+        public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 18;
 
         public static readonly Type MaskType = typeof(IdleAnimation.Mask<>);
 
@@ -1139,7 +1177,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.ANAM,
                 RecordTypes.FNAM,
                 RecordTypes.GNAM,
-                RecordTypes.FULL);
+                RecordTypes.FULL,
+                RecordTypes.NNAM);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1192,6 +1231,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Flags = default;
             item.AnimationFile = default;
             item.Name = default;
+            item.NameUnlocalized = default;
             base.Clear(item);
         }
         
@@ -1290,6 +1330,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Flags = item.Flags == rhs.Flags;
             ret.AnimationFile = string.Equals(item.AnimationFile, rhs.AnimationFile);
             ret.Name = object.Equals(item.Name, rhs.Name);
+            ret.NameUnlocalized = string.Equals(item.NameUnlocalized, rhs.NameUnlocalized);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1386,6 +1427,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NameItem, "Name");
             }
+            if ((printMask?.NameUnlocalized ?? true)
+                && item.NameUnlocalized is {} NameUnlocalizedItem)
+            {
+                sb.AppendItem(NameUnlocalizedItem, "NameUnlocalized");
+            }
         }
         
         public static IdleAnimation_FieldIndex ConvertFieldIndex(StarfieldMajorRecord_FieldIndex index)
@@ -1476,6 +1522,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Name, rhs.Name)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.NameUnlocalized) ?? true))
+            {
+                if (!string.Equals(lhs.NameUnlocalized, rhs.NameUnlocalized)) return false;
+            }
             return true;
         }
         
@@ -1529,6 +1579,10 @@ namespace Mutagen.Bethesda.Starfield
             if (item.Name is {} Nameitem)
             {
                 hash.Add(Nameitem);
+            }
+            if (item.NameUnlocalized is {} NameUnlocalizeditem)
+            {
+                hash.Add(NameUnlocalizeditem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1712,6 +1766,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name?.DeepCopy();
+            }
+            if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.NameUnlocalized) ?? true))
+            {
+                item.NameUnlocalized = rhs.NameUnlocalized;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1928,6 +1986,11 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.NameUnlocalized,
+                header: translationParams.ConvertToCustom(RecordTypes.NNAM),
+                binaryType: StringBinaryType.NullTerminate);
         }
 
         public void Write(
@@ -2078,6 +2141,17 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)IdleAnimation_FieldIndex.Name;
                 }
+                case RecordTypeInts.NNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NameUnlocalized");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.NameUnlocalized = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)IdleAnimation_FieldIndex.NameUnlocalized;
+                }
                 default:
                     return StarfieldMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
                         item: item,
@@ -2176,6 +2250,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => this.Name ?? TranslatedString.Empty;
         #endregion
+        #endregion
+        #region NameUnlocalized
+        private int? _NameUnlocalizedLocation;
+        public String? NameUnlocalized => _NameUnlocalizedLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameUnlocalizedLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2290,6 +2368,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _NameLocation = (stream.Position - offset);
                     return (int)IdleAnimation_FieldIndex.Name;
+                }
+                case RecordTypeInts.NNAM:
+                {
+                    _NameUnlocalizedLocation = (stream.Position - offset);
+                    return (int)IdleAnimation_FieldIndex.NameUnlocalized;
                 }
                 default:
                     return base.FillRecordType(

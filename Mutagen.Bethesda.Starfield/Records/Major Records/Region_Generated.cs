@@ -84,6 +84,17 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IRegionWeatherGetter? IRegionGetter.Weather => this.Weather;
         #endregion
+        #region Map
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private RegionMap? _Map;
+        public RegionMap? Map
+        {
+            get => _Map;
+            set => _Map = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IRegionMapGetter? IRegionGetter.Map => this.Map;
+        #endregion
         #region Sounds
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private RegionSounds? _Sounds;
@@ -123,6 +134,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MapColor = initialValue;
                 this.RegionAreas = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionArea.Mask<TItem>?>>?>(initialValue, []);
                 this.Weather = new MaskItem<TItem, RegionWeather.Mask<TItem>?>(initialValue, new RegionWeather.Mask<TItem>(initialValue));
+                this.Map = new MaskItem<TItem, RegionMap.Mask<TItem>?>(initialValue, new RegionMap.Mask<TItem>(initialValue));
                 this.Sounds = new MaskItem<TItem, RegionSounds.Mask<TItem>?>(initialValue, new RegionSounds.Mask<TItem>(initialValue));
             }
 
@@ -139,6 +151,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem MapColor,
                 TItem RegionAreas,
                 TItem Weather,
+                TItem Map,
                 TItem Sounds)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -154,6 +167,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.MapColor = MapColor;
                 this.RegionAreas = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionArea.Mask<TItem>?>>?>(RegionAreas, []);
                 this.Weather = new MaskItem<TItem, RegionWeather.Mask<TItem>?>(Weather, new RegionWeather.Mask<TItem>(Weather));
+                this.Map = new MaskItem<TItem, RegionMap.Mask<TItem>?>(Map, new RegionMap.Mask<TItem>(Map));
                 this.Sounds = new MaskItem<TItem, RegionSounds.Mask<TItem>?>(Sounds, new RegionSounds.Mask<TItem>(Sounds));
             }
 
@@ -169,6 +183,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem MapColor;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, RegionArea.Mask<TItem>?>>?>? RegionAreas;
             public MaskItem<TItem, RegionWeather.Mask<TItem>?>? Weather { get; set; }
+            public MaskItem<TItem, RegionMap.Mask<TItem>?>? Map { get; set; }
             public MaskItem<TItem, RegionSounds.Mask<TItem>?>? Sounds { get; set; }
             #endregion
 
@@ -186,6 +201,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.MapColor, rhs.MapColor)) return false;
                 if (!object.Equals(this.RegionAreas, rhs.RegionAreas)) return false;
                 if (!object.Equals(this.Weather, rhs.Weather)) return false;
+                if (!object.Equals(this.Map, rhs.Map)) return false;
                 if (!object.Equals(this.Sounds, rhs.Sounds)) return false;
                 return true;
             }
@@ -195,6 +211,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.MapColor);
                 hash.Add(this.RegionAreas);
                 hash.Add(this.Weather);
+                hash.Add(this.Map);
                 hash.Add(this.Sounds);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -223,6 +240,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (!eval(this.Weather.Overall)) return false;
                     if (this.Weather.Specific != null && !this.Weather.Specific.All(eval)) return false;
+                }
+                if (Map != null)
+                {
+                    if (!eval(this.Map.Overall)) return false;
+                    if (this.Map.Specific != null && !this.Map.Specific.All(eval)) return false;
                 }
                 if (Sounds != null)
                 {
@@ -254,6 +276,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (eval(this.Weather.Overall)) return true;
                     if (this.Weather.Specific != null && this.Weather.Specific.Any(eval)) return true;
+                }
+                if (Map != null)
+                {
+                    if (eval(this.Map.Overall)) return true;
+                    if (this.Map.Specific != null && this.Map.Specific.Any(eval)) return true;
                 }
                 if (Sounds != null)
                 {
@@ -292,6 +319,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Weather = this.Weather == null ? null : new MaskItem<R, RegionWeather.Mask<R>?>(eval(this.Weather.Overall), this.Weather.Specific?.Translate(eval));
+                obj.Map = this.Map == null ? null : new MaskItem<R, RegionMap.Mask<R>?>(eval(this.Map.Overall), this.Map.Specific?.Translate(eval));
                 obj.Sounds = this.Sounds == null ? null : new MaskItem<R, RegionSounds.Mask<R>?>(eval(this.Sounds.Overall), this.Sounds.Specific?.Translate(eval));
             }
             #endregion
@@ -338,6 +366,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Weather?.Print(sb);
                     }
+                    if (printMask?.Map?.Overall ?? true)
+                    {
+                        Map?.Print(sb);
+                    }
                     if (printMask?.Sounds?.Overall ?? true)
                     {
                         Sounds?.Print(sb);
@@ -356,6 +388,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? MapColor;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionArea.ErrorMask?>>?>? RegionAreas;
             public MaskItem<Exception?, RegionWeather.ErrorMask?>? Weather;
+            public MaskItem<Exception?, RegionMap.ErrorMask?>? Map;
             public MaskItem<Exception?, RegionSounds.ErrorMask?>? Sounds;
             #endregion
 
@@ -371,6 +404,8 @@ namespace Mutagen.Bethesda.Starfield
                         return RegionAreas;
                     case Region_FieldIndex.Weather:
                         return Weather;
+                    case Region_FieldIndex.Map:
+                        return Map;
                     case Region_FieldIndex.Sounds:
                         return Sounds;
                     default:
@@ -391,6 +426,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Region_FieldIndex.Weather:
                         this.Weather = new MaskItem<Exception?, RegionWeather.ErrorMask?>(ex, null);
+                        break;
+                    case Region_FieldIndex.Map:
+                        this.Map = new MaskItem<Exception?, RegionMap.ErrorMask?>(ex, null);
                         break;
                     case Region_FieldIndex.Sounds:
                         this.Sounds = new MaskItem<Exception?, RegionSounds.ErrorMask?>(ex, null);
@@ -415,6 +453,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Region_FieldIndex.Weather:
                         this.Weather = (MaskItem<Exception?, RegionWeather.ErrorMask?>?)obj;
                         break;
+                    case Region_FieldIndex.Map:
+                        this.Map = (MaskItem<Exception?, RegionMap.ErrorMask?>?)obj;
+                        break;
                     case Region_FieldIndex.Sounds:
                         this.Sounds = (MaskItem<Exception?, RegionSounds.ErrorMask?>?)obj;
                         break;
@@ -430,6 +471,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (MapColor != null) return true;
                 if (RegionAreas != null) return true;
                 if (Weather != null) return true;
+                if (Map != null) return true;
                 if (Sounds != null) return true;
                 return false;
             }
@@ -479,6 +521,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 Weather?.Print(sb);
+                Map?.Print(sb);
                 Sounds?.Print(sb);
             }
             #endregion
@@ -491,6 +534,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.MapColor = this.MapColor.Combine(rhs.MapColor);
                 ret.RegionAreas = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, RegionArea.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.RegionAreas?.Overall, rhs.RegionAreas?.Overall), Noggog.ExceptionExt.Combine(this.RegionAreas?.Specific, rhs.RegionAreas?.Specific));
                 ret.Weather = this.Weather.Combine(rhs.Weather, (l, r) => l.Combine(r));
+                ret.Map = this.Map.Combine(rhs.Map, (l, r) => l.Combine(r));
                 ret.Sounds = this.Sounds.Combine(rhs.Sounds, (l, r) => l.Combine(r));
                 return ret;
             }
@@ -517,6 +561,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool MapColor;
             public RegionArea.TranslationMask? RegionAreas;
             public RegionWeather.TranslationMask? Weather;
+            public RegionMap.TranslationMask? Map;
             public RegionSounds.TranslationMask? Sounds;
             #endregion
 
@@ -537,6 +582,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MapColor, null));
                 ret.Add((RegionAreas == null ? DefaultOn : !RegionAreas.GetCrystal().CopyNothing, RegionAreas?.GetCrystal()));
                 ret.Add((Weather != null ? Weather.OnOverall : DefaultOn, Weather?.GetCrystal()));
+                ret.Add((Map != null ? Map.OnOverall : DefaultOn, Map?.GetCrystal()));
                 ret.Add((Sounds != null ? Sounds.OnOverall : DefaultOn, Sounds?.GetCrystal()));
             }
 
@@ -694,6 +740,7 @@ namespace Mutagen.Bethesda.Starfield
         new Color MapColor { get; set; }
         new ExtendedList<RegionArea> RegionAreas { get; }
         new RegionWeather? Weather { get; set; }
+        new RegionMap? Map { get; set; }
         new RegionSounds? Sounds { get; set; }
         #region Mutagen
         new Region.MajorFlag MajorFlags { get; set; }
@@ -721,6 +768,7 @@ namespace Mutagen.Bethesda.Starfield
         Color MapColor { get; }
         IReadOnlyList<IRegionAreaGetter> RegionAreas { get; }
         IRegionWeatherGetter? Weather { get; }
+        IRegionMapGetter? Map { get; }
         IRegionSoundsGetter? Sounds { get; }
 
         #region Mutagen
@@ -907,7 +955,8 @@ namespace Mutagen.Bethesda.Starfield
         MapColor = 9,
         RegionAreas = 10,
         Weather = 11,
-        Sounds = 12,
+        Map = 12,
+        Sounds = 13,
     }
     #endregion
 
@@ -918,9 +967,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 13;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(Region.Mask<>);
 
@@ -1004,6 +1053,7 @@ namespace Mutagen.Bethesda.Starfield
             item.MapColor = default(Color);
             item.RegionAreas.Clear();
             item.Weather = null;
+            item.Map = null;
             item.Sounds = null;
             base.Clear(item);
         }
@@ -1023,6 +1073,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             base.RemapLinks(obj, mapping);
             obj.Weather?.RemapLinks(mapping);
+            obj.Sounds?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1098,6 +1149,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.Weather = EqualsMaskHelper.EqualsHelper(
                 item.Weather,
                 rhs.Weather,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
+            ret.Map = EqualsMaskHelper.EqualsHelper(
+                item.Map,
+                rhs.Map,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Sounds = EqualsMaskHelper.EqualsHelper(
@@ -1176,6 +1232,11 @@ namespace Mutagen.Bethesda.Starfield
                 && item.Weather is {} WeatherItem)
             {
                 WeatherItem?.Print(sb, "Weather");
+            }
+            if ((printMask?.Map?.Overall ?? true)
+                && item.Map is {} MapItem)
+            {
+                MapItem?.Print(sb, "Map");
             }
             if ((printMask?.Sounds?.Overall ?? true)
                 && item.Sounds is {} SoundsItem)
@@ -1256,6 +1317,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isWeatherEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Region_FieldIndex.Map) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.Map, rhs.Map, out var lhsMap, out var rhsMap, out var isMapEqual))
+                {
+                    if (!((RegionMapCommon)((IRegionMapGetter)lhsMap).CommonInstance()!).Equals(lhsMap, rhsMap, equalsMask?.GetSubCrystal((int)Region_FieldIndex.Map))) return false;
+                }
+                else if (!isMapEqual) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Region_FieldIndex.Sounds) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Sounds, rhs.Sounds, out var lhsSounds, out var rhsSounds, out var isSoundsEqual))
@@ -1301,6 +1370,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Weatheritem);
             }
+            if (item.Map is {} Mapitem)
+            {
+                hash.Add(Mapitem);
+            }
             if (item.Sounds is {} Soundsitem)
             {
                 hash.Add(Soundsitem);
@@ -1337,6 +1410,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.Weather is {} WeatherItems)
             {
                 foreach (var item in WeatherItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            if (obj.Sounds is {} SoundsItems)
+            {
+                foreach (var item in SoundsItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -1479,6 +1559,32 @@ namespace Mutagen.Bethesda.Starfield
                     else
                     {
                         item.Weather = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Region_FieldIndex.Map) ?? true))
+            {
+                errorMask?.PushIndex((int)Region_FieldIndex.Map);
+                try
+                {
+                    if(rhs.Map is {} rhsMap)
+                    {
+                        item.Map = rhsMap.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Region_FieldIndex.Map));
+                    }
+                    else
+                    {
+                        item.Map = default;
                     }
                 }
                 catch (Exception ex)

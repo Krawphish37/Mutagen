@@ -205,6 +205,12 @@
     <Compile Include="Records\Common Subrecords\AttackData.cs">
       <DependentUpon>Attack.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\BlueprintComponent.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\LodOwnerComponent.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Common Subrecords\AVirtualMachineAdapter.cs">
       <DependentUpon>VirtualMachineAdapter.xml</DependentUpon>
     </Compile>
@@ -2584,6 +2590,12 @@
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\RegionWeather.cs">
+      <DependentUpon>Region.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\ResourceGenerationDataValues.cs">
+      <DependentUpon>ResourceGenerationData.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\RegionMap.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
     <Compile Include="Records\Major Records\Relationship.cs">
@@ -7172,6 +7184,30 @@
     </Compile>
     <Compile Include="Records\Major Records\ActorValueModifier_Generated.cs">
       <DependentUpon>Weapon.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\AttachParentSlotValue_Generated.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\DistantLodMeshes_Generated.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\BlueprintComponentBLUSItem_Generated.cs">
+      <DependentUpon>Component.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\PERSOldItem_Generated.cs">
+      <DependentUpon>PersistentIdsForm.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\RegionMap_Generated.cs">
+      <DependentUpon>Region.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\StarOrbitedData_Generated.cs">
+      <DependentUpon>Star.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\StarGalaxyTableRow_Generated.cs">
+      <DependentUpon>Star.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\WorldspaceDefaultLevelData_Generated.cs">
+      <DependentUpon>Worldspace.xml</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>

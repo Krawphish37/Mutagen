@@ -40,7 +40,7 @@ namespace Mutagen.Bethesda.Starfield
 {
     #region Class
     /// <summary>
-    /// Implemented by: [RegionSounds, RegionWeather]
+    /// Implemented by: [RegionMap, RegionSounds, RegionWeather]
     /// </summary>
     public abstract partial class RegionData :
         IEquatable<IRegionDataGetter>,
@@ -427,7 +427,7 @@ namespace Mutagen.Bethesda.Starfield
 
     #region Interface
     /// <summary>
-    /// Implemented by: [RegionSounds, RegionWeather]
+    /// Implemented by: [RegionMap, RegionSounds, RegionWeather]
     /// </summary>
     public partial interface IRegionData :
         IFormLinkContainer,
@@ -439,7 +439,7 @@ namespace Mutagen.Bethesda.Starfield
     }
 
     /// <summary>
-    /// Implemented by: [RegionSounds, RegionWeather]
+    /// Implemented by: [RegionMap, RegionSounds, RegionWeather]
     /// </summary>
     public partial interface IRegionDataGetter :
         ILoquiObject,

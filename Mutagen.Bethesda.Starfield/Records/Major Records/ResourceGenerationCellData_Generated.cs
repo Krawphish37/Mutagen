@@ -1467,18 +1467,27 @@ namespace Mutagen.Bethesda.Starfield
             ((ResourceGenerationCellTierBinaryWriteTranslation)((IBinaryItem)ExoticItem).BinaryWriteTranslator).Write(
                 item: ExoticItem,
                 writer: writer);
-            var UniqueItem = item.Unique;
-            ((ResourceGenerationCellTierBinaryWriteTranslation)((IBinaryItem)UniqueItem).BinaryWriteTranslator).Write(
-                item: UniqueItem,
-                writer: writer);
-            var SpecialItem = item.Special;
-            ((ResourceGenerationCellTierBinaryWriteTranslation)((IBinaryItem)SpecialItem).BinaryWriteTranslator).Write(
-                item: SpecialItem,
-                writer: writer);
-            var EverywhereItem = item.Everywhere;
-            ((ResourceGenerationCellTierBinaryWriteTranslation)((IBinaryItem)EverywhereItem).BinaryWriteTranslator).Write(
-                item: EverywhereItem,
-                writer: writer);
+            if (writer.MetaData.FormVersion!.Value >= 248)
+            {
+                var UniqueItem = item.Unique;
+                ((ResourceGenerationCellTierBinaryWriteTranslation)((IBinaryItem)UniqueItem).BinaryWriteTranslator).Write(
+                    item: UniqueItem,
+                    writer: writer);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 272)
+            {
+                var SpecialItem = item.Special;
+                ((ResourceGenerationCellTierBinaryWriteTranslation)((IBinaryItem)SpecialItem).BinaryWriteTranslator).Write(
+                    item: SpecialItem,
+                    writer: writer);
+            }
+            if (writer.MetaData.FormVersion!.Value >= 275)
+            {
+                var EverywhereItem = item.Everywhere;
+                ((ResourceGenerationCellTierBinaryWriteTranslation)((IBinaryItem)EverywhereItem).BinaryWriteTranslator).Write(
+                    item: EverywhereItem,
+                    writer: writer);
+            }
         }
 
         public void Write(
@@ -1524,15 +1533,24 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Exotic");
             item.Exotic = Mutagen.Bethesda.Starfield.ResourceGenerationCellTier.CreateFromBinary(frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unique");
-            item.Unique = Mutagen.Bethesda.Starfield.ResourceGenerationCellTier.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Special");
-            item.Special = Mutagen.Bethesda.Starfield.ResourceGenerationCellTier.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Everywhere");
-            item.Everywhere = Mutagen.Bethesda.Starfield.ResourceGenerationCellTier.CreateFromBinary(frame: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 248)) ValuePositionRecorder.Field(frame, "Unique");
+            if (frame.MetaData.FormVersion!.Value >= 248)
+            {
+                item.Unique = Mutagen.Bethesda.Starfield.ResourceGenerationCellTier.CreateFromBinary(frame: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 248)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 272)) ValuePositionRecorder.Field(frame, "Special");
+            if (frame.MetaData.FormVersion!.Value >= 272)
+            {
+                item.Special = Mutagen.Bethesda.Starfield.ResourceGenerationCellTier.CreateFromBinary(frame: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 272)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 275)) ValuePositionRecorder.Field(frame, "Everywhere");
+            if (frame.MetaData.FormVersion!.Value >= 275)
+            {
+                item.Everywhere = Mutagen.Bethesda.Starfield.ResourceGenerationCellTier.CreateFromBinary(frame: frame);
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 275)) ValuePositionRecorder.End(frame);
         }
 
     }
@@ -1602,9 +1620,18 @@ namespace Mutagen.Bethesda.Starfield
         public IResourceGenerationCellTierGetter Uncommon => ResourceGenerationCellTierBinaryOverlay.ResourceGenerationCellTierFactory(_structData.Slice(0x28), _package, default(TypedParseParams));
         public IResourceGenerationCellTierGetter Rare => ResourceGenerationCellTierBinaryOverlay.ResourceGenerationCellTierFactory(_structData.Slice(0x50), _package, default(TypedParseParams));
         public IResourceGenerationCellTierGetter Exotic => ResourceGenerationCellTierBinaryOverlay.ResourceGenerationCellTierFactory(_structData.Slice(0x78), _package, default(TypedParseParams));
+        #region Unique
         public IResourceGenerationCellTierGetter Unique => ResourceGenerationCellTierBinaryOverlay.ResourceGenerationCellTierFactory(_structData.Slice(0xA0), _package, default(TypedParseParams));
-        public IResourceGenerationCellTierGetter Special => ResourceGenerationCellTierBinaryOverlay.ResourceGenerationCellTierFactory(_structData.Slice(0xC8), _package, default(TypedParseParams));
-        public IResourceGenerationCellTierGetter Everywhere => ResourceGenerationCellTierBinaryOverlay.ResourceGenerationCellTierFactory(_structData.Slice(0xF0), _package, default(TypedParseParams));
+        int UniqueVersioningOffset => _package.FormVersion!.FormVersion!.Value < 248 ? -40 : 0;
+        #endregion
+        #region Special
+        public IResourceGenerationCellTierGetter Special => ResourceGenerationCellTierBinaryOverlay.ResourceGenerationCellTierFactory(_structData.Slice(UniqueVersioningOffset + 0xC8), _package, default(TypedParseParams));
+        int SpecialVersioningOffset => UniqueVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 272 ? -40 : 0);
+        #endregion
+        #region Everywhere
+        public IResourceGenerationCellTierGetter Everywhere => ResourceGenerationCellTierBinaryOverlay.ResourceGenerationCellTierFactory(_structData.Slice(SpecialVersioningOffset + 0xF0), _package, default(TypedParseParams));
+        int EverywhereVersioningOffset => SpecialVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 275 ? -40 : 0);
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1636,7 +1663,7 @@ namespace Mutagen.Bethesda.Starfield
             var ret = new ResourceGenerationCellDataBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x118;
+            stream.Position += ret.EverywhereVersioningOffset + 0x118;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

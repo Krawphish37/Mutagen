@@ -10,8 +10,74 @@
       <P3Float name="SystemParsecLocation" recordType="BNAM" />
       <RefDirect name="OrbitalData" refName="StarOrbitalData" recordType="ONAM" />
       <UInt32 name="ID" recordType="DNAM" />
+      <!-- CNAM, FNAM, GNAM, SNAM and HNAM: read by the STDT loader (+473D80); no STDT in Data has them. CNAM is the
+           data of the orbited data component, GNAM the three ids a planet has in its GNAM (the third also sets ID),
+           FNAM the star's row of the galaxy table. SNAM and HNAM are named by xEdit. -->
+      <RefDirect name="GalaxyData" refName="GalaxyData" />
+      <RefDirect name="OrbitedData" refName="StarOrbitedData" />
+      <RefDirect name="GalaxyTableRow" refName="StarGalaxyTableRow" />
       <Color name="Color" recordType="ENAM" />
+      <FormLink name="BinaryStar" recordType="SNAM" refName="Star" />
       <FormLink name="SunPreset" recordType="PNAM" refName="SunPreset" />
+      <FormLink name="TimeOfDayData" recordType="HNAM" refName="TimeOfDayData" />
+    </Fields>
+  </Object>
+  <!-- The 20 bytes the orbited data component has in its DATA -->
+  <Object name="StarOrbitedData" objType="Subrecord" recordType="CNAM">
+    <Fields>
+      <Double name="GravityWell" />
+      <Float name="MassInKg" />
+      <Float name="RadiusInKm" />
+      <Float name="SurfaceGravity" />
+    </Fields>
+  </Object>
+  <!-- 15 strings and 28 four-byte values. The game makes the star data component from seven of them, if the star has
+       none yet, and drops the rest; the seven carry that component's names. -->
+  <Object name="StarGalaxyTableRow" objType="Subrecord" recordType="FNAM">
+    <Fields>
+      <String name="UnknownString0" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString1" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString2" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="CatalogueId" binaryType="PrependLengthWithNullIfContent" />
+      <String name="UnknownString4" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString5" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString6" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString7" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="SpectralClass" binaryType="PrependLengthWithNullIfContent" />
+      <String name="UnknownString9" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString10" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString11" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString12" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString13" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="UnknownString14" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <Float name="Magnitude" />
+      <UInt32 name="Unknown1" unknown="true" />
+      <UInt32 name="Unknown2" unknown="true" />
+      <UInt32 name="Unknown3" unknown="true" />
+      <UInt32 name="Unknown4" unknown="true" />
+      <UInt32 name="Unknown5" unknown="true" />
+      <UInt32 name="Unknown6" unknown="true" />
+      <UInt32 name="Unknown7" unknown="true" />
+      <Float name="InnerHabitableZone" />
+      <UInt32 name="Unknown9" unknown="true" />
+      <UInt32 name="Unknown10" unknown="true" />
+      <UInt32 name="Unknown11" unknown="true" />
+      <Float name="OuterHabitableZone" />
+      <UInt32 name="Unknown13" unknown="true" />
+      <UInt32 name="Unknown14" unknown="true" />
+      <UInt32 name="Unknown15" unknown="true" />
+      <UInt32 name="Unknown16" unknown="true" />
+      <UInt32 name="Unknown17" unknown="true" />
+      <UInt32 name="Unknown18" unknown="true" />
+      <UInt32 name="Unknown19" unknown="true" />
+      <UInt32 name="Unknown20" unknown="true" />
+      <UInt32 name="Unknown21" unknown="true" />
+      <UInt32 name="Unknown22" unknown="true" />
+      <UInt32 name="Unknown23" unknown="true" />
+      <UInt32 name="Unknown24" unknown="true" />
+      <UInt32 name="HIP" />
+      <UInt32 name="Unknown26" unknown="true" />
+      <UInt32 name="TemperatureInK" />
     </Fields>
   </Object>
 </Loqui>

@@ -27,6 +27,9 @@
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
+      <!-- APGD: pairs of a keyword and a 4-byte value, which the attach-parent reader (+42D0B0) keeps in a table
+           beside the slots. No plugin in Data has it; what the value is for is not known. -->
+      <RefList name="AttachParentSlotValues" refName="AttachParentSlotValue" recordType="APGD" />
       <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" >
         <Ref>
           <Direct refName="ObjectTemplate">

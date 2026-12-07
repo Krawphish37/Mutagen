@@ -10,6 +10,9 @@
       <FormLink name="QuestFaction" refName="Keyword" recordType="FTYP" />
       <RecordType name="Event" recordType="ENAM" />
       <FormLink name="Location" recordType="LNAM" refName="Location" />
+      <!-- XNAM: a link the quest loader keeps only if it is a Global. Name: xEdit Fallout 4 "Quest Completion XP".
+           No QUST in Data has it. -->
+      <FormLink name="QuestCompletionXp" recordType="XNAM" refName="Global" />
       <FormLink name="QuestTimeLimit" recordType="QTLM" refName="Global" />
       <FormLink name="SourceQuest" recordType="QSRC" refName="Quest" />
       <!-- xEdit "Dialogue". Editor data: the game never reads QDUP -->

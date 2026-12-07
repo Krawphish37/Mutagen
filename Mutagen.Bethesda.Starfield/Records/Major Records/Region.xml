@@ -4,8 +4,10 @@
     <Fields>
       <Color name="MapColor" recordType="RCLR" binaryType="Alpha" nullable="False" />
       <RefList name="RegionAreas" refName="RegionArea" />
-      <CustomLogic name="RegionAreaLogic" recordType="RDAT" fills="Weather,Sounds" />
+      <CustomLogic name="RegionAreaLogic" recordType="RDAT" fills="Weather,Map,Sounds" />
       <RefDirect name="Weather" refName="RegionWeather" binary="NoGeneration" nullable="True" />
+      <!-- Region data of type 4, with RDMP. No REGN in Data has it. -->
+      <RefDirect name="Map" refName="RegionMap" binary="NoGeneration" nullable="True" />
       <RefDirect name="Sounds" refName="RegionSounds" binary="NoGeneration" nullable="True" />
     </Fields>
     <LinkInterface>IEmittance</LinkInterface>
@@ -28,6 +30,30 @@
   </Object>
   <Object name="RegionSounds" objType="Subrecord" baseClass="RegionData">
     <Fields>
+      <!-- RDMO and RDSN: read by the sound data's loader (+902680); no REGN in Data has them. Names: xEdit Fallout 4
+           and Fallout 76. The game takes RDMO only if it is a music type. -->
+      <FormLink name="Music" refName="MusicType" recordType="RDMO" />
+      <RefList name="Sounds" refName="RegionSound" />
+    </Fields>
+  </Object>
+  <Object name="RegionSound" objType="Subrecord" recordType="RDSN">
+    <Fields>
+      <!-- Kept only if it is a Wwise event -->
+      <FormLink name="Sound" refName="WWiseEventData" />
+      <!-- Weather type keywords. The values 1, 2, 4, 8, 16 and 32 are not form ids: the game takes them as its six
+           default weather type keywords (pleasant, cloudy, rainy, snow, permanent aurora, aurora follows sun). The
+           game counts the items in one byte, so 255 is the limit. -->
+      <List name="Keywords" counterLength="4">
+        <FormLink refName="Keyword" />
+      </List>
+      <!-- Four bytes the game copies and does not use. Name and type: xEdit Fallout 76. -->
+      <Float name="Chance" />
+    </Fields>
+  </Object>
+  <Object name="RegionMap" objType="Subrecord" baseClass="RegionData">
+    <Fields>
+      <!-- Name: xEdit Fallout 4 "Map Name" -->
+      <String name="Name" recordType="RDMP" translated="Normal" />
     </Fields>
   </Object>
   <Object name="RegionWeather" objType="Subrecord" baseClass="RegionData">

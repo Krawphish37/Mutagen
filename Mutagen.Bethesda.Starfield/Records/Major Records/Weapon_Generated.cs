@@ -314,6 +314,20 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
+        #region AttachParentSlotValues
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<AttachParentSlotValue>? _AttachParentSlotValues;
+        public ExtendedList<AttachParentSlotValue>? AttachParentSlotValues
+        {
+            get => this._AttachParentSlotValues;
+            set => this._AttachParentSlotValues = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IAttachParentSlotValueGetter>? IWeaponGetter.AttachParentSlotValues => _AttachParentSlotValues;
+        #endregion
+
+        #endregion
         #region ObjectTemplates
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<ObjectTemplate<Weapon.Property>>? _ObjectTemplates;
@@ -1016,6 +1030,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = initialValue;
                 this.InstanceNaming = initialValue;
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
                 this.EmbeddedWeaponMod = initialValue;
                 this.IsEmbeddedWeapon = initialValue;
@@ -1196,6 +1211,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Description,
                 TItem InstanceNaming,
                 TItem AttachParentSlots,
+                TItem AttachParentSlotValues,
                 TItem ObjectTemplates,
                 TItem EmbeddedWeaponMod,
                 TItem IsEmbeddedWeapon,
@@ -1375,6 +1391,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Description = Description;
                 this.InstanceNaming = InstanceNaming;
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
+                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(AttachParentSlotValues, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
                 this.EmbeddedWeaponMod = EmbeddedWeaponMod;
                 this.IsEmbeddedWeapon = IsEmbeddedWeapon;
@@ -1554,6 +1571,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Description;
             public TItem InstanceNaming;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>? AttachParentSlotValues;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
             public TItem EmbeddedWeaponMod;
             public TItem IsEmbeddedWeapon;
@@ -1735,6 +1753,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.InstanceNaming, rhs.InstanceNaming)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
+                if (!object.Equals(this.AttachParentSlotValues, rhs.AttachParentSlotValues)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
                 if (!object.Equals(this.EmbeddedWeaponMod, rhs.EmbeddedWeaponMod)) return false;
                 if (!object.Equals(this.IsEmbeddedWeapon, rhs.IsEmbeddedWeapon)) return false;
@@ -1908,6 +1927,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Description);
                 hash.Add(this.InstanceNaming);
                 hash.Add(this.AttachParentSlots);
+                hash.Add(this.AttachParentSlotValues);
                 hash.Add(this.ObjectTemplates);
                 hash.Add(this.EmbeddedWeaponMod);
                 hash.Add(this.IsEmbeddedWeapon);
@@ -2142,6 +2162,18 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.AttachParentSlotValues != null)
+                {
+                    if (!eval(this.AttachParentSlotValues.Overall)) return false;
+                    if (this.AttachParentSlotValues.Specific != null)
+                    {
+                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -2445,6 +2477,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (this.AttachParentSlotValues != null)
+                {
+                    if (eval(this.AttachParentSlotValues.Overall)) return true;
+                    if (this.AttachParentSlotValues.Specific != null)
+                    {
+                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 if (this.ObjectTemplates != null)
                 {
                     if (eval(this.ObjectTemplates.Overall)) return true;
@@ -2730,6 +2774,21 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
+                        }
+                    }
+                }
+                if (AttachParentSlotValues != null)
+                {
+                    obj.AttachParentSlotValues = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>?>(eval(this.AttachParentSlotValues.Overall), []);
+                    if (AttachParentSlotValues.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>();
+                        obj.AttachParentSlotValues.Specific = l;
+                        foreach (var item in AttachParentSlotValues.Specific)
+                        {
+                            MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
                         }
                     }
                 }
@@ -3065,6 +3124,25 @@ namespace Mutagen.Bethesda.Starfield
                                         {
                                             sb.AppendItem(subItem);
                                         }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if ((printMask?.AttachParentSlotValues?.Overall ?? true)
+                        && AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                    {
+                        sb.AppendLine("AttachParentSlotValues =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(AttachParentSlotValuesItem.Overall);
+                            if (AttachParentSlotValuesItem.Specific != null)
+                            {
+                                foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
                                     }
                                 }
                             }
@@ -3738,6 +3816,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Description;
             public Exception? InstanceNaming;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>? AttachParentSlotValues;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
             public Exception? EmbeddedWeaponMod;
             public Exception? IsEmbeddedWeapon;
@@ -3934,6 +4013,8 @@ namespace Mutagen.Bethesda.Starfield
                         return InstanceNaming;
                     case Weapon_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
+                    case Weapon_FieldIndex.AttachParentSlotValues:
+                        return AttachParentSlotValues;
                     case Weapon_FieldIndex.ObjectTemplates:
                         return ObjectTemplates;
                     case Weapon_FieldIndex.EmbeddedWeaponMod:
@@ -4299,6 +4380,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Weapon_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case Weapon_FieldIndex.AttachParentSlotValues:
+                        this.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(ex, null);
                         break;
                     case Weapon_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(ex, null);
@@ -4815,6 +4899,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Weapon_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
+                    case Weapon_FieldIndex.AttachParentSlotValues:
+                        this.AttachParentSlotValues = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>)obj;
+                        break;
                     case Weapon_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>)obj;
                         break;
@@ -5288,6 +5375,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Description != null) return true;
                 if (InstanceNaming != null) return true;
                 if (AttachParentSlots != null) return true;
+                if (AttachParentSlotValues != null) return true;
                 if (ObjectTemplates != null) return true;
                 if (EmbeddedWeaponMod != null) return true;
                 if (IsEmbeddedWeapon != null) return true;
@@ -5552,6 +5640,24 @@ namespace Mutagen.Bethesda.Starfield
                                     {
                                         sb.AppendItem(subItem);
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                {
+                    sb.AppendLine("AttachParentSlotValues =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(AttachParentSlotValuesItem.Overall);
+                        if (AttachParentSlotValuesItem.Specific != null)
+                        {
+                            foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
                                 }
                             }
                         }
@@ -6058,6 +6164,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.InstanceNaming = this.InstanceNaming.Combine(rhs.InstanceNaming);
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
+                ret.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Overall, rhs.AttachParentSlotValues?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Specific, rhs.AttachParentSlotValues?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
                 ret.EmbeddedWeaponMod = this.EmbeddedWeaponMod.Combine(rhs.EmbeddedWeaponMod);
                 ret.IsEmbeddedWeapon = this.IsEmbeddedWeapon.Combine(rhs.IsEmbeddedWeapon);
@@ -6248,6 +6355,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Description;
             public bool InstanceNaming;
             public bool AttachParentSlots;
+            public AttachParentSlotValue.TranslationMask? AttachParentSlotValues;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
             public bool EmbeddedWeaponMod;
             public bool IsEmbeddedWeapon;
@@ -6580,6 +6688,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Description, null));
                 ret.Add((InstanceNaming, null));
                 ret.Add((AttachParentSlots, null));
+                ret.Add((AttachParentSlotValues == null ? DefaultOn : !AttachParentSlotValues.GetCrystal().CopyNothing, AttachParentSlotValues?.GetCrystal()));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
                 ret.Add((EmbeddedWeaponMod, null));
                 ret.Add((IsEmbeddedWeapon, null));
@@ -6938,6 +7047,7 @@ namespace Mutagen.Bethesda.Starfield
         new TranslatedString? Description { get; set; }
         new IFormLinkNullable<IInstanceNamingRulesGetter> InstanceNaming { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
+        new ExtendedList<AttachParentSlotValue>? AttachParentSlotValues { get; set; }
         new ExtendedList<ObjectTemplate<Weapon.Property>>? ObjectTemplates { get; set; }
         new IFormLinkNullable<IAObjectModificationGetter> EmbeddedWeaponMod { get; set; }
         new Boolean IsEmbeddedWeapon { get; set; }
@@ -7172,6 +7282,7 @@ namespace Mutagen.Bethesda.Starfield
         ITranslatedStringGetter? Description { get; }
         IFormLinkNullableGetter<IInstanceNamingRulesGetter> InstanceNaming { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
+        IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; }
         IReadOnlyList<IObjectTemplateGetter<Weapon.Property>>? ObjectTemplates { get; }
         IFormLinkNullableGetter<IAObjectModificationGetter> EmbeddedWeaponMod { get; }
         Boolean IsEmbeddedWeapon { get; }
@@ -7522,154 +7633,155 @@ namespace Mutagen.Bethesda.Starfield
         Description = 26,
         InstanceNaming = 27,
         AttachParentSlots = 28,
-        ObjectTemplates = 29,
-        EmbeddedWeaponMod = 30,
-        IsEmbeddedWeapon = 31,
-        SightedTransitionSeconds = 32,
-        AimDownSightTemplate = 33,
-        AimModel = 34,
-        AccuracyBonus = 35,
-        HasScope = 36,
-        AimAssistTemplate = 37,
-        AimOpticalSightModel = 38,
-        MeleeAimAssistModel = 39,
-        UpdateAdvancedAimInfo = 40,
-        EnableOrientFireNodesToAimingDirection = 41,
-        EnableMarkingTargets = 42,
-        ReticleType = 43,
-        InverseReticleSpread = 44,
-        DisplayedReticleIgnoresPlayerMovement = 45,
-        AmmoType = 46,
-        AmmoCapacity = 47,
-        AmmoList = 48,
-        OverrideProjectile = 49,
-        OverrideShellCasing = 50,
-        ProjectilesCount = 51,
-        NpcsUseAmmo = 52,
-        NumberOfImpactSounds = 53,
-        WAMM = 54,
-        MeleeOrCreature = 55,
-        PrimedExplosive = 56,
-        DryFire = 57,
-        Idle = 58,
-        Equip = 59,
-        Unequip = 60,
-        FastEquip = 61,
-        SoundLevel = 62,
-        MeleeDetectionSoundLevel = 63,
-        TurretEnabled = 64,
-        TurretHeadingMin = 65,
-        TurretHeadingMax = 66,
-        TurretPitchMin = 67,
-        TurretPitchMax = 68,
-        TurretHeadingSpeed = 69,
-        TurretPitchSpeed = 70,
-        TurretAccuracy = 71,
-        ChargeFullPowerSeconds = 72,
-        ChargeMinPowerPerShot = 73,
-        ChargeCritBonus = 74,
-        ChargeHoldInput = 75,
-        ChargingAttack = 76,
-        AttackDamage = 77,
-        MinRange = 78,
-        MaxRange = 79,
-        OutOfRangeDamageMult = 80,
-        CritDamageMult = 81,
-        CriticalHitSpell = 82,
-        CritEffectOnDeathOnly = 83,
-        HitBehavior = 84,
-        Resistance = 85,
-        Skill = 86,
-        LowGravityScaleControlPoint = 87,
-        LowGravityRangeMultMin = 88,
-        LowGravityRangeMultMax = 89,
-        HighGravityScaleControlPoint = 90,
-        HighGravityRangeMultMin = 91,
-        HighGravityRangeMultMax = 92,
-        CritChanceIncMult = 93,
-        DamageTypes = 94,
-        FiringType = 95,
-        BurstCount = 96,
-        RepeatableFire = 97,
-        AttackSeconds = 98,
-        FireSeconds = 99,
-        AttackDelaySeconds = 100,
-        BoltChargeSeconds = 101,
-        BoltAction = 102,
-        DisableShellCaseEject = 103,
-        ShotsPerSecond = 104,
-        WeaponAttackAnimationDuration = 105,
-        OverrideRateOfFire = 106,
-        TriggerThresholdPrimaryTrigger = 107,
-        OverrideTriggerThreshold = 108,
-        TriggerThresholdSecondStage = 109,
-        HasStagedTrigger = 110,
-        HasDualTrigger = 111,
-        BurstDelaySeconds = 112,
-        NonPlayable = 113,
-        PlayerOnly = 114,
-        PreventUseInNormalCombat = 115,
-        IsSecondary = 116,
-        CannotDrop = 117,
-        MinorCrime = 118,
-        NonHostile = 119,
-        Bound = 120,
-        NpcPrefersLongBursts = 121,
-        NpcsOnlyFireWhenMagazineFull = 122,
-        UseSequentialFireNodes = 123,
-        UseRandomFireNodes = 124,
-        AnimationType = 125,
-        BaseWeight = 126,
-        BaseValue = 127,
-        BaseSpeed = 128,
-        AttackOxygenCost = 129,
-        WeaponBarrel = 130,
-        Abbreviation = 131,
-        ActorValueModifiers = 132,
-        AttackSpeed = 133,
-        MeleeBashDamage = 134,
-        MeleeReach = 135,
-        MeleeStagger = 136,
-        Power = 137,
-        PowerRechargeTime = 138,
-        PowerRechargeDelay = 139,
-        ConsumeAmmo = 140,
-        PowerBonus = 141,
-        UsePower = 142,
-        VariablePowerEnabled = 143,
-        VariablePowerTransitionDuration = 144,
-        UseChargeOnlyInFocusMode = 145,
-        PowerIntensityCurve = 146,
-        PowerDamageMultiplier = 147,
-        PowerConsumption = 148,
-        ReloadSeconds = 149,
-        ReloadSpeed = 150,
-        ReloadCharging = 151,
-        ReloadSingle = 152,
-        UnusedWRUM = 153,
-        ApertureValueMin = 154,
-        ApertureValueMax = 155,
-        ApertureInputMin = 156,
-        ApertureInputMax = 157,
-        ApertureAcceleration = 158,
-        ApertureDeceleration = 159,
-        DistanceValueMin = 160,
-        DistanceValueMax = 161,
-        DistanceInputMin = 162,
-        DistanceInputMax = 163,
-        DistanceAcceleration = 164,
-        DistanceDeceleration = 165,
-        UseVariableRange = 166,
-        FirstPersonModel = 167,
-        FirstPersonOffset = 168,
-        ImpactDataSet = 169,
-        ColorRemappingIndex = 170,
-        ImageSpaceAdapter = 171,
-        AttackActionPointCost = 172,
-        OverrideDefaultCameraShake = 173,
-        FiringCameraShakeIntensity = 174,
-        FiringCameraShakeDuration = 175,
-        AiFiringArc = 176,
+        AttachParentSlotValues = 29,
+        ObjectTemplates = 30,
+        EmbeddedWeaponMod = 31,
+        IsEmbeddedWeapon = 32,
+        SightedTransitionSeconds = 33,
+        AimDownSightTemplate = 34,
+        AimModel = 35,
+        AccuracyBonus = 36,
+        HasScope = 37,
+        AimAssistTemplate = 38,
+        AimOpticalSightModel = 39,
+        MeleeAimAssistModel = 40,
+        UpdateAdvancedAimInfo = 41,
+        EnableOrientFireNodesToAimingDirection = 42,
+        EnableMarkingTargets = 43,
+        ReticleType = 44,
+        InverseReticleSpread = 45,
+        DisplayedReticleIgnoresPlayerMovement = 46,
+        AmmoType = 47,
+        AmmoCapacity = 48,
+        AmmoList = 49,
+        OverrideProjectile = 50,
+        OverrideShellCasing = 51,
+        ProjectilesCount = 52,
+        NpcsUseAmmo = 53,
+        NumberOfImpactSounds = 54,
+        WAMM = 55,
+        MeleeOrCreature = 56,
+        PrimedExplosive = 57,
+        DryFire = 58,
+        Idle = 59,
+        Equip = 60,
+        Unequip = 61,
+        FastEquip = 62,
+        SoundLevel = 63,
+        MeleeDetectionSoundLevel = 64,
+        TurretEnabled = 65,
+        TurretHeadingMin = 66,
+        TurretHeadingMax = 67,
+        TurretPitchMin = 68,
+        TurretPitchMax = 69,
+        TurretHeadingSpeed = 70,
+        TurretPitchSpeed = 71,
+        TurretAccuracy = 72,
+        ChargeFullPowerSeconds = 73,
+        ChargeMinPowerPerShot = 74,
+        ChargeCritBonus = 75,
+        ChargeHoldInput = 76,
+        ChargingAttack = 77,
+        AttackDamage = 78,
+        MinRange = 79,
+        MaxRange = 80,
+        OutOfRangeDamageMult = 81,
+        CritDamageMult = 82,
+        CriticalHitSpell = 83,
+        CritEffectOnDeathOnly = 84,
+        HitBehavior = 85,
+        Resistance = 86,
+        Skill = 87,
+        LowGravityScaleControlPoint = 88,
+        LowGravityRangeMultMin = 89,
+        LowGravityRangeMultMax = 90,
+        HighGravityScaleControlPoint = 91,
+        HighGravityRangeMultMin = 92,
+        HighGravityRangeMultMax = 93,
+        CritChanceIncMult = 94,
+        DamageTypes = 95,
+        FiringType = 96,
+        BurstCount = 97,
+        RepeatableFire = 98,
+        AttackSeconds = 99,
+        FireSeconds = 100,
+        AttackDelaySeconds = 101,
+        BoltChargeSeconds = 102,
+        BoltAction = 103,
+        DisableShellCaseEject = 104,
+        ShotsPerSecond = 105,
+        WeaponAttackAnimationDuration = 106,
+        OverrideRateOfFire = 107,
+        TriggerThresholdPrimaryTrigger = 108,
+        OverrideTriggerThreshold = 109,
+        TriggerThresholdSecondStage = 110,
+        HasStagedTrigger = 111,
+        HasDualTrigger = 112,
+        BurstDelaySeconds = 113,
+        NonPlayable = 114,
+        PlayerOnly = 115,
+        PreventUseInNormalCombat = 116,
+        IsSecondary = 117,
+        CannotDrop = 118,
+        MinorCrime = 119,
+        NonHostile = 120,
+        Bound = 121,
+        NpcPrefersLongBursts = 122,
+        NpcsOnlyFireWhenMagazineFull = 123,
+        UseSequentialFireNodes = 124,
+        UseRandomFireNodes = 125,
+        AnimationType = 126,
+        BaseWeight = 127,
+        BaseValue = 128,
+        BaseSpeed = 129,
+        AttackOxygenCost = 130,
+        WeaponBarrel = 131,
+        Abbreviation = 132,
+        ActorValueModifiers = 133,
+        AttackSpeed = 134,
+        MeleeBashDamage = 135,
+        MeleeReach = 136,
+        MeleeStagger = 137,
+        Power = 138,
+        PowerRechargeTime = 139,
+        PowerRechargeDelay = 140,
+        ConsumeAmmo = 141,
+        PowerBonus = 142,
+        UsePower = 143,
+        VariablePowerEnabled = 144,
+        VariablePowerTransitionDuration = 145,
+        UseChargeOnlyInFocusMode = 146,
+        PowerIntensityCurve = 147,
+        PowerDamageMultiplier = 148,
+        PowerConsumption = 149,
+        ReloadSeconds = 150,
+        ReloadSpeed = 151,
+        ReloadCharging = 152,
+        ReloadSingle = 153,
+        UnusedWRUM = 154,
+        ApertureValueMin = 155,
+        ApertureValueMax = 156,
+        ApertureInputMin = 157,
+        ApertureInputMax = 158,
+        ApertureAcceleration = 159,
+        ApertureDeceleration = 160,
+        DistanceValueMin = 161,
+        DistanceValueMax = 162,
+        DistanceInputMin = 163,
+        DistanceInputMax = 164,
+        DistanceAcceleration = 165,
+        DistanceDeceleration = 166,
+        UseVariableRange = 167,
+        FirstPersonModel = 168,
+        FirstPersonOffset = 169,
+        ImpactDataSet = 170,
+        ColorRemappingIndex = 171,
+        ImageSpaceAdapter = 172,
+        AttackActionPointCost = 173,
+        OverrideDefaultCameraShake = 174,
+        FiringCameraShakeIntensity = 175,
+        FiringCameraShakeDuration = 176,
+        AiFiringArc = 177,
     }
     #endregion
 
@@ -7680,9 +7792,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 168;
+        public const ushort AdditionalFieldCount = 169;
 
-        public const ushort FieldCount = 177;
+        public const ushort FieldCount = 178;
 
         public static readonly Type MaskType = typeof(Weapon.Mask<>);
 
@@ -7744,6 +7856,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.DESC,
                 RecordTypes.INRD,
                 RecordTypes.APPR,
+                RecordTypes.APGD,
                 RecordTypes.OBTE,
                 RecordTypes.OBTF,
                 RecordTypes.OBTS,
@@ -7838,6 +7951,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Description = default;
             item.InstanceNaming.Clear();
             item.AttachParentSlots = null;
+            item.AttachParentSlotValues = null;
             item.ObjectTemplates = null;
             item.EmbeddedWeaponMod.Clear();
             item.IsEmbeddedWeapon = default(Boolean);
@@ -8016,6 +8130,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.Keywords?.RemapLinks(mapping);
             obj.InstanceNaming.Relink(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
+            obj.AttachParentSlotValues?.RemapLinks(mapping);
             obj.ObjectTemplates?.RemapLinks(mapping);
             obj.EmbeddedWeaponMod.Relink(mapping);
             obj.AimDownSightTemplate.Relink(mapping);
@@ -8206,6 +8321,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.AttachParentSlots = item.AttachParentSlots.CollectionEqualsHelper(
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
+                include);
+            ret.AttachParentSlotValues = item.AttachParentSlotValues.CollectionEqualsHelper(
+                rhs.AttachParentSlotValues,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.ObjectTemplates = item.ObjectTemplates.CollectionEqualsHelper(
                 rhs.ObjectTemplates,
@@ -8535,6 +8654,21 @@ namespace Mutagen.Bethesda.Starfield
                         using (sb.Brace())
                         {
                             sb.AppendItem(subItem.FormKey);
+                        }
+                    }
+                }
+            }
+            if ((printMask?.AttachParentSlotValues?.Overall ?? true)
+                && item.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            {
+                sb.AppendLine("AttachParentSlotValues =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in AttachParentSlotValuesItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
@@ -9334,6 +9468,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttachParentSlotValues) ?? true))
+            {
+                if (!lhs.AttachParentSlotValues.SequenceEqualNullable(rhs.AttachParentSlotValues, (l, r) => ((AttachParentSlotValueCommon)((IAttachParentSlotValueGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weapon_FieldIndex.AttachParentSlotValues)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ObjectTemplates) ?? true))
             {
                 if (!lhs.ObjectTemplates.SequenceEqualNullable(rhs.ObjectTemplates, (l, r) => ((ObjectTemplateCommon<Weapon.Property>)((IObjectTemplateGetter<Weapon.Property>)l).CommonInstance(typeof(Weapon.Property))!).Equals(l, r, equalsMask?.GetSubCrystal((int)Weapon_FieldIndex.ObjectTemplates)))) return false;
@@ -10051,6 +10189,13 @@ namespace Mutagen.Bethesda.Starfield
                     hash.Add(subItem);
                 }
             }
+            if (item.AttachParentSlotValues is {} AttachParentSlotValuesitem)
+            {
+                foreach (var subItem in AttachParentSlotValuesitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
             if (item.ObjectTemplates is {} ObjectTemplatesitem)
             {
                 foreach (var subItem in ObjectTemplatesitem)
@@ -10328,6 +10473,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.AttachParentSlots is {} AttachParentSlotsItem)
             {
                 foreach (var item in AttachParentSlotsItem)
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
+            }
+            if (obj.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            {
+                foreach (var item in AttachParentSlotValuesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -10819,6 +10971,38 @@ namespace Mutagen.Bethesda.Starfield
                     else
                     {
                         item.AttachParentSlots = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.AttachParentSlotValues) ?? true))
+            {
+                errorMask?.PushIndex((int)Weapon_FieldIndex.AttachParentSlotValues);
+                try
+                {
+                    if ((rhs.AttachParentSlotValues != null))
+                    {
+                        item.AttachParentSlotValues = 
+                            rhs.AttachParentSlotValues
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<AttachParentSlotValue>();
+                    }
+                    else
+                    {
+                        item.AttachParentSlotValues = null;
                     }
                 }
                 catch (Exception ex)
@@ -11969,6 +12153,18 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotValueGetter>.Instance.Write(
+                writer: writer,
+                items: item.AttachParentSlotValues,
+                recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
+                transl: (MutagenWriter subWriter, IAttachParentSlotValueGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((AttachParentSlotValueBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
+                });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<Weapon.Property>>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.ObjectTemplates,
@@ -12734,6 +12930,18 @@ namespace Mutagen.Bethesda.Starfield
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weapon_FieldIndex.AttachParentSlots;
+                }
+                case RecordTypeInts.APGD:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotValues");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.AttachParentSlotValues = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotValue>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: AttachParentSlotValue.TryCreateFromBinary)
+                        .CastExtendedList<AttachParentSlotValue>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Weapon_FieldIndex.AttachParentSlotValues;
                 }
                 case RecordTypeInts.OBTE:
                 {
@@ -13639,6 +13847,7 @@ namespace Mutagen.Bethesda.Starfield
         public IFormLinkNullableGetter<IInstanceNamingRulesGetter> InstanceNaming => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IInstanceNamingRulesGetter>(_package, _recordData, _InstanceNamingLocation);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
+        public IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; private set; }
         public IReadOnlyList<IObjectTemplateGetter<Weapon.Property>>? ObjectTemplates { get; private set; }
         #region EmbeddedWeaponMod
         private int? _EmbeddedWeaponModLocation;
@@ -14630,6 +14839,16 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)Weapon_FieldIndex.AttachParentSlots;
+                }
+                case RecordTypeInts.APGD:
+                {
+                    this.AttachParentSlotValues = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotValueGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 8,
+                        getter: (s, p) => AttachParentSlotValueBinaryOverlay.AttachParentSlotValueFactory(s, p));
+                    return (int)Weapon_FieldIndex.AttachParentSlotValues;
                 }
                 case RecordTypeInts.OBTE:
                 {

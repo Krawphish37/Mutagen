@@ -36,6 +36,7 @@ partial class RegionBinaryCreateTranslation
     {
         RegionData.RegionDataType.Weather => RegionWeather_Registration.TriggerSpecs,
         RegionData.RegionDataType.Sound => RegionSounds_Registration.TriggerSpecs,
+        RegionData.RegionDataType.Map => RegionMap_Registration.TriggerSpecs,
         _ => throw new ArgumentException($"Unexpected type {type}", nameof(type))
     };
 
@@ -58,6 +59,11 @@ partial class RegionBinaryCreateTranslation
                 item.Sounds = RegionSounds.CreateFromBinary(frame);
                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
+            case RegionData.RegionDataType.Map:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Map));
+                item.Map = RegionMap.CreateFromBinary(frame);
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                break;
             default:
                 throw new NotImplementedException();
         }
@@ -69,6 +75,7 @@ partial class RegionBinaryWriteTranslation
     public static partial void WriteBinaryRegionAreaLogicCustom(MutagenWriter writer, IRegionGetter item)
     {
         item.Weather?.WriteToBinary(writer);
+        item.Map?.WriteToBinary(writer);
         item.Sounds?.WriteToBinary(writer);
     }
 }
@@ -77,6 +84,9 @@ partial class RegionBinaryOverlay
 {
     private ReadOnlyMemorySlice<byte>? _weatherSpan;
     public IRegionWeatherGetter? Weather => _weatherSpan.HasValue ? RegionWeatherBinaryOverlay.RegionWeatherFactory(new OverlayStream(_weatherSpan.Value, _package), _package) : default;
+
+    private ReadOnlyMemorySlice<byte>? _mapSpan;
+    public IRegionMapGetter? Map => _mapSpan.HasValue ? RegionMapBinaryOverlay.RegionMapFactory(new OverlayStream(_mapSpan.Value, _package), _package) : default;
 
     private ReadOnlyMemorySlice<byte>? _soundsSpan;
     public IRegionSoundsGetter? Sounds => _soundsSpan.HasValue ? RegionSoundsBinaryOverlay.RegionSoundsFactory(new OverlayStream(_soundsSpan.Value, _package), _package) : default;
@@ -110,6 +120,9 @@ partial class RegionBinaryOverlay
                 break;
             case RegionData.RegionDataType.Sound:
                 _soundsSpan = _recordData.Slice(loc);
+                break;
+            case RegionData.RegionDataType.Map:
+                _mapSpan = _recordData.Slice(loc);
                 break;
             default:
                 throw new NotImplementedException();

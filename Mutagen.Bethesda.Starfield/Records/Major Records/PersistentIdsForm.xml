@@ -9,6 +9,17 @@
         <RecordType>DAT2</RecordType>
       </CustomLogic>
       <RefList name="Items" refName="PERSItems" unknown="true" binary="NoGeneration" />
+      <!-- PRID: the older 16-byte entries, which the loader (+5A9660) puts in the same table as DAT2's. A DAT2 entry's
+           id is the high and low part; the middle part is zero there. No PERS in Data has PRID. -->
+      <RefList name="OldItems" refName="PERSOldItem" recordType="PRID" />
+    </Fields>
+  </Object>
+  <Object name="PERSOldItem" objType="Subrecord">
+    <Fields>
+      <FormLink name="Record" refName="StarfieldMajorRecord" />
+      <UInt32 name="PersistentIdHigh" />
+      <UInt32 name="PersistentIdMiddle" />
+      <UInt32 name="PersistentIdLow" />
     </Fields>
   </Object>
   <Object name="PERSItems" enteredBy="PersistentIdsForm.ItemsParse" objType="Subrecord">

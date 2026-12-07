@@ -8,6 +8,9 @@
       <RefList name="Components" refName="AComponent" />
       <RefList name="LargeReferences" refName="WorldspaceGridReference" />
       <String name="Name" recordType="FULL" translated="Normal" />
+      <!-- WCTR: the centre cell the game checks positions against when the DATA flag FixedDimensions is set (+BBCC10).
+           Name: xEdit. No WRLD in Data has it. -->
+      <P2Int16 name="FixedDimensionsCenterCell" recordType="WCTR" />
       <FormLink name="EncounterLocation" recordType="XEZN" refName="Location" />
       <FormLink name="Location" recordType="XLCN" refName="Location" />
       <FormLink name="Biome" recordType="BNAM" refName="Biome" />
@@ -55,6 +58,8 @@
       </List>
       <!-- Editor data: the navmesh tool tick boxes, each bit set when the box is not ticked -->
       <Enum name="NavmeshToolFlags" enumName="Worldspace.NavmeshToolFlag" byteLength="1" recordType="HNAM" />
+      <!-- WLEV: a pair of subrecords (xEdit "World Default Level Data"). No WRLD in Data has it. -->
+      <RefDirect name="DefaultLevelData" refName="WorldspaceDefaultLevelData" />
       <!-- OFST: for each exterior cell of the grid (rows by NAM0/NAM9, a row per Y), the offset of the CELL record from the
            start of this WRLD record, 0 for none. CLSZ (xEdit: Cell Sizes): the same grid, one size per cell. Kept as read; not regenerated on write. -->
       <List name="OffsetData" recordType="OFST" overflowRecordType="XXXX">
@@ -126,6 +131,23 @@
     <Fields>
       <Float name="WorldMapOffsetScale" />
       <P3Float name="WorldMapCellOffset" />
+    </Fields>
+  </Object>
+  <!-- Two WLEV in a row. The first: the north-west cell and the size of a grid. The second: one byte a cell, rows from
+       the north-west cell with X rising and Y falling: a level tier (1 to 8 pick a pair of game settings that clamps
+       the level, 9 and above one minimum, 0 is no data). The loader (+BB5F60) takes the subrecord after the first as
+       the second without asking; if it is not a WLEV it is skipped and the grid is zero. -->
+  <Object name="WorldspaceDefaultLevelData" objType="Subrecord">
+    <Fields>
+      <Data recordType="WLEV">
+        <Fields>
+          <Int8 name="NorthWestCellX" />
+          <Int8 name="NorthWestCellY" />
+          <UInt8 name="Width" />
+          <UInt8 name="Height" />
+        </Fields>
+      </Data>
+      <ByteArray name="CellData" recordType="WLEV" nullable="False" />
     </Fields>
   </Object>
 </Loqui>

@@ -115,7 +115,7 @@ public class CustomLogicFillsTests
     public void EveryStep_SaysWhatItFills()
     {
         var steps = Steps();
-        steps.Count.ShouldBe(45); // 45 with MagicEffectSound.TypeParse, Npc.SoundsParse and the two WaterCurrentsParse
+        steps.Count.ShouldBe(46); // 46 with Spell.TailParse (SPIT's two sizes)
         foreach (var step in steps)
         {
             step.Fills.ShouldNotBeNull($"{step} has no fills attribute");
@@ -337,7 +337,7 @@ public class CustomLogicFillsTests
     public void EveryCustomFieldAndCustomBinaryEnd_SaysWhatItFills()
     {
         var all = CustomFields().Concat(CustomBinaryEnds()).ToList();
-        all.Count.ShouldBe(78); // 78 with a scene action's StartPhase and EndPhase
+        all.Count.ShouldBe(79); // 79 with Biome.TerrainSettings (BTPS below form version 458)
         foreach (var f in all)
         {
             f.Fills.ShouldNotBeNull($"{f} has no fills attribute");

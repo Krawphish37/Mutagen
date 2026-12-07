@@ -148,6 +148,11 @@ public class DataBinaryTranslationGeneration : BinaryTranslationGeneration
                 }
                 if (length.CurLength == null)
                 {
+                    // A field of no fixed length ends where its EndingPos says, which already has every versioned
+                    // field before it counted in.  The offsets of the versioned fields after it start again from
+                    // there, as IteratePassedLengths does.
+                    lastVersionedField = null;
+                    lastModHeaderVersionedField = null;
                     if (fieldData.BinaryOverlayFallback == BinaryGenerationType.Custom)
                     {
                         sb.AppendLine($"partial void Custom{length.Field.Name}EndPos();");

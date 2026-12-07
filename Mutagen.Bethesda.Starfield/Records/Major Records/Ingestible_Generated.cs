@@ -4175,11 +4175,18 @@ namespace Mutagen.Bethesda.Starfield
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.AddictionChance);
-                var ConsumeSoundItem = item.ConsumeSound;
-                ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)ConsumeSoundItem).BinaryWriteTranslator).Write(
-                    item: ConsumeSoundItem,
-                    writer: writer,
-                    translationParams: translationParams);
+                if (writer.MetaData.FormVersion!.Value < 296)
+                {
+                    writer.WriteZeros(4);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 296)
+                {
+                    var ConsumeSoundItem = item.ConsumeSound;
+                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)ConsumeSoundItem).BinaryWriteTranslator).Write(
+                        item: ConsumeSoundItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
             }
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -4480,10 +4487,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AddictionChance");
                     item.AddictionChance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 296)
+                    {
+                        dataFrame.SetPosition(dataFrame.Position + 4);
+                    }
                     if (dataFrame.Complete) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ConsumeSound");
-                    item.ConsumeSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 296)) ValuePositionRecorder.Field(dataFrame, "ConsumeSound");
+                    if (frame.MetaData.FormVersion!.Value >= 296)
+                    {
+                        item.ConsumeSound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 296)) ValuePositionRecorder.End(dataFrame);
                     return (int)Ingestible_FieldIndex.ConsumeSound;
                 }
                 case RecordTypeInts.DNAM:
@@ -4669,11 +4684,13 @@ namespace Mutagen.Bethesda.Starfield
         private bool _AddictionChance_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _AddictionChanceLocation + 1 >= 4;
         public Single AddictionChance => _AddictionChance_IsSet ? _recordData.Slice(_AddictionChanceLocation, 4).Float() : default(Single);
         #endregion
+        int VersioningOffset => _package.FormVersion!.FormVersion!.Value >= 296 ? -4 : 0;
         #region ConsumeSound
-        private int _ConsumeSoundLocation => _ENITLocation!.Value.Min + 0x10;
-        private bool _ConsumeSound_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _ConsumeSoundLocation + 1 >= 1;
+        private int _ConsumeSoundLocation => _ENITLocation!.Value.Min + VersioningOffset + 0x14;
+        private bool _ConsumeSound_IsSet => _ENITLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 296 && _ENITLocation!.Value.Max - _ConsumeSoundLocation + 1 >= 1;
         private ISoundReferenceGetter? _ConsumeSound => _ConsumeSound_IsSet ? SoundReferenceBinaryOverlay.SoundReferenceFactory(_recordData.Slice(_ConsumeSoundLocation), _package) : default;
         public ISoundReferenceGetter ConsumeSound => _ConsumeSound ?? new SoundReference();
+        int ConsumeSoundVersioningOffset => VersioningOffset + (_package.FormVersion!.FormVersion!.Value < 296 ? -40 : 0);
         #endregion
         #region AddictionName
         private int? _AddictionNameLocation;

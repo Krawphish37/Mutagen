@@ -123,7 +123,8 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<IArtObjectGetter> IAimOpticalSightMarkerGetter.LaserDotArtObject => this.LaserDotArtObject;
         #endregion
         #region MaxLaserPointerDistance
-        public Single MaxLaserPointerDistance { get; set; } = default(Single);
+        public static readonly Single MaxLaserPointerDistanceDefault = 200;
+        public Single MaxLaserPointerDistance { get; set; } = MaxLaserPointerDistanceDefault;
         #endregion
         #region SightControlsFiringDirection
         public Boolean SightControlsFiringDirection { get; set; } = default(Boolean);
@@ -1394,7 +1395,7 @@ namespace Mutagen.Bethesda.Starfield
             item.DelayBetweenShots = default(Single);
             item.LaserArtObject.Clear();
             item.LaserDotArtObject.Clear();
-            item.MaxLaserPointerDistance = default(Single);
+            item.MaxLaserPointerDistance = AimOpticalSightMarker.MaxLaserPointerDistanceDefault;
             item.SightControlsFiringDirection = default(Boolean);
             item.ActivateSightOnNonSightedMode = default(Boolean);
             item.ActivateSightOnScopedMode = default(Boolean);
@@ -2221,6 +2222,10 @@ namespace Mutagen.Bethesda.Starfield
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.ANAM)))
             {
                 writer.Write(item.ActivateSightOnSightedMode);
+                if (writer.MetaData.FormVersion!.Value < 527)
+                {
+                    writer.WriteZeros(4);
+                }
                 StringBinaryTranslation.Instance.Write(
                     writer: writer,
                     item: item.OpticalSightAttachNode,
@@ -2231,30 +2236,64 @@ namespace Mutagen.Bethesda.Starfield
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.DelayBeforeSightDeactivation);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.OpticalSightLight);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FocalPointDistance);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FocalPointDistanceDuringAiming);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.DelayBetweenShots);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.LaserArtObject);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.LaserDotArtObject);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.MaxLaserPointerDistance);
-                writer.Write(item.SightControlsFiringDirection);
-                writer.Write(item.ActivateSightOnNonSightedMode);
-                writer.Write(item.ActivateSightOnScopedMode);
+                if (writer.MetaData.FormVersion!.Value < 527)
+                {
+                    writer.WriteZeros(3);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 298)
+                {
+                    FormLinkBinaryTranslation.Instance.Write(
+                        writer: writer,
+                        item: item.OpticalSightLight);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 310)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.FocalPointDistance);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 310)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.FocalPointDistanceDuringAiming);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 310)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.DelayBetweenShots);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 476)
+                {
+                    FormLinkBinaryTranslation.Instance.Write(
+                        writer: writer,
+                        item: item.LaserArtObject);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 476)
+                {
+                    FormLinkBinaryTranslation.Instance.Write(
+                        writer: writer,
+                        item: item.LaserDotArtObject);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 476)
+                {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.MaxLaserPointerDistance);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 521)
+                {
+                    writer.Write(item.SightControlsFiringDirection);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 521)
+                {
+                    writer.Write(item.ActivateSightOnNonSightedMode);
+                }
+                if (writer.MetaData.FormVersion!.Value >= 543)
+                {
+                    writer.Write(item.ActivateSightOnScopedMode);
+                }
             }
         }
 
@@ -2344,6 +2383,11 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ActivateSightOnSightedMode");
                     item.ActivateSightOnSightedMode = dataFrame.ReadBoolean();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 527)
+                    {
+                        dataFrame.SetPosition(dataFrame.Position + 4);
+                    }
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OpticalSightAttachNode");
                     item.OpticalSightAttachNode = StringBinaryTranslation.Instance.Parse(
                         reader: dataFrame,
@@ -2358,46 +2402,81 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DelayBeforeSightDeactivation");
                     item.DelayBeforeSightDeactivation = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 3) return null;
+                    if (frame.MetaData.FormVersion!.Value < 527)
+                    {
+                        dataFrame.SetPosition(dataFrame.Position + 3);
+                    }
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OpticalSightLight");
-                    item.OpticalSightLight.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 298)) ValuePositionRecorder.Field(dataFrame, "OpticalSightLight");
+                    if (frame.MetaData.FormVersion!.Value >= 298)
+                    {
+                        item.OpticalSightLight.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 298)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FocalPointDistance");
-                    item.FocalPointDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 310)) ValuePositionRecorder.Field(dataFrame, "FocalPointDistance");
+                    if (frame.MetaData.FormVersion!.Value >= 310)
+                    {
+                        item.FocalPointDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 310)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FocalPointDistanceDuringAiming");
-                    item.FocalPointDistanceDuringAiming = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 310)) ValuePositionRecorder.Field(dataFrame, "FocalPointDistanceDuringAiming");
+                    if (frame.MetaData.FormVersion!.Value >= 310)
+                    {
+                        item.FocalPointDistanceDuringAiming = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 310)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DelayBetweenShots");
-                    item.DelayBetweenShots = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 310)) ValuePositionRecorder.Field(dataFrame, "DelayBetweenShots");
+                    if (frame.MetaData.FormVersion!.Value >= 310)
+                    {
+                        item.DelayBetweenShots = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 310)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LaserArtObject");
-                    item.LaserArtObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 476)) ValuePositionRecorder.Field(dataFrame, "LaserArtObject");
+                    if (frame.MetaData.FormVersion!.Value >= 476)
+                    {
+                        item.LaserArtObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 476)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LaserDotArtObject");
-                    item.LaserDotArtObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 476)) ValuePositionRecorder.Field(dataFrame, "LaserDotArtObject");
+                    if (frame.MetaData.FormVersion!.Value >= 476)
+                    {
+                        item.LaserDotArtObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 476)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "MaxLaserPointerDistance");
-                    item.MaxLaserPointerDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 476)) ValuePositionRecorder.Field(dataFrame, "MaxLaserPointerDistance");
+                    if (frame.MetaData.FormVersion!.Value >= 476)
+                    {
+                        item.MaxLaserPointerDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 476)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SightControlsFiringDirection");
-                    item.SightControlsFiringDirection = dataFrame.ReadBoolean();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 521)) ValuePositionRecorder.Field(dataFrame, "SightControlsFiringDirection");
+                    if (frame.MetaData.FormVersion!.Value >= 521)
+                    {
+                        item.SightControlsFiringDirection = dataFrame.ReadBoolean();
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 521)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ActivateSightOnNonSightedMode");
-                    item.ActivateSightOnNonSightedMode = dataFrame.ReadBoolean();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 521)) ValuePositionRecorder.Field(dataFrame, "ActivateSightOnNonSightedMode");
+                    if (frame.MetaData.FormVersion!.Value >= 521)
+                    {
+                        item.ActivateSightOnNonSightedMode = dataFrame.ReadBoolean();
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 521)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ActivateSightOnScopedMode");
-                    item.ActivateSightOnScopedMode = dataFrame.ReadBoolean();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 543)) ValuePositionRecorder.Field(dataFrame, "ActivateSightOnScopedMode");
+                    if (frame.MetaData.FormVersion!.Value >= 543)
+                    {
+                        item.ActivateSightOnScopedMode = dataFrame.ReadBoolean();
+                    }
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 543)) ValuePositionRecorder.End(dataFrame);
                     return (int)AimOpticalSightMarker_FieldIndex.ActivateSightOnScopedMode;
                 }
                 default:
@@ -2467,8 +2546,9 @@ namespace Mutagen.Bethesda.Starfield
         private bool _ActivateSightOnSightedMode_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ActivateSightOnSightedModeLocation + 1 >= 1;
         public Boolean ActivateSightOnSightedMode => _ActivateSightOnSightedMode_IsSet ? _recordData.Slice(_ActivateSightOnSightedModeLocation, 1)[0] >= 1 : default(Boolean);
         #endregion
+        int OldUnused1VersioningOffset => _package.FormVersion!.FormVersion!.Value >= 527 ? -4 : 0;
         #region OpticalSightAttachNode
-        private int _OpticalSightAttachNodeLocation => _ANAMLocation!.Value.Min + 0x1;
+        private int _OpticalSightAttachNodeLocation => _ANAMLocation!.Value.Min + OldUnused1VersioningOffset + 0x5;
         private bool _OpticalSightAttachNode_IsSet => _ANAMLocation.HasValue;
         public String OpticalSightAttachNode => _OpticalSightAttachNode_IsSet ? BinaryStringUtility.ParsePrependedString(_recordData.Slice(_OpticalSightAttachNodeLocation), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated) : string.Empty;
         protected int OpticalSightAttachNodeEndingPos;
@@ -2483,55 +2563,66 @@ namespace Mutagen.Bethesda.Starfield
         private bool _DelayBeforeSightDeactivation_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _DelayBeforeSightDeactivationLocation + 1 >= 4;
         public Single DelayBeforeSightDeactivation => _DelayBeforeSightDeactivation_IsSet ? _recordData.Slice(_DelayBeforeSightDeactivationLocation, 4).Float() : default(Single);
         #endregion
+        int OldUnused2VersioningOffset => _package.FormVersion!.FormVersion!.Value >= 527 ? -3 : 0;
         #region OpticalSightLight
-        private int _OpticalSightLightLocation => OpticalSightAttachNodeEndingPos + 0x8;
-        private bool _OpticalSightLight_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _OpticalSightLightLocation + 1 >= 4;
+        private int _OpticalSightLightLocation => OpticalSightAttachNodeEndingPos + OldUnused2VersioningOffset + 0xB;
+        private bool _OpticalSightLight_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 298 && _ANAMLocation!.Value.Max - _OpticalSightLightLocation + 1 >= 4;
         public IFormLinkGetter<ILightGetter> OpticalSightLight => _OpticalSightLight_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<ILightGetter>(_package, _recordData.Span.Slice(_OpticalSightLightLocation, 0x4), isSet: _OpticalSightLight_IsSet) : FormLink<ILightGetter>.Null;
+        int OpticalSightLightVersioningOffset => OldUnused2VersioningOffset + (_package.FormVersion!.FormVersion!.Value < 298 ? -4 : 0);
         #endregion
         #region FocalPointDistance
-        private int _FocalPointDistanceLocation => OpticalSightAttachNodeEndingPos + 0xC;
-        private bool _FocalPointDistance_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _FocalPointDistanceLocation + 1 >= 4;
+        private int _FocalPointDistanceLocation => OpticalSightAttachNodeEndingPos + OpticalSightLightVersioningOffset + 0xF;
+        private bool _FocalPointDistance_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 310 && _ANAMLocation!.Value.Max - _FocalPointDistanceLocation + 1 >= 4;
         public Single FocalPointDistance => _FocalPointDistance_IsSet ? _recordData.Slice(_FocalPointDistanceLocation, 4).Float() : default(Single);
+        int FocalPointDistanceVersioningOffset => OpticalSightLightVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 310 ? -4 : 0);
         #endregion
         #region FocalPointDistanceDuringAiming
-        private int _FocalPointDistanceDuringAimingLocation => OpticalSightAttachNodeEndingPos + 0x10;
-        private bool _FocalPointDistanceDuringAiming_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _FocalPointDistanceDuringAimingLocation + 1 >= 4;
+        private int _FocalPointDistanceDuringAimingLocation => OpticalSightAttachNodeEndingPos + FocalPointDistanceVersioningOffset + 0x13;
+        private bool _FocalPointDistanceDuringAiming_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 310 && _ANAMLocation!.Value.Max - _FocalPointDistanceDuringAimingLocation + 1 >= 4;
         public Single FocalPointDistanceDuringAiming => _FocalPointDistanceDuringAiming_IsSet ? _recordData.Slice(_FocalPointDistanceDuringAimingLocation, 4).Float() : default(Single);
+        int FocalPointDistanceDuringAimingVersioningOffset => FocalPointDistanceVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 310 ? -4 : 0);
         #endregion
         #region DelayBetweenShots
-        private int _DelayBetweenShotsLocation => OpticalSightAttachNodeEndingPos + 0x14;
-        private bool _DelayBetweenShots_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _DelayBetweenShotsLocation + 1 >= 4;
+        private int _DelayBetweenShotsLocation => OpticalSightAttachNodeEndingPos + FocalPointDistanceDuringAimingVersioningOffset + 0x17;
+        private bool _DelayBetweenShots_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 310 && _ANAMLocation!.Value.Max - _DelayBetweenShotsLocation + 1 >= 4;
         public Single DelayBetweenShots => _DelayBetweenShots_IsSet ? _recordData.Slice(_DelayBetweenShotsLocation, 4).Float() : default(Single);
+        int DelayBetweenShotsVersioningOffset => FocalPointDistanceDuringAimingVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 310 ? -4 : 0);
         #endregion
         #region LaserArtObject
-        private int _LaserArtObjectLocation => OpticalSightAttachNodeEndingPos + 0x18;
-        private bool _LaserArtObject_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _LaserArtObjectLocation + 1 >= 4;
+        private int _LaserArtObjectLocation => OpticalSightAttachNodeEndingPos + DelayBetweenShotsVersioningOffset + 0x1B;
+        private bool _LaserArtObject_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 476 && _ANAMLocation!.Value.Max - _LaserArtObjectLocation + 1 >= 4;
         public IFormLinkGetter<IArtObjectGetter> LaserArtObject => _LaserArtObject_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IArtObjectGetter>(_package, _recordData.Span.Slice(_LaserArtObjectLocation, 0x4), isSet: _LaserArtObject_IsSet) : FormLink<IArtObjectGetter>.Null;
+        int LaserArtObjectVersioningOffset => DelayBetweenShotsVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 476 ? -4 : 0);
         #endregion
         #region LaserDotArtObject
-        private int _LaserDotArtObjectLocation => OpticalSightAttachNodeEndingPos + 0x1C;
-        private bool _LaserDotArtObject_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _LaserDotArtObjectLocation + 1 >= 4;
+        private int _LaserDotArtObjectLocation => OpticalSightAttachNodeEndingPos + LaserArtObjectVersioningOffset + 0x1F;
+        private bool _LaserDotArtObject_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 476 && _ANAMLocation!.Value.Max - _LaserDotArtObjectLocation + 1 >= 4;
         public IFormLinkGetter<IArtObjectGetter> LaserDotArtObject => _LaserDotArtObject_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IArtObjectGetter>(_package, _recordData.Span.Slice(_LaserDotArtObjectLocation, 0x4), isSet: _LaserDotArtObject_IsSet) : FormLink<IArtObjectGetter>.Null;
+        int LaserDotArtObjectVersioningOffset => LaserArtObjectVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 476 ? -4 : 0);
         #endregion
         #region MaxLaserPointerDistance
-        private int _MaxLaserPointerDistanceLocation => OpticalSightAttachNodeEndingPos + 0x20;
-        private bool _MaxLaserPointerDistance_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _MaxLaserPointerDistanceLocation + 1 >= 4;
-        public Single MaxLaserPointerDistance => _MaxLaserPointerDistance_IsSet ? _recordData.Slice(_MaxLaserPointerDistanceLocation, 4).Float() : default(Single);
+        private int _MaxLaserPointerDistanceLocation => OpticalSightAttachNodeEndingPos + LaserDotArtObjectVersioningOffset + 0x23;
+        private bool _MaxLaserPointerDistance_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 476 && _ANAMLocation!.Value.Max - _MaxLaserPointerDistanceLocation + 1 >= 4;
+        public Single MaxLaserPointerDistance => _MaxLaserPointerDistance_IsSet ? _recordData.Slice(_MaxLaserPointerDistanceLocation, 4).Float() : AimOpticalSightMarker.MaxLaserPointerDistanceDefault;
+        int MaxLaserPointerDistanceVersioningOffset => LaserDotArtObjectVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 476 ? -4 : 0);
         #endregion
         #region SightControlsFiringDirection
-        private int _SightControlsFiringDirectionLocation => OpticalSightAttachNodeEndingPos + 0x24;
-        private bool _SightControlsFiringDirection_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _SightControlsFiringDirectionLocation + 1 >= 1;
+        private int _SightControlsFiringDirectionLocation => OpticalSightAttachNodeEndingPos + MaxLaserPointerDistanceVersioningOffset + 0x27;
+        private bool _SightControlsFiringDirection_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 521 && _ANAMLocation!.Value.Max - _SightControlsFiringDirectionLocation + 1 >= 1;
         public Boolean SightControlsFiringDirection => _SightControlsFiringDirection_IsSet ? _recordData.Slice(_SightControlsFiringDirectionLocation, 1)[0] >= 1 : default(Boolean);
+        int SightControlsFiringDirectionVersioningOffset => MaxLaserPointerDistanceVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 521 ? -1 : 0);
         #endregion
         #region ActivateSightOnNonSightedMode
-        private int _ActivateSightOnNonSightedModeLocation => OpticalSightAttachNodeEndingPos + 0x25;
-        private bool _ActivateSightOnNonSightedMode_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ActivateSightOnNonSightedModeLocation + 1 >= 1;
+        private int _ActivateSightOnNonSightedModeLocation => OpticalSightAttachNodeEndingPos + SightControlsFiringDirectionVersioningOffset + 0x28;
+        private bool _ActivateSightOnNonSightedMode_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 521 && _ANAMLocation!.Value.Max - _ActivateSightOnNonSightedModeLocation + 1 >= 1;
         public Boolean ActivateSightOnNonSightedMode => _ActivateSightOnNonSightedMode_IsSet ? _recordData.Slice(_ActivateSightOnNonSightedModeLocation, 1)[0] >= 1 : default(Boolean);
+        int ActivateSightOnNonSightedModeVersioningOffset => SightControlsFiringDirectionVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 521 ? -1 : 0);
         #endregion
         #region ActivateSightOnScopedMode
-        private int _ActivateSightOnScopedModeLocation => OpticalSightAttachNodeEndingPos + 0x26;
-        private bool _ActivateSightOnScopedMode_IsSet => _ANAMLocation.HasValue && _ANAMLocation!.Value.Max - _ActivateSightOnScopedModeLocation + 1 >= 1;
+        private int _ActivateSightOnScopedModeLocation => OpticalSightAttachNodeEndingPos + ActivateSightOnNonSightedModeVersioningOffset + 0x29;
+        private bool _ActivateSightOnScopedMode_IsSet => _ANAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 543 && _ANAMLocation!.Value.Max - _ActivateSightOnScopedModeLocation + 1 >= 1;
         public Boolean ActivateSightOnScopedMode => _ActivateSightOnScopedMode_IsSet ? _recordData.Slice(_ActivateSightOnScopedModeLocation, 1)[0] >= 1 : default(Boolean);
+        int ActivateSightOnScopedModeVersioningOffset => ActivateSightOnNonSightedModeVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 543 ? -1 : 0);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2578,7 +2669,7 @@ namespace Mutagen.Bethesda.Starfield
                 fill: ret.FillRecordType);
             if (ret._ANAMLocation.HasValue)
             {
-                ret.OpticalSightAttachNodeEndingPos = ret._ANAMLocation!.Value.Min + 0x1 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._ANAMLocation!.Value.Min + 0x1)) + 4;
+                ret.OpticalSightAttachNodeEndingPos = ret._ANAMLocation!.Value.Min + ret.OldUnused1VersioningOffset + 0x5 + BinaryPrimitives.ReadInt32LittleEndian(ret._recordData.Slice(ret._ANAMLocation!.Value.Min + ret.OldUnused1VersioningOffset + 0x5)) + 4;
             }
             return ret;
         }

@@ -81,6 +81,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISnapTemplateGetter> ISnapTemplateGetter.Parent => this.Parent;
         #endregion
+        #region SnapTemplateBehavior
+        private readonly IFormLinkNullable<ISnapTemplateBehaviorGetter> _SnapTemplateBehavior = new FormLinkNullable<ISnapTemplateBehaviorGetter>();
+        public IFormLinkNullable<ISnapTemplateBehaviorGetter> SnapTemplateBehavior
+        {
+            get => _SnapTemplateBehavior;
+            set => _SnapTemplateBehavior.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> ISnapTemplateGetter.SnapTemplateBehavior => this.SnapTemplateBehavior;
+        #endregion
         #region Nodes
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<SnapNodeEntry> _Nodes = new ExtendedList<SnapNodeEntry>();
@@ -122,6 +132,11 @@ namespace Mutagen.Bethesda.Starfield
         ReadOnlyMemorySlice<Single>? ISnapTemplateGetter.BoundOverride => _BoundOverride;
         #endregion
 
+        #endregion
+        #region OriginOverride
+        public P3Float? OriginOverride { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        P3Float? ISnapTemplateGetter.OriginOverride => this.OriginOverride;
         #endregion
         #region NextNodeID
         public UInt32? NextNodeID { get; set; }
@@ -179,9 +194,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Parent = initialValue;
+                this.SnapTemplateBehavior = initialValue;
                 this.Nodes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SnapNodeEntry.Mask<TItem>?>>?>(initialValue, []);
                 this.ParentNodes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SnapParentNodeEntry.Mask<TItem>?>>?>(initialValue, []);
                 this.BoundOverride = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.OriginOverride = initialValue;
                 this.NextNodeID = initialValue;
                 this.SnapPieceType = initialValue;
                 this.TraversalCategoryName = initialValue;
@@ -200,9 +217,11 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StarfieldMajorRecordFlags,
                 TItem Components,
                 TItem Parent,
+                TItem SnapTemplateBehavior,
                 TItem Nodes,
                 TItem ParentNodes,
                 TItem BoundOverride,
+                TItem OriginOverride,
                 TItem NextNodeID,
                 TItem SnapPieceType,
                 TItem TraversalCategoryName,
@@ -220,9 +239,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Parent = Parent;
+                this.SnapTemplateBehavior = SnapTemplateBehavior;
                 this.Nodes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SnapNodeEntry.Mask<TItem>?>>?>(Nodes, []);
                 this.ParentNodes = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SnapParentNodeEntry.Mask<TItem>?>>?>(ParentNodes, []);
                 this.BoundOverride = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(BoundOverride, []);
+                this.OriginOverride = OriginOverride;
                 this.NextNodeID = NextNodeID;
                 this.SnapPieceType = SnapPieceType;
                 this.TraversalCategoryName = TraversalCategoryName;
@@ -240,9 +261,11 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Parent;
+            public TItem SnapTemplateBehavior;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SnapNodeEntry.Mask<TItem>?>>?>? Nodes;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, SnapParentNodeEntry.Mask<TItem>?>>?>? ParentNodes;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? BoundOverride;
+            public TItem OriginOverride;
             public TItem NextNodeID;
             public TItem SnapPieceType;
             public TItem TraversalCategoryName;
@@ -262,9 +285,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Parent, rhs.Parent)) return false;
+                if (!object.Equals(this.SnapTemplateBehavior, rhs.SnapTemplateBehavior)) return false;
                 if (!object.Equals(this.Nodes, rhs.Nodes)) return false;
                 if (!object.Equals(this.ParentNodes, rhs.ParentNodes)) return false;
                 if (!object.Equals(this.BoundOverride, rhs.BoundOverride)) return false;
+                if (!object.Equals(this.OriginOverride, rhs.OriginOverride)) return false;
                 if (!object.Equals(this.NextNodeID, rhs.NextNodeID)) return false;
                 if (!object.Equals(this.SnapPieceType, rhs.SnapPieceType)) return false;
                 if (!object.Equals(this.TraversalCategoryName, rhs.TraversalCategoryName)) return false;
@@ -276,9 +301,11 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.Components);
                 hash.Add(this.Parent);
+                hash.Add(this.SnapTemplateBehavior);
                 hash.Add(this.Nodes);
                 hash.Add(this.ParentNodes);
                 hash.Add(this.BoundOverride);
+                hash.Add(this.OriginOverride);
                 hash.Add(this.NextNodeID);
                 hash.Add(this.SnapPieceType);
                 hash.Add(this.TraversalCategoryName);
@@ -306,6 +333,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Parent)) return false;
+                if (!eval(this.SnapTemplateBehavior)) return false;
                 if (this.Nodes != null)
                 {
                     if (!eval(this.Nodes.Overall)) return false;
@@ -341,6 +369,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (!eval(this.OriginOverride)) return false;
                 if (!eval(this.NextNodeID)) return false;
                 if (!eval(this.SnapPieceType)) return false;
                 if (!eval(this.TraversalCategoryName)) return false;
@@ -377,6 +406,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Parent)) return true;
+                if (eval(this.SnapTemplateBehavior)) return true;
                 if (this.Nodes != null)
                 {
                     if (eval(this.Nodes.Overall)) return true;
@@ -412,6 +442,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (eval(this.OriginOverride)) return true;
                 if (eval(this.NextNodeID)) return true;
                 if (eval(this.SnapPieceType)) return true;
                 if (eval(this.TraversalCategoryName)) return true;
@@ -458,6 +489,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Parent = eval(this.Parent);
+                obj.SnapTemplateBehavior = eval(this.SnapTemplateBehavior);
                 if (Nodes != null)
                 {
                     obj.Nodes = new MaskItem<R, IEnumerable<MaskItemIndexed<R, SnapNodeEntry.Mask<R>?>>?>(eval(this.Nodes.Overall), []);
@@ -502,6 +534,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                obj.OriginOverride = eval(this.OriginOverride);
                 obj.NextNodeID = eval(this.NextNodeID);
                 obj.SnapPieceType = eval(this.SnapPieceType);
                 obj.TraversalCategoryName = eval(this.TraversalCategoryName);
@@ -560,6 +593,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Parent ?? true)
                     {
                         sb.AppendItem(Parent, "Parent");
+                    }
+                    if (printMask?.SnapTemplateBehavior ?? true)
+                    {
+                        sb.AppendItem(SnapTemplateBehavior, "SnapTemplateBehavior");
                     }
                     if ((printMask?.Nodes?.Overall ?? true)
                         && Nodes is {} NodesItem)
@@ -620,6 +657,10 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
+                    if (printMask?.OriginOverride ?? true)
+                    {
+                        sb.AppendItem(OriginOverride, "OriginOverride");
+                    }
                     if (printMask?.NextNodeID ?? true)
                     {
                         sb.AppendItem(NextNodeID, "NextNodeID");
@@ -664,9 +705,11 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Parent;
+            public Exception? SnapTemplateBehavior;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SnapNodeEntry.ErrorMask?>>?>? Nodes;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SnapParentNodeEntry.ErrorMask?>>?>? ParentNodes;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? BoundOverride;
+            public Exception? OriginOverride;
             public Exception? NextNodeID;
             public Exception? SnapPieceType;
             public Exception? TraversalCategoryName;
@@ -683,12 +726,16 @@ namespace Mutagen.Bethesda.Starfield
                         return Components;
                     case SnapTemplate_FieldIndex.Parent:
                         return Parent;
+                    case SnapTemplate_FieldIndex.SnapTemplateBehavior:
+                        return SnapTemplateBehavior;
                     case SnapTemplate_FieldIndex.Nodes:
                         return Nodes;
                     case SnapTemplate_FieldIndex.ParentNodes:
                         return ParentNodes;
                     case SnapTemplate_FieldIndex.BoundOverride:
                         return BoundOverride;
+                    case SnapTemplate_FieldIndex.OriginOverride:
+                        return OriginOverride;
                     case SnapTemplate_FieldIndex.NextNodeID:
                         return NextNodeID;
                     case SnapTemplate_FieldIndex.SnapPieceType:
@@ -713,6 +760,9 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapTemplate_FieldIndex.Parent:
                         this.Parent = ex;
                         break;
+                    case SnapTemplate_FieldIndex.SnapTemplateBehavior:
+                        this.SnapTemplateBehavior = ex;
+                        break;
                     case SnapTemplate_FieldIndex.Nodes:
                         this.Nodes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SnapNodeEntry.ErrorMask?>>?>(ex, null);
                         break;
@@ -721,6 +771,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case SnapTemplate_FieldIndex.BoundOverride:
                         this.BoundOverride = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case SnapTemplate_FieldIndex.OriginOverride:
+                        this.OriginOverride = ex;
                         break;
                     case SnapTemplate_FieldIndex.NextNodeID:
                         this.NextNodeID = ex;
@@ -751,6 +804,9 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapTemplate_FieldIndex.Parent:
                         this.Parent = (Exception?)obj;
                         break;
+                    case SnapTemplate_FieldIndex.SnapTemplateBehavior:
+                        this.SnapTemplateBehavior = (Exception?)obj;
+                        break;
                     case SnapTemplate_FieldIndex.Nodes:
                         this.Nodes = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SnapNodeEntry.ErrorMask?>>?>)obj;
                         break;
@@ -759,6 +815,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case SnapTemplate_FieldIndex.BoundOverride:
                         this.BoundOverride = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                        break;
+                    case SnapTemplate_FieldIndex.OriginOverride:
+                        this.OriginOverride = (Exception?)obj;
                         break;
                     case SnapTemplate_FieldIndex.NextNodeID:
                         this.NextNodeID = (Exception?)obj;
@@ -783,9 +842,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (Components != null) return true;
                 if (Parent != null) return true;
+                if (SnapTemplateBehavior != null) return true;
                 if (Nodes != null) return true;
                 if (ParentNodes != null) return true;
                 if (BoundOverride != null) return true;
+                if (OriginOverride != null) return true;
                 if (NextNodeID != null) return true;
                 if (SnapPieceType != null) return true;
                 if (TraversalCategoryName != null) return true;
@@ -836,6 +897,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(Parent, "Parent");
+                }
+                {
+                    sb.AppendItem(SnapTemplateBehavior, "SnapTemplateBehavior");
                 }
                 if (Nodes is {} NodesItem)
                 {
@@ -894,6 +958,9 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
+                    sb.AppendItem(OriginOverride, "OriginOverride");
+                }
+                {
                     sb.AppendItem(NextNodeID, "NextNodeID");
                 }
                 {
@@ -930,9 +997,11 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Parent = this.Parent.Combine(rhs.Parent);
+                ret.SnapTemplateBehavior = this.SnapTemplateBehavior.Combine(rhs.SnapTemplateBehavior);
                 ret.Nodes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SnapNodeEntry.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Nodes?.Overall, rhs.Nodes?.Overall), Noggog.ExceptionExt.Combine(this.Nodes?.Specific, rhs.Nodes?.Specific));
                 ret.ParentNodes = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, SnapParentNodeEntry.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ParentNodes?.Overall, rhs.ParentNodes?.Overall), Noggog.ExceptionExt.Combine(this.ParentNodes?.Specific, rhs.ParentNodes?.Specific));
                 ret.BoundOverride = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.BoundOverride?.Overall, rhs.BoundOverride?.Overall), Noggog.ExceptionExt.Combine(this.BoundOverride?.Specific, rhs.BoundOverride?.Specific));
+                ret.OriginOverride = this.OriginOverride.Combine(rhs.OriginOverride);
                 ret.NextNodeID = this.NextNodeID.Combine(rhs.NextNodeID);
                 ret.SnapPieceType = this.SnapPieceType.Combine(rhs.SnapPieceType);
                 ret.TraversalCategoryName = this.TraversalCategoryName.Combine(rhs.TraversalCategoryName);
@@ -961,9 +1030,11 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public AComponent.TranslationMask? Components;
             public bool Parent;
+            public bool SnapTemplateBehavior;
             public SnapNodeEntry.TranslationMask? Nodes;
             public SnapParentNodeEntry.TranslationMask? ParentNodes;
             public bool BoundOverride;
+            public bool OriginOverride;
             public bool NextNodeID;
             public bool SnapPieceType;
             public bool TraversalCategoryName;
@@ -977,7 +1048,9 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.Parent = defaultOn;
+                this.SnapTemplateBehavior = defaultOn;
                 this.BoundOverride = defaultOn;
+                this.OriginOverride = defaultOn;
                 this.NextNodeID = defaultOn;
                 this.SnapPieceType = defaultOn;
                 this.TraversalCategoryName = defaultOn;
@@ -990,9 +1063,11 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Parent, null));
+                ret.Add((SnapTemplateBehavior, null));
                 ret.Add((Nodes == null ? DefaultOn : !Nodes.GetCrystal().CopyNothing, Nodes?.GetCrystal()));
                 ret.Add((ParentNodes == null ? DefaultOn : !ParentNodes.GetCrystal().CopyNothing, ParentNodes?.GetCrystal()));
                 ret.Add((BoundOverride, null));
+                ret.Add((OriginOverride, null));
                 ret.Add((NextNodeID, null));
                 ret.Add((SnapPieceType, null));
                 ret.Add((TraversalCategoryName, null));
@@ -1151,9 +1226,11 @@ namespace Mutagen.Bethesda.Starfield
     {
         new ExtendedList<AComponent> Components { get; }
         new IFormLinkNullable<ISnapTemplateGetter> Parent { get; set; }
+        new IFormLinkNullable<ISnapTemplateBehaviorGetter> SnapTemplateBehavior { get; set; }
         new ExtendedList<SnapNodeEntry> Nodes { get; }
         new ExtendedList<SnapParentNodeEntry> ParentNodes { get; }
         new Single[]? BoundOverride { get; set; }
+        new P3Float? OriginOverride { get; set; }
         new UInt32? NextNodeID { get; set; }
         new SnapTemplate.SnapPieceTypeEnum? SnapPieceType { get; set; }
         new String? TraversalCategoryName { get; set; }
@@ -1179,9 +1256,11 @@ namespace Mutagen.Bethesda.Starfield
         static new ILoquiRegistration StaticRegistration => SnapTemplate_Registration.Instance;
         IReadOnlyList<IAComponentGetter> Components { get; }
         IFormLinkNullableGetter<ISnapTemplateGetter> Parent { get; }
+        IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> SnapTemplateBehavior { get; }
         IReadOnlyList<ISnapNodeEntryGetter> Nodes { get; }
         IReadOnlyList<ISnapParentNodeEntryGetter> ParentNodes { get; }
         ReadOnlyMemorySlice<Single>? BoundOverride { get; }
+        P3Float? OriginOverride { get; }
         UInt32? NextNodeID { get; }
         SnapTemplate.SnapPieceTypeEnum? SnapPieceType { get; }
         String? TraversalCategoryName { get; }
@@ -1366,13 +1445,15 @@ namespace Mutagen.Bethesda.Starfield
         StarfieldMajorRecordFlags = 8,
         Components = 9,
         Parent = 10,
-        Nodes = 11,
-        ParentNodes = 12,
-        BoundOverride = 13,
-        NextNodeID = 14,
-        SnapPieceType = 15,
-        TraversalCategoryName = 16,
-        SnapTemplateRnamTraversal = 17,
+        SnapTemplateBehavior = 11,
+        Nodes = 12,
+        ParentNodes = 13,
+        BoundOverride = 14,
+        OriginOverride = 15,
+        NextNodeID = 16,
+        SnapPieceType = 17,
+        TraversalCategoryName = 18,
+        SnapTemplateRnamTraversal = 19,
     }
     #endregion
 
@@ -1383,9 +1464,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 9;
+        public const ushort AdditionalFieldCount = 11;
 
-        public const ushort FieldCount = 18;
+        public const ushort FieldCount = 20;
 
         public static readonly Type MaskType = typeof(SnapTemplate.Mask<>);
 
@@ -1421,10 +1502,12 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.BFCB,
                 RecordTypes.BFCE,
                 RecordTypes.PNAM,
+                RecordTypes.HNAM,
                 RecordTypes.ENAM,
                 RecordTypes.ONAM,
                 RecordTypes.TNAM,
                 RecordTypes.BNAM,
+                RecordTypes.GNAM,
                 RecordTypes.INAM,
                 RecordTypes.STPT,
                 RecordTypes.CNAM,
@@ -1476,9 +1559,11 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Components.Clear();
             item.Parent.Clear();
+            item.SnapTemplateBehavior.Clear();
             item.Nodes.Clear();
             item.ParentNodes.Clear();
             item.BoundOverride = null;
+            item.OriginOverride = default;
             item.NextNodeID = default;
             item.SnapPieceType = default;
             item.TraversalCategoryName = default;
@@ -1502,6 +1587,7 @@ namespace Mutagen.Bethesda.Starfield
             base.RemapLinks(obj, mapping);
             obj.Components.RemapLinks(mapping);
             obj.Parent.Relink(mapping);
+            obj.SnapTemplateBehavior.Relink(mapping);
             obj.Nodes.RemapLinks(mapping);
             obj.SnapTemplateRnamTraversal.RemapLinks(mapping);
         }
@@ -1600,6 +1686,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Parent = item.Parent.Equals(rhs.Parent);
+            ret.SnapTemplateBehavior = item.SnapTemplateBehavior.Equals(rhs.SnapTemplateBehavior);
             ret.Nodes = item.Nodes.CollectionEqualsHelper(
                 rhs.Nodes,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1613,6 +1700,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.BoundOverride,
                 (l, r) => l.EqualsWithin(r),
                 include);
+            ret.OriginOverride = item.OriginOverride.Equals(rhs.OriginOverride);
             ret.NextNodeID = item.NextNodeID == rhs.NextNodeID;
             ret.SnapPieceType = item.SnapPieceType == rhs.SnapPieceType;
             ret.TraversalCategoryName = string.Equals(item.TraversalCategoryName, rhs.TraversalCategoryName);
@@ -1687,6 +1775,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Parent.FormKeyNullable, "Parent");
             }
+            if (printMask?.SnapTemplateBehavior ?? true)
+            {
+                sb.AppendItem(item.SnapTemplateBehavior.FormKeyNullable, "SnapTemplateBehavior");
+            }
             if (printMask?.Nodes?.Overall ?? true)
             {
                 sb.AppendLine("Nodes =>");
@@ -1729,6 +1821,11 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+            }
+            if ((printMask?.OriginOverride ?? true)
+                && item.OriginOverride is {} OriginOverrideItem)
+            {
+                sb.AppendItem(OriginOverrideItem, "OriginOverride");
             }
             if ((printMask?.NextNodeID ?? true)
                 && item.NextNodeID is {} NextNodeIDItem)
@@ -1825,6 +1922,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Parent.Equals(rhs.Parent)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.SnapTemplateBehavior) ?? true))
+            {
+                if (!lhs.SnapTemplateBehavior.Equals(rhs.SnapTemplateBehavior)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.Nodes) ?? true))
             {
                 if (!lhs.Nodes.SequenceEqual(rhs.Nodes, (l, r) => ((SnapNodeEntryCommon)((ISnapNodeEntryGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)SnapTemplate_FieldIndex.Nodes)))) return false;
@@ -1836,6 +1937,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.BoundOverride) ?? true))
             {
                 if (!MemorySliceExt.SequenceEqual(lhs.BoundOverride, rhs.BoundOverride)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.OriginOverride) ?? true))
+            {
+                if (!lhs.OriginOverride.Equals(rhs.OriginOverride)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.NextNodeID) ?? true))
             {
@@ -1886,6 +1991,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(subItem);
             }
             hash.Add(item.Parent);
+            hash.Add(item.SnapTemplateBehavior);
             foreach (var subItem in item.Nodes)
             {
                 hash.Add(subItem);
@@ -1900,6 +2006,10 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     hash.Add(subItem);
                 }
+            }
+            if (item.OriginOverride is {} OriginOverrideitem)
+            {
+                hash.Add(OriginOverrideitem);
             }
             if (item.NextNodeID is {} NextNodeIDitem)
             {
@@ -1954,6 +2064,10 @@ namespace Mutagen.Bethesda.Starfield
             if (FormLinkInformation.TryFactory(obj.Parent, out var ParentInfo))
             {
                 yield return ParentInfo;
+            }
+            if (FormLinkInformation.TryFactory(obj.SnapTemplateBehavior, out var SnapTemplateBehaviorInfo))
+            {
+                yield return SnapTemplateBehaviorInfo;
             }
             foreach (var item in obj.Nodes.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
             {
@@ -2101,6 +2215,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Parent.SetTo(rhs.Parent.FormKeyNullable);
             }
+            if ((copyMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.SnapTemplateBehavior) ?? true))
+            {
+                item.SnapTemplateBehavior.SetTo(rhs.SnapTemplateBehavior.FormKeyNullable);
+            }
             if ((copyMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.Nodes) ?? true))
             {
                 errorMask?.PushIndex((int)SnapTemplate_FieldIndex.Nodes);
@@ -2152,6 +2270,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.BoundOverride) ?? true))
             {
                 item.BoundOverride = rhs.BoundOverride?.ToArray();
+            }
+            if ((copyMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.OriginOverride) ?? true))
+            {
+                item.OriginOverride = rhs.OriginOverride;
             }
             if ((copyMask?.GetShouldTranslate((int)SnapTemplate_FieldIndex.NextNodeID) ?? true))
             {
@@ -2373,6 +2495,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Parent,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.SnapTemplateBehavior,
+                header: translationParams.ConvertToCustom(RecordTypes.HNAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ISnapNodeEntryGetter>.Instance.Write(
                 writer: writer,
                 items: item.Nodes,
@@ -2400,6 +2526,10 @@ namespace Mutagen.Bethesda.Starfield
                 items: item.BoundOverride,
                 recordType: translationParams.ConvertToCustom(RecordTypes.BNAM),
                 transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
+            P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.OriginOverride,
+                header: translationParams.ConvertToCustom(RecordTypes.GNAM));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.NextNodeID,
@@ -2513,6 +2643,14 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.Parent;
                 }
+                case RecordTypeInts.HNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SnapTemplateBehavior");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.SnapTemplateBehavior.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)SnapTemplate_FieldIndex.SnapTemplateBehavior;
+                }
                 case RecordTypeInts.ENAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Nodes");
@@ -2546,6 +2684,14 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.ItemsBefore(frame, 6, 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SnapTemplate_FieldIndex.BoundOverride;
+                }
+                case RecordTypeInts.GNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OriginOverride");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.OriginOverride = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)SnapTemplate_FieldIndex.OriginOverride;
                 }
                 case RecordTypeInts.INAM:
                 {
@@ -2654,11 +2800,19 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ParentLocation;
         public IFormLinkNullableGetter<ISnapTemplateGetter> Parent => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISnapTemplateGetter>(_package, _recordData, _ParentLocation);
         #endregion
+        #region SnapTemplateBehavior
+        private int? _SnapTemplateBehaviorLocation;
+        public IFormLinkNullableGetter<ISnapTemplateBehaviorGetter> SnapTemplateBehavior => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISnapTemplateBehaviorGetter>(_package, _recordData, _SnapTemplateBehaviorLocation);
+        #endregion
         public IReadOnlyList<ISnapNodeEntryGetter> Nodes { get; private set; } = [];
         public IReadOnlyList<ISnapParentNodeEntryGetter> ParentNodes { get; private set; } = [];
         #region BoundOverride
         private int? _BoundOverrideLocation;
         public ReadOnlyMemorySlice<Single>? BoundOverride => _BoundOverrideLocation.HasValue ? BinaryOverlayArrayHelper.FloatSliceFromFixedSize(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BoundOverrideLocation.Value, _package.MetaData.Constants), amount: 6) : default(ReadOnlyMemorySlice<Single>?);
+        #endregion
+        #region OriginOverride
+        private int? _OriginOverrideLocation;
+        public P3Float? OriginOverride => _OriginOverrideLocation.HasValue ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, _OriginOverrideLocation.Value, _package.MetaData.Constants)) : default(P3Float?);
         #endregion
         #region NextNodeID
         private int? _NextNodeIDLocation;
@@ -2756,6 +2910,11 @@ namespace Mutagen.Bethesda.Starfield
                     _ParentLocation = (stream.Position - offset);
                     return (int)SnapTemplate_FieldIndex.Parent;
                 }
+                case RecordTypeInts.HNAM:
+                {
+                    _SnapTemplateBehaviorLocation = (stream.Position - offset);
+                    return (int)SnapTemplate_FieldIndex.SnapTemplateBehavior;
+                }
                 case RecordTypeInts.ENAM:
                 {
                     this.Nodes = BinaryOverlayList.FactoryByArray<ISnapNodeEntryGetter>(
@@ -2785,6 +2944,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _BoundOverrideLocation = (stream.Position - offset);
                     return (int)SnapTemplate_FieldIndex.BoundOverride;
+                }
+                case RecordTypeInts.GNAM:
+                {
+                    _OriginOverrideLocation = (stream.Position - offset);
+                    return (int)SnapTemplate_FieldIndex.OriginOverride;
                 }
                 case RecordTypeInts.INAM:
                 {

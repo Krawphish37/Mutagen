@@ -3086,30 +3086,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Flags,
                     length: 4);
-                EnumBinaryTranslation<Spell.SpellType, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.Type,
-                    length: 1);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                SpellBinaryWriteTranslation.WriteBinaryTailParse(
                     writer: writer,
-                    item: item.ChargeTime);
-                EnumBinaryTranslation<CastType, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.CastType,
-                    length: 1);
-                EnumBinaryTranslation<TargetType, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.TargetType,
-                    length: 1);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.CastDuration);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Range);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.CastingPerk);
+                    item: item);
             }
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -3130,6 +3109,19 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
+        }
+
+        public static partial void WriteBinaryTailParseCustom(
+            MutagenWriter writer,
+            ISpellGetter item);
+
+        public static void WriteBinaryTailParse(
+            MutagenWriter writer,
+            ISpellGetter item)
+        {
+            WriteBinaryTailParseCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -3309,39 +3301,10 @@ namespace Mutagen.Bethesda.Starfield
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Type");
-                    item.Type = EnumBinaryTranslation<Spell.SpellType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ChargeTime");
-                    item.ChargeTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CastType");
-                    item.CastType = EnumBinaryTranslation<CastType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TargetType");
-                    item.TargetType = EnumBinaryTranslation<TargetType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CastDuration");
-                    item.CastDuration = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Range");
-                    item.Range = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CastingPerk");
-                    item.CastingPerk.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "TailParse");
+                    SpellBinaryCreateTranslation.FillBinaryTailParseCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)Spell_FieldIndex.CastingPerk;
                 }
@@ -3476,6 +3439,10 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
 
+        public static partial void FillBinaryTailParseCustom(
+            MutagenFrame frame,
+            ISpellInternal item);
+
     }
 
 }
@@ -3579,41 +3546,21 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Flags_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public Spell.Flag Flags => _Flags_IsSet ? (Spell.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Spell.Flag);
         #endregion
-        #region Type
-        private int _TypeLocation => _SPITLocation!.Value.Min + 0x8;
-        private bool _Type_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _TypeLocation + 1 >= 1;
-        public Spell.SpellType Type => _Type_IsSet ? (Spell.SpellType)_recordData.Span.Slice(_TypeLocation, 0x1)[0] : default(Spell.SpellType);
+        #region TailParse
+        private int _TailParseLocation => _SPITLocation!.Value.Min + 0x8;
+        private bool _TailParse_IsSet => _SPITLocation.HasValue;
+        partial void TailParseCustomParse(
+            OverlayStream stream,
+            int offset);
+        protected int TailParseEndingPos;
         #endregion
-        #region ChargeTime
-        private int _ChargeTimeLocation => _SPITLocation!.Value.Min + 0x9;
-        private bool _ChargeTime_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _ChargeTimeLocation + 1 >= 4;
-        public Single ChargeTime => _ChargeTime_IsSet ? _recordData.Slice(_ChargeTimeLocation, 4).Float() : default(Single);
-        #endregion
-        #region CastType
-        private int _CastTypeLocation => _SPITLocation!.Value.Min + 0xD;
-        private bool _CastType_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _CastTypeLocation + 1 >= 1;
-        public CastType CastType => _CastType_IsSet ? (CastType)_recordData.Span.Slice(_CastTypeLocation, 0x1)[0] : default(CastType);
-        #endregion
-        #region TargetType
-        private int _TargetTypeLocation => _SPITLocation!.Value.Min + 0xE;
-        private bool _TargetType_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _TargetTypeLocation + 1 >= 1;
-        public TargetType TargetType => _TargetType_IsSet ? (TargetType)_recordData.Span.Slice(_TargetTypeLocation, 0x1)[0] : default(TargetType);
-        #endregion
-        #region CastDuration
-        private int _CastDurationLocation => _SPITLocation!.Value.Min + 0xF;
-        private bool _CastDuration_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _CastDurationLocation + 1 >= 4;
-        public Single CastDuration => _CastDuration_IsSet ? _recordData.Slice(_CastDurationLocation, 4).Float() : default(Single);
-        #endregion
-        #region Range
-        private int _RangeLocation => _SPITLocation!.Value.Min + 0x13;
-        private bool _Range_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _RangeLocation + 1 >= 4;
-        public Single Range => _Range_IsSet ? _recordData.Slice(_RangeLocation, 4).Float() : default(Single);
-        #endregion
-        #region CastingPerk
-        private int _CastingPerkLocation => _SPITLocation!.Value.Min + 0x17;
-        private bool _CastingPerk_IsSet => _SPITLocation.HasValue && _SPITLocation!.Value.Max - _CastingPerkLocation + 1 >= 4;
-        public IFormLinkGetter<IPerkGetter> CastingPerk => _CastingPerk_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IPerkGetter>(_package, _recordData.Span.Slice(_CastingPerkLocation, 0x4), isSet: _CastingPerk_IsSet) : FormLink<IPerkGetter>.Null;
-        #endregion
+        protected int TypeEndingPos;
+        protected int ChargeTimeEndingPos;
+        protected int CastTypeEndingPos;
+        protected int TargetTypeEndingPos;
+        protected int CastDurationEndingPos;
+        protected int RangeEndingPos;
+        protected int CastingPerkEndingPos;
         #region MAGF
         private int? _MAGFLocation;
         public Int32? MAGF => _MAGFLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MAGFLocation.Value, _package.MetaData.Constants)) : default(Int32?);

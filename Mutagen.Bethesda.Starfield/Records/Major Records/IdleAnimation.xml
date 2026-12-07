@@ -18,6 +18,9 @@
       <Enum name="Flags" recordType="FNAM" byteLength="1" enumName="IdleAnimation.Flag" />
       <String name="AnimationFile" recordType="GNAM" />
       <String name="Name" recordType="FULL" translated="Normal" />
+      <!-- NNAM: the name as plain text. The IDLE loader gives it to the same member as FULL, without the string table;
+           the later of the two wins. No IDLE in Data has it. -->
+      <String name="NameUnlocalized" recordType="NNAM" />
     </Fields>
     <LinkInterface>IIdleRelation</LinkInterface>
   </Object>

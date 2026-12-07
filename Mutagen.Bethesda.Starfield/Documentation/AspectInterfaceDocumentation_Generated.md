@@ -183,6 +183,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Quest
 - QuestReferenceAlias
 - Race
+- RegionSound
 - Resource
 - SnapTemplateNode
 - SoundKeywordMapping
@@ -266,6 +267,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - ASceneAction
 - Biome
 - BipedObjectData
+- BlueprintComponent
 - BlueprintComponentBODSItem
 - BodyPart
 - Book
@@ -346,6 +348,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - Race
 - RadioSceneAction
 - ReferenceGroup
+- RegionMap
 - ResearchProject
 - Resource
 - ScenePhase
@@ -664,6 +667,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### BiomeMarkerType
 - IKeyworded
 ### BipedObjectData
+- INamed
+### BlueprintComponent
 - INamed
 ### BlueprintComponentBODSItem
 - INamed
@@ -1148,6 +1153,10 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IHaveVirtualMachineAdapter
 - INamed
 - IScripted
+### RegionMap
+- INamed
+### RegionSound
+- IKeyworded
 ### ResearchProject
 - INamed
 ### Resource

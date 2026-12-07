@@ -235,6 +235,11 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IGlobalGetter> INpcGetter.LegendaryChance => this.LegendaryChance;
         #endregion
+        #region CRET
+        public UInt32? CRET { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        UInt32? INpcGetter.CRET => this.CRET;
+        #endregion
         #region TemplateActors
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private TemplateActors? _TemplateActors;
@@ -560,6 +565,20 @@ namespace Mutagen.Bethesda.Starfield
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? INpcGetter.AttachParentSlots => _AttachParentSlots;
+        #endregion
+
+        #endregion
+        #region AttachParentSlotValues
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<AttachParentSlotValue>? _AttachParentSlotValues;
+        public ExtendedList<AttachParentSlotValue>? AttachParentSlotValues
+        {
+            get => this._AttachParentSlotValues;
+            set => this._AttachParentSlotValues = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IAttachParentSlotValueGetter>? INpcGetter.AttachParentSlotValues => _AttachParentSlotValues;
         #endregion
 
         #endregion
@@ -1014,6 +1033,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultTemplate = initialValue;
                 this.LegendaryTemplate = initialValue;
                 this.LegendaryChance = initialValue;
+                this.CRET = initialValue;
                 this.TemplateActors = new MaskItem<TItem, TemplateActors.Mask<TItem>?>(initialValue, new TemplateActors.Mask<TItem>(initialValue));
                 this.Race = initialValue;
                 this.ActorEffect = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
@@ -1046,6 +1066,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ReactionRadiusBehaviors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcRDSA.Mask<TItem>?>>?>(initialValue, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
                 this.HasStopMarker = initialValue;
                 this.Class = initialValue;
@@ -1127,6 +1148,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DefaultTemplate,
                 TItem LegendaryTemplate,
                 TItem LegendaryChance,
+                TItem CRET,
                 TItem TemplateActors,
                 TItem Race,
                 TItem ActorEffect,
@@ -1159,6 +1181,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ReactionRadiusBehaviors,
                 TItem Keywords,
                 TItem AttachParentSlots,
+                TItem AttachParentSlotValues,
                 TItem ObjectTemplates,
                 TItem HasStopMarker,
                 TItem Class,
@@ -1239,6 +1262,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultTemplate = DefaultTemplate;
                 this.LegendaryTemplate = LegendaryTemplate;
                 this.LegendaryChance = LegendaryChance;
+                this.CRET = CRET;
                 this.TemplateActors = new MaskItem<TItem, TemplateActors.Mask<TItem>?>(TemplateActors, new TemplateActors.Mask<TItem>(TemplateActors));
                 this.Race = Race;
                 this.ActorEffect = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(ActorEffect, []);
@@ -1271,6 +1295,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ReactionRadiusBehaviors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcRDSA.Mask<TItem>?>>?>(ReactionRadiusBehaviors, []);
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
+                this.AttachParentSlotValues = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>(AttachParentSlotValues, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
                 this.HasStopMarker = HasStopMarker;
                 this.Class = Class;
@@ -1351,6 +1376,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem DefaultTemplate;
             public TItem LegendaryTemplate;
             public TItem LegendaryChance;
+            public TItem CRET;
             public MaskItem<TItem, TemplateActors.Mask<TItem>?>? TemplateActors { get; set; }
             public TItem Race;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? ActorEffect;
@@ -1383,6 +1409,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcRDSA.Mask<TItem>?>>?>? ReactionRadiusBehaviors;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AttachParentSlotValue.Mask<TItem>?>>?>? AttachParentSlotValues;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
             public TItem HasStopMarker;
             public TItem Class;
@@ -1465,6 +1492,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DefaultTemplate, rhs.DefaultTemplate)) return false;
                 if (!object.Equals(this.LegendaryTemplate, rhs.LegendaryTemplate)) return false;
                 if (!object.Equals(this.LegendaryChance, rhs.LegendaryChance)) return false;
+                if (!object.Equals(this.CRET, rhs.CRET)) return false;
                 if (!object.Equals(this.TemplateActors, rhs.TemplateActors)) return false;
                 if (!object.Equals(this.Race, rhs.Race)) return false;
                 if (!object.Equals(this.ActorEffect, rhs.ActorEffect)) return false;
@@ -1497,6 +1525,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ReactionRadiusBehaviors, rhs.ReactionRadiusBehaviors)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
+                if (!object.Equals(this.AttachParentSlotValues, rhs.AttachParentSlotValues)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
                 if (!object.Equals(this.HasStopMarker, rhs.HasStopMarker)) return false;
                 if (!object.Equals(this.Class, rhs.Class)) return false;
@@ -1571,6 +1600,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DefaultTemplate);
                 hash.Add(this.LegendaryTemplate);
                 hash.Add(this.LegendaryChance);
+                hash.Add(this.CRET);
                 hash.Add(this.TemplateActors);
                 hash.Add(this.Race);
                 hash.Add(this.ActorEffect);
@@ -1603,6 +1633,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ReactionRadiusBehaviors);
                 hash.Add(this.Keywords);
                 hash.Add(this.AttachParentSlots);
+                hash.Add(this.AttachParentSlotValues);
                 hash.Add(this.ObjectTemplates);
                 hash.Add(this.HasStopMarker);
                 hash.Add(this.Class);
@@ -1724,6 +1755,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.DefaultTemplate)) return false;
                 if (!eval(this.LegendaryTemplate)) return false;
                 if (!eval(this.LegendaryChance)) return false;
+                if (!eval(this.CRET)) return false;
                 if (TemplateActors != null)
                 {
                     if (!eval(this.TemplateActors.Overall)) return false;
@@ -1870,6 +1902,18 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.AttachParentSlotValues != null)
+                {
+                    if (!eval(this.AttachParentSlotValues.Overall)) return false;
+                    if (this.AttachParentSlotValues.Specific != null)
+                    {
+                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -2080,6 +2124,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.DefaultTemplate)) return true;
                 if (eval(this.LegendaryTemplate)) return true;
                 if (eval(this.LegendaryChance)) return true;
+                if (eval(this.CRET)) return true;
                 if (TemplateActors != null)
                 {
                     if (eval(this.TemplateActors.Overall)) return true;
@@ -2226,6 +2271,18 @@ namespace Mutagen.Bethesda.Starfield
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
                             if (!eval(item.Value)) return false;
+                        }
+                    }
+                }
+                if (this.AttachParentSlotValues != null)
+                {
+                    if (eval(this.AttachParentSlotValues.Overall)) return true;
+                    if (this.AttachParentSlotValues.Specific != null)
+                    {
+                        foreach (var item in this.AttachParentSlotValues.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
                 }
@@ -2429,6 +2486,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.DefaultTemplate = eval(this.DefaultTemplate);
                 obj.LegendaryTemplate = eval(this.LegendaryTemplate);
                 obj.LegendaryChance = eval(this.LegendaryChance);
+                obj.CRET = eval(this.CRET);
                 obj.TemplateActors = this.TemplateActors == null ? null : new MaskItem<R, TemplateActors.Mask<R>?>(eval(this.TemplateActors.Overall), this.TemplateActors.Specific?.Translate(eval));
                 obj.Race = eval(this.Race);
                 if (ActorEffect != null)
@@ -2593,6 +2651,21 @@ namespace Mutagen.Bethesda.Starfield
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
+                        }
+                    }
+                }
+                if (AttachParentSlotValues != null)
+                {
+                    obj.AttachParentSlotValues = new MaskItem<R, IEnumerable<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>?>(eval(this.AttachParentSlotValues.Overall), []);
+                    if (AttachParentSlotValues.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>>();
+                        obj.AttachParentSlotValues.Specific = l;
+                        foreach (var item in AttachParentSlotValues.Specific)
+                        {
+                            MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, AttachParentSlotValue.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
                         }
                     }
                 }
@@ -2872,6 +2945,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.LegendaryChance ?? true)
                     {
                         sb.AppendItem(LegendaryChance, "LegendaryChance");
+                    }
+                    if (printMask?.CRET ?? true)
+                    {
+                        sb.AppendItem(CRET, "CRET");
                     }
                     if (printMask?.TemplateActors?.Overall ?? true)
                     {
@@ -3156,6 +3233,25 @@ namespace Mutagen.Bethesda.Starfield
                                         {
                                             sb.AppendItem(subItem);
                                         }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if ((printMask?.AttachParentSlotValues?.Overall ?? true)
+                        && AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                    {
+                        sb.AppendLine("AttachParentSlotValues =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(AttachParentSlotValuesItem.Overall);
+                            if (AttachParentSlotValuesItem.Specific != null)
+                            {
+                                foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
                                     }
                                 }
                             }
@@ -3492,6 +3588,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? DefaultTemplate;
             public Exception? LegendaryTemplate;
             public Exception? LegendaryChance;
+            public Exception? CRET;
             public MaskItem<Exception?, TemplateActors.ErrorMask?>? TemplateActors;
             public Exception? Race;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? ActorEffect;
@@ -3524,6 +3621,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcRDSA.ErrorMask?>>?>? ReactionRadiusBehaviors;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>? AttachParentSlotValues;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
             public Exception? HasStopMarker;
             public Exception? Class;
@@ -3622,6 +3720,8 @@ namespace Mutagen.Bethesda.Starfield
                         return LegendaryTemplate;
                     case Npc_FieldIndex.LegendaryChance:
                         return LegendaryChance;
+                    case Npc_FieldIndex.CRET:
+                        return CRET;
                     case Npc_FieldIndex.TemplateActors:
                         return TemplateActors;
                     case Npc_FieldIndex.Race:
@@ -3686,6 +3786,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Keywords;
                     case Npc_FieldIndex.AttachParentSlots:
                         return AttachParentSlots;
+                    case Npc_FieldIndex.AttachParentSlotValues:
+                        return AttachParentSlotValues;
                     case Npc_FieldIndex.ObjectTemplates:
                         return ObjectTemplates;
                     case Npc_FieldIndex.HasStopMarker:
@@ -3855,6 +3957,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.LegendaryChance:
                         this.LegendaryChance = ex;
                         break;
+                    case Npc_FieldIndex.CRET:
+                        this.CRET = ex;
+                        break;
                     case Npc_FieldIndex.TemplateActors:
                         this.TemplateActors = new MaskItem<Exception?, TemplateActors.ErrorMask?>(ex, null);
                         break;
@@ -3950,6 +4055,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Npc_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case Npc_FieldIndex.AttachParentSlotValues:
+                        this.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(ex, null);
                         break;
                     case Npc_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(ex, null);
@@ -4169,6 +4277,9 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.LegendaryChance:
                         this.LegendaryChance = (Exception?)obj;
                         break;
+                    case Npc_FieldIndex.CRET:
+                        this.CRET = (Exception?)obj;
+                        break;
                     case Npc_FieldIndex.TemplateActors:
                         this.TemplateActors = (MaskItem<Exception?, TemplateActors.ErrorMask?>?)obj;
                         break;
@@ -4264,6 +4375,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Npc_FieldIndex.AttachParentSlots:
                         this.AttachParentSlots = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                        break;
+                    case Npc_FieldIndex.AttachParentSlotValues:
+                        this.AttachParentSlotValues = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>)obj;
                         break;
                     case Npc_FieldIndex.ObjectTemplates:
                         this.ObjectTemplates = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>)obj;
@@ -4439,6 +4553,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (DefaultTemplate != null) return true;
                 if (LegendaryTemplate != null) return true;
                 if (LegendaryChance != null) return true;
+                if (CRET != null) return true;
                 if (TemplateActors != null) return true;
                 if (Race != null) return true;
                 if (ActorEffect != null) return true;
@@ -4471,6 +4586,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ReactionRadiusBehaviors != null) return true;
                 if (Keywords != null) return true;
                 if (AttachParentSlots != null) return true;
+                if (AttachParentSlotValues != null) return true;
                 if (ObjectTemplates != null) return true;
                 if (HasStopMarker != null) return true;
                 if (Class != null) return true;
@@ -4627,6 +4743,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(LegendaryChance, "LegendaryChance");
+                }
+                {
+                    sb.AppendItem(CRET, "CRET");
                 }
                 TemplateActors?.Print(sb);
                 {
@@ -4873,6 +4992,24 @@ namespace Mutagen.Bethesda.Starfield
                                     {
                                         sb.AppendItem(subItem);
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (AttachParentSlotValues is {} AttachParentSlotValuesItem)
+                {
+                    sb.AppendLine("AttachParentSlotValues =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(AttachParentSlotValuesItem.Overall);
+                        if (AttachParentSlotValuesItem.Specific != null)
+                        {
+                            foreach (var subItem in AttachParentSlotValuesItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
                                 }
                             }
                         }
@@ -5152,6 +5289,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DefaultTemplate = this.DefaultTemplate.Combine(rhs.DefaultTemplate);
                 ret.LegendaryTemplate = this.LegendaryTemplate.Combine(rhs.LegendaryTemplate);
                 ret.LegendaryChance = this.LegendaryChance.Combine(rhs.LegendaryChance);
+                ret.CRET = this.CRET.Combine(rhs.CRET);
                 ret.TemplateActors = this.TemplateActors.Combine(rhs.TemplateActors, (l, r) => l.Combine(r));
                 ret.Race = this.Race.Combine(rhs.Race);
                 ret.ActorEffect = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.ActorEffect?.Overall, rhs.ActorEffect?.Overall), Noggog.ExceptionExt.Combine(this.ActorEffect?.Specific, rhs.ActorEffect?.Specific));
@@ -5184,6 +5322,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ReactionRadiusBehaviors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcRDSA.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ReactionRadiusBehaviors?.Overall, rhs.ReactionRadiusBehaviors?.Overall), Noggog.ExceptionExt.Combine(this.ReactionRadiusBehaviors?.Specific, rhs.ReactionRadiusBehaviors?.Specific));
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
+                ret.AttachParentSlotValues = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AttachParentSlotValue.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Overall, rhs.AttachParentSlotValues?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlotValues?.Specific, rhs.AttachParentSlotValues?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
                 ret.HasStopMarker = this.HasStopMarker.Combine(rhs.HasStopMarker);
                 ret.Class = this.Class.Combine(rhs.Class);
@@ -5275,6 +5414,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool DefaultTemplate;
             public bool LegendaryTemplate;
             public bool LegendaryChance;
+            public bool CRET;
             public TemplateActors.TranslationMask? TemplateActors;
             public bool Race;
             public bool ActorEffect;
@@ -5307,6 +5447,7 @@ namespace Mutagen.Bethesda.Starfield
             public NpcRDSA.TranslationMask? ReactionRadiusBehaviors;
             public bool Keywords;
             public bool AttachParentSlots;
+            public AttachParentSlotValue.TranslationMask? AttachParentSlotValues;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
             public bool HasStopMarker;
             public bool Class;
@@ -5377,6 +5518,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultTemplate = defaultOn;
                 this.LegendaryTemplate = defaultOn;
                 this.LegendaryChance = defaultOn;
+                this.CRET = defaultOn;
                 this.Race = defaultOn;
                 this.ActorEffect = defaultOn;
                 this.Skin = defaultOn;
@@ -5468,6 +5610,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DefaultTemplate, null));
                 ret.Add((LegendaryTemplate, null));
                 ret.Add((LegendaryChance, null));
+                ret.Add((CRET, null));
                 ret.Add((TemplateActors != null ? TemplateActors.OnOverall : DefaultOn, TemplateActors?.GetCrystal()));
                 ret.Add((Race, null));
                 ret.Add((ActorEffect, null));
@@ -5500,6 +5643,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ReactionRadiusBehaviors == null ? DefaultOn : !ReactionRadiusBehaviors.GetCrystal().CopyNothing, ReactionRadiusBehaviors?.GetCrystal()));
                 ret.Add((Keywords, null));
                 ret.Add((AttachParentSlots, null));
+                ret.Add((AttachParentSlotValues == null ? DefaultOn : !AttachParentSlotValues.GetCrystal().CopyNothing, AttachParentSlotValues?.GetCrystal()));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
                 ret.Add((HasStopMarker, null));
                 ret.Add((Class, null));
@@ -5751,6 +5895,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLinkNullable<INpcTemplateTargetGetter> DefaultTemplate { get; set; }
         new IFormLinkNullable<INpcTemplateTargetGetter> LegendaryTemplate { get; set; }
         new IFormLinkNullable<IGlobalGetter> LegendaryChance { get; set; }
+        new UInt32? CRET { get; set; }
         new TemplateActors? TemplateActors { get; set; }
         new IFormLink<IRaceGetter> Race { get; set; }
         new ExtendedList<IFormLinkGetter<ISpellRecordGetter>> ActorEffect { get; }
@@ -5789,6 +5934,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; set; }
+        new ExtendedList<AttachParentSlotValue>? AttachParentSlotValues { get; set; }
         new ExtendedList<ObjectTemplate<Npc.Property>>? ObjectTemplates { get; set; }
         new Boolean HasStopMarker { get; set; }
         new IFormLinkNullable<IClassGetter> Class { get; set; }
@@ -5913,6 +6059,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkNullableGetter<INpcTemplateTargetGetter> DefaultTemplate { get; }
         IFormLinkNullableGetter<INpcTemplateTargetGetter> LegendaryTemplate { get; }
         IFormLinkNullableGetter<IGlobalGetter> LegendaryChance { get; }
+        UInt32? CRET { get; }
         ITemplateActorsGetter? TemplateActors { get; }
         IFormLinkGetter<IRaceGetter> Race { get; }
         IReadOnlyList<IFormLinkGetter<ISpellRecordGetter>> ActorEffect { get; }
@@ -5955,6 +6102,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; }
+        IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; }
         IReadOnlyList<IObjectTemplateGetter<Npc.Property>>? ObjectTemplates { get; }
         Boolean HasStopMarker { get; }
         IFormLinkNullableGetter<IClassGetter> Class { get; }
@@ -6211,86 +6359,88 @@ namespace Mutagen.Bethesda.Starfield
         DefaultTemplate = 27,
         LegendaryTemplate = 28,
         LegendaryChance = 29,
-        TemplateActors = 30,
-        Race = 31,
-        ActorEffect = 32,
-        Destructible = 33,
-        Skin = 34,
-        AttackRace = 35,
-        Attacks = 36,
-        SpectatorOverridePackageList = 37,
-        ObserveDeadBodyOverridePackageList = 38,
-        GuardWarnOverridePackageList = 39,
-        CombatOverridePackageList = 40,
-        FollowerCommandPackageList = 41,
-        FollowerElevatorPackageList = 42,
-        SoundDetectionPackageList = 43,
-        SightDetectionPackageList = 44,
-        Perks = 45,
-        Properties = 46,
-        ForcedLocations = 47,
-        NativeTerminal = 48,
-        Items = 49,
-        Aggression = 50,
-        Confidence = 51,
-        EnergyLevel = 52,
-        Responsibility = 53,
-        Mood = 54,
-        Assistance = 55,
-        HasReactionRadiusBehavior = 56,
-        Packages = 57,
-        FleeSettings = 58,
-        ReactionRadiusBehaviors = 59,
-        Keywords = 60,
-        AttachParentSlots = 61,
-        ObjectTemplates = 62,
-        HasStopMarker = 63,
-        Class = 64,
-        Name = 65,
-        ShortName = 66,
-        LongName = 67,
-        CalculatedHealth = 68,
-        CalculatedActionPoints = 69,
-        FarAwayModelDistance = 70,
-        GearedUpWeapons = 71,
-        Unused = 72,
-        UnusedHCLR = 73,
-        UnusedBCLR = 74,
-        HeadParts = 75,
-        CombatStyle = 76,
-        NAM5 = 77,
-        HeightMin = 78,
-        HeightMax = 79,
-        Weight = 80,
-        Sounds = 81,
-        StopConsciousLoopWhenUnconscious = 82,
-        InheritsSoundsFrom = 83,
-        CompanionInfoQuest = 84,
-        CompanionInfoDialogue = 85,
-        DefaultOutfit = 86,
-        SpaceOutfit = 87,
-        DefaultPackageList = 88,
-        CrimeFaction = 89,
-        FormationFaction = 90,
-        Tints = 91,
-        BodyMorphRegionValues = 92,
-        FaceDialPositions = 93,
-        FaceMorphs = 94,
-        MorphBlends = 95,
-        ActivateTextOverride = 96,
-        SkinToneIndex = 97,
-        UnusedEYEC = 98,
-        HairColor = 99,
-        FacialHairColor = 100,
-        EyebrowColor = 101,
-        EyeColor = 102,
-        JewelryColor = 103,
-        TeethColor = 104,
-        Pronoun = 105,
-        RaceOverrides = 106,
-        FarAwayModel = 107,
-        PowerArmorStand = 108,
-        GiftFilter = 109,
+        CRET = 30,
+        TemplateActors = 31,
+        Race = 32,
+        ActorEffect = 33,
+        Destructible = 34,
+        Skin = 35,
+        AttackRace = 36,
+        Attacks = 37,
+        SpectatorOverridePackageList = 38,
+        ObserveDeadBodyOverridePackageList = 39,
+        GuardWarnOverridePackageList = 40,
+        CombatOverridePackageList = 41,
+        FollowerCommandPackageList = 42,
+        FollowerElevatorPackageList = 43,
+        SoundDetectionPackageList = 44,
+        SightDetectionPackageList = 45,
+        Perks = 46,
+        Properties = 47,
+        ForcedLocations = 48,
+        NativeTerminal = 49,
+        Items = 50,
+        Aggression = 51,
+        Confidence = 52,
+        EnergyLevel = 53,
+        Responsibility = 54,
+        Mood = 55,
+        Assistance = 56,
+        HasReactionRadiusBehavior = 57,
+        Packages = 58,
+        FleeSettings = 59,
+        ReactionRadiusBehaviors = 60,
+        Keywords = 61,
+        AttachParentSlots = 62,
+        AttachParentSlotValues = 63,
+        ObjectTemplates = 64,
+        HasStopMarker = 65,
+        Class = 66,
+        Name = 67,
+        ShortName = 68,
+        LongName = 69,
+        CalculatedHealth = 70,
+        CalculatedActionPoints = 71,
+        FarAwayModelDistance = 72,
+        GearedUpWeapons = 73,
+        Unused = 74,
+        UnusedHCLR = 75,
+        UnusedBCLR = 76,
+        HeadParts = 77,
+        CombatStyle = 78,
+        NAM5 = 79,
+        HeightMin = 80,
+        HeightMax = 81,
+        Weight = 82,
+        Sounds = 83,
+        StopConsciousLoopWhenUnconscious = 84,
+        InheritsSoundsFrom = 85,
+        CompanionInfoQuest = 86,
+        CompanionInfoDialogue = 87,
+        DefaultOutfit = 88,
+        SpaceOutfit = 89,
+        DefaultPackageList = 90,
+        CrimeFaction = 91,
+        FormationFaction = 92,
+        Tints = 93,
+        BodyMorphRegionValues = 94,
+        FaceDialPositions = 95,
+        FaceMorphs = 96,
+        MorphBlends = 97,
+        ActivateTextOverride = 98,
+        SkinToneIndex = 99,
+        UnusedEYEC = 100,
+        HairColor = 101,
+        FacialHairColor = 102,
+        EyebrowColor = 103,
+        EyeColor = 104,
+        JewelryColor = 105,
+        TeethColor = 106,
+        Pronoun = 107,
+        RaceOverrides = 108,
+        FarAwayModel = 109,
+        PowerArmorStand = 110,
+        GiftFilter = 111,
     }
     #endregion
 
@@ -6301,9 +6451,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 101;
+        public const ushort AdditionalFieldCount = 103;
 
-        public const ushort FieldCount = 110;
+        public const ushort FieldCount = 112;
 
         public static readonly Type MaskType = typeof(Npc.Mask<>);
 
@@ -6353,6 +6503,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.TPLT,
                 RecordTypes.LTPT,
                 RecordTypes.LTPC,
+                RecordTypes.CRET,
                 RecordTypes.TPTA,
                 RecordTypes.RNAM,
                 RecordTypes.SPLO,
@@ -6390,6 +6541,7 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.KWDA,
                 RecordTypes.KSIZ,
                 RecordTypes.APPR,
+                RecordTypes.APGD,
                 RecordTypes.OBTE,
                 RecordTypes.OBTF,
                 RecordTypes.FULL,
@@ -6514,6 +6666,7 @@ namespace Mutagen.Bethesda.Starfield
             item.DefaultTemplate.Clear();
             item.LegendaryTemplate.Clear();
             item.LegendaryChance.Clear();
+            item.CRET = default;
             item.TemplateActors = null;
             item.Race.Clear();
             item.ActorEffect.Clear();
@@ -6546,6 +6699,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ReactionRadiusBehaviors = null;
             item.Keywords = null;
             item.AttachParentSlots = null;
+            item.AttachParentSlotValues = null;
             item.ObjectTemplates = null;
             item.HasStopMarker = default(Boolean);
             item.Class.Clear();
@@ -6646,6 +6800,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.ReactionRadiusBehaviors?.RemapLinks(mapping);
             obj.Keywords?.RemapLinks(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
+            obj.AttachParentSlotValues?.RemapLinks(mapping);
             obj.ObjectTemplates?.RemapLinks(mapping);
             obj.Class.Relink(mapping);
             obj.HeadParts.RemapLinks(mapping);
@@ -6801,6 +6956,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.DefaultTemplate = item.DefaultTemplate.Equals(rhs.DefaultTemplate);
             ret.LegendaryTemplate = item.LegendaryTemplate.Equals(rhs.LegendaryTemplate);
             ret.LegendaryChance = item.LegendaryChance.Equals(rhs.LegendaryChance);
+            ret.CRET = item.CRET == rhs.CRET;
             ret.TemplateActors = EqualsMaskHelper.EqualsHelper(
                 item.TemplateActors,
                 rhs.TemplateActors,
@@ -6874,6 +7030,10 @@ namespace Mutagen.Bethesda.Starfield
             ret.AttachParentSlots = item.AttachParentSlots.CollectionEqualsHelper(
                 rhs.AttachParentSlots,
                 (l, r) => object.Equals(l, r),
+                include);
+            ret.AttachParentSlotValues = item.AttachParentSlotValues.CollectionEqualsHelper(
+                rhs.AttachParentSlotValues,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.ObjectTemplates = item.ObjectTemplates.CollectionEqualsHelper(
                 rhs.ObjectTemplates,
@@ -7113,6 +7273,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.LegendaryChance.FormKeyNullable, "LegendaryChance");
             }
+            if ((printMask?.CRET ?? true)
+                && item.CRET is {} CRETItem)
+            {
+                sb.AppendItem(CRETItem, "CRET");
+            }
             if ((printMask?.TemplateActors?.Overall ?? true)
                 && item.TemplateActors is {} TemplateActorsItem)
             {
@@ -7347,6 +7512,21 @@ namespace Mutagen.Bethesda.Starfield
                         using (sb.Brace())
                         {
                             sb.AppendItem(subItem.FormKey);
+                        }
+                    }
+                }
+            }
+            if ((printMask?.AttachParentSlotValues?.Overall ?? true)
+                && item.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            {
+                sb.AppendLine("AttachParentSlotValues =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in AttachParentSlotValuesItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
                         }
                     }
                 }
@@ -7797,6 +7977,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.LegendaryChance.Equals(rhs.LegendaryChance)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.CRET) ?? true))
+            {
+                if (lhs.CRET != rhs.CRET) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.TemplateActors) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.TemplateActors, rhs.TemplateActors, out var lhsTemplateActors, out var rhsTemplateActors, out var isTemplateActorsEqual))
@@ -7936,6 +8120,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.AttachParentSlots) ?? true))
             {
                 if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.AttachParentSlotValues) ?? true))
+            {
+                if (!lhs.AttachParentSlotValues.SequenceEqualNullable(rhs.AttachParentSlotValues, (l, r) => ((AttachParentSlotValueCommon)((IAttachParentSlotValueGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.AttachParentSlotValues)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.ObjectTemplates) ?? true))
             {
@@ -8208,6 +8396,10 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.DefaultTemplate);
             hash.Add(item.LegendaryTemplate);
             hash.Add(item.LegendaryChance);
+            if (item.CRET is {} CRETitem)
+            {
+                hash.Add(CRETitem);
+            }
             if (item.TemplateActors is {} TemplateActorsitem)
             {
                 hash.Add(TemplateActorsitem);
@@ -8296,6 +8488,13 @@ namespace Mutagen.Bethesda.Starfield
             if (item.AttachParentSlots is {} AttachParentSlotsitem)
             {
                 foreach (var subItem in AttachParentSlotsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.AttachParentSlotValues is {} AttachParentSlotValuesitem)
+            {
+                foreach (var subItem in AttachParentSlotValuesitem)
                 {
                     hash.Add(subItem);
                 }
@@ -8635,6 +8834,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.AttachParentSlots is {} AttachParentSlotsItem)
             {
                 foreach (var item in AttachParentSlotsItem)
+                {
+                    yield return FormLinkInformation.Factory(item);
+                }
+            }
+            if (obj.AttachParentSlotValues is {} AttachParentSlotValuesItem)
+            {
+                foreach (var item in AttachParentSlotValuesItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -9059,6 +9265,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.LegendaryChance.SetTo(rhs.LegendaryChance.FormKeyNullable);
             }
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.CRET) ?? true))
+            {
+                item.CRET = rhs.CRET;
+            }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.TemplateActors) ?? true))
             {
                 errorMask?.PushIndex((int)Npc_FieldIndex.TemplateActors);
@@ -9472,6 +9682,38 @@ namespace Mutagen.Bethesda.Starfield
                     else
                     {
                         item.AttachParentSlots = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.AttachParentSlotValues) ?? true))
+            {
+                errorMask?.PushIndex((int)Npc_FieldIndex.AttachParentSlotValues);
+                try
+                {
+                    if ((rhs.AttachParentSlotValues != null))
+                    {
+                        item.AttachParentSlotValues = 
+                            rhs.AttachParentSlotValues
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<AttachParentSlotValue>();
+                    }
+                    else
+                    {
+                        item.AttachParentSlotValues = null;
                     }
                 }
                 catch (Exception ex)
@@ -10184,6 +10426,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.LegendaryChance,
                 header: translationParams.ConvertToCustom(RecordTypes.LTPC));
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer: writer,
+                item: item.CRET,
+                header: translationParams.ConvertToCustom(RecordTypes.CRET));
             if (item.TemplateActors is {} TemplateActorsItem)
             {
                 ((TemplateActorsBinaryWriteTranslation)((IBinaryItem)TemplateActorsItem).BinaryWriteTranslator).Write(
@@ -10390,6 +10636,18 @@ namespace Mutagen.Bethesda.Starfield
                     FormLinkBinaryTranslation.Instance.Write(
                         writer: subWriter,
                         item: subItem);
+                });
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IAttachParentSlotValueGetter>.Instance.Write(
+                writer: writer,
+                items: item.AttachParentSlotValues,
+                recordType: translationParams.ConvertToCustom(RecordTypes.APGD),
+                transl: (MutagenWriter subWriter, IAttachParentSlotValueGetter subItem, TypedWriteParams conv) =>
+                {
+                    var Item = subItem;
+                    ((AttachParentSlotValueBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                        item: Item,
+                        writer: subWriter,
+                        translationParams: conv);
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<Npc.Property>>.Instance.WriteWithCounter(
                 writer: writer,
@@ -10913,6 +11171,14 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Npc_FieldIndex.LegendaryChance;
                 }
+                case RecordTypeInts.CRET:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CRET");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.CRET = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Npc_FieldIndex.CRET;
+                }
                 case RecordTypeInts.TPTA:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TemplateActors");
@@ -11208,6 +11474,18 @@ namespace Mutagen.Bethesda.Starfield
                         .CastExtendedList<IFormLinkGetter<IKeywordGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Npc_FieldIndex.AttachParentSlots;
+                }
+                case RecordTypeInts.APGD:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "AttachParentSlotValues");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.AttachParentSlotValues = 
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AttachParentSlotValue>.Instance.Parse(
+                            reader: frame.SpawnWithLength(contentLength),
+                            transl: AttachParentSlotValue.TryCreateFromBinary)
+                        .CastExtendedList<AttachParentSlotValue>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)Npc_FieldIndex.AttachParentSlotValues;
                 }
                 case RecordTypeInts.OBTE:
                 {
@@ -11812,6 +12090,10 @@ namespace Mutagen.Bethesda.Starfield
         private int? _LegendaryChanceLocation;
         public IFormLinkNullableGetter<IGlobalGetter> LegendaryChance => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGlobalGetter>(_package, _recordData, _LegendaryChanceLocation);
         #endregion
+        #region CRET
+        private int? _CRETLocation;
+        public UInt32? CRET => _CRETLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _CRETLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #endregion
         #region TemplateActors
         private RangeInt32? _TemplateActorsLocation;
         public ITemplateActorsGetter? TemplateActors => _TemplateActorsLocation.HasValue ? TemplateActorsBinaryOverlay.TemplateActorsFactory(_recordData.Slice(_TemplateActorsLocation!.Value.Min), _package) : default;
@@ -11918,6 +12200,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? AttachParentSlots { get; private set; }
+        public IReadOnlyList<IAttachParentSlotValueGetter>? AttachParentSlotValues { get; private set; }
         public IReadOnlyList<IObjectTemplateGetter<Npc.Property>>? ObjectTemplates { get; private set; }
         #region HasStopMarker
         private int? _HasStopMarkerLocation;
@@ -12264,6 +12547,11 @@ namespace Mutagen.Bethesda.Starfield
                     _LegendaryChanceLocation = (stream.Position - offset);
                     return (int)Npc_FieldIndex.LegendaryChance;
                 }
+                case RecordTypeInts.CRET:
+                {
+                    _CRETLocation = (stream.Position - offset);
+                    return (int)Npc_FieldIndex.CRET;
+                }
                 case RecordTypeInts.TPTA:
                 {
                     _TemplateActorsLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
@@ -12468,6 +12756,16 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)Npc_FieldIndex.AttachParentSlots;
+                }
+                case RecordTypeInts.APGD:
+                {
+                    this.AttachParentSlotValues = BinaryOverlayList.FactoryByStartIndexWithTrigger<IAttachParentSlotValueGetter>(
+                        stream: stream,
+                        package: _package,
+                        finalPos: finalPos,
+                        itemLength: 8,
+                        getter: (s, p) => AttachParentSlotValueBinaryOverlay.AttachParentSlotValueFactory(s, p));
+                    return (int)Npc_FieldIndex.AttachParentSlotValues;
                 }
                 case RecordTypeInts.OBTE:
                 {

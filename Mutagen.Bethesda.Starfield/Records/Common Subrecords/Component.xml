@@ -19,6 +19,15 @@
       <List name="Slots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
+      <!-- APGD: pairs of a keyword and a 4-byte value, which the attach-parent reader (+42D0B0) keeps in a table
+           beside the slots. No plugin in Data has it; what the value is for is not known. -->
+      <RefList name="SlotValues" refName="AttachParentSlotValue" recordType="APGD" />
+    </Fields>
+  </Object>
+  <Object name="AttachParentSlotValue" objType="Subrecord" >
+    <Fields>
+      <FormLink name="Keyword" refName="Keyword" />
+      <UInt32 name="Value" />
     </Fields>
   </Object>
   <Object name="ActivityTrackerComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSActivityTracker">
@@ -54,6 +63,11 @@
       <Float name="Thickness" />
       <Float name="FadeLength" />
       <Float name="FadeStart" />
+      <!-- Up to form version 415 the subrecord is 24 bytes: the contact shadow reader (+36F570) takes six 4-byte
+           values there and drops the fourth, which is written as zero. No plugin in Data has the old form. -->
+      <Zero byteLength="4">
+        <Versioning formVersion="416" action="Remove" />
+      </Zero>
       <Float name="MaxDistance" />
       <Float name="ProximityLimit" />
     </Fields>
@@ -145,6 +159,22 @@
   <Object name="LodOwnerComponent" engineClass="BGSLodOwnerComponent" ckName="LOD Component" objType="Subrecord" baseClass="AComponent" selectorValue="BGSLodOwner_Component">
     <Fields>
       <RefDirect name="Reflection" refName="Reflection" overflowRecordType="XXXX" />
+      <!-- LODD, LODP, LODL and MNAM: the component's reader (+43C670) takes them beside REFL. Every component in Data
+           has REFL only. Names: the game's reflection strings (SettingsTemplate, DistantLODs.DesiredLODLevelCount,
+           DistantLODs.MeshOverrides). LODP sets the same string as LODD from a number and turns distant LODs on. -->
+      <String name="SettingsTemplate" recordType="LODD" />
+      <Enum name="SettingsTemplateType" enumName="LodOwnerComponent.SettingsTemplateTypeEnum" byteLength="4" recordType="LODP" />
+      <UInt32 name="DistantLodLevelCount" recordType="LODL" />
+      <RefDirect name="DistantLodMeshes" refName="DistantLodMeshes" />
+    </Fields>
+  </Object>
+  <!-- Four paths of 260 bytes each, zero-terminated (xEdit Fallout 4: STAT MNAM "Distant LOD", Level 0 to Level 3) -->
+  <Object name="DistantLodMeshes" objType="Subrecord" recordType="MNAM">
+    <Fields>
+      <String name="Level0" nullable="False" binaryType="NullPaddedFixedLength" byteLength="260" />
+      <String name="Level1" nullable="False" binaryType="NullPaddedFixedLength" byteLength="260" />
+      <String name="Level2" nullable="False" binaryType="NullPaddedFixedLength" byteLength="260" />
+      <String name="Level3" nullable="False" binaryType="NullPaddedFixedLength" byteLength="260" />
     </Fields>
   </Object>
   <Object name="SoundTagComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSSoundTag_Component">
@@ -347,11 +377,23 @@
   </Object>
   <Object name="BlueprintComponent" objType="Subrecord" baseClass="AComponent" selectorValue="Blueprint_Component">
     <Fields>
-      <RefList name="Items" refName="BlueprintComponentItem" recordType="BUO4" />
+      <RefList name="Items" refName="BlueprintComponentItem" recordType="BUO4" binaryOverlay="Custom" />
       <RefList name="BODSRows" refName="BlueprintComponentBODSRow" counterRecType="BODM" allowNoCounter="false" nullable="false" />
       <!-- A byte of flags; bit value 4 is set on every blueprint -->
       <UInt8 name="Flags" recordType="BLUF" />
       <UInt32 name="NextPartID" recordType="BOID" />
+      <!-- BLUN and BLUS: read by the blueprint reader (+45B9F0); no plugin in Data has them. BLUN is a string kept
+           with the component; what it is for is not known. -->
+      <String name="Name" recordType="BLUN" />
+      <RefList name="BLUS" refName="BlueprintComponentBLUSItem" recordType="BLUS" unknown="true" />
+    </Fields>
+  </Object>
+  <!-- 24 bytes: two groups of three 4-byte values, set up like an item's position and rotation. The game only copies
+       them, so neither the type nor the meaning is shown. -->
+  <Object name="BlueprintComponentBLUSItem" objType="Subrecord" >
+    <Fields>
+      <P3Float name="Unknown1" unknown="true" />
+      <P3Float name="Unknown2" unknown="true" />
     </Fields>
   </Object>
   <Object name="BlueprintComponentItem" objType="Subrecord" >
@@ -360,7 +402,36 @@
       <FormLink name="ConstructionObject" refName="ConstructibleObject" />
       <P3Float name="Position" />
       <P3Float name="Rotation" />
-      <UInt32 name="PartID" />
+      <!-- The blueprint reader (+45B9F0) sizes an item by the record's form version: 32 bytes below 182, 36 to 342,
+           72 to 379, 76 to 450, 160 at 451 and 452, 76 to 468, 36 from 469. Below 343 the game numbers the parts
+           itself and ignores these four bytes. No plugin in Data has an old form. -->
+      <UInt32 name="PartID">
+        <Versioning formVersion="182" action="Add" />
+      </UInt32>
+      <!-- Three 12-byte values the game keeps with the item (343 to 452; read and dropped from 453 to 468). They
+           have the shape of a BODV row's three colours; not confirmed, and the code does not show their type. -->
+      <P3Float name="OldValue1">
+        <Versioning formVersion="343" action="Add" />
+        <Versioning formVersion="469" action="Remove" />
+      </P3Float>
+      <P3Float name="OldValue2">
+        <Versioning formVersion="343" action="Add" />
+        <Versioning formVersion="469" action="Remove" />
+      </P3Float>
+      <P3Float name="OldValue3">
+        <Versioning formVersion="343" action="Add" />
+        <Versioning formVersion="469" action="Remove" />
+      </P3Float>
+      <!-- The fourth value of the same block; where the file has none (343 to 379) the game uses 7 -->
+      <UInt32 name="OldValueFlags">
+        <Versioning formVersion="380" action="Add" />
+        <Versioning formVersion="469" action="Remove" />
+      </UInt32>
+      <!-- 84 more bytes at form versions 451 and 452, which the game drops: written as zero -->
+      <Zero byteLength="84">
+        <Versioning formVersion="451" action="Add" />
+        <Versioning formVersion="453" action="Remove" />
+      </Zero>
     </Fields>
   </Object>
   <Object name="BlueprintComponentBODSRow" objType="Subrecord" >
