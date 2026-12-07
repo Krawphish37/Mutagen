@@ -959,18 +959,19 @@
   <!-- Water currents (Records/Major Records/WaterCurrent.cs, on CELL and REFR): XWCN counts XWCU's 16-byte rows, and
        XWCU is a run of entries of three or four rows. The last four bytes of an entry's third row are its type, and
        the game's cell loader steps by it: three rows for types 0 and 1, four for 2 and 3. Mutagen writes XWCN from
-       the entries' types. Every XWCU in Data holds one entry (five of type 1, one of type 3). Described on its own: the
+       the entries' types. Every XWCU in Data holds one entry (five of type 1, one of type 3). An entry is one action of the current: its
+       linear and rotational velocity, then the zone's shape (roundtrip/overnight/uk-c). Described on its own: the
        files have the pair before or after a cell's XTV2. -->
   <AnyRecord sig="XWCN,XWCU">
     <Sub sig="XWCN" optional="true"><U32 name="rows" why="the number of 16-byte rows in XWCU; Mutagen writes it from the entries' types" /></Sub>
     <Sub sig="XWCU" optional="true">
       <Repeat count="end" field="WaterCurrents">
-        <P3F32 field="Vector1" /><Bytes length="4" field="Unknown1" />
-        <P3F32 field="Vector2" /><Bytes length="4" field="Unknown2" />
-        <P3F32 field="Vector3" /><U32 name="currentType" field="Type" />
+        <P3F32 field="LinearVelocity" /><Bytes length="4" field="Unknown1" />
+        <P3F32 field="RotationalVelocity" /><Bytes length="4" field="Unknown2" />
+        <P3F32 field="Shape1" /><U32 name="currentType" field="Type" />
         <Switch on="currentType">
           <Case value="0,1" />
-          <Default><P3F32 field="Vector4" /><Bytes length="4" field="Unknown4" /></Default>
+          <Default><P3F32 field="Shape2" /><F32 field="Shape2W" /></Default>
         </Switch>
       </Repeat>
     </Sub>

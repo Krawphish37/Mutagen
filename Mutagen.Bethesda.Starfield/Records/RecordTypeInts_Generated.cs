@@ -260,6 +260,7 @@ public partial class RecordTypeInts
     public const int CONT = 0x544E4F43;
     public const int COTN = 0x4E544F43;
     public const int CPTH = 0x48545043;
+    public const int CREA = 0x41455243;
     public const int CRET = 0x54455243;
     public const int CRFT = 0x54465243;
     public const int CRGP = 0x50475243;

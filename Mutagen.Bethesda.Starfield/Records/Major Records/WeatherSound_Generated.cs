@@ -58,8 +58,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISoundReferenceGetter IWeatherSoundGetter.Sound => Sound;
         #endregion
-        #region Unknown
-        public UInt32 Unknown { get; set; } = default(UInt32);
+        #region Type
+        public WeatherSound.SoundType Type { get; set; } = default(WeatherSound.SoundType);
         #endregion
 
         #region To String
@@ -101,15 +101,15 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
-                this.Unknown = initialValue;
+                this.Type = initialValue;
             }
 
             public Mask(
                 TItem Sound,
-                TItem Unknown)
+                TItem Type)
             {
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
-                this.Unknown = Unknown;
+                this.Type = Type;
             }
 
             #pragma warning disable CS8618
@@ -122,7 +122,7 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
-            public TItem Unknown;
+            public TItem Type;
             #endregion
 
             #region Equals
@@ -136,14 +136,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Sound, rhs.Sound)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Type, rhs.Type)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Sound);
-                hash.Add(this.Unknown);
+                hash.Add(this.Type);
                 return hash.ToHashCode();
             }
 
@@ -157,7 +157,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Sound.Overall)) return false;
                     if (this.Sound.Specific != null && !this.Sound.Specific.All(eval)) return false;
                 }
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Type)) return false;
                 return true;
             }
             #endregion
@@ -170,7 +170,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Sound.Overall)) return true;
                     if (this.Sound.Specific != null && this.Sound.Specific.Any(eval)) return true;
                 }
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Type)) return true;
                 return false;
             }
             #endregion
@@ -186,7 +186,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
-                obj.Unknown = eval(this.Unknown);
+                obj.Type = eval(this.Type);
             }
             #endregion
 
@@ -209,9 +209,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Sound?.Print(sb);
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Type ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Type, "Type");
                     }
                 }
             }
@@ -238,7 +238,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
-            public Exception? Unknown;
+            public Exception? Type;
             #endregion
 
             #region IErrorMask
@@ -249,8 +249,8 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case WeatherSound_FieldIndex.Sound:
                         return Sound;
-                    case WeatherSound_FieldIndex.Unknown:
-                        return Unknown;
+                    case WeatherSound_FieldIndex.Type:
+                        return Type;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -264,8 +264,8 @@ namespace Mutagen.Bethesda.Starfield
                     case WeatherSound_FieldIndex.Sound:
                         this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
-                    case WeatherSound_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case WeatherSound_FieldIndex.Type:
+                        this.Type = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -280,8 +280,8 @@ namespace Mutagen.Bethesda.Starfield
                     case WeatherSound_FieldIndex.Sound:
                         this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
-                    case WeatherSound_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case WeatherSound_FieldIndex.Type:
+                        this.Type = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -292,7 +292,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Sound != null) return true;
-                if (Unknown != null) return true;
+                if (Type != null) return true;
                 return false;
             }
             #endregion
@@ -320,7 +320,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 Sound?.Print(sb);
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Type, "Type");
                 }
             }
             #endregion
@@ -331,7 +331,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Type = this.Type.Combine(rhs.Type);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -356,7 +356,7 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public SoundReference.TranslationMask? Sound;
-            public bool Unknown;
+            public bool Type;
             #endregion
 
             #region Ctors
@@ -366,7 +366,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Unknown = defaultOn;
+                this.Type = defaultOn;
             }
 
             #endregion
@@ -383,7 +383,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
-                ret.Add((Unknown, null));
+                ret.Add((Type, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -463,7 +463,7 @@ namespace Mutagen.Bethesda.Starfield
         IWeatherSoundGetter
     {
         new SoundReference Sound { get; set; }
-        new UInt32 Unknown { get; set; }
+        new WeatherSound.SoundType Type { get; set; }
     }
 
     public partial interface IWeatherSoundGetter :
@@ -480,7 +480,7 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => WeatherSound_Registration.Instance;
         ISoundReferenceGetter Sound { get; }
-        UInt32 Unknown { get; }
+        WeatherSound.SoundType Type { get; }
 
     }
 
@@ -651,7 +651,7 @@ namespace Mutagen.Bethesda.Starfield
     internal enum WeatherSound_FieldIndex
     {
         Sound = 0,
-        Unknown = 1,
+        Type = 1,
     }
     #endregion
 
@@ -738,7 +738,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Sound.Clear();
-            item.Unknown = default(UInt32);
+            item.Type = default(WeatherSound.SoundType);
         }
         
         #region Mutagen
@@ -794,7 +794,7 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Sound = MaskItemExt.Factory(item.Sound.GetEqualsMask(rhs.Sound, include), include);
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Type = item.Type == rhs.Type;
         }
         
         public string Print(
@@ -843,9 +843,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Sound?.Print(sb, "Sound");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Type ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Type, "Type");
             }
         }
         
@@ -864,9 +864,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isSoundEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Type) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.Type != rhs.Type) return false;
             }
             return true;
         }
@@ -875,7 +875,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Sound);
-            hash.Add(item.Unknown);
+            hash.Add(item.Type);
             return hash.ToHashCode();
         }
         
@@ -934,9 +934,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WeatherSound_FieldIndex.Type) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Type = rhs.Type;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1050,7 +1050,10 @@ namespace Mutagen.Bethesda.Starfield
             ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
                 item: SoundItem,
                 writer: writer);
-            writer.Write(item.Unknown);
+            EnumBinaryTranslation<WeatherSound.SoundType, MutagenFrame, MutagenWriter>.Instance.Write(
+                writer,
+                item.Type,
+                length: 4);
         }
 
         public void Write(
@@ -1094,8 +1097,10 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
             item.Sound = Mutagen.Bethesda.Starfield.SoundReference.CreateFromBinary(frame: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
+            item.Type = EnumBinaryTranslation<WeatherSound.SoundType, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1164,7 +1169,7 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public ISoundReferenceGetter Sound => SoundReferenceBinaryOverlay.SoundReferenceFactory(_structData, _package, default(TypedParseParams));
-        public UInt32 Unknown => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x28, 0x4));
+        public WeatherSound.SoundType Type => (WeatherSound.SoundType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x28, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

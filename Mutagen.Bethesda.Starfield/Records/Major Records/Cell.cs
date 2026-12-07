@@ -13,12 +13,27 @@ using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
 
+public partial class WaterCurrent
+{
+    // The zone of one action of a water current, by what the game's evaluator does with it (+2489A10). The Creation
+    // Kit has no printed names; its markers are a sphere or square box (Circle), an oblong box (Capsule) and a plane
+    public enum ZoneType
+    {
+        WholeWater = 0,
+        Circle = 1,
+        Capsule = 2,
+        Plane = 3,
+    }
+}
+
 public partial class CellLighting
 {
     /// <summary>
-    /// A set bit takes the value from the cell's lighting template. The game tests AmbientColor, DirectionalColor,
-    /// FogColor and DirectionalRotation; the other names are Fallout 4's for the same bits. Bits 11 to 23 also occur
-    /// and are not named.
+    /// A set bit takes the value from the cell's lighting template. The eleven names are the Creation Kit's own: its
+    /// cell lighting window has eleven inherit checkboxes in this bit order (table at CK +BC5F810) and its code sets
+    /// and tests bits 0 to 10 only; the game tests AmbientColor, DirectionalColor, FogColor and DirectionalRotation.
+    /// Bits 11 to 23 occur on 1,175 cells and are no flags: they are bytes of an older layout, where this place held
+    /// a colour, and nothing reads them (roundtrip/overnight/uk-e).
     /// </summary>
     [Flags]
     public enum InheritFlag : uint

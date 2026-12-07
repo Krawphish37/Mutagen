@@ -368,8 +368,8 @@ namespace Mutagen.Bethesda.Starfield
         #region MinimumSkillLevel
         public UInt32 MinimumSkillLevel { get; set; } = default(UInt32);
         #endregion
-        #region UnknownCounterEffectCount
-        public UInt16 UnknownCounterEffectCount { get; set; } = default(UInt16);
+        #region UnusedCounterEffectCount
+        public UInt16 UnusedCounterEffectCount { get; set; } = default(UInt16);
         #endregion
         #region SecondActorValueWeight
         public Single SecondActorValueWeight { get; set; } = default(Single);
@@ -492,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DualCastingScale = initialValue;
                 this.Flags = initialValue;
                 this.MinimumSkillLevel = initialValue;
-                this.UnknownCounterEffectCount = initialValue;
+                this.UnusedCounterEffectCount = initialValue;
                 this.SecondActorValueWeight = initialValue;
                 this.SkillUsageMultiplier = initialValue;
                 this.TaperCurve = initialValue;
@@ -548,7 +548,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem DualCastingScale,
                 TItem Flags,
                 TItem MinimumSkillLevel,
-                TItem UnknownCounterEffectCount,
+                TItem UnusedCounterEffectCount,
                 TItem SecondActorValueWeight,
                 TItem SkillUsageMultiplier,
                 TItem TaperCurve,
@@ -603,7 +603,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DualCastingScale = DualCastingScale;
                 this.Flags = Flags;
                 this.MinimumSkillLevel = MinimumSkillLevel;
-                this.UnknownCounterEffectCount = UnknownCounterEffectCount;
+                this.UnusedCounterEffectCount = UnusedCounterEffectCount;
                 this.SecondActorValueWeight = SecondActorValueWeight;
                 this.SkillUsageMultiplier = SkillUsageMultiplier;
                 this.TaperCurve = TaperCurve;
@@ -658,7 +658,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem DualCastingScale;
             public TItem Flags;
             public TItem MinimumSkillLevel;
-            public TItem UnknownCounterEffectCount;
+            public TItem UnusedCounterEffectCount;
             public TItem SecondActorValueWeight;
             public TItem SkillUsageMultiplier;
             public TItem TaperCurve;
@@ -715,7 +715,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.DualCastingScale, rhs.DualCastingScale)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.MinimumSkillLevel, rhs.MinimumSkillLevel)) return false;
-                if (!object.Equals(this.UnknownCounterEffectCount, rhs.UnknownCounterEffectCount)) return false;
+                if (!object.Equals(this.UnusedCounterEffectCount, rhs.UnusedCounterEffectCount)) return false;
                 if (!object.Equals(this.SecondActorValueWeight, rhs.SecondActorValueWeight)) return false;
                 if (!object.Equals(this.SkillUsageMultiplier, rhs.SkillUsageMultiplier)) return false;
                 if (!object.Equals(this.TaperCurve, rhs.TaperCurve)) return false;
@@ -764,7 +764,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.DualCastingScale);
                 hash.Add(this.Flags);
                 hash.Add(this.MinimumSkillLevel);
-                hash.Add(this.UnknownCounterEffectCount);
+                hash.Add(this.UnusedCounterEffectCount);
                 hash.Add(this.SecondActorValueWeight);
                 hash.Add(this.SkillUsageMultiplier);
                 hash.Add(this.TaperCurve);
@@ -847,7 +847,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.DualCastingScale)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.MinimumSkillLevel)) return false;
-                if (!eval(this.UnknownCounterEffectCount)) return false;
+                if (!eval(this.UnusedCounterEffectCount)) return false;
                 if (!eval(this.SecondActorValueWeight)) return false;
                 if (!eval(this.SkillUsageMultiplier)) return false;
                 if (!eval(this.TaperCurve)) return false;
@@ -960,7 +960,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.DualCastingScale)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.MinimumSkillLevel)) return true;
-                if (eval(this.UnknownCounterEffectCount)) return true;
+                if (eval(this.UnusedCounterEffectCount)) return true;
                 if (eval(this.SecondActorValueWeight)) return true;
                 if (eval(this.SkillUsageMultiplier)) return true;
                 if (eval(this.TaperCurve)) return true;
@@ -1078,7 +1078,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.DualCastingScale = eval(this.DualCastingScale);
                 obj.Flags = eval(this.Flags);
                 obj.MinimumSkillLevel = eval(this.MinimumSkillLevel);
-                obj.UnknownCounterEffectCount = eval(this.UnknownCounterEffectCount);
+                obj.UnusedCounterEffectCount = eval(this.UnusedCounterEffectCount);
                 obj.SecondActorValueWeight = eval(this.SecondActorValueWeight);
                 obj.SkillUsageMultiplier = eval(this.SkillUsageMultiplier);
                 obj.TaperCurve = eval(this.TaperCurve);
@@ -1315,9 +1315,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(MinimumSkillLevel, "MinimumSkillLevel");
                     }
-                    if (printMask?.UnknownCounterEffectCount ?? true)
+                    if (printMask?.UnusedCounterEffectCount ?? true)
                     {
-                        sb.AppendItem(UnknownCounterEffectCount, "UnknownCounterEffectCount");
+                        sb.AppendItem(UnusedCounterEffectCount, "UnusedCounterEffectCount");
                     }
                     if (printMask?.SecondActorValueWeight ?? true)
                     {
@@ -1447,7 +1447,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? DualCastingScale;
             public Exception? Flags;
             public Exception? MinimumSkillLevel;
-            public Exception? UnknownCounterEffectCount;
+            public Exception? UnusedCounterEffectCount;
             public Exception? SecondActorValueWeight;
             public Exception? SkillUsageMultiplier;
             public Exception? TaperCurve;
@@ -1533,8 +1533,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Flags;
                     case MagicEffect_FieldIndex.MinimumSkillLevel:
                         return MinimumSkillLevel;
-                    case MagicEffect_FieldIndex.UnknownCounterEffectCount:
-                        return UnknownCounterEffectCount;
+                    case MagicEffect_FieldIndex.UnusedCounterEffectCount:
+                        return UnusedCounterEffectCount;
                     case MagicEffect_FieldIndex.SecondActorValueWeight:
                         return SecondActorValueWeight;
                     case MagicEffect_FieldIndex.SkillUsageMultiplier:
@@ -1665,8 +1665,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MagicEffect_FieldIndex.MinimumSkillLevel:
                         this.MinimumSkillLevel = ex;
                         break;
-                    case MagicEffect_FieldIndex.UnknownCounterEffectCount:
-                        this.UnknownCounterEffectCount = ex;
+                    case MagicEffect_FieldIndex.UnusedCounterEffectCount:
+                        this.UnusedCounterEffectCount = ex;
                         break;
                     case MagicEffect_FieldIndex.SecondActorValueWeight:
                         this.SecondActorValueWeight = ex;
@@ -1808,8 +1808,8 @@ namespace Mutagen.Bethesda.Starfield
                     case MagicEffect_FieldIndex.MinimumSkillLevel:
                         this.MinimumSkillLevel = (Exception?)obj;
                         break;
-                    case MagicEffect_FieldIndex.UnknownCounterEffectCount:
-                        this.UnknownCounterEffectCount = (Exception?)obj;
+                    case MagicEffect_FieldIndex.UnusedCounterEffectCount:
+                        this.UnusedCounterEffectCount = (Exception?)obj;
                         break;
                     case MagicEffect_FieldIndex.SecondActorValueWeight:
                         this.SecondActorValueWeight = (Exception?)obj;
@@ -1881,7 +1881,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (DualCastingScale != null) return true;
                 if (Flags != null) return true;
                 if (MinimumSkillLevel != null) return true;
-                if (UnknownCounterEffectCount != null) return true;
+                if (UnusedCounterEffectCount != null) return true;
                 if (SecondActorValueWeight != null) return true;
                 if (SkillUsageMultiplier != null) return true;
                 if (TaperCurve != null) return true;
@@ -2048,7 +2048,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(MinimumSkillLevel, "MinimumSkillLevel");
                 }
                 {
-                    sb.AppendItem(UnknownCounterEffectCount, "UnknownCounterEffectCount");
+                    sb.AppendItem(UnusedCounterEffectCount, "UnusedCounterEffectCount");
                 }
                 {
                     sb.AppendItem(SecondActorValueWeight, "SecondActorValueWeight");
@@ -2166,7 +2166,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.DualCastingScale = this.DualCastingScale.Combine(rhs.DualCastingScale);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.MinimumSkillLevel = this.MinimumSkillLevel.Combine(rhs.MinimumSkillLevel);
-                ret.UnknownCounterEffectCount = this.UnknownCounterEffectCount.Combine(rhs.UnknownCounterEffectCount);
+                ret.UnusedCounterEffectCount = this.UnusedCounterEffectCount.Combine(rhs.UnusedCounterEffectCount);
                 ret.SecondActorValueWeight = this.SecondActorValueWeight.Combine(rhs.SecondActorValueWeight);
                 ret.SkillUsageMultiplier = this.SkillUsageMultiplier.Combine(rhs.SkillUsageMultiplier);
                 ret.TaperCurve = this.TaperCurve.Combine(rhs.TaperCurve);
@@ -2232,7 +2232,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool DualCastingScale;
             public bool Flags;
             public bool MinimumSkillLevel;
-            public bool UnknownCounterEffectCount;
+            public bool UnusedCounterEffectCount;
             public bool SecondActorValueWeight;
             public bool SkillUsageMultiplier;
             public bool TaperCurve;
@@ -2281,7 +2281,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.DualCastingScale = defaultOn;
                 this.Flags = defaultOn;
                 this.MinimumSkillLevel = defaultOn;
-                this.UnknownCounterEffectCount = defaultOn;
+                this.UnusedCounterEffectCount = defaultOn;
                 this.SecondActorValueWeight = defaultOn;
                 this.SkillUsageMultiplier = defaultOn;
                 this.TaperCurve = defaultOn;
@@ -2330,7 +2330,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DualCastingScale, null));
                 ret.Add((Flags, null));
                 ret.Add((MinimumSkillLevel, null));
-                ret.Add((UnknownCounterEffectCount, null));
+                ret.Add((UnusedCounterEffectCount, null));
                 ret.Add((SecondActorValueWeight, null));
                 ret.Add((SkillUsageMultiplier, null));
                 ret.Add((TaperCurve, null));
@@ -2547,7 +2547,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single DualCastingScale { get; set; }
         new MagicEffect.Flag Flags { get; set; }
         new UInt32 MinimumSkillLevel { get; set; }
-        new UInt16 UnknownCounterEffectCount { get; set; }
+        new UInt16 UnusedCounterEffectCount { get; set; }
         new Single SecondActorValueWeight { get; set; }
         new Single SkillUsageMultiplier { get; set; }
         new Single TaperCurve { get; set; }
@@ -2636,7 +2636,7 @@ namespace Mutagen.Bethesda.Starfield
         Single DualCastingScale { get; }
         MagicEffect.Flag Flags { get; }
         UInt32 MinimumSkillLevel { get; }
-        UInt16 UnknownCounterEffectCount { get; }
+        UInt16 UnusedCounterEffectCount { get; }
         Single SecondActorValueWeight { get; }
         Single SkillUsageMultiplier { get; }
         Single TaperCurve { get; }
@@ -2862,7 +2862,7 @@ namespace Mutagen.Bethesda.Starfield
         DualCastingScale = 40,
         Flags = 41,
         MinimumSkillLevel = 42,
-        UnknownCounterEffectCount = 43,
+        UnusedCounterEffectCount = 43,
         SecondActorValueWeight = 44,
         SkillUsageMultiplier = 45,
         TaperCurve = 46,
@@ -3011,7 +3011,7 @@ namespace Mutagen.Bethesda.Starfield
             item.DualCastingScale = default(Single);
             item.Flags = default(MagicEffect.Flag);
             item.MinimumSkillLevel = default(UInt32);
-            item.UnknownCounterEffectCount = default(UInt16);
+            item.UnusedCounterEffectCount = default(UInt16);
             item.SecondActorValueWeight = default(Single);
             item.SkillUsageMultiplier = default(Single);
             item.TaperCurve = default(Single);
@@ -3198,7 +3198,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.DualCastingScale = item.DualCastingScale.EqualsWithin(rhs.DualCastingScale);
             ret.Flags = item.Flags == rhs.Flags;
             ret.MinimumSkillLevel = item.MinimumSkillLevel == rhs.MinimumSkillLevel;
-            ret.UnknownCounterEffectCount = item.UnknownCounterEffectCount == rhs.UnknownCounterEffectCount;
+            ret.UnusedCounterEffectCount = item.UnusedCounterEffectCount == rhs.UnusedCounterEffectCount;
             ret.SecondActorValueWeight = item.SecondActorValueWeight.EqualsWithin(rhs.SecondActorValueWeight);
             ret.SkillUsageMultiplier = item.SkillUsageMultiplier.EqualsWithin(rhs.SkillUsageMultiplier);
             ret.TaperCurve = item.TaperCurve.EqualsWithin(rhs.TaperCurve);
@@ -3425,9 +3425,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.MinimumSkillLevel, "MinimumSkillLevel");
             }
-            if (printMask?.UnknownCounterEffectCount ?? true)
+            if (printMask?.UnusedCounterEffectCount ?? true)
             {
-                sb.AppendItem(item.UnknownCounterEffectCount, "UnknownCounterEffectCount");
+                sb.AppendItem(item.UnusedCounterEffectCount, "UnusedCounterEffectCount");
             }
             if (printMask?.SecondActorValueWeight ?? true)
             {
@@ -3698,9 +3698,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.MinimumSkillLevel != rhs.MinimumSkillLevel) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.UnknownCounterEffectCount) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.UnusedCounterEffectCount) ?? true))
             {
-                if (lhs.UnknownCounterEffectCount != rhs.UnknownCounterEffectCount) return false;
+                if (lhs.UnusedCounterEffectCount != rhs.UnusedCounterEffectCount) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.SecondActorValueWeight) ?? true))
             {
@@ -3815,7 +3815,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.DualCastingScale);
             hash.Add(item.Flags);
             hash.Add(item.MinimumSkillLevel);
-            hash.Add(item.UnknownCounterEffectCount);
+            hash.Add(item.UnusedCounterEffectCount);
             hash.Add(item.SecondActorValueWeight);
             hash.Add(item.SkillUsageMultiplier);
             hash.Add(item.TaperCurve);
@@ -4254,9 +4254,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.MinimumSkillLevel = rhs.MinimumSkillLevel;
             }
-            if ((copyMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.UnknownCounterEffectCount) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.UnusedCounterEffectCount) ?? true))
             {
-                item.UnknownCounterEffectCount = rhs.UnknownCounterEffectCount;
+                item.UnusedCounterEffectCount = rhs.UnusedCounterEffectCount;
             }
             if ((copyMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.SecondActorValueWeight) ?? true))
             {
@@ -4651,7 +4651,7 @@ namespace Mutagen.Bethesda.Starfield
                     item.Flags,
                     length: 4);
                 writer.Write(item.MinimumSkillLevel);
-                writer.Write(item.UnknownCounterEffectCount);
+                writer.Write(item.UnusedCounterEffectCount);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.SecondActorValueWeight);
@@ -5005,8 +5005,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.MinimumSkillLevel = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnknownCounterEffectCount");
-                    item.UnknownCounterEffectCount = dataFrame.ReadUInt16();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "UnusedCounterEffectCount");
+                    item.UnusedCounterEffectCount = dataFrame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SecondActorValueWeight");
@@ -5340,10 +5340,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _MinimumSkillLevel_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _MinimumSkillLevelLocation + 1 >= 4;
         public UInt32 MinimumSkillLevel => _MinimumSkillLevel_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_MinimumSkillLevelLocation, 4)) : default(UInt32);
         #endregion
-        #region UnknownCounterEffectCount
-        private int _UnknownCounterEffectCountLocation => TargetTypeParseEndingPos + 0xC;
-        private bool _UnknownCounterEffectCount_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownCounterEffectCountLocation + 1 >= 2;
-        public UInt16 UnknownCounterEffectCount => _UnknownCounterEffectCount_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnknownCounterEffectCountLocation, 2)) : default(UInt16);
+        #region UnusedCounterEffectCount
+        private int _UnusedCounterEffectCountLocation => TargetTypeParseEndingPos + 0xC;
+        private bool _UnusedCounterEffectCount_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnusedCounterEffectCountLocation + 1 >= 2;
+        public UInt16 UnusedCounterEffectCount => _UnusedCounterEffectCount_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnusedCounterEffectCountLocation, 2)) : default(UInt16);
         #endregion
         #region SecondActorValueWeight
         private int _SecondActorValueWeightLocation => TargetTypeParseEndingPos + 0xE;

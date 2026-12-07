@@ -42,7 +42,9 @@ public partial class Quest
         KeepInstance = 0x2000,
         WantDormant = 0x4000,
         HasDialogueData = 0x8000,
-        Unknown16 = 0x1_0000,
+        // Set by the game (+D0AB50) and the Creation Kit when the quest owns a scene with the TopLevel flag; nothing
+        // reads it and it is never cleared
+        HasTopLevelScene = 0x1_0000,
         // Likely: the game switches to the quest's duplicate (the quest whose source is this one) when set
         HasDuplicates = 0x2_0000,
         ShipDialogueOnly = 0x4_0000,

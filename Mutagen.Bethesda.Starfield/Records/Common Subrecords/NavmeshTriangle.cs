@@ -14,7 +14,9 @@ public partial class NavmeshTriangle
         Water = 0x0200,
         Door = 0x0400,
         Found = 0x0800,
-        Unknown12 = 0x1000,
+        // Set by navmesh generation on every triangle the flood fill from the seed markers did not reach (+6B8BA0);
+        // pathfinding reads it for the platform traversal costs (+1925D30). The Creation Kit: "Show Platform triangles"
+        Platform = 0x1000,
     }
 
     /// <summary>

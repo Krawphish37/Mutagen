@@ -65,7 +65,9 @@ public partial class Npc
         Unique = 0x0000_0020,
         DoesntAffectStealthMeter = 0x0000_0040,
         //PcLevelMult = 0x0000_0080,
-        Unknown8 = 0x0000_0100,
+        // Set by the game when the NPC has sound data of its own (CS3H, +CE2490) and cleared when its sounds come
+        // from a template (CSCR, +CE23C0)
+        HasBaseSoundData = 0x0000_0100,
         CalcForEachTemplate = 0x0000_0200,
         Protected = 0x0000_0800,
         Summonable = 0x0000_4000,

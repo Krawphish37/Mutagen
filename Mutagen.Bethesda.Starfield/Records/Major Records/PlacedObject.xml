@@ -301,10 +301,13 @@
       <FormLink name="TopLevelPackIn" refName="PackIn" recordType="GNAM" />
       <FormLink name="GroupMarkerReference" refName="PlacedObject" recordType="HNAM" />
       <Bool name="IsGroupMarker" recordType="INAM" byteLength="2" />
-      <FormLink name="PackIn" refName="PackIn" recordType="JNAM" />
-      <!-- Loaded and saved by the Creation Kit; what it links to is not known. In no plugin -->
-      <FormLink name="KNAM" refName="StarfieldMajorRecord" recordType="KNAM" unknown="true" />
-      <UInt32 name="GroupNumber" recordType="LNAM" />
+      <!-- JNAM, KNAM and LNAM carry the titles of their columns in the Creation Kit's Pack-in window: "Child
+           Packin", "Leveled Packin" and "Unique ID" (CK +2576CE0).
+           KNAM: the leveled pack-in the placed group was resolved from. The game keeps the form only if it is a
+           leveled pack-in (+A2A5D0) and uses it only as set or not set (roundtrip/overnight/uk-b). In no plugin. -->
+      <FormLink name="ChildPackIn" refName="PackIn" recordType="JNAM" />
+      <FormLink name="LeveledPackIn" refName="LeveledPackIn" recordType="KNAM" />
+      <UInt32 name="UniqueId" recordType="LNAM" />
       <Bool name="OneMotion" boolAsMarker="XGOM" />
     </Fields>
   </Object>
@@ -365,14 +368,16 @@
   <Object name="PlacedObjectWaterCurrentReference" objType="Subrecord" >
     <Fields>
       <FormLink name="Reference" recordType="XCZR" refName="PlacedObject" nullable="False" />
-      <!-- Never read by the game -->
+      <!-- Never read by the game. The Creation Kit writes the index of the zone marker's action in the target's
+           list of water currents here (CK +5182610); 0 everywhere, since each target has one action -->
       <ByteArray name="UnusedXCZA" recordType="XCZA" />
     </Fields>
   </Object>
   <Object name="PlacedObjectCurrentZoneCell" objType="Subrecord" >
     <Fields>
       <FormLink name="CurrentZoneCell" refName="Cell" recordType="XCZC" />
-      <!-- Never read by the game -->
+      <!-- Never read by the game. The Creation Kit writes the index of the zone marker's action in the target's
+           list of water currents here (CK +5182610); 0 everywhere, since each target has one action -->
       <ByteArray name="UnusedXCZA" recordType="XCZA" />
     </Fields>
   </Object>

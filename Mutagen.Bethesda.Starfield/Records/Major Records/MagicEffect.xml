@@ -46,7 +46,10 @@
           <Float name="DualCastingScale" layoutOffset="102" />
           <Enum name="Flags" enumName="MagicEffect.Flag" byteLength="4" layoutOffset="106" />
           <UInt32 name="MinimumSkillLevel" layoutOffset="110" />
-          <UInt16 name="UnknownCounterEffectCount" unknown="true" layoutOffset="114" />
+          <!-- The place of the earlier games' counter effect count, dead here: the game's unpacker steps over the two
+               bytes (+4F5E70), the Creation Kit writes a constant 0 (CK +271DDB4) and the game counts the ESCE
+               subrecords itself. 0 on all 2,007 MGEF (roundtrip/overnight/uk-f). -->
+          <UInt16 name="UnusedCounterEffectCount" layoutOffset="114" />
           <Float name="SecondActorValueWeight" layoutOffset="116" />
           <Float name="SkillUsageMultiplier" layoutOffset="120" />
           <Float name="TaperCurve" layoutOffset="124" />

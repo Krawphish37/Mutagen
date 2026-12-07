@@ -49,10 +49,10 @@ public class FurnitureBenchTypeFlagTests
     public void Extractor_AndUnknown0()
     {
         ((int)Furniture.BenchTypes.Extractor).ShouldBe(10);
-        ((int)Furniture.Flag.Unknown0).ShouldBe(1);
+        ((int)Furniture.Flag.NonPlanar).ShouldBe(1);
         foreach (var furn in Read(Record("FURN", Subrecord("FNAM", "0300"), Subrecord("WBDT", "0A"))))
         {
-            furn.Flags.ShouldBe(Furniture.Flag.Unknown0 | Furniture.Flag.IgnoredBySandbox);
+            furn.Flags.ShouldBe(Furniture.Flag.NonPlanar | Furniture.Flag.IgnoredBySandbox);
             furn.BenchType.ShouldBe(Furniture.BenchTypes.Extractor);
             var written = GameConstants.Starfield.MajorRecord(Write(w => furn.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("FNAM")).Content.ToArray().ShouldBe(Hex("0300"));

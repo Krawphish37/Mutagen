@@ -5,8 +5,10 @@
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <Color name="Color" recordType="CNAM" binaryType="Alpha" />
       <String name="Notes" recordType="DNAM" />
-      <!-- NNAM: a plain string of up to 260 characters the keyword loader reads; in no plugin in Data -->
-      <String name="NNAM" recordType="NNAM" unknown="true" />
+      <!-- NNAM: the display name as a plain string of up to 260 bytes, the older spelling of FULL. The loader
+           (+C9B340) gives both to the same setter (+5E43D0), so the later one in the record wins; the Creation Kit
+           loads it into the name and saves the name as FULL (roundtrip/overnight/uk-b). In no plugin in Data. -->
+      <String name="DisplayName" recordType="NNAM" />
       <Enum name="Type" enumName="Keyword.TypeEnum" byteLength="4" recordType="TNAM" />
       <!-- The keyword's form link type (see Keyword). The game does not read it. -->
       <RefDirect name="FormLinkTarget" refName="KeywordFormLinkTarget" />

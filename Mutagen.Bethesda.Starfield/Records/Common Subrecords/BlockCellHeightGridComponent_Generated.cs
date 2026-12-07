@@ -53,11 +53,11 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unknown1
-        public UInt32 Unknown1 { get; set; } = default(UInt32);
+        #region Width
+        public UInt32 Width { get; set; } = default(UInt32);
         #endregion
-        #region Unknown2
-        public UInt32 Unknown2 { get; set; } = default(UInt32);
+        #region Height
+        public UInt32 Height { get; set; } = default(UInt32);
         #endregion
         #region Heights
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -114,19 +114,19 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
+                this.Width = initialValue;
+                this.Height = initialValue;
                 this.Heights = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
 
             public Mask(
-                TItem Unknown1,
-                TItem Unknown2,
+                TItem Width,
+                TItem Height,
                 TItem Heights)
             : base()
             {
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
+                this.Width = Width;
+                this.Height = Height;
                 this.Heights = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Heights, []);
             }
 
@@ -139,8 +139,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown1;
-            public TItem Unknown2;
+            public TItem Width;
+            public TItem Height;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Heights;
             #endregion
 
@@ -155,16 +155,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Width, rhs.Width)) return false;
+                if (!object.Equals(this.Height, rhs.Height)) return false;
                 if (!object.Equals(this.Heights, rhs.Heights)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
+                hash.Add(this.Width);
+                hash.Add(this.Height);
                 hash.Add(this.Heights);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -176,8 +176,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Width)) return false;
+                if (!eval(this.Height)) return false;
                 if (this.Heights != null)
                 {
                     if (!eval(this.Heights.Overall)) return false;
@@ -197,8 +197,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.Width)) return true;
+                if (eval(this.Height)) return true;
                 if (this.Heights != null)
                 {
                     if (eval(this.Heights.Overall)) return true;
@@ -225,8 +225,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.Width = eval(this.Width);
+                obj.Height = eval(this.Height);
                 if (Heights != null)
                 {
                     obj.Heights = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Heights.Overall), []);
@@ -259,13 +259,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(BlockCellHeightGridComponent.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.Width ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(Width, "Width");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.Height ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(Height, "Height");
                     }
                     if ((printMask?.Heights?.Overall ?? true)
                         && Heights is {} HeightsItem)
@@ -299,8 +299,8 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? Unknown1;
-            public Exception? Unknown2;
+            public Exception? Width;
+            public Exception? Height;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Heights;
             #endregion
 
@@ -310,10 +310,10 @@ namespace Mutagen.Bethesda.Starfield
                 BlockCellHeightGridComponent_FieldIndex enu = (BlockCellHeightGridComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockCellHeightGridComponent_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case BlockCellHeightGridComponent_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case BlockCellHeightGridComponent_FieldIndex.Width:
+                        return Width;
+                    case BlockCellHeightGridComponent_FieldIndex.Height:
+                        return Height;
                     case BlockCellHeightGridComponent_FieldIndex.Heights:
                         return Heights;
                     default:
@@ -326,11 +326,11 @@ namespace Mutagen.Bethesda.Starfield
                 BlockCellHeightGridComponent_FieldIndex enu = (BlockCellHeightGridComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockCellHeightGridComponent_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case BlockCellHeightGridComponent_FieldIndex.Width:
+                        this.Width = ex;
                         break;
-                    case BlockCellHeightGridComponent_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case BlockCellHeightGridComponent_FieldIndex.Height:
+                        this.Height = ex;
                         break;
                     case BlockCellHeightGridComponent_FieldIndex.Heights:
                         this.Heights = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -346,11 +346,11 @@ namespace Mutagen.Bethesda.Starfield
                 BlockCellHeightGridComponent_FieldIndex enu = (BlockCellHeightGridComponent_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlockCellHeightGridComponent_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case BlockCellHeightGridComponent_FieldIndex.Width:
+                        this.Width = (Exception?)obj;
                         break;
-                    case BlockCellHeightGridComponent_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case BlockCellHeightGridComponent_FieldIndex.Height:
+                        this.Height = (Exception?)obj;
                         break;
                     case BlockCellHeightGridComponent_FieldIndex.Heights:
                         this.Heights = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -364,8 +364,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
+                if (Width != null) return true;
+                if (Height != null) return true;
                 if (Heights != null) return true;
                 return false;
             }
@@ -394,10 +394,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(Width, "Width");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(Height, "Height");
                 }
                 if (Heights is {} HeightsItem)
                 {
@@ -427,8 +427,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Width = this.Width.Combine(rhs.Width);
+                ret.Height = this.Height.Combine(rhs.Height);
                 ret.Heights = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Heights?.Overall, rhs.Heights?.Overall), Noggog.ExceptionExt.Combine(this.Heights?.Specific, rhs.Heights?.Specific));
                 return ret;
             }
@@ -452,8 +452,8 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool Unknown1;
-            public bool Unknown2;
+            public bool Width;
+            public bool Height;
             public bool Heights;
             #endregion
 
@@ -463,8 +463,8 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.Width = defaultOn;
+                this.Height = defaultOn;
                 this.Heights = defaultOn;
             }
 
@@ -473,8 +473,8 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
+                ret.Add((Width, null));
+                ret.Add((Height, null));
                 ret.Add((Heights, null));
             }
 
@@ -547,8 +547,8 @@ namespace Mutagen.Bethesda.Starfield
         IBlockCellHeightGridComponentGetter,
         ILoquiObjectSetter<IBlockCellHeightGridComponent>
     {
-        new UInt32 Unknown1 { get; set; }
-        new UInt32 Unknown2 { get; set; }
+        new UInt32 Width { get; set; }
+        new UInt32 Height { get; set; }
         new ExtendedList<Single> Heights { get; }
     }
 
@@ -558,8 +558,8 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObject<IBlockCellHeightGridComponentGetter>
     {
         static new ILoquiRegistration StaticRegistration => BlockCellHeightGridComponent_Registration.Instance;
-        UInt32 Unknown1 { get; }
-        UInt32 Unknown2 { get; }
+        UInt32 Width { get; }
+        UInt32 Height { get; }
         IReadOnlyList<Single> Heights { get; }
 
     }
@@ -705,8 +705,8 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum BlockCellHeightGridComponent_FieldIndex
     {
-        Unknown1 = 0,
-        Unknown2 = 1,
+        Width = 0,
+        Height = 1,
         Heights = 2,
     }
     #endregion
@@ -798,8 +798,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IBlockCellHeightGridComponent item)
         {
             ClearPartial();
-            item.Unknown1 = default(UInt32);
-            item.Unknown2 = default(UInt32);
+            item.Width = default(UInt32);
+            item.Height = default(UInt32);
             item.Heights.Clear();
             base.Clear(item);
         }
@@ -868,8 +868,8 @@ namespace Mutagen.Bethesda.Starfield
             BlockCellHeightGridComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Width = item.Width == rhs.Width;
+            ret.Height = item.Height == rhs.Height;
             ret.Heights = item.Heights.CollectionEqualsHelper(
                 rhs.Heights,
                 (l, r) => l.EqualsWithin(r),
@@ -923,13 +923,13 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.Width ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.Width, "Width");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.Height ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.Height, "Height");
             }
             if (printMask?.Heights?.Overall ?? true)
             {
@@ -964,13 +964,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IAComponentGetter)lhs, (IAComponentGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Width) ?? true))
             {
-                if (lhs.Unknown1 != rhs.Unknown1) return false;
+                if (lhs.Width != rhs.Width) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Height) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (lhs.Height != rhs.Height) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Heights) ?? true))
             {
@@ -993,8 +993,8 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IBlockCellHeightGridComponentGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
+            hash.Add(item.Width);
+            hash.Add(item.Height);
             foreach (var subItem in item.Heights)
             {
                 hash.Add(subItem);
@@ -1047,13 +1047,13 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Width) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.Width = rhs.Width;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Height) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.Height = rhs.Height;
             }
             if ((copyMask?.GetShouldTranslate((int)BlockCellHeightGridComponent_FieldIndex.Heights) ?? true))
             {
@@ -1199,8 +1199,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
-                writer.Write(item.Unknown1);
-                writer.Write(item.Unknown2);
+                writer.Write(item.Width);
+                writer.Write(item.Height);
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Single>.Instance.Write(
                     writer: writer,
                     items: item.Heights,
@@ -1266,12 +1266,12 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown1");
-                    item.Unknown1 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Width");
+                    item.Width = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
-                    item.Unknown2 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Height");
+                    item.Height = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(dataFrame, "Heights");
                     item.Heights.SetTo(
@@ -1339,15 +1339,15 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         private RangeInt32? _DATALocation;
-        #region Unknown1
-        private int _Unknown1Location => _DATALocation!.Value.Min;
-        private bool _Unknown1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown1Location + 1 >= 4;
-        public UInt32 Unknown1 => _Unknown1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unknown1Location, 4)) : default(UInt32);
+        #region Width
+        private int _WidthLocation => _DATALocation!.Value.Min;
+        private bool _Width_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _WidthLocation + 1 >= 4;
+        public UInt32 Width => _Width_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_WidthLocation, 4)) : default(UInt32);
         #endregion
-        #region Unknown2
-        private int _Unknown2Location => _DATALocation!.Value.Min + 0x4;
-        private bool _Unknown2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Unknown2Location + 1 >= 4;
-        public UInt32 Unknown2 => _Unknown2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unknown2Location, 4)) : default(UInt32);
+        #region Height
+        private int _HeightLocation => _DATALocation!.Value.Min + 0x4;
+        private bool _Height_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HeightLocation + 1 >= 4;
+        public UInt32 Height => _Height_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_HeightLocation, 4)) : default(UInt32);
         #endregion
         #region Heights
         public IReadOnlyList<Single> Heights => _DATALocation.HasValue ? BinaryOverlayList.FactoryByCountLength<Single>(_recordData.Slice(_DATALocation!.Value.Min + 0x8), _package, 4, countLength: 4, (s, p) => s.Float()) : Array.Empty<Single>();

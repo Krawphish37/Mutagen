@@ -73,11 +73,11 @@ partial class WaterCurrentBinaryWriteTranslation
         var rows = 0;
         foreach (var entry in list)
         {
-            if (entry.Type > WaterCurrent.MaxType)
+            if ((uint)entry.Type > WaterCurrent.MaxType)
             {
-                throw new ArgumentException($"A water current's Type is {entry.Type}: the game's loader knows 0 to {WaterCurrent.MaxType}, and reads on past the subrecord at any other");
+                throw new ArgumentException($"A water current's Type is {(uint)entry.Type}: the game's loader knows 0 to {WaterCurrent.MaxType}, and reads on past the subrecord at any other");
             }
-            rows += WaterCurrent.Rows(entry.Type);
+            rows += WaterCurrent.Rows((uint)entry.Type);
         }
         using (HeaderExport.Subrecord(writer, RecordTypes.XWCN))
         {
@@ -87,16 +87,16 @@ partial class WaterCurrentBinaryWriteTranslation
         {
             foreach (var entry in list)
             {
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.Vector1);
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.LinearVelocity);
                 WriteFour(writer, entry.Unknown1);
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.Vector2);
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.RotationalVelocity);
                 WriteFour(writer, entry.Unknown2);
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.Vector3);
-                writer.Write(entry.Type);
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.Shape1);
+                writer.Write((uint)entry.Type);
                 // The fourth row by the type, as the game steps: not by whether the entry was read with one
-                if (WaterCurrent.Rows(entry.Type) < 4) continue;
-                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.Vector4);
-                WriteFour(writer, entry.Unknown4);
+                if (WaterCurrent.Rows((uint)entry.Type) < 4) continue;
+                P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.Shape2);
+                writer.Write(entry.Shape2W);
             }
         }
     }

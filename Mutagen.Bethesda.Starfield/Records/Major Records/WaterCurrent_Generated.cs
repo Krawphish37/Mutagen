@@ -54,8 +54,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Versioning
         public WaterCurrent.VersioningBreaks Versioning { get; set; } = default(WaterCurrent.VersioningBreaks);
         #endregion
-        #region Vector1
-        public P3Float Vector1 { get; set; } = default(P3Float);
+        #region LinearVelocity
+        public P3Float LinearVelocity { get; set; } = default(P3Float);
         #endregion
         #region Unknown1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -68,8 +68,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte> IWaterCurrentGetter.Unknown1 => this.Unknown1;
         #endregion
-        #region Vector2
-        public P3Float Vector2 { get; set; } = default(P3Float);
+        #region RotationalVelocity
+        public P3Float RotationalVelocity { get; set; } = default(P3Float);
         #endregion
         #region Unknown2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -82,25 +82,17 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte> IWaterCurrentGetter.Unknown2 => this.Unknown2;
         #endregion
-        #region Vector3
-        public P3Float Vector3 { get; set; } = default(P3Float);
+        #region Shape1
+        public P3Float Shape1 { get; set; } = default(P3Float);
         #endregion
         #region Type
-        public UInt32 Type { get; set; } = default(UInt32);
+        public WaterCurrent.ZoneType Type { get; set; } = default(WaterCurrent.ZoneType);
         #endregion
-        #region Vector4
-        public P3Float Vector4 { get; set; } = default(P3Float);
+        #region Shape2
+        public P3Float Shape2 { get; set; } = default(P3Float);
         #endregion
-        #region Unknown4
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unknown4 = new byte[4];
-        public MemorySlice<Byte> Unknown4
-        {
-            get => _Unknown4;
-            set => this._Unknown4 = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IWaterCurrentGetter.Unknown4 => this.Unknown4;
+        #region Shape2W
+        public Single Shape2W { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -142,36 +134,36 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Versioning = initialValue;
-                this.Vector1 = initialValue;
+                this.LinearVelocity = initialValue;
                 this.Unknown1 = initialValue;
-                this.Vector2 = initialValue;
+                this.RotationalVelocity = initialValue;
                 this.Unknown2 = initialValue;
-                this.Vector3 = initialValue;
+                this.Shape1 = initialValue;
                 this.Type = initialValue;
-                this.Vector4 = initialValue;
-                this.Unknown4 = initialValue;
+                this.Shape2 = initialValue;
+                this.Shape2W = initialValue;
             }
 
             public Mask(
                 TItem Versioning,
-                TItem Vector1,
+                TItem LinearVelocity,
                 TItem Unknown1,
-                TItem Vector2,
+                TItem RotationalVelocity,
                 TItem Unknown2,
-                TItem Vector3,
+                TItem Shape1,
                 TItem Type,
-                TItem Vector4,
-                TItem Unknown4)
+                TItem Shape2,
+                TItem Shape2W)
             {
                 this.Versioning = Versioning;
-                this.Vector1 = Vector1;
+                this.LinearVelocity = LinearVelocity;
                 this.Unknown1 = Unknown1;
-                this.Vector2 = Vector2;
+                this.RotationalVelocity = RotationalVelocity;
                 this.Unknown2 = Unknown2;
-                this.Vector3 = Vector3;
+                this.Shape1 = Shape1;
                 this.Type = Type;
-                this.Vector4 = Vector4;
-                this.Unknown4 = Unknown4;
+                this.Shape2 = Shape2;
+                this.Shape2W = Shape2W;
             }
 
             #pragma warning disable CS8618
@@ -184,14 +176,14 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Versioning;
-            public TItem Vector1;
+            public TItem LinearVelocity;
             public TItem Unknown1;
-            public TItem Vector2;
+            public TItem RotationalVelocity;
             public TItem Unknown2;
-            public TItem Vector3;
+            public TItem Shape1;
             public TItem Type;
-            public TItem Vector4;
-            public TItem Unknown4;
+            public TItem Shape2;
+            public TItem Shape2W;
             #endregion
 
             #region Equals
@@ -205,28 +197,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
-                if (!object.Equals(this.Vector1, rhs.Vector1)) return false;
+                if (!object.Equals(this.LinearVelocity, rhs.LinearVelocity)) return false;
                 if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Vector2, rhs.Vector2)) return false;
+                if (!object.Equals(this.RotationalVelocity, rhs.RotationalVelocity)) return false;
                 if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Vector3, rhs.Vector3)) return false;
+                if (!object.Equals(this.Shape1, rhs.Shape1)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
-                if (!object.Equals(this.Vector4, rhs.Vector4)) return false;
-                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
+                if (!object.Equals(this.Shape2, rhs.Shape2)) return false;
+                if (!object.Equals(this.Shape2W, rhs.Shape2W)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Versioning);
-                hash.Add(this.Vector1);
+                hash.Add(this.LinearVelocity);
                 hash.Add(this.Unknown1);
-                hash.Add(this.Vector2);
+                hash.Add(this.RotationalVelocity);
                 hash.Add(this.Unknown2);
-                hash.Add(this.Vector3);
+                hash.Add(this.Shape1);
                 hash.Add(this.Type);
-                hash.Add(this.Vector4);
-                hash.Add(this.Unknown4);
+                hash.Add(this.Shape2);
+                hash.Add(this.Shape2W);
                 return hash.ToHashCode();
             }
 
@@ -236,14 +228,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Versioning)) return false;
-                if (!eval(this.Vector1)) return false;
+                if (!eval(this.LinearVelocity)) return false;
                 if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Vector2)) return false;
+                if (!eval(this.RotationalVelocity)) return false;
                 if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Vector3)) return false;
+                if (!eval(this.Shape1)) return false;
                 if (!eval(this.Type)) return false;
-                if (!eval(this.Vector4)) return false;
-                if (!eval(this.Unknown4)) return false;
+                if (!eval(this.Shape2)) return false;
+                if (!eval(this.Shape2W)) return false;
                 return true;
             }
             #endregion
@@ -252,14 +244,14 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Versioning)) return true;
-                if (eval(this.Vector1)) return true;
+                if (eval(this.LinearVelocity)) return true;
                 if (eval(this.Unknown1)) return true;
-                if (eval(this.Vector2)) return true;
+                if (eval(this.RotationalVelocity)) return true;
                 if (eval(this.Unknown2)) return true;
-                if (eval(this.Vector3)) return true;
+                if (eval(this.Shape1)) return true;
                 if (eval(this.Type)) return true;
-                if (eval(this.Vector4)) return true;
-                if (eval(this.Unknown4)) return true;
+                if (eval(this.Shape2)) return true;
+                if (eval(this.Shape2W)) return true;
                 return false;
             }
             #endregion
@@ -275,14 +267,14 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Versioning = eval(this.Versioning);
-                obj.Vector1 = eval(this.Vector1);
+                obj.LinearVelocity = eval(this.LinearVelocity);
                 obj.Unknown1 = eval(this.Unknown1);
-                obj.Vector2 = eval(this.Vector2);
+                obj.RotationalVelocity = eval(this.RotationalVelocity);
                 obj.Unknown2 = eval(this.Unknown2);
-                obj.Vector3 = eval(this.Vector3);
+                obj.Shape1 = eval(this.Shape1);
                 obj.Type = eval(this.Type);
-                obj.Vector4 = eval(this.Vector4);
-                obj.Unknown4 = eval(this.Unknown4);
+                obj.Shape2 = eval(this.Shape2);
+                obj.Shape2W = eval(this.Shape2W);
             }
             #endregion
 
@@ -305,37 +297,37 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Versioning, "Versioning");
                     }
-                    if (printMask?.Vector1 ?? true)
+                    if (printMask?.LinearVelocity ?? true)
                     {
-                        sb.AppendItem(Vector1, "Vector1");
+                        sb.AppendItem(LinearVelocity, "LinearVelocity");
                     }
                     if (printMask?.Unknown1 ?? true)
                     {
                         sb.AppendItem(Unknown1, "Unknown1");
                     }
-                    if (printMask?.Vector2 ?? true)
+                    if (printMask?.RotationalVelocity ?? true)
                     {
-                        sb.AppendItem(Vector2, "Vector2");
+                        sb.AppendItem(RotationalVelocity, "RotationalVelocity");
                     }
                     if (printMask?.Unknown2 ?? true)
                     {
                         sb.AppendItem(Unknown2, "Unknown2");
                     }
-                    if (printMask?.Vector3 ?? true)
+                    if (printMask?.Shape1 ?? true)
                     {
-                        sb.AppendItem(Vector3, "Vector3");
+                        sb.AppendItem(Shape1, "Shape1");
                     }
                     if (printMask?.Type ?? true)
                     {
                         sb.AppendItem(Type, "Type");
                     }
-                    if (printMask?.Vector4 ?? true)
+                    if (printMask?.Shape2 ?? true)
                     {
-                        sb.AppendItem(Vector4, "Vector4");
+                        sb.AppendItem(Shape2, "Shape2");
                     }
-                    if (printMask?.Unknown4 ?? true)
+                    if (printMask?.Shape2W ?? true)
                     {
-                        sb.AppendItem(Unknown4, "Unknown4");
+                        sb.AppendItem(Shape2W, "Shape2W");
                     }
                 }
             }
@@ -362,14 +354,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Versioning;
-            public Exception? Vector1;
+            public Exception? LinearVelocity;
             public Exception? Unknown1;
-            public Exception? Vector2;
+            public Exception? RotationalVelocity;
             public Exception? Unknown2;
-            public Exception? Vector3;
+            public Exception? Shape1;
             public Exception? Type;
-            public Exception? Vector4;
-            public Exception? Unknown4;
+            public Exception? Shape2;
+            public Exception? Shape2W;
             #endregion
 
             #region IErrorMask
@@ -380,22 +372,22 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case WaterCurrent_FieldIndex.Versioning:
                         return Versioning;
-                    case WaterCurrent_FieldIndex.Vector1:
-                        return Vector1;
+                    case WaterCurrent_FieldIndex.LinearVelocity:
+                        return LinearVelocity;
                     case WaterCurrent_FieldIndex.Unknown1:
                         return Unknown1;
-                    case WaterCurrent_FieldIndex.Vector2:
-                        return Vector2;
+                    case WaterCurrent_FieldIndex.RotationalVelocity:
+                        return RotationalVelocity;
                     case WaterCurrent_FieldIndex.Unknown2:
                         return Unknown2;
-                    case WaterCurrent_FieldIndex.Vector3:
-                        return Vector3;
+                    case WaterCurrent_FieldIndex.Shape1:
+                        return Shape1;
                     case WaterCurrent_FieldIndex.Type:
                         return Type;
-                    case WaterCurrent_FieldIndex.Vector4:
-                        return Vector4;
-                    case WaterCurrent_FieldIndex.Unknown4:
-                        return Unknown4;
+                    case WaterCurrent_FieldIndex.Shape2:
+                        return Shape2;
+                    case WaterCurrent_FieldIndex.Shape2W:
+                        return Shape2W;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -409,29 +401,29 @@ namespace Mutagen.Bethesda.Starfield
                     case WaterCurrent_FieldIndex.Versioning:
                         this.Versioning = ex;
                         break;
-                    case WaterCurrent_FieldIndex.Vector1:
-                        this.Vector1 = ex;
+                    case WaterCurrent_FieldIndex.LinearVelocity:
+                        this.LinearVelocity = ex;
                         break;
                     case WaterCurrent_FieldIndex.Unknown1:
                         this.Unknown1 = ex;
                         break;
-                    case WaterCurrent_FieldIndex.Vector2:
-                        this.Vector2 = ex;
+                    case WaterCurrent_FieldIndex.RotationalVelocity:
+                        this.RotationalVelocity = ex;
                         break;
                     case WaterCurrent_FieldIndex.Unknown2:
                         this.Unknown2 = ex;
                         break;
-                    case WaterCurrent_FieldIndex.Vector3:
-                        this.Vector3 = ex;
+                    case WaterCurrent_FieldIndex.Shape1:
+                        this.Shape1 = ex;
                         break;
                     case WaterCurrent_FieldIndex.Type:
                         this.Type = ex;
                         break;
-                    case WaterCurrent_FieldIndex.Vector4:
-                        this.Vector4 = ex;
+                    case WaterCurrent_FieldIndex.Shape2:
+                        this.Shape2 = ex;
                         break;
-                    case WaterCurrent_FieldIndex.Unknown4:
-                        this.Unknown4 = ex;
+                    case WaterCurrent_FieldIndex.Shape2W:
+                        this.Shape2W = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -446,29 +438,29 @@ namespace Mutagen.Bethesda.Starfield
                     case WaterCurrent_FieldIndex.Versioning:
                         this.Versioning = (Exception?)obj;
                         break;
-                    case WaterCurrent_FieldIndex.Vector1:
-                        this.Vector1 = (Exception?)obj;
+                    case WaterCurrent_FieldIndex.LinearVelocity:
+                        this.LinearVelocity = (Exception?)obj;
                         break;
                     case WaterCurrent_FieldIndex.Unknown1:
                         this.Unknown1 = (Exception?)obj;
                         break;
-                    case WaterCurrent_FieldIndex.Vector2:
-                        this.Vector2 = (Exception?)obj;
+                    case WaterCurrent_FieldIndex.RotationalVelocity:
+                        this.RotationalVelocity = (Exception?)obj;
                         break;
                     case WaterCurrent_FieldIndex.Unknown2:
                         this.Unknown2 = (Exception?)obj;
                         break;
-                    case WaterCurrent_FieldIndex.Vector3:
-                        this.Vector3 = (Exception?)obj;
+                    case WaterCurrent_FieldIndex.Shape1:
+                        this.Shape1 = (Exception?)obj;
                         break;
                     case WaterCurrent_FieldIndex.Type:
                         this.Type = (Exception?)obj;
                         break;
-                    case WaterCurrent_FieldIndex.Vector4:
-                        this.Vector4 = (Exception?)obj;
+                    case WaterCurrent_FieldIndex.Shape2:
+                        this.Shape2 = (Exception?)obj;
                         break;
-                    case WaterCurrent_FieldIndex.Unknown4:
-                        this.Unknown4 = (Exception?)obj;
+                    case WaterCurrent_FieldIndex.Shape2W:
+                        this.Shape2W = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -479,14 +471,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Versioning != null) return true;
-                if (Vector1 != null) return true;
+                if (LinearVelocity != null) return true;
                 if (Unknown1 != null) return true;
-                if (Vector2 != null) return true;
+                if (RotationalVelocity != null) return true;
                 if (Unknown2 != null) return true;
-                if (Vector3 != null) return true;
+                if (Shape1 != null) return true;
                 if (Type != null) return true;
-                if (Vector4 != null) return true;
-                if (Unknown4 != null) return true;
+                if (Shape2 != null) return true;
+                if (Shape2W != null) return true;
                 return false;
             }
             #endregion
@@ -516,28 +508,28 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Versioning, "Versioning");
                 }
                 {
-                    sb.AppendItem(Vector1, "Vector1");
+                    sb.AppendItem(LinearVelocity, "LinearVelocity");
                 }
                 {
                     sb.AppendItem(Unknown1, "Unknown1");
                 }
                 {
-                    sb.AppendItem(Vector2, "Vector2");
+                    sb.AppendItem(RotationalVelocity, "RotationalVelocity");
                 }
                 {
                     sb.AppendItem(Unknown2, "Unknown2");
                 }
                 {
-                    sb.AppendItem(Vector3, "Vector3");
+                    sb.AppendItem(Shape1, "Shape1");
                 }
                 {
                     sb.AppendItem(Type, "Type");
                 }
                 {
-                    sb.AppendItem(Vector4, "Vector4");
+                    sb.AppendItem(Shape2, "Shape2");
                 }
                 {
-                    sb.AppendItem(Unknown4, "Unknown4");
+                    sb.AppendItem(Shape2W, "Shape2W");
                 }
             }
             #endregion
@@ -548,14 +540,14 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
-                ret.Vector1 = this.Vector1.Combine(rhs.Vector1);
+                ret.LinearVelocity = this.LinearVelocity.Combine(rhs.LinearVelocity);
                 ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Vector2 = this.Vector2.Combine(rhs.Vector2);
+                ret.RotationalVelocity = this.RotationalVelocity.Combine(rhs.RotationalVelocity);
                 ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Vector3 = this.Vector3.Combine(rhs.Vector3);
+                ret.Shape1 = this.Shape1.Combine(rhs.Shape1);
                 ret.Type = this.Type.Combine(rhs.Type);
-                ret.Vector4 = this.Vector4.Combine(rhs.Vector4);
-                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
+                ret.Shape2 = this.Shape2.Combine(rhs.Shape2);
+                ret.Shape2W = this.Shape2W.Combine(rhs.Shape2W);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -580,14 +572,14 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Versioning;
-            public bool Vector1;
+            public bool LinearVelocity;
             public bool Unknown1;
-            public bool Vector2;
+            public bool RotationalVelocity;
             public bool Unknown2;
-            public bool Vector3;
+            public bool Shape1;
             public bool Type;
-            public bool Vector4;
-            public bool Unknown4;
+            public bool Shape2;
+            public bool Shape2W;
             #endregion
 
             #region Ctors
@@ -598,14 +590,14 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
-                this.Vector1 = defaultOn;
+                this.LinearVelocity = defaultOn;
                 this.Unknown1 = defaultOn;
-                this.Vector2 = defaultOn;
+                this.RotationalVelocity = defaultOn;
                 this.Unknown2 = defaultOn;
-                this.Vector3 = defaultOn;
+                this.Shape1 = defaultOn;
                 this.Type = defaultOn;
-                this.Vector4 = defaultOn;
-                this.Unknown4 = defaultOn;
+                this.Shape2 = defaultOn;
+                this.Shape2W = defaultOn;
             }
 
             #endregion
@@ -622,14 +614,14 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Versioning, null));
-                ret.Add((Vector1, null));
+                ret.Add((LinearVelocity, null));
                 ret.Add((Unknown1, null));
-                ret.Add((Vector2, null));
+                ret.Add((RotationalVelocity, null));
                 ret.Add((Unknown2, null));
-                ret.Add((Vector3, null));
+                ret.Add((Shape1, null));
                 ret.Add((Type, null));
-                ret.Add((Vector4, null));
-                ret.Add((Unknown4, null));
+                ret.Add((Shape2, null));
+                ret.Add((Shape2W, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -711,14 +703,14 @@ namespace Mutagen.Bethesda.Starfield
         IWaterCurrentGetter
     {
         new WaterCurrent.VersioningBreaks Versioning { get; set; }
-        new P3Float Vector1 { get; set; }
+        new P3Float LinearVelocity { get; set; }
         new MemorySlice<Byte> Unknown1 { get; set; }
-        new P3Float Vector2 { get; set; }
+        new P3Float RotationalVelocity { get; set; }
         new MemorySlice<Byte> Unknown2 { get; set; }
-        new P3Float Vector3 { get; set; }
-        new UInt32 Type { get; set; }
-        new P3Float Vector4 { get; set; }
-        new MemorySlice<Byte> Unknown4 { get; set; }
+        new P3Float Shape1 { get; set; }
+        new WaterCurrent.ZoneType Type { get; set; }
+        new P3Float Shape2 { get; set; }
+        new Single Shape2W { get; set; }
     }
 
     public partial interface IWaterCurrentGetter :
@@ -734,14 +726,14 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => WaterCurrent_Registration.Instance;
         WaterCurrent.VersioningBreaks Versioning { get; }
-        P3Float Vector1 { get; }
+        P3Float LinearVelocity { get; }
         ReadOnlyMemorySlice<Byte> Unknown1 { get; }
-        P3Float Vector2 { get; }
+        P3Float RotationalVelocity { get; }
         ReadOnlyMemorySlice<Byte> Unknown2 { get; }
-        P3Float Vector3 { get; }
-        UInt32 Type { get; }
-        P3Float Vector4 { get; }
-        ReadOnlyMemorySlice<Byte> Unknown4 { get; }
+        P3Float Shape1 { get; }
+        WaterCurrent.ZoneType Type { get; }
+        P3Float Shape2 { get; }
+        Single Shape2W { get; }
 
     }
 
@@ -912,14 +904,14 @@ namespace Mutagen.Bethesda.Starfield
     internal enum WaterCurrent_FieldIndex
     {
         Versioning = 0,
-        Vector1 = 1,
+        LinearVelocity = 1,
         Unknown1 = 2,
-        Vector2 = 3,
+        RotationalVelocity = 3,
         Unknown2 = 4,
-        Vector3 = 5,
+        Shape1 = 5,
         Type = 6,
-        Vector4 = 7,
-        Unknown4 = 8,
+        Shape2 = 7,
+        Shape2W = 8,
     }
     #endregion
 
@@ -999,14 +991,14 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Versioning = default(WaterCurrent.VersioningBreaks);
-            item.Vector1 = default(P3Float);
+            item.LinearVelocity = default(P3Float);
             item.Unknown1 = new byte[4];
-            item.Vector2 = default(P3Float);
+            item.RotationalVelocity = default(P3Float);
             item.Unknown2 = new byte[4];
-            item.Vector3 = default(P3Float);
-            item.Type = default(UInt32);
-            item.Vector4 = default(P3Float);
-            item.Unknown4 = new byte[4];
+            item.Shape1 = default(P3Float);
+            item.Type = default(WaterCurrent.ZoneType);
+            item.Shape2 = default(P3Float);
+            item.Shape2W = default(Single);
         }
         
         #region Mutagen
@@ -1057,14 +1049,14 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Versioning = item.Versioning == rhs.Versioning;
-            ret.Vector1 = item.Vector1.Equals(rhs.Vector1);
+            ret.LinearVelocity = item.LinearVelocity.Equals(rhs.LinearVelocity);
             ret.Unknown1 = MemoryExtensions.SequenceEqual(item.Unknown1.Span, rhs.Unknown1.Span);
-            ret.Vector2 = item.Vector2.Equals(rhs.Vector2);
+            ret.RotationalVelocity = item.RotationalVelocity.Equals(rhs.RotationalVelocity);
             ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
-            ret.Vector3 = item.Vector3.Equals(rhs.Vector3);
+            ret.Shape1 = item.Shape1.Equals(rhs.Shape1);
             ret.Type = item.Type == rhs.Type;
-            ret.Vector4 = item.Vector4.Equals(rhs.Vector4);
-            ret.Unknown4 = MemoryExtensions.SequenceEqual(item.Unknown4.Span, rhs.Unknown4.Span);
+            ret.Shape2 = item.Shape2.Equals(rhs.Shape2);
+            ret.Shape2W = item.Shape2W.EqualsWithin(rhs.Shape2W);
         }
         
         public string Print(
@@ -1113,37 +1105,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Versioning, "Versioning");
             }
-            if (printMask?.Vector1 ?? true)
+            if (printMask?.LinearVelocity ?? true)
             {
-                sb.AppendItem(item.Vector1, "Vector1");
+                sb.AppendItem(item.LinearVelocity, "LinearVelocity");
             }
             if (printMask?.Unknown1 ?? true)
             {
                 sb.AppendLine($"Unknown1 => {SpanExt.ToHexString(item.Unknown1)}");
             }
-            if (printMask?.Vector2 ?? true)
+            if (printMask?.RotationalVelocity ?? true)
             {
-                sb.AppendItem(item.Vector2, "Vector2");
+                sb.AppendItem(item.RotationalVelocity, "RotationalVelocity");
             }
             if (printMask?.Unknown2 ?? true)
             {
                 sb.AppendLine($"Unknown2 => {SpanExt.ToHexString(item.Unknown2)}");
             }
-            if (printMask?.Vector3 ?? true)
+            if (printMask?.Shape1 ?? true)
             {
-                sb.AppendItem(item.Vector3, "Vector3");
+                sb.AppendItem(item.Shape1, "Shape1");
             }
             if (printMask?.Type ?? true)
             {
                 sb.AppendItem(item.Type, "Type");
             }
-            if (printMask?.Vector4 ?? true)
+            if (printMask?.Shape2 ?? true)
             {
-                sb.AppendItem(item.Vector4, "Vector4");
+                sb.AppendItem(item.Shape2, "Shape2");
             }
-            if (printMask?.Unknown4 ?? true)
+            if (printMask?.Shape2W ?? true)
             {
-                sb.AppendLine($"Unknown4 => {SpanExt.ToHexString(item.Unknown4)}");
+                sb.AppendItem(item.Shape2W, "Shape2W");
             }
         }
         
@@ -1158,37 +1150,37 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Versioning != rhs.Versioning) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Vector1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.LinearVelocity) ?? true))
             {
-                if (!lhs.Vector1.Equals(rhs.Vector1)) return false;
+                if (!lhs.LinearVelocity.Equals(rhs.LinearVelocity)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Unknown1) ?? true))
             {
                 if (!MemoryExtensions.SequenceEqual(lhs.Unknown1.Span, rhs.Unknown1.Span)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Vector2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.RotationalVelocity) ?? true))
             {
-                if (!lhs.Vector2.Equals(rhs.Vector2)) return false;
+                if (!lhs.RotationalVelocity.Equals(rhs.RotationalVelocity)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Unknown2) ?? true))
             {
                 if (!MemoryExtensions.SequenceEqual(lhs.Unknown2.Span, rhs.Unknown2.Span)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Vector3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Shape1) ?? true))
             {
-                if (!lhs.Vector3.Equals(rhs.Vector3)) return false;
+                if (!lhs.Shape1.Equals(rhs.Shape1)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Type) ?? true))
             {
                 if (lhs.Type != rhs.Type) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Vector4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Shape2) ?? true))
             {
-                if (!lhs.Vector4.Equals(rhs.Vector4)) return false;
+                if (!lhs.Shape2.Equals(rhs.Shape2)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Unknown4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Shape2W) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unknown4.Span, rhs.Unknown4.Span)) return false;
+                if (!lhs.Shape2W.EqualsWithin(rhs.Shape2W)) return false;
             }
             return true;
         }
@@ -1197,14 +1189,14 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Versioning);
-            hash.Add(item.Vector1);
+            hash.Add(item.LinearVelocity);
             hash.AddBytes(item.Unknown1);
-            hash.Add(item.Vector2);
+            hash.Add(item.RotationalVelocity);
             hash.AddBytes(item.Unknown2);
-            hash.Add(item.Vector3);
+            hash.Add(item.Shape1);
             hash.Add(item.Type);
-            hash.Add(item.Vector4);
-            hash.AddBytes(item.Unknown4);
+            hash.Add(item.Shape2);
+            hash.Add(item.Shape2W);
             return hash.ToHashCode();
         }
         
@@ -1241,38 +1233,38 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Versioning = rhs.Versioning;
             }
-            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Vector1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.LinearVelocity) ?? true))
             {
-                item.Vector1 = rhs.Vector1;
+                item.LinearVelocity = rhs.LinearVelocity;
             }
             if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Unknown1) ?? true))
             {
                 item.Unknown1 = rhs.Unknown1.ToArray();
             }
-            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Vector2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.RotationalVelocity) ?? true))
             {
-                item.Vector2 = rhs.Vector2;
+                item.RotationalVelocity = rhs.RotationalVelocity;
             }
             if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Unknown2) ?? true))
             {
                 item.Unknown2 = rhs.Unknown2.ToArray();
             }
-            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Vector3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Shape1) ?? true))
             {
-                item.Vector3 = rhs.Vector3;
+                item.Shape1 = rhs.Shape1;
             }
             if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;
             }
             if (rhs.Versioning.HasFlag(WaterCurrent.VersioningBreaks.Break0)) return;
-            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Vector4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Shape2) ?? true))
             {
-                item.Vector4 = rhs.Vector4;
+                item.Shape2 = rhs.Shape2;
             }
-            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Unknown4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)WaterCurrent_FieldIndex.Shape2W) ?? true))
             {
-                item.Unknown4 = rhs.Unknown4.ToArray();
+                item.Shape2W = rhs.Shape2W;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1384,28 +1376,31 @@ namespace Mutagen.Bethesda.Starfield
         {
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Vector1);
+                item: item.LinearVelocity);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Unknown1);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Vector2);
+                item: item.RotationalVelocity);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Unknown2);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Vector3);
-            writer.Write(item.Type);
+                item: item.Shape1);
+            EnumBinaryTranslation<WaterCurrent.ZoneType, MutagenFrame, MutagenWriter>.Instance.Write(
+                writer,
+                item.Type,
+                length: 4);
             if (!item.Versioning.HasFlag(WaterCurrent.VersioningBreaks.Break0))
             {
                 P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Vector4);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    item: item.Shape2);
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.Unknown4);
+                    item: item.Shape2W);
             }
         }
 
@@ -1440,34 +1435,36 @@ namespace Mutagen.Bethesda.Starfield
             IWaterCurrent item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Vector1");
-            item.Vector1 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LinearVelocity");
+            item.LinearVelocity = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
             item.Unknown1 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(4));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Vector2");
-            item.Vector2 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationalVelocity");
+            item.RotationalVelocity = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
             item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(4));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Vector3");
-            item.Vector3 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Shape1");
+            item.Shape1 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
-            item.Type = frame.ReadUInt32();
+            item.Type = EnumBinaryTranslation<WaterCurrent.ZoneType, MutagenFrame, MutagenWriter>.Instance.Parse(
+                reader: frame,
+                length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= WaterCurrent.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Vector4");
-            item.Vector4 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Shape2");
+            item.Shape2 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
-            item.Unknown4 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(4));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Shape2W");
+            item.Shape2W = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1535,14 +1532,14 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public WaterCurrent.VersioningBreaks Versioning { get; private set; }
-        public P3Float Vector1 => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
+        public P3Float LinearVelocity => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
         public ReadOnlyMemorySlice<Byte> Unknown1 => _structData.Span.Slice(0xC, 0x4).ToArray();
-        public P3Float Vector2 => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x10, 0xC));
+        public P3Float RotationalVelocity => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x10, 0xC));
         public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Slice(0x1C, 0x4).ToArray();
-        public P3Float Vector3 => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x20, 0xC));
-        public UInt32 Type => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x2C, 0x4));
-        public P3Float Vector4 => _structData.Length <= 0x30 ? default(P3Float) : P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x30, 0xC));
-        public ReadOnlyMemorySlice<Byte> Unknown4 => _structData.Span.Length <= 0x3C ? UtilityTranslation.Zeros.Slice(0, 4) : _structData.Span.Slice(0x3C, 0x4).ToArray();
+        public P3Float Shape1 => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x20, 0xC));
+        public WaterCurrent.ZoneType Type => (WaterCurrent.ZoneType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x2C, 0x4));
+        public P3Float Shape2 => _structData.Length <= 0x30 ? default(P3Float) : P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x30, 0xC));
+        public Single Shape2W => _structData.Length <= 0x3C ? default(Single) : _structData.Slice(0x3C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

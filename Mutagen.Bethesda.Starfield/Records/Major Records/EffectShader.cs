@@ -6,7 +6,9 @@ public partial class EffectShader
     public enum Flag
     {
         MembraneShaderOff = 0x0000_0001,
-        Unknown3 = 0x0000_0008,
+        // The earlier games' name. The Creation Kit sets it when a checkbox its window no longer has is unchecked, so
+        // on every save; the game does not read it
+        NoParticleShader = 0x0000_0008,
         EdgeEffectInverse = 0x0000_0010,
         AffectSkinOnly = 0x0000_0020,
         IgnoreBaseGeometryTextureAlpha = 0x0000_0200,

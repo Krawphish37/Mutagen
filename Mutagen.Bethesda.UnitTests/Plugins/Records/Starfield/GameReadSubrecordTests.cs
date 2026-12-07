@@ -186,7 +186,8 @@ public class GameReadSubrecordTests
                 OuterHabitableZone = 2,
                 HIP = 71683,
                 TemperatureInK = 5790,
-                Unknown1 = 0x11,
+                AuDist = 0.5f,
+                Constellation = "Cen",
             },
         };
         star.BinaryStar.SetTo(Key(0x111));
@@ -197,13 +198,13 @@ public class GameReadSubrecordTests
         Sub(written, "SNAM").ShouldBe(U32(0x111));
         Sub(written, "HNAM").ShouldBe(U32(0x222));
         var fnam = Sub(written, "FNAM");
-        // 13 empty strings, "HD 1" and "G2" with their terminators, then the 28 values
-        fnam.Length.ShouldBe(15 * 4 + 5 + 3 + 28 * 4);
-        var strings = Cat(new byte[12], U32(5), Zstring("HD 1"), new byte[16], U32(3), Zstring("G2"), new byte[24]);
+        // 12 empty strings, "Cen", "HD 1" and "G2" with their terminators, then the 28 values
+        fnam.Length.ShouldBe(15 * 4 + 4 + 5 + 3 + 28 * 4);
+        var strings = Cat(new byte[8], U32(4), Zstring("Cen"), U32(5), Zstring("HD 1"), new byte[16], U32(3), Zstring("G2"), new byte[24]);
         fnam.AsSpan(0, strings.Length).ToArray().ShouldBe(strings);
         var values = fnam.AsSpan(strings.Length).ToArray();
         BitConverter.ToSingle(values, 0).ShouldBe(4.5f);
-        BitConverter.ToUInt32(values, 4).ShouldBe(0x11u);
+        BitConverter.ToSingle(values, 4).ShouldBe(0.5f);
         BitConverter.ToSingle(values, 8 * 4).ShouldBe(1f);
         BitConverter.ToSingle(values, 12 * 4).ShouldBe(2f);
         BitConverter.ToUInt32(values, 25 * 4).ShouldBe(71683u);
@@ -218,7 +219,8 @@ public class GameReadSubrecordTests
             row.CatalogueId.ShouldBe("HD 1");
             row.SpectralClass.ShouldBe("G2");
             row.Magnitude.ShouldBe(4.5f);
-            row.Unknown1.ShouldBe(0x11u);
+            row.AuDist.ShouldBe(0.5f);
+            row.Constellation.ShouldBe("Cen");
             row.InnerHabitableZone.ShouldBe(1f);
             row.OuterHabitableZone.ShouldBe(2f);
             row.HIP.ShouldBe(71683u);
@@ -296,11 +298,11 @@ public class GameReadSubrecordTests
         var form = new GenericBaseForm(Key(0x800), StarfieldRelease.Starfield);
         form.Components.Add(new BlueprintComponent
         {
-            BLUN = "Frontier",
-            BLUS = new()
+            Name = "Frontier",
+            Wires = new()
             {
-                new BlueprintComponentBLUSItem { Unknown1 = new P3Float(1, 2, 3), Unknown2 = new P3Float(4, 5, 6) },
-                new BlueprintComponentBLUSItem { Unknown1 = new P3Float(7, 8, 9), Unknown2 = new P3Float(10, 11, 12) },
+                new BlueprintComponentBLUSItem { Start = new P3Float(1, 2, 3), End = new P3Float(4, 5, 6) },
+                new BlueprintComponentBLUSItem { Start = new P3Float(7, 8, 9), End = new P3Float(10, 11, 12) },
             },
         });
         form.Components.Add(new LodOwnerComponent
@@ -330,11 +332,11 @@ public class GameReadSubrecordTests
         foreach (var read in ReadBoth<IGenericBaseFormGetter>(All(written), f => GenericBaseForm.CreateFromBinary(f), (s, p) => GenericBaseFormBinaryOverlay.GenericBaseFormFactory(s, p)))
         {
             var blueprint = read.Components.OfType<IBlueprintComponentGetter>().ShouldHaveSingleItem();
-            blueprint.BLUN.ShouldBe("Frontier");
-            var blus = blueprint.BLUS.ShouldNotBeNull();
+            blueprint.Name.ShouldBe("Frontier");
+            var blus = blueprint.Wires.ShouldNotBeNull();
             blus.Count.ShouldBe(2);
-            blus[1].Unknown1.ShouldBe(new P3Float(7, 8, 9));
-            blus[1].Unknown2.ShouldBe(new P3Float(10, 11, 12));
+            blus[1].Start.ShouldBe(new P3Float(7, 8, 9));
+            blus[1].End.ShouldBe(new P3Float(10, 11, 12));
             var lod = read.Components.OfType<ILodOwnerComponentGetter>().ShouldHaveSingleItem();
             lod.SettingsTemplate.ShouldBe("Impostor");
             lod.SettingsTemplateType.ShouldBe(LodOwnerComponent.SettingsTemplateTypeEnum.Remeshing);
@@ -346,6 +348,84 @@ public class GameReadSubrecordTests
             var one = read.Components.OfType<IAttachParentArrayComponentGetter>().ShouldHaveSingleItem().SlotGroups.ShouldNotBeNull().ShouldHaveSingleItem();
             one.Keyword.FormKey.ID.ShouldBe(0x111u);
             one.Group.ShouldBe(4u);
+        }
+    }
+
+    // CREA is a list of its own beside the template actors, written before CRET (roundtrip/overnight/uk-a)
+    [Fact]
+    public void Npc_CREA_BeforeCRET()
+    {
+        var npc = new Npc(Key(0x800), StarfieldRelease.Starfield) { CRET = 0x2 };
+        npc.CREA = new();
+        for (uint i = 0; i < 8; i++) npc.CREA.Add(new FormLink<INpcTemplateTargetGetter>(Key(0x300 + i)));
+        var written = Written(npc);
+        Sub(written, "CREA").ShouldBe(Enumerable.Range(0, 8).SelectMany(i => U32((uint)(0x300 + i))).ToArray());
+        var order = written.EnumerateSubrecords().Select(x => x.RecordType.Type).ToList();
+        order.IndexOf("CREA").ShouldBeLessThan(order.IndexOf("CRET"));
+        foreach (var read in ReadBoth<INpcGetter>(All(written), f => Npc.CreateFromBinary(f), (s, p) => NpcBinaryOverlay.NpcFactory(s, p)))
+        {
+            var list = read.CREA.ShouldNotBeNull();
+            list.Count.ShouldBe(8);
+            list[7].FormKey.ID.ShouldBe(0x307u);
+            read.CRET.ShouldBe(0x2u);
+        }
+    }
+
+    // The grouped pack-in's KNAM is a link to a leveled pack-in, between JNAM and LNAM (roundtrip/overnight/uk-b)
+    [Fact]
+    public void GroupedPackIn_JNAM_KNAM_LNAM()
+    {
+        var refr = new PlacedObject(Key(0x800), StarfieldRelease.Starfield) { GroupedPackIn = new GroupedPackIn { UniqueId = 7 } };
+        refr.GroupedPackIn.ChildPackIn.SetTo(Key(0x401));
+        refr.GroupedPackIn.LeveledPackIn.SetTo(Key(0x402));
+        var written = Written(refr);
+        Sub(written, "JNAM").ShouldBe(U32(0x401));
+        Sub(written, "KNAM").ShouldBe(U32(0x402));
+        Sub(written, "LNAM").ShouldBe(U32(7));
+        var order = written.EnumerateSubrecords().Select(x => x.RecordType.Type).ToList();
+        order.IndexOf("KNAM").ShouldBe(order.IndexOf("JNAM") + 1);
+        order.IndexOf("LNAM").ShouldBe(order.IndexOf("KNAM") + 1);
+        foreach (var read in ReadBoth<IPlacedObjectGetter>(All(written), f => PlacedObject.CreateFromBinary(f), (s, p) => PlacedObjectBinaryOverlay.PlacedObjectFactory(s, p)))
+        {
+            var group = read.GroupedPackIn.ShouldNotBeNull();
+            group.ChildPackIn.FormKey.ID.ShouldBe(0x401u);
+            group.LeveledPackIn.FormKey.ID.ShouldBe(0x402u);
+            group.UniqueId.ShouldBe(7u);
+        }
+    }
+
+    // NNAM is the keyword's display name in the older plain-string form; a snap behaviour's ANAM follows its PNAM, as
+    // the Creation Kit writes it; a weather sound's last four bytes are its type (roundtrip/overnight/uk-b, uk-f)
+    [Fact]
+    public void Keyword_NNAM_SnapBehavior_ANAM_WeatherSound_Type()
+    {
+        var keyword = new Keyword(Key(0x800), StarfieldRelease.Starfield) { DisplayName = "Shown" };
+        var writtenKeyword = Written(keyword);
+        Sub(writtenKeyword, "NNAM").ShouldBe(Zstring("Shown"));
+        foreach (var read in ReadBoth<IKeywordGetter>(All(writtenKeyword), f => Keyword.CreateFromBinary(f), (s, p) => KeywordBinaryOverlay.KeywordFactory(s, p)))
+        {
+            read.DisplayName.ShouldBe("Shown");
+        }
+
+        var behavior = new SnapTemplateBehavior(Key(0x801), StarfieldRelease.Starfield);
+        behavior.Items.Add(new SnapTemplateBehaviorItem { PayloadEvent = "Evt" });
+        var writtenBehavior = Written(behavior);
+        Sub(writtenBehavior, "ANAM").ShouldBe(Zstring("Evt"));
+        var order = writtenBehavior.EnumerateSubrecords().Select(x => x.RecordType.Type).ToList();
+        order.IndexOf("ANAM").ShouldBe(order.IndexOf("PNAM") + 1);
+        foreach (var read in ReadBoth<ISnapTemplateBehaviorGetter>(All(writtenBehavior), f => SnapTemplateBehavior.CreateFromBinary(f), (s, p) => SnapTemplateBehaviorBinaryOverlay.SnapTemplateBehaviorFactory(s, p)))
+        {
+            read.Items.ShouldHaveSingleItem().PayloadEvent.ShouldBe("Evt");
+        }
+
+        var weather = new Weather(Key(0x802), StarfieldRelease.Starfield);
+        weather.Sounds = new() { new WeatherSound { Type = WeatherSound.SoundType.Thunder } };
+        var writtenWeather = Written(weather);
+        var wsld = Sub(writtenWeather, "WSLD");
+        wsld.AsSpan(wsld.Length - 4).ToArray().ShouldBe(U32(3));
+        foreach (var read in ReadBoth<IWeatherGetter>(All(writtenWeather), f => Weather.CreateFromBinary(f), (s, p) => WeatherBinaryOverlay.WeatherFactory(s, p)))
+        {
+            read.Sounds.ShouldNotBeNull().ShouldHaveSingleItem().Type.ShouldBe(WeatherSound.SoundType.Thunder);
         }
     }
 }

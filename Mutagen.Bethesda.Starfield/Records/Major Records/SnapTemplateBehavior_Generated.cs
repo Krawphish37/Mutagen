@@ -927,13 +927,13 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.BFCE,
                 RecordTypes.ENAM,
                 RecordTypes.PNAM,
+                RecordTypes.ANAM,
                 RecordTypes.CTDA,
                 RecordTypes.CITC,
                 RecordTypes.CIS1,
                 RecordTypes.CIS2,
                 RecordTypes.UNAM,
-                RecordTypes.VNAM,
-                RecordTypes.ANAM);
+                RecordTypes.VNAM);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);

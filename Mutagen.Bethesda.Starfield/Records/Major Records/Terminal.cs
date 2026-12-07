@@ -37,7 +37,8 @@ partial class Terminal
     {
         NonPlanar = 0x01,
         IgnoredBySandbox = 0x02,
-        Unknown2 = 0x04,
+        // Set by the game itself when the form's water type resolves (+A73450); the Creation Kit's "Is Water"
+        IsWater = 0x04,
         IsARadio = 0x10,
         AllowWaterDisplacements = 0x20,
     }

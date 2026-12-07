@@ -13,30 +13,22 @@ partial class PackIn
         Obstacle = 0x0200_0000,
     }
 
-    // FNAM (xEdit). Bit 0x01 is set on many records but has no name.
+    // FNAM (xEdit)
     [Flags]
     public enum Flag
     {
-        Unknown0 = 0x01,
+        // No name in either program; the Creation Kit has no control for it and only clears it when Fixed is toggled.
+        // The game's instance builder (+A1D4C0) places the children one by one from their own placement rules when
+        // this is set or Fixed is clear, and keeps their positions relative to the pack-in otherwise. On 622 landscape
+        // pack-ins, 101 of them Fixed (roundtrip/overnight/uk-f)
+        IndividualPlacement = 0x01,
         GroupedWorkshopObject = 0x02,
         Fixed = 0x04,
         Grouped = 0x08,
         OneMotion = 0x10,
         UserDefinedPrimitives = 0x20,
         OverrideDirtiness = 0x40,
-        // Bits 7-30 are set only on OPMinePod18MHexA01PackIn (PKIN 0071E9:Starfield.esm)
-        Unknown7 = 0x80,
-        Unknown8 = 0x100,
-        Unknown10 = 0x400,
-        Unknown12 = 0x1000,
-        Unknown13 = 0x2000,
-        Unknown16 = 0x1_0000,
-        Unknown17 = 0x2_0000,
-        Unknown18 = 0x4_0000,
-        Unknown19 = 0x8_0000,
-        Unknown21 = 0x20_0000,
-        Unknown27 = 0x800_0000,
-        Unknown28 = 0x1000_0000,
-        Unknown30 = 0x4000_0000,
+        // Bits 7 to 30 are no flags: thirteen of them are set on one record only, OPMinePod18MHexA01PackIn
+        // (PKIN 0071E9:Starfield.esm, 0x582F35E0), and neither program tests a bit above 6
     }
 }

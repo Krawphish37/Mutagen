@@ -51,11 +51,11 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Unknown1
-        public P3Float Unknown1 { get; set; } = default(P3Float);
+        #region Start
+        public P3Float Start { get; set; } = default(P3Float);
         #endregion
-        #region Unknown2
-        public P3Float Unknown2 { get; set; } = default(P3Float);
+        #region End
+        public P3Float End { get; set; } = default(P3Float);
         #endregion
 
         #region To String
@@ -96,16 +96,16 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
+                this.Start = initialValue;
+                this.End = initialValue;
             }
 
             public Mask(
-                TItem Unknown1,
-                TItem Unknown2)
+                TItem Start,
+                TItem End)
             {
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
+                this.Start = Start;
+                this.End = End;
             }
 
             #pragma warning disable CS8618
@@ -117,8 +117,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Unknown1;
-            public TItem Unknown2;
+            public TItem Start;
+            public TItem End;
             #endregion
 
             #region Equals
@@ -131,15 +131,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Start, rhs.Start)) return false;
+                if (!object.Equals(this.End, rhs.End)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
+                hash.Add(this.Start);
+                hash.Add(this.End);
                 return hash.ToHashCode();
             }
 
@@ -148,8 +148,8 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Start)) return false;
+                if (!eval(this.End)) return false;
                 return true;
             }
             #endregion
@@ -157,8 +157,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
+                if (eval(this.Start)) return true;
+                if (eval(this.End)) return true;
                 return false;
             }
             #endregion
@@ -173,8 +173,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
+                obj.Start = eval(this.Start);
+                obj.End = eval(this.End);
             }
             #endregion
 
@@ -193,13 +193,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(BlueprintComponentBLUSItem.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.Start ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(Start, "Start");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.End ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(End, "End");
                     }
                 }
             }
@@ -225,8 +225,8 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Unknown1;
-            public Exception? Unknown2;
+            public Exception? Start;
+            public Exception? End;
             #endregion
 
             #region IErrorMask
@@ -235,10 +235,10 @@ namespace Mutagen.Bethesda.Starfield
                 BlueprintComponentBLUSItem_FieldIndex enu = (BlueprintComponentBLUSItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlueprintComponentBLUSItem_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case BlueprintComponentBLUSItem_FieldIndex.Unknown2:
-                        return Unknown2;
+                    case BlueprintComponentBLUSItem_FieldIndex.Start:
+                        return Start;
+                    case BlueprintComponentBLUSItem_FieldIndex.End:
+                        return End;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -249,11 +249,11 @@ namespace Mutagen.Bethesda.Starfield
                 BlueprintComponentBLUSItem_FieldIndex enu = (BlueprintComponentBLUSItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlueprintComponentBLUSItem_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case BlueprintComponentBLUSItem_FieldIndex.Start:
+                        this.Start = ex;
                         break;
-                    case BlueprintComponentBLUSItem_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case BlueprintComponentBLUSItem_FieldIndex.End:
+                        this.End = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -265,11 +265,11 @@ namespace Mutagen.Bethesda.Starfield
                 BlueprintComponentBLUSItem_FieldIndex enu = (BlueprintComponentBLUSItem_FieldIndex)index;
                 switch (enu)
                 {
-                    case BlueprintComponentBLUSItem_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case BlueprintComponentBLUSItem_FieldIndex.Start:
+                        this.Start = (Exception?)obj;
                         break;
-                    case BlueprintComponentBLUSItem_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case BlueprintComponentBLUSItem_FieldIndex.End:
+                        this.End = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -279,8 +279,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
+                if (Start != null) return true;
+                if (End != null) return true;
                 return false;
             }
             #endregion
@@ -307,10 +307,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(Start, "Start");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(End, "End");
                 }
             }
             #endregion
@@ -320,8 +320,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Start = this.Start.Combine(rhs.Start);
+                ret.End = this.End.Combine(rhs.End);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -345,8 +345,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Unknown1;
-            public bool Unknown2;
+            public bool Start;
+            public bool End;
             #endregion
 
             #region Ctors
@@ -356,8 +356,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
+                this.Start = defaultOn;
+                this.End = defaultOn;
             }
 
             #endregion
@@ -373,8 +373,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
+                ret.Add((Start, null));
+                ret.Add((End, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -447,8 +447,8 @@ namespace Mutagen.Bethesda.Starfield
         IBlueprintComponentBLUSItemGetter,
         ILoquiObjectSetter<IBlueprintComponentBLUSItem>
     {
-        new P3Float Unknown1 { get; set; }
-        new P3Float Unknown2 { get; set; }
+        new P3Float Start { get; set; }
+        new P3Float End { get; set; }
     }
 
     public partial interface IBlueprintComponentBLUSItemGetter :
@@ -463,8 +463,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => BlueprintComponentBLUSItem_Registration.Instance;
-        P3Float Unknown1 { get; }
-        P3Float Unknown2 { get; }
+        P3Float Start { get; }
+        P3Float End { get; }
 
     }
 
@@ -634,8 +634,8 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum BlueprintComponentBLUSItem_FieldIndex
     {
-        Unknown1 = 0,
-        Unknown2 = 1,
+        Start = 0,
+        End = 1,
     }
     #endregion
 
@@ -714,8 +714,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IBlueprintComponentBLUSItem item)
         {
             ClearPartial();
-            item.Unknown1 = default(P3Float);
-            item.Unknown2 = default(P3Float);
+            item.Start = default(P3Float);
+            item.End = default(P3Float);
         }
         
         #region Mutagen
@@ -765,8 +765,8 @@ namespace Mutagen.Bethesda.Starfield
             BlueprintComponentBLUSItem.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Unknown1 = item.Unknown1.Equals(rhs.Unknown1);
-            ret.Unknown2 = item.Unknown2.Equals(rhs.Unknown2);
+            ret.Start = item.Start.Equals(rhs.Start);
+            ret.End = item.End.Equals(rhs.End);
         }
         
         public string Print(
@@ -811,13 +811,13 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             BlueprintComponentBLUSItem.Mask<bool>? printMask = null)
         {
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.Start ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.Start, "Start");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.End ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.End, "End");
             }
         }
         
@@ -828,13 +828,13 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentBLUSItem_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentBLUSItem_FieldIndex.Start) ?? true))
             {
-                if (!lhs.Unknown1.Equals(rhs.Unknown1)) return false;
+                if (!lhs.Start.Equals(rhs.Start)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentBLUSItem_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponentBLUSItem_FieldIndex.End) ?? true))
             {
-                if (!lhs.Unknown2.Equals(rhs.Unknown2)) return false;
+                if (!lhs.End.Equals(rhs.End)) return false;
             }
             return true;
         }
@@ -842,8 +842,8 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IBlueprintComponentBLUSItemGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
+            hash.Add(item.Start);
+            hash.Add(item.End);
             return hash.ToHashCode();
         }
         
@@ -876,13 +876,13 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentBLUSItem_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentBLUSItem_FieldIndex.Start) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.Start = rhs.Start;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentBLUSItem_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponentBLUSItem_FieldIndex.End) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.End = rhs.End;
             }
             DeepCopyInCustom(
                 item: item,
@@ -994,10 +994,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown1);
+                item: item.Start);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Unknown2);
+                item: item.End);
         }
 
         public void Write(
@@ -1031,11 +1031,11 @@ namespace Mutagen.Bethesda.Starfield
             IBlueprintComponentBLUSItem item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Start");
+            item.Start = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "End");
+            item.End = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1102,8 +1102,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public P3Float Unknown1 => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
-        public P3Float Unknown2 => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0xC, 0xC));
+        public P3Float Start => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
+        public P3Float End => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0xC, 0xC));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

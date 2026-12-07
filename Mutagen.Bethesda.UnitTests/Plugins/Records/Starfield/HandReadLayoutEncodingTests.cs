@@ -80,7 +80,7 @@ public class HandReadLayoutEncodingTests
         "Climate.SunriseBegin", "Climate.SunriseEnd", "Climate.SunsetBegin", "Climate.SunsetEnd",
         "MagicEffect.Archetype", "MagicEffectArchetype.Type",
         "MagicEffect.TargetType", "MagicEffect.DualCastingScale", "MagicEffect.Flags", "MagicEffect.MinimumSkillLevel",
-        "MagicEffect.UnknownCounterEffectCount", "MagicEffect.SecondActorValueWeight", "MagicEffect.SkillUsageMultiplier",
+        "MagicEffect.UnusedCounterEffectCount", "MagicEffect.SecondActorValueWeight", "MagicEffect.SkillUsageMultiplier",
         "MagicEffect.TaperCurve", "MagicEffect.TaperDuration", "MagicEffect.TaperWeight",
         "MagicEffectSound.TypeParse", "MagicEffectSound.Type", "MagicEffectSound.Sound",
         "AttackData.HitCone", "AttackData.ActionPointsMult", "AttackData.StrikeAngle", "EffectData.Area",
@@ -412,7 +412,7 @@ public class HandReadLayoutEncodingTests
             DualCastingScale = 1.25f,
             Flags = (MagicEffect.Flag)0x01020304,
             MinimumSkillLevel = 0x11223344,
-            UnknownCounterEffectCount = 0x5566,
+            UnusedCounterEffectCount = 0x5566,
             SecondActorValueWeight = 2.5f,
             SkillUsageMultiplier = 3.5f,
             TaperCurve = 4.5f,
@@ -427,7 +427,7 @@ public class HandReadLayoutEncodingTests
         BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.DualCastingScale"))).ShouldBe(1.25f);
         BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(Offset("MagicEffect.Flags"))).ShouldBe(0x01020304u);
         BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(Offset("MagicEffect.MinimumSkillLevel"))).ShouldBe(0x11223344u);
-        BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(Offset("MagicEffect.UnknownCounterEffectCount"))).ShouldBe((ushort)0x5566);
+        BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(Offset("MagicEffect.UnusedCounterEffectCount"))).ShouldBe((ushort)0x5566);
         BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.SecondActorValueWeight"))).ShouldBe(2.5f);
         BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.SkillUsageMultiplier"))).ShouldBe(3.5f);
         BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(Offset("MagicEffect.TaperCurve"))).ShouldBe(4.5f);
@@ -440,7 +440,7 @@ public class HandReadLayoutEncodingTests
             read.DualCastingScale.ShouldBe(1.25f);
             ((uint)read.Flags).ShouldBe(0x01020304u);
             read.MinimumSkillLevel.ShouldBe(0x11223344u);
-            read.UnknownCounterEffectCount.ShouldBe((ushort)0x5566);
+            read.UnusedCounterEffectCount.ShouldBe((ushort)0x5566);
             read.SecondActorValueWeight.ShouldBe(2.5f);
             read.SkillUsageMultiplier.ShouldBe(3.5f);
             read.TaperCurve.ShouldBe(4.5f);

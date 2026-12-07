@@ -51,131 +51,131 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region UnknownString0
-        public String UnknownString0 { get; set; } = string.Empty;
+        #region Bayer
+        public String Bayer { get; set; } = string.Empty;
         #endregion
-        #region UnknownString1
-        public String UnknownString1 { get; set; } = string.Empty;
+        #region BayerFlamsteed
+        public String BayerFlamsteed { get; set; } = string.Empty;
         #endregion
-        #region UnknownString2
-        public String UnknownString2 { get; set; } = string.Empty;
+        #region Constellation
+        public String Constellation { get; set; } = string.Empty;
         #endregion
         #region CatalogueId
         public String CatalogueId { get; set; } = string.Empty;
         #endregion
-        #region UnknownString4
-        public String UnknownString4 { get; set; } = string.Empty;
+        #region LuminosityClass
+        public String LuminosityClass { get; set; } = string.Empty;
         #endregion
-        #region UnknownString5
-        public String UnknownString5 { get; set; } = string.Empty;
+        #region ProperMotionDecRadians
+        public String ProperMotionDecRadians { get; set; } = string.Empty;
         #endregion
-        #region UnknownString6
-        public String UnknownString6 { get; set; } = string.Empty;
+        #region ProperMotionRaRadians
+        public String ProperMotionRaRadians { get; set; } = string.Empty;
         #endregion
-        #region UnknownString7
-        public String UnknownString7 { get; set; } = string.Empty;
+        #region Special
+        public String Special { get; set; } = string.Empty;
         #endregion
         #region SpectralClass
         public String SpectralClass { get; set; } = string.Empty;
         #endregion
-        #region UnknownString9
-        public String UnknownString9 { get; set; } = string.Empty;
+        #region Base
+        public String Base { get; set; } = string.Empty;
         #endregion
-        #region UnknownString10
-        public String UnknownString10 { get; set; } = string.Empty;
+        #region Type
+        public String Type { get; set; } = string.Empty;
         #endregion
-        #region UnknownString11
-        public String UnknownString11 { get; set; } = string.Empty;
+        #region Variable
+        public String Variable { get; set; } = string.Empty;
         #endregion
-        #region UnknownString12
-        public String UnknownString12 { get; set; } = string.Empty;
+        #region VelocityX
+        public String VelocityX { get; set; } = string.Empty;
         #endregion
-        #region UnknownString13
-        public String UnknownString13 { get; set; } = string.Empty;
+        #region VelocityY
+        public String VelocityY { get; set; } = string.Empty;
         #endregion
-        #region UnknownString14
-        public String UnknownString14 { get; set; } = string.Empty;
+        #region VelocityZ
+        public String VelocityZ { get; set; } = string.Empty;
         #endregion
         #region Magnitude
         public Single Magnitude { get; set; } = default(Single);
         #endregion
-        #region Unknown1
-        public UInt32 Unknown1 { get; set; } = default(UInt32);
+        #region AuDist
+        public Single AuDist { get; set; } = default(Single);
         #endregion
-        #region Unknown2
-        public UInt32 Unknown2 { get; set; } = default(UInt32);
+        #region ColorIndex
+        public Single ColorIndex { get; set; } = default(Single);
         #endregion
-        #region Unknown3
-        public UInt32 Unknown3 { get; set; } = default(UInt32);
+        #region CompDist
+        public Single CompDist { get; set; } = default(Single);
         #endregion
-        #region Unknown4
-        public UInt32 Unknown4 { get; set; } = default(UInt32);
+        #region Declination
+        public Single Declination { get; set; } = default(Single);
         #endregion
-        #region Unknown5
-        public UInt32 Unknown5 { get; set; } = default(UInt32);
+        #region DeclinationRadians
+        public Single DeclinationRadians { get; set; } = default(Single);
         #endregion
-        #region Unknown6
-        public UInt32 Unknown6 { get; set; } = default(UInt32);
+        #region Distance
+        public Single Distance { get; set; } = default(Single);
         #endregion
-        #region Unknown7
-        public UInt32 Unknown7 { get; set; } = default(UInt32);
+        #region InnerCHZ
+        public Single InnerCHZ { get; set; } = default(Single);
         #endregion
         #region InnerHabitableZone
         public Single InnerHabitableZone { get; set; } = default(Single);
         #endregion
-        #region Unknown9
-        public UInt32 Unknown9 { get; set; } = default(UInt32);
+        #region Luminosity
+        public Single Luminosity { get; set; } = default(Single);
         #endregion
-        #region Unknown10
-        public UInt32 Unknown10 { get; set; } = default(UInt32);
+        #region ApparentMagnitude
+        public Single ApparentMagnitude { get; set; } = default(Single);
         #endregion
-        #region Unknown11
-        public UInt32 Unknown11 { get; set; } = default(UInt32);
+        #region OuterCHZ
+        public Single OuterCHZ { get; set; } = default(Single);
         #endregion
         #region OuterHabitableZone
         public Single OuterHabitableZone { get; set; } = default(Single);
         #endregion
-        #region Unknown13
-        public UInt32 Unknown13 { get; set; } = default(UInt32);
+        #region ProperMotionDec
+        public Single ProperMotionDec { get; set; } = default(Single);
         #endregion
-        #region Unknown14
-        public UInt32 Unknown14 { get; set; } = default(UInt32);
+        #region ProperMotionRa
+        public Single ProperMotionRa { get; set; } = default(Single);
         #endregion
-        #region Unknown15
-        public UInt32 Unknown15 { get; set; } = default(UInt32);
+        #region RightAscension
+        public Single RightAscension { get; set; } = default(Single);
         #endregion
-        #region Unknown16
-        public UInt32 Unknown16 { get; set; } = default(UInt32);
+        #region RightAscensionRadians
+        public Single RightAscensionRadians { get; set; } = default(Single);
         #endregion
-        #region Unknown17
-        public UInt32 Unknown17 { get; set; } = default(UInt32);
+        #region RadialVelocity
+        public Single RadialVelocity { get; set; } = default(Single);
         #endregion
-        #region Unknown18
-        public UInt32 Unknown18 { get; set; } = default(UInt32);
+        #region VariableMin
+        public Single VariableMin { get; set; } = default(Single);
         #endregion
-        #region Unknown19
-        public UInt32 Unknown19 { get; set; } = default(UInt32);
+        #region VariableMax
+        public Single VariableMax { get; set; } = default(Single);
         #endregion
-        #region Unknown20
-        public UInt32 Unknown20 { get; set; } = default(UInt32);
+        #region Comp
+        public UInt32 Comp { get; set; } = default(UInt32);
         #endregion
-        #region Unknown21
-        public UInt32 Unknown21 { get; set; } = default(UInt32);
+        #region Comp2
+        public UInt32 Comp2 { get; set; } = default(UInt32);
         #endregion
-        #region Unknown22
-        public UInt32 Unknown22 { get; set; } = default(UInt32);
+        #region CompPrimary
+        public UInt32 CompPrimary { get; set; } = default(UInt32);
         #endregion
-        #region Unknown23
-        public UInt32 Unknown23 { get; set; } = default(UInt32);
+        #region Flamsteed
+        public UInt32 Flamsteed { get; set; } = default(UInt32);
         #endregion
-        #region Unknown24
-        public UInt32 Unknown24 { get; set; } = default(UInt32);
+        #region HD
+        public UInt32 HD { get; set; } = default(UInt32);
         #endregion
         #region HIP
         public UInt32 HIP { get; set; } = default(UInt32);
         #endregion
-        #region Unknown26
-        public UInt32 Unknown26 { get; set; } = default(UInt32);
+        #region HR
+        public UInt32 HR { get; set; } = default(UInt32);
         #endregion
         #region TemperatureInK
         public UInt32 TemperatureInK { get; set; } = default(UInt32);
@@ -219,138 +219,138 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.UnknownString0 = initialValue;
-                this.UnknownString1 = initialValue;
-                this.UnknownString2 = initialValue;
+                this.Bayer = initialValue;
+                this.BayerFlamsteed = initialValue;
+                this.Constellation = initialValue;
                 this.CatalogueId = initialValue;
-                this.UnknownString4 = initialValue;
-                this.UnknownString5 = initialValue;
-                this.UnknownString6 = initialValue;
-                this.UnknownString7 = initialValue;
+                this.LuminosityClass = initialValue;
+                this.ProperMotionDecRadians = initialValue;
+                this.ProperMotionRaRadians = initialValue;
+                this.Special = initialValue;
                 this.SpectralClass = initialValue;
-                this.UnknownString9 = initialValue;
-                this.UnknownString10 = initialValue;
-                this.UnknownString11 = initialValue;
-                this.UnknownString12 = initialValue;
-                this.UnknownString13 = initialValue;
-                this.UnknownString14 = initialValue;
+                this.Base = initialValue;
+                this.Type = initialValue;
+                this.Variable = initialValue;
+                this.VelocityX = initialValue;
+                this.VelocityY = initialValue;
+                this.VelocityZ = initialValue;
                 this.Magnitude = initialValue;
-                this.Unknown1 = initialValue;
-                this.Unknown2 = initialValue;
-                this.Unknown3 = initialValue;
-                this.Unknown4 = initialValue;
-                this.Unknown5 = initialValue;
-                this.Unknown6 = initialValue;
-                this.Unknown7 = initialValue;
+                this.AuDist = initialValue;
+                this.ColorIndex = initialValue;
+                this.CompDist = initialValue;
+                this.Declination = initialValue;
+                this.DeclinationRadians = initialValue;
+                this.Distance = initialValue;
+                this.InnerCHZ = initialValue;
                 this.InnerHabitableZone = initialValue;
-                this.Unknown9 = initialValue;
-                this.Unknown10 = initialValue;
-                this.Unknown11 = initialValue;
+                this.Luminosity = initialValue;
+                this.ApparentMagnitude = initialValue;
+                this.OuterCHZ = initialValue;
                 this.OuterHabitableZone = initialValue;
-                this.Unknown13 = initialValue;
-                this.Unknown14 = initialValue;
-                this.Unknown15 = initialValue;
-                this.Unknown16 = initialValue;
-                this.Unknown17 = initialValue;
-                this.Unknown18 = initialValue;
-                this.Unknown19 = initialValue;
-                this.Unknown20 = initialValue;
-                this.Unknown21 = initialValue;
-                this.Unknown22 = initialValue;
-                this.Unknown23 = initialValue;
-                this.Unknown24 = initialValue;
+                this.ProperMotionDec = initialValue;
+                this.ProperMotionRa = initialValue;
+                this.RightAscension = initialValue;
+                this.RightAscensionRadians = initialValue;
+                this.RadialVelocity = initialValue;
+                this.VariableMin = initialValue;
+                this.VariableMax = initialValue;
+                this.Comp = initialValue;
+                this.Comp2 = initialValue;
+                this.CompPrimary = initialValue;
+                this.Flamsteed = initialValue;
+                this.HD = initialValue;
                 this.HIP = initialValue;
-                this.Unknown26 = initialValue;
+                this.HR = initialValue;
                 this.TemperatureInK = initialValue;
             }
 
             public Mask(
-                TItem UnknownString0,
-                TItem UnknownString1,
-                TItem UnknownString2,
+                TItem Bayer,
+                TItem BayerFlamsteed,
+                TItem Constellation,
                 TItem CatalogueId,
-                TItem UnknownString4,
-                TItem UnknownString5,
-                TItem UnknownString6,
-                TItem UnknownString7,
+                TItem LuminosityClass,
+                TItem ProperMotionDecRadians,
+                TItem ProperMotionRaRadians,
+                TItem Special,
                 TItem SpectralClass,
-                TItem UnknownString9,
-                TItem UnknownString10,
-                TItem UnknownString11,
-                TItem UnknownString12,
-                TItem UnknownString13,
-                TItem UnknownString14,
+                TItem Base,
+                TItem Type,
+                TItem Variable,
+                TItem VelocityX,
+                TItem VelocityY,
+                TItem VelocityZ,
                 TItem Magnitude,
-                TItem Unknown1,
-                TItem Unknown2,
-                TItem Unknown3,
-                TItem Unknown4,
-                TItem Unknown5,
-                TItem Unknown6,
-                TItem Unknown7,
+                TItem AuDist,
+                TItem ColorIndex,
+                TItem CompDist,
+                TItem Declination,
+                TItem DeclinationRadians,
+                TItem Distance,
+                TItem InnerCHZ,
                 TItem InnerHabitableZone,
-                TItem Unknown9,
-                TItem Unknown10,
-                TItem Unknown11,
+                TItem Luminosity,
+                TItem ApparentMagnitude,
+                TItem OuterCHZ,
                 TItem OuterHabitableZone,
-                TItem Unknown13,
-                TItem Unknown14,
-                TItem Unknown15,
-                TItem Unknown16,
-                TItem Unknown17,
-                TItem Unknown18,
-                TItem Unknown19,
-                TItem Unknown20,
-                TItem Unknown21,
-                TItem Unknown22,
-                TItem Unknown23,
-                TItem Unknown24,
+                TItem ProperMotionDec,
+                TItem ProperMotionRa,
+                TItem RightAscension,
+                TItem RightAscensionRadians,
+                TItem RadialVelocity,
+                TItem VariableMin,
+                TItem VariableMax,
+                TItem Comp,
+                TItem Comp2,
+                TItem CompPrimary,
+                TItem Flamsteed,
+                TItem HD,
                 TItem HIP,
-                TItem Unknown26,
+                TItem HR,
                 TItem TemperatureInK)
             {
-                this.UnknownString0 = UnknownString0;
-                this.UnknownString1 = UnknownString1;
-                this.UnknownString2 = UnknownString2;
+                this.Bayer = Bayer;
+                this.BayerFlamsteed = BayerFlamsteed;
+                this.Constellation = Constellation;
                 this.CatalogueId = CatalogueId;
-                this.UnknownString4 = UnknownString4;
-                this.UnknownString5 = UnknownString5;
-                this.UnknownString6 = UnknownString6;
-                this.UnknownString7 = UnknownString7;
+                this.LuminosityClass = LuminosityClass;
+                this.ProperMotionDecRadians = ProperMotionDecRadians;
+                this.ProperMotionRaRadians = ProperMotionRaRadians;
+                this.Special = Special;
                 this.SpectralClass = SpectralClass;
-                this.UnknownString9 = UnknownString9;
-                this.UnknownString10 = UnknownString10;
-                this.UnknownString11 = UnknownString11;
-                this.UnknownString12 = UnknownString12;
-                this.UnknownString13 = UnknownString13;
-                this.UnknownString14 = UnknownString14;
+                this.Base = Base;
+                this.Type = Type;
+                this.Variable = Variable;
+                this.VelocityX = VelocityX;
+                this.VelocityY = VelocityY;
+                this.VelocityZ = VelocityZ;
                 this.Magnitude = Magnitude;
-                this.Unknown1 = Unknown1;
-                this.Unknown2 = Unknown2;
-                this.Unknown3 = Unknown3;
-                this.Unknown4 = Unknown4;
-                this.Unknown5 = Unknown5;
-                this.Unknown6 = Unknown6;
-                this.Unknown7 = Unknown7;
+                this.AuDist = AuDist;
+                this.ColorIndex = ColorIndex;
+                this.CompDist = CompDist;
+                this.Declination = Declination;
+                this.DeclinationRadians = DeclinationRadians;
+                this.Distance = Distance;
+                this.InnerCHZ = InnerCHZ;
                 this.InnerHabitableZone = InnerHabitableZone;
-                this.Unknown9 = Unknown9;
-                this.Unknown10 = Unknown10;
-                this.Unknown11 = Unknown11;
+                this.Luminosity = Luminosity;
+                this.ApparentMagnitude = ApparentMagnitude;
+                this.OuterCHZ = OuterCHZ;
                 this.OuterHabitableZone = OuterHabitableZone;
-                this.Unknown13 = Unknown13;
-                this.Unknown14 = Unknown14;
-                this.Unknown15 = Unknown15;
-                this.Unknown16 = Unknown16;
-                this.Unknown17 = Unknown17;
-                this.Unknown18 = Unknown18;
-                this.Unknown19 = Unknown19;
-                this.Unknown20 = Unknown20;
-                this.Unknown21 = Unknown21;
-                this.Unknown22 = Unknown22;
-                this.Unknown23 = Unknown23;
-                this.Unknown24 = Unknown24;
+                this.ProperMotionDec = ProperMotionDec;
+                this.ProperMotionRa = ProperMotionRa;
+                this.RightAscension = RightAscension;
+                this.RightAscensionRadians = RightAscensionRadians;
+                this.RadialVelocity = RadialVelocity;
+                this.VariableMin = VariableMin;
+                this.VariableMax = VariableMax;
+                this.Comp = Comp;
+                this.Comp2 = Comp2;
+                this.CompPrimary = CompPrimary;
+                this.Flamsteed = Flamsteed;
+                this.HD = HD;
                 this.HIP = HIP;
-                this.Unknown26 = Unknown26;
+                this.HR = HR;
                 this.TemperatureInK = TemperatureInK;
             }
 
@@ -363,48 +363,48 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem UnknownString0;
-            public TItem UnknownString1;
-            public TItem UnknownString2;
+            public TItem Bayer;
+            public TItem BayerFlamsteed;
+            public TItem Constellation;
             public TItem CatalogueId;
-            public TItem UnknownString4;
-            public TItem UnknownString5;
-            public TItem UnknownString6;
-            public TItem UnknownString7;
+            public TItem LuminosityClass;
+            public TItem ProperMotionDecRadians;
+            public TItem ProperMotionRaRadians;
+            public TItem Special;
             public TItem SpectralClass;
-            public TItem UnknownString9;
-            public TItem UnknownString10;
-            public TItem UnknownString11;
-            public TItem UnknownString12;
-            public TItem UnknownString13;
-            public TItem UnknownString14;
+            public TItem Base;
+            public TItem Type;
+            public TItem Variable;
+            public TItem VelocityX;
+            public TItem VelocityY;
+            public TItem VelocityZ;
             public TItem Magnitude;
-            public TItem Unknown1;
-            public TItem Unknown2;
-            public TItem Unknown3;
-            public TItem Unknown4;
-            public TItem Unknown5;
-            public TItem Unknown6;
-            public TItem Unknown7;
+            public TItem AuDist;
+            public TItem ColorIndex;
+            public TItem CompDist;
+            public TItem Declination;
+            public TItem DeclinationRadians;
+            public TItem Distance;
+            public TItem InnerCHZ;
             public TItem InnerHabitableZone;
-            public TItem Unknown9;
-            public TItem Unknown10;
-            public TItem Unknown11;
+            public TItem Luminosity;
+            public TItem ApparentMagnitude;
+            public TItem OuterCHZ;
             public TItem OuterHabitableZone;
-            public TItem Unknown13;
-            public TItem Unknown14;
-            public TItem Unknown15;
-            public TItem Unknown16;
-            public TItem Unknown17;
-            public TItem Unknown18;
-            public TItem Unknown19;
-            public TItem Unknown20;
-            public TItem Unknown21;
-            public TItem Unknown22;
-            public TItem Unknown23;
-            public TItem Unknown24;
+            public TItem ProperMotionDec;
+            public TItem ProperMotionRa;
+            public TItem RightAscension;
+            public TItem RightAscensionRadians;
+            public TItem RadialVelocity;
+            public TItem VariableMin;
+            public TItem VariableMax;
+            public TItem Comp;
+            public TItem Comp2;
+            public TItem CompPrimary;
+            public TItem Flamsteed;
+            public TItem HD;
             public TItem HIP;
-            public TItem Unknown26;
+            public TItem HR;
             public TItem TemperatureInK;
             #endregion
 
@@ -418,96 +418,96 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.UnknownString0, rhs.UnknownString0)) return false;
-                if (!object.Equals(this.UnknownString1, rhs.UnknownString1)) return false;
-                if (!object.Equals(this.UnknownString2, rhs.UnknownString2)) return false;
+                if (!object.Equals(this.Bayer, rhs.Bayer)) return false;
+                if (!object.Equals(this.BayerFlamsteed, rhs.BayerFlamsteed)) return false;
+                if (!object.Equals(this.Constellation, rhs.Constellation)) return false;
                 if (!object.Equals(this.CatalogueId, rhs.CatalogueId)) return false;
-                if (!object.Equals(this.UnknownString4, rhs.UnknownString4)) return false;
-                if (!object.Equals(this.UnknownString5, rhs.UnknownString5)) return false;
-                if (!object.Equals(this.UnknownString6, rhs.UnknownString6)) return false;
-                if (!object.Equals(this.UnknownString7, rhs.UnknownString7)) return false;
+                if (!object.Equals(this.LuminosityClass, rhs.LuminosityClass)) return false;
+                if (!object.Equals(this.ProperMotionDecRadians, rhs.ProperMotionDecRadians)) return false;
+                if (!object.Equals(this.ProperMotionRaRadians, rhs.ProperMotionRaRadians)) return false;
+                if (!object.Equals(this.Special, rhs.Special)) return false;
                 if (!object.Equals(this.SpectralClass, rhs.SpectralClass)) return false;
-                if (!object.Equals(this.UnknownString9, rhs.UnknownString9)) return false;
-                if (!object.Equals(this.UnknownString10, rhs.UnknownString10)) return false;
-                if (!object.Equals(this.UnknownString11, rhs.UnknownString11)) return false;
-                if (!object.Equals(this.UnknownString12, rhs.UnknownString12)) return false;
-                if (!object.Equals(this.UnknownString13, rhs.UnknownString13)) return false;
-                if (!object.Equals(this.UnknownString14, rhs.UnknownString14)) return false;
+                if (!object.Equals(this.Base, rhs.Base)) return false;
+                if (!object.Equals(this.Type, rhs.Type)) return false;
+                if (!object.Equals(this.Variable, rhs.Variable)) return false;
+                if (!object.Equals(this.VelocityX, rhs.VelocityX)) return false;
+                if (!object.Equals(this.VelocityY, rhs.VelocityY)) return false;
+                if (!object.Equals(this.VelocityZ, rhs.VelocityZ)) return false;
                 if (!object.Equals(this.Magnitude, rhs.Magnitude)) return false;
-                if (!object.Equals(this.Unknown1, rhs.Unknown1)) return false;
-                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
-                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
-                if (!object.Equals(this.Unknown4, rhs.Unknown4)) return false;
-                if (!object.Equals(this.Unknown5, rhs.Unknown5)) return false;
-                if (!object.Equals(this.Unknown6, rhs.Unknown6)) return false;
-                if (!object.Equals(this.Unknown7, rhs.Unknown7)) return false;
+                if (!object.Equals(this.AuDist, rhs.AuDist)) return false;
+                if (!object.Equals(this.ColorIndex, rhs.ColorIndex)) return false;
+                if (!object.Equals(this.CompDist, rhs.CompDist)) return false;
+                if (!object.Equals(this.Declination, rhs.Declination)) return false;
+                if (!object.Equals(this.DeclinationRadians, rhs.DeclinationRadians)) return false;
+                if (!object.Equals(this.Distance, rhs.Distance)) return false;
+                if (!object.Equals(this.InnerCHZ, rhs.InnerCHZ)) return false;
                 if (!object.Equals(this.InnerHabitableZone, rhs.InnerHabitableZone)) return false;
-                if (!object.Equals(this.Unknown9, rhs.Unknown9)) return false;
-                if (!object.Equals(this.Unknown10, rhs.Unknown10)) return false;
-                if (!object.Equals(this.Unknown11, rhs.Unknown11)) return false;
+                if (!object.Equals(this.Luminosity, rhs.Luminosity)) return false;
+                if (!object.Equals(this.ApparentMagnitude, rhs.ApparentMagnitude)) return false;
+                if (!object.Equals(this.OuterCHZ, rhs.OuterCHZ)) return false;
                 if (!object.Equals(this.OuterHabitableZone, rhs.OuterHabitableZone)) return false;
-                if (!object.Equals(this.Unknown13, rhs.Unknown13)) return false;
-                if (!object.Equals(this.Unknown14, rhs.Unknown14)) return false;
-                if (!object.Equals(this.Unknown15, rhs.Unknown15)) return false;
-                if (!object.Equals(this.Unknown16, rhs.Unknown16)) return false;
-                if (!object.Equals(this.Unknown17, rhs.Unknown17)) return false;
-                if (!object.Equals(this.Unknown18, rhs.Unknown18)) return false;
-                if (!object.Equals(this.Unknown19, rhs.Unknown19)) return false;
-                if (!object.Equals(this.Unknown20, rhs.Unknown20)) return false;
-                if (!object.Equals(this.Unknown21, rhs.Unknown21)) return false;
-                if (!object.Equals(this.Unknown22, rhs.Unknown22)) return false;
-                if (!object.Equals(this.Unknown23, rhs.Unknown23)) return false;
-                if (!object.Equals(this.Unknown24, rhs.Unknown24)) return false;
+                if (!object.Equals(this.ProperMotionDec, rhs.ProperMotionDec)) return false;
+                if (!object.Equals(this.ProperMotionRa, rhs.ProperMotionRa)) return false;
+                if (!object.Equals(this.RightAscension, rhs.RightAscension)) return false;
+                if (!object.Equals(this.RightAscensionRadians, rhs.RightAscensionRadians)) return false;
+                if (!object.Equals(this.RadialVelocity, rhs.RadialVelocity)) return false;
+                if (!object.Equals(this.VariableMin, rhs.VariableMin)) return false;
+                if (!object.Equals(this.VariableMax, rhs.VariableMax)) return false;
+                if (!object.Equals(this.Comp, rhs.Comp)) return false;
+                if (!object.Equals(this.Comp2, rhs.Comp2)) return false;
+                if (!object.Equals(this.CompPrimary, rhs.CompPrimary)) return false;
+                if (!object.Equals(this.Flamsteed, rhs.Flamsteed)) return false;
+                if (!object.Equals(this.HD, rhs.HD)) return false;
                 if (!object.Equals(this.HIP, rhs.HIP)) return false;
-                if (!object.Equals(this.Unknown26, rhs.Unknown26)) return false;
+                if (!object.Equals(this.HR, rhs.HR)) return false;
                 if (!object.Equals(this.TemperatureInK, rhs.TemperatureInK)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.UnknownString0);
-                hash.Add(this.UnknownString1);
-                hash.Add(this.UnknownString2);
+                hash.Add(this.Bayer);
+                hash.Add(this.BayerFlamsteed);
+                hash.Add(this.Constellation);
                 hash.Add(this.CatalogueId);
-                hash.Add(this.UnknownString4);
-                hash.Add(this.UnknownString5);
-                hash.Add(this.UnknownString6);
-                hash.Add(this.UnknownString7);
+                hash.Add(this.LuminosityClass);
+                hash.Add(this.ProperMotionDecRadians);
+                hash.Add(this.ProperMotionRaRadians);
+                hash.Add(this.Special);
                 hash.Add(this.SpectralClass);
-                hash.Add(this.UnknownString9);
-                hash.Add(this.UnknownString10);
-                hash.Add(this.UnknownString11);
-                hash.Add(this.UnknownString12);
-                hash.Add(this.UnknownString13);
-                hash.Add(this.UnknownString14);
+                hash.Add(this.Base);
+                hash.Add(this.Type);
+                hash.Add(this.Variable);
+                hash.Add(this.VelocityX);
+                hash.Add(this.VelocityY);
+                hash.Add(this.VelocityZ);
                 hash.Add(this.Magnitude);
-                hash.Add(this.Unknown1);
-                hash.Add(this.Unknown2);
-                hash.Add(this.Unknown3);
-                hash.Add(this.Unknown4);
-                hash.Add(this.Unknown5);
-                hash.Add(this.Unknown6);
-                hash.Add(this.Unknown7);
+                hash.Add(this.AuDist);
+                hash.Add(this.ColorIndex);
+                hash.Add(this.CompDist);
+                hash.Add(this.Declination);
+                hash.Add(this.DeclinationRadians);
+                hash.Add(this.Distance);
+                hash.Add(this.InnerCHZ);
                 hash.Add(this.InnerHabitableZone);
-                hash.Add(this.Unknown9);
-                hash.Add(this.Unknown10);
-                hash.Add(this.Unknown11);
+                hash.Add(this.Luminosity);
+                hash.Add(this.ApparentMagnitude);
+                hash.Add(this.OuterCHZ);
                 hash.Add(this.OuterHabitableZone);
-                hash.Add(this.Unknown13);
-                hash.Add(this.Unknown14);
-                hash.Add(this.Unknown15);
-                hash.Add(this.Unknown16);
-                hash.Add(this.Unknown17);
-                hash.Add(this.Unknown18);
-                hash.Add(this.Unknown19);
-                hash.Add(this.Unknown20);
-                hash.Add(this.Unknown21);
-                hash.Add(this.Unknown22);
-                hash.Add(this.Unknown23);
-                hash.Add(this.Unknown24);
+                hash.Add(this.ProperMotionDec);
+                hash.Add(this.ProperMotionRa);
+                hash.Add(this.RightAscension);
+                hash.Add(this.RightAscensionRadians);
+                hash.Add(this.RadialVelocity);
+                hash.Add(this.VariableMin);
+                hash.Add(this.VariableMax);
+                hash.Add(this.Comp);
+                hash.Add(this.Comp2);
+                hash.Add(this.CompPrimary);
+                hash.Add(this.Flamsteed);
+                hash.Add(this.HD);
                 hash.Add(this.HIP);
-                hash.Add(this.Unknown26);
+                hash.Add(this.HR);
                 hash.Add(this.TemperatureInK);
                 return hash.ToHashCode();
             }
@@ -517,48 +517,48 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.UnknownString0)) return false;
-                if (!eval(this.UnknownString1)) return false;
-                if (!eval(this.UnknownString2)) return false;
+                if (!eval(this.Bayer)) return false;
+                if (!eval(this.BayerFlamsteed)) return false;
+                if (!eval(this.Constellation)) return false;
                 if (!eval(this.CatalogueId)) return false;
-                if (!eval(this.UnknownString4)) return false;
-                if (!eval(this.UnknownString5)) return false;
-                if (!eval(this.UnknownString6)) return false;
-                if (!eval(this.UnknownString7)) return false;
+                if (!eval(this.LuminosityClass)) return false;
+                if (!eval(this.ProperMotionDecRadians)) return false;
+                if (!eval(this.ProperMotionRaRadians)) return false;
+                if (!eval(this.Special)) return false;
                 if (!eval(this.SpectralClass)) return false;
-                if (!eval(this.UnknownString9)) return false;
-                if (!eval(this.UnknownString10)) return false;
-                if (!eval(this.UnknownString11)) return false;
-                if (!eval(this.UnknownString12)) return false;
-                if (!eval(this.UnknownString13)) return false;
-                if (!eval(this.UnknownString14)) return false;
+                if (!eval(this.Base)) return false;
+                if (!eval(this.Type)) return false;
+                if (!eval(this.Variable)) return false;
+                if (!eval(this.VelocityX)) return false;
+                if (!eval(this.VelocityY)) return false;
+                if (!eval(this.VelocityZ)) return false;
                 if (!eval(this.Magnitude)) return false;
-                if (!eval(this.Unknown1)) return false;
-                if (!eval(this.Unknown2)) return false;
-                if (!eval(this.Unknown3)) return false;
-                if (!eval(this.Unknown4)) return false;
-                if (!eval(this.Unknown5)) return false;
-                if (!eval(this.Unknown6)) return false;
-                if (!eval(this.Unknown7)) return false;
+                if (!eval(this.AuDist)) return false;
+                if (!eval(this.ColorIndex)) return false;
+                if (!eval(this.CompDist)) return false;
+                if (!eval(this.Declination)) return false;
+                if (!eval(this.DeclinationRadians)) return false;
+                if (!eval(this.Distance)) return false;
+                if (!eval(this.InnerCHZ)) return false;
                 if (!eval(this.InnerHabitableZone)) return false;
-                if (!eval(this.Unknown9)) return false;
-                if (!eval(this.Unknown10)) return false;
-                if (!eval(this.Unknown11)) return false;
+                if (!eval(this.Luminosity)) return false;
+                if (!eval(this.ApparentMagnitude)) return false;
+                if (!eval(this.OuterCHZ)) return false;
                 if (!eval(this.OuterHabitableZone)) return false;
-                if (!eval(this.Unknown13)) return false;
-                if (!eval(this.Unknown14)) return false;
-                if (!eval(this.Unknown15)) return false;
-                if (!eval(this.Unknown16)) return false;
-                if (!eval(this.Unknown17)) return false;
-                if (!eval(this.Unknown18)) return false;
-                if (!eval(this.Unknown19)) return false;
-                if (!eval(this.Unknown20)) return false;
-                if (!eval(this.Unknown21)) return false;
-                if (!eval(this.Unknown22)) return false;
-                if (!eval(this.Unknown23)) return false;
-                if (!eval(this.Unknown24)) return false;
+                if (!eval(this.ProperMotionDec)) return false;
+                if (!eval(this.ProperMotionRa)) return false;
+                if (!eval(this.RightAscension)) return false;
+                if (!eval(this.RightAscensionRadians)) return false;
+                if (!eval(this.RadialVelocity)) return false;
+                if (!eval(this.VariableMin)) return false;
+                if (!eval(this.VariableMax)) return false;
+                if (!eval(this.Comp)) return false;
+                if (!eval(this.Comp2)) return false;
+                if (!eval(this.CompPrimary)) return false;
+                if (!eval(this.Flamsteed)) return false;
+                if (!eval(this.HD)) return false;
                 if (!eval(this.HIP)) return false;
-                if (!eval(this.Unknown26)) return false;
+                if (!eval(this.HR)) return false;
                 if (!eval(this.TemperatureInK)) return false;
                 return true;
             }
@@ -567,48 +567,48 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.UnknownString0)) return true;
-                if (eval(this.UnknownString1)) return true;
-                if (eval(this.UnknownString2)) return true;
+                if (eval(this.Bayer)) return true;
+                if (eval(this.BayerFlamsteed)) return true;
+                if (eval(this.Constellation)) return true;
                 if (eval(this.CatalogueId)) return true;
-                if (eval(this.UnknownString4)) return true;
-                if (eval(this.UnknownString5)) return true;
-                if (eval(this.UnknownString6)) return true;
-                if (eval(this.UnknownString7)) return true;
+                if (eval(this.LuminosityClass)) return true;
+                if (eval(this.ProperMotionDecRadians)) return true;
+                if (eval(this.ProperMotionRaRadians)) return true;
+                if (eval(this.Special)) return true;
                 if (eval(this.SpectralClass)) return true;
-                if (eval(this.UnknownString9)) return true;
-                if (eval(this.UnknownString10)) return true;
-                if (eval(this.UnknownString11)) return true;
-                if (eval(this.UnknownString12)) return true;
-                if (eval(this.UnknownString13)) return true;
-                if (eval(this.UnknownString14)) return true;
+                if (eval(this.Base)) return true;
+                if (eval(this.Type)) return true;
+                if (eval(this.Variable)) return true;
+                if (eval(this.VelocityX)) return true;
+                if (eval(this.VelocityY)) return true;
+                if (eval(this.VelocityZ)) return true;
                 if (eval(this.Magnitude)) return true;
-                if (eval(this.Unknown1)) return true;
-                if (eval(this.Unknown2)) return true;
-                if (eval(this.Unknown3)) return true;
-                if (eval(this.Unknown4)) return true;
-                if (eval(this.Unknown5)) return true;
-                if (eval(this.Unknown6)) return true;
-                if (eval(this.Unknown7)) return true;
+                if (eval(this.AuDist)) return true;
+                if (eval(this.ColorIndex)) return true;
+                if (eval(this.CompDist)) return true;
+                if (eval(this.Declination)) return true;
+                if (eval(this.DeclinationRadians)) return true;
+                if (eval(this.Distance)) return true;
+                if (eval(this.InnerCHZ)) return true;
                 if (eval(this.InnerHabitableZone)) return true;
-                if (eval(this.Unknown9)) return true;
-                if (eval(this.Unknown10)) return true;
-                if (eval(this.Unknown11)) return true;
+                if (eval(this.Luminosity)) return true;
+                if (eval(this.ApparentMagnitude)) return true;
+                if (eval(this.OuterCHZ)) return true;
                 if (eval(this.OuterHabitableZone)) return true;
-                if (eval(this.Unknown13)) return true;
-                if (eval(this.Unknown14)) return true;
-                if (eval(this.Unknown15)) return true;
-                if (eval(this.Unknown16)) return true;
-                if (eval(this.Unknown17)) return true;
-                if (eval(this.Unknown18)) return true;
-                if (eval(this.Unknown19)) return true;
-                if (eval(this.Unknown20)) return true;
-                if (eval(this.Unknown21)) return true;
-                if (eval(this.Unknown22)) return true;
-                if (eval(this.Unknown23)) return true;
-                if (eval(this.Unknown24)) return true;
+                if (eval(this.ProperMotionDec)) return true;
+                if (eval(this.ProperMotionRa)) return true;
+                if (eval(this.RightAscension)) return true;
+                if (eval(this.RightAscensionRadians)) return true;
+                if (eval(this.RadialVelocity)) return true;
+                if (eval(this.VariableMin)) return true;
+                if (eval(this.VariableMax)) return true;
+                if (eval(this.Comp)) return true;
+                if (eval(this.Comp2)) return true;
+                if (eval(this.CompPrimary)) return true;
+                if (eval(this.Flamsteed)) return true;
+                if (eval(this.HD)) return true;
                 if (eval(this.HIP)) return true;
-                if (eval(this.Unknown26)) return true;
+                if (eval(this.HR)) return true;
                 if (eval(this.TemperatureInK)) return true;
                 return false;
             }
@@ -624,48 +624,48 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.UnknownString0 = eval(this.UnknownString0);
-                obj.UnknownString1 = eval(this.UnknownString1);
-                obj.UnknownString2 = eval(this.UnknownString2);
+                obj.Bayer = eval(this.Bayer);
+                obj.BayerFlamsteed = eval(this.BayerFlamsteed);
+                obj.Constellation = eval(this.Constellation);
                 obj.CatalogueId = eval(this.CatalogueId);
-                obj.UnknownString4 = eval(this.UnknownString4);
-                obj.UnknownString5 = eval(this.UnknownString5);
-                obj.UnknownString6 = eval(this.UnknownString6);
-                obj.UnknownString7 = eval(this.UnknownString7);
+                obj.LuminosityClass = eval(this.LuminosityClass);
+                obj.ProperMotionDecRadians = eval(this.ProperMotionDecRadians);
+                obj.ProperMotionRaRadians = eval(this.ProperMotionRaRadians);
+                obj.Special = eval(this.Special);
                 obj.SpectralClass = eval(this.SpectralClass);
-                obj.UnknownString9 = eval(this.UnknownString9);
-                obj.UnknownString10 = eval(this.UnknownString10);
-                obj.UnknownString11 = eval(this.UnknownString11);
-                obj.UnknownString12 = eval(this.UnknownString12);
-                obj.UnknownString13 = eval(this.UnknownString13);
-                obj.UnknownString14 = eval(this.UnknownString14);
+                obj.Base = eval(this.Base);
+                obj.Type = eval(this.Type);
+                obj.Variable = eval(this.Variable);
+                obj.VelocityX = eval(this.VelocityX);
+                obj.VelocityY = eval(this.VelocityY);
+                obj.VelocityZ = eval(this.VelocityZ);
                 obj.Magnitude = eval(this.Magnitude);
-                obj.Unknown1 = eval(this.Unknown1);
-                obj.Unknown2 = eval(this.Unknown2);
-                obj.Unknown3 = eval(this.Unknown3);
-                obj.Unknown4 = eval(this.Unknown4);
-                obj.Unknown5 = eval(this.Unknown5);
-                obj.Unknown6 = eval(this.Unknown6);
-                obj.Unknown7 = eval(this.Unknown7);
+                obj.AuDist = eval(this.AuDist);
+                obj.ColorIndex = eval(this.ColorIndex);
+                obj.CompDist = eval(this.CompDist);
+                obj.Declination = eval(this.Declination);
+                obj.DeclinationRadians = eval(this.DeclinationRadians);
+                obj.Distance = eval(this.Distance);
+                obj.InnerCHZ = eval(this.InnerCHZ);
                 obj.InnerHabitableZone = eval(this.InnerHabitableZone);
-                obj.Unknown9 = eval(this.Unknown9);
-                obj.Unknown10 = eval(this.Unknown10);
-                obj.Unknown11 = eval(this.Unknown11);
+                obj.Luminosity = eval(this.Luminosity);
+                obj.ApparentMagnitude = eval(this.ApparentMagnitude);
+                obj.OuterCHZ = eval(this.OuterCHZ);
                 obj.OuterHabitableZone = eval(this.OuterHabitableZone);
-                obj.Unknown13 = eval(this.Unknown13);
-                obj.Unknown14 = eval(this.Unknown14);
-                obj.Unknown15 = eval(this.Unknown15);
-                obj.Unknown16 = eval(this.Unknown16);
-                obj.Unknown17 = eval(this.Unknown17);
-                obj.Unknown18 = eval(this.Unknown18);
-                obj.Unknown19 = eval(this.Unknown19);
-                obj.Unknown20 = eval(this.Unknown20);
-                obj.Unknown21 = eval(this.Unknown21);
-                obj.Unknown22 = eval(this.Unknown22);
-                obj.Unknown23 = eval(this.Unknown23);
-                obj.Unknown24 = eval(this.Unknown24);
+                obj.ProperMotionDec = eval(this.ProperMotionDec);
+                obj.ProperMotionRa = eval(this.ProperMotionRa);
+                obj.RightAscension = eval(this.RightAscension);
+                obj.RightAscensionRadians = eval(this.RightAscensionRadians);
+                obj.RadialVelocity = eval(this.RadialVelocity);
+                obj.VariableMin = eval(this.VariableMin);
+                obj.VariableMax = eval(this.VariableMax);
+                obj.Comp = eval(this.Comp);
+                obj.Comp2 = eval(this.Comp2);
+                obj.CompPrimary = eval(this.CompPrimary);
+                obj.Flamsteed = eval(this.Flamsteed);
+                obj.HD = eval(this.HD);
                 obj.HIP = eval(this.HIP);
-                obj.Unknown26 = eval(this.Unknown26);
+                obj.HR = eval(this.HR);
                 obj.TemperatureInK = eval(this.TemperatureInK);
             }
             #endregion
@@ -685,173 +685,173 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(StarGalaxyTableRow.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.UnknownString0 ?? true)
+                    if (printMask?.Bayer ?? true)
                     {
-                        sb.AppendItem(UnknownString0, "UnknownString0");
+                        sb.AppendItem(Bayer, "Bayer");
                     }
-                    if (printMask?.UnknownString1 ?? true)
+                    if (printMask?.BayerFlamsteed ?? true)
                     {
-                        sb.AppendItem(UnknownString1, "UnknownString1");
+                        sb.AppendItem(BayerFlamsteed, "BayerFlamsteed");
                     }
-                    if (printMask?.UnknownString2 ?? true)
+                    if (printMask?.Constellation ?? true)
                     {
-                        sb.AppendItem(UnknownString2, "UnknownString2");
+                        sb.AppendItem(Constellation, "Constellation");
                     }
                     if (printMask?.CatalogueId ?? true)
                     {
                         sb.AppendItem(CatalogueId, "CatalogueId");
                     }
-                    if (printMask?.UnknownString4 ?? true)
+                    if (printMask?.LuminosityClass ?? true)
                     {
-                        sb.AppendItem(UnknownString4, "UnknownString4");
+                        sb.AppendItem(LuminosityClass, "LuminosityClass");
                     }
-                    if (printMask?.UnknownString5 ?? true)
+                    if (printMask?.ProperMotionDecRadians ?? true)
                     {
-                        sb.AppendItem(UnknownString5, "UnknownString5");
+                        sb.AppendItem(ProperMotionDecRadians, "ProperMotionDecRadians");
                     }
-                    if (printMask?.UnknownString6 ?? true)
+                    if (printMask?.ProperMotionRaRadians ?? true)
                     {
-                        sb.AppendItem(UnknownString6, "UnknownString6");
+                        sb.AppendItem(ProperMotionRaRadians, "ProperMotionRaRadians");
                     }
-                    if (printMask?.UnknownString7 ?? true)
+                    if (printMask?.Special ?? true)
                     {
-                        sb.AppendItem(UnknownString7, "UnknownString7");
+                        sb.AppendItem(Special, "Special");
                     }
                     if (printMask?.SpectralClass ?? true)
                     {
                         sb.AppendItem(SpectralClass, "SpectralClass");
                     }
-                    if (printMask?.UnknownString9 ?? true)
+                    if (printMask?.Base ?? true)
                     {
-                        sb.AppendItem(UnknownString9, "UnknownString9");
+                        sb.AppendItem(Base, "Base");
                     }
-                    if (printMask?.UnknownString10 ?? true)
+                    if (printMask?.Type ?? true)
                     {
-                        sb.AppendItem(UnknownString10, "UnknownString10");
+                        sb.AppendItem(Type, "Type");
                     }
-                    if (printMask?.UnknownString11 ?? true)
+                    if (printMask?.Variable ?? true)
                     {
-                        sb.AppendItem(UnknownString11, "UnknownString11");
+                        sb.AppendItem(Variable, "Variable");
                     }
-                    if (printMask?.UnknownString12 ?? true)
+                    if (printMask?.VelocityX ?? true)
                     {
-                        sb.AppendItem(UnknownString12, "UnknownString12");
+                        sb.AppendItem(VelocityX, "VelocityX");
                     }
-                    if (printMask?.UnknownString13 ?? true)
+                    if (printMask?.VelocityY ?? true)
                     {
-                        sb.AppendItem(UnknownString13, "UnknownString13");
+                        sb.AppendItem(VelocityY, "VelocityY");
                     }
-                    if (printMask?.UnknownString14 ?? true)
+                    if (printMask?.VelocityZ ?? true)
                     {
-                        sb.AppendItem(UnknownString14, "UnknownString14");
+                        sb.AppendItem(VelocityZ, "VelocityZ");
                     }
                     if (printMask?.Magnitude ?? true)
                     {
                         sb.AppendItem(Magnitude, "Magnitude");
                     }
-                    if (printMask?.Unknown1 ?? true)
+                    if (printMask?.AuDist ?? true)
                     {
-                        sb.AppendItem(Unknown1, "Unknown1");
+                        sb.AppendItem(AuDist, "AuDist");
                     }
-                    if (printMask?.Unknown2 ?? true)
+                    if (printMask?.ColorIndex ?? true)
                     {
-                        sb.AppendItem(Unknown2, "Unknown2");
+                        sb.AppendItem(ColorIndex, "ColorIndex");
                     }
-                    if (printMask?.Unknown3 ?? true)
+                    if (printMask?.CompDist ?? true)
                     {
-                        sb.AppendItem(Unknown3, "Unknown3");
+                        sb.AppendItem(CompDist, "CompDist");
                     }
-                    if (printMask?.Unknown4 ?? true)
+                    if (printMask?.Declination ?? true)
                     {
-                        sb.AppendItem(Unknown4, "Unknown4");
+                        sb.AppendItem(Declination, "Declination");
                     }
-                    if (printMask?.Unknown5 ?? true)
+                    if (printMask?.DeclinationRadians ?? true)
                     {
-                        sb.AppendItem(Unknown5, "Unknown5");
+                        sb.AppendItem(DeclinationRadians, "DeclinationRadians");
                     }
-                    if (printMask?.Unknown6 ?? true)
+                    if (printMask?.Distance ?? true)
                     {
-                        sb.AppendItem(Unknown6, "Unknown6");
+                        sb.AppendItem(Distance, "Distance");
                     }
-                    if (printMask?.Unknown7 ?? true)
+                    if (printMask?.InnerCHZ ?? true)
                     {
-                        sb.AppendItem(Unknown7, "Unknown7");
+                        sb.AppendItem(InnerCHZ, "InnerCHZ");
                     }
                     if (printMask?.InnerHabitableZone ?? true)
                     {
                         sb.AppendItem(InnerHabitableZone, "InnerHabitableZone");
                     }
-                    if (printMask?.Unknown9 ?? true)
+                    if (printMask?.Luminosity ?? true)
                     {
-                        sb.AppendItem(Unknown9, "Unknown9");
+                        sb.AppendItem(Luminosity, "Luminosity");
                     }
-                    if (printMask?.Unknown10 ?? true)
+                    if (printMask?.ApparentMagnitude ?? true)
                     {
-                        sb.AppendItem(Unknown10, "Unknown10");
+                        sb.AppendItem(ApparentMagnitude, "ApparentMagnitude");
                     }
-                    if (printMask?.Unknown11 ?? true)
+                    if (printMask?.OuterCHZ ?? true)
                     {
-                        sb.AppendItem(Unknown11, "Unknown11");
+                        sb.AppendItem(OuterCHZ, "OuterCHZ");
                     }
                     if (printMask?.OuterHabitableZone ?? true)
                     {
                         sb.AppendItem(OuterHabitableZone, "OuterHabitableZone");
                     }
-                    if (printMask?.Unknown13 ?? true)
+                    if (printMask?.ProperMotionDec ?? true)
                     {
-                        sb.AppendItem(Unknown13, "Unknown13");
+                        sb.AppendItem(ProperMotionDec, "ProperMotionDec");
                     }
-                    if (printMask?.Unknown14 ?? true)
+                    if (printMask?.ProperMotionRa ?? true)
                     {
-                        sb.AppendItem(Unknown14, "Unknown14");
+                        sb.AppendItem(ProperMotionRa, "ProperMotionRa");
                     }
-                    if (printMask?.Unknown15 ?? true)
+                    if (printMask?.RightAscension ?? true)
                     {
-                        sb.AppendItem(Unknown15, "Unknown15");
+                        sb.AppendItem(RightAscension, "RightAscension");
                     }
-                    if (printMask?.Unknown16 ?? true)
+                    if (printMask?.RightAscensionRadians ?? true)
                     {
-                        sb.AppendItem(Unknown16, "Unknown16");
+                        sb.AppendItem(RightAscensionRadians, "RightAscensionRadians");
                     }
-                    if (printMask?.Unknown17 ?? true)
+                    if (printMask?.RadialVelocity ?? true)
                     {
-                        sb.AppendItem(Unknown17, "Unknown17");
+                        sb.AppendItem(RadialVelocity, "RadialVelocity");
                     }
-                    if (printMask?.Unknown18 ?? true)
+                    if (printMask?.VariableMin ?? true)
                     {
-                        sb.AppendItem(Unknown18, "Unknown18");
+                        sb.AppendItem(VariableMin, "VariableMin");
                     }
-                    if (printMask?.Unknown19 ?? true)
+                    if (printMask?.VariableMax ?? true)
                     {
-                        sb.AppendItem(Unknown19, "Unknown19");
+                        sb.AppendItem(VariableMax, "VariableMax");
                     }
-                    if (printMask?.Unknown20 ?? true)
+                    if (printMask?.Comp ?? true)
                     {
-                        sb.AppendItem(Unknown20, "Unknown20");
+                        sb.AppendItem(Comp, "Comp");
                     }
-                    if (printMask?.Unknown21 ?? true)
+                    if (printMask?.Comp2 ?? true)
                     {
-                        sb.AppendItem(Unknown21, "Unknown21");
+                        sb.AppendItem(Comp2, "Comp2");
                     }
-                    if (printMask?.Unknown22 ?? true)
+                    if (printMask?.CompPrimary ?? true)
                     {
-                        sb.AppendItem(Unknown22, "Unknown22");
+                        sb.AppendItem(CompPrimary, "CompPrimary");
                     }
-                    if (printMask?.Unknown23 ?? true)
+                    if (printMask?.Flamsteed ?? true)
                     {
-                        sb.AppendItem(Unknown23, "Unknown23");
+                        sb.AppendItem(Flamsteed, "Flamsteed");
                     }
-                    if (printMask?.Unknown24 ?? true)
+                    if (printMask?.HD ?? true)
                     {
-                        sb.AppendItem(Unknown24, "Unknown24");
+                        sb.AppendItem(HD, "HD");
                     }
                     if (printMask?.HIP ?? true)
                     {
                         sb.AppendItem(HIP, "HIP");
                     }
-                    if (printMask?.Unknown26 ?? true)
+                    if (printMask?.HR ?? true)
                     {
-                        sb.AppendItem(Unknown26, "Unknown26");
+                        sb.AppendItem(HR, "HR");
                     }
                     if (printMask?.TemperatureInK ?? true)
                     {
@@ -881,48 +881,48 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? UnknownString0;
-            public Exception? UnknownString1;
-            public Exception? UnknownString2;
+            public Exception? Bayer;
+            public Exception? BayerFlamsteed;
+            public Exception? Constellation;
             public Exception? CatalogueId;
-            public Exception? UnknownString4;
-            public Exception? UnknownString5;
-            public Exception? UnknownString6;
-            public Exception? UnknownString7;
+            public Exception? LuminosityClass;
+            public Exception? ProperMotionDecRadians;
+            public Exception? ProperMotionRaRadians;
+            public Exception? Special;
             public Exception? SpectralClass;
-            public Exception? UnknownString9;
-            public Exception? UnknownString10;
-            public Exception? UnknownString11;
-            public Exception? UnknownString12;
-            public Exception? UnknownString13;
-            public Exception? UnknownString14;
+            public Exception? Base;
+            public Exception? Type;
+            public Exception? Variable;
+            public Exception? VelocityX;
+            public Exception? VelocityY;
+            public Exception? VelocityZ;
             public Exception? Magnitude;
-            public Exception? Unknown1;
-            public Exception? Unknown2;
-            public Exception? Unknown3;
-            public Exception? Unknown4;
-            public Exception? Unknown5;
-            public Exception? Unknown6;
-            public Exception? Unknown7;
+            public Exception? AuDist;
+            public Exception? ColorIndex;
+            public Exception? CompDist;
+            public Exception? Declination;
+            public Exception? DeclinationRadians;
+            public Exception? Distance;
+            public Exception? InnerCHZ;
             public Exception? InnerHabitableZone;
-            public Exception? Unknown9;
-            public Exception? Unknown10;
-            public Exception? Unknown11;
+            public Exception? Luminosity;
+            public Exception? ApparentMagnitude;
+            public Exception? OuterCHZ;
             public Exception? OuterHabitableZone;
-            public Exception? Unknown13;
-            public Exception? Unknown14;
-            public Exception? Unknown15;
-            public Exception? Unknown16;
-            public Exception? Unknown17;
-            public Exception? Unknown18;
-            public Exception? Unknown19;
-            public Exception? Unknown20;
-            public Exception? Unknown21;
-            public Exception? Unknown22;
-            public Exception? Unknown23;
-            public Exception? Unknown24;
+            public Exception? ProperMotionDec;
+            public Exception? ProperMotionRa;
+            public Exception? RightAscension;
+            public Exception? RightAscensionRadians;
+            public Exception? RadialVelocity;
+            public Exception? VariableMin;
+            public Exception? VariableMax;
+            public Exception? Comp;
+            public Exception? Comp2;
+            public Exception? CompPrimary;
+            public Exception? Flamsteed;
+            public Exception? HD;
             public Exception? HIP;
-            public Exception? Unknown26;
+            public Exception? HR;
             public Exception? TemperatureInK;
             #endregion
 
@@ -932,90 +932,90 @@ namespace Mutagen.Bethesda.Starfield
                 StarGalaxyTableRow_FieldIndex enu = (StarGalaxyTableRow_FieldIndex)index;
                 switch (enu)
                 {
-                    case StarGalaxyTableRow_FieldIndex.UnknownString0:
-                        return UnknownString0;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString1:
-                        return UnknownString1;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString2:
-                        return UnknownString2;
+                    case StarGalaxyTableRow_FieldIndex.Bayer:
+                        return Bayer;
+                    case StarGalaxyTableRow_FieldIndex.BayerFlamsteed:
+                        return BayerFlamsteed;
+                    case StarGalaxyTableRow_FieldIndex.Constellation:
+                        return Constellation;
                     case StarGalaxyTableRow_FieldIndex.CatalogueId:
                         return CatalogueId;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString4:
-                        return UnknownString4;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString5:
-                        return UnknownString5;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString6:
-                        return UnknownString6;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString7:
-                        return UnknownString7;
+                    case StarGalaxyTableRow_FieldIndex.LuminosityClass:
+                        return LuminosityClass;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionDecRadians:
+                        return ProperMotionDecRadians;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionRaRadians:
+                        return ProperMotionRaRadians;
+                    case StarGalaxyTableRow_FieldIndex.Special:
+                        return Special;
                     case StarGalaxyTableRow_FieldIndex.SpectralClass:
                         return SpectralClass;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString9:
-                        return UnknownString9;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString10:
-                        return UnknownString10;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString11:
-                        return UnknownString11;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString12:
-                        return UnknownString12;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString13:
-                        return UnknownString13;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString14:
-                        return UnknownString14;
+                    case StarGalaxyTableRow_FieldIndex.Base:
+                        return Base;
+                    case StarGalaxyTableRow_FieldIndex.Type:
+                        return Type;
+                    case StarGalaxyTableRow_FieldIndex.Variable:
+                        return Variable;
+                    case StarGalaxyTableRow_FieldIndex.VelocityX:
+                        return VelocityX;
+                    case StarGalaxyTableRow_FieldIndex.VelocityY:
+                        return VelocityY;
+                    case StarGalaxyTableRow_FieldIndex.VelocityZ:
+                        return VelocityZ;
                     case StarGalaxyTableRow_FieldIndex.Magnitude:
                         return Magnitude;
-                    case StarGalaxyTableRow_FieldIndex.Unknown1:
-                        return Unknown1;
-                    case StarGalaxyTableRow_FieldIndex.Unknown2:
-                        return Unknown2;
-                    case StarGalaxyTableRow_FieldIndex.Unknown3:
-                        return Unknown3;
-                    case StarGalaxyTableRow_FieldIndex.Unknown4:
-                        return Unknown4;
-                    case StarGalaxyTableRow_FieldIndex.Unknown5:
-                        return Unknown5;
-                    case StarGalaxyTableRow_FieldIndex.Unknown6:
-                        return Unknown6;
-                    case StarGalaxyTableRow_FieldIndex.Unknown7:
-                        return Unknown7;
+                    case StarGalaxyTableRow_FieldIndex.AuDist:
+                        return AuDist;
+                    case StarGalaxyTableRow_FieldIndex.ColorIndex:
+                        return ColorIndex;
+                    case StarGalaxyTableRow_FieldIndex.CompDist:
+                        return CompDist;
+                    case StarGalaxyTableRow_FieldIndex.Declination:
+                        return Declination;
+                    case StarGalaxyTableRow_FieldIndex.DeclinationRadians:
+                        return DeclinationRadians;
+                    case StarGalaxyTableRow_FieldIndex.Distance:
+                        return Distance;
+                    case StarGalaxyTableRow_FieldIndex.InnerCHZ:
+                        return InnerCHZ;
                     case StarGalaxyTableRow_FieldIndex.InnerHabitableZone:
                         return InnerHabitableZone;
-                    case StarGalaxyTableRow_FieldIndex.Unknown9:
-                        return Unknown9;
-                    case StarGalaxyTableRow_FieldIndex.Unknown10:
-                        return Unknown10;
-                    case StarGalaxyTableRow_FieldIndex.Unknown11:
-                        return Unknown11;
+                    case StarGalaxyTableRow_FieldIndex.Luminosity:
+                        return Luminosity;
+                    case StarGalaxyTableRow_FieldIndex.ApparentMagnitude:
+                        return ApparentMagnitude;
+                    case StarGalaxyTableRow_FieldIndex.OuterCHZ:
+                        return OuterCHZ;
                     case StarGalaxyTableRow_FieldIndex.OuterHabitableZone:
                         return OuterHabitableZone;
-                    case StarGalaxyTableRow_FieldIndex.Unknown13:
-                        return Unknown13;
-                    case StarGalaxyTableRow_FieldIndex.Unknown14:
-                        return Unknown14;
-                    case StarGalaxyTableRow_FieldIndex.Unknown15:
-                        return Unknown15;
-                    case StarGalaxyTableRow_FieldIndex.Unknown16:
-                        return Unknown16;
-                    case StarGalaxyTableRow_FieldIndex.Unknown17:
-                        return Unknown17;
-                    case StarGalaxyTableRow_FieldIndex.Unknown18:
-                        return Unknown18;
-                    case StarGalaxyTableRow_FieldIndex.Unknown19:
-                        return Unknown19;
-                    case StarGalaxyTableRow_FieldIndex.Unknown20:
-                        return Unknown20;
-                    case StarGalaxyTableRow_FieldIndex.Unknown21:
-                        return Unknown21;
-                    case StarGalaxyTableRow_FieldIndex.Unknown22:
-                        return Unknown22;
-                    case StarGalaxyTableRow_FieldIndex.Unknown23:
-                        return Unknown23;
-                    case StarGalaxyTableRow_FieldIndex.Unknown24:
-                        return Unknown24;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionDec:
+                        return ProperMotionDec;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionRa:
+                        return ProperMotionRa;
+                    case StarGalaxyTableRow_FieldIndex.RightAscension:
+                        return RightAscension;
+                    case StarGalaxyTableRow_FieldIndex.RightAscensionRadians:
+                        return RightAscensionRadians;
+                    case StarGalaxyTableRow_FieldIndex.RadialVelocity:
+                        return RadialVelocity;
+                    case StarGalaxyTableRow_FieldIndex.VariableMin:
+                        return VariableMin;
+                    case StarGalaxyTableRow_FieldIndex.VariableMax:
+                        return VariableMax;
+                    case StarGalaxyTableRow_FieldIndex.Comp:
+                        return Comp;
+                    case StarGalaxyTableRow_FieldIndex.Comp2:
+                        return Comp2;
+                    case StarGalaxyTableRow_FieldIndex.CompPrimary:
+                        return CompPrimary;
+                    case StarGalaxyTableRow_FieldIndex.Flamsteed:
+                        return Flamsteed;
+                    case StarGalaxyTableRow_FieldIndex.HD:
+                        return HD;
                     case StarGalaxyTableRow_FieldIndex.HIP:
                         return HIP;
-                    case StarGalaxyTableRow_FieldIndex.Unknown26:
-                        return Unknown26;
+                    case StarGalaxyTableRow_FieldIndex.HR:
+                        return HR;
                     case StarGalaxyTableRow_FieldIndex.TemperatureInK:
                         return TemperatureInK;
                     default:
@@ -1028,131 +1028,131 @@ namespace Mutagen.Bethesda.Starfield
                 StarGalaxyTableRow_FieldIndex enu = (StarGalaxyTableRow_FieldIndex)index;
                 switch (enu)
                 {
-                    case StarGalaxyTableRow_FieldIndex.UnknownString0:
-                        this.UnknownString0 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Bayer:
+                        this.Bayer = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString1:
-                        this.UnknownString1 = ex;
+                    case StarGalaxyTableRow_FieldIndex.BayerFlamsteed:
+                        this.BayerFlamsteed = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString2:
-                        this.UnknownString2 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Constellation:
+                        this.Constellation = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.CatalogueId:
                         this.CatalogueId = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString4:
-                        this.UnknownString4 = ex;
+                    case StarGalaxyTableRow_FieldIndex.LuminosityClass:
+                        this.LuminosityClass = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString5:
-                        this.UnknownString5 = ex;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionDecRadians:
+                        this.ProperMotionDecRadians = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString6:
-                        this.UnknownString6 = ex;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionRaRadians:
+                        this.ProperMotionRaRadians = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString7:
-                        this.UnknownString7 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Special:
+                        this.Special = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.SpectralClass:
                         this.SpectralClass = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString9:
-                        this.UnknownString9 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Base:
+                        this.Base = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString10:
-                        this.UnknownString10 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Type:
+                        this.Type = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString11:
-                        this.UnknownString11 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Variable:
+                        this.Variable = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString12:
-                        this.UnknownString12 = ex;
+                    case StarGalaxyTableRow_FieldIndex.VelocityX:
+                        this.VelocityX = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString13:
-                        this.UnknownString13 = ex;
+                    case StarGalaxyTableRow_FieldIndex.VelocityY:
+                        this.VelocityY = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString14:
-                        this.UnknownString14 = ex;
+                    case StarGalaxyTableRow_FieldIndex.VelocityZ:
+                        this.VelocityZ = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.Magnitude:
                         this.Magnitude = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown1:
-                        this.Unknown1 = ex;
+                    case StarGalaxyTableRow_FieldIndex.AuDist:
+                        this.AuDist = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown2:
-                        this.Unknown2 = ex;
+                    case StarGalaxyTableRow_FieldIndex.ColorIndex:
+                        this.ColorIndex = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown3:
-                        this.Unknown3 = ex;
+                    case StarGalaxyTableRow_FieldIndex.CompDist:
+                        this.CompDist = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown4:
-                        this.Unknown4 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Declination:
+                        this.Declination = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown5:
-                        this.Unknown5 = ex;
+                    case StarGalaxyTableRow_FieldIndex.DeclinationRadians:
+                        this.DeclinationRadians = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown6:
-                        this.Unknown6 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Distance:
+                        this.Distance = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown7:
-                        this.Unknown7 = ex;
+                    case StarGalaxyTableRow_FieldIndex.InnerCHZ:
+                        this.InnerCHZ = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.InnerHabitableZone:
                         this.InnerHabitableZone = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown9:
-                        this.Unknown9 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Luminosity:
+                        this.Luminosity = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown10:
-                        this.Unknown10 = ex;
+                    case StarGalaxyTableRow_FieldIndex.ApparentMagnitude:
+                        this.ApparentMagnitude = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown11:
-                        this.Unknown11 = ex;
+                    case StarGalaxyTableRow_FieldIndex.OuterCHZ:
+                        this.OuterCHZ = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.OuterHabitableZone:
                         this.OuterHabitableZone = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown13:
-                        this.Unknown13 = ex;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionDec:
+                        this.ProperMotionDec = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown14:
-                        this.Unknown14 = ex;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionRa:
+                        this.ProperMotionRa = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown15:
-                        this.Unknown15 = ex;
+                    case StarGalaxyTableRow_FieldIndex.RightAscension:
+                        this.RightAscension = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown16:
-                        this.Unknown16 = ex;
+                    case StarGalaxyTableRow_FieldIndex.RightAscensionRadians:
+                        this.RightAscensionRadians = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown17:
-                        this.Unknown17 = ex;
+                    case StarGalaxyTableRow_FieldIndex.RadialVelocity:
+                        this.RadialVelocity = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown18:
-                        this.Unknown18 = ex;
+                    case StarGalaxyTableRow_FieldIndex.VariableMin:
+                        this.VariableMin = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown19:
-                        this.Unknown19 = ex;
+                    case StarGalaxyTableRow_FieldIndex.VariableMax:
+                        this.VariableMax = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown20:
-                        this.Unknown20 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Comp:
+                        this.Comp = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown21:
-                        this.Unknown21 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Comp2:
+                        this.Comp2 = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown22:
-                        this.Unknown22 = ex;
+                    case StarGalaxyTableRow_FieldIndex.CompPrimary:
+                        this.CompPrimary = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown23:
-                        this.Unknown23 = ex;
+                    case StarGalaxyTableRow_FieldIndex.Flamsteed:
+                        this.Flamsteed = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown24:
-                        this.Unknown24 = ex;
+                    case StarGalaxyTableRow_FieldIndex.HD:
+                        this.HD = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.HIP:
                         this.HIP = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown26:
-                        this.Unknown26 = ex;
+                    case StarGalaxyTableRow_FieldIndex.HR:
+                        this.HR = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.TemperatureInK:
                         this.TemperatureInK = ex;
@@ -1167,131 +1167,131 @@ namespace Mutagen.Bethesda.Starfield
                 StarGalaxyTableRow_FieldIndex enu = (StarGalaxyTableRow_FieldIndex)index;
                 switch (enu)
                 {
-                    case StarGalaxyTableRow_FieldIndex.UnknownString0:
-                        this.UnknownString0 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Bayer:
+                        this.Bayer = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString1:
-                        this.UnknownString1 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.BayerFlamsteed:
+                        this.BayerFlamsteed = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString2:
-                        this.UnknownString2 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Constellation:
+                        this.Constellation = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.CatalogueId:
                         this.CatalogueId = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString4:
-                        this.UnknownString4 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.LuminosityClass:
+                        this.LuminosityClass = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString5:
-                        this.UnknownString5 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionDecRadians:
+                        this.ProperMotionDecRadians = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString6:
-                        this.UnknownString6 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionRaRadians:
+                        this.ProperMotionRaRadians = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString7:
-                        this.UnknownString7 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Special:
+                        this.Special = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.SpectralClass:
                         this.SpectralClass = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString9:
-                        this.UnknownString9 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Base:
+                        this.Base = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString10:
-                        this.UnknownString10 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Type:
+                        this.Type = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString11:
-                        this.UnknownString11 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Variable:
+                        this.Variable = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString12:
-                        this.UnknownString12 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.VelocityX:
+                        this.VelocityX = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString13:
-                        this.UnknownString13 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.VelocityY:
+                        this.VelocityY = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.UnknownString14:
-                        this.UnknownString14 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.VelocityZ:
+                        this.VelocityZ = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.Magnitude:
                         this.Magnitude = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown1:
-                        this.Unknown1 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.AuDist:
+                        this.AuDist = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown2:
-                        this.Unknown2 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.ColorIndex:
+                        this.ColorIndex = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown3:
-                        this.Unknown3 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.CompDist:
+                        this.CompDist = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown4:
-                        this.Unknown4 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Declination:
+                        this.Declination = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown5:
-                        this.Unknown5 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.DeclinationRadians:
+                        this.DeclinationRadians = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown6:
-                        this.Unknown6 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Distance:
+                        this.Distance = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown7:
-                        this.Unknown7 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.InnerCHZ:
+                        this.InnerCHZ = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.InnerHabitableZone:
                         this.InnerHabitableZone = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown9:
-                        this.Unknown9 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Luminosity:
+                        this.Luminosity = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown10:
-                        this.Unknown10 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.ApparentMagnitude:
+                        this.ApparentMagnitude = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown11:
-                        this.Unknown11 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.OuterCHZ:
+                        this.OuterCHZ = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.OuterHabitableZone:
                         this.OuterHabitableZone = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown13:
-                        this.Unknown13 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionDec:
+                        this.ProperMotionDec = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown14:
-                        this.Unknown14 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.ProperMotionRa:
+                        this.ProperMotionRa = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown15:
-                        this.Unknown15 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.RightAscension:
+                        this.RightAscension = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown16:
-                        this.Unknown16 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.RightAscensionRadians:
+                        this.RightAscensionRadians = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown17:
-                        this.Unknown17 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.RadialVelocity:
+                        this.RadialVelocity = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown18:
-                        this.Unknown18 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.VariableMin:
+                        this.VariableMin = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown19:
-                        this.Unknown19 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.VariableMax:
+                        this.VariableMax = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown20:
-                        this.Unknown20 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Comp:
+                        this.Comp = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown21:
-                        this.Unknown21 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Comp2:
+                        this.Comp2 = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown22:
-                        this.Unknown22 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.CompPrimary:
+                        this.CompPrimary = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown23:
-                        this.Unknown23 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.Flamsteed:
+                        this.Flamsteed = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown24:
-                        this.Unknown24 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.HD:
+                        this.HD = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.HIP:
                         this.HIP = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Unknown26:
-                        this.Unknown26 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.HR:
+                        this.HR = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.TemperatureInK:
                         this.TemperatureInK = (Exception?)obj;
@@ -1304,48 +1304,48 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (UnknownString0 != null) return true;
-                if (UnknownString1 != null) return true;
-                if (UnknownString2 != null) return true;
+                if (Bayer != null) return true;
+                if (BayerFlamsteed != null) return true;
+                if (Constellation != null) return true;
                 if (CatalogueId != null) return true;
-                if (UnknownString4 != null) return true;
-                if (UnknownString5 != null) return true;
-                if (UnknownString6 != null) return true;
-                if (UnknownString7 != null) return true;
+                if (LuminosityClass != null) return true;
+                if (ProperMotionDecRadians != null) return true;
+                if (ProperMotionRaRadians != null) return true;
+                if (Special != null) return true;
                 if (SpectralClass != null) return true;
-                if (UnknownString9 != null) return true;
-                if (UnknownString10 != null) return true;
-                if (UnknownString11 != null) return true;
-                if (UnknownString12 != null) return true;
-                if (UnknownString13 != null) return true;
-                if (UnknownString14 != null) return true;
+                if (Base != null) return true;
+                if (Type != null) return true;
+                if (Variable != null) return true;
+                if (VelocityX != null) return true;
+                if (VelocityY != null) return true;
+                if (VelocityZ != null) return true;
                 if (Magnitude != null) return true;
-                if (Unknown1 != null) return true;
-                if (Unknown2 != null) return true;
-                if (Unknown3 != null) return true;
-                if (Unknown4 != null) return true;
-                if (Unknown5 != null) return true;
-                if (Unknown6 != null) return true;
-                if (Unknown7 != null) return true;
+                if (AuDist != null) return true;
+                if (ColorIndex != null) return true;
+                if (CompDist != null) return true;
+                if (Declination != null) return true;
+                if (DeclinationRadians != null) return true;
+                if (Distance != null) return true;
+                if (InnerCHZ != null) return true;
                 if (InnerHabitableZone != null) return true;
-                if (Unknown9 != null) return true;
-                if (Unknown10 != null) return true;
-                if (Unknown11 != null) return true;
+                if (Luminosity != null) return true;
+                if (ApparentMagnitude != null) return true;
+                if (OuterCHZ != null) return true;
                 if (OuterHabitableZone != null) return true;
-                if (Unknown13 != null) return true;
-                if (Unknown14 != null) return true;
-                if (Unknown15 != null) return true;
-                if (Unknown16 != null) return true;
-                if (Unknown17 != null) return true;
-                if (Unknown18 != null) return true;
-                if (Unknown19 != null) return true;
-                if (Unknown20 != null) return true;
-                if (Unknown21 != null) return true;
-                if (Unknown22 != null) return true;
-                if (Unknown23 != null) return true;
-                if (Unknown24 != null) return true;
+                if (ProperMotionDec != null) return true;
+                if (ProperMotionRa != null) return true;
+                if (RightAscension != null) return true;
+                if (RightAscensionRadians != null) return true;
+                if (RadialVelocity != null) return true;
+                if (VariableMin != null) return true;
+                if (VariableMax != null) return true;
+                if (Comp != null) return true;
+                if (Comp2 != null) return true;
+                if (CompPrimary != null) return true;
+                if (Flamsteed != null) return true;
+                if (HD != null) return true;
                 if (HIP != null) return true;
-                if (Unknown26 != null) return true;
+                if (HR != null) return true;
                 if (TemperatureInK != null) return true;
                 return false;
             }
@@ -1373,130 +1373,130 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(UnknownString0, "UnknownString0");
+                    sb.AppendItem(Bayer, "Bayer");
                 }
                 {
-                    sb.AppendItem(UnknownString1, "UnknownString1");
+                    sb.AppendItem(BayerFlamsteed, "BayerFlamsteed");
                 }
                 {
-                    sb.AppendItem(UnknownString2, "UnknownString2");
+                    sb.AppendItem(Constellation, "Constellation");
                 }
                 {
                     sb.AppendItem(CatalogueId, "CatalogueId");
                 }
                 {
-                    sb.AppendItem(UnknownString4, "UnknownString4");
+                    sb.AppendItem(LuminosityClass, "LuminosityClass");
                 }
                 {
-                    sb.AppendItem(UnknownString5, "UnknownString5");
+                    sb.AppendItem(ProperMotionDecRadians, "ProperMotionDecRadians");
                 }
                 {
-                    sb.AppendItem(UnknownString6, "UnknownString6");
+                    sb.AppendItem(ProperMotionRaRadians, "ProperMotionRaRadians");
                 }
                 {
-                    sb.AppendItem(UnknownString7, "UnknownString7");
+                    sb.AppendItem(Special, "Special");
                 }
                 {
                     sb.AppendItem(SpectralClass, "SpectralClass");
                 }
                 {
-                    sb.AppendItem(UnknownString9, "UnknownString9");
+                    sb.AppendItem(Base, "Base");
                 }
                 {
-                    sb.AppendItem(UnknownString10, "UnknownString10");
+                    sb.AppendItem(Type, "Type");
                 }
                 {
-                    sb.AppendItem(UnknownString11, "UnknownString11");
+                    sb.AppendItem(Variable, "Variable");
                 }
                 {
-                    sb.AppendItem(UnknownString12, "UnknownString12");
+                    sb.AppendItem(VelocityX, "VelocityX");
                 }
                 {
-                    sb.AppendItem(UnknownString13, "UnknownString13");
+                    sb.AppendItem(VelocityY, "VelocityY");
                 }
                 {
-                    sb.AppendItem(UnknownString14, "UnknownString14");
+                    sb.AppendItem(VelocityZ, "VelocityZ");
                 }
                 {
                     sb.AppendItem(Magnitude, "Magnitude");
                 }
                 {
-                    sb.AppendItem(Unknown1, "Unknown1");
+                    sb.AppendItem(AuDist, "AuDist");
                 }
                 {
-                    sb.AppendItem(Unknown2, "Unknown2");
+                    sb.AppendItem(ColorIndex, "ColorIndex");
                 }
                 {
-                    sb.AppendItem(Unknown3, "Unknown3");
+                    sb.AppendItem(CompDist, "CompDist");
                 }
                 {
-                    sb.AppendItem(Unknown4, "Unknown4");
+                    sb.AppendItem(Declination, "Declination");
                 }
                 {
-                    sb.AppendItem(Unknown5, "Unknown5");
+                    sb.AppendItem(DeclinationRadians, "DeclinationRadians");
                 }
                 {
-                    sb.AppendItem(Unknown6, "Unknown6");
+                    sb.AppendItem(Distance, "Distance");
                 }
                 {
-                    sb.AppendItem(Unknown7, "Unknown7");
+                    sb.AppendItem(InnerCHZ, "InnerCHZ");
                 }
                 {
                     sb.AppendItem(InnerHabitableZone, "InnerHabitableZone");
                 }
                 {
-                    sb.AppendItem(Unknown9, "Unknown9");
+                    sb.AppendItem(Luminosity, "Luminosity");
                 }
                 {
-                    sb.AppendItem(Unknown10, "Unknown10");
+                    sb.AppendItem(ApparentMagnitude, "ApparentMagnitude");
                 }
                 {
-                    sb.AppendItem(Unknown11, "Unknown11");
+                    sb.AppendItem(OuterCHZ, "OuterCHZ");
                 }
                 {
                     sb.AppendItem(OuterHabitableZone, "OuterHabitableZone");
                 }
                 {
-                    sb.AppendItem(Unknown13, "Unknown13");
+                    sb.AppendItem(ProperMotionDec, "ProperMotionDec");
                 }
                 {
-                    sb.AppendItem(Unknown14, "Unknown14");
+                    sb.AppendItem(ProperMotionRa, "ProperMotionRa");
                 }
                 {
-                    sb.AppendItem(Unknown15, "Unknown15");
+                    sb.AppendItem(RightAscension, "RightAscension");
                 }
                 {
-                    sb.AppendItem(Unknown16, "Unknown16");
+                    sb.AppendItem(RightAscensionRadians, "RightAscensionRadians");
                 }
                 {
-                    sb.AppendItem(Unknown17, "Unknown17");
+                    sb.AppendItem(RadialVelocity, "RadialVelocity");
                 }
                 {
-                    sb.AppendItem(Unknown18, "Unknown18");
+                    sb.AppendItem(VariableMin, "VariableMin");
                 }
                 {
-                    sb.AppendItem(Unknown19, "Unknown19");
+                    sb.AppendItem(VariableMax, "VariableMax");
                 }
                 {
-                    sb.AppendItem(Unknown20, "Unknown20");
+                    sb.AppendItem(Comp, "Comp");
                 }
                 {
-                    sb.AppendItem(Unknown21, "Unknown21");
+                    sb.AppendItem(Comp2, "Comp2");
                 }
                 {
-                    sb.AppendItem(Unknown22, "Unknown22");
+                    sb.AppendItem(CompPrimary, "CompPrimary");
                 }
                 {
-                    sb.AppendItem(Unknown23, "Unknown23");
+                    sb.AppendItem(Flamsteed, "Flamsteed");
                 }
                 {
-                    sb.AppendItem(Unknown24, "Unknown24");
+                    sb.AppendItem(HD, "HD");
                 }
                 {
                     sb.AppendItem(HIP, "HIP");
                 }
                 {
-                    sb.AppendItem(Unknown26, "Unknown26");
+                    sb.AppendItem(HR, "HR");
                 }
                 {
                     sb.AppendItem(TemperatureInK, "TemperatureInK");
@@ -1509,48 +1509,48 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.UnknownString0 = this.UnknownString0.Combine(rhs.UnknownString0);
-                ret.UnknownString1 = this.UnknownString1.Combine(rhs.UnknownString1);
-                ret.UnknownString2 = this.UnknownString2.Combine(rhs.UnknownString2);
+                ret.Bayer = this.Bayer.Combine(rhs.Bayer);
+                ret.BayerFlamsteed = this.BayerFlamsteed.Combine(rhs.BayerFlamsteed);
+                ret.Constellation = this.Constellation.Combine(rhs.Constellation);
                 ret.CatalogueId = this.CatalogueId.Combine(rhs.CatalogueId);
-                ret.UnknownString4 = this.UnknownString4.Combine(rhs.UnknownString4);
-                ret.UnknownString5 = this.UnknownString5.Combine(rhs.UnknownString5);
-                ret.UnknownString6 = this.UnknownString6.Combine(rhs.UnknownString6);
-                ret.UnknownString7 = this.UnknownString7.Combine(rhs.UnknownString7);
+                ret.LuminosityClass = this.LuminosityClass.Combine(rhs.LuminosityClass);
+                ret.ProperMotionDecRadians = this.ProperMotionDecRadians.Combine(rhs.ProperMotionDecRadians);
+                ret.ProperMotionRaRadians = this.ProperMotionRaRadians.Combine(rhs.ProperMotionRaRadians);
+                ret.Special = this.Special.Combine(rhs.Special);
                 ret.SpectralClass = this.SpectralClass.Combine(rhs.SpectralClass);
-                ret.UnknownString9 = this.UnknownString9.Combine(rhs.UnknownString9);
-                ret.UnknownString10 = this.UnknownString10.Combine(rhs.UnknownString10);
-                ret.UnknownString11 = this.UnknownString11.Combine(rhs.UnknownString11);
-                ret.UnknownString12 = this.UnknownString12.Combine(rhs.UnknownString12);
-                ret.UnknownString13 = this.UnknownString13.Combine(rhs.UnknownString13);
-                ret.UnknownString14 = this.UnknownString14.Combine(rhs.UnknownString14);
+                ret.Base = this.Base.Combine(rhs.Base);
+                ret.Type = this.Type.Combine(rhs.Type);
+                ret.Variable = this.Variable.Combine(rhs.Variable);
+                ret.VelocityX = this.VelocityX.Combine(rhs.VelocityX);
+                ret.VelocityY = this.VelocityY.Combine(rhs.VelocityY);
+                ret.VelocityZ = this.VelocityZ.Combine(rhs.VelocityZ);
                 ret.Magnitude = this.Magnitude.Combine(rhs.Magnitude);
-                ret.Unknown1 = this.Unknown1.Combine(rhs.Unknown1);
-                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
-                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
-                ret.Unknown4 = this.Unknown4.Combine(rhs.Unknown4);
-                ret.Unknown5 = this.Unknown5.Combine(rhs.Unknown5);
-                ret.Unknown6 = this.Unknown6.Combine(rhs.Unknown6);
-                ret.Unknown7 = this.Unknown7.Combine(rhs.Unknown7);
+                ret.AuDist = this.AuDist.Combine(rhs.AuDist);
+                ret.ColorIndex = this.ColorIndex.Combine(rhs.ColorIndex);
+                ret.CompDist = this.CompDist.Combine(rhs.CompDist);
+                ret.Declination = this.Declination.Combine(rhs.Declination);
+                ret.DeclinationRadians = this.DeclinationRadians.Combine(rhs.DeclinationRadians);
+                ret.Distance = this.Distance.Combine(rhs.Distance);
+                ret.InnerCHZ = this.InnerCHZ.Combine(rhs.InnerCHZ);
                 ret.InnerHabitableZone = this.InnerHabitableZone.Combine(rhs.InnerHabitableZone);
-                ret.Unknown9 = this.Unknown9.Combine(rhs.Unknown9);
-                ret.Unknown10 = this.Unknown10.Combine(rhs.Unknown10);
-                ret.Unknown11 = this.Unknown11.Combine(rhs.Unknown11);
+                ret.Luminosity = this.Luminosity.Combine(rhs.Luminosity);
+                ret.ApparentMagnitude = this.ApparentMagnitude.Combine(rhs.ApparentMagnitude);
+                ret.OuterCHZ = this.OuterCHZ.Combine(rhs.OuterCHZ);
                 ret.OuterHabitableZone = this.OuterHabitableZone.Combine(rhs.OuterHabitableZone);
-                ret.Unknown13 = this.Unknown13.Combine(rhs.Unknown13);
-                ret.Unknown14 = this.Unknown14.Combine(rhs.Unknown14);
-                ret.Unknown15 = this.Unknown15.Combine(rhs.Unknown15);
-                ret.Unknown16 = this.Unknown16.Combine(rhs.Unknown16);
-                ret.Unknown17 = this.Unknown17.Combine(rhs.Unknown17);
-                ret.Unknown18 = this.Unknown18.Combine(rhs.Unknown18);
-                ret.Unknown19 = this.Unknown19.Combine(rhs.Unknown19);
-                ret.Unknown20 = this.Unknown20.Combine(rhs.Unknown20);
-                ret.Unknown21 = this.Unknown21.Combine(rhs.Unknown21);
-                ret.Unknown22 = this.Unknown22.Combine(rhs.Unknown22);
-                ret.Unknown23 = this.Unknown23.Combine(rhs.Unknown23);
-                ret.Unknown24 = this.Unknown24.Combine(rhs.Unknown24);
+                ret.ProperMotionDec = this.ProperMotionDec.Combine(rhs.ProperMotionDec);
+                ret.ProperMotionRa = this.ProperMotionRa.Combine(rhs.ProperMotionRa);
+                ret.RightAscension = this.RightAscension.Combine(rhs.RightAscension);
+                ret.RightAscensionRadians = this.RightAscensionRadians.Combine(rhs.RightAscensionRadians);
+                ret.RadialVelocity = this.RadialVelocity.Combine(rhs.RadialVelocity);
+                ret.VariableMin = this.VariableMin.Combine(rhs.VariableMin);
+                ret.VariableMax = this.VariableMax.Combine(rhs.VariableMax);
+                ret.Comp = this.Comp.Combine(rhs.Comp);
+                ret.Comp2 = this.Comp2.Combine(rhs.Comp2);
+                ret.CompPrimary = this.CompPrimary.Combine(rhs.CompPrimary);
+                ret.Flamsteed = this.Flamsteed.Combine(rhs.Flamsteed);
+                ret.HD = this.HD.Combine(rhs.HD);
                 ret.HIP = this.HIP.Combine(rhs.HIP);
-                ret.Unknown26 = this.Unknown26.Combine(rhs.Unknown26);
+                ret.HR = this.HR.Combine(rhs.HR);
                 ret.TemperatureInK = this.TemperatureInK.Combine(rhs.TemperatureInK);
                 return ret;
             }
@@ -1575,48 +1575,48 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool UnknownString0;
-            public bool UnknownString1;
-            public bool UnknownString2;
+            public bool Bayer;
+            public bool BayerFlamsteed;
+            public bool Constellation;
             public bool CatalogueId;
-            public bool UnknownString4;
-            public bool UnknownString5;
-            public bool UnknownString6;
-            public bool UnknownString7;
+            public bool LuminosityClass;
+            public bool ProperMotionDecRadians;
+            public bool ProperMotionRaRadians;
+            public bool Special;
             public bool SpectralClass;
-            public bool UnknownString9;
-            public bool UnknownString10;
-            public bool UnknownString11;
-            public bool UnknownString12;
-            public bool UnknownString13;
-            public bool UnknownString14;
+            public bool Base;
+            public bool Type;
+            public bool Variable;
+            public bool VelocityX;
+            public bool VelocityY;
+            public bool VelocityZ;
             public bool Magnitude;
-            public bool Unknown1;
-            public bool Unknown2;
-            public bool Unknown3;
-            public bool Unknown4;
-            public bool Unknown5;
-            public bool Unknown6;
-            public bool Unknown7;
+            public bool AuDist;
+            public bool ColorIndex;
+            public bool CompDist;
+            public bool Declination;
+            public bool DeclinationRadians;
+            public bool Distance;
+            public bool InnerCHZ;
             public bool InnerHabitableZone;
-            public bool Unknown9;
-            public bool Unknown10;
-            public bool Unknown11;
+            public bool Luminosity;
+            public bool ApparentMagnitude;
+            public bool OuterCHZ;
             public bool OuterHabitableZone;
-            public bool Unknown13;
-            public bool Unknown14;
-            public bool Unknown15;
-            public bool Unknown16;
-            public bool Unknown17;
-            public bool Unknown18;
-            public bool Unknown19;
-            public bool Unknown20;
-            public bool Unknown21;
-            public bool Unknown22;
-            public bool Unknown23;
-            public bool Unknown24;
+            public bool ProperMotionDec;
+            public bool ProperMotionRa;
+            public bool RightAscension;
+            public bool RightAscensionRadians;
+            public bool RadialVelocity;
+            public bool VariableMin;
+            public bool VariableMax;
+            public bool Comp;
+            public bool Comp2;
+            public bool CompPrimary;
+            public bool Flamsteed;
+            public bool HD;
             public bool HIP;
-            public bool Unknown26;
+            public bool HR;
             public bool TemperatureInK;
             #endregion
 
@@ -1627,48 +1627,48 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.UnknownString0 = defaultOn;
-                this.UnknownString1 = defaultOn;
-                this.UnknownString2 = defaultOn;
+                this.Bayer = defaultOn;
+                this.BayerFlamsteed = defaultOn;
+                this.Constellation = defaultOn;
                 this.CatalogueId = defaultOn;
-                this.UnknownString4 = defaultOn;
-                this.UnknownString5 = defaultOn;
-                this.UnknownString6 = defaultOn;
-                this.UnknownString7 = defaultOn;
+                this.LuminosityClass = defaultOn;
+                this.ProperMotionDecRadians = defaultOn;
+                this.ProperMotionRaRadians = defaultOn;
+                this.Special = defaultOn;
                 this.SpectralClass = defaultOn;
-                this.UnknownString9 = defaultOn;
-                this.UnknownString10 = defaultOn;
-                this.UnknownString11 = defaultOn;
-                this.UnknownString12 = defaultOn;
-                this.UnknownString13 = defaultOn;
-                this.UnknownString14 = defaultOn;
+                this.Base = defaultOn;
+                this.Type = defaultOn;
+                this.Variable = defaultOn;
+                this.VelocityX = defaultOn;
+                this.VelocityY = defaultOn;
+                this.VelocityZ = defaultOn;
                 this.Magnitude = defaultOn;
-                this.Unknown1 = defaultOn;
-                this.Unknown2 = defaultOn;
-                this.Unknown3 = defaultOn;
-                this.Unknown4 = defaultOn;
-                this.Unknown5 = defaultOn;
-                this.Unknown6 = defaultOn;
-                this.Unknown7 = defaultOn;
+                this.AuDist = defaultOn;
+                this.ColorIndex = defaultOn;
+                this.CompDist = defaultOn;
+                this.Declination = defaultOn;
+                this.DeclinationRadians = defaultOn;
+                this.Distance = defaultOn;
+                this.InnerCHZ = defaultOn;
                 this.InnerHabitableZone = defaultOn;
-                this.Unknown9 = defaultOn;
-                this.Unknown10 = defaultOn;
-                this.Unknown11 = defaultOn;
+                this.Luminosity = defaultOn;
+                this.ApparentMagnitude = defaultOn;
+                this.OuterCHZ = defaultOn;
                 this.OuterHabitableZone = defaultOn;
-                this.Unknown13 = defaultOn;
-                this.Unknown14 = defaultOn;
-                this.Unknown15 = defaultOn;
-                this.Unknown16 = defaultOn;
-                this.Unknown17 = defaultOn;
-                this.Unknown18 = defaultOn;
-                this.Unknown19 = defaultOn;
-                this.Unknown20 = defaultOn;
-                this.Unknown21 = defaultOn;
-                this.Unknown22 = defaultOn;
-                this.Unknown23 = defaultOn;
-                this.Unknown24 = defaultOn;
+                this.ProperMotionDec = defaultOn;
+                this.ProperMotionRa = defaultOn;
+                this.RightAscension = defaultOn;
+                this.RightAscensionRadians = defaultOn;
+                this.RadialVelocity = defaultOn;
+                this.VariableMin = defaultOn;
+                this.VariableMax = defaultOn;
+                this.Comp = defaultOn;
+                this.Comp2 = defaultOn;
+                this.CompPrimary = defaultOn;
+                this.Flamsteed = defaultOn;
+                this.HD = defaultOn;
                 this.HIP = defaultOn;
-                this.Unknown26 = defaultOn;
+                this.HR = defaultOn;
                 this.TemperatureInK = defaultOn;
             }
 
@@ -1685,48 +1685,48 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((UnknownString0, null));
-                ret.Add((UnknownString1, null));
-                ret.Add((UnknownString2, null));
+                ret.Add((Bayer, null));
+                ret.Add((BayerFlamsteed, null));
+                ret.Add((Constellation, null));
                 ret.Add((CatalogueId, null));
-                ret.Add((UnknownString4, null));
-                ret.Add((UnknownString5, null));
-                ret.Add((UnknownString6, null));
-                ret.Add((UnknownString7, null));
+                ret.Add((LuminosityClass, null));
+                ret.Add((ProperMotionDecRadians, null));
+                ret.Add((ProperMotionRaRadians, null));
+                ret.Add((Special, null));
                 ret.Add((SpectralClass, null));
-                ret.Add((UnknownString9, null));
-                ret.Add((UnknownString10, null));
-                ret.Add((UnknownString11, null));
-                ret.Add((UnknownString12, null));
-                ret.Add((UnknownString13, null));
-                ret.Add((UnknownString14, null));
+                ret.Add((Base, null));
+                ret.Add((Type, null));
+                ret.Add((Variable, null));
+                ret.Add((VelocityX, null));
+                ret.Add((VelocityY, null));
+                ret.Add((VelocityZ, null));
                 ret.Add((Magnitude, null));
-                ret.Add((Unknown1, null));
-                ret.Add((Unknown2, null));
-                ret.Add((Unknown3, null));
-                ret.Add((Unknown4, null));
-                ret.Add((Unknown5, null));
-                ret.Add((Unknown6, null));
-                ret.Add((Unknown7, null));
+                ret.Add((AuDist, null));
+                ret.Add((ColorIndex, null));
+                ret.Add((CompDist, null));
+                ret.Add((Declination, null));
+                ret.Add((DeclinationRadians, null));
+                ret.Add((Distance, null));
+                ret.Add((InnerCHZ, null));
                 ret.Add((InnerHabitableZone, null));
-                ret.Add((Unknown9, null));
-                ret.Add((Unknown10, null));
-                ret.Add((Unknown11, null));
+                ret.Add((Luminosity, null));
+                ret.Add((ApparentMagnitude, null));
+                ret.Add((OuterCHZ, null));
                 ret.Add((OuterHabitableZone, null));
-                ret.Add((Unknown13, null));
-                ret.Add((Unknown14, null));
-                ret.Add((Unknown15, null));
-                ret.Add((Unknown16, null));
-                ret.Add((Unknown17, null));
-                ret.Add((Unknown18, null));
-                ret.Add((Unknown19, null));
-                ret.Add((Unknown20, null));
-                ret.Add((Unknown21, null));
-                ret.Add((Unknown22, null));
-                ret.Add((Unknown23, null));
-                ret.Add((Unknown24, null));
+                ret.Add((ProperMotionDec, null));
+                ret.Add((ProperMotionRa, null));
+                ret.Add((RightAscension, null));
+                ret.Add((RightAscensionRadians, null));
+                ret.Add((RadialVelocity, null));
+                ret.Add((VariableMin, null));
+                ret.Add((VariableMax, null));
+                ret.Add((Comp, null));
+                ret.Add((Comp2, null));
+                ret.Add((CompPrimary, null));
+                ret.Add((Flamsteed, null));
+                ret.Add((HD, null));
                 ret.Add((HIP, null));
-                ret.Add((Unknown26, null));
+                ret.Add((HR, null));
                 ret.Add((TemperatureInK, null));
             }
 
@@ -1800,48 +1800,48 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<IStarGalaxyTableRow>,
         IStarGalaxyTableRowGetter
     {
-        new String UnknownString0 { get; set; }
-        new String UnknownString1 { get; set; }
-        new String UnknownString2 { get; set; }
+        new String Bayer { get; set; }
+        new String BayerFlamsteed { get; set; }
+        new String Constellation { get; set; }
         new String CatalogueId { get; set; }
-        new String UnknownString4 { get; set; }
-        new String UnknownString5 { get; set; }
-        new String UnknownString6 { get; set; }
-        new String UnknownString7 { get; set; }
+        new String LuminosityClass { get; set; }
+        new String ProperMotionDecRadians { get; set; }
+        new String ProperMotionRaRadians { get; set; }
+        new String Special { get; set; }
         new String SpectralClass { get; set; }
-        new String UnknownString9 { get; set; }
-        new String UnknownString10 { get; set; }
-        new String UnknownString11 { get; set; }
-        new String UnknownString12 { get; set; }
-        new String UnknownString13 { get; set; }
-        new String UnknownString14 { get; set; }
+        new String Base { get; set; }
+        new String Type { get; set; }
+        new String Variable { get; set; }
+        new String VelocityX { get; set; }
+        new String VelocityY { get; set; }
+        new String VelocityZ { get; set; }
         new Single Magnitude { get; set; }
-        new UInt32 Unknown1 { get; set; }
-        new UInt32 Unknown2 { get; set; }
-        new UInt32 Unknown3 { get; set; }
-        new UInt32 Unknown4 { get; set; }
-        new UInt32 Unknown5 { get; set; }
-        new UInt32 Unknown6 { get; set; }
-        new UInt32 Unknown7 { get; set; }
+        new Single AuDist { get; set; }
+        new Single ColorIndex { get; set; }
+        new Single CompDist { get; set; }
+        new Single Declination { get; set; }
+        new Single DeclinationRadians { get; set; }
+        new Single Distance { get; set; }
+        new Single InnerCHZ { get; set; }
         new Single InnerHabitableZone { get; set; }
-        new UInt32 Unknown9 { get; set; }
-        new UInt32 Unknown10 { get; set; }
-        new UInt32 Unknown11 { get; set; }
+        new Single Luminosity { get; set; }
+        new Single ApparentMagnitude { get; set; }
+        new Single OuterCHZ { get; set; }
         new Single OuterHabitableZone { get; set; }
-        new UInt32 Unknown13 { get; set; }
-        new UInt32 Unknown14 { get; set; }
-        new UInt32 Unknown15 { get; set; }
-        new UInt32 Unknown16 { get; set; }
-        new UInt32 Unknown17 { get; set; }
-        new UInt32 Unknown18 { get; set; }
-        new UInt32 Unknown19 { get; set; }
-        new UInt32 Unknown20 { get; set; }
-        new UInt32 Unknown21 { get; set; }
-        new UInt32 Unknown22 { get; set; }
-        new UInt32 Unknown23 { get; set; }
-        new UInt32 Unknown24 { get; set; }
+        new Single ProperMotionDec { get; set; }
+        new Single ProperMotionRa { get; set; }
+        new Single RightAscension { get; set; }
+        new Single RightAscensionRadians { get; set; }
+        new Single RadialVelocity { get; set; }
+        new Single VariableMin { get; set; }
+        new Single VariableMax { get; set; }
+        new UInt32 Comp { get; set; }
+        new UInt32 Comp2 { get; set; }
+        new UInt32 CompPrimary { get; set; }
+        new UInt32 Flamsteed { get; set; }
+        new UInt32 HD { get; set; }
         new UInt32 HIP { get; set; }
-        new UInt32 Unknown26 { get; set; }
+        new UInt32 HR { get; set; }
         new UInt32 TemperatureInK { get; set; }
     }
 
@@ -1857,48 +1857,48 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => StarGalaxyTableRow_Registration.Instance;
-        String UnknownString0 { get; }
-        String UnknownString1 { get; }
-        String UnknownString2 { get; }
+        String Bayer { get; }
+        String BayerFlamsteed { get; }
+        String Constellation { get; }
         String CatalogueId { get; }
-        String UnknownString4 { get; }
-        String UnknownString5 { get; }
-        String UnknownString6 { get; }
-        String UnknownString7 { get; }
+        String LuminosityClass { get; }
+        String ProperMotionDecRadians { get; }
+        String ProperMotionRaRadians { get; }
+        String Special { get; }
         String SpectralClass { get; }
-        String UnknownString9 { get; }
-        String UnknownString10 { get; }
-        String UnknownString11 { get; }
-        String UnknownString12 { get; }
-        String UnknownString13 { get; }
-        String UnknownString14 { get; }
+        String Base { get; }
+        String Type { get; }
+        String Variable { get; }
+        String VelocityX { get; }
+        String VelocityY { get; }
+        String VelocityZ { get; }
         Single Magnitude { get; }
-        UInt32 Unknown1 { get; }
-        UInt32 Unknown2 { get; }
-        UInt32 Unknown3 { get; }
-        UInt32 Unknown4 { get; }
-        UInt32 Unknown5 { get; }
-        UInt32 Unknown6 { get; }
-        UInt32 Unknown7 { get; }
+        Single AuDist { get; }
+        Single ColorIndex { get; }
+        Single CompDist { get; }
+        Single Declination { get; }
+        Single DeclinationRadians { get; }
+        Single Distance { get; }
+        Single InnerCHZ { get; }
         Single InnerHabitableZone { get; }
-        UInt32 Unknown9 { get; }
-        UInt32 Unknown10 { get; }
-        UInt32 Unknown11 { get; }
+        Single Luminosity { get; }
+        Single ApparentMagnitude { get; }
+        Single OuterCHZ { get; }
         Single OuterHabitableZone { get; }
-        UInt32 Unknown13 { get; }
-        UInt32 Unknown14 { get; }
-        UInt32 Unknown15 { get; }
-        UInt32 Unknown16 { get; }
-        UInt32 Unknown17 { get; }
-        UInt32 Unknown18 { get; }
-        UInt32 Unknown19 { get; }
-        UInt32 Unknown20 { get; }
-        UInt32 Unknown21 { get; }
-        UInt32 Unknown22 { get; }
-        UInt32 Unknown23 { get; }
-        UInt32 Unknown24 { get; }
+        Single ProperMotionDec { get; }
+        Single ProperMotionRa { get; }
+        Single RightAscension { get; }
+        Single RightAscensionRadians { get; }
+        Single RadialVelocity { get; }
+        Single VariableMin { get; }
+        Single VariableMax { get; }
+        UInt32 Comp { get; }
+        UInt32 Comp2 { get; }
+        UInt32 CompPrimary { get; }
+        UInt32 Flamsteed { get; }
+        UInt32 HD { get; }
         UInt32 HIP { get; }
-        UInt32 Unknown26 { get; }
+        UInt32 HR { get; }
         UInt32 TemperatureInK { get; }
 
     }
@@ -2069,48 +2069,48 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum StarGalaxyTableRow_FieldIndex
     {
-        UnknownString0 = 0,
-        UnknownString1 = 1,
-        UnknownString2 = 2,
+        Bayer = 0,
+        BayerFlamsteed = 1,
+        Constellation = 2,
         CatalogueId = 3,
-        UnknownString4 = 4,
-        UnknownString5 = 5,
-        UnknownString6 = 6,
-        UnknownString7 = 7,
+        LuminosityClass = 4,
+        ProperMotionDecRadians = 5,
+        ProperMotionRaRadians = 6,
+        Special = 7,
         SpectralClass = 8,
-        UnknownString9 = 9,
-        UnknownString10 = 10,
-        UnknownString11 = 11,
-        UnknownString12 = 12,
-        UnknownString13 = 13,
-        UnknownString14 = 14,
+        Base = 9,
+        Type = 10,
+        Variable = 11,
+        VelocityX = 12,
+        VelocityY = 13,
+        VelocityZ = 14,
         Magnitude = 15,
-        Unknown1 = 16,
-        Unknown2 = 17,
-        Unknown3 = 18,
-        Unknown4 = 19,
-        Unknown5 = 20,
-        Unknown6 = 21,
-        Unknown7 = 22,
+        AuDist = 16,
+        ColorIndex = 17,
+        CompDist = 18,
+        Declination = 19,
+        DeclinationRadians = 20,
+        Distance = 21,
+        InnerCHZ = 22,
         InnerHabitableZone = 23,
-        Unknown9 = 24,
-        Unknown10 = 25,
-        Unknown11 = 26,
+        Luminosity = 24,
+        ApparentMagnitude = 25,
+        OuterCHZ = 26,
         OuterHabitableZone = 27,
-        Unknown13 = 28,
-        Unknown14 = 29,
-        Unknown15 = 30,
-        Unknown16 = 31,
-        Unknown17 = 32,
-        Unknown18 = 33,
-        Unknown19 = 34,
-        Unknown20 = 35,
-        Unknown21 = 36,
-        Unknown22 = 37,
-        Unknown23 = 38,
-        Unknown24 = 39,
+        ProperMotionDec = 28,
+        ProperMotionRa = 29,
+        RightAscension = 30,
+        RightAscensionRadians = 31,
+        RadialVelocity = 32,
+        VariableMin = 33,
+        VariableMax = 34,
+        Comp = 35,
+        Comp2 = 36,
+        CompPrimary = 37,
+        Flamsteed = 38,
+        HD = 39,
         HIP = 40,
-        Unknown26 = 41,
+        HR = 41,
         TemperatureInK = 42,
     }
     #endregion
@@ -2197,48 +2197,48 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IStarGalaxyTableRow item)
         {
             ClearPartial();
-            item.UnknownString0 = string.Empty;
-            item.UnknownString1 = string.Empty;
-            item.UnknownString2 = string.Empty;
+            item.Bayer = string.Empty;
+            item.BayerFlamsteed = string.Empty;
+            item.Constellation = string.Empty;
             item.CatalogueId = string.Empty;
-            item.UnknownString4 = string.Empty;
-            item.UnknownString5 = string.Empty;
-            item.UnknownString6 = string.Empty;
-            item.UnknownString7 = string.Empty;
+            item.LuminosityClass = string.Empty;
+            item.ProperMotionDecRadians = string.Empty;
+            item.ProperMotionRaRadians = string.Empty;
+            item.Special = string.Empty;
             item.SpectralClass = string.Empty;
-            item.UnknownString9 = string.Empty;
-            item.UnknownString10 = string.Empty;
-            item.UnknownString11 = string.Empty;
-            item.UnknownString12 = string.Empty;
-            item.UnknownString13 = string.Empty;
-            item.UnknownString14 = string.Empty;
+            item.Base = string.Empty;
+            item.Type = string.Empty;
+            item.Variable = string.Empty;
+            item.VelocityX = string.Empty;
+            item.VelocityY = string.Empty;
+            item.VelocityZ = string.Empty;
             item.Magnitude = default(Single);
-            item.Unknown1 = default(UInt32);
-            item.Unknown2 = default(UInt32);
-            item.Unknown3 = default(UInt32);
-            item.Unknown4 = default(UInt32);
-            item.Unknown5 = default(UInt32);
-            item.Unknown6 = default(UInt32);
-            item.Unknown7 = default(UInt32);
+            item.AuDist = default(Single);
+            item.ColorIndex = default(Single);
+            item.CompDist = default(Single);
+            item.Declination = default(Single);
+            item.DeclinationRadians = default(Single);
+            item.Distance = default(Single);
+            item.InnerCHZ = default(Single);
             item.InnerHabitableZone = default(Single);
-            item.Unknown9 = default(UInt32);
-            item.Unknown10 = default(UInt32);
-            item.Unknown11 = default(UInt32);
+            item.Luminosity = default(Single);
+            item.ApparentMagnitude = default(Single);
+            item.OuterCHZ = default(Single);
             item.OuterHabitableZone = default(Single);
-            item.Unknown13 = default(UInt32);
-            item.Unknown14 = default(UInt32);
-            item.Unknown15 = default(UInt32);
-            item.Unknown16 = default(UInt32);
-            item.Unknown17 = default(UInt32);
-            item.Unknown18 = default(UInt32);
-            item.Unknown19 = default(UInt32);
-            item.Unknown20 = default(UInt32);
-            item.Unknown21 = default(UInt32);
-            item.Unknown22 = default(UInt32);
-            item.Unknown23 = default(UInt32);
-            item.Unknown24 = default(UInt32);
+            item.ProperMotionDec = default(Single);
+            item.ProperMotionRa = default(Single);
+            item.RightAscension = default(Single);
+            item.RightAscensionRadians = default(Single);
+            item.RadialVelocity = default(Single);
+            item.VariableMin = default(Single);
+            item.VariableMax = default(Single);
+            item.Comp = default(UInt32);
+            item.Comp2 = default(UInt32);
+            item.CompPrimary = default(UInt32);
+            item.Flamsteed = default(UInt32);
+            item.HD = default(UInt32);
             item.HIP = default(UInt32);
-            item.Unknown26 = default(UInt32);
+            item.HR = default(UInt32);
             item.TemperatureInK = default(UInt32);
         }
         
@@ -2293,48 +2293,48 @@ namespace Mutagen.Bethesda.Starfield
             StarGalaxyTableRow.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.UnknownString0 = string.Equals(item.UnknownString0, rhs.UnknownString0);
-            ret.UnknownString1 = string.Equals(item.UnknownString1, rhs.UnknownString1);
-            ret.UnknownString2 = string.Equals(item.UnknownString2, rhs.UnknownString2);
+            ret.Bayer = string.Equals(item.Bayer, rhs.Bayer);
+            ret.BayerFlamsteed = string.Equals(item.BayerFlamsteed, rhs.BayerFlamsteed);
+            ret.Constellation = string.Equals(item.Constellation, rhs.Constellation);
             ret.CatalogueId = string.Equals(item.CatalogueId, rhs.CatalogueId);
-            ret.UnknownString4 = string.Equals(item.UnknownString4, rhs.UnknownString4);
-            ret.UnknownString5 = string.Equals(item.UnknownString5, rhs.UnknownString5);
-            ret.UnknownString6 = string.Equals(item.UnknownString6, rhs.UnknownString6);
-            ret.UnknownString7 = string.Equals(item.UnknownString7, rhs.UnknownString7);
+            ret.LuminosityClass = string.Equals(item.LuminosityClass, rhs.LuminosityClass);
+            ret.ProperMotionDecRadians = string.Equals(item.ProperMotionDecRadians, rhs.ProperMotionDecRadians);
+            ret.ProperMotionRaRadians = string.Equals(item.ProperMotionRaRadians, rhs.ProperMotionRaRadians);
+            ret.Special = string.Equals(item.Special, rhs.Special);
             ret.SpectralClass = string.Equals(item.SpectralClass, rhs.SpectralClass);
-            ret.UnknownString9 = string.Equals(item.UnknownString9, rhs.UnknownString9);
-            ret.UnknownString10 = string.Equals(item.UnknownString10, rhs.UnknownString10);
-            ret.UnknownString11 = string.Equals(item.UnknownString11, rhs.UnknownString11);
-            ret.UnknownString12 = string.Equals(item.UnknownString12, rhs.UnknownString12);
-            ret.UnknownString13 = string.Equals(item.UnknownString13, rhs.UnknownString13);
-            ret.UnknownString14 = string.Equals(item.UnknownString14, rhs.UnknownString14);
+            ret.Base = string.Equals(item.Base, rhs.Base);
+            ret.Type = string.Equals(item.Type, rhs.Type);
+            ret.Variable = string.Equals(item.Variable, rhs.Variable);
+            ret.VelocityX = string.Equals(item.VelocityX, rhs.VelocityX);
+            ret.VelocityY = string.Equals(item.VelocityY, rhs.VelocityY);
+            ret.VelocityZ = string.Equals(item.VelocityZ, rhs.VelocityZ);
             ret.Magnitude = item.Magnitude.EqualsWithin(rhs.Magnitude);
-            ret.Unknown1 = item.Unknown1 == rhs.Unknown1;
-            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
-            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
-            ret.Unknown4 = item.Unknown4 == rhs.Unknown4;
-            ret.Unknown5 = item.Unknown5 == rhs.Unknown5;
-            ret.Unknown6 = item.Unknown6 == rhs.Unknown6;
-            ret.Unknown7 = item.Unknown7 == rhs.Unknown7;
+            ret.AuDist = item.AuDist.EqualsWithin(rhs.AuDist);
+            ret.ColorIndex = item.ColorIndex.EqualsWithin(rhs.ColorIndex);
+            ret.CompDist = item.CompDist.EqualsWithin(rhs.CompDist);
+            ret.Declination = item.Declination.EqualsWithin(rhs.Declination);
+            ret.DeclinationRadians = item.DeclinationRadians.EqualsWithin(rhs.DeclinationRadians);
+            ret.Distance = item.Distance.EqualsWithin(rhs.Distance);
+            ret.InnerCHZ = item.InnerCHZ.EqualsWithin(rhs.InnerCHZ);
             ret.InnerHabitableZone = item.InnerHabitableZone.EqualsWithin(rhs.InnerHabitableZone);
-            ret.Unknown9 = item.Unknown9 == rhs.Unknown9;
-            ret.Unknown10 = item.Unknown10 == rhs.Unknown10;
-            ret.Unknown11 = item.Unknown11 == rhs.Unknown11;
+            ret.Luminosity = item.Luminosity.EqualsWithin(rhs.Luminosity);
+            ret.ApparentMagnitude = item.ApparentMagnitude.EqualsWithin(rhs.ApparentMagnitude);
+            ret.OuterCHZ = item.OuterCHZ.EqualsWithin(rhs.OuterCHZ);
             ret.OuterHabitableZone = item.OuterHabitableZone.EqualsWithin(rhs.OuterHabitableZone);
-            ret.Unknown13 = item.Unknown13 == rhs.Unknown13;
-            ret.Unknown14 = item.Unknown14 == rhs.Unknown14;
-            ret.Unknown15 = item.Unknown15 == rhs.Unknown15;
-            ret.Unknown16 = item.Unknown16 == rhs.Unknown16;
-            ret.Unknown17 = item.Unknown17 == rhs.Unknown17;
-            ret.Unknown18 = item.Unknown18 == rhs.Unknown18;
-            ret.Unknown19 = item.Unknown19 == rhs.Unknown19;
-            ret.Unknown20 = item.Unknown20 == rhs.Unknown20;
-            ret.Unknown21 = item.Unknown21 == rhs.Unknown21;
-            ret.Unknown22 = item.Unknown22 == rhs.Unknown22;
-            ret.Unknown23 = item.Unknown23 == rhs.Unknown23;
-            ret.Unknown24 = item.Unknown24 == rhs.Unknown24;
+            ret.ProperMotionDec = item.ProperMotionDec.EqualsWithin(rhs.ProperMotionDec);
+            ret.ProperMotionRa = item.ProperMotionRa.EqualsWithin(rhs.ProperMotionRa);
+            ret.RightAscension = item.RightAscension.EqualsWithin(rhs.RightAscension);
+            ret.RightAscensionRadians = item.RightAscensionRadians.EqualsWithin(rhs.RightAscensionRadians);
+            ret.RadialVelocity = item.RadialVelocity.EqualsWithin(rhs.RadialVelocity);
+            ret.VariableMin = item.VariableMin.EqualsWithin(rhs.VariableMin);
+            ret.VariableMax = item.VariableMax.EqualsWithin(rhs.VariableMax);
+            ret.Comp = item.Comp == rhs.Comp;
+            ret.Comp2 = item.Comp2 == rhs.Comp2;
+            ret.CompPrimary = item.CompPrimary == rhs.CompPrimary;
+            ret.Flamsteed = item.Flamsteed == rhs.Flamsteed;
+            ret.HD = item.HD == rhs.HD;
             ret.HIP = item.HIP == rhs.HIP;
-            ret.Unknown26 = item.Unknown26 == rhs.Unknown26;
+            ret.HR = item.HR == rhs.HR;
             ret.TemperatureInK = item.TemperatureInK == rhs.TemperatureInK;
         }
         
@@ -2380,173 +2380,173 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             StarGalaxyTableRow.Mask<bool>? printMask = null)
         {
-            if (printMask?.UnknownString0 ?? true)
+            if (printMask?.Bayer ?? true)
             {
-                sb.AppendItem(item.UnknownString0, "UnknownString0");
+                sb.AppendItem(item.Bayer, "Bayer");
             }
-            if (printMask?.UnknownString1 ?? true)
+            if (printMask?.BayerFlamsteed ?? true)
             {
-                sb.AppendItem(item.UnknownString1, "UnknownString1");
+                sb.AppendItem(item.BayerFlamsteed, "BayerFlamsteed");
             }
-            if (printMask?.UnknownString2 ?? true)
+            if (printMask?.Constellation ?? true)
             {
-                sb.AppendItem(item.UnknownString2, "UnknownString2");
+                sb.AppendItem(item.Constellation, "Constellation");
             }
             if (printMask?.CatalogueId ?? true)
             {
                 sb.AppendItem(item.CatalogueId, "CatalogueId");
             }
-            if (printMask?.UnknownString4 ?? true)
+            if (printMask?.LuminosityClass ?? true)
             {
-                sb.AppendItem(item.UnknownString4, "UnknownString4");
+                sb.AppendItem(item.LuminosityClass, "LuminosityClass");
             }
-            if (printMask?.UnknownString5 ?? true)
+            if (printMask?.ProperMotionDecRadians ?? true)
             {
-                sb.AppendItem(item.UnknownString5, "UnknownString5");
+                sb.AppendItem(item.ProperMotionDecRadians, "ProperMotionDecRadians");
             }
-            if (printMask?.UnknownString6 ?? true)
+            if (printMask?.ProperMotionRaRadians ?? true)
             {
-                sb.AppendItem(item.UnknownString6, "UnknownString6");
+                sb.AppendItem(item.ProperMotionRaRadians, "ProperMotionRaRadians");
             }
-            if (printMask?.UnknownString7 ?? true)
+            if (printMask?.Special ?? true)
             {
-                sb.AppendItem(item.UnknownString7, "UnknownString7");
+                sb.AppendItem(item.Special, "Special");
             }
             if (printMask?.SpectralClass ?? true)
             {
                 sb.AppendItem(item.SpectralClass, "SpectralClass");
             }
-            if (printMask?.UnknownString9 ?? true)
+            if (printMask?.Base ?? true)
             {
-                sb.AppendItem(item.UnknownString9, "UnknownString9");
+                sb.AppendItem(item.Base, "Base");
             }
-            if (printMask?.UnknownString10 ?? true)
+            if (printMask?.Type ?? true)
             {
-                sb.AppendItem(item.UnknownString10, "UnknownString10");
+                sb.AppendItem(item.Type, "Type");
             }
-            if (printMask?.UnknownString11 ?? true)
+            if (printMask?.Variable ?? true)
             {
-                sb.AppendItem(item.UnknownString11, "UnknownString11");
+                sb.AppendItem(item.Variable, "Variable");
             }
-            if (printMask?.UnknownString12 ?? true)
+            if (printMask?.VelocityX ?? true)
             {
-                sb.AppendItem(item.UnknownString12, "UnknownString12");
+                sb.AppendItem(item.VelocityX, "VelocityX");
             }
-            if (printMask?.UnknownString13 ?? true)
+            if (printMask?.VelocityY ?? true)
             {
-                sb.AppendItem(item.UnknownString13, "UnknownString13");
+                sb.AppendItem(item.VelocityY, "VelocityY");
             }
-            if (printMask?.UnknownString14 ?? true)
+            if (printMask?.VelocityZ ?? true)
             {
-                sb.AppendItem(item.UnknownString14, "UnknownString14");
+                sb.AppendItem(item.VelocityZ, "VelocityZ");
             }
             if (printMask?.Magnitude ?? true)
             {
                 sb.AppendItem(item.Magnitude, "Magnitude");
             }
-            if (printMask?.Unknown1 ?? true)
+            if (printMask?.AuDist ?? true)
             {
-                sb.AppendItem(item.Unknown1, "Unknown1");
+                sb.AppendItem(item.AuDist, "AuDist");
             }
-            if (printMask?.Unknown2 ?? true)
+            if (printMask?.ColorIndex ?? true)
             {
-                sb.AppendItem(item.Unknown2, "Unknown2");
+                sb.AppendItem(item.ColorIndex, "ColorIndex");
             }
-            if (printMask?.Unknown3 ?? true)
+            if (printMask?.CompDist ?? true)
             {
-                sb.AppendItem(item.Unknown3, "Unknown3");
+                sb.AppendItem(item.CompDist, "CompDist");
             }
-            if (printMask?.Unknown4 ?? true)
+            if (printMask?.Declination ?? true)
             {
-                sb.AppendItem(item.Unknown4, "Unknown4");
+                sb.AppendItem(item.Declination, "Declination");
             }
-            if (printMask?.Unknown5 ?? true)
+            if (printMask?.DeclinationRadians ?? true)
             {
-                sb.AppendItem(item.Unknown5, "Unknown5");
+                sb.AppendItem(item.DeclinationRadians, "DeclinationRadians");
             }
-            if (printMask?.Unknown6 ?? true)
+            if (printMask?.Distance ?? true)
             {
-                sb.AppendItem(item.Unknown6, "Unknown6");
+                sb.AppendItem(item.Distance, "Distance");
             }
-            if (printMask?.Unknown7 ?? true)
+            if (printMask?.InnerCHZ ?? true)
             {
-                sb.AppendItem(item.Unknown7, "Unknown7");
+                sb.AppendItem(item.InnerCHZ, "InnerCHZ");
             }
             if (printMask?.InnerHabitableZone ?? true)
             {
                 sb.AppendItem(item.InnerHabitableZone, "InnerHabitableZone");
             }
-            if (printMask?.Unknown9 ?? true)
+            if (printMask?.Luminosity ?? true)
             {
-                sb.AppendItem(item.Unknown9, "Unknown9");
+                sb.AppendItem(item.Luminosity, "Luminosity");
             }
-            if (printMask?.Unknown10 ?? true)
+            if (printMask?.ApparentMagnitude ?? true)
             {
-                sb.AppendItem(item.Unknown10, "Unknown10");
+                sb.AppendItem(item.ApparentMagnitude, "ApparentMagnitude");
             }
-            if (printMask?.Unknown11 ?? true)
+            if (printMask?.OuterCHZ ?? true)
             {
-                sb.AppendItem(item.Unknown11, "Unknown11");
+                sb.AppendItem(item.OuterCHZ, "OuterCHZ");
             }
             if (printMask?.OuterHabitableZone ?? true)
             {
                 sb.AppendItem(item.OuterHabitableZone, "OuterHabitableZone");
             }
-            if (printMask?.Unknown13 ?? true)
+            if (printMask?.ProperMotionDec ?? true)
             {
-                sb.AppendItem(item.Unknown13, "Unknown13");
+                sb.AppendItem(item.ProperMotionDec, "ProperMotionDec");
             }
-            if (printMask?.Unknown14 ?? true)
+            if (printMask?.ProperMotionRa ?? true)
             {
-                sb.AppendItem(item.Unknown14, "Unknown14");
+                sb.AppendItem(item.ProperMotionRa, "ProperMotionRa");
             }
-            if (printMask?.Unknown15 ?? true)
+            if (printMask?.RightAscension ?? true)
             {
-                sb.AppendItem(item.Unknown15, "Unknown15");
+                sb.AppendItem(item.RightAscension, "RightAscension");
             }
-            if (printMask?.Unknown16 ?? true)
+            if (printMask?.RightAscensionRadians ?? true)
             {
-                sb.AppendItem(item.Unknown16, "Unknown16");
+                sb.AppendItem(item.RightAscensionRadians, "RightAscensionRadians");
             }
-            if (printMask?.Unknown17 ?? true)
+            if (printMask?.RadialVelocity ?? true)
             {
-                sb.AppendItem(item.Unknown17, "Unknown17");
+                sb.AppendItem(item.RadialVelocity, "RadialVelocity");
             }
-            if (printMask?.Unknown18 ?? true)
+            if (printMask?.VariableMin ?? true)
             {
-                sb.AppendItem(item.Unknown18, "Unknown18");
+                sb.AppendItem(item.VariableMin, "VariableMin");
             }
-            if (printMask?.Unknown19 ?? true)
+            if (printMask?.VariableMax ?? true)
             {
-                sb.AppendItem(item.Unknown19, "Unknown19");
+                sb.AppendItem(item.VariableMax, "VariableMax");
             }
-            if (printMask?.Unknown20 ?? true)
+            if (printMask?.Comp ?? true)
             {
-                sb.AppendItem(item.Unknown20, "Unknown20");
+                sb.AppendItem(item.Comp, "Comp");
             }
-            if (printMask?.Unknown21 ?? true)
+            if (printMask?.Comp2 ?? true)
             {
-                sb.AppendItem(item.Unknown21, "Unknown21");
+                sb.AppendItem(item.Comp2, "Comp2");
             }
-            if (printMask?.Unknown22 ?? true)
+            if (printMask?.CompPrimary ?? true)
             {
-                sb.AppendItem(item.Unknown22, "Unknown22");
+                sb.AppendItem(item.CompPrimary, "CompPrimary");
             }
-            if (printMask?.Unknown23 ?? true)
+            if (printMask?.Flamsteed ?? true)
             {
-                sb.AppendItem(item.Unknown23, "Unknown23");
+                sb.AppendItem(item.Flamsteed, "Flamsteed");
             }
-            if (printMask?.Unknown24 ?? true)
+            if (printMask?.HD ?? true)
             {
-                sb.AppendItem(item.Unknown24, "Unknown24");
+                sb.AppendItem(item.HD, "HD");
             }
             if (printMask?.HIP ?? true)
             {
                 sb.AppendItem(item.HIP, "HIP");
             }
-            if (printMask?.Unknown26 ?? true)
+            if (printMask?.HR ?? true)
             {
-                sb.AppendItem(item.Unknown26, "Unknown26");
+                sb.AppendItem(item.HR, "HR");
             }
             if (printMask?.TemperatureInK ?? true)
             {
@@ -2561,173 +2561,173 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString0) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Bayer) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString0, rhs.UnknownString0)) return false;
+                if (!string.Equals(lhs.Bayer, rhs.Bayer)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.BayerFlamsteed) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString1, rhs.UnknownString1)) return false;
+                if (!string.Equals(lhs.BayerFlamsteed, rhs.BayerFlamsteed)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Constellation) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString2, rhs.UnknownString2)) return false;
+                if (!string.Equals(lhs.Constellation, rhs.Constellation)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CatalogueId) ?? true))
             {
                 if (!string.Equals(lhs.CatalogueId, rhs.CatalogueId)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.LuminosityClass) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString4, rhs.UnknownString4)) return false;
+                if (!string.Equals(lhs.LuminosityClass, rhs.LuminosityClass)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString5) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ProperMotionDecRadians) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString5, rhs.UnknownString5)) return false;
+                if (!string.Equals(lhs.ProperMotionDecRadians, rhs.ProperMotionDecRadians)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString6) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ProperMotionRaRadians) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString6, rhs.UnknownString6)) return false;
+                if (!string.Equals(lhs.ProperMotionRaRadians, rhs.ProperMotionRaRadians)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString7) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Special) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString7, rhs.UnknownString7)) return false;
+                if (!string.Equals(lhs.Special, rhs.Special)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.SpectralClass) ?? true))
             {
                 if (!string.Equals(lhs.SpectralClass, rhs.SpectralClass)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString9) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Base) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString9, rhs.UnknownString9)) return false;
+                if (!string.Equals(lhs.Base, rhs.Base)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString10) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Type) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString10, rhs.UnknownString10)) return false;
+                if (!string.Equals(lhs.Type, rhs.Type)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString11) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Variable) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString11, rhs.UnknownString11)) return false;
+                if (!string.Equals(lhs.Variable, rhs.Variable)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString12) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VelocityX) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString12, rhs.UnknownString12)) return false;
+                if (!string.Equals(lhs.VelocityX, rhs.VelocityX)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString13) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VelocityY) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString13, rhs.UnknownString13)) return false;
+                if (!string.Equals(lhs.VelocityY, rhs.VelocityY)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString14) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VelocityZ) ?? true))
             {
-                if (!string.Equals(lhs.UnknownString14, rhs.UnknownString14)) return false;
+                if (!string.Equals(lhs.VelocityZ, rhs.VelocityZ)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Magnitude) ?? true))
             {
                 if (!lhs.Magnitude.EqualsWithin(rhs.Magnitude)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.AuDist) ?? true))
             {
-                if (lhs.Unknown1 != rhs.Unknown1) return false;
+                if (!lhs.AuDist.EqualsWithin(rhs.AuDist)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ColorIndex) ?? true))
             {
-                if (lhs.Unknown2 != rhs.Unknown2) return false;
+                if (!lhs.ColorIndex.EqualsWithin(rhs.ColorIndex)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown3) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompDist) ?? true))
             {
-                if (lhs.Unknown3 != rhs.Unknown3) return false;
+                if (!lhs.CompDist.EqualsWithin(rhs.CompDist)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown4) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Declination) ?? true))
             {
-                if (lhs.Unknown4 != rhs.Unknown4) return false;
+                if (!lhs.Declination.EqualsWithin(rhs.Declination)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown5) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.DeclinationRadians) ?? true))
             {
-                if (lhs.Unknown5 != rhs.Unknown5) return false;
+                if (!lhs.DeclinationRadians.EqualsWithin(rhs.DeclinationRadians)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown6) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Distance) ?? true))
             {
-                if (lhs.Unknown6 != rhs.Unknown6) return false;
+                if (!lhs.Distance.EqualsWithin(rhs.Distance)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown7) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.InnerCHZ) ?? true))
             {
-                if (lhs.Unknown7 != rhs.Unknown7) return false;
+                if (!lhs.InnerCHZ.EqualsWithin(rhs.InnerCHZ)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.InnerHabitableZone) ?? true))
             {
                 if (!lhs.InnerHabitableZone.EqualsWithin(rhs.InnerHabitableZone)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown9) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Luminosity) ?? true))
             {
-                if (lhs.Unknown9 != rhs.Unknown9) return false;
+                if (!lhs.Luminosity.EqualsWithin(rhs.Luminosity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown10) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ApparentMagnitude) ?? true))
             {
-                if (lhs.Unknown10 != rhs.Unknown10) return false;
+                if (!lhs.ApparentMagnitude.EqualsWithin(rhs.ApparentMagnitude)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown11) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.OuterCHZ) ?? true))
             {
-                if (lhs.Unknown11 != rhs.Unknown11) return false;
+                if (!lhs.OuterCHZ.EqualsWithin(rhs.OuterCHZ)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.OuterHabitableZone) ?? true))
             {
                 if (!lhs.OuterHabitableZone.EqualsWithin(rhs.OuterHabitableZone)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown13) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ProperMotionDec) ?? true))
             {
-                if (lhs.Unknown13 != rhs.Unknown13) return false;
+                if (!lhs.ProperMotionDec.EqualsWithin(rhs.ProperMotionDec)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown14) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ProperMotionRa) ?? true))
             {
-                if (lhs.Unknown14 != rhs.Unknown14) return false;
+                if (!lhs.ProperMotionRa.EqualsWithin(rhs.ProperMotionRa)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown15) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.RightAscension) ?? true))
             {
-                if (lhs.Unknown15 != rhs.Unknown15) return false;
+                if (!lhs.RightAscension.EqualsWithin(rhs.RightAscension)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown16) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.RightAscensionRadians) ?? true))
             {
-                if (lhs.Unknown16 != rhs.Unknown16) return false;
+                if (!lhs.RightAscensionRadians.EqualsWithin(rhs.RightAscensionRadians)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown17) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.RadialVelocity) ?? true))
             {
-                if (lhs.Unknown17 != rhs.Unknown17) return false;
+                if (!lhs.RadialVelocity.EqualsWithin(rhs.RadialVelocity)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown18) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VariableMin) ?? true))
             {
-                if (lhs.Unknown18 != rhs.Unknown18) return false;
+                if (!lhs.VariableMin.EqualsWithin(rhs.VariableMin)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown19) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VariableMax) ?? true))
             {
-                if (lhs.Unknown19 != rhs.Unknown19) return false;
+                if (!lhs.VariableMax.EqualsWithin(rhs.VariableMax)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown20) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Comp) ?? true))
             {
-                if (lhs.Unknown20 != rhs.Unknown20) return false;
+                if (lhs.Comp != rhs.Comp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown21) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Comp2) ?? true))
             {
-                if (lhs.Unknown21 != rhs.Unknown21) return false;
+                if (lhs.Comp2 != rhs.Comp2) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown22) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompPrimary) ?? true))
             {
-                if (lhs.Unknown22 != rhs.Unknown22) return false;
+                if (lhs.CompPrimary != rhs.CompPrimary) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown23) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Flamsteed) ?? true))
             {
-                if (lhs.Unknown23 != rhs.Unknown23) return false;
+                if (lhs.Flamsteed != rhs.Flamsteed) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown24) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.HD) ?? true))
             {
-                if (lhs.Unknown24 != rhs.Unknown24) return false;
+                if (lhs.HD != rhs.HD) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.HIP) ?? true))
             {
                 if (lhs.HIP != rhs.HIP) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown26) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.HR) ?? true))
             {
-                if (lhs.Unknown26 != rhs.Unknown26) return false;
+                if (lhs.HR != rhs.HR) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.TemperatureInK) ?? true))
             {
@@ -2739,48 +2739,48 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IStarGalaxyTableRowGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.UnknownString0);
-            hash.Add(item.UnknownString1);
-            hash.Add(item.UnknownString2);
+            hash.Add(item.Bayer);
+            hash.Add(item.BayerFlamsteed);
+            hash.Add(item.Constellation);
             hash.Add(item.CatalogueId);
-            hash.Add(item.UnknownString4);
-            hash.Add(item.UnknownString5);
-            hash.Add(item.UnknownString6);
-            hash.Add(item.UnknownString7);
+            hash.Add(item.LuminosityClass);
+            hash.Add(item.ProperMotionDecRadians);
+            hash.Add(item.ProperMotionRaRadians);
+            hash.Add(item.Special);
             hash.Add(item.SpectralClass);
-            hash.Add(item.UnknownString9);
-            hash.Add(item.UnknownString10);
-            hash.Add(item.UnknownString11);
-            hash.Add(item.UnknownString12);
-            hash.Add(item.UnknownString13);
-            hash.Add(item.UnknownString14);
+            hash.Add(item.Base);
+            hash.Add(item.Type);
+            hash.Add(item.Variable);
+            hash.Add(item.VelocityX);
+            hash.Add(item.VelocityY);
+            hash.Add(item.VelocityZ);
             hash.Add(item.Magnitude);
-            hash.Add(item.Unknown1);
-            hash.Add(item.Unknown2);
-            hash.Add(item.Unknown3);
-            hash.Add(item.Unknown4);
-            hash.Add(item.Unknown5);
-            hash.Add(item.Unknown6);
-            hash.Add(item.Unknown7);
+            hash.Add(item.AuDist);
+            hash.Add(item.ColorIndex);
+            hash.Add(item.CompDist);
+            hash.Add(item.Declination);
+            hash.Add(item.DeclinationRadians);
+            hash.Add(item.Distance);
+            hash.Add(item.InnerCHZ);
             hash.Add(item.InnerHabitableZone);
-            hash.Add(item.Unknown9);
-            hash.Add(item.Unknown10);
-            hash.Add(item.Unknown11);
+            hash.Add(item.Luminosity);
+            hash.Add(item.ApparentMagnitude);
+            hash.Add(item.OuterCHZ);
             hash.Add(item.OuterHabitableZone);
-            hash.Add(item.Unknown13);
-            hash.Add(item.Unknown14);
-            hash.Add(item.Unknown15);
-            hash.Add(item.Unknown16);
-            hash.Add(item.Unknown17);
-            hash.Add(item.Unknown18);
-            hash.Add(item.Unknown19);
-            hash.Add(item.Unknown20);
-            hash.Add(item.Unknown21);
-            hash.Add(item.Unknown22);
-            hash.Add(item.Unknown23);
-            hash.Add(item.Unknown24);
+            hash.Add(item.ProperMotionDec);
+            hash.Add(item.ProperMotionRa);
+            hash.Add(item.RightAscension);
+            hash.Add(item.RightAscensionRadians);
+            hash.Add(item.RadialVelocity);
+            hash.Add(item.VariableMin);
+            hash.Add(item.VariableMax);
+            hash.Add(item.Comp);
+            hash.Add(item.Comp2);
+            hash.Add(item.CompPrimary);
+            hash.Add(item.Flamsteed);
+            hash.Add(item.HD);
             hash.Add(item.HIP);
-            hash.Add(item.Unknown26);
+            hash.Add(item.HR);
             hash.Add(item.TemperatureInK);
             return hash.ToHashCode();
         }
@@ -2814,173 +2814,173 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString0) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Bayer) ?? true))
             {
-                item.UnknownString0 = rhs.UnknownString0;
+                item.Bayer = rhs.Bayer;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.BayerFlamsteed) ?? true))
             {
-                item.UnknownString1 = rhs.UnknownString1;
+                item.BayerFlamsteed = rhs.BayerFlamsteed;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Constellation) ?? true))
             {
-                item.UnknownString2 = rhs.UnknownString2;
+                item.Constellation = rhs.Constellation;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CatalogueId) ?? true))
             {
                 item.CatalogueId = rhs.CatalogueId;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.LuminosityClass) ?? true))
             {
-                item.UnknownString4 = rhs.UnknownString4;
+                item.LuminosityClass = rhs.LuminosityClass;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString5) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ProperMotionDecRadians) ?? true))
             {
-                item.UnknownString5 = rhs.UnknownString5;
+                item.ProperMotionDecRadians = rhs.ProperMotionDecRadians;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString6) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ProperMotionRaRadians) ?? true))
             {
-                item.UnknownString6 = rhs.UnknownString6;
+                item.ProperMotionRaRadians = rhs.ProperMotionRaRadians;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString7) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Special) ?? true))
             {
-                item.UnknownString7 = rhs.UnknownString7;
+                item.Special = rhs.Special;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.SpectralClass) ?? true))
             {
                 item.SpectralClass = rhs.SpectralClass;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString9) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Base) ?? true))
             {
-                item.UnknownString9 = rhs.UnknownString9;
+                item.Base = rhs.Base;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString10) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Type) ?? true))
             {
-                item.UnknownString10 = rhs.UnknownString10;
+                item.Type = rhs.Type;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString11) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Variable) ?? true))
             {
-                item.UnknownString11 = rhs.UnknownString11;
+                item.Variable = rhs.Variable;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString12) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VelocityX) ?? true))
             {
-                item.UnknownString12 = rhs.UnknownString12;
+                item.VelocityX = rhs.VelocityX;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString13) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VelocityY) ?? true))
             {
-                item.UnknownString13 = rhs.UnknownString13;
+                item.VelocityY = rhs.VelocityY;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.UnknownString14) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VelocityZ) ?? true))
             {
-                item.UnknownString14 = rhs.UnknownString14;
+                item.VelocityZ = rhs.VelocityZ;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Magnitude) ?? true))
             {
                 item.Magnitude = rhs.Magnitude;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.AuDist) ?? true))
             {
-                item.Unknown1 = rhs.Unknown1;
+                item.AuDist = rhs.AuDist;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ColorIndex) ?? true))
             {
-                item.Unknown2 = rhs.Unknown2;
+                item.ColorIndex = rhs.ColorIndex;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown3) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompDist) ?? true))
             {
-                item.Unknown3 = rhs.Unknown3;
+                item.CompDist = rhs.CompDist;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown4) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Declination) ?? true))
             {
-                item.Unknown4 = rhs.Unknown4;
+                item.Declination = rhs.Declination;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown5) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.DeclinationRadians) ?? true))
             {
-                item.Unknown5 = rhs.Unknown5;
+                item.DeclinationRadians = rhs.DeclinationRadians;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown6) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Distance) ?? true))
             {
-                item.Unknown6 = rhs.Unknown6;
+                item.Distance = rhs.Distance;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown7) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.InnerCHZ) ?? true))
             {
-                item.Unknown7 = rhs.Unknown7;
+                item.InnerCHZ = rhs.InnerCHZ;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.InnerHabitableZone) ?? true))
             {
                 item.InnerHabitableZone = rhs.InnerHabitableZone;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown9) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Luminosity) ?? true))
             {
-                item.Unknown9 = rhs.Unknown9;
+                item.Luminosity = rhs.Luminosity;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown10) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ApparentMagnitude) ?? true))
             {
-                item.Unknown10 = rhs.Unknown10;
+                item.ApparentMagnitude = rhs.ApparentMagnitude;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown11) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.OuterCHZ) ?? true))
             {
-                item.Unknown11 = rhs.Unknown11;
+                item.OuterCHZ = rhs.OuterCHZ;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.OuterHabitableZone) ?? true))
             {
                 item.OuterHabitableZone = rhs.OuterHabitableZone;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown13) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ProperMotionDec) ?? true))
             {
-                item.Unknown13 = rhs.Unknown13;
+                item.ProperMotionDec = rhs.ProperMotionDec;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown14) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ProperMotionRa) ?? true))
             {
-                item.Unknown14 = rhs.Unknown14;
+                item.ProperMotionRa = rhs.ProperMotionRa;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown15) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.RightAscension) ?? true))
             {
-                item.Unknown15 = rhs.Unknown15;
+                item.RightAscension = rhs.RightAscension;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown16) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.RightAscensionRadians) ?? true))
             {
-                item.Unknown16 = rhs.Unknown16;
+                item.RightAscensionRadians = rhs.RightAscensionRadians;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown17) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.RadialVelocity) ?? true))
             {
-                item.Unknown17 = rhs.Unknown17;
+                item.RadialVelocity = rhs.RadialVelocity;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown18) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VariableMin) ?? true))
             {
-                item.Unknown18 = rhs.Unknown18;
+                item.VariableMin = rhs.VariableMin;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown19) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.VariableMax) ?? true))
             {
-                item.Unknown19 = rhs.Unknown19;
+                item.VariableMax = rhs.VariableMax;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown20) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Comp) ?? true))
             {
-                item.Unknown20 = rhs.Unknown20;
+                item.Comp = rhs.Comp;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown21) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Comp2) ?? true))
             {
-                item.Unknown21 = rhs.Unknown21;
+                item.Comp2 = rhs.Comp2;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown22) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompPrimary) ?? true))
             {
-                item.Unknown22 = rhs.Unknown22;
+                item.CompPrimary = rhs.CompPrimary;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown23) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Flamsteed) ?? true))
             {
-                item.Unknown23 = rhs.Unknown23;
+                item.Flamsteed = rhs.Flamsteed;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown24) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.HD) ?? true))
             {
-                item.Unknown24 = rhs.Unknown24;
+                item.HD = rhs.HD;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.HIP) ?? true))
             {
                 item.HIP = rhs.HIP;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Unknown26) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.HR) ?? true))
             {
-                item.Unknown26 = rhs.Unknown26;
+                item.HR = rhs.HR;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.TemperatureInK) ?? true))
             {
@@ -3096,15 +3096,15 @@ namespace Mutagen.Bethesda.Starfield
         {
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString0,
+                item: item.Bayer,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString1,
+                item: item.BayerFlamsteed,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString2,
+                item: item.Constellation,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
@@ -3112,19 +3112,19 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString4,
+                item: item.LuminosityClass,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString5,
+                item: item.ProperMotionDecRadians,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString6,
+                item: item.ProperMotionRaRadians,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString7,
+                item: item.Special,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
@@ -3132,61 +3132,95 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString9,
+                item: item.Base,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString10,
+                item: item.Type,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString11,
+                item: item.Variable,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString12,
+                item: item.VelocityX,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString13,
+                item: item.VelocityY,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.UnknownString14,
+                item: item.VelocityZ,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Magnitude);
-            writer.Write(item.Unknown1);
-            writer.Write(item.Unknown2);
-            writer.Write(item.Unknown3);
-            writer.Write(item.Unknown4);
-            writer.Write(item.Unknown5);
-            writer.Write(item.Unknown6);
-            writer.Write(item.Unknown7);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.AuDist);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.ColorIndex);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.CompDist);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Declination);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.DeclinationRadians);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Distance);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.InnerCHZ);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.InnerHabitableZone);
-            writer.Write(item.Unknown9);
-            writer.Write(item.Unknown10);
-            writer.Write(item.Unknown11);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Luminosity);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.ApparentMagnitude);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.OuterCHZ);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.OuterHabitableZone);
-            writer.Write(item.Unknown13);
-            writer.Write(item.Unknown14);
-            writer.Write(item.Unknown15);
-            writer.Write(item.Unknown16);
-            writer.Write(item.Unknown17);
-            writer.Write(item.Unknown18);
-            writer.Write(item.Unknown19);
-            writer.Write(item.Unknown20);
-            writer.Write(item.Unknown21);
-            writer.Write(item.Unknown22);
-            writer.Write(item.Unknown23);
-            writer.Write(item.Unknown24);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.ProperMotionDec);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.ProperMotionRa);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.RightAscension);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.RightAscensionRadians);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.RadialVelocity);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.VariableMin);
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.VariableMax);
+            writer.Write(item.Comp);
+            writer.Write(item.Comp2);
+            writer.Write(item.CompPrimary);
+            writer.Write(item.Flamsteed);
+            writer.Write(item.HD);
             writer.Write(item.HIP);
-            writer.Write(item.Unknown26);
+            writer.Write(item.HR);
             writer.Write(item.TemperatureInK);
         }
 
@@ -3228,20 +3262,20 @@ namespace Mutagen.Bethesda.Starfield
             IStarGalaxyTableRow item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString0");
-            item.UnknownString0 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Bayer");
+            item.Bayer = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString1");
-            item.UnknownString1 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BayerFlamsteed");
+            item.BayerFlamsteed = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString2");
-            item.UnknownString2 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Constellation");
+            item.Constellation = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
@@ -3252,26 +3286,26 @@ namespace Mutagen.Bethesda.Starfield
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString4");
-            item.UnknownString4 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LuminosityClass");
+            item.LuminosityClass = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString5");
-            item.UnknownString5 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProperMotionDecRadians");
+            item.ProperMotionDecRadians = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString6");
-            item.UnknownString6 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProperMotionRaRadians");
+            item.ProperMotionRaRadians = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString7");
-            item.UnknownString7 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Special");
+            item.Special = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
@@ -3282,38 +3316,38 @@ namespace Mutagen.Bethesda.Starfield
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString9");
-            item.UnknownString9 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Base");
+            item.Base = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString10");
-            item.UnknownString10 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
+            item.Type = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString11");
-            item.UnknownString11 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Variable");
+            item.Variable = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString12");
-            item.UnknownString12 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VelocityX");
+            item.VelocityX = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString13");
-            item.UnknownString13 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VelocityY");
+            item.VelocityY = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownString14");
-            item.UnknownString14 = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VelocityZ");
+            item.VelocityZ = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
@@ -3321,83 +3355,83 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Magnitude");
             item.Magnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown1");
-            item.Unknown1 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AuDist");
+            item.AuDist = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorIndex");
+            item.ColorIndex = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
-            item.Unknown3 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CompDist");
+            item.CompDist = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown4");
-            item.Unknown4 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Declination");
+            item.Declination = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown5");
-            item.Unknown5 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DeclinationRadians");
+            item.DeclinationRadians = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown6");
-            item.Unknown6 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Distance");
+            item.Distance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown7");
-            item.Unknown7 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InnerCHZ");
+            item.InnerCHZ = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InnerHabitableZone");
             item.InnerHabitableZone = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown9");
-            item.Unknown9 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Luminosity");
+            item.Luminosity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown10");
-            item.Unknown10 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ApparentMagnitude");
+            item.ApparentMagnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown11");
-            item.Unknown11 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OuterCHZ");
+            item.OuterCHZ = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OuterHabitableZone");
             item.OuterHabitableZone = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown13");
-            item.Unknown13 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProperMotionDec");
+            item.ProperMotionDec = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown14");
-            item.Unknown14 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ProperMotionRa");
+            item.ProperMotionRa = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown15");
-            item.Unknown15 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RightAscension");
+            item.RightAscension = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown16");
-            item.Unknown16 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RightAscensionRadians");
+            item.RightAscensionRadians = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown17");
-            item.Unknown17 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RadialVelocity");
+            item.RadialVelocity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown18");
-            item.Unknown18 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VariableMin");
+            item.VariableMin = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown19");
-            item.Unknown19 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VariableMax");
+            item.VariableMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown20");
-            item.Unknown20 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Comp");
+            item.Comp = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown21");
-            item.Unknown21 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Comp2");
+            item.Comp2 = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown22");
-            item.Unknown22 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CompPrimary");
+            item.CompPrimary = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown23");
-            item.Unknown23 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flamsteed");
+            item.Flamsteed = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown24");
-            item.Unknown24 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HD");
+            item.HD = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HIP");
             item.HIP = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown26");
-            item.Unknown26 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "HR");
+            item.HR = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TemperatureInK");
             item.TemperatureInK = frame.ReadUInt32();
@@ -3467,94 +3501,94 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        #region UnknownString0
-        public String UnknownString0 => BinaryStringUtility.ParsePrependedString(_structData.Slice(0x0), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString0EndingPos;
+        #region Bayer
+        public String Bayer => BinaryStringUtility.ParsePrependedString(_structData.Slice(0x0), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int BayerEndingPos;
         #endregion
-        #region UnknownString1
-        public String UnknownString1 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString0EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString1EndingPos;
+        #region BayerFlamsteed
+        public String BayerFlamsteed => BinaryStringUtility.ParsePrependedString(_structData.Slice(BayerEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int BayerFlamsteedEndingPos;
         #endregion
-        #region UnknownString2
-        public String UnknownString2 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString1EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString2EndingPos;
+        #region Constellation
+        public String Constellation => BinaryStringUtility.ParsePrependedString(_structData.Slice(BayerFlamsteedEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int ConstellationEndingPos;
         #endregion
         #region CatalogueId
-        public String CatalogueId => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString2EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        public String CatalogueId => BinaryStringUtility.ParsePrependedString(_structData.Slice(ConstellationEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
         protected int CatalogueIdEndingPos;
         #endregion
-        #region UnknownString4
-        public String UnknownString4 => BinaryStringUtility.ParsePrependedString(_structData.Slice(CatalogueIdEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString4EndingPos;
+        #region LuminosityClass
+        public String LuminosityClass => BinaryStringUtility.ParsePrependedString(_structData.Slice(CatalogueIdEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int LuminosityClassEndingPos;
         #endregion
-        #region UnknownString5
-        public String UnknownString5 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString4EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString5EndingPos;
+        #region ProperMotionDecRadians
+        public String ProperMotionDecRadians => BinaryStringUtility.ParsePrependedString(_structData.Slice(LuminosityClassEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int ProperMotionDecRadiansEndingPos;
         #endregion
-        #region UnknownString6
-        public String UnknownString6 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString5EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString6EndingPos;
+        #region ProperMotionRaRadians
+        public String ProperMotionRaRadians => BinaryStringUtility.ParsePrependedString(_structData.Slice(ProperMotionDecRadiansEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int ProperMotionRaRadiansEndingPos;
         #endregion
-        #region UnknownString7
-        public String UnknownString7 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString6EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString7EndingPos;
+        #region Special
+        public String Special => BinaryStringUtility.ParsePrependedString(_structData.Slice(ProperMotionRaRadiansEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int SpecialEndingPos;
         #endregion
         #region SpectralClass
-        public String SpectralClass => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString7EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        public String SpectralClass => BinaryStringUtility.ParsePrependedString(_structData.Slice(SpecialEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
         protected int SpectralClassEndingPos;
         #endregion
-        #region UnknownString9
-        public String UnknownString9 => BinaryStringUtility.ParsePrependedString(_structData.Slice(SpectralClassEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString9EndingPos;
+        #region Base
+        public String Base => BinaryStringUtility.ParsePrependedString(_structData.Slice(SpectralClassEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int BaseEndingPos;
         #endregion
-        #region UnknownString10
-        public String UnknownString10 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString9EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString10EndingPos;
+        #region Type
+        public String Type => BinaryStringUtility.ParsePrependedString(_structData.Slice(BaseEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int TypeEndingPos;
         #endregion
-        #region UnknownString11
-        public String UnknownString11 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString10EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString11EndingPos;
+        #region Variable
+        public String Variable => BinaryStringUtility.ParsePrependedString(_structData.Slice(TypeEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int VariableEndingPos;
         #endregion
-        #region UnknownString12
-        public String UnknownString12 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString11EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString12EndingPos;
+        #region VelocityX
+        public String VelocityX => BinaryStringUtility.ParsePrependedString(_structData.Slice(VariableEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int VelocityXEndingPos;
         #endregion
-        #region UnknownString13
-        public String UnknownString13 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString12EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString13EndingPos;
+        #region VelocityY
+        public String VelocityY => BinaryStringUtility.ParsePrependedString(_structData.Slice(VelocityXEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int VelocityYEndingPos;
         #endregion
-        #region UnknownString14
-        public String UnknownString14 => BinaryStringUtility.ParsePrependedString(_structData.Slice(UnknownString13EndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int UnknownString14EndingPos;
+        #region VelocityZ
+        public String VelocityZ => BinaryStringUtility.ParsePrependedString(_structData.Slice(VelocityYEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int VelocityZEndingPos;
         #endregion
-        public Single Magnitude => _structData.Slice(UnknownString14EndingPos, 0x4).Float();
-        public UInt32 Unknown1 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x4, 0x4));
-        public UInt32 Unknown2 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x8, 0x4));
-        public UInt32 Unknown3 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0xC, 0x4));
-        public UInt32 Unknown4 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x10, 0x4));
-        public UInt32 Unknown5 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x14, 0x4));
-        public UInt32 Unknown6 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x18, 0x4));
-        public UInt32 Unknown7 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x1C, 0x4));
-        public Single InnerHabitableZone => _structData.Slice(UnknownString14EndingPos + 0x20, 0x4).Float();
-        public UInt32 Unknown9 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x24, 0x4));
-        public UInt32 Unknown10 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x28, 0x4));
-        public UInt32 Unknown11 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x2C, 0x4));
-        public Single OuterHabitableZone => _structData.Slice(UnknownString14EndingPos + 0x30, 0x4).Float();
-        public UInt32 Unknown13 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x34, 0x4));
-        public UInt32 Unknown14 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x38, 0x4));
-        public UInt32 Unknown15 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x3C, 0x4));
-        public UInt32 Unknown16 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x40, 0x4));
-        public UInt32 Unknown17 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x44, 0x4));
-        public UInt32 Unknown18 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x48, 0x4));
-        public UInt32 Unknown19 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x4C, 0x4));
-        public UInt32 Unknown20 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x50, 0x4));
-        public UInt32 Unknown21 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x54, 0x4));
-        public UInt32 Unknown22 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x58, 0x4));
-        public UInt32 Unknown23 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x5C, 0x4));
-        public UInt32 Unknown24 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x60, 0x4));
-        public UInt32 HIP => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x64, 0x4));
-        public UInt32 Unknown26 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x68, 0x4));
-        public UInt32 TemperatureInK => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(UnknownString14EndingPos + 0x6C, 0x4));
+        public Single Magnitude => _structData.Slice(VelocityZEndingPos, 0x4).Float();
+        public Single AuDist => _structData.Slice(VelocityZEndingPos + 0x4, 0x4).Float();
+        public Single ColorIndex => _structData.Slice(VelocityZEndingPos + 0x8, 0x4).Float();
+        public Single CompDist => _structData.Slice(VelocityZEndingPos + 0xC, 0x4).Float();
+        public Single Declination => _structData.Slice(VelocityZEndingPos + 0x10, 0x4).Float();
+        public Single DeclinationRadians => _structData.Slice(VelocityZEndingPos + 0x14, 0x4).Float();
+        public Single Distance => _structData.Slice(VelocityZEndingPos + 0x18, 0x4).Float();
+        public Single InnerCHZ => _structData.Slice(VelocityZEndingPos + 0x1C, 0x4).Float();
+        public Single InnerHabitableZone => _structData.Slice(VelocityZEndingPos + 0x20, 0x4).Float();
+        public Single Luminosity => _structData.Slice(VelocityZEndingPos + 0x24, 0x4).Float();
+        public Single ApparentMagnitude => _structData.Slice(VelocityZEndingPos + 0x28, 0x4).Float();
+        public Single OuterCHZ => _structData.Slice(VelocityZEndingPos + 0x2C, 0x4).Float();
+        public Single OuterHabitableZone => _structData.Slice(VelocityZEndingPos + 0x30, 0x4).Float();
+        public Single ProperMotionDec => _structData.Slice(VelocityZEndingPos + 0x34, 0x4).Float();
+        public Single ProperMotionRa => _structData.Slice(VelocityZEndingPos + 0x38, 0x4).Float();
+        public Single RightAscension => _structData.Slice(VelocityZEndingPos + 0x3C, 0x4).Float();
+        public Single RightAscensionRadians => _structData.Slice(VelocityZEndingPos + 0x40, 0x4).Float();
+        public Single RadialVelocity => _structData.Slice(VelocityZEndingPos + 0x44, 0x4).Float();
+        public Single VariableMin => _structData.Slice(VelocityZEndingPos + 0x48, 0x4).Float();
+        public Single VariableMax => _structData.Slice(VelocityZEndingPos + 0x4C, 0x4).Float();
+        public UInt32 Comp => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x50, 0x4));
+        public UInt32 Comp2 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x54, 0x4));
+        public UInt32 CompPrimary => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x58, 0x4));
+        public UInt32 Flamsteed => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x5C, 0x4));
+        public UInt32 HD => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x60, 0x4));
+        public UInt32 HIP => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x64, 0x4));
+        public UInt32 HR => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x68, 0x4));
+        public UInt32 TemperatureInK => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x6C, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -3575,21 +3609,21 @@ namespace Mutagen.Bethesda.Starfield
             StarGalaxyTableRowBinaryOverlay ret,
             BinaryOverlayFactoryPackage package)
         {
-            ret.UnknownString0EndingPos = BinaryPrimitives.ReadInt32LittleEndian(ret._structData) + 4;
-            ret.UnknownString1EndingPos = ret.UnknownString0EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString0EndingPos)) + 4;
-            ret.UnknownString2EndingPos = ret.UnknownString1EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString1EndingPos)) + 4;
-            ret.CatalogueIdEndingPos = ret.UnknownString2EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString2EndingPos)) + 4;
-            ret.UnknownString4EndingPos = ret.CatalogueIdEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.CatalogueIdEndingPos)) + 4;
-            ret.UnknownString5EndingPos = ret.UnknownString4EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString4EndingPos)) + 4;
-            ret.UnknownString6EndingPos = ret.UnknownString5EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString5EndingPos)) + 4;
-            ret.UnknownString7EndingPos = ret.UnknownString6EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString6EndingPos)) + 4;
-            ret.SpectralClassEndingPos = ret.UnknownString7EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString7EndingPos)) + 4;
-            ret.UnknownString9EndingPos = ret.SpectralClassEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.SpectralClassEndingPos)) + 4;
-            ret.UnknownString10EndingPos = ret.UnknownString9EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString9EndingPos)) + 4;
-            ret.UnknownString11EndingPos = ret.UnknownString10EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString10EndingPos)) + 4;
-            ret.UnknownString12EndingPos = ret.UnknownString11EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString11EndingPos)) + 4;
-            ret.UnknownString13EndingPos = ret.UnknownString12EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString12EndingPos)) + 4;
-            ret.UnknownString14EndingPos = ret.UnknownString13EndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.UnknownString13EndingPos)) + 4;
+            ret.BayerEndingPos = BinaryPrimitives.ReadInt32LittleEndian(ret._structData) + 4;
+            ret.BayerFlamsteedEndingPos = ret.BayerEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.BayerEndingPos)) + 4;
+            ret.ConstellationEndingPos = ret.BayerFlamsteedEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.BayerFlamsteedEndingPos)) + 4;
+            ret.CatalogueIdEndingPos = ret.ConstellationEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.ConstellationEndingPos)) + 4;
+            ret.LuminosityClassEndingPos = ret.CatalogueIdEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.CatalogueIdEndingPos)) + 4;
+            ret.ProperMotionDecRadiansEndingPos = ret.LuminosityClassEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.LuminosityClassEndingPos)) + 4;
+            ret.ProperMotionRaRadiansEndingPos = ret.ProperMotionDecRadiansEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.ProperMotionDecRadiansEndingPos)) + 4;
+            ret.SpecialEndingPos = ret.ProperMotionRaRadiansEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.ProperMotionRaRadiansEndingPos)) + 4;
+            ret.SpectralClassEndingPos = ret.SpecialEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.SpecialEndingPos)) + 4;
+            ret.BaseEndingPos = ret.SpectralClassEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.SpectralClassEndingPos)) + 4;
+            ret.TypeEndingPos = ret.BaseEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.BaseEndingPos)) + 4;
+            ret.VariableEndingPos = ret.TypeEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.TypeEndingPos)) + 4;
+            ret.VelocityXEndingPos = ret.VariableEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.VariableEndingPos)) + 4;
+            ret.VelocityYEndingPos = ret.VelocityXEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.VelocityXEndingPos)) + 4;
+            ret.VelocityZEndingPos = ret.VelocityYEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.VelocityYEndingPos)) + 4;
         }
 
         public static IStarGalaxyTableRowGetter StarGalaxyTableRowFactory(

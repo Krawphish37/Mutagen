@@ -18,9 +18,14 @@
       <FormLink name="Action" recordType="ATAC" refName="ActionRecord" />
       <Bool name="UseActorAnimationAction" recordType="SHRT" boolAsMarker="True" />
       <Bool name="AnimationHoldEvent" recordType="PLRL" boolAsMarker="True" />
+      <!-- ACEP: the Creation Kit's "Animation Scene Action" window shows it as the radio button "PCAP" (performance
+           capture). The game preloads the action's file for it (+9B94F0, +9B9230), and with Animation Only Movement
+           the action plays nothing and only marks the actor as moved by its animation (+9B8570). This version of
+           the Creation Kit cannot set it. In no plugin in Data.
+           DTGT: written by the Creation Kit only with ACEP, right after it; there it is the ID of another action
+           of the same scene (CK +18BF560). The game never reads it (roundtrip/overnight/uk-d). -->
+      <Bool name="IsPcap" recordType="ACEP" boolAsMarker="True" />
       <Int32 name="DTGT" recordType="DTGT" unknown="true" />
-      <!-- With Animation Only Movement: the action plays nothing and only marks the actor as moved by its animation -->
-      <Bool name="OnlySetAnimationDrivenMovement" recordType="ACEP" boolAsMarker="True" />
     </Fields>
   </Object>
 </Loqui>

@@ -29,7 +29,9 @@ partial class Furniture
     [Flags]
     public enum Flag
     {
-        Unknown0 = 0x0001,
+        // FNAM is the activator's flag word; bit 0 is the Activator window's "Non-Planar", which the Furniture window
+        // lacks, so the Creation Kit always saves 0
+        NonPlanar = 0x0001,
         IgnoredBySandbox = 0x0002,
     }
     

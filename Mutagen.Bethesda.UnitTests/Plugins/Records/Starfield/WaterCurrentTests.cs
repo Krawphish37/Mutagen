@@ -37,12 +37,12 @@ public class WaterCurrentTests
         foreach (var cell in ReadBoth<ICellGetter>(bytes, f => Cell.CreateFromBinary(f), (s, p) => CellBinaryOverlay.CellFactory(s, p)))
         {
             var current = cell.WaterCurrents.ShouldHaveSingleItem();
-            current.Type.ShouldBe(3u);
-            current.Vector1.X.ShouldBe(0f);
-            current.Vector3.X.ShouldBe(125.86445f, 0.0001f);
-            current.Vector3.Y.ShouldBe(-113.60941f, 0.0001f);
-            current.Vector4.Y.ShouldBe(-1f);
-            current.Unknown4.ToArray().ShouldBe(Hex("00-00-80-3F"));
+            current.Type.ShouldBe(WaterCurrent.ZoneType.Plane);
+            current.LinearVelocity.X.ShouldBe(0f);
+            current.Shape1.X.ShouldBe(125.86445f, 0.0001f);
+            current.Shape1.Y.ShouldBe(-113.60941f, 0.0001f);
+            current.Shape2.Y.ShouldBe(-1f);
+            current.Shape2W.ShouldBe(1f);
             var written = GameConstants.Starfield.MajorRecord(Write(w => cell.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex(CellCount));
             // -0.0 (the fourth row's Z) is written back as -0.0: everything is written back as read
@@ -56,11 +56,11 @@ public class WaterCurrentTests
         foreach (var refr in ReadBoth<IPlacedObjectGetter>(Record("REFR", Hex(Ref007064)), f => PlacedObject.CreateFromBinary(f), (s, p) => PlacedObjectBinaryOverlay.PlacedObjectFactory(s, p)))
         {
             var current = refr.WaterCurrents.ShouldHaveSingleItem();
-            current.Type.ShouldBe(1u);
-            current.Vector1.X.ShouldBe(0f);
-            current.Vector3.X.ShouldBe(-24.702406f, 0.0001f);
-            current.Vector3.Y.ShouldBe(-47.907726f, 0.0001f);
-            current.Vector3.Z.ShouldBe(1f);
+            current.Type.ShouldBe(WaterCurrent.ZoneType.Circle);
+            current.LinearVelocity.X.ShouldBe(0f);
+            current.Shape1.X.ShouldBe(-24.702406f, 0.0001f);
+            current.Shape1.Y.ShouldBe(-47.907726f, 0.0001f);
+            current.Shape1.Z.ShouldBe(1f);
             var written = GameConstants.Starfield.MajorRecord(Write(w => refr.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex("03-00-00-00"));
             written.FindSubrecord(new RecordType("XWCU")).Content.ToArray().ShouldBe(Hex(Ref007064).AsSpan(0x2C, 48).ToArray());
@@ -76,10 +76,10 @@ public class WaterCurrentTests
         foreach (var cell in ReadBoth<ICellGetter>(bytes, f => Cell.CreateFromBinary(f), (s, p) => CellBinaryOverlay.CellFactory(s, p)))
         {
             cell.WaterCurrents.Count.ShouldBe(2);
-            cell.WaterCurrents[0].Type.ShouldBe(1u);
-            cell.WaterCurrents[0].Vector3.Z.ShouldBe(1f);
-            cell.WaterCurrents[1].Type.ShouldBe(3u);
-            cell.WaterCurrents[1].Vector4.Y.ShouldBe(-1f);
+            cell.WaterCurrents[0].Type.ShouldBe(WaterCurrent.ZoneType.Circle);
+            cell.WaterCurrents[0].Shape1.Z.ShouldBe(1f);
+            cell.WaterCurrents[1].Type.ShouldBe(WaterCurrent.ZoneType.Plane);
+            cell.WaterCurrents[1].Shape2.Y.ShouldBe(-1f);
             var written = GameConstants.Starfield.MajorRecord(Write(w => cell.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex("07-00-00-00"));
             written.FindSubrecord(new RecordType("XWCU")).Content.ToArray().ShouldBe(entries);
@@ -103,8 +103,8 @@ public class WaterCurrentTests
     {
         // XWCN is the number of rows: three for a type 0 or 1 entry, four for a type 2 or 3, whatever the entry holds
         var refr = new PlacedObject(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield);
-        refr.WaterCurrents.Add(new WaterCurrent { Type = 1 });
-        refr.WaterCurrents.Add(new WaterCurrent { Type = 3 });
+        refr.WaterCurrents.Add(new WaterCurrent { Type = WaterCurrent.ZoneType.Circle });
+        refr.WaterCurrents.Add(new WaterCurrent { Type = WaterCurrent.ZoneType.Plane });
         refr.WaterCurrents.Add(new WaterCurrent());
         var written = GameConstants.Starfield.MajorRecord(Write(w => ((IPlacedObjectGetter)refr).WriteToBinary(w)));
         written.FindSubrecord(new RecordType("XWCN")).Content.ToArray().ShouldBe(Hex("0A-00-00-00"));
@@ -125,7 +125,7 @@ public class WaterCurrentTests
     public void TypeAboveThree_IsRefusedOnWrite()
     {
         var refr = new PlacedObject(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield);
-        refr.WaterCurrents.Add(new WaterCurrent { Type = 4 });
+        refr.WaterCurrents.Add(new WaterCurrent { Type = (WaterCurrent.ZoneType)4 });
         Should.Throw<Exception>(() => Write(w => ((IPlacedObjectGetter)refr).WriteToBinary(w)));
     }
 }

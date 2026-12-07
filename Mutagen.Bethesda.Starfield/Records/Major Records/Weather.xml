@@ -124,7 +124,11 @@
   <Object name="WeatherSound" objType="Subrecord" recordType="WSLD">
     <Fields>
       <RefDirect name="Sound" refName="SoundReference" />
-      <UInt32 name="Unknown" />
+      <!-- The sound's type in the Creation Kit's weather window ("Double click a sound to toggle the Type"): its
+           code steps the value through 0 to 3 (CK +25BB655) and prints Default, Precip, Wind, Thunder (CK +29984A0,
+           "aType < WST_COUNT"). The game loads the list and never reads it. No WTHR in Data has sounds
+           (roundtrip/overnight/uk-f). -->
+      <Enum name="Type" enumName="WeatherSound.SoundType" byteLength="4" />
     </Fields>
   </Object>
   <Object name="WeatherColor" objType="Subrecord">

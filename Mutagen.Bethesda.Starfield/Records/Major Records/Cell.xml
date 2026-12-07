@@ -120,19 +120,30 @@
   </Object>
   <!-- One entry of XWCU (CELL, REFR): three or four rows of 16 bytes. The four bytes at offset 12 of the third row are
        the entry's type, and the cell loader steps by it: 0 and 1 mean three rows, 2 and 3 four (its table has four
-       entries; another value sends the Creation Kit into an endless loop). What the rows mean isn't known. In Data: six
-       subrecords of one entry each, five of type 1 (rows 1 and 2 zero, the third x, y, 1.0) and one of type 3. -->
+       entries; another value sends the Creation Kit into an endless loop).
+       An entry is one action of the water's current: the game adds up the actions that hold a floating body's position
+       and pushes the body towards that linear and rotational velocity (+ED23C0, evaluator +2489A10). The Creation Kit
+       makes one action per Water Current Zone Marker and target (CK +1D83700); the two velocities carry the labels of
+       its Water Current tab. The shape rows depend on the type:
+         WholeWater: no shape.
+         Circle: Shape1 = centre x, centre y, radius.
+         Capsule: Shape1 = start x, start y, radius; Shape2 = end x, end y, radius; Shape2W = 2.0.
+         Plane: Shape1 = a point of the plane; Shape2 = its normal; Shape2W = radius.
+       The fourth value of each velocity row has no name in either program (in the game, the first turns x and y into
+       "around and towards the centre" and the second is the least weight at the zone's edge); 0 from the Creation Kit.
+       In Data: six subrecords of one entry each, five Circle and one Plane, every shape equal to the position of the
+       zone marker that points at it and every velocity zero (roundtrip/overnight/uk-c). -->
   <Object name="WaterCurrent" objType="Subrecord">
     <Fields>
-      <P3Float name="Vector1" unknown="true" />
+      <P3Float name="LinearVelocity" />
       <ByteArray name="Unknown1" byteLength="4" nullable="False" />
-      <P3Float name="Vector2" unknown="true" />
+      <P3Float name="RotationalVelocity" />
       <ByteArray name="Unknown2" byteLength="4" nullable="False" />
-      <P3Float name="Vector3" unknown="true" />
-      <UInt32 name="Type" />
+      <P3Float name="Shape1" />
+      <Enum name="Type" enumName="WaterCurrent.ZoneType" byteLength="4" />
       <Break />
-      <P3Float name="Vector4" unknown="true" />
-      <ByteArray name="Unknown4" byteLength="4" nullable="False" />
+      <P3Float name="Shape2" />
+      <Float name="Shape2W" />
     </Fields>
   </Object>
   <Object name="CellShipBlueprintSnapLink" objType="Subrecord">

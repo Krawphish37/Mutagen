@@ -10,6 +10,7 @@ using Loqui.Interfaces;
 using Loqui.Internal;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -92,22 +93,35 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         UInt32? IBlueprintComponentGetter.NextPartID => this.NextPartID;
         #endregion
-        #region BLUN
-        public String? BLUN { get; set; }
+        #region Name
+        /// <summary>
+        /// Aspects: INamed, INamedRequired
+        /// </summary>
+        public String? Name { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IBlueprintComponentGetter.BLUN => this.BLUN;
-        #endregion
-        #region BLUS
+        String? IBlueprintComponentGetter.Name => this.Name;
+        #region Aspects
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<BlueprintComponentBLUSItem>? _BLUS;
-        public ExtendedList<BlueprintComponentBLUSItem>? BLUS
+        string INamedRequiredGetter.Name => this.Name ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string INamedRequired.Name
         {
-            get => this._BLUS;
-            set => this._BLUS = value;
+            get => this.Name ?? string.Empty;
+            set => this.Name = value;
+        }
+        #endregion
+        #endregion
+        #region Wires
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private ExtendedList<BlueprintComponentBLUSItem>? _Wires;
+        public ExtendedList<BlueprintComponentBLUSItem>? Wires
+        {
+            get => this._Wires;
+            set => this._Wires = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IBlueprintComponentBLUSItemGetter>? IBlueprintComponentGetter.BLUS => _BLUS;
+        IReadOnlyList<IBlueprintComponentBLUSItemGetter>? IBlueprintComponentGetter.Wires => _Wires;
         #endregion
 
         #endregion
@@ -156,8 +170,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.BODSRows = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBODSRow.Mask<TItem>?>>?>(initialValue, []);
                 this.Flags = initialValue;
                 this.NextPartID = initialValue;
-                this.BLUN = initialValue;
-                this.BLUS = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBLUSItem.Mask<TItem>?>>?>(initialValue, []);
+                this.Name = initialValue;
+                this.Wires = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBLUSItem.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
@@ -165,16 +179,16 @@ namespace Mutagen.Bethesda.Starfield
                 TItem BODSRows,
                 TItem Flags,
                 TItem NextPartID,
-                TItem BLUN,
-                TItem BLUS)
+                TItem Name,
+                TItem Wires)
             : base()
             {
                 this.Items = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentItem.Mask<TItem>?>>?>(Items, []);
                 this.BODSRows = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBODSRow.Mask<TItem>?>>?>(BODSRows, []);
                 this.Flags = Flags;
                 this.NextPartID = NextPartID;
-                this.BLUN = BLUN;
-                this.BLUS = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBLUSItem.Mask<TItem>?>>?>(BLUS, []);
+                this.Name = Name;
+                this.Wires = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBLUSItem.Mask<TItem>?>>?>(Wires, []);
             }
 
             #pragma warning disable CS8618
@@ -190,8 +204,8 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBODSRow.Mask<TItem>?>>?>? BODSRows;
             public TItem Flags;
             public TItem NextPartID;
-            public TItem BLUN;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBLUSItem.Mask<TItem>?>>?>? BLUS;
+            public TItem Name;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, BlueprintComponentBLUSItem.Mask<TItem>?>>?>? Wires;
             #endregion
 
             #region Equals
@@ -209,8 +223,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.BODSRows, rhs.BODSRows)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.NextPartID, rhs.NextPartID)) return false;
-                if (!object.Equals(this.BLUN, rhs.BLUN)) return false;
-                if (!object.Equals(this.BLUS, rhs.BLUS)) return false;
+                if (!object.Equals(this.Name, rhs.Name)) return false;
+                if (!object.Equals(this.Wires, rhs.Wires)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -220,8 +234,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.BODSRows);
                 hash.Add(this.Flags);
                 hash.Add(this.NextPartID);
-                hash.Add(this.BLUN);
-                hash.Add(this.BLUS);
+                hash.Add(this.Name);
+                hash.Add(this.Wires);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -258,13 +272,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.NextPartID)) return false;
-                if (!eval(this.BLUN)) return false;
-                if (this.BLUS != null)
+                if (!eval(this.Name)) return false;
+                if (this.Wires != null)
                 {
-                    if (!eval(this.BLUS.Overall)) return false;
-                    if (this.BLUS.Specific != null)
+                    if (!eval(this.Wires.Overall)) return false;
+                    if (this.Wires.Specific != null)
                     {
-                        foreach (var item in this.BLUS.Specific)
+                        foreach (var item in this.Wires.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -305,13 +319,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 if (eval(this.Flags)) return true;
                 if (eval(this.NextPartID)) return true;
-                if (eval(this.BLUN)) return true;
-                if (this.BLUS != null)
+                if (eval(this.Name)) return true;
+                if (this.Wires != null)
                 {
-                    if (eval(this.BLUS.Overall)) return true;
-                    if (this.BLUS.Specific != null)
+                    if (eval(this.Wires.Overall)) return true;
+                    if (this.Wires.Specific != null)
                     {
-                        foreach (var item in this.BLUS.Specific)
+                        foreach (var item in this.Wires.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -365,15 +379,15 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.Flags = eval(this.Flags);
                 obj.NextPartID = eval(this.NextPartID);
-                obj.BLUN = eval(this.BLUN);
-                if (BLUS != null)
+                obj.Name = eval(this.Name);
+                if (Wires != null)
                 {
-                    obj.BLUS = new MaskItem<R, IEnumerable<MaskItemIndexed<R, BlueprintComponentBLUSItem.Mask<R>?>>?>(eval(this.BLUS.Overall), []);
-                    if (BLUS.Specific != null)
+                    obj.Wires = new MaskItem<R, IEnumerable<MaskItemIndexed<R, BlueprintComponentBLUSItem.Mask<R>?>>?>(eval(this.Wires.Overall), []);
+                    if (Wires.Specific != null)
                     {
                         var l = new List<MaskItemIndexed<R, BlueprintComponentBLUSItem.Mask<R>?>>();
-                        obj.BLUS.Specific = l;
-                        foreach (var item in BLUS.Specific)
+                        obj.Wires.Specific = l;
+                        foreach (var item in Wires.Specific)
                         {
                             MaskItemIndexed<R, BlueprintComponentBLUSItem.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, BlueprintComponentBLUSItem.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
@@ -445,20 +459,20 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NextPartID, "NextPartID");
                     }
-                    if (printMask?.BLUN ?? true)
+                    if (printMask?.Name ?? true)
                     {
-                        sb.AppendItem(BLUN, "BLUN");
+                        sb.AppendItem(Name, "Name");
                     }
-                    if ((printMask?.BLUS?.Overall ?? true)
-                        && BLUS is {} BLUSItem)
+                    if ((printMask?.Wires?.Overall ?? true)
+                        && Wires is {} WiresItem)
                     {
-                        sb.AppendLine("BLUS =>");
+                        sb.AppendLine("Wires =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(BLUSItem.Overall);
-                            if (BLUSItem.Specific != null)
+                            sb.AppendItem(WiresItem.Overall);
+                            if (WiresItem.Specific != null)
                             {
-                                foreach (var subItem in BLUSItem.Specific)
+                                foreach (var subItem in WiresItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -483,8 +497,8 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBODSRow.ErrorMask?>>?>? BODSRows;
             public Exception? Flags;
             public Exception? NextPartID;
-            public Exception? BLUN;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBLUSItem.ErrorMask?>>?>? BLUS;
+            public Exception? Name;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBLUSItem.ErrorMask?>>?>? Wires;
             #endregion
 
             #region IErrorMask
@@ -501,10 +515,10 @@ namespace Mutagen.Bethesda.Starfield
                         return Flags;
                     case BlueprintComponent_FieldIndex.NextPartID:
                         return NextPartID;
-                    case BlueprintComponent_FieldIndex.BLUN:
-                        return BLUN;
-                    case BlueprintComponent_FieldIndex.BLUS:
-                        return BLUS;
+                    case BlueprintComponent_FieldIndex.Name:
+                        return Name;
+                    case BlueprintComponent_FieldIndex.Wires:
+                        return Wires;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -527,11 +541,11 @@ namespace Mutagen.Bethesda.Starfield
                     case BlueprintComponent_FieldIndex.NextPartID:
                         this.NextPartID = ex;
                         break;
-                    case BlueprintComponent_FieldIndex.BLUN:
-                        this.BLUN = ex;
+                    case BlueprintComponent_FieldIndex.Name:
+                        this.Name = ex;
                         break;
-                    case BlueprintComponent_FieldIndex.BLUS:
-                        this.BLUS = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBLUSItem.ErrorMask?>>?>(ex, null);
+                    case BlueprintComponent_FieldIndex.Wires:
+                        this.Wires = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBLUSItem.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -556,11 +570,11 @@ namespace Mutagen.Bethesda.Starfield
                     case BlueprintComponent_FieldIndex.NextPartID:
                         this.NextPartID = (Exception?)obj;
                         break;
-                    case BlueprintComponent_FieldIndex.BLUN:
-                        this.BLUN = (Exception?)obj;
+                    case BlueprintComponent_FieldIndex.Name:
+                        this.Name = (Exception?)obj;
                         break;
-                    case BlueprintComponent_FieldIndex.BLUS:
-                        this.BLUS = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBLUSItem.ErrorMask?>>?>)obj;
+                    case BlueprintComponent_FieldIndex.Wires:
+                        this.Wires = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBLUSItem.ErrorMask?>>?>)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -575,8 +589,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (BODSRows != null) return true;
                 if (Flags != null) return true;
                 if (NextPartID != null) return true;
-                if (BLUN != null) return true;
-                if (BLUS != null) return true;
+                if (Name != null) return true;
+                if (Wires != null) return true;
                 return false;
             }
             #endregion
@@ -646,17 +660,17 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NextPartID, "NextPartID");
                 }
                 {
-                    sb.AppendItem(BLUN, "BLUN");
+                    sb.AppendItem(Name, "Name");
                 }
-                if (BLUS is {} BLUSItem)
+                if (Wires is {} WiresItem)
                 {
-                    sb.AppendLine("BLUS =>");
+                    sb.AppendLine("Wires =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(BLUSItem.Overall);
-                        if (BLUSItem.Specific != null)
+                        sb.AppendItem(WiresItem.Overall);
+                        if (WiresItem.Specific != null)
                         {
-                            foreach (var subItem in BLUSItem.Specific)
+                            foreach (var subItem in WiresItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -678,8 +692,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.BODSRows = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBODSRow.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.BODSRows?.Overall, rhs.BODSRows?.Overall), Noggog.ExceptionExt.Combine(this.BODSRows?.Specific, rhs.BODSRows?.Specific));
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.NextPartID = this.NextPartID.Combine(rhs.NextPartID);
-                ret.BLUN = this.BLUN.Combine(rhs.BLUN);
-                ret.BLUS = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBLUSItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.BLUS?.Overall, rhs.BLUS?.Overall), Noggog.ExceptionExt.Combine(this.BLUS?.Specific, rhs.BLUS?.Specific));
+                ret.Name = this.Name.Combine(rhs.Name);
+                ret.Wires = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, BlueprintComponentBLUSItem.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Wires?.Overall, rhs.Wires?.Overall), Noggog.ExceptionExt.Combine(this.Wires?.Specific, rhs.Wires?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -706,8 +720,8 @@ namespace Mutagen.Bethesda.Starfield
             public BlueprintComponentBODSRow.TranslationMask? BODSRows;
             public bool Flags;
             public bool NextPartID;
-            public bool BLUN;
-            public BlueprintComponentBLUSItem.TranslationMask? BLUS;
+            public bool Name;
+            public BlueprintComponentBLUSItem.TranslationMask? Wires;
             #endregion
 
             #region Ctors
@@ -718,7 +732,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Flags = defaultOn;
                 this.NextPartID = defaultOn;
-                this.BLUN = defaultOn;
+                this.Name = defaultOn;
             }
 
             #endregion
@@ -730,8 +744,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((BODSRows == null ? DefaultOn : !BODSRows.GetCrystal().CopyNothing, BODSRows?.GetCrystal()));
                 ret.Add((Flags, null));
                 ret.Add((NextPartID, null));
-                ret.Add((BLUN, null));
-                ret.Add((BLUS == null ? DefaultOn : !BLUS.GetCrystal().CopyNothing, BLUS?.GetCrystal()));
+                ret.Add((Name, null));
+                ret.Add((Wires == null ? DefaultOn : !Wires.GetCrystal().CopyNothing, Wires?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -807,29 +821,41 @@ namespace Mutagen.Bethesda.Starfield
         IAComponent,
         IBlueprintComponentGetter,
         IFormLinkContainer,
-        ILoquiObjectSetter<IBlueprintComponent>
+        ILoquiObjectSetter<IBlueprintComponent>,
+        INamed,
+        INamedRequired
     {
         new ExtendedList<BlueprintComponentItem>? Items { get; set; }
         new ExtendedList<BlueprintComponentBODSRow> BODSRows { get; }
         new Byte? Flags { get; set; }
         new UInt32? NextPartID { get; set; }
-        new String? BLUN { get; set; }
-        new ExtendedList<BlueprintComponentBLUSItem>? BLUS { get; set; }
+        /// <summary>
+        /// Aspects: INamed, INamedRequired
+        /// </summary>
+        new String? Name { get; set; }
+        new ExtendedList<BlueprintComponentBLUSItem>? Wires { get; set; }
     }
 
     public partial interface IBlueprintComponentGetter :
         IAComponentGetter,
         IBinaryItem,
         IFormLinkContainerGetter,
-        ILoquiObject<IBlueprintComponentGetter>
+        ILoquiObject<IBlueprintComponentGetter>,
+        INamedGetter,
+        INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => BlueprintComponent_Registration.Instance;
         IReadOnlyList<IBlueprintComponentItemGetter>? Items { get; }
         IReadOnlyList<IBlueprintComponentBODSRowGetter> BODSRows { get; }
         Byte? Flags { get; }
         UInt32? NextPartID { get; }
-        String? BLUN { get; }
-        IReadOnlyList<IBlueprintComponentBLUSItemGetter>? BLUS { get; }
+        #region Name
+        /// <summary>
+        /// Aspects: INamedGetter, INamedRequiredGetter
+        /// </summary>
+        String? Name { get; }
+        #endregion
+        IReadOnlyList<IBlueprintComponentBLUSItemGetter>? Wires { get; }
 
     }
 
@@ -978,8 +1004,8 @@ namespace Mutagen.Bethesda.Starfield
         BODSRows = 1,
         Flags = 2,
         NextPartID = 3,
-        BLUN = 4,
-        BLUS = 5,
+        Name = 4,
+        Wires = 5,
     }
     #endregion
 
@@ -1082,8 +1108,8 @@ namespace Mutagen.Bethesda.Starfield
             item.BODSRows.Clear();
             item.Flags = default;
             item.NextPartID = default;
-            item.BLUN = default;
-            item.BLUS = null;
+            item.Name = default;
+            item.Wires = null;
             base.Clear(item);
         }
         
@@ -1162,9 +1188,9 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.Flags = item.Flags == rhs.Flags;
             ret.NextPartID = item.NextPartID == rhs.NextPartID;
-            ret.BLUN = string.Equals(item.BLUN, rhs.BLUN);
-            ret.BLUS = item.BLUS.CollectionEqualsHelper(
-                rhs.BLUS,
+            ret.Name = string.Equals(item.Name, rhs.Name);
+            ret.Wires = item.Wires.CollectionEqualsHelper(
+                rhs.Wires,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1255,18 +1281,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NextPartIDItem, "NextPartID");
             }
-            if ((printMask?.BLUN ?? true)
-                && item.BLUN is {} BLUNItem)
+            if ((printMask?.Name ?? true)
+                && item.Name is {} NameItem)
             {
-                sb.AppendItem(BLUNItem, "BLUN");
+                sb.AppendItem(NameItem, "Name");
             }
-            if ((printMask?.BLUS?.Overall ?? true)
-                && item.BLUS is {} BLUSItem)
+            if ((printMask?.Wires?.Overall ?? true)
+                && item.Wires is {} WiresItem)
             {
-                sb.AppendLine("BLUS =>");
+                sb.AppendLine("Wires =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in BLUSItem)
+                    foreach (var subItem in WiresItem)
                     {
                         using (sb.Brace())
                         {
@@ -1310,13 +1336,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.NextPartID != rhs.NextPartID) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.BLUN) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.Name) ?? true))
             {
-                if (!string.Equals(lhs.BLUN, rhs.BLUN)) return false;
+                if (!string.Equals(lhs.Name, rhs.Name)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.BLUS) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.Wires) ?? true))
             {
-                if (!lhs.BLUS.SequenceEqualNullable(rhs.BLUS, (l, r) => ((BlueprintComponentBLUSItemCommon)((IBlueprintComponentBLUSItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)BlueprintComponent_FieldIndex.BLUS)))) return false;
+                if (!lhs.Wires.SequenceEqualNullable(rhs.Wires, (l, r) => ((BlueprintComponentBLUSItemCommon)((IBlueprintComponentBLUSItemGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)BlueprintComponent_FieldIndex.Wires)))) return false;
             }
             return true;
         }
@@ -1354,13 +1380,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(NextPartIDitem);
             }
-            if (item.BLUN is {} BLUNitem)
+            if (item.Name is {} Nameitem)
             {
-                hash.Add(BLUNitem);
+                hash.Add(Nameitem);
             }
-            if (item.BLUS is {} BLUSitem)
+            if (item.Wires is {} Wiresitem)
             {
-                foreach (var subItem in BLUSitem)
+                foreach (var subItem in Wiresitem)
                 {
                     hash.Add(subItem);
                 }
@@ -1484,19 +1510,19 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NextPartID = rhs.NextPartID;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.BLUN) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.Name) ?? true))
             {
-                item.BLUN = rhs.BLUN;
+                item.Name = rhs.Name;
             }
-            if ((copyMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.BLUS) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)BlueprintComponent_FieldIndex.Wires) ?? true))
             {
-                errorMask?.PushIndex((int)BlueprintComponent_FieldIndex.BLUS);
+                errorMask?.PushIndex((int)BlueprintComponent_FieldIndex.Wires);
                 try
                 {
-                    if ((rhs.BLUS != null))
+                    if ((rhs.Wires != null))
                     {
-                        item.BLUS = 
-                            rhs.BLUS
+                        item.Wires = 
+                            rhs.Wires
                             .Select(r =>
                             {
                                 return r.DeepCopy(
@@ -1507,7 +1533,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     else
                     {
-                        item.BLUS = null;
+                        item.Wires = null;
                     }
                 }
                 catch (Exception ex)
@@ -1680,12 +1706,12 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.BOID));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.BLUN,
+                item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.BLUN),
                 binaryType: StringBinaryType.NullTerminate);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IBlueprintComponentBLUSItemGetter>.Instance.Write(
                 writer: writer,
-                items: item.BLUS,
+                items: item.Wires,
                 recordType: translationParams.ConvertToCustom(RecordTypes.BLUS),
                 transl: (MutagenWriter subWriter, IBlueprintComponentBLUSItemGetter subItem, TypedWriteParams conv) =>
                 {
@@ -1793,26 +1819,26 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BLUN:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BLUN");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BLUN = StringBinaryTranslation.Instance.Parse(
+                    item.Name = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)BlueprintComponent_FieldIndex.BLUN;
+                    return (int)BlueprintComponent_FieldIndex.Name;
                 }
                 case RecordTypeInts.BLUS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "BLUS");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Wires");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BLUS = 
+                    item.Wires = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<BlueprintComponentBLUSItem>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: BlueprintComponentBLUSItem.TryCreateFromBinary)
                         .CastExtendedList<BlueprintComponentBLUSItem>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)BlueprintComponent_FieldIndex.BLUS;
+                    return (int)BlueprintComponent_FieldIndex.Wires;
                 }
                 default:
                     return AComponentBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -1888,11 +1914,15 @@ namespace Mutagen.Bethesda.Starfield
         private int? _NextPartIDLocation;
         public UInt32? NextPartID => _NextPartIDLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NextPartIDLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
-        #region BLUN
-        private int? _BLUNLocation;
-        public String? BLUN => _BLUNLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _BLUNLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Name
+        private int? _NameLocation;
+        public String? Name => _NameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string INamedRequiredGetter.Name => this.Name ?? string.Empty;
         #endregion
-        public IReadOnlyList<IBlueprintComponentBLUSItemGetter>? BLUS { get; private set; }
+        #endregion
+        public IReadOnlyList<IBlueprintComponentBLUSItemGetter>? Wires { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1991,18 +2021,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.BLUN:
                 {
-                    _BLUNLocation = (stream.Position - offset);
-                    return (int)BlueprintComponent_FieldIndex.BLUN;
+                    _NameLocation = (stream.Position - offset);
+                    return (int)BlueprintComponent_FieldIndex.Name;
                 }
                 case RecordTypeInts.BLUS:
                 {
-                    this.BLUS = BinaryOverlayList.FactoryByStartIndexWithTrigger<IBlueprintComponentBLUSItemGetter>(
+                    this.Wires = BinaryOverlayList.FactoryByStartIndexWithTrigger<IBlueprintComponentBLUSItemGetter>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 24,
                         getter: (s, p) => BlueprintComponentBLUSItemBinaryOverlay.BlueprintComponentBLUSItemFactory(s, p));
-                    return (int)BlueprintComponent_FieldIndex.BLUS;
+                    return (int)BlueprintComponent_FieldIndex.Wires;
                 }
                 default:
                     return base.FillRecordType(

@@ -40,7 +40,9 @@
       <!-- NAM0: four bytes the furniture sub-loader (+A5C3C0) keeps in a table at +0x230, always under the key
            0xFFFFFFFF (0 removes the entry). Nothing in the game reads the table (roundtrip/overnight/ur-b). The
            Creation Kit writes one NAM0 after each ENAM marker index, as Fallout 4 did for its "Disabled Entry
-           Points"; that the value still means that is not shown. No FURN in Data has it. -->
+           Points" (32 FURN of Fallout4.esm have it, each after an ENAM of 0xFFFFFFFF); that the value still means
+           that is not shown: the Creation Kit only loads, copies and saves it, its one getter has no caller and
+           no control is tied to it (roundtrip/overnight/uk-a). No FURN in Data has it. -->
       <UInt32 name="NAM0" recordType="NAM0" unknown="true" />
       <RefList name="MarkerEntryPoints" refName="FurnitureMarkerEntryPoints" />
       <String name="MarkerModel" recordType="XMRK" />

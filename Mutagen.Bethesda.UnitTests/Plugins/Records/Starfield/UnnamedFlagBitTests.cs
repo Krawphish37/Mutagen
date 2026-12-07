@@ -32,7 +32,7 @@ public class UnnamedFlagBitTests
         (typeof(ActorValueInformation.Flag), "Unused28", 0x1000_0000),
         (typeof(Book.Flag), "AddPerk", 0x10),
         (typeof(Book.Flag), "Unknown5", 0x20),
-        (typeof(CameraPath.Flags), "Unknown3", 0x8),
+        (typeof(CameraPath.Flags), "IgnoreOrder", 0x8),
         (typeof(CameraShot.Flag), "Unknown10", 0x400),
         (typeof(Cell.Flag), "ShowSpace", 0x4000),
         (typeof(Cell.Flag), "ShipInterior", 0x8000),
@@ -41,30 +41,28 @@ public class UnnamedFlagBitTests
         (typeof(DialogResponses.Flag), "ForceSubtitle", 0x200),
         (typeof(DialogTopic.TopicFlag), "NeverHighlight", 0x2),
         (typeof(DialogTopic.TopicFlag), "TreatAsDialogue", 0x4),
-        (typeof(EffectShader.Flag), "Unknown3", 0x8),
+        (typeof(EffectShader.Flag), "NoParticleShader", 0x8),
         (typeof(Faction.FactionFlag), "ReportCrimesByMembersAgainstMembers", 0x4_0000),
-        (typeof(IdleAnimation.Flag), "Unknown4", 0x10),
+        (typeof(IdleAnimation.Flag), "Unused4", 0x10),
         (typeof(IdleMarker.Flag), "UseSpecificIdles", 0x8),
         (typeof(Light.Flag), "Unknown0", 0x1),
         (typeof(Light.Flag), "Unknown10", 0x400),
-        (typeof(NavmeshTriangle.Flag), "Unknown12", 0x1000),
-        (typeof(Npc.Flag), "Unknown8", 0x100),
+        (typeof(NavmeshTriangle.Flag), "Platform", 0x1000),
+        (typeof(Npc.Flag), "HasBaseSoundData", 0x100),
         (typeof(Package.InterruptFlag), "Unknown8", 0x100),
-        (typeof(Package.InterruptFlag), "Unknown12", 0x1000),
-        (typeof(Package.InterruptFlag), "Unknown13", 0x2000),
-        (typeof(Package.InterruptFlag), "Unknown14", 0x4000),
-        (typeof(Package.InterruptFlag), "Unknown15", 0x8000),
-        (typeof(PackageRoot.Flag), "Unknown1", 0x2),
-        (typeof(PackIn.Flag), "Unknown0", 0x1),
-        (typeof(PackIn.Flag), "Unknown7", 0x80),
-        (typeof(PackIn.Flag), "Unknown30", 0x4000_0000),
+        (typeof(Package.InterruptFlag), "Unused12", 0x1000),
+        (typeof(Package.InterruptFlag), "Unused13", 0x2000),
+        (typeof(Package.InterruptFlag), "Unused14", 0x4000),
+        (typeof(Package.InterruptFlag), "Unused15", 0x8000),
+        (typeof(PackageRoot.Flag), "RunUntilAllChildrenComplete", 0x2),
+        (typeof(PackIn.Flag), "IndividualPlacement", 0x1),
         (typeof(ObjectPaletteDefaults.Flag), "Unknown12", 0x1000),
         (typeof(ObjectPaletteDefaults.Flag), "Unknown13", 0x2000),
         (typeof(PlacedObject.ActionFlag), "UseDefault", 0x1),
         (typeof(PlacedObject.ActionFlag), "Activate", 0x2),
         (typeof(PlacedObject.ActionFlag), "Open", 0x4),
         (typeof(PlacedObject.ActionFlag), "OpenByDefault", 0x8),
-        (typeof(Quest.Flag), "Unknown16", 0x1_0000),
+        (typeof(Quest.Flag), "HasTopLevelScene", 0x1_0000),
         (typeof(Quest.Flag), "HasDuplicates", 0x2_0000),
         (typeof(Quest.Flag), "ShipDialogueOnly", 0x4_0000),
         (typeof(Quest.Flag), "CanBeRejected", 0x8_0000),
@@ -131,11 +129,11 @@ public class UnnamedFlagBitTests
     [Fact]
     public void CameraPath_RoundTrips()
     {
-        var rec = new CameraPath(Fk, StarfieldRelease.Starfield) { Zoom = CameraPath.Flags.Unknown3 };
+        var rec = new CameraPath(Fk, StarfieldRelease.Starfield) { Zoom = CameraPath.Flags.IgnoreOrder };
         foreach (var r in ReadBoth<ICameraPathGetter>(Write(w => rec.WriteToBinary(w)),
                      f => CameraPath.CreateFromBinary(f), (s, p) => CameraPathBinaryOverlay.CameraPathFactory(s, p)))
         {
-            ShouldBeNamed(r.Zoom, CameraPath.Flags.Unknown3);
+            ShouldBeNamed(r.Zoom, CameraPath.Flags.IgnoreOrder);
         }
     }
 
@@ -210,11 +208,11 @@ public class UnnamedFlagBitTests
     [Fact]
     public void EffectShader_RoundTrips()
     {
-        var rec = new EffectShader(Fk, StarfieldRelease.Starfield) { Flags = EffectShader.Flag.Unknown3 };
+        var rec = new EffectShader(Fk, StarfieldRelease.Starfield) { Flags = EffectShader.Flag.NoParticleShader };
         foreach (var r in ReadBoth<IEffectShaderGetter>(Write(w => rec.WriteToBinary(w)),
                      f => EffectShader.CreateFromBinary(f), (s, p) => EffectShaderBinaryOverlay.EffectShaderFactory(s, p)))
         {
-            ShouldBeNamed(r.Flags, EffectShader.Flag.Unknown3);
+            ShouldBeNamed(r.Flags, EffectShader.Flag.NoParticleShader);
         }
     }
 
@@ -236,11 +234,11 @@ public class UnnamedFlagBitTests
     [Fact]
     public void IdleAnimation_RoundTrips()
     {
-        var rec = new IdleAnimation(Fk, StarfieldRelease.Starfield) { Flags = IdleAnimation.Flag.Loose | IdleAnimation.Flag.Unknown4 };
+        var rec = new IdleAnimation(Fk, StarfieldRelease.Starfield) { Flags = IdleAnimation.Flag.Loose | IdleAnimation.Flag.Unused4 };
         foreach (var r in ReadBoth<IIdleAnimationGetter>(Write(w => rec.WriteToBinary(w)),
                      f => IdleAnimation.CreateFromBinary(f), (s, p) => IdleAnimationBinaryOverlay.IdleAnimationFactory(s, p)))
         {
-            ShouldBeNamed(r.Flags!.Value, IdleAnimation.Flag.Loose | IdleAnimation.Flag.Unknown4);
+            ShouldBeNamed(r.Flags!.Value, IdleAnimation.Flag.Loose | IdleAnimation.Flag.Unused4);
         }
     }
 
@@ -272,12 +270,12 @@ public class UnnamedFlagBitTests
     {
         var rec = new NavigationMesh(Fk, StarfieldRelease.Starfield)
         {
-            NavmeshGeometry = new NavmeshGeometry { Triangles = { new NavmeshTriangle { Flags = NavmeshTriangle.Flag.Unknown12 } } },
+            NavmeshGeometry = new NavmeshGeometry { Triangles = { new NavmeshTriangle { Flags = NavmeshTriangle.Flag.Platform } } },
         };
         foreach (var r in ReadBoth<INavigationMeshGetter>(Write(w => rec.WriteToBinary(w)),
                      f => NavigationMesh.CreateFromBinary(f), (s, p) => NavigationMeshBinaryOverlay.NavigationMeshFactory(s, p)))
         {
-            ShouldBeNamed(r.NavmeshGeometry!.Triangles.Single().Flags, NavmeshTriangle.Flag.Unknown12);
+            ShouldBeNamed(r.NavmeshGeometry!.Triangles.Single().Flags, NavmeshTriangle.Flag.Platform);
         }
     }
 
@@ -285,11 +283,11 @@ public class UnnamedFlagBitTests
     public void Npc_RoundTrips()
     {
         // LvlRobotModelA_Industrial_Spaceport (NPC_ 003A5A) sets bit 8
-        var rec = new Npc(Fk, StarfieldRelease.Starfield) { Flags = Npc.Flag.Unknown8 };
+        var rec = new Npc(Fk, StarfieldRelease.Starfield) { Flags = Npc.Flag.HasBaseSoundData };
         foreach (var r in ReadBoth<INpcGetter>(Write(w => rec.WriteToBinary(w)),
                      f => Npc.CreateFromBinary(f), (s, p) => NpcBinaryOverlay.NpcFactory(s, p)))
         {
-            ShouldBeNamed(r.Flags, Npc.Flag.Unknown8);
+            ShouldBeNamed(r.Flags, Npc.Flag.HasBaseSoundData);
         }
     }
 
@@ -297,28 +295,26 @@ public class UnnamedFlagBitTests
     public void Package_RoundTrips()
     {
         // MS01SandboxInteriorNoUnlockDoors_After (PACK 0021B6): bits 12-15 together
-        var interrupt = Package.InterruptFlag.Unknown8 | Package.InterruptFlag.Unknown12 | Package.InterruptFlag.Unknown13
-            | Package.InterruptFlag.Unknown14 | Package.InterruptFlag.Unknown15;
+        var interrupt = Package.InterruptFlag.Unknown8 | Package.InterruptFlag.Unused12 | Package.InterruptFlag.Unused13
+            | Package.InterruptFlag.Unused14 | Package.InterruptFlag.Unused15;
         var rec = new Package(Fk, StarfieldRelease.Starfield)
         {
             InterruptFlags = interrupt,
-            ProcedureTree = { new PackageBranch { BranchType = "Procedure", Root = new PackageRoot { Flags = PackageRoot.Flag.Unknown1 } } },
+            ProcedureTree = { new PackageBranch { BranchType = "Procedure", Root = new PackageRoot { Flags = PackageRoot.Flag.RunUntilAllChildrenComplete } } },
         };
         foreach (var r in ReadBoth<IPackageGetter>(Write(w => rec.WriteToBinary(w)),
                      f => Package.CreateFromBinary(f), (s, p) => PackageBinaryOverlay.PackageFactory(s, p)))
         {
             ShouldBeNamed(r.InterruptFlags, interrupt);
-            ShouldBeNamed(r.ProcedureTree.Single().Root!.Flags, PackageRoot.Flag.Unknown1);
+            ShouldBeNamed(r.ProcedureTree.Single().Root!.Flags, PackageRoot.Flag.RunUntilAllChildrenComplete);
         }
     }
 
     [Fact]
     public void PackIn_RoundTrips()
     {
-        // OPMinePod18MHexA01PackIn (PKIN 0071E9) sets bits 7-30
-        var flags = PackIn.Flag.Unknown0 | PackIn.Flag.Unknown7 | PackIn.Flag.Unknown8 | PackIn.Flag.Unknown10 | PackIn.Flag.Unknown12
-            | PackIn.Flag.Unknown13 | PackIn.Flag.Unknown16 | PackIn.Flag.Unknown17 | PackIn.Flag.Unknown18 | PackIn.Flag.Unknown19
-            | PackIn.Flag.Unknown21 | PackIn.Flag.Unknown27 | PackIn.Flag.Unknown28 | PackIn.Flag.Unknown30;
+        // Bit 0 has a name from what the game does with it; the stray value of PKIN 0071E9 (bits 7-30) has none
+        var flags = PackIn.Flag.IndividualPlacement | PackIn.Flag.Fixed | PackIn.Flag.Grouped;
         var opds = ObjectPaletteDefaults.Flag.ConformToSlope | ObjectPaletteDefaults.Flag.Unknown12 | ObjectPaletteDefaults.Flag.Unknown13;
         var rec = new PackIn(Fk, StarfieldRelease.Starfield)
         {
@@ -353,7 +349,7 @@ public class UnnamedFlagBitTests
     [Fact]
     public void Quest_RoundTrips()
     {
-        var data = Quest.Flag.Unknown16 | Quest.Flag.HasDuplicates | Quest.Flag.ShipDialogueOnly | Quest.Flag.CanBeRejected
+        var data = Quest.Flag.HasTopLevelScene | Quest.Flag.HasDuplicates | Quest.Flag.ShipDialogueOnly | Quest.Flag.CanBeRejected
             | Quest.Flag.AudioLogOnly | Quest.Flag.DoNotStopInterruptPackagesOnAliasFill | Quest.Flag.DoNotDumpOldLocationEventParameter;
         var stage = QuestStage.Flag.StartQuestTimer | QuestStage.Flag.ReadyToDisplayOnUi;
         var refAlias = AQuestAlias.Flag.MatchingRefFromCrowd | AQuestAlias.Flag.QuestObjectCargo | AQuestAlias.Flag.Consumable;

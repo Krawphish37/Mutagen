@@ -12,11 +12,14 @@
       <FormLink name="BaseObject"  recordType="PNAM" nullable="false" >
         <Interface>IBaseObject</Interface>
       </FormLink>
+      <!-- ANAM: a string per behavior (+A30980 keeps it at +0x28), which nothing in the game reads afterwards.
+           The Creation Kit's snap behavior window has a text box for it, pEdit_PayloadEvent, labelled "Payload"
+           like the PNAM form and hidden for every operation of this version; its saver writes ANAM after PNAM
+           (CK +2D89370; roundtrip/overnight/uk-b). In no plugin in Data. -->
+      <String name="PayloadEvent" recordType="ANAM" />
       <RefList name="Conditions" refName="Condition" counterRecType="CITC" />
       <FormLink name="SnapTemplateNode" refName="SnapTemplateNode" recordType="UNAM" nullable="false" />
       <FormLink name="Keyword" refName="Keyword" recordType="VNAM" nullable="false" />
-      <!-- ANAM: a string per behavior (+A30980 keeps it at +0x28); in no plugin in Data -->
-      <String name="ANAM" recordType="ANAM" unknown="true" />
     </Fields>
   </Object>
 </Loqui>

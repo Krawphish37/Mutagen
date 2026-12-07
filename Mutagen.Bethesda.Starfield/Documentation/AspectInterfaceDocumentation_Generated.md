@@ -267,6 +267,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - ASceneAction
 - Biome
 - BipedObjectData
+- BlueprintComponent
 - BlueprintComponentBODSItem
 - BodyPart
 - Book
@@ -666,6 +667,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### BiomeMarkerType
 - IKeyworded
 ### BipedObjectData
+- INamed
+### BlueprintComponent
 - INamed
 ### BlueprintComponentBODSItem
 - INamed

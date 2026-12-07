@@ -16,8 +16,9 @@ public enum XalgFlag : ulong
     /// <summary>Likely: references with it skip the 3D fade-in. 1,602 in Starfield.esm (REFR, STAT); unnamed in xEdit</summary>
     NoFadeIn = 0x4,
     DisablePhysicsSim = 0x8,
-    /// <summary>23 in Starfield.esm (GMST, DFOB), where the Creation Kit does not store it; unnamed in xEdit</summary>
-    Unknown4 = 0x10,
+    /// <summary>A temporary form: the Creation Kit sets it on a game setting or default object "not recognized by
+    /// the current EXE", the game on a reference whose load failed. 30 in Data (GMST, DFOB); unnamed in xEdit</summary>
+    Temporary = 0x10,
     DisableAudioOcclusionObstruction = 0x20,
     IgnoreAudioObstructionHits = 0x40,
     /// <summary>Editor data: the Creation Kit's ship builder sets it on the cockpit interior pack-in reference it
@@ -27,7 +28,8 @@ public enum XalgFlag : ulong
     NonInteractive = 0x200,
     ReferencesAreMoveable = 0x400,
     DisableLoopSound = 0x800,
-    /// <summary>Not in Starfield.esm</summary>
+    /// <summary>In no plugin. The game keeps it at run time: set on a reference that has the SpaceshipCanLODAnim
+    /// keyword (+B40430) and read for ship animation culling (+21239C0)</summary>
     Unknown12 = 0x1000,
     /// <summary>Not in Starfield.esm</summary>
     Unknown13 = 0x2000,

@@ -6,8 +6,10 @@
       <RefList name="Components" refName="AComponent" />
       <Color name="Color" recordType="CNAM" binaryType="Alpha" />
       <String name="Notes" recordType="DNAM" />
-      <!-- NNAM: a plain string of up to 260 characters the keyword loader reads; in no plugin in Data -->
-      <String name="NNAM" recordType="NNAM" unknown="true" />
+      <!-- NNAM: the display name as a plain string of up to 260 bytes, the older spelling of FULL. The loader
+           (+C9B340) gives both to the same setter (+5E43D0), so the later one in the record wins; the Creation Kit
+           loads it into the name and saves the name as FULL (roundtrip/overnight/uk-b). In no plugin in Data. -->
+      <String name="DisplayName" recordType="NNAM" />
       <Enum name="Type" enumName="Keyword.TypeEnum" byteLength="4" recordType="TNAM" />
       <!-- FNAM. CK: the greyed drop-down under Type when Type = Form Link (0 = NONE). Only Form Link keywords set it: 0 on
            the 6 in Starfield.esm, 47 in SFBGS004.esm, 27 in SFBGS00D.esm. The values are engine form-type numbers (not

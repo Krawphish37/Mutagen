@@ -262,6 +262,7 @@ public partial class RecordTypes
     public static readonly RecordType CONT = new(0x544E4F43);
     public static readonly RecordType COTN = new(0x4E544F43);
     public static readonly RecordType CPTH = new(0x48545043);
+    public static readonly RecordType CREA = new(0x41455243);
     public static readonly RecordType CRET = new(0x54455243);
     public static readonly RecordType CRFT = new(0x54465243);
     public static readonly RecordType CRGP = new(0x50475243);

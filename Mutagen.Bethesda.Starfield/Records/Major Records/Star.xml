@@ -36,52 +36,63 @@
       <Float name="SurfaceGravity" />
     </Fields>
   </Object>
-  <!-- 15 strings and 28 four-byte values. The game makes the star data component from seven of them, if the star has
-       none yet, and drops the rest; the seven carry that component's names. -->
+  <!-- 15 strings, 20 floats and 8 unsigned integers: one row of the star spreadsheet the Creation Kit imports the galaxy
+       from (class BSGalaxy::UnusedStarsCSVData), in alphabetical order of the column header inside each group. The game
+       and the Creation Kit make the star data component from seven of them, if the star has none yet, and never read
+       the rest; the seven carry that component's names (Magnitude is the column "absmag", the habitable zone pair the
+       columns "Inner OHZ" and "Outer OHZ", CatalogueId the column "gl").
+       The other names are the column headers of the Creation Kit's importer and exporter (CK +4EBE800, CK +4EC3F20,
+       header table CK +D4BF020), which agree on all 43 places. Headers that are abbreviations of a star catalogue's
+       columns are written out: bf = BayerFlamsteed, con = Constellation, ci = ColorIndex, dec = Declination,
+       dist = Distance, lum = Luminosity, mag = ApparentMagnitude, pmdec and pmra = ProperMotion, ra = RightAscension,
+       rv = RadialVelocity, var = Variable, flam = Flamsteed, hd and hr = catalogue numbers. Kept as written, since
+       only the header is known: "AU dist", "compdist", "Inner CHZ", "Outer CHZ", "Special", "type", "base", "comp"
+       (two columns have that header), "comp_primary". No STDT in Data has FNAM, so none of the 36 could be compared
+       with a stored value (roundtrip/overnight/uk-e). -->
   <Object name="StarGalaxyTableRow" objType="Subrecord" recordType="FNAM">
     <Fields>
-      <String name="UnknownString0" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString1" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString2" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="Bayer" binaryType="PrependLengthWithNullIfContent" />
+      <String name="BayerFlamsteed" binaryType="PrependLengthWithNullIfContent" />
+      <String name="Constellation" binaryType="PrependLengthWithNullIfContent" />
       <String name="CatalogueId" binaryType="PrependLengthWithNullIfContent" />
-      <String name="UnknownString4" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString5" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString6" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString7" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="LuminosityClass" binaryType="PrependLengthWithNullIfContent" />
+      <String name="ProperMotionDecRadians" binaryType="PrependLengthWithNullIfContent" />
+      <String name="ProperMotionRaRadians" binaryType="PrependLengthWithNullIfContent" />
+      <String name="Special" binaryType="PrependLengthWithNullIfContent" />
       <String name="SpectralClass" binaryType="PrependLengthWithNullIfContent" />
-      <String name="UnknownString9" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString10" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString11" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString12" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString13" binaryType="PrependLengthWithNullIfContent" unknown="true" />
-      <String name="UnknownString14" binaryType="PrependLengthWithNullIfContent" unknown="true" />
+      <String name="Base" binaryType="PrependLengthWithNullIfContent" />
+      <String name="Type" binaryType="PrependLengthWithNullIfContent" />
+      <String name="Variable" binaryType="PrependLengthWithNullIfContent" />
+      <String name="VelocityX" binaryType="PrependLengthWithNullIfContent" />
+      <String name="VelocityY" binaryType="PrependLengthWithNullIfContent" />
+      <String name="VelocityZ" binaryType="PrependLengthWithNullIfContent" />
       <Float name="Magnitude" />
-      <UInt32 name="Unknown1" unknown="true" />
-      <UInt32 name="Unknown2" unknown="true" />
-      <UInt32 name="Unknown3" unknown="true" />
-      <UInt32 name="Unknown4" unknown="true" />
-      <UInt32 name="Unknown5" unknown="true" />
-      <UInt32 name="Unknown6" unknown="true" />
-      <UInt32 name="Unknown7" unknown="true" />
+      <Float name="AuDist" />
+      <Float name="ColorIndex" />
+      <Float name="CompDist" />
+      <Float name="Declination" />
+      <Float name="DeclinationRadians" />
+      <Float name="Distance" />
+      <Float name="InnerCHZ" />
       <Float name="InnerHabitableZone" />
-      <UInt32 name="Unknown9" unknown="true" />
-      <UInt32 name="Unknown10" unknown="true" />
-      <UInt32 name="Unknown11" unknown="true" />
+      <Float name="Luminosity" />
+      <Float name="ApparentMagnitude" />
+      <Float name="OuterCHZ" />
       <Float name="OuterHabitableZone" />
-      <UInt32 name="Unknown13" unknown="true" />
-      <UInt32 name="Unknown14" unknown="true" />
-      <UInt32 name="Unknown15" unknown="true" />
-      <UInt32 name="Unknown16" unknown="true" />
-      <UInt32 name="Unknown17" unknown="true" />
-      <UInt32 name="Unknown18" unknown="true" />
-      <UInt32 name="Unknown19" unknown="true" />
-      <UInt32 name="Unknown20" unknown="true" />
-      <UInt32 name="Unknown21" unknown="true" />
-      <UInt32 name="Unknown22" unknown="true" />
-      <UInt32 name="Unknown23" unknown="true" />
-      <UInt32 name="Unknown24" unknown="true" />
+      <Float name="ProperMotionDec" />
+      <Float name="ProperMotionRa" />
+      <Float name="RightAscension" />
+      <Float name="RightAscensionRadians" />
+      <Float name="RadialVelocity" />
+      <Float name="VariableMin" />
+      <Float name="VariableMax" />
+      <UInt32 name="Comp" />
+      <UInt32 name="Comp2" />
+      <UInt32 name="CompPrimary" />
+      <UInt32 name="Flamsteed" />
+      <UInt32 name="HD" />
       <UInt32 name="HIP" />
-      <UInt32 name="Unknown26" unknown="true" />
+      <UInt32 name="HR" />
       <UInt32 name="TemperatureInK" />
     </Fields>
   </Object>

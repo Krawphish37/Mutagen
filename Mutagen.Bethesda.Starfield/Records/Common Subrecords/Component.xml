@@ -383,19 +383,22 @@
       <!-- A byte of flags; bit value 4 is set on every blueprint -->
       <UInt8 name="Flags" recordType="BLUF" />
       <UInt32 name="NextPartID" recordType="BOID" />
-      <!-- BLUN and BLUS: read by the blueprint reader (+45B9F0); no plugin in Data has them. BLUN is a string kept
-           with the component. The game only copies both (roundtrip/overnight/ur-c), so what they are for is not
-           shown. -->
-      <String name="BLUN" recordType="BLUN" unknown="true" />
-      <RefList name="BLUS" refName="BlueprintComponentBLUSItem" recordType="BLUS" unknown="true" />
+      <!-- BLUN and BLUS: read by the blueprint reader (+45B9F0); no plugin in Data has them.
+           BLUN is the blueprint's name: the workshop's blueprint menu shows it as the entry's text (+17292D0) and
+           numbers its default names by it (+172B820); the Creation Kit prints it as Blueprint "%s".
+           BLUS has one entry per power wire of the blueprint: the Creation Kit's create function (CK +E19EA0)
+           writes, for every reference whose base is a spline (BNDS), the positions of the two objects the wire
+           joins, in the blueprint's own frame. No reader of BLUS was found in either program
+           (roundtrip/overnight/uk-a). -->
+      <String name="Name" recordType="BLUN" />
+      <RefList name="Wires" refName="BlueprintComponentBLUSItem" recordType="BLUS" />
     </Fields>
   </Object>
-  <!-- 24 bytes: two groups of three 4-byte values, set up like an item's position and rotation. The game only copies
-       them, so neither the type nor the meaning is shown. -->
+  <!-- One power wire: the positions of the two objects it joins, in the order of the wire's own data -->
   <Object name="BlueprintComponentBLUSItem" objType="Subrecord" >
     <Fields>
-      <P3Float name="Unknown1" unknown="true" />
-      <P3Float name="Unknown2" unknown="true" />
+      <P3Float name="Start" />
+      <P3Float name="End" />
     </Fields>
   </Object>
   <Object name="BlueprintComponentItem" objType="Subrecord" >
@@ -604,8 +607,12 @@
     <Fields>
       <Data recordType="DATA">
         <Fields>
-          <UInt32 name="Unknown1" />
-          <UInt32 name="Unknown2" />
+          <!-- The grid's size in cells, copied from the surface block's own DNAM size when the Creation Kit builds
+               the grid (CK +2BE2400); its reader takes a height as Heights[x + y * Width] (CK +2BE78C0). The game
+               loads the component and never reads it. The one record in Data has 5, 5 and 13 heights
+               (roundtrip/overnight/uk-c). -->
+          <UInt32 name="Width" />
+          <UInt32 name="Height" />
           <!-- The largest float (3.4028235E+38) stands for an empty place -->
           <List name="Heights" counterLength="4">
             <Float />
