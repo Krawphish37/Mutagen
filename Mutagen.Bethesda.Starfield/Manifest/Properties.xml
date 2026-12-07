@@ -138,9 +138,9 @@
     <Property name="DisplayName" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="Type" type="Keyword.TypeEnum" field="Enum" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="FormLinkTarget" type="KeywordFormLinkTarget" field="Loqui" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="AttractionRule" type="IFormLinkNullable&lt;IAttractionRuleGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DATA" />
     <Property name="FlashLinkageName" type="String" field="String" nullable="true" binary="Normal" subrecords="ENAM" />
+    <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="MajorFlags" type="ActionRecord.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="Activator" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="ACTI">
@@ -1126,6 +1126,7 @@
     <Property name="Lighting" type="CellLighting" field="Loqui" nullable="true" binary="Normal" subrecords="XCLL" />
     <Property name="MaxHeightData" type="CellMaxHeightData" field="Loqui" nullable="true" binary="Normal" subrecords="MHDT" />
     <Property name="LightingTemplate" type="IFormLinkNullable&lt;ILightingTemplateGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LTMP" />
+    <Property name="LightInheritFlags" type="CellLighting.InheritFlag" field="Enum" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="WaterHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="IndirectLightingIntensityScale" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XILS" />
     <Property name="LightLayers" type="ExtendedList&lt;CellLightLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="XCLA,XCLD" />
@@ -5851,8 +5852,8 @@
     <Property name="DisplayName" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="Type" type="Keyword.TypeEnum" field="Enum" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="FormLinkTarget" type="KeywordFormLinkTarget" field="Loqui" nullable="true" binary="Normal" subrecords="FNAM" />
-    <Property name="FlashLinkageName" type="String" field="String" nullable="true" binary="Normal" subrecords="ENAM" />
     <Property name="AttractionRule" type="IFormLinkNullable&lt;IAttractionRuleGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="FlashLinkageName" type="String" field="String" nullable="true" binary="Normal" subrecords="ENAM" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="MajorFlags" type="Keyword.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
@@ -6444,8 +6445,13 @@
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Color" type="Color" field="Color" nullable="true" binary="Normal" subrecords="CNAM" />
+    <Property name="Notes" type="String" field="String" nullable="true" binary="Normal" subrecords="DNAM" />
+    <Property name="DisplayName" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="Type" type="Keyword.TypeEnum" field="Enum" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="FormLinkTarget" type="KeywordFormLinkTarget" field="Loqui" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="AttractionRule" type="IFormLinkNullable&lt;IAttractionRuleGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DATA" />
+    <Property name="FlashLinkageName" type="String" field="String" nullable="true" binary="Normal" subrecords="ENAM" />
+    <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
   </Object>
   <Object name="LocationTarget" baseClass="ALocationTarget" objType="Subrecord" enteredBy="LocationTargetRadius.Target">
     <Property name="Link" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" filledBy="LocationTargetRadius.Target" />

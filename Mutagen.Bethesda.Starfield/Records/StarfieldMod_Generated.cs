@@ -18223,12 +18223,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
-            if (obj.LocationReferenceTypes is IFormLinkContainerGetter LocationReferenceTypeslinkCont)
+            foreach (var item in obj.LocationReferenceTypes.EnumerateFormLinks(iterateNestedRecords))
             {
-                foreach (var item in LocationReferenceTypeslinkCont.EnumerateFormLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
+                yield return item;
             }
             foreach (var item in obj.Actions.EnumerateFormLinks(iterateNestedRecords))
             {

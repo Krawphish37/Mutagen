@@ -19,7 +19,10 @@ partial class Planet
         InitialScan = 0x0000_0001,
         Visited = 0x0000_0002,
         EnteredSystem = 0x0000_0004,
-        // xEdit: "Unknown 31". Set on 414 of the 932 planets with NNAM in Starfield.esm.
+        // xEdit: "Unknown 31". Set on 414 of the 932 planets with NNAM in Starfield.esm, on no planet added after it.
+        // Both programs pass it through (the game ORs NNAM into the player-knowledge component, whose users take bits
+        // 1, 2, 4, 5 and 6; the Creation Kit writes the word back unchanged); neither sets or tests it. A leftover of
+        // whatever made the original galaxy records (roundtrip/overnight/uk-g, uk-l)
         Unknown31 = 0x8000_0000,
     }
 }

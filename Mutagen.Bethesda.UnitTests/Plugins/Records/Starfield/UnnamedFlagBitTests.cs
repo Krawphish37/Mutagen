@@ -45,11 +45,12 @@ public class UnnamedFlagBitTests
         (typeof(Faction.FactionFlag), "ReportCrimesByMembersAgainstMembers", 0x4_0000),
         (typeof(IdleAnimation.Flag), "Unused4", 0x10),
         (typeof(IdleMarker.Flag), "UseSpecificIdles", 0x8),
-        (typeof(Light.Flag), "Unknown0", 0x1),
+        (typeof(Light.Flag), "UnusedDynamic", 0x1),
         (typeof(Light.Flag), "Unknown10", 0x400),
+        (typeof(Light.Flag), "StaticShadowMap", 0x800),
         (typeof(NavmeshTriangle.Flag), "Platform", 0x1000),
         (typeof(Npc.Flag), "HasBaseSoundData", 0x100),
-        (typeof(Package.InterruptFlag), "Unknown8", 0x100),
+        (typeof(Package.InterruptFlag), "Unused8", 0x100),
         (typeof(Package.InterruptFlag), "Unused12", 0x1000),
         (typeof(Package.InterruptFlag), "Unused13", 0x2000),
         (typeof(Package.InterruptFlag), "Unused14", 0x4000),
@@ -58,6 +59,7 @@ public class UnnamedFlagBitTests
         (typeof(PackIn.Flag), "IndividualPlacement", 0x1),
         (typeof(ObjectPaletteDefaults.Flag), "Unknown12", 0x1000),
         (typeof(ObjectPaletteDefaults.Flag), "Unknown13", 0x2000),
+        (typeof(ObjectPaletteDefaults.Flag), "Unknown16", 0x1_0000),
         (typeof(PlacedObject.ActionFlag), "UseDefault", 0x1),
         (typeof(PlacedObject.ActionFlag), "Activate", 0x2),
         (typeof(PlacedObject.ActionFlag), "Open", 0x4),
@@ -256,7 +258,7 @@ public class UnnamedFlagBitTests
     [Fact]
     public void Light_RoundTrips()
     {
-        var flags = Light.Flag.Unknown0 | Light.Flag.Unknown10;
+        var flags = Light.Flag.UnusedDynamic | Light.Flag.Unknown10 | Light.Flag.StaticShadowMap;
         var rec = new Light(Fk, StarfieldRelease.Starfield) { Flags = flags };
         foreach (var r in ReadBoth<ILightGetter>(Write(w => rec.WriteToBinary(w)),
                      f => Light.CreateFromBinary(f), (s, p) => LightBinaryOverlay.LightFactory(s, p)))
@@ -295,7 +297,7 @@ public class UnnamedFlagBitTests
     public void Package_RoundTrips()
     {
         // MS01SandboxInteriorNoUnlockDoors_After (PACK 0021B6): bits 12-15 together
-        var interrupt = Package.InterruptFlag.Unknown8 | Package.InterruptFlag.Unused12 | Package.InterruptFlag.Unused13
+        var interrupt = Package.InterruptFlag.Unused8 | Package.InterruptFlag.Unused12 | Package.InterruptFlag.Unused13
             | Package.InterruptFlag.Unused14 | Package.InterruptFlag.Unused15;
         var rec = new Package(Fk, StarfieldRelease.Starfield)
         {

@@ -31,6 +31,9 @@ partial class CameraShot
         DoNotResetTargetSpring = 0x80,
         SelectableSceneCamera = 0x100,
         FreeCamera = 0x200,
+        // On one shot only (Starfield.esm PlayerShipDeathCam, the only shot of the player ship's death camera path),
+        // and a mod's copy of it. The game does not test it; the Creation Kit has controls and properties for bits
+        // 0 to 9 only. Purpose not determined (roundtrip/overnight/uk-g, uk-k)
         Unknown10 = 0x400,
     }
 }

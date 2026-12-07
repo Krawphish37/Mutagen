@@ -33,6 +33,8 @@ partial class Furniture
         // lacks, so the Creation Kit always saves 0
         NonPlanar = 0x0001,
         IgnoredBySandbox = 0x0002,
+        // The game tests it on furniture and terminals too (+B36BC0); the Furniture window has no box for it
+        IsWater = 0x0004,
     }
     
     public enum BenchTypes

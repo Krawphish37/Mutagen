@@ -12,9 +12,11 @@
       <Enum name="Type" enumName="Keyword.TypeEnum" byteLength="4" recordType="TNAM" />
       <!-- The keyword's form link type (see Keyword). The game does not read it. -->
       <RefDirect name="FormLinkTarget" refName="KeywordFormLinkTarget" />
-      <String name="Name" recordType="FULL" translated="Normal" />
+      <!-- Order as the Creation Kit's saver (CK +22F13A0, shared by KYWD, AACT and LCRT): CNAM, DNAM, TNAM, FNAM,
+           DATA (only for Type 10, Attraction), ENAM, FULL (roundtrip/overnight/uk-h) -->
       <FormLink name="AttractionRule" refName="AttractionRule" recordType="DATA" />
       <String name="FlashLinkageName" recordType="ENAM" />
+      <String name="Name" recordType="FULL" translated="Normal" />
     </Fields>
     <LinkInterface>IIdleRelation</LinkInterface>
     <LinkInterface>IConstructibleObjectTarget</LinkInterface>

@@ -310,6 +310,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - LegendaryItem
 - Light
 - Location
+- LocationReferenceType
 - MagicEffect
 - MaterialType
 - Message
@@ -940,6 +941,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### LocationReferenceType
 - IHaveVirtualMachineAdapter
+- INamed
 - IScripted
 ### MagicEffect
 - IHaveVirtualMachineAdapter

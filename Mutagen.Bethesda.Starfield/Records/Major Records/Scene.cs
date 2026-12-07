@@ -44,6 +44,8 @@ public partial class Scene
         ForcePrimaryActorAlias = 0x4000,
         Hailing = 0x8000,
         ShipDialogueOnly = 0x1_0000,
+        // On one scene (Starfield.esm 070369). The game never tests it; the Creation Kit's scene window handles bits
+        // 0 to 5, 8 and 10 to 16 and keeps the rest. Purpose not determined (roundtrip/overnight/uk-g, uk-l)
         Unknown21 = 0x20_0000,
     }
 }

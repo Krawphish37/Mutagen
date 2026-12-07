@@ -27,6 +27,7 @@ using Mutagen.Bethesda.Plugins.Records.Mapping;
 using Mutagen.Bethesda.Plugins.Utility;
 using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Starfield.Internals;
+using Mutagen.Bethesda.Strings;
 using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 using Noggog.StructuredStrings;
@@ -98,6 +99,16 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Color? ILocationReferenceTypeGetter.Color => this.Color;
         #endregion
+        #region Notes
+        public String? Notes { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ILocationReferenceTypeGetter.Notes => this.Notes;
+        #endregion
+        #region DisplayName
+        public String? DisplayName { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ILocationReferenceTypeGetter.DisplayName => this.DisplayName;
+        #endregion
         #region Type
         public Keyword.TypeEnum? Type { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -113,6 +124,57 @@ namespace Mutagen.Bethesda.Starfield
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IKeywordFormLinkTargetGetter? ILocationReferenceTypeGetter.FormLinkTarget => this.FormLinkTarget;
+        #endregion
+        #region AttractionRule
+        private readonly IFormLinkNullable<IAttractionRuleGetter> _AttractionRule = new FormLinkNullable<IAttractionRuleGetter>();
+        public IFormLinkNullable<IAttractionRuleGetter> AttractionRule
+        {
+            get => _AttractionRule;
+            set => _AttractionRule.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<IAttractionRuleGetter> ILocationReferenceTypeGetter.AttractionRule => this.AttractionRule;
+        #endregion
+        #region FlashLinkageName
+        public String? FlashLinkageName { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        String? ILocationReferenceTypeGetter.FlashLinkageName => this.FlashLinkageName;
+        #endregion
+        #region Name
+        /// <summary>
+        /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
+        /// </summary>
+        public TranslatedString? Name { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter? ILocationReferenceTypeGetter.Name => this.Name;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string INamedRequiredGetter.Name => this.Name?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? INamedGetter.Name => this.Name?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter? ITranslatedNamedGetter.Name => this.Name;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => this.Name ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? INamed.Name
+        {
+            get => this.Name?.String;
+            set => this.Name = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string INamedRequired.Name
+        {
+            get => this.Name?.String ?? string.Empty;
+            set => this.Name = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        TranslatedString ITranslatedNamedRequired.Name
+        {
+            get => this.Name ?? string.Empty;
+            set => this.Name = value;
+        }
+        #endregion
         #endregion
 
         #region To String
@@ -142,8 +204,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(initialValue, new VirtualMachineAdapter.Mask<TItem>(initialValue));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Color = initialValue;
+                this.Notes = initialValue;
+                this.DisplayName = initialValue;
                 this.Type = initialValue;
                 this.FormLinkTarget = new MaskItem<TItem, KeywordFormLinkTarget.Mask<TItem>?>(initialValue, new KeywordFormLinkTarget.Mask<TItem>(initialValue));
+                this.AttractionRule = initialValue;
+                this.FlashLinkageName = initialValue;
+                this.Name = initialValue;
             }
 
             public Mask(
@@ -159,8 +226,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VirtualMachineAdapter,
                 TItem Components,
                 TItem Color,
+                TItem Notes,
+                TItem DisplayName,
                 TItem Type,
-                TItem FormLinkTarget)
+                TItem FormLinkTarget,
+                TItem AttractionRule,
+                TItem FlashLinkageName,
+                TItem Name)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -175,8 +247,13 @@ namespace Mutagen.Bethesda.Starfield
                 this.VirtualMachineAdapter = new MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>(VirtualMachineAdapter, new VirtualMachineAdapter.Mask<TItem>(VirtualMachineAdapter));
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Color = Color;
+                this.Notes = Notes;
+                this.DisplayName = DisplayName;
                 this.Type = Type;
                 this.FormLinkTarget = new MaskItem<TItem, KeywordFormLinkTarget.Mask<TItem>?>(FormLinkTarget, new KeywordFormLinkTarget.Mask<TItem>(FormLinkTarget));
+                this.AttractionRule = AttractionRule;
+                this.FlashLinkageName = FlashLinkageName;
+                this.Name = Name;
             }
 
             #pragma warning disable CS8618
@@ -191,8 +268,13 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, VirtualMachineAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Color;
+            public TItem Notes;
+            public TItem DisplayName;
             public TItem Type;
             public MaskItem<TItem, KeywordFormLinkTarget.Mask<TItem>?>? FormLinkTarget { get; set; }
+            public TItem AttractionRule;
+            public TItem FlashLinkageName;
+            public TItem Name;
             #endregion
 
             #region Equals
@@ -209,8 +291,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Color, rhs.Color)) return false;
+                if (!object.Equals(this.Notes, rhs.Notes)) return false;
+                if (!object.Equals(this.DisplayName, rhs.DisplayName)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.FormLinkTarget, rhs.FormLinkTarget)) return false;
+                if (!object.Equals(this.AttractionRule, rhs.AttractionRule)) return false;
+                if (!object.Equals(this.FlashLinkageName, rhs.FlashLinkageName)) return false;
+                if (!object.Equals(this.Name, rhs.Name)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -219,8 +306,13 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.VirtualMachineAdapter);
                 hash.Add(this.Components);
                 hash.Add(this.Color);
+                hash.Add(this.Notes);
+                hash.Add(this.DisplayName);
                 hash.Add(this.Type);
                 hash.Add(this.FormLinkTarget);
+                hash.Add(this.AttractionRule);
+                hash.Add(this.FlashLinkageName);
+                hash.Add(this.Name);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -249,12 +341,17 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.Color)) return false;
+                if (!eval(this.Notes)) return false;
+                if (!eval(this.DisplayName)) return false;
                 if (!eval(this.Type)) return false;
                 if (FormLinkTarget != null)
                 {
                     if (!eval(this.FormLinkTarget.Overall)) return false;
                     if (this.FormLinkTarget.Specific != null && !this.FormLinkTarget.Specific.All(eval)) return false;
                 }
+                if (!eval(this.AttractionRule)) return false;
+                if (!eval(this.FlashLinkageName)) return false;
+                if (!eval(this.Name)) return false;
                 return true;
             }
             #endregion
@@ -281,12 +378,17 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.Color)) return true;
+                if (eval(this.Notes)) return true;
+                if (eval(this.DisplayName)) return true;
                 if (eval(this.Type)) return true;
                 if (FormLinkTarget != null)
                 {
                     if (eval(this.FormLinkTarget.Overall)) return true;
                     if (this.FormLinkTarget.Specific != null && this.FormLinkTarget.Specific.Any(eval)) return true;
                 }
+                if (eval(this.AttractionRule)) return true;
+                if (eval(this.FlashLinkageName)) return true;
+                if (eval(this.Name)) return true;
                 return false;
             }
             #endregion
@@ -319,8 +421,13 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.Color = eval(this.Color);
+                obj.Notes = eval(this.Notes);
+                obj.DisplayName = eval(this.DisplayName);
                 obj.Type = eval(this.Type);
                 obj.FormLinkTarget = this.FormLinkTarget == null ? null : new MaskItem<R, KeywordFormLinkTarget.Mask<R>?>(eval(this.FormLinkTarget.Overall), this.FormLinkTarget.Specific?.Translate(eval));
+                obj.AttractionRule = eval(this.AttractionRule);
+                obj.FlashLinkageName = eval(this.FlashLinkageName);
+                obj.Name = eval(this.Name);
             }
             #endregion
 
@@ -366,6 +473,14 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Color, "Color");
                     }
+                    if (printMask?.Notes ?? true)
+                    {
+                        sb.AppendItem(Notes, "Notes");
+                    }
+                    if (printMask?.DisplayName ?? true)
+                    {
+                        sb.AppendItem(DisplayName, "DisplayName");
+                    }
                     if (printMask?.Type ?? true)
                     {
                         sb.AppendItem(Type, "Type");
@@ -373,6 +488,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.FormLinkTarget?.Overall ?? true)
                     {
                         FormLinkTarget?.Print(sb);
+                    }
+                    if (printMask?.AttractionRule ?? true)
+                    {
+                        sb.AppendItem(AttractionRule, "AttractionRule");
+                    }
+                    if (printMask?.FlashLinkageName ?? true)
+                    {
+                        sb.AppendItem(FlashLinkageName, "FlashLinkageName");
+                    }
+                    if (printMask?.Name ?? true)
+                    {
+                        sb.AppendItem(Name, "Name");
                     }
                 }
             }
@@ -388,8 +515,13 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, VirtualMachineAdapter.ErrorMask?>? VirtualMachineAdapter;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Color;
+            public Exception? Notes;
+            public Exception? DisplayName;
             public Exception? Type;
             public MaskItem<Exception?, KeywordFormLinkTarget.ErrorMask?>? FormLinkTarget;
+            public Exception? AttractionRule;
+            public Exception? FlashLinkageName;
+            public Exception? Name;
             #endregion
 
             #region IErrorMask
@@ -404,10 +536,20 @@ namespace Mutagen.Bethesda.Starfield
                         return Components;
                     case LocationReferenceType_FieldIndex.Color:
                         return Color;
+                    case LocationReferenceType_FieldIndex.Notes:
+                        return Notes;
+                    case LocationReferenceType_FieldIndex.DisplayName:
+                        return DisplayName;
                     case LocationReferenceType_FieldIndex.Type:
                         return Type;
                     case LocationReferenceType_FieldIndex.FormLinkTarget:
                         return FormLinkTarget;
+                    case LocationReferenceType_FieldIndex.AttractionRule:
+                        return AttractionRule;
+                    case LocationReferenceType_FieldIndex.FlashLinkageName:
+                        return FlashLinkageName;
+                    case LocationReferenceType_FieldIndex.Name:
+                        return Name;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -427,11 +569,26 @@ namespace Mutagen.Bethesda.Starfield
                     case LocationReferenceType_FieldIndex.Color:
                         this.Color = ex;
                         break;
+                    case LocationReferenceType_FieldIndex.Notes:
+                        this.Notes = ex;
+                        break;
+                    case LocationReferenceType_FieldIndex.DisplayName:
+                        this.DisplayName = ex;
+                        break;
                     case LocationReferenceType_FieldIndex.Type:
                         this.Type = ex;
                         break;
                     case LocationReferenceType_FieldIndex.FormLinkTarget:
                         this.FormLinkTarget = new MaskItem<Exception?, KeywordFormLinkTarget.ErrorMask?>(ex, null);
+                        break;
+                    case LocationReferenceType_FieldIndex.AttractionRule:
+                        this.AttractionRule = ex;
+                        break;
+                    case LocationReferenceType_FieldIndex.FlashLinkageName:
+                        this.FlashLinkageName = ex;
+                        break;
+                    case LocationReferenceType_FieldIndex.Name:
+                        this.Name = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -453,11 +610,26 @@ namespace Mutagen.Bethesda.Starfield
                     case LocationReferenceType_FieldIndex.Color:
                         this.Color = (Exception?)obj;
                         break;
+                    case LocationReferenceType_FieldIndex.Notes:
+                        this.Notes = (Exception?)obj;
+                        break;
+                    case LocationReferenceType_FieldIndex.DisplayName:
+                        this.DisplayName = (Exception?)obj;
+                        break;
                     case LocationReferenceType_FieldIndex.Type:
                         this.Type = (Exception?)obj;
                         break;
                     case LocationReferenceType_FieldIndex.FormLinkTarget:
                         this.FormLinkTarget = (MaskItem<Exception?, KeywordFormLinkTarget.ErrorMask?>?)obj;
+                        break;
+                    case LocationReferenceType_FieldIndex.AttractionRule:
+                        this.AttractionRule = (Exception?)obj;
+                        break;
+                    case LocationReferenceType_FieldIndex.FlashLinkageName:
+                        this.FlashLinkageName = (Exception?)obj;
+                        break;
+                    case LocationReferenceType_FieldIndex.Name:
+                        this.Name = (Exception?)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -471,8 +643,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (VirtualMachineAdapter != null) return true;
                 if (Components != null) return true;
                 if (Color != null) return true;
+                if (Notes != null) return true;
+                if (DisplayName != null) return true;
                 if (Type != null) return true;
                 if (FormLinkTarget != null) return true;
+                if (AttractionRule != null) return true;
+                if (FlashLinkageName != null) return true;
+                if (Name != null) return true;
                 return false;
             }
             #endregion
@@ -522,9 +699,24 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Color, "Color");
                 }
                 {
+                    sb.AppendItem(Notes, "Notes");
+                }
+                {
+                    sb.AppendItem(DisplayName, "DisplayName");
+                }
+                {
                     sb.AppendItem(Type, "Type");
                 }
                 FormLinkTarget?.Print(sb);
+                {
+                    sb.AppendItem(AttractionRule, "AttractionRule");
+                }
+                {
+                    sb.AppendItem(FlashLinkageName, "FlashLinkageName");
+                }
+                {
+                    sb.AppendItem(Name, "Name");
+                }
             }
             #endregion
 
@@ -536,8 +728,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Color = this.Color.Combine(rhs.Color);
+                ret.Notes = this.Notes.Combine(rhs.Notes);
+                ret.DisplayName = this.DisplayName.Combine(rhs.DisplayName);
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.FormLinkTarget = this.FormLinkTarget.Combine(rhs.FormLinkTarget, (l, r) => l.Combine(r));
+                ret.AttractionRule = this.AttractionRule.Combine(rhs.AttractionRule);
+                ret.FlashLinkageName = this.FlashLinkageName.Combine(rhs.FlashLinkageName);
+                ret.Name = this.Name.Combine(rhs.Name);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -563,8 +760,13 @@ namespace Mutagen.Bethesda.Starfield
             public VirtualMachineAdapter.TranslationMask? VirtualMachineAdapter;
             public AComponent.TranslationMask? Components;
             public bool Color;
+            public bool Notes;
+            public bool DisplayName;
             public bool Type;
             public KeywordFormLinkTarget.TranslationMask? FormLinkTarget;
+            public bool AttractionRule;
+            public bool FlashLinkageName;
+            public bool Name;
             #endregion
 
             #region Ctors
@@ -574,7 +776,12 @@ namespace Mutagen.Bethesda.Starfield
                 : base(defaultOn, onOverall)
             {
                 this.Color = defaultOn;
+                this.Notes = defaultOn;
+                this.DisplayName = defaultOn;
                 this.Type = defaultOn;
+                this.AttractionRule = defaultOn;
+                this.FlashLinkageName = defaultOn;
+                this.Name = defaultOn;
             }
 
             #endregion
@@ -585,8 +792,13 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Color, null));
+                ret.Add((Notes, null));
+                ret.Add((DisplayName, null));
                 ret.Add((Type, null));
                 ret.Add((FormLinkTarget != null ? FormLinkTarget.OnOverall : DefaultOn, FormLinkTarget?.GetCrystal()));
+                ret.Add((AttractionRule, null));
+                ret.Add((FlashLinkageName, null));
+                ret.Add((Name, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -739,8 +951,12 @@ namespace Mutagen.Bethesda.Starfield
         ILocationRecord,
         ILocationReferenceTypeGetter,
         ILoquiObjectSetter<ILocationReferenceTypeInternal>,
+        INamed,
+        INamedRequired,
         IScripted,
-        IStarfieldMajorRecordInternal
+        IStarfieldMajorRecordInternal,
+        ITranslatedNamed,
+        ITranslatedNamedRequired
     {
         /// <summary>
         /// Aspects: IHaveVirtualMachineAdapter, IScripted
@@ -748,8 +964,16 @@ namespace Mutagen.Bethesda.Starfield
         new VirtualMachineAdapter? VirtualMachineAdapter { get; set; }
         new ExtendedList<AComponent> Components { get; }
         new Color? Color { get; set; }
+        new String? Notes { get; set; }
+        new String? DisplayName { get; set; }
         new Keyword.TypeEnum? Type { get; set; }
         new KeywordFormLinkTarget? FormLinkTarget { get; set; }
+        new IFormLinkNullable<IAttractionRuleGetter> AttractionRule { get; set; }
+        new String? FlashLinkageName { get; set; }
+        /// <summary>
+        /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
+        /// </summary>
+        new TranslatedString? Name { get; set; }
     }
 
     public partial interface ILocationReferenceTypeInternal :
@@ -769,7 +993,11 @@ namespace Mutagen.Bethesda.Starfield
         ILocationRecordGetter,
         ILoquiObject<ILocationReferenceTypeGetter>,
         IMapsToGetter<ILocationReferenceTypeGetter>,
-        IScriptedGetter
+        INamedGetter,
+        INamedRequiredGetter,
+        IScriptedGetter,
+        ITranslatedNamedGetter,
+        ITranslatedNamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => LocationReferenceType_Registration.Instance;
         #region VirtualMachineAdapter
@@ -780,8 +1008,18 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         IReadOnlyList<IAComponentGetter> Components { get; }
         Color? Color { get; }
+        String? Notes { get; }
+        String? DisplayName { get; }
         Keyword.TypeEnum? Type { get; }
         IKeywordFormLinkTargetGetter? FormLinkTarget { get; }
+        IFormLinkNullableGetter<IAttractionRuleGetter> AttractionRule { get; }
+        String? FlashLinkageName { get; }
+        #region Name
+        /// <summary>
+        /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
+        /// </summary>
+        ITranslatedStringGetter? Name { get; }
+        #endregion
 
     }
 
@@ -963,8 +1201,13 @@ namespace Mutagen.Bethesda.Starfield
         VirtualMachineAdapter = 9,
         Components = 10,
         Color = 11,
-        Type = 12,
-        FormLinkTarget = 13,
+        Notes = 12,
+        DisplayName = 13,
+        Type = 14,
+        FormLinkTarget = 15,
+        AttractionRule = 16,
+        FlashLinkageName = 17,
+        Name = 18,
     }
     #endregion
 
@@ -975,9 +1218,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 10;
 
-        public const ushort FieldCount = 14;
+        public const ushort FieldCount = 19;
 
         public static readonly Type MaskType = typeof(LocationReferenceType.Mask<>);
 
@@ -1015,8 +1258,13 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.BFCB,
                 RecordTypes.BFCE,
                 RecordTypes.CNAM,
+                RecordTypes.DNAM,
+                RecordTypes.NNAM,
                 RecordTypes.TNAM,
-                RecordTypes.FNAM);
+                RecordTypes.FNAM,
+                RecordTypes.DATA,
+                RecordTypes.ENAM,
+                RecordTypes.FULL);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
                 triggeringRecordTypes: triggers);
@@ -1064,8 +1312,13 @@ namespace Mutagen.Bethesda.Starfield
             item.VirtualMachineAdapter = null;
             item.Components.Clear();
             item.Color = default;
+            item.Notes = default;
+            item.DisplayName = default;
             item.Type = default;
             item.FormLinkTarget = null;
+            item.AttractionRule.Clear();
+            item.FlashLinkageName = default;
+            item.Name = default;
             base.Clear(item);
         }
         
@@ -1085,6 +1338,7 @@ namespace Mutagen.Bethesda.Starfield
             base.RemapLinks(obj, mapping);
             obj.VirtualMachineAdapter?.RemapLinks(mapping);
             obj.Components.RemapLinks(mapping);
+            obj.AttractionRule.Relink(mapping);
         }
         
         public IEnumerable<IAssetLink> EnumerateListedAssetLinks(ILocationReferenceType obj, bool iterateNestedRecords = true)
@@ -1186,12 +1440,17 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Color = item.Color.ColorOnlyEquals(rhs.Color);
+            ret.Notes = string.Equals(item.Notes, rhs.Notes);
+            ret.DisplayName = string.Equals(item.DisplayName, rhs.DisplayName);
             ret.Type = item.Type == rhs.Type;
             ret.FormLinkTarget = EqualsMaskHelper.EqualsHelper(
                 item.FormLinkTarget,
                 rhs.FormLinkTarget,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
+            ret.AttractionRule = item.AttractionRule.Equals(rhs.AttractionRule);
+            ret.FlashLinkageName = string.Equals(item.FlashLinkageName, rhs.FlashLinkageName);
+            ret.Name = object.Equals(item.Name, rhs.Name);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1265,6 +1524,16 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(ColorItem, "Color");
             }
+            if ((printMask?.Notes ?? true)
+                && item.Notes is {} NotesItem)
+            {
+                sb.AppendItem(NotesItem, "Notes");
+            }
+            if ((printMask?.DisplayName ?? true)
+                && item.DisplayName is {} DisplayNameItem)
+            {
+                sb.AppendItem(DisplayNameItem, "DisplayName");
+            }
             if ((printMask?.Type ?? true)
                 && item.Type is {} TypeItem)
             {
@@ -1274,6 +1543,20 @@ namespace Mutagen.Bethesda.Starfield
                 && item.FormLinkTarget is {} FormLinkTargetItem)
             {
                 FormLinkTargetItem?.Print(sb, "FormLinkTarget");
+            }
+            if (printMask?.AttractionRule ?? true)
+            {
+                sb.AppendItem(item.AttractionRule.FormKeyNullable, "AttractionRule");
+            }
+            if ((printMask?.FlashLinkageName ?? true)
+                && item.FlashLinkageName is {} FlashLinkageNameItem)
+            {
+                sb.AppendItem(FlashLinkageNameItem, "FlashLinkageName");
+            }
+            if ((printMask?.Name ?? true)
+                && item.Name is {} NameItem)
+            {
+                sb.AppendItem(NameItem, "Name");
             }
         }
         
@@ -1349,6 +1632,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Color.ColorOnlyEquals(rhs.Color)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.Notes) ?? true))
+            {
+                if (!string.Equals(lhs.Notes, rhs.Notes)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.DisplayName) ?? true))
+            {
+                if (!string.Equals(lhs.DisplayName, rhs.DisplayName)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.Type) ?? true))
             {
                 if (lhs.Type != rhs.Type) return false;
@@ -1360,6 +1651,18 @@ namespace Mutagen.Bethesda.Starfield
                     if (!((KeywordFormLinkTargetCommon)((IKeywordFormLinkTargetGetter)lhsFormLinkTarget).CommonInstance()!).Equals(lhsFormLinkTarget, rhsFormLinkTarget, equalsMask?.GetSubCrystal((int)LocationReferenceType_FieldIndex.FormLinkTarget))) return false;
                 }
                 else if (!isFormLinkTargetEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.AttractionRule) ?? true))
+            {
+                if (!lhs.AttractionRule.Equals(rhs.AttractionRule)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.FlashLinkageName) ?? true))
+            {
+                if (!string.Equals(lhs.FlashLinkageName, rhs.FlashLinkageName)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.Name) ?? true))
+            {
+                if (!object.Equals(lhs.Name, rhs.Name)) return false;
             }
             return true;
         }
@@ -1401,6 +1704,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Coloritem.ToArgb());
             }
+            if (item.Notes is {} Notesitem)
+            {
+                hash.Add(Notesitem);
+            }
+            if (item.DisplayName is {} DisplayNameitem)
+            {
+                hash.Add(DisplayNameitem);
+            }
             if (item.Type is {} Typeitem)
             {
                 hash.Add(Typeitem);
@@ -1408,6 +1719,15 @@ namespace Mutagen.Bethesda.Starfield
             if (item.FormLinkTarget is {} FormLinkTargetitem)
             {
                 hash.Add(FormLinkTargetitem);
+            }
+            hash.Add(item.AttractionRule);
+            if (item.FlashLinkageName is {} FlashLinkageNameitem)
+            {
+                hash.Add(FlashLinkageNameitem);
+            }
+            if (item.Name is {} Nameitem)
+            {
+                hash.Add(Nameitem);
             }
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -1449,6 +1769,10 @@ namespace Mutagen.Bethesda.Starfield
                 .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
             {
                 yield return FormLinkInformation.Factory(item);
+            }
+            if (FormLinkInformation.TryFactory(obj.AttractionRule, out var AttractionRuleInfo))
+            {
+                yield return AttractionRuleInfo;
             }
             yield break;
         }
@@ -1614,6 +1938,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Color = rhs.Color;
             }
+            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.Notes) ?? true))
+            {
+                item.Notes = rhs.Notes;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.DisplayName) ?? true))
+            {
+                item.DisplayName = rhs.DisplayName;
+            }
             if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;
@@ -1643,6 +1975,18 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     errorMask?.PopIndex();
                 }
+            }
+            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.AttractionRule) ?? true))
+            {
+                item.AttractionRule.SetTo(rhs.AttractionRule.FormKeyNullable);
+            }
+            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.FlashLinkageName) ?? true))
+            {
+                item.FlashLinkageName = rhs.FlashLinkageName;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LocationReferenceType_FieldIndex.Name) ?? true))
+            {
+                item.Name = rhs.Name?.DeepCopy();
             }
             DeepCopyInCustom(
                 item: item,
@@ -1835,6 +2179,16 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.Color,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Notes,
+                header: translationParams.ConvertToCustom(RecordTypes.DNAM),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.DisplayName,
+                header: translationParams.ConvertToCustom(RecordTypes.NNAM),
+                binaryType: StringBinaryType.NullTerminate);
             EnumBinaryTranslation<Keyword.TypeEnum, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.Type,
@@ -1847,6 +2201,21 @@ namespace Mutagen.Bethesda.Starfield
                     writer: writer,
                     translationParams: translationParams);
             }
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.AttractionRule,
+                header: translationParams.ConvertToCustom(RecordTypes.DATA));
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.FlashLinkageName,
+                header: translationParams.ConvertToCustom(RecordTypes.ENAM),
+                binaryType: StringBinaryType.NullTerminate);
+            StringBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Name,
+                header: translationParams.ConvertToCustom(RecordTypes.FULL),
+                binaryType: StringBinaryType.NullTerminate,
+                source: StringsSource.Normal);
         }
 
         public void Write(
@@ -1944,6 +2313,28 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LocationReferenceType_FieldIndex.Color;
                 }
+                case RecordTypeInts.DNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Notes");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Notes = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LocationReferenceType_FieldIndex.Notes;
+                }
+                case RecordTypeInts.NNAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplayName");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.DisplayName = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LocationReferenceType_FieldIndex.DisplayName;
+                }
                 case RecordTypeInts.TNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
@@ -1960,6 +2351,38 @@ namespace Mutagen.Bethesda.Starfield
                     item.FormLinkTarget = Mutagen.Bethesda.Starfield.KeywordFormLinkTarget.CreateFromBinary(frame: frame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LocationReferenceType_FieldIndex.FormLinkTarget;
+                }
+                case RecordTypeInts.DATA:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AttractionRule");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.AttractionRule.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LocationReferenceType_FieldIndex.AttractionRule;
+                }
+                case RecordTypeInts.ENAM:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FlashLinkageName");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.FlashLinkageName = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LocationReferenceType_FieldIndex.FlashLinkageName;
+                }
+                case RecordTypeInts.FULL:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Name");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Name = StringBinaryTranslation.Instance.Parse(
+                        reader: frame.SpawnWithLength(contentLength),
+                        eager: true,
+                        source: StringsSource.Normal,
+                        stringBinaryType: StringBinaryType.NullTerminate,
+                        parseWhole: true);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)LocationReferenceType_FieldIndex.Name;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -2037,6 +2460,14 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ColorLocation;
         public Color? Color => _ColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color?);
         #endregion
+        #region Notes
+        private int? _NotesLocation;
+        public String? Notes => _NotesLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NotesLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region DisplayName
+        private int? _DisplayNameLocation;
+        public String? DisplayName => _DisplayNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DisplayNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
         #region Type
         private int? _TypeLocation;
         public Keyword.TypeEnum? Type => EnumBinaryTranslation<Keyword.TypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_TypeLocation, _recordData, _package, 4);
@@ -2044,6 +2475,26 @@ namespace Mutagen.Bethesda.Starfield
         #region FormLinkTarget
         private RangeInt32? _FormLinkTargetLocation;
         public IKeywordFormLinkTargetGetter? FormLinkTarget => _FormLinkTargetLocation.HasValue ? KeywordFormLinkTargetBinaryOverlay.KeywordFormLinkTargetFactory(_recordData.Slice(_FormLinkTargetLocation!.Value.Min), _package) : default;
+        #endregion
+        #region AttractionRule
+        private int? _AttractionRuleLocation;
+        public IFormLinkNullableGetter<IAttractionRuleGetter> AttractionRule => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IAttractionRuleGetter>(_package, _recordData, _AttractionRuleLocation);
+        #endregion
+        #region FlashLinkageName
+        private int? _FlashLinkageNameLocation;
+        public String? FlashLinkageName => _FlashLinkageNameLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FlashLinkageNameLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #endregion
+        #region Name
+        private int? _NameLocation;
+        public ITranslatedStringGetter? Name => _NameLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _NameLocation.Value, _package.MetaData.Constants), StringsSource.Normal, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string INamedRequiredGetter.Name => this.Name?.String ?? string.Empty;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        string? INamedGetter.Name => this.Name?.String;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => this.Name ?? TranslatedString.Empty;
+        #endregion
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2138,6 +2589,16 @@ namespace Mutagen.Bethesda.Starfield
                     _ColorLocation = (stream.Position - offset);
                     return (int)LocationReferenceType_FieldIndex.Color;
                 }
+                case RecordTypeInts.DNAM:
+                {
+                    _NotesLocation = (stream.Position - offset);
+                    return (int)LocationReferenceType_FieldIndex.Notes;
+                }
+                case RecordTypeInts.NNAM:
+                {
+                    _DisplayNameLocation = (stream.Position - offset);
+                    return (int)LocationReferenceType_FieldIndex.DisplayName;
+                }
                 case RecordTypeInts.TNAM:
                 {
                     _TypeLocation = (stream.Position - offset);
@@ -2147,6 +2608,21 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     _FormLinkTargetLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
                     return (int)LocationReferenceType_FieldIndex.FormLinkTarget;
+                }
+                case RecordTypeInts.DATA:
+                {
+                    _AttractionRuleLocation = (stream.Position - offset);
+                    return (int)LocationReferenceType_FieldIndex.AttractionRule;
+                }
+                case RecordTypeInts.ENAM:
+                {
+                    _FlashLinkageNameLocation = (stream.Position - offset);
+                    return (int)LocationReferenceType_FieldIndex.FlashLinkageName;
+                }
+                case RecordTypeInts.FULL:
+                {
+                    _NameLocation = (stream.Position - offset);
+                    return (int)LocationReferenceType_FieldIndex.Name;
                 }
                 case RecordTypeInts.XXXX:
                 {

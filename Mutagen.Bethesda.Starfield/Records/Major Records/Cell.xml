@@ -27,6 +27,12 @@
       <RefDirect name="Lighting" refName="CellLighting" />
       <RefDirect name="MaxHeightData" refName="CellMaxHeightData" />
       <FormLink name="LightingTemplate" refName="LightingTemplate" recordType="LTMP" />
+      <!-- LNAM: the standalone inherit flags of Fallout 3 and New Vegas, which Skyrim moved into XCLL. Both of
+           Starfield's loaders still read it, raw, into the same word as XCLL's Inherits (game +AE6830, CK +297F42C;
+           interior cells only), so the later of XCLL and LNAM wins. The Creation Kit never writes it: it saves the
+           word in XCLL. Written here after XCLL, so a set value overrides Lighting.Inherits; leave it unset on new
+           cells. In no Starfield plugin (roundtrip/overnight/uk-h). -->
+      <Enum name="LightInheritFlags" enumName="CellLighting.InheritFlag" byteLength="4" recordType="LNAM" />
       <Float name="WaterHeight" recordType="XCLW" />
       <!-- Editor data: the game has no reader for it. Default 1.0 in the Creation Kit. -->
       <Float name="IndirectLightingIntensityScale" recordType="XILS" />

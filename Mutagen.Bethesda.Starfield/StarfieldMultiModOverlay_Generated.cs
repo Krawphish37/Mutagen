@@ -1855,6 +1855,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public ICellLightingGetter? Lighting => _primary.Lighting;
     public ICellMaxHeightDataGetter? MaxHeightData => _primary.MaxHeightData;
     public IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate => _primary.LightingTemplate;
+    public CellLighting.InheritFlag? LightInheritFlags => _primary.LightInheritFlags;
     public Single? WaterHeight => _primary.WaterHeight;
     public Single? IndirectLightingIntensityScale => _primary.IndirectLightingIntensityScale;
     public IReadOnlyList<ICellLightLayerGetter> LightLayers => _primary.LightLayers;

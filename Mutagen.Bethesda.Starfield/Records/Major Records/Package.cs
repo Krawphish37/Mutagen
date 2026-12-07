@@ -89,8 +89,12 @@ partial class Package
         FriendlyFireComments = 0x0020,
         AggroRadiusBehavior = 0x0040,
         AllowIdleChatter = 0x0080,
-        // The CK sets this with a Chatter Off For Important Scene override (xEdit)
-        Unknown8 = 0x0100,
+        // Fallout 3 and New Vegas's "Avoid Radiation", whose checkbox went at Skyrim. The Creation Kit still fills and
+        // saves control 0xC1D, which no window has; the game's accessor (+1915E80) has a case for index 8 that no
+        // caller asks for. Since Skyrim it occurs only inside the constructor default 0xFFFF (Skyrim, Fallout 4 and
+        // all 843 Starfield packages with it). The editor's flag-override table puts "Chatter off Important Scene"
+        // on bit 8 of PFO2's words, not of this one (roundtrip/overnight/uk-k)
+        Unused8 = 0x0100,
         WorldInteractions = 0x0200,
         OffForImportantScene = 0x0400,
         ReactToWarn = 0x0800,

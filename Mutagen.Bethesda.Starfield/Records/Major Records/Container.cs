@@ -24,6 +24,9 @@ public partial class Container
         AllowSoundsWhenAnimation = 0x01,
         Respawns = 0x02,
         ShowOwner = 0x04,
+        // Neither program sets or reads it. In the official plugins it is on exactly the 205 containers with APPR
+        // (outpost harvesters and builders), but three mod containers have APPR without it, so it is not derived
+        // from APPR. Purpose not determined (roundtrip/overnight/uk-g, uk-k)
         Unknown3 = 0x08,
     }
 

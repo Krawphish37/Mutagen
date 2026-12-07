@@ -18,7 +18,10 @@ partial class Light
     [Flags]
     public enum Flag
     {
-        Unknown0 = 0x0000_0001,
+        // Fallout 4's "Dynamic" (Fallout4.exe sets it on a light under a transform controller and treats the light as
+        // dynamic). Neither Starfield program sets or reads it; the editor keeps it through copies and saves, which is
+        // how 1,918 of 1,938 lights carry it (roundtrip/overnight/uk-g, uk-j)
+        UnusedDynamic = 0x0000_0001,
         CanBeCarried = 0x0000_0002,
         Negative = 0x0000_0004,
         OffByDefault = 0x0000_0010,
@@ -27,7 +30,14 @@ partial class Light
         IsDirectSpotlight = 0x0000_0080,
         UsePbrValue = 0x0000_0100,
         FocusSpotlightBeam = 0x0000_0200,
+        // On 18 abandoned test lights of Starfield.esm only; neither program sets or reads it, and the old-format
+        // conversion never produces it. Purpose not determined (roundtrip/overnight/uk-g, uk-j)
         Unknown10 = 0x0000_0400,
+        // The base light's default for static shadow maps: the Creation Kit's property StaticShadowMap (CK 2785E40
+        // sets, CK 2789EE0 reads); the game copies it into the light's creation parameters (+A67C20), and a reference
+        // overrides it with XLSM (LightStaticShadowMap). The Light window lacks the checkbox, so its save clears the
+        // bit; no base light in Data has it (roundtrip/overnight/uk-j)
+        StaticShadowMap = 0x0000_0800,
         ExternallyControlled = 0x0000_1000,
     }
 

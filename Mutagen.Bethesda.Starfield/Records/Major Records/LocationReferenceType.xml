@@ -4,10 +4,21 @@
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <RefList name="Components" refName="AComponent" />
+      <!-- A location ref type is a keyword with its own type code: both programs load and save it with the keyword's
+           functions (game +C9B340; CK loader +1905240, saver +22F13A0), so it takes every keyword subrecord, in the
+           keyword's order. The Creation Kit's LCRT window has controls for none of DNAM, NNAM, TNAM, DATA, ENAM or
+           FULL, but its saver writes what was loaded. In no LCRT in Data (roundtrip/overnight/uk-h). -->
       <Color name="Color" recordType="CNAM" binaryType="Alpha" />
+      <String name="Notes" recordType="DNAM" />
+      <!-- NNAM: the older spelling of FULL, as on the keyword -->
+      <String name="DisplayName" recordType="NNAM" />
       <Enum name="Type" enumName="Keyword.TypeEnum" byteLength="4" recordType="TNAM" />
       <!-- The keyword's form link type (see Keyword). The game does not read it. -->
       <RefDirect name="FormLinkTarget" refName="KeywordFormLinkTarget" />
+      <!-- Read by the attraction code only when Type is 10 (Attraction) -->
+      <FormLink name="AttractionRule" refName="AttractionRule" recordType="DATA" />
+      <String name="FlashLinkageName" recordType="ENAM" />
+      <String name="Name" recordType="FULL" translated="Normal" />
     </Fields>
     <LinkInterface>ILocationRecord</LinkInterface>
   </Object>

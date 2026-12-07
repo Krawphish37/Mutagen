@@ -428,4 +428,57 @@ public class GameReadSubrecordTests
             read.Sounds.ShouldNotBeNull().ShouldHaveSingleItem().Type.ShouldBe(WeatherSound.SoundType.Thunder);
         }
     }
+
+    // A location ref type is loaded and saved as a keyword, so it takes the keyword's subrecords in the keyword's
+    // order; the keyword writes DATA before ENAM, as the Creation Kit does (roundtrip/overnight/uk-h)
+    [Fact]
+    public void LocationReferenceType_KeywordSubrecords_InTheEditorsOrder()
+    {
+        var lcrt = new LocationReferenceType(Key(0x800), StarfieldRelease.Starfield)
+        {
+            Notes = "n", DisplayName = "d", FlashLinkageName = "f", Name = "x",
+        };
+        lcrt.AttractionRule.SetTo(Key(0x501));
+        var written = Written(lcrt);
+        Sub(written, "DNAM").ShouldBe(Zstring("n"));
+        Sub(written, "NNAM").ShouldBe(Zstring("d"));
+        Sub(written, "DATA").ShouldBe(U32(0x501));
+        Sub(written, "ENAM").ShouldBe(Zstring("f"));
+        var order = written.EnumerateSubrecords().Select(x => x.RecordType.Type).Where(t => t is "DNAM" or "NNAM" or "DATA" or "ENAM" or "FULL").ToList();
+        order.ShouldBe(new[] { "DNAM", "NNAM", "DATA", "ENAM", "FULL" });
+        foreach (var read in ReadBoth<ILocationReferenceTypeGetter>(All(written), f => LocationReferenceType.CreateFromBinary(f), (s, p) => LocationReferenceTypeBinaryOverlay.LocationReferenceTypeFactory(s, p)))
+        {
+            read.Notes.ShouldBe("n");
+            read.DisplayName.ShouldBe("d");
+            read.AttractionRule.FormKey.ID.ShouldBe(0x501u);
+            read.FlashLinkageName.ShouldBe("f");
+            read.Name!.String.ShouldBe("x");
+        }
+
+        var keyword = new Keyword(Key(0x801), StarfieldRelease.Starfield) { FlashLinkageName = "f" };
+        keyword.AttractionRule.SetTo(Key(0x502));
+        var kOrder = Written(keyword).EnumerateSubrecords().Select(x => x.RecordType.Type).ToList();
+        kOrder.IndexOf("DATA").ShouldBeLessThan(kOrder.IndexOf("ENAM"));
+    }
+
+    // CELL LNAM: the old standalone inherit flags, written after XCLL so that a set value wins as in the game
+    // (roundtrip/overnight/uk-h)
+    [Fact]
+    public void Cell_LNAM_AfterXCLL()
+    {
+        var cell = new Cell(Key(0x800), StarfieldRelease.Starfield)
+        {
+            Flags = Cell.Flag.IsInteriorCell,
+            Lighting = new CellLighting(),
+            LightInheritFlags = CellLighting.InheritFlag.AmbientColor | CellLighting.InheritFlag.FogColor,
+        };
+        var written = Written(cell);
+        Sub(written, "LNAM").ShouldBe(U32(0x5));
+        var order = written.EnumerateSubrecords().Select(x => x.RecordType.Type).ToList();
+        order.IndexOf("LNAM").ShouldBeGreaterThan(order.IndexOf("XCLL"));
+        foreach (var read in ReadBoth<ICellGetter>(All(written), f => Cell.CreateFromBinary(f), (s, p) => CellBinaryOverlay.CellFactory(s, p)))
+        {
+            read.LightInheritFlags.ShouldBe(CellLighting.InheritFlag.AmbientColor | CellLighting.InheritFlag.FogColor);
+        }
+    }
 }
