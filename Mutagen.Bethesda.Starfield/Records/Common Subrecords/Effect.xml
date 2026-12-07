@@ -8,6 +8,9 @@
       <FormLink name="Magnitude" refName="Global" recordType="MNAM" />
       <FormLink name="Area" refName="Global" recordType="ANAM" />
       <FormLink name="Duration" refName="Global" recordType="ZNAM" />
+      <!-- MAGF: a second name for EFIF. The effect reader (+4FAFB0) puts either in the effect's flags, and takes
+           MAGF, EFIF and MUID only while an effect is open, so none of them is a field of the record. No plugin in
+           Data has MAGF. -->
       <Int32 name="MAGF" recordType="MAGF" unknown="true" />
       <Enum name="Flags" enumName="Effect.Flag" byteLength="4" recordType="EFIF" />
       <UInt32 name="IndexUid" recordType="MUID" />

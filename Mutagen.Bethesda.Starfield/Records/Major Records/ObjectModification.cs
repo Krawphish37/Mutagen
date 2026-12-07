@@ -112,8 +112,8 @@ partial class AObjectModificationBinaryCreateTranslation
         var includeCount = frame.ReadInt32();
         var propertyCount = frame.ReadInt32();
         var at = ValuePositionRecorder.Here(frame);
-        item.Unknown = frame.ReadUInt16();
-        ValuePositionRecorder.Value(frame, nameof(item.Unknown), at);
+        item.Unused = frame.ReadUInt16();
+        ValuePositionRecorder.Value(frame, nameof(item.Unused), at);
         var nameAt = ValuePositionRecorder.Here(frame);
         var dataName = StringBinaryTranslation.Instance.Parse(frame, StringBinaryType.PrependLengthWithNullIfContent, parseWhole: true);
         if (item is IUnknownObjectModificationInternal) ValuePositionRecorder.Value(frame, "ObjectModificationTargetName", nameAt);
@@ -283,7 +283,7 @@ partial class AObjectModificationBinaryWriteTranslation
         }
         writer.Write(includes.Count);
         writer.Write(properties.Count);
-        writer.Write(item.Unknown);
+        writer.Write(item.Unused);
         if (dataName == null)
         {
             throw new NotImplementedException();
@@ -336,7 +336,7 @@ partial class AObjectModificationBinaryOverlay
     private int StringEnd => StringLen + 14;
     private int AttachSlotsStart => StringEnd + 6;
     private int AttachSlotsEnd => 4 + AttachSlotsStart + AttachParentSlots.Count * 4;
-    public ushort Unknown => HasData ? BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(0x8, 2)) : default;
+    public ushort Unused => HasData ? BinaryPrimitives.ReadUInt16LittleEndian(_dataBytes.Slice(0x8, 2)) : default;
     // The two bytes right after the target name (xEdit: Max Rank, Level Tier Scaled Offset).
     public byte MaxRank => HasData ? _dataBytes[StringEnd] : default;
     public byte LevelTierScaledOffset => HasData ? _dataBytes[StringEnd + 1] : default;

@@ -155,8 +155,8 @@ namespace Mutagen.Bethesda.Starfield
         IModelGetter? IModeledGetter.Model => this.Model;
         #endregion
         #endregion
-        #region Unknown
-        public UInt16 Unknown { get; set; } = default(UInt16);
+        #region Unused
+        public UInt16 Unused { get; set; } = default(UInt16);
         #endregion
         #region MaxRank
         public Byte MaxRank { get; set; } = default(Byte);
@@ -294,7 +294,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = initialValue;
                 this.Description = initialValue;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
-                this.Unknown = initialValue;
+                this.Unused = initialValue;
                 this.MaxRank = initialValue;
                 this.LevelTierScaledOffset = initialValue;
                 this.AttachPoint = initialValue;
@@ -323,7 +323,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Name,
                 TItem Description,
                 TItem Model,
-                TItem Unknown,
+                TItem Unused,
                 TItem MaxRank,
                 TItem LevelTierScaledOffset,
                 TItem AttachPoint,
@@ -351,7 +351,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Name = Name;
                 this.Description = Description;
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
-                this.Unknown = Unknown;
+                this.Unused = Unused;
                 this.MaxRank = MaxRank;
                 this.LevelTierScaledOffset = LevelTierScaledOffset;
                 this.AttachPoint = AttachPoint;
@@ -379,7 +379,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Name;
             public TItem Description;
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
-            public TItem Unknown;
+            public TItem Unused;
             public TItem MaxRank;
             public TItem LevelTierScaledOffset;
             public TItem AttachPoint;
@@ -409,7 +409,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.Model, rhs.Model)) return false;
-                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
+                if (!object.Equals(this.Unused, rhs.Unused)) return false;
                 if (!object.Equals(this.MaxRank, rhs.MaxRank)) return false;
                 if (!object.Equals(this.LevelTierScaledOffset, rhs.LevelTierScaledOffset)) return false;
                 if (!object.Equals(this.AttachPoint, rhs.AttachPoint)) return false;
@@ -431,7 +431,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Name);
                 hash.Add(this.Description);
                 hash.Add(this.Model);
-                hash.Add(this.Unknown);
+                hash.Add(this.Unused);
                 hash.Add(this.MaxRank);
                 hash.Add(this.LevelTierScaledOffset);
                 hash.Add(this.AttachPoint);
@@ -477,7 +477,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.Model.Overall)) return false;
                     if (this.Model.Specific != null && !this.Model.Specific.All(eval)) return false;
                 }
-                if (!eval(this.Unknown)) return false;
+                if (!eval(this.Unused)) return false;
                 if (!eval(this.MaxRank)) return false;
                 if (!eval(this.LevelTierScaledOffset)) return false;
                 if (!eval(this.AttachPoint)) return false;
@@ -573,7 +573,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.Model.Overall)) return true;
                     if (this.Model.Specific != null && this.Model.Specific.Any(eval)) return true;
                 }
-                if (eval(this.Unknown)) return true;
+                if (eval(this.Unused)) return true;
                 if (eval(this.MaxRank)) return true;
                 if (eval(this.LevelTierScaledOffset)) return true;
                 if (eval(this.AttachPoint)) return true;
@@ -671,7 +671,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Name = eval(this.Name);
                 obj.Description = eval(this.Description);
                 obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
-                obj.Unknown = eval(this.Unknown);
+                obj.Unused = eval(this.Unused);
                 obj.MaxRank = eval(this.MaxRank);
                 obj.LevelTierScaledOffset = eval(this.LevelTierScaledOffset);
                 obj.AttachPoint = eval(this.AttachPoint);
@@ -803,9 +803,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         Model?.Print(sb);
                     }
-                    if (printMask?.Unknown ?? true)
+                    if (printMask?.Unused ?? true)
                     {
-                        sb.AppendItem(Unknown, "Unknown");
+                        sb.AppendItem(Unused, "Unused");
                     }
                     if (printMask?.MaxRank ?? true)
                     {
@@ -948,7 +948,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Name;
             public Exception? Description;
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
-            public Exception? Unknown;
+            public Exception? Unused;
             public Exception? MaxRank;
             public Exception? LevelTierScaledOffset;
             public Exception? AttachPoint;
@@ -978,8 +978,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Description;
                     case AObjectModification_FieldIndex.Model:
                         return Model;
-                    case AObjectModification_FieldIndex.Unknown:
-                        return Unknown;
+                    case AObjectModification_FieldIndex.Unused:
+                        return Unused;
                     case AObjectModification_FieldIndex.MaxRank:
                         return MaxRank;
                     case AObjectModification_FieldIndex.LevelTierScaledOffset:
@@ -1027,8 +1027,8 @@ namespace Mutagen.Bethesda.Starfield
                     case AObjectModification_FieldIndex.Model:
                         this.Model = new MaskItem<Exception?, Model.ErrorMask?>(ex, null);
                         break;
-                    case AObjectModification_FieldIndex.Unknown:
-                        this.Unknown = ex;
+                    case AObjectModification_FieldIndex.Unused:
+                        this.Unused = ex;
                         break;
                     case AObjectModification_FieldIndex.MaxRank:
                         this.MaxRank = ex;
@@ -1089,8 +1089,8 @@ namespace Mutagen.Bethesda.Starfield
                     case AObjectModification_FieldIndex.Model:
                         this.Model = (MaskItem<Exception?, Model.ErrorMask?>?)obj;
                         break;
-                    case AObjectModification_FieldIndex.Unknown:
-                        this.Unknown = (Exception?)obj;
+                    case AObjectModification_FieldIndex.Unused:
+                        this.Unused = (Exception?)obj;
                         break;
                     case AObjectModification_FieldIndex.MaxRank:
                         this.MaxRank = (Exception?)obj;
@@ -1139,7 +1139,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Name != null) return true;
                 if (Description != null) return true;
                 if (Model != null) return true;
-                if (Unknown != null) return true;
+                if (Unused != null) return true;
                 if (MaxRank != null) return true;
                 if (LevelTierScaledOffset != null) return true;
                 if (AttachPoint != null) return true;
@@ -1204,7 +1204,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 Model?.Print(sb);
                 {
-                    sb.AppendItem(Unknown, "Unknown");
+                    sb.AppendItem(Unused, "Unused");
                 }
                 {
                     sb.AppendItem(MaxRank, "MaxRank");
@@ -1333,7 +1333,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
-                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
+                ret.Unused = this.Unused.Combine(rhs.Unused);
                 ret.MaxRank = this.MaxRank.Combine(rhs.MaxRank);
                 ret.LevelTierScaledOffset = this.LevelTierScaledOffset.Combine(rhs.LevelTierScaledOffset);
                 ret.AttachPoint = this.AttachPoint.Combine(rhs.AttachPoint);
@@ -1372,7 +1372,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Name;
             public bool Description;
             public Model.TranslationMask? Model;
-            public bool Unknown;
+            public bool Unused;
             public bool MaxRank;
             public bool LevelTierScaledOffset;
             public bool AttachPoint;
@@ -1394,7 +1394,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.Name = defaultOn;
                 this.Description = defaultOn;
-                this.Unknown = defaultOn;
+                this.Unused = defaultOn;
                 this.MaxRank = defaultOn;
                 this.LevelTierScaledOffset = defaultOn;
                 this.AttachPoint = defaultOn;
@@ -1416,7 +1416,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Name, null));
                 ret.Add((Description, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
-                ret.Add((Unknown, null));
+                ret.Add((Unused, null));
                 ret.Add((MaxRank, null));
                 ret.Add((LevelTierScaledOffset, null));
                 ret.Add((AttachPoint, null));
@@ -1585,7 +1585,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IModeled
         /// </summary>
         new Model? Model { get; set; }
-        new UInt16 Unknown { get; set; }
+        new UInt16 Unused { get; set; }
         new Byte MaxRank { get; set; }
         new Byte LevelTierScaledOffset { get; set; }
         new IFormLink<IKeywordGetter> AttachPoint { get; set; }
@@ -1652,7 +1652,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IModelGetter? Model { get; }
         #endregion
-        UInt16 Unknown { get; }
+        UInt16 Unused { get; }
         Byte MaxRank { get; }
         Byte LevelTierScaledOffset { get; }
         IFormLinkGetter<IKeywordGetter> AttachPoint { get; }
@@ -1851,7 +1851,7 @@ namespace Mutagen.Bethesda.Starfield
         Name = 11,
         Description = 12,
         Model = 13,
-        Unknown = 14,
+        Unused = 14,
         MaxRank = 15,
         LevelTierScaledOffset = 16,
         AttachPoint = 17,
@@ -2173,7 +2173,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Name = default;
             item.Description = default;
             item.Model = null;
-            item.Unknown = default(UInt16);
+            item.Unused = default(UInt16);
             item.MaxRank = default(Byte);
             item.LevelTierScaledOffset = default(Byte);
             item.AttachPoint.Clear();
@@ -2327,7 +2327,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Model,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Unknown = item.Unknown == rhs.Unknown;
+            ret.Unused = item.Unused == rhs.Unused;
             ret.MaxRank = item.MaxRank == rhs.MaxRank;
             ret.LevelTierScaledOffset = item.LevelTierScaledOffset == rhs.LevelTierScaledOffset;
             ret.AttachPoint = item.AttachPoint.Equals(rhs.AttachPoint);
@@ -2437,9 +2437,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ModelItem?.Print(sb, "Model");
             }
-            if (printMask?.Unknown ?? true)
+            if (printMask?.Unused ?? true)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(item.Unused, "Unused");
             }
             if (printMask?.MaxRank ?? true)
             {
@@ -2625,9 +2625,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isModelEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Unknown) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Unused) ?? true))
             {
-                if (lhs.Unknown != rhs.Unknown) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.MaxRank) ?? true))
             {
@@ -2721,7 +2721,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Modelitem);
             }
-            hash.Add(item.Unknown);
+            hash.Add(item.Unused);
             hash.Add(item.MaxRank);
             hash.Add(item.LevelTierScaledOffset);
             hash.Add(item.AttachPoint);
@@ -3038,9 +3038,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Unknown) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Unused) ?? true))
             {
-                item.Unknown = rhs.Unknown;
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.MaxRank) ?? true))
             {

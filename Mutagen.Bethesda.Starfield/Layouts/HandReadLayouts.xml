@@ -636,7 +636,7 @@
     <Sub sig="DATA" optional="true">
       <U32 name="includeCount" />
       <U32 name="propertyCount" />
-      <U16 field="Unknown" />
+      <U16 field="Unused" />
       <I32String name="target" />
       <Switch on="target">
         <Case value="TESObjectWEAP_InstanceData" type="WeaponModification" />

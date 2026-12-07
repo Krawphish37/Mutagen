@@ -27,7 +27,7 @@ public class LockDataTests
             placed.Lock!.Level.ShouldBe(LockLevel.Inaccessible);
             placed.Lock!.LevelUnused.ToArray().ShouldBe(new byte[] { 0xFD, 0x5E, 0x00 });
             ((int)placed.Lock!.Flags).ShouldBe(1);
-            placed.Lock!.Unknown.ShouldBe(0);
+            placed.Lock!.Unused.ShouldBe(0);
         }
     }
 
@@ -53,7 +53,7 @@ public class LockDataTests
         {
             placed.Lock!.Level.ShouldBe(LockLevel.Inaccessible);
             ((int)placed.Lock!.Flags).ShouldBe(1);
-            placed.Lock!.Unknown.ShouldBe(0);
+            placed.Lock!.Unused.ShouldBe(0);
             placed.Lock!.Versioning.HasFlag(LockData.VersioningBreaks.Break0).ShouldBe(xloc == ShortLock);
             var written = GameConstants.Starfield.MajorRecord(Write(w => placed.WriteToBinary(w)));
             written.FindSubrecord(new RecordType("XLOC")).Content.ToArray().ShouldBe(Hex(xloc));
@@ -63,7 +63,7 @@ public class LockDataTests
     [Fact]
     public void NewLock_WritesTheUnknownTail()
     {
-        var placed = new PlacedObject(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield) { Lock = new LockData { Unknown = 7 } };
+        var placed = new PlacedObject(new FormKey(TestModKey, 0x800), StarfieldRelease.Starfield) { Lock = new LockData { Unused = 7 } };
         var written = GameConstants.Starfield.MajorRecord(Write(w => placed.WriteToBinary(w)));
         written.FindSubrecord(new RecordType("XLOC")).Content.Length.ShouldBe(16);
     }

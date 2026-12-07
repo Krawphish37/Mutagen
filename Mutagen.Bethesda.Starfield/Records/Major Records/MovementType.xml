@@ -9,7 +9,7 @@
       <Data recordType="INTV">
         <Fields>
           <Bool name="ClampMaxAnimationSpeeds" byteLength="1" />
-          <ByteArray name="FlagsUnknown" byteLength="3" nullable="False" />
+          <ByteArray name="FlagsUnused" byteLength="3" nullable="False" />
         </Fields>
       </Data>
       <Bool name="DisplayForNonCharacters" boolAsMarker="BOLV" />

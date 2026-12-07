@@ -113,7 +113,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Name,
                 TItem Description,
                 TItem Model,
-                TItem Unknown,
+                TItem Unused,
                 TItem MaxRank,
                 TItem LevelTierScaledOffset,
                 TItem AttachPoint,
@@ -141,7 +141,7 @@ namespace Mutagen.Bethesda.Starfield
                 Name: Name,
                 Description: Description,
                 Model: Model,
-                Unknown: Unknown,
+                Unused: Unused,
                 MaxRank: MaxRank,
                 LevelTierScaledOffset: LevelTierScaledOffset,
                 AttachPoint: AttachPoint,
@@ -811,7 +811,7 @@ namespace Mutagen.Bethesda.Starfield
         Name = 11,
         Description = 12,
         Model = 13,
-        Unknown = 14,
+        Unused = 14,
         MaxRank = 15,
         LevelTierScaledOffset = 16,
         AttachPoint = 17,
@@ -1112,7 +1112,7 @@ namespace Mutagen.Bethesda.Starfield
                     return (NpcModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.Model:
                     return (NpcModification_FieldIndex)((int)index);
-                case AObjectModification_FieldIndex.Unknown:
+                case AObjectModification_FieldIndex.Unused:
                     return (NpcModification_FieldIndex)((int)index);
                 case AObjectModification_FieldIndex.MaxRank:
                     return (NpcModification_FieldIndex)((int)index);

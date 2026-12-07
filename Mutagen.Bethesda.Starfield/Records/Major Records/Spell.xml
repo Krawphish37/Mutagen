@@ -33,8 +33,6 @@
           <FormLink name="CastingPerk" refName="Perk" binary="NoGeneration" layoutOffset="23" />
         </Fields>
       </Data>
-      <Int32 name="MAGF" recordType="MAGF" unknown="true" />
-      <Int32 name="MUID" recordType="MUID" unknown="true" />
       <RefList name="Effects" refName="Effect" />
     </Fields>
     <LinkInterface>ISpellRecord</LinkInterface>

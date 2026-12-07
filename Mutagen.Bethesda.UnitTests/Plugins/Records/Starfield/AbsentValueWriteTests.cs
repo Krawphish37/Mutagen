@@ -125,7 +125,7 @@ public class AbsentValueWriteTests
         {
             omod.ShouldBeAssignableTo<IUnknownObjectModificationGetter>()!
                 .ObjectModificationTargetName.ShouldBeNull();
-            omod.Unknown.ShouldBe((ushort)0);
+            omod.Unused.ShouldBe((ushort)0);
             omod.AttachPoint.IsNull.ShouldBeTrue();
             omod.Includes.ShouldBeEmpty();
             Write(w => omod.WriteToBinary(w)).ShouldBe(bytes);
@@ -154,7 +154,7 @@ public class AbsentValueWriteTests
         var omod = new ContainerModification(TestFormKey, StarfieldRelease.Starfield)
         {
             EditorID = "TestContainerMod",
-            Unknown = 1,
+            Unused = 1,
         };
         omod.Properties.Add(new ObjectModFormLinkIntProperty<Container.Property>()
         {
@@ -167,7 +167,7 @@ public class AbsentValueWriteTests
         {
             var container = reread.ShouldBeAssignableTo<IContainerModificationGetter>()!;
             container.EditorID.ShouldBe("TestContainerMod");
-            container.Unknown.ShouldBe((ushort)1);
+            container.Unused.ShouldBe((ushort)1);
             container.Items.ShouldBeEmpty();
             var prop = container.Properties.ShouldHaveSingleItem()
                 .ShouldBeAssignableTo<IObjectModFormLinkIntPropertyGetter<Container.Property>>()!;

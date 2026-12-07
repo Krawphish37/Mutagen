@@ -173,16 +173,6 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
         #endregion
         #endregion
-        #region MAGF
-        public Int32? MAGF { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IObjectEffectGetter.MAGF => this.MAGF;
-        #endregion
-        #region MUID
-        public Int32? MUID { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IObjectEffectGetter.MUID => this.MUID;
-        #endregion
         #region EnchantmentCost
         public Int32 EnchantmentCost { get; set; } = default(Int32);
         #endregion
@@ -269,8 +259,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(initialValue, []);
                 this.Name = initialValue;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.MAGF = initialValue;
-                this.MUID = initialValue;
                 this.EnchantmentCost = initialValue;
                 this.Flags = initialValue;
                 this.CastType = initialValue;
@@ -299,8 +287,6 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Components,
                 TItem Name,
                 TItem Keywords,
-                TItem MAGF,
-                TItem MUID,
                 TItem EnchantmentCost,
                 TItem Flags,
                 TItem CastType,
@@ -328,8 +314,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.Components = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>(Components, []);
                 this.Name = Name;
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
-                this.MAGF = MAGF;
-                this.MUID = MUID;
                 this.EnchantmentCost = EnchantmentCost;
                 this.Flags = Flags;
                 this.CastType = CastType;
@@ -357,8 +341,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, AComponent.Mask<TItem>?>>?>? Components;
             public TItem Name;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
-            public TItem MAGF;
-            public TItem MUID;
             public TItem EnchantmentCost;
             public TItem Flags;
             public TItem CastType;
@@ -388,8 +370,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Components, rhs.Components)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
-                if (!object.Equals(this.MAGF, rhs.MAGF)) return false;
-                if (!object.Equals(this.MUID, rhs.MUID)) return false;
                 if (!object.Equals(this.EnchantmentCost, rhs.EnchantmentCost)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.CastType, rhs.CastType)) return false;
@@ -411,8 +391,6 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Components);
                 hash.Add(this.Name);
                 hash.Add(this.Keywords);
-                hash.Add(this.MAGF);
-                hash.Add(this.MUID);
                 hash.Add(this.EnchantmentCost);
                 hash.Add(this.Flags);
                 hash.Add(this.CastType);
@@ -468,8 +446,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.MAGF)) return false;
-                if (!eval(this.MUID)) return false;
                 if (!eval(this.EnchantmentCost)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.CastType)) return false;
@@ -534,8 +510,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.MAGF)) return true;
-                if (eval(this.MUID)) return true;
                 if (eval(this.EnchantmentCost)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.CastType)) return true;
@@ -605,8 +579,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.MAGF = eval(this.MAGF);
-                obj.MUID = eval(this.MUID);
                 obj.EnchantmentCost = eval(this.EnchantmentCost);
                 obj.Flags = eval(this.Flags);
                 obj.CastType = eval(this.CastType);
@@ -705,14 +677,6 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.MAGF ?? true)
-                    {
-                        sb.AppendItem(MAGF, "MAGF");
-                    }
-                    if (printMask?.MUID ?? true)
-                    {
-                        sb.AppendItem(MUID, "MUID");
-                    }
                     if (printMask?.EnchantmentCost ?? true)
                     {
                         sb.AppendItem(EnchantmentCost, "EnchantmentCost");
@@ -785,8 +749,6 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>? Components;
             public Exception? Name;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
-            public Exception? MAGF;
-            public Exception? MUID;
             public Exception? EnchantmentCost;
             public Exception? Flags;
             public Exception? CastType;
@@ -817,10 +779,6 @@ namespace Mutagen.Bethesda.Starfield
                         return Name;
                     case ObjectEffect_FieldIndex.Keywords:
                         return Keywords;
-                    case ObjectEffect_FieldIndex.MAGF:
-                        return MAGF;
-                    case ObjectEffect_FieldIndex.MUID:
-                        return MUID;
                     case ObjectEffect_FieldIndex.EnchantmentCost:
                         return EnchantmentCost;
                     case ObjectEffect_FieldIndex.Flags:
@@ -868,12 +826,6 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case ObjectEffect_FieldIndex.Keywords:
                         this.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
-                        break;
-                    case ObjectEffect_FieldIndex.MAGF:
-                        this.MAGF = ex;
-                        break;
-                    case ObjectEffect_FieldIndex.MUID:
-                        this.MUID = ex;
                         break;
                     case ObjectEffect_FieldIndex.EnchantmentCost:
                         this.EnchantmentCost = ex;
@@ -934,12 +886,6 @@ namespace Mutagen.Bethesda.Starfield
                     case ObjectEffect_FieldIndex.Keywords:
                         this.Keywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case ObjectEffect_FieldIndex.MAGF:
-                        this.MAGF = (Exception?)obj;
-                        break;
-                    case ObjectEffect_FieldIndex.MUID:
-                        this.MUID = (Exception?)obj;
-                        break;
                     case ObjectEffect_FieldIndex.EnchantmentCost:
                         this.EnchantmentCost = (Exception?)obj;
                         break;
@@ -985,8 +931,6 @@ namespace Mutagen.Bethesda.Starfield
                 if (Components != null) return true;
                 if (Name != null) return true;
                 if (Keywords != null) return true;
-                if (MAGF != null) return true;
-                if (MUID != null) return true;
                 if (EnchantmentCost != null) return true;
                 if (Flags != null) return true;
                 if (CastType != null) return true;
@@ -1070,12 +1014,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 {
-                    sb.AppendItem(MAGF, "MAGF");
-                }
-                {
-                    sb.AppendItem(MUID, "MUID");
-                }
-                {
                     sb.AppendItem(EnchantmentCost, "EnchantmentCost");
                 }
                 {
@@ -1134,8 +1072,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Components = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, AComponent.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Components?.Overall, rhs.Components?.Overall), Noggog.ExceptionExt.Combine(this.Components?.Specific, rhs.Components?.Specific));
                 ret.Name = this.Name.Combine(rhs.Name);
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
-                ret.MAGF = this.MAGF.Combine(rhs.MAGF);
-                ret.MUID = this.MUID.Combine(rhs.MUID);
                 ret.EnchantmentCost = this.EnchantmentCost.Combine(rhs.EnchantmentCost);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.CastType = this.CastType.Combine(rhs.CastType);
@@ -1174,8 +1110,6 @@ namespace Mutagen.Bethesda.Starfield
             public AComponent.TranslationMask? Components;
             public bool Name;
             public bool Keywords;
-            public bool MAGF;
-            public bool MUID;
             public bool EnchantmentCost;
             public bool Flags;
             public bool CastType;
@@ -1197,8 +1131,6 @@ namespace Mutagen.Bethesda.Starfield
                 this.DirtinessScale = defaultOn;
                 this.Name = defaultOn;
                 this.Keywords = defaultOn;
-                this.MAGF = defaultOn;
-                this.MUID = defaultOn;
                 this.EnchantmentCost = defaultOn;
                 this.Flags = defaultOn;
                 this.CastType = defaultOn;
@@ -1221,8 +1153,6 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((Keywords, null));
-                ret.Add((MAGF, null));
-                ret.Add((MUID, null));
                 ret.Add((EnchantmentCost, null));
                 ret.Add((Flags, null));
                 ret.Add((CastType, null));
@@ -1416,8 +1346,6 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
-        new Int32? MAGF { get; set; }
-        new Int32? MUID { get; set; }
         new Int32 EnchantmentCost { get; set; }
         new ObjectEffect.Flag Flags { get; set; }
         new CastType CastType { get; set; }
@@ -1486,8 +1414,6 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; }
         #endregion
-        Int32? MAGF { get; }
-        Int32? MUID { get; }
         Int32 EnchantmentCost { get; }
         ObjectEffect.Flag Flags { get; }
         CastType CastType { get; }
@@ -1682,18 +1608,16 @@ namespace Mutagen.Bethesda.Starfield
         Components = 12,
         Name = 13,
         Keywords = 14,
-        MAGF = 15,
-        MUID = 16,
-        EnchantmentCost = 17,
-        Flags = 18,
-        CastType = 19,
-        EnchantmentAmount = 20,
-        TargetType = 21,
-        EnchantType = 22,
-        ChargeTime = 23,
-        BaseEnchantment = 24,
-        WornRestrictions = 25,
-        Effects = 26,
+        EnchantmentCost = 15,
+        Flags = 16,
+        CastType = 17,
+        EnchantmentAmount = 18,
+        TargetType = 19,
+        EnchantType = 20,
+        ChargeTime = 21,
+        BaseEnchantment = 22,
+        WornRestrictions = 23,
+        Effects = 24,
     }
     #endregion
 
@@ -1704,9 +1628,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 18;
+        public const ushort AdditionalFieldCount = 16;
 
-        public const ushort FieldCount = 27;
+        public const ushort FieldCount = 25;
 
         public static readonly Type MaskType = typeof(ObjectEffect.Mask<>);
 
@@ -1748,8 +1672,6 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.FULL,
                 RecordTypes.KWDA,
                 RecordTypes.KSIZ,
-                RecordTypes.MAGF,
-                RecordTypes.MUID,
                 RecordTypes.ENIT,
                 RecordTypes.EFID,
                 RecordTypes.EFIT,
@@ -1757,7 +1679,9 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.MNAM,
                 RecordTypes.ANAM,
                 RecordTypes.ZNAM,
+                RecordTypes.MAGF,
                 RecordTypes.EFIF,
+                RecordTypes.MUID,
                 RecordTypes.CITC,
                 RecordTypes.CIS1,
                 RecordTypes.CIS2);
@@ -1811,8 +1735,6 @@ namespace Mutagen.Bethesda.Starfield
             item.Components.Clear();
             item.Name = default;
             item.Keywords = null;
-            item.MAGF = default;
-            item.MUID = default;
             item.EnchantmentCost = default(Int32);
             item.Flags = default(ObjectEffect.Flag);
             item.CastType = default(CastType);
@@ -1953,8 +1875,6 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Keywords,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.MAGF = item.MAGF == rhs.MAGF;
-            ret.MUID = item.MUID == rhs.MUID;
             ret.EnchantmentCost = item.EnchantmentCost == rhs.EnchantmentCost;
             ret.Flags = item.Flags == rhs.Flags;
             ret.CastType = item.CastType == rhs.CastType;
@@ -2063,16 +1983,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-            }
-            if ((printMask?.MAGF ?? true)
-                && item.MAGF is {} MAGFItem)
-            {
-                sb.AppendItem(MAGFItem, "MAGF");
-            }
-            if ((printMask?.MUID ?? true)
-                && item.MUID is {} MUIDItem)
-            {
-                sb.AppendItem(MUIDItem, "MUID");
             }
             if (printMask?.EnchantmentCost ?? true)
             {
@@ -2214,14 +2124,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.MAGF) ?? true))
-            {
-                if (lhs.MAGF != rhs.MAGF) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.MUID) ?? true))
-            {
-                if (lhs.MUID != rhs.MUID) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.EnchantmentCost) ?? true))
             {
                 if (lhs.EnchantmentCost != rhs.EnchantmentCost) return false;
@@ -2310,14 +2212,6 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     hash.Add(subItem);
                 }
-            }
-            if (item.MAGF is {} MAGFitem)
-            {
-                hash.Add(MAGFitem);
-            }
-            if (item.MUID is {} MUIDitem)
-            {
-                hash.Add(MUIDitem);
             }
             hash.Add(item.EnchantmentCost);
             hash.Add(item.Flags);
@@ -2603,14 +2497,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.MAGF) ?? true))
-            {
-                item.MAGF = rhs.MAGF;
-            }
-            if ((copyMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.MUID) ?? true))
-            {
-                item.MUID = rhs.MUID;
-            }
             if ((copyMask?.GetShouldTranslate((int)ObjectEffect_FieldIndex.EnchantmentCost) ?? true))
             {
                 item.EnchantmentCost = rhs.EnchantmentCost;
@@ -2885,14 +2771,6 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         item: subItem);
                 });
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.MAGF,
-                header: translationParams.ConvertToCustom(RecordTypes.MAGF));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.MUID,
-                header: translationParams.ConvertToCustom(RecordTypes.MUID));
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.ENIT)))
             {
                 writer.Write(item.EnchantmentCost);
@@ -3066,102 +2944,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ObjectEffect_FieldIndex.Keywords;
                 }
-                case RecordTypeInts.MAGF:
-                {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)ObjectEffect_FieldIndex.Keywords)
-                    {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MAGF");
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.MAGF = frame.ReadInt32();
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)ObjectEffect_FieldIndex.MAGF, nextRecordType);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)ObjectEffect_FieldIndex.WornRestrictions)
-                    {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
-                        item.Effects.SetTo(
-                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Effect>.Instance.Parse(
-                                reader: frame,
-                                triggeringRecord: Effect_Registration.TriggerSpecs,
-                                translationParams: translationParams,
-                                transl: Effect.TryCreateFromBinary));
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)ObjectEffect_FieldIndex.Effects, nextRecordType);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
-                        {
-                            case 0:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MAGF");
-                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.MAGF = frame.ReadInt32();
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)ObjectEffect_FieldIndex.MAGF, nextRecordType);
-                            case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
-                                item.Effects.SetTo(
-                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Effect>.Instance.Parse(
-                                        reader: frame,
-                                        triggeringRecord: Effect_Registration.TriggerSpecs,
-                                        translationParams: translationParams,
-                                        transl: Effect.TryCreateFromBinary));
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)ObjectEffect_FieldIndex.Effects, nextRecordType);
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
-                }
-                case RecordTypeInts.MUID:
-                {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)ObjectEffect_FieldIndex.MAGF)
-                    {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MUID");
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.MUID = frame.ReadInt32();
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)ObjectEffect_FieldIndex.MUID, nextRecordType);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)ObjectEffect_FieldIndex.WornRestrictions)
-                    {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
-                        item.Effects.SetTo(
-                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Effect>.Instance.Parse(
-                                reader: frame,
-                                triggeringRecord: Effect_Registration.TriggerSpecs,
-                                translationParams: translationParams,
-                                transl: Effect.TryCreateFromBinary));
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)ObjectEffect_FieldIndex.Effects, nextRecordType);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
-                        {
-                            case 0:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MUID");
-                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.MUID = frame.ReadInt32();
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)ObjectEffect_FieldIndex.MUID, nextRecordType);
-                            case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
-                                item.Effects.SetTo(
-                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Effect>.Instance.Parse(
-                                        reader: frame,
-                                        triggeringRecord: Effect_Registration.TriggerSpecs,
-                                        translationParams: translationParams,
-                                        transl: Effect.TryCreateFromBinary));
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)ObjectEffect_FieldIndex.Effects, nextRecordType);
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
-                }
                 case RecordTypeInts.ENIT:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -3218,7 +3000,9 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.ANAM:
                 case RecordTypeInts.ZNAM:
+                case RecordTypeInts.MAGF:
                 case RecordTypeInts.EFIF:
+                case RecordTypeInts.MUID:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Effects");
                     item.Effects.SetTo(
@@ -3326,14 +3110,6 @@ namespace Mutagen.Bethesda.Starfield
         #region Keywords
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; private set; }
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
-        #endregion
-        #region MAGF
-        private int? _MAGFLocation;
-        public Int32? MAGF => _MAGFLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MAGFLocation.Value, _package.MetaData.Constants)) : default(Int32?);
-        #endregion
-        #region MUID
-        private int? _MUIDLocation;
-        public Int32? MUID => _MUIDLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MUIDLocation.Value, _package.MetaData.Constants)) : default(Int32?);
         #endregion
         private RangeInt32? _ENITLocation;
         #region EnchantmentCost
@@ -3498,86 +3274,6 @@ namespace Mutagen.Bethesda.Starfield
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeywordGetter>(p, s));
                     return (int)ObjectEffect_FieldIndex.Keywords;
                 }
-                case RecordTypeInts.MAGF:
-                {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)ObjectEffect_FieldIndex.Keywords)
-                    {
-                        _MAGFLocation = (stream.Position - offset);
-                        return new ParseResult((int)ObjectEffect_FieldIndex.MAGF, type);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)ObjectEffect_FieldIndex.WornRestrictions)
-                    {
-                        this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
-                            stream: stream,
-                            translationParams: translationParams,
-                            trigger: Effect_Registration.TriggerSpecs,
-                            factory: EffectBinaryOverlay.EffectFactory);
-                        return new ParseResult((int)ObjectEffect_FieldIndex.Effects, type);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
-                        {
-                            case 0:
-                            {
-                                _MAGFLocation = (stream.Position - offset);
-                                return new ParseResult((int)ObjectEffect_FieldIndex.MAGF, type);
-                            }
-                            case 1:
-                            {
-                                this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
-                                    stream: stream,
-                                    translationParams: translationParams,
-                                    trigger: Effect_Registration.TriggerSpecs,
-                                    factory: EffectBinaryOverlay.EffectFactory);
-                                return new ParseResult((int)ObjectEffect_FieldIndex.Effects, type);
-                            }
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
-                }
-                case RecordTypeInts.MUID:
-                {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)ObjectEffect_FieldIndex.MAGF)
-                    {
-                        _MUIDLocation = (stream.Position - offset);
-                        return new ParseResult((int)ObjectEffect_FieldIndex.MUID, type);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)ObjectEffect_FieldIndex.WornRestrictions)
-                    {
-                        this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
-                            stream: stream,
-                            translationParams: translationParams,
-                            trigger: Effect_Registration.TriggerSpecs,
-                            factory: EffectBinaryOverlay.EffectFactory);
-                        return new ParseResult((int)ObjectEffect_FieldIndex.Effects, type);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
-                        {
-                            case 0:
-                            {
-                                _MUIDLocation = (stream.Position - offset);
-                                return new ParseResult((int)ObjectEffect_FieldIndex.MUID, type);
-                            }
-                            case 1:
-                            {
-                                this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
-                                    stream: stream,
-                                    translationParams: translationParams,
-                                    trigger: Effect_Registration.TriggerSpecs,
-                                    factory: EffectBinaryOverlay.EffectFactory);
-                                return new ParseResult((int)ObjectEffect_FieldIndex.Effects, type);
-                            }
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
-                }
                 case RecordTypeInts.ENIT:
                 {
                     _ENITLocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
@@ -3589,7 +3285,9 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.MNAM:
                 case RecordTypeInts.ANAM:
                 case RecordTypeInts.ZNAM:
+                case RecordTypeInts.MAGF:
                 case RecordTypeInts.EFIF:
+                case RecordTypeInts.MUID:
                 {
                     this.Effects = this.ParseRepeatedTypelessSubrecord<IEffectGetter>(
                         stream: stream,

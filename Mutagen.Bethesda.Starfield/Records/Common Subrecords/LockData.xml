@@ -8,7 +8,8 @@
       <Enum name="Flags" enumName="LockData.Flag" byteLength="1" />
       <ByteArray name="FlagsUnused" byteLength="3" nullable="False" />
       <Break />
-      <Int32 name="Unknown" unknown="true" />
+      <!-- Read and dropped by the game; the editor writes whatever its memory held -->
+      <Int32 name="Unused" />
     </Fields>
   </Object>
 </Loqui>

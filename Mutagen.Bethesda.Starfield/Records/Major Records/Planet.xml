@@ -159,8 +159,9 @@
       <Float name="PerihelionAngle" />
       <Bool name="ApplyOrbitalVelocity" byteLength="1" />
       <Bool name="GeostationaryOrbit" byteLength="1" />
-      <UInt32 name="Unknown1" />
-      <UInt16 name="Unused" />
+      <!-- The game reads the 66 bytes above and stops. These six are what the editor had in memory -->
+      <UInt32 name="Unused" />
+      <UInt16 name="Unused2" />
     </Fields>
   </Object>
   <!-- The 58-byte orbital data of a star (ONAM) and of the orbital data component (DATA): one reader in the game -->

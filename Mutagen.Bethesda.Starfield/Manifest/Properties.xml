@@ -31,8 +31,8 @@
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
-    <Step name="DataParse" fills="Unknown,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Items,Includes,Properties,ObjectModificationTargetName" subrecords="DATA" />
-    <Property name="Unknown" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" filledBy="DataParse" />
+    <Step name="DataParse" fills="Unused,MaxRank,LevelTierScaledOffset,AttachPoint,AttachParentSlots,Items,Includes,Properties,ObjectModificationTargetName" subrecords="DATA" />
+    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="MaxRank" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="LevelTierScaledOffset" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" filledBy="DataParse" />
     <Property name="AttachPoint" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" filledBy="DataParse" />
@@ -6468,7 +6468,7 @@
     <Property name="Flags" type="LockData.Flag" field="Enum" nullable="false" binary="Normal" offset="8" length="1" />
     <Property name="FlagsUnused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
     <Break />
-    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
   </Object>
   <Object name="LodOwnerComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Reflection" type="Reflection" field="Loqui" nullable="true" binary="Normal" subrecords="REFL" />
@@ -6782,7 +6782,7 @@
     <Property name="FlightAngleGain" type="Single" field="Float" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="FastWalk" type="Single" field="Float" nullable="true" binary="Normal" subrecords="KNAM" />
     <Property name="ClampMaxAnimationSpeeds" type="Boolean" field="Bool" nullable="false" binary="Normal" data="INTV" offset="0" length="1" />
-    <Property name="FlagsUnknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="INTV" offset="1" length="3" />
+    <Property name="FlagsUnused" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="INTV" offset="1" length="3" />
     <Property name="DisplayForNonCharacters" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="BOLV" />
   </Object>
   <Object name="MusicTrack" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MUST">
@@ -7234,8 +7234,6 @@
     <Property name="Components" type="ExtendedList&lt;AComponent&gt;" field="List" nullable="false" binary="Normal" subrecords="BFCB" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
-    <Property name="MAGF" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MAGF" />
-    <Property name="MUID" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MUID" />
     <Property name="EnchantmentCost" type="Int32" field="Int32" nullable="false" binary="Normal" data="ENIT" offset="0" length="4" />
     <Property name="Flags" type="ObjectEffect.Flag" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="4" length="4" />
     <Property name="CastType" type="CastType" field="Enum" nullable="false" binary="Normal" data="ENIT" offset="8" length="1" />
@@ -7397,8 +7395,8 @@
     <Property name="PerihelionAngle" type="Single" field="Float" nullable="false" binary="Normal" offset="60" length="4" />
     <Property name="ApplyOrbitalVelocity" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="64" length="1" />
     <Property name="GeostationaryOrbit" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="65" length="1" />
-    <Property name="Unknown1" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="66" length="4" />
-    <Property name="Unused" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="70" length="2" />
+    <Property name="Unused" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="66" length="4" />
+    <Property name="Unused2" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="70" length="2" />
   </Object>
   <Object name="OrbitalDataComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Data" type="StarOrbitalData" field="Loqui" nullable="true" binary="Normal" subrecords="DATA" />
@@ -9267,8 +9265,6 @@
     <Property name="CastDuration" type="Single" field="Float" nullable="false" binary="NoGeneration" data="SPIT" offset="15" filledBy="TailParse" />
     <Property name="Range" type="Single" field="Float" nullable="false" binary="NoGeneration" data="SPIT" offset="19" filledBy="TailParse" />
     <Property name="CastingPerk" type="IFormLink&lt;IPerkGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" data="SPIT" offset="23" filledBy="TailParse" />
-    <Property name="MAGF" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MAGF" />
-    <Property name="MUID" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="MUID" />
     <Property name="Effects" type="ExtendedList&lt;Effect&gt;" field="List" nullable="false" binary="Normal" subrecords="EFID,EFIT,CTDA,MNAM,ANAM,ZNAM,MAGF,EFIF,MUID" />
   </Object>
   <Object name="SpellHasCastingPerkConditionData" baseClass="ConditionData" objType="Subrecord">
