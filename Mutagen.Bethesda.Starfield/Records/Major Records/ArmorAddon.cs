@@ -138,10 +138,21 @@ partial class ArmorAddonBinaryCreateTranslation
             }
             else if (type == RecordTypes.BNAM)
             {
+                // Noted as the generated reader of the gendered list noted it (BoneDataModifiers, then the half)
+                if (ValuePositionRecorder.On)
+                {
+                    ValuePositionRecorder.Field(reader, "BoneDataModifiers");
+                    ValuePositionRecorder.Field(reader, sex == ArmorAddonBoneData.Male ? "Male" : "Female");
+                }
                 modifiers.AddRange(ListBinaryTranslation<IFormLinkGetter<IBoneModifierGetter>>.Instance.Parse(
                     reader: reader,
                     triggeringRecord: RecordTypes.BNAM,
                     transl: FormLinkBinaryTranslation.Instance.Parse));
+                if (ValuePositionRecorder.On)
+                {
+                    ValuePositionRecorder.End(reader);
+                    ValuePositionRecorder.End(reader);
+                }
             }
             else
             {
