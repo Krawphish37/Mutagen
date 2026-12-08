@@ -92,6 +92,8 @@ public class HandReadLayoutEncodingTests
         "FindMatchingRefNearAlias.AliasID", "Subgraph.Role", "Subgraph.Perspective",
         "ASceneAction.StartPhase", "ASceneAction.EndPhase",
         "Spell.Type", "Spell.ChargeTime", "Spell.CastType", "Spell.TargetType", "Spell.CastDuration", "Spell.Range", "Spell.CastingPerk",
+        "ObjectEffect.CastType", "ObjectEffect.EnchantmentAmount", "ObjectEffect.TargetType", "ObjectEffect.EnchantType",
+        "ObjectEffect.ChargeTime", "ObjectEffect.BaseEnchantment", "ObjectEffect.WornRestrictions",
         "Package.PackageTemplate", "Package.DataInputVersion", "ColorRecord.Flags",
         "Npc.Flags", "Npc.Level", "PcLevelMult.LevelMult",
         "TraversalReference.Flags", "TraversalReference.Traversal",
@@ -332,6 +334,50 @@ public class HandReadLayoutEncodingTests
             read.CastDuration.ShouldBe(2.5f);
             read.Range.ShouldBe(3.5f);
             read.CastingPerk.FormKey.ID.ShouldBe(0x111u);
+        }
+    }
+
+    // An enchantment's data (ENIT) after EnchantmentCost and Flags is read by the TailParse step, like SPIT
+    [Fact]
+    public void EnchantmentDataTailIsWhereTheXmlPlacesIt()
+    {
+        var mod = NewMod();
+        var ench = new ObjectEffect(mod)
+        {
+            EnchantmentCost = 11,
+            CastType = (CastType)1,
+            EnchantmentAmount = 7,
+            TargetType = (TargetType)2,
+            EnchantType = ObjectEffect.EnchantTypeEnum.Enchantment,
+            ChargeTime = 1.5f,
+        };
+        ench.BaseEnchantment.SetTo(new FormKey(TestModKey, 0x111));
+        ench.WornRestrictions.SetTo(new FormKey(TestModKey, 0x222));
+        mod.ObjectEffects.Add(ench);
+        using var written = new Written(mod);
+        var enit = Sub(written.Bytes, ench.FormKey, "ENIT");
+        enit.Length.ShouldBe(ObjectEffect.DataLength);
+        Attr("ObjectEffect.CastType", "layoutEncoding").ShouldBe("uint8");
+        Attr("ObjectEffect.TargetType", "layoutEncoding").ShouldBe("uint8");
+        Attr("ObjectEffect.EnchantType", "layoutEncoding").ShouldBe("uint8");
+        Attr("ObjectEffect.EnchantmentAmount", "layoutEncoding").ShouldBe("int32");
+        Attr("ObjectEffect.ChargeTime", "layoutEncoding").ShouldBe("float");
+        enit[Offset("ObjectEffect.CastType")].ShouldBe((byte)1);
+        U32(enit, Offset("ObjectEffect.EnchantmentAmount")).ShouldBe(7u);
+        enit[Offset("ObjectEffect.TargetType")].ShouldBe((byte)2);
+        enit[Offset("ObjectEffect.EnchantType")].ShouldBe((byte)6);
+        F(enit, Offset("ObjectEffect.ChargeTime")).ShouldBe(1.5f);
+        U32(enit, Offset("ObjectEffect.BaseEnchantment")).ShouldBe(0x111u);
+        U32(enit, Offset("ObjectEffect.WornRestrictions")).ShouldBe(0x222u);
+        foreach (var read in written.Both<IObjectEffectGetter>(ench.FormKey))
+        {
+            ((int)read.CastType).ShouldBe(1);
+            read.EnchantmentAmount.ShouldBe(7);
+            ((int)read.TargetType).ShouldBe(2);
+            read.EnchantType.ShouldBe(ObjectEffect.EnchantTypeEnum.Enchantment);
+            read.ChargeTime.ShouldBe(1.5f);
+            read.BaseEnchantment.FormKey.ID.ShouldBe(0x111u);
+            read.WornRestrictions.FormKey.ID.ShouldBe(0x222u);
         }
     }
 

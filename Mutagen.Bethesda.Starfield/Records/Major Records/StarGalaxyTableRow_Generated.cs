@@ -81,8 +81,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Base
         public String Base { get; set; } = string.Empty;
         #endregion
-        #region Type
-        public String Type { get; set; } = string.Empty;
+        #region StarType
+        public String StarType { get; set; } = string.Empty;
         #endregion
         #region Variable
         public String Variable { get; set; } = string.Empty;
@@ -99,14 +99,14 @@ namespace Mutagen.Bethesda.Starfield
         #region Magnitude
         public Single Magnitude { get; set; } = default(Single);
         #endregion
-        #region AuDist
-        public Single AuDist { get; set; } = default(Single);
+        #region CompanionDistanceAu
+        public Single CompanionDistanceAu { get; set; } = default(Single);
         #endregion
         #region ColorIndex
         public Single ColorIndex { get; set; } = default(Single);
         #endregion
-        #region CompDist
-        public Single CompDist { get; set; } = default(Single);
+        #region CompanionDistance
+        public Single CompanionDistance { get; set; } = default(Single);
         #endregion
         #region Declination
         public Single Declination { get; set; } = default(Single);
@@ -159,8 +159,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Comp
         public UInt32 Comp { get; set; } = default(UInt32);
         #endregion
-        #region Comp2
-        public UInt32 Comp2 { get; set; } = default(UInt32);
+        #region CompanionId
+        public UInt32 CompanionId { get; set; } = default(UInt32);
         #endregion
         #region CompPrimary
         public UInt32 CompPrimary { get; set; } = default(UInt32);
@@ -229,15 +229,15 @@ namespace Mutagen.Bethesda.Starfield
                 this.Special = initialValue;
                 this.SpectralClass = initialValue;
                 this.Base = initialValue;
-                this.Type = initialValue;
+                this.StarType = initialValue;
                 this.Variable = initialValue;
                 this.VelocityX = initialValue;
                 this.VelocityY = initialValue;
                 this.VelocityZ = initialValue;
                 this.Magnitude = initialValue;
-                this.AuDist = initialValue;
+                this.CompanionDistanceAu = initialValue;
                 this.ColorIndex = initialValue;
-                this.CompDist = initialValue;
+                this.CompanionDistance = initialValue;
                 this.Declination = initialValue;
                 this.DeclinationRadians = initialValue;
                 this.Distance = initialValue;
@@ -255,7 +255,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.VariableMin = initialValue;
                 this.VariableMax = initialValue;
                 this.Comp = initialValue;
-                this.Comp2 = initialValue;
+                this.CompanionId = initialValue;
                 this.CompPrimary = initialValue;
                 this.Flamsteed = initialValue;
                 this.HD = initialValue;
@@ -275,15 +275,15 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Special,
                 TItem SpectralClass,
                 TItem Base,
-                TItem Type,
+                TItem StarType,
                 TItem Variable,
                 TItem VelocityX,
                 TItem VelocityY,
                 TItem VelocityZ,
                 TItem Magnitude,
-                TItem AuDist,
+                TItem CompanionDistanceAu,
                 TItem ColorIndex,
-                TItem CompDist,
+                TItem CompanionDistance,
                 TItem Declination,
                 TItem DeclinationRadians,
                 TItem Distance,
@@ -301,7 +301,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem VariableMin,
                 TItem VariableMax,
                 TItem Comp,
-                TItem Comp2,
+                TItem CompanionId,
                 TItem CompPrimary,
                 TItem Flamsteed,
                 TItem HD,
@@ -319,15 +319,15 @@ namespace Mutagen.Bethesda.Starfield
                 this.Special = Special;
                 this.SpectralClass = SpectralClass;
                 this.Base = Base;
-                this.Type = Type;
+                this.StarType = StarType;
                 this.Variable = Variable;
                 this.VelocityX = VelocityX;
                 this.VelocityY = VelocityY;
                 this.VelocityZ = VelocityZ;
                 this.Magnitude = Magnitude;
-                this.AuDist = AuDist;
+                this.CompanionDistanceAu = CompanionDistanceAu;
                 this.ColorIndex = ColorIndex;
-                this.CompDist = CompDist;
+                this.CompanionDistance = CompanionDistance;
                 this.Declination = Declination;
                 this.DeclinationRadians = DeclinationRadians;
                 this.Distance = Distance;
@@ -345,7 +345,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.VariableMin = VariableMin;
                 this.VariableMax = VariableMax;
                 this.Comp = Comp;
-                this.Comp2 = Comp2;
+                this.CompanionId = CompanionId;
                 this.CompPrimary = CompPrimary;
                 this.Flamsteed = Flamsteed;
                 this.HD = HD;
@@ -373,15 +373,15 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Special;
             public TItem SpectralClass;
             public TItem Base;
-            public TItem Type;
+            public TItem StarType;
             public TItem Variable;
             public TItem VelocityX;
             public TItem VelocityY;
             public TItem VelocityZ;
             public TItem Magnitude;
-            public TItem AuDist;
+            public TItem CompanionDistanceAu;
             public TItem ColorIndex;
-            public TItem CompDist;
+            public TItem CompanionDistance;
             public TItem Declination;
             public TItem DeclinationRadians;
             public TItem Distance;
@@ -399,7 +399,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem VariableMin;
             public TItem VariableMax;
             public TItem Comp;
-            public TItem Comp2;
+            public TItem CompanionId;
             public TItem CompPrimary;
             public TItem Flamsteed;
             public TItem HD;
@@ -428,15 +428,15 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Special, rhs.Special)) return false;
                 if (!object.Equals(this.SpectralClass, rhs.SpectralClass)) return false;
                 if (!object.Equals(this.Base, rhs.Base)) return false;
-                if (!object.Equals(this.Type, rhs.Type)) return false;
+                if (!object.Equals(this.StarType, rhs.StarType)) return false;
                 if (!object.Equals(this.Variable, rhs.Variable)) return false;
                 if (!object.Equals(this.VelocityX, rhs.VelocityX)) return false;
                 if (!object.Equals(this.VelocityY, rhs.VelocityY)) return false;
                 if (!object.Equals(this.VelocityZ, rhs.VelocityZ)) return false;
                 if (!object.Equals(this.Magnitude, rhs.Magnitude)) return false;
-                if (!object.Equals(this.AuDist, rhs.AuDist)) return false;
+                if (!object.Equals(this.CompanionDistanceAu, rhs.CompanionDistanceAu)) return false;
                 if (!object.Equals(this.ColorIndex, rhs.ColorIndex)) return false;
-                if (!object.Equals(this.CompDist, rhs.CompDist)) return false;
+                if (!object.Equals(this.CompanionDistance, rhs.CompanionDistance)) return false;
                 if (!object.Equals(this.Declination, rhs.Declination)) return false;
                 if (!object.Equals(this.DeclinationRadians, rhs.DeclinationRadians)) return false;
                 if (!object.Equals(this.Distance, rhs.Distance)) return false;
@@ -454,7 +454,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.VariableMin, rhs.VariableMin)) return false;
                 if (!object.Equals(this.VariableMax, rhs.VariableMax)) return false;
                 if (!object.Equals(this.Comp, rhs.Comp)) return false;
-                if (!object.Equals(this.Comp2, rhs.Comp2)) return false;
+                if (!object.Equals(this.CompanionId, rhs.CompanionId)) return false;
                 if (!object.Equals(this.CompPrimary, rhs.CompPrimary)) return false;
                 if (!object.Equals(this.Flamsteed, rhs.Flamsteed)) return false;
                 if (!object.Equals(this.HD, rhs.HD)) return false;
@@ -476,15 +476,15 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Special);
                 hash.Add(this.SpectralClass);
                 hash.Add(this.Base);
-                hash.Add(this.Type);
+                hash.Add(this.StarType);
                 hash.Add(this.Variable);
                 hash.Add(this.VelocityX);
                 hash.Add(this.VelocityY);
                 hash.Add(this.VelocityZ);
                 hash.Add(this.Magnitude);
-                hash.Add(this.AuDist);
+                hash.Add(this.CompanionDistanceAu);
                 hash.Add(this.ColorIndex);
-                hash.Add(this.CompDist);
+                hash.Add(this.CompanionDistance);
                 hash.Add(this.Declination);
                 hash.Add(this.DeclinationRadians);
                 hash.Add(this.Distance);
@@ -502,7 +502,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.VariableMin);
                 hash.Add(this.VariableMax);
                 hash.Add(this.Comp);
-                hash.Add(this.Comp2);
+                hash.Add(this.CompanionId);
                 hash.Add(this.CompPrimary);
                 hash.Add(this.Flamsteed);
                 hash.Add(this.HD);
@@ -527,15 +527,15 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.Special)) return false;
                 if (!eval(this.SpectralClass)) return false;
                 if (!eval(this.Base)) return false;
-                if (!eval(this.Type)) return false;
+                if (!eval(this.StarType)) return false;
                 if (!eval(this.Variable)) return false;
                 if (!eval(this.VelocityX)) return false;
                 if (!eval(this.VelocityY)) return false;
                 if (!eval(this.VelocityZ)) return false;
                 if (!eval(this.Magnitude)) return false;
-                if (!eval(this.AuDist)) return false;
+                if (!eval(this.CompanionDistanceAu)) return false;
                 if (!eval(this.ColorIndex)) return false;
-                if (!eval(this.CompDist)) return false;
+                if (!eval(this.CompanionDistance)) return false;
                 if (!eval(this.Declination)) return false;
                 if (!eval(this.DeclinationRadians)) return false;
                 if (!eval(this.Distance)) return false;
@@ -553,7 +553,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.VariableMin)) return false;
                 if (!eval(this.VariableMax)) return false;
                 if (!eval(this.Comp)) return false;
-                if (!eval(this.Comp2)) return false;
+                if (!eval(this.CompanionId)) return false;
                 if (!eval(this.CompPrimary)) return false;
                 if (!eval(this.Flamsteed)) return false;
                 if (!eval(this.HD)) return false;
@@ -577,15 +577,15 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.Special)) return true;
                 if (eval(this.SpectralClass)) return true;
                 if (eval(this.Base)) return true;
-                if (eval(this.Type)) return true;
+                if (eval(this.StarType)) return true;
                 if (eval(this.Variable)) return true;
                 if (eval(this.VelocityX)) return true;
                 if (eval(this.VelocityY)) return true;
                 if (eval(this.VelocityZ)) return true;
                 if (eval(this.Magnitude)) return true;
-                if (eval(this.AuDist)) return true;
+                if (eval(this.CompanionDistanceAu)) return true;
                 if (eval(this.ColorIndex)) return true;
-                if (eval(this.CompDist)) return true;
+                if (eval(this.CompanionDistance)) return true;
                 if (eval(this.Declination)) return true;
                 if (eval(this.DeclinationRadians)) return true;
                 if (eval(this.Distance)) return true;
@@ -603,7 +603,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.VariableMin)) return true;
                 if (eval(this.VariableMax)) return true;
                 if (eval(this.Comp)) return true;
-                if (eval(this.Comp2)) return true;
+                if (eval(this.CompanionId)) return true;
                 if (eval(this.CompPrimary)) return true;
                 if (eval(this.Flamsteed)) return true;
                 if (eval(this.HD)) return true;
@@ -634,15 +634,15 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Special = eval(this.Special);
                 obj.SpectralClass = eval(this.SpectralClass);
                 obj.Base = eval(this.Base);
-                obj.Type = eval(this.Type);
+                obj.StarType = eval(this.StarType);
                 obj.Variable = eval(this.Variable);
                 obj.VelocityX = eval(this.VelocityX);
                 obj.VelocityY = eval(this.VelocityY);
                 obj.VelocityZ = eval(this.VelocityZ);
                 obj.Magnitude = eval(this.Magnitude);
-                obj.AuDist = eval(this.AuDist);
+                obj.CompanionDistanceAu = eval(this.CompanionDistanceAu);
                 obj.ColorIndex = eval(this.ColorIndex);
-                obj.CompDist = eval(this.CompDist);
+                obj.CompanionDistance = eval(this.CompanionDistance);
                 obj.Declination = eval(this.Declination);
                 obj.DeclinationRadians = eval(this.DeclinationRadians);
                 obj.Distance = eval(this.Distance);
@@ -660,7 +660,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.VariableMin = eval(this.VariableMin);
                 obj.VariableMax = eval(this.VariableMax);
                 obj.Comp = eval(this.Comp);
-                obj.Comp2 = eval(this.Comp2);
+                obj.CompanionId = eval(this.CompanionId);
                 obj.CompPrimary = eval(this.CompPrimary);
                 obj.Flamsteed = eval(this.Flamsteed);
                 obj.HD = eval(this.HD);
@@ -725,9 +725,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Base, "Base");
                     }
-                    if (printMask?.Type ?? true)
+                    if (printMask?.StarType ?? true)
                     {
-                        sb.AppendItem(Type, "Type");
+                        sb.AppendItem(StarType, "StarType");
                     }
                     if (printMask?.Variable ?? true)
                     {
@@ -749,17 +749,17 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Magnitude, "Magnitude");
                     }
-                    if (printMask?.AuDist ?? true)
+                    if (printMask?.CompanionDistanceAu ?? true)
                     {
-                        sb.AppendItem(AuDist, "AuDist");
+                        sb.AppendItem(CompanionDistanceAu, "CompanionDistanceAu");
                     }
                     if (printMask?.ColorIndex ?? true)
                     {
                         sb.AppendItem(ColorIndex, "ColorIndex");
                     }
-                    if (printMask?.CompDist ?? true)
+                    if (printMask?.CompanionDistance ?? true)
                     {
-                        sb.AppendItem(CompDist, "CompDist");
+                        sb.AppendItem(CompanionDistance, "CompanionDistance");
                     }
                     if (printMask?.Declination ?? true)
                     {
@@ -829,9 +829,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Comp, "Comp");
                     }
-                    if (printMask?.Comp2 ?? true)
+                    if (printMask?.CompanionId ?? true)
                     {
-                        sb.AppendItem(Comp2, "Comp2");
+                        sb.AppendItem(CompanionId, "CompanionId");
                     }
                     if (printMask?.CompPrimary ?? true)
                     {
@@ -891,15 +891,15 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Special;
             public Exception? SpectralClass;
             public Exception? Base;
-            public Exception? Type;
+            public Exception? StarType;
             public Exception? Variable;
             public Exception? VelocityX;
             public Exception? VelocityY;
             public Exception? VelocityZ;
             public Exception? Magnitude;
-            public Exception? AuDist;
+            public Exception? CompanionDistanceAu;
             public Exception? ColorIndex;
-            public Exception? CompDist;
+            public Exception? CompanionDistance;
             public Exception? Declination;
             public Exception? DeclinationRadians;
             public Exception? Distance;
@@ -917,7 +917,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? VariableMin;
             public Exception? VariableMax;
             public Exception? Comp;
-            public Exception? Comp2;
+            public Exception? CompanionId;
             public Exception? CompPrimary;
             public Exception? Flamsteed;
             public Exception? HD;
@@ -952,8 +952,8 @@ namespace Mutagen.Bethesda.Starfield
                         return SpectralClass;
                     case StarGalaxyTableRow_FieldIndex.Base:
                         return Base;
-                    case StarGalaxyTableRow_FieldIndex.Type:
-                        return Type;
+                    case StarGalaxyTableRow_FieldIndex.StarType:
+                        return StarType;
                     case StarGalaxyTableRow_FieldIndex.Variable:
                         return Variable;
                     case StarGalaxyTableRow_FieldIndex.VelocityX:
@@ -964,12 +964,12 @@ namespace Mutagen.Bethesda.Starfield
                         return VelocityZ;
                     case StarGalaxyTableRow_FieldIndex.Magnitude:
                         return Magnitude;
-                    case StarGalaxyTableRow_FieldIndex.AuDist:
-                        return AuDist;
+                    case StarGalaxyTableRow_FieldIndex.CompanionDistanceAu:
+                        return CompanionDistanceAu;
                     case StarGalaxyTableRow_FieldIndex.ColorIndex:
                         return ColorIndex;
-                    case StarGalaxyTableRow_FieldIndex.CompDist:
-                        return CompDist;
+                    case StarGalaxyTableRow_FieldIndex.CompanionDistance:
+                        return CompanionDistance;
                     case StarGalaxyTableRow_FieldIndex.Declination:
                         return Declination;
                     case StarGalaxyTableRow_FieldIndex.DeclinationRadians:
@@ -1004,8 +1004,8 @@ namespace Mutagen.Bethesda.Starfield
                         return VariableMax;
                     case StarGalaxyTableRow_FieldIndex.Comp:
                         return Comp;
-                    case StarGalaxyTableRow_FieldIndex.Comp2:
-                        return Comp2;
+                    case StarGalaxyTableRow_FieldIndex.CompanionId:
+                        return CompanionId;
                     case StarGalaxyTableRow_FieldIndex.CompPrimary:
                         return CompPrimary;
                     case StarGalaxyTableRow_FieldIndex.Flamsteed:
@@ -1058,8 +1058,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StarGalaxyTableRow_FieldIndex.Base:
                         this.Base = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Type:
-                        this.Type = ex;
+                    case StarGalaxyTableRow_FieldIndex.StarType:
+                        this.StarType = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.Variable:
                         this.Variable = ex;
@@ -1076,14 +1076,14 @@ namespace Mutagen.Bethesda.Starfield
                     case StarGalaxyTableRow_FieldIndex.Magnitude:
                         this.Magnitude = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.AuDist:
-                        this.AuDist = ex;
+                    case StarGalaxyTableRow_FieldIndex.CompanionDistanceAu:
+                        this.CompanionDistanceAu = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.ColorIndex:
                         this.ColorIndex = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.CompDist:
-                        this.CompDist = ex;
+                    case StarGalaxyTableRow_FieldIndex.CompanionDistance:
+                        this.CompanionDistance = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.Declination:
                         this.Declination = ex;
@@ -1136,8 +1136,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StarGalaxyTableRow_FieldIndex.Comp:
                         this.Comp = ex;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Comp2:
-                        this.Comp2 = ex;
+                    case StarGalaxyTableRow_FieldIndex.CompanionId:
+                        this.CompanionId = ex;
                         break;
                     case StarGalaxyTableRow_FieldIndex.CompPrimary:
                         this.CompPrimary = ex;
@@ -1197,8 +1197,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StarGalaxyTableRow_FieldIndex.Base:
                         this.Base = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Type:
-                        this.Type = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.StarType:
+                        this.StarType = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.Variable:
                         this.Variable = (Exception?)obj;
@@ -1215,14 +1215,14 @@ namespace Mutagen.Bethesda.Starfield
                     case StarGalaxyTableRow_FieldIndex.Magnitude:
                         this.Magnitude = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.AuDist:
-                        this.AuDist = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.CompanionDistanceAu:
+                        this.CompanionDistanceAu = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.ColorIndex:
                         this.ColorIndex = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.CompDist:
-                        this.CompDist = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.CompanionDistance:
+                        this.CompanionDistance = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.Declination:
                         this.Declination = (Exception?)obj;
@@ -1275,8 +1275,8 @@ namespace Mutagen.Bethesda.Starfield
                     case StarGalaxyTableRow_FieldIndex.Comp:
                         this.Comp = (Exception?)obj;
                         break;
-                    case StarGalaxyTableRow_FieldIndex.Comp2:
-                        this.Comp2 = (Exception?)obj;
+                    case StarGalaxyTableRow_FieldIndex.CompanionId:
+                        this.CompanionId = (Exception?)obj;
                         break;
                     case StarGalaxyTableRow_FieldIndex.CompPrimary:
                         this.CompPrimary = (Exception?)obj;
@@ -1314,15 +1314,15 @@ namespace Mutagen.Bethesda.Starfield
                 if (Special != null) return true;
                 if (SpectralClass != null) return true;
                 if (Base != null) return true;
-                if (Type != null) return true;
+                if (StarType != null) return true;
                 if (Variable != null) return true;
                 if (VelocityX != null) return true;
                 if (VelocityY != null) return true;
                 if (VelocityZ != null) return true;
                 if (Magnitude != null) return true;
-                if (AuDist != null) return true;
+                if (CompanionDistanceAu != null) return true;
                 if (ColorIndex != null) return true;
-                if (CompDist != null) return true;
+                if (CompanionDistance != null) return true;
                 if (Declination != null) return true;
                 if (DeclinationRadians != null) return true;
                 if (Distance != null) return true;
@@ -1340,7 +1340,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (VariableMin != null) return true;
                 if (VariableMax != null) return true;
                 if (Comp != null) return true;
-                if (Comp2 != null) return true;
+                if (CompanionId != null) return true;
                 if (CompPrimary != null) return true;
                 if (Flamsteed != null) return true;
                 if (HD != null) return true;
@@ -1403,7 +1403,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Base, "Base");
                 }
                 {
-                    sb.AppendItem(Type, "Type");
+                    sb.AppendItem(StarType, "StarType");
                 }
                 {
                     sb.AppendItem(Variable, "Variable");
@@ -1421,13 +1421,13 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Magnitude, "Magnitude");
                 }
                 {
-                    sb.AppendItem(AuDist, "AuDist");
+                    sb.AppendItem(CompanionDistanceAu, "CompanionDistanceAu");
                 }
                 {
                     sb.AppendItem(ColorIndex, "ColorIndex");
                 }
                 {
-                    sb.AppendItem(CompDist, "CompDist");
+                    sb.AppendItem(CompanionDistance, "CompanionDistance");
                 }
                 {
                     sb.AppendItem(Declination, "Declination");
@@ -1481,7 +1481,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Comp, "Comp");
                 }
                 {
-                    sb.AppendItem(Comp2, "Comp2");
+                    sb.AppendItem(CompanionId, "CompanionId");
                 }
                 {
                     sb.AppendItem(CompPrimary, "CompPrimary");
@@ -1519,15 +1519,15 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Special = this.Special.Combine(rhs.Special);
                 ret.SpectralClass = this.SpectralClass.Combine(rhs.SpectralClass);
                 ret.Base = this.Base.Combine(rhs.Base);
-                ret.Type = this.Type.Combine(rhs.Type);
+                ret.StarType = this.StarType.Combine(rhs.StarType);
                 ret.Variable = this.Variable.Combine(rhs.Variable);
                 ret.VelocityX = this.VelocityX.Combine(rhs.VelocityX);
                 ret.VelocityY = this.VelocityY.Combine(rhs.VelocityY);
                 ret.VelocityZ = this.VelocityZ.Combine(rhs.VelocityZ);
                 ret.Magnitude = this.Magnitude.Combine(rhs.Magnitude);
-                ret.AuDist = this.AuDist.Combine(rhs.AuDist);
+                ret.CompanionDistanceAu = this.CompanionDistanceAu.Combine(rhs.CompanionDistanceAu);
                 ret.ColorIndex = this.ColorIndex.Combine(rhs.ColorIndex);
-                ret.CompDist = this.CompDist.Combine(rhs.CompDist);
+                ret.CompanionDistance = this.CompanionDistance.Combine(rhs.CompanionDistance);
                 ret.Declination = this.Declination.Combine(rhs.Declination);
                 ret.DeclinationRadians = this.DeclinationRadians.Combine(rhs.DeclinationRadians);
                 ret.Distance = this.Distance.Combine(rhs.Distance);
@@ -1545,7 +1545,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.VariableMin = this.VariableMin.Combine(rhs.VariableMin);
                 ret.VariableMax = this.VariableMax.Combine(rhs.VariableMax);
                 ret.Comp = this.Comp.Combine(rhs.Comp);
-                ret.Comp2 = this.Comp2.Combine(rhs.Comp2);
+                ret.CompanionId = this.CompanionId.Combine(rhs.CompanionId);
                 ret.CompPrimary = this.CompPrimary.Combine(rhs.CompPrimary);
                 ret.Flamsteed = this.Flamsteed.Combine(rhs.Flamsteed);
                 ret.HD = this.HD.Combine(rhs.HD);
@@ -1585,15 +1585,15 @@ namespace Mutagen.Bethesda.Starfield
             public bool Special;
             public bool SpectralClass;
             public bool Base;
-            public bool Type;
+            public bool StarType;
             public bool Variable;
             public bool VelocityX;
             public bool VelocityY;
             public bool VelocityZ;
             public bool Magnitude;
-            public bool AuDist;
+            public bool CompanionDistanceAu;
             public bool ColorIndex;
-            public bool CompDist;
+            public bool CompanionDistance;
             public bool Declination;
             public bool DeclinationRadians;
             public bool Distance;
@@ -1611,7 +1611,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool VariableMin;
             public bool VariableMax;
             public bool Comp;
-            public bool Comp2;
+            public bool CompanionId;
             public bool CompPrimary;
             public bool Flamsteed;
             public bool HD;
@@ -1637,15 +1637,15 @@ namespace Mutagen.Bethesda.Starfield
                 this.Special = defaultOn;
                 this.SpectralClass = defaultOn;
                 this.Base = defaultOn;
-                this.Type = defaultOn;
+                this.StarType = defaultOn;
                 this.Variable = defaultOn;
                 this.VelocityX = defaultOn;
                 this.VelocityY = defaultOn;
                 this.VelocityZ = defaultOn;
                 this.Magnitude = defaultOn;
-                this.AuDist = defaultOn;
+                this.CompanionDistanceAu = defaultOn;
                 this.ColorIndex = defaultOn;
-                this.CompDist = defaultOn;
+                this.CompanionDistance = defaultOn;
                 this.Declination = defaultOn;
                 this.DeclinationRadians = defaultOn;
                 this.Distance = defaultOn;
@@ -1663,7 +1663,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.VariableMin = defaultOn;
                 this.VariableMax = defaultOn;
                 this.Comp = defaultOn;
-                this.Comp2 = defaultOn;
+                this.CompanionId = defaultOn;
                 this.CompPrimary = defaultOn;
                 this.Flamsteed = defaultOn;
                 this.HD = defaultOn;
@@ -1695,15 +1695,15 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Special, null));
                 ret.Add((SpectralClass, null));
                 ret.Add((Base, null));
-                ret.Add((Type, null));
+                ret.Add((StarType, null));
                 ret.Add((Variable, null));
                 ret.Add((VelocityX, null));
                 ret.Add((VelocityY, null));
                 ret.Add((VelocityZ, null));
                 ret.Add((Magnitude, null));
-                ret.Add((AuDist, null));
+                ret.Add((CompanionDistanceAu, null));
                 ret.Add((ColorIndex, null));
-                ret.Add((CompDist, null));
+                ret.Add((CompanionDistance, null));
                 ret.Add((Declination, null));
                 ret.Add((DeclinationRadians, null));
                 ret.Add((Distance, null));
@@ -1721,7 +1721,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VariableMin, null));
                 ret.Add((VariableMax, null));
                 ret.Add((Comp, null));
-                ret.Add((Comp2, null));
+                ret.Add((CompanionId, null));
                 ret.Add((CompPrimary, null));
                 ret.Add((Flamsteed, null));
                 ret.Add((HD, null));
@@ -1810,15 +1810,15 @@ namespace Mutagen.Bethesda.Starfield
         new String Special { get; set; }
         new String SpectralClass { get; set; }
         new String Base { get; set; }
-        new String Type { get; set; }
+        new String StarType { get; set; }
         new String Variable { get; set; }
         new String VelocityX { get; set; }
         new String VelocityY { get; set; }
         new String VelocityZ { get; set; }
         new Single Magnitude { get; set; }
-        new Single AuDist { get; set; }
+        new Single CompanionDistanceAu { get; set; }
         new Single ColorIndex { get; set; }
-        new Single CompDist { get; set; }
+        new Single CompanionDistance { get; set; }
         new Single Declination { get; set; }
         new Single DeclinationRadians { get; set; }
         new Single Distance { get; set; }
@@ -1836,7 +1836,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single VariableMin { get; set; }
         new Single VariableMax { get; set; }
         new UInt32 Comp { get; set; }
-        new UInt32 Comp2 { get; set; }
+        new UInt32 CompanionId { get; set; }
         new UInt32 CompPrimary { get; set; }
         new UInt32 Flamsteed { get; set; }
         new UInt32 HD { get; set; }
@@ -1867,15 +1867,15 @@ namespace Mutagen.Bethesda.Starfield
         String Special { get; }
         String SpectralClass { get; }
         String Base { get; }
-        String Type { get; }
+        String StarType { get; }
         String Variable { get; }
         String VelocityX { get; }
         String VelocityY { get; }
         String VelocityZ { get; }
         Single Magnitude { get; }
-        Single AuDist { get; }
+        Single CompanionDistanceAu { get; }
         Single ColorIndex { get; }
-        Single CompDist { get; }
+        Single CompanionDistance { get; }
         Single Declination { get; }
         Single DeclinationRadians { get; }
         Single Distance { get; }
@@ -1893,7 +1893,7 @@ namespace Mutagen.Bethesda.Starfield
         Single VariableMin { get; }
         Single VariableMax { get; }
         UInt32 Comp { get; }
-        UInt32 Comp2 { get; }
+        UInt32 CompanionId { get; }
         UInt32 CompPrimary { get; }
         UInt32 Flamsteed { get; }
         UInt32 HD { get; }
@@ -2079,15 +2079,15 @@ namespace Mutagen.Bethesda.Starfield
         Special = 7,
         SpectralClass = 8,
         Base = 9,
-        Type = 10,
+        StarType = 10,
         Variable = 11,
         VelocityX = 12,
         VelocityY = 13,
         VelocityZ = 14,
         Magnitude = 15,
-        AuDist = 16,
+        CompanionDistanceAu = 16,
         ColorIndex = 17,
-        CompDist = 18,
+        CompanionDistance = 18,
         Declination = 19,
         DeclinationRadians = 20,
         Distance = 21,
@@ -2105,7 +2105,7 @@ namespace Mutagen.Bethesda.Starfield
         VariableMin = 33,
         VariableMax = 34,
         Comp = 35,
-        Comp2 = 36,
+        CompanionId = 36,
         CompPrimary = 37,
         Flamsteed = 38,
         HD = 39,
@@ -2207,15 +2207,15 @@ namespace Mutagen.Bethesda.Starfield
             item.Special = string.Empty;
             item.SpectralClass = string.Empty;
             item.Base = string.Empty;
-            item.Type = string.Empty;
+            item.StarType = string.Empty;
             item.Variable = string.Empty;
             item.VelocityX = string.Empty;
             item.VelocityY = string.Empty;
             item.VelocityZ = string.Empty;
             item.Magnitude = default(Single);
-            item.AuDist = default(Single);
+            item.CompanionDistanceAu = default(Single);
             item.ColorIndex = default(Single);
-            item.CompDist = default(Single);
+            item.CompanionDistance = default(Single);
             item.Declination = default(Single);
             item.DeclinationRadians = default(Single);
             item.Distance = default(Single);
@@ -2233,7 +2233,7 @@ namespace Mutagen.Bethesda.Starfield
             item.VariableMin = default(Single);
             item.VariableMax = default(Single);
             item.Comp = default(UInt32);
-            item.Comp2 = default(UInt32);
+            item.CompanionId = default(UInt32);
             item.CompPrimary = default(UInt32);
             item.Flamsteed = default(UInt32);
             item.HD = default(UInt32);
@@ -2303,15 +2303,15 @@ namespace Mutagen.Bethesda.Starfield
             ret.Special = string.Equals(item.Special, rhs.Special);
             ret.SpectralClass = string.Equals(item.SpectralClass, rhs.SpectralClass);
             ret.Base = string.Equals(item.Base, rhs.Base);
-            ret.Type = string.Equals(item.Type, rhs.Type);
+            ret.StarType = string.Equals(item.StarType, rhs.StarType);
             ret.Variable = string.Equals(item.Variable, rhs.Variable);
             ret.VelocityX = string.Equals(item.VelocityX, rhs.VelocityX);
             ret.VelocityY = string.Equals(item.VelocityY, rhs.VelocityY);
             ret.VelocityZ = string.Equals(item.VelocityZ, rhs.VelocityZ);
             ret.Magnitude = item.Magnitude.EqualsWithin(rhs.Magnitude);
-            ret.AuDist = item.AuDist.EqualsWithin(rhs.AuDist);
+            ret.CompanionDistanceAu = item.CompanionDistanceAu.EqualsWithin(rhs.CompanionDistanceAu);
             ret.ColorIndex = item.ColorIndex.EqualsWithin(rhs.ColorIndex);
-            ret.CompDist = item.CompDist.EqualsWithin(rhs.CompDist);
+            ret.CompanionDistance = item.CompanionDistance.EqualsWithin(rhs.CompanionDistance);
             ret.Declination = item.Declination.EqualsWithin(rhs.Declination);
             ret.DeclinationRadians = item.DeclinationRadians.EqualsWithin(rhs.DeclinationRadians);
             ret.Distance = item.Distance.EqualsWithin(rhs.Distance);
@@ -2329,7 +2329,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.VariableMin = item.VariableMin.EqualsWithin(rhs.VariableMin);
             ret.VariableMax = item.VariableMax.EqualsWithin(rhs.VariableMax);
             ret.Comp = item.Comp == rhs.Comp;
-            ret.Comp2 = item.Comp2 == rhs.Comp2;
+            ret.CompanionId = item.CompanionId == rhs.CompanionId;
             ret.CompPrimary = item.CompPrimary == rhs.CompPrimary;
             ret.Flamsteed = item.Flamsteed == rhs.Flamsteed;
             ret.HD = item.HD == rhs.HD;
@@ -2420,9 +2420,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Base, "Base");
             }
-            if (printMask?.Type ?? true)
+            if (printMask?.StarType ?? true)
             {
-                sb.AppendItem(item.Type, "Type");
+                sb.AppendItem(item.StarType, "StarType");
             }
             if (printMask?.Variable ?? true)
             {
@@ -2444,17 +2444,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Magnitude, "Magnitude");
             }
-            if (printMask?.AuDist ?? true)
+            if (printMask?.CompanionDistanceAu ?? true)
             {
-                sb.AppendItem(item.AuDist, "AuDist");
+                sb.AppendItem(item.CompanionDistanceAu, "CompanionDistanceAu");
             }
             if (printMask?.ColorIndex ?? true)
             {
                 sb.AppendItem(item.ColorIndex, "ColorIndex");
             }
-            if (printMask?.CompDist ?? true)
+            if (printMask?.CompanionDistance ?? true)
             {
-                sb.AppendItem(item.CompDist, "CompDist");
+                sb.AppendItem(item.CompanionDistance, "CompanionDistance");
             }
             if (printMask?.Declination ?? true)
             {
@@ -2524,9 +2524,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Comp, "Comp");
             }
-            if (printMask?.Comp2 ?? true)
+            if (printMask?.CompanionId ?? true)
             {
-                sb.AppendItem(item.Comp2, "Comp2");
+                sb.AppendItem(item.CompanionId, "CompanionId");
             }
             if (printMask?.CompPrimary ?? true)
             {
@@ -2601,9 +2601,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.Base, rhs.Base)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Type) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.StarType) ?? true))
             {
-                if (!string.Equals(lhs.Type, rhs.Type)) return false;
+                if (!string.Equals(lhs.StarType, rhs.StarType)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Variable) ?? true))
             {
@@ -2625,17 +2625,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Magnitude.EqualsWithin(rhs.Magnitude)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.AuDist) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompanionDistanceAu) ?? true))
             {
-                if (!lhs.AuDist.EqualsWithin(rhs.AuDist)) return false;
+                if (!lhs.CompanionDistanceAu.EqualsWithin(rhs.CompanionDistanceAu)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ColorIndex) ?? true))
             {
                 if (!lhs.ColorIndex.EqualsWithin(rhs.ColorIndex)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompDist) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompanionDistance) ?? true))
             {
-                if (!lhs.CompDist.EqualsWithin(rhs.CompDist)) return false;
+                if (!lhs.CompanionDistance.EqualsWithin(rhs.CompanionDistance)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Declination) ?? true))
             {
@@ -2705,9 +2705,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Comp != rhs.Comp) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Comp2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompanionId) ?? true))
             {
-                if (lhs.Comp2 != rhs.Comp2) return false;
+                if (lhs.CompanionId != rhs.CompanionId) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompPrimary) ?? true))
             {
@@ -2749,15 +2749,15 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Special);
             hash.Add(item.SpectralClass);
             hash.Add(item.Base);
-            hash.Add(item.Type);
+            hash.Add(item.StarType);
             hash.Add(item.Variable);
             hash.Add(item.VelocityX);
             hash.Add(item.VelocityY);
             hash.Add(item.VelocityZ);
             hash.Add(item.Magnitude);
-            hash.Add(item.AuDist);
+            hash.Add(item.CompanionDistanceAu);
             hash.Add(item.ColorIndex);
-            hash.Add(item.CompDist);
+            hash.Add(item.CompanionDistance);
             hash.Add(item.Declination);
             hash.Add(item.DeclinationRadians);
             hash.Add(item.Distance);
@@ -2775,7 +2775,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.VariableMin);
             hash.Add(item.VariableMax);
             hash.Add(item.Comp);
-            hash.Add(item.Comp2);
+            hash.Add(item.CompanionId);
             hash.Add(item.CompPrimary);
             hash.Add(item.Flamsteed);
             hash.Add(item.HD);
@@ -2854,9 +2854,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Base = rhs.Base;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Type) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.StarType) ?? true))
             {
-                item.Type = rhs.Type;
+                item.StarType = rhs.StarType;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Variable) ?? true))
             {
@@ -2878,17 +2878,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Magnitude = rhs.Magnitude;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.AuDist) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompanionDistanceAu) ?? true))
             {
-                item.AuDist = rhs.AuDist;
+                item.CompanionDistanceAu = rhs.CompanionDistanceAu;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.ColorIndex) ?? true))
             {
                 item.ColorIndex = rhs.ColorIndex;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompDist) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompanionDistance) ?? true))
             {
-                item.CompDist = rhs.CompDist;
+                item.CompanionDistance = rhs.CompanionDistance;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Declination) ?? true))
             {
@@ -2958,9 +2958,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Comp = rhs.Comp;
             }
-            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.Comp2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompanionId) ?? true))
             {
-                item.Comp2 = rhs.Comp2;
+                item.CompanionId = rhs.CompanionId;
             }
             if ((copyMask?.GetShouldTranslate((int)StarGalaxyTableRow_FieldIndex.CompPrimary) ?? true))
             {
@@ -3136,7 +3136,7 @@ namespace Mutagen.Bethesda.Starfield
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Type,
+                item: item.StarType,
                 binaryType: StringBinaryType.PrependLengthWithNullIfContent);
             StringBinaryTranslation.Instance.Write(
                 writer: writer,
@@ -3159,13 +3159,13 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.Magnitude);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.AuDist);
+                item: item.CompanionDistanceAu);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.ColorIndex);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.CompDist);
+                item: item.CompanionDistance);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Declination);
@@ -3215,7 +3215,7 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.VariableMax);
             writer.Write(item.Comp);
-            writer.Write(item.Comp2);
+            writer.Write(item.CompanionId);
             writer.Write(item.CompPrimary);
             writer.Write(item.Flamsteed);
             writer.Write(item.HD);
@@ -3322,8 +3322,8 @@ namespace Mutagen.Bethesda.Starfield
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
-            item.Type = StringBinaryTranslation.Instance.Parse(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StarType");
+            item.StarType = StringBinaryTranslation.Instance.Parse(
                 reader: frame,
                 stringBinaryType: StringBinaryType.PrependLengthWithNullIfContent,
                 parseWhole: true);
@@ -3355,14 +3355,14 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Magnitude");
             item.Magnitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AuDist");
-            item.AuDist = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CompanionDistanceAu");
+            item.CompanionDistanceAu = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ColorIndex");
             item.ColorIndex = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CompDist");
-            item.CompDist = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CompanionDistance");
+            item.CompanionDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Declination");
             item.Declination = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -3415,8 +3415,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Comp");
             item.Comp = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Comp2");
-            item.Comp2 = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CompanionId");
+            item.CompanionId = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CompPrimary");
             item.CompPrimary = frame.ReadUInt32();
@@ -3541,12 +3541,12 @@ namespace Mutagen.Bethesda.Starfield
         public String Base => BinaryStringUtility.ParsePrependedString(_structData.Slice(SpectralClassEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
         protected int BaseEndingPos;
         #endregion
-        #region Type
-        public String Type => BinaryStringUtility.ParsePrependedString(_structData.Slice(BaseEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
-        protected int TypeEndingPos;
+        #region StarType
+        public String StarType => BinaryStringUtility.ParsePrependedString(_structData.Slice(BaseEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        protected int StarTypeEndingPos;
         #endregion
         #region Variable
-        public String Variable => BinaryStringUtility.ParsePrependedString(_structData.Slice(TypeEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
+        public String Variable => BinaryStringUtility.ParsePrependedString(_structData.Slice(StarTypeEndingPos), lengthLength: 4, encoding: _package.MetaData.Encodings.NonTranslated);
         protected int VariableEndingPos;
         #endregion
         #region VelocityX
@@ -3562,9 +3562,9 @@ namespace Mutagen.Bethesda.Starfield
         protected int VelocityZEndingPos;
         #endregion
         public Single Magnitude => _structData.Slice(VelocityZEndingPos, 0x4).Float();
-        public Single AuDist => _structData.Slice(VelocityZEndingPos + 0x4, 0x4).Float();
+        public Single CompanionDistanceAu => _structData.Slice(VelocityZEndingPos + 0x4, 0x4).Float();
         public Single ColorIndex => _structData.Slice(VelocityZEndingPos + 0x8, 0x4).Float();
-        public Single CompDist => _structData.Slice(VelocityZEndingPos + 0xC, 0x4).Float();
+        public Single CompanionDistance => _structData.Slice(VelocityZEndingPos + 0xC, 0x4).Float();
         public Single Declination => _structData.Slice(VelocityZEndingPos + 0x10, 0x4).Float();
         public Single DeclinationRadians => _structData.Slice(VelocityZEndingPos + 0x14, 0x4).Float();
         public Single Distance => _structData.Slice(VelocityZEndingPos + 0x18, 0x4).Float();
@@ -3582,7 +3582,7 @@ namespace Mutagen.Bethesda.Starfield
         public Single VariableMin => _structData.Slice(VelocityZEndingPos + 0x48, 0x4).Float();
         public Single VariableMax => _structData.Slice(VelocityZEndingPos + 0x4C, 0x4).Float();
         public UInt32 Comp => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x50, 0x4));
-        public UInt32 Comp2 => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x54, 0x4));
+        public UInt32 CompanionId => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x54, 0x4));
         public UInt32 CompPrimary => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x58, 0x4));
         public UInt32 Flamsteed => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x5C, 0x4));
         public UInt32 HD => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(VelocityZEndingPos + 0x60, 0x4));
@@ -3619,8 +3619,8 @@ namespace Mutagen.Bethesda.Starfield
             ret.SpecialEndingPos = ret.ProperMotionRaRadiansEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.ProperMotionRaRadiansEndingPos)) + 4;
             ret.SpectralClassEndingPos = ret.SpecialEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.SpecialEndingPos)) + 4;
             ret.BaseEndingPos = ret.SpectralClassEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.SpectralClassEndingPos)) + 4;
-            ret.TypeEndingPos = ret.BaseEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.BaseEndingPos)) + 4;
-            ret.VariableEndingPos = ret.TypeEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.TypeEndingPos)) + 4;
+            ret.StarTypeEndingPos = ret.BaseEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.BaseEndingPos)) + 4;
+            ret.VariableEndingPos = ret.StarTypeEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.StarTypeEndingPos)) + 4;
             ret.VelocityXEndingPos = ret.VariableEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.VariableEndingPos)) + 4;
             ret.VelocityYEndingPos = ret.VelocityXEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.VelocityXEndingPos)) + 4;
             ret.VelocityZEndingPos = ret.VelocityYEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.VelocityYEndingPos)) + 4;

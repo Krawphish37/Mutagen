@@ -553,7 +553,7 @@
   <!-- NPC_ (C57): also ONA2, the race overrides (NpcRaceOverrideBinaryCreateTranslation.FillBinaryFlagParseCustom,
        Records/Major Records/NpcRaceOverride.cs; the overlay parses the same content with it): a uint32 of
        NpcRaceOverride.Section flags, then the sections whose flag is set, in the flags' order: Size (0x01) as one signed
-       byte (-1 is Size.Unknown), then Movement (0x02), Flight (0x04), UnarmedWeapon (0x08), FlagOverrides (0x10),
+       byte (-1 is Size.None), then Movement (0x02), Flight (0x04), UnarmedWeapon (0x08), FlagOverrides (0x10),
        Bleedout (0x20), General (0x40) and ElectromagneticShock (0x80), each read by its class's generated reader (the
        fields below, as its record xml has them). A section whose flag is clear is null. -->
   <Record sig="NPC_" object="Npc">
@@ -966,8 +966,8 @@
     <Sub sig="XWCN" optional="true"><U32 name="rows" why="the number of 16-byte rows in XWCU; Mutagen writes it from the entries' types" /></Sub>
     <Sub sig="XWCU" optional="true">
       <Repeat count="end" field="WaterCurrents">
-        <P3F32 field="LinearVelocity" /><Bytes length="4" field="Unknown1" />
-        <P3F32 field="RotationalVelocity" /><Bytes length="4" field="Unknown2" />
+        <P3F32 field="LinearVelocity" /><F32 field="LinearVelocityPolar" />
+        <P3F32 field="RotationalVelocity" /><F32 field="EdgeWeight" />
         <P3F32 field="Shape1" /><U32 name="currentType" field="Type" />
         <Switch on="currentType">
           <Case value="0,1" />

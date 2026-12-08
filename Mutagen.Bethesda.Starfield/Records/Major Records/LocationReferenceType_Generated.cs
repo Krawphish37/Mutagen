@@ -862,6 +862,11 @@ namespace Mutagen.Bethesda.Starfield
 
         protected override Type LinkType => typeof(ILocationReferenceType);
 
+        public MajorFlag MajorFlags
+        {
+            get => (MajorFlag)this.MajorRecordFlagsRaw;
+            set => this.MajorRecordFlagsRaw = (int)value;
+        }
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => LocationReferenceTypeCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => LocationReferenceTypeSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
         public override void RemapAssetLinks(IReadOnlyDictionary<IAssetLinkGetter, string> mapping, AssetLinkQuery queryCategories, IAssetLinkCache? linkCache) => LocationReferenceTypeSetterCommon.Instance.RemapAssetLinks(this, mapping, linkCache, queryCategories);
@@ -974,6 +979,10 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
+        #region Mutagen
+        new LocationReferenceType.MajorFlag MajorFlags { get; set; }
+        #endregion
+
     }
 
     public partial interface ILocationReferenceTypeInternal :
@@ -1019,6 +1028,10 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamedGetter, INamedRequiredGetter, ITranslatedNamedGetter, ITranslatedNamedRequiredGetter
         /// </summary>
         ITranslatedStringGetter? Name { get; }
+        #endregion
+
+        #region Mutagen
+        LocationReferenceType.MajorFlag MajorFlags { get; }
         #endregion
 
     }
@@ -2448,6 +2461,7 @@ namespace Mutagen.Bethesda.Starfield
         }
         protected override Type LinkType => typeof(ILocationReferenceTypeGetter);
 
+        public LocationReferenceType.MajorFlag MajorFlags => (LocationReferenceType.MajorFlag)this.MajorRecordFlagsRaw;
 
         #region VirtualMachineAdapter
         private int? _VirtualMachineAdapterLengthOverride;

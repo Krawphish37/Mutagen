@@ -921,6 +921,7 @@ public partial class RecordTypeInts
     public const int REVB = 0x42564552;
     public const int RFDP = 0x50444652;
     public const int RFGP = 0x50474652;
+    public const int RLDM = 0x4D444C52;
     public const int RNAM = 0x4D414E52;
     public const int RPLD = 0x444C5052;
     public const int RPLI = 0x494C5052;

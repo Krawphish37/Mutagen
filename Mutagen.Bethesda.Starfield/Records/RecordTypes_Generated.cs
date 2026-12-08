@@ -923,6 +923,7 @@ public partial class RecordTypes
     public static readonly RecordType REVB = new(0x42564552);
     public static readonly RecordType RFDP = new(0x50444652);
     public static readonly RecordType RFGP = new(0x50474652);
+    public static readonly RecordType RLDM = new(0x4D444C52);
     public static readonly RecordType RNAM = new(0x4D414E52);
     public static readonly RecordType RPLD = new(0x444C5052);
     public static readonly RecordType RPLI = new(0x494C5052);

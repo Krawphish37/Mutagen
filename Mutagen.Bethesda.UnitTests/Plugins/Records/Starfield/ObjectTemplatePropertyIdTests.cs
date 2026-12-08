@@ -33,7 +33,7 @@ public class ObjectTemplatePropertyIdTests
         foreach (var weapon in ReadBoth<IWeaponGetter>(Templated("WEAP", InflictorRifleObts), f => Weapon.CreateFromBinary(f), (s, p) => WeaponBinaryOverlay.WeaponFactory(s, p)))
         {
             var props = weapon.ObjectTemplates!.Single().Properties.Select(p => p.Property).ToArray();
-            props.ShouldBe(new[] { Weapon.Property.TemplatePhysicalWeaponDamage, Weapon.Property.TemplateUnknown29, Weapon.Property.TemplateDamageTypeValue });
+            props.ShouldBe(new[] { Weapon.Property.TemplatePhysicalWeaponDamage, Weapon.Property.TemplateItemValue, Weapon.Property.TemplateDamageTypeValue });
         }
     }
 

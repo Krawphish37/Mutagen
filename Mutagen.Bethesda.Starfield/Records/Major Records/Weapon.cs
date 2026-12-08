@@ -228,10 +228,17 @@ public partial class Weapon
         // The game's name: pzAimDownSightTemplate (was Template) (C217)
         AimDownSightTemplate = RecordTypeInts.ZDTA,
         // Object templates (OBTS) on the record itself store these small ids, not the 4-letter OMOD codes above (xEdit wbObjectModPropertiesWEAPEnum).
+        // Ids 7, 12, 70 and 86 occur in mods' OBTS; names from the game's weapon property table (roundtrip/overnight/uk-o)
+        TemplateBashDamage = 7,
+        TemplateAmmoCapacity = 12,
         TemplatePhysicalWeaponDamage = 28,
-        TemplateUnknown29 = 29,
+        // Index 29 of the game's weapon property table (+5975B50): ivalue, GVAL, "ItemValue"; it changes WGEN's base
+        // value (roundtrip/overnight/uk-o)
+        TemplateItemValue = 29,
+        TemplateReloadSpeed = 70,
         TemplateDamageTypeValue = 71,
         TemplateLayeredMaterialSwap = 85,
+        TemplateCriticalDamageMult = 86,
     }
     
     IFormLinkNullableGetter<IObjectEffectGetter> IEnchantableGetter.ObjectEffect => this.ObjectEffect;

@@ -46,9 +46,17 @@
        columns are written out: bf = BayerFlamsteed, con = Constellation, ci = ColorIndex, dec = Declination,
        dist = Distance, lum = Luminosity, mag = ApparentMagnitude, pmdec and pmra = ProperMotion, ra = RightAscension,
        rv = RadialVelocity, var = Variable, flam = Flamsteed, hd and hr = catalogue numbers. Kept as written, since
-       only the header is known: "AU dist", "compdist", "Inner CHZ", "Outer CHZ", "Special", "type", "base", "comp"
-       (two columns have that header), "comp_primary". No STDT in Data has FNAM, so none of the 36 could be compared
-       with a stored value (roundtrip/overnight/uk-e). -->
+       only the header is known: "Inner CHZ", "Outer CHZ", "Special", "base", "comp", "comp_primary".
+       No STDT in Data has FNAM, but the filled sheet ships in the game's data (space/stars.csv in "Starfield -
+       Misc.ba2": 120 rows under the same 51 headers, matching the plugin's stars), and the game has its own copy of the
+       importer behind the INI setting bImportCSVStarData (default off). From that sheet: "Special" is a designer's
+       note on the system ("All Ocean", "Huge crater", ...); "type" is the star's size class in words (giant, subgiant,
+       variable, or empty), StarType; "AU dist" is the distance to the companion star in AU (compdist x 206,265 on all
+       41 rows with one), CompanionDistanceAu; "compdist" is that distance in parsecs, CompanionDistance; the second
+       "comp" is the id of the companion star (pairs point at each other), CompanionId. Neither program computes
+       anything from these four (roundtrip/overnight/uk-e, uk-n). The first 37 headers are those of the HYG star
+       database (by outside knowledge); the column "Luminosity Class" holds values such as "I", "Nascent" or "IX-c" in
+       the sheet, not real luminosity classes. -->
   <Object name="StarGalaxyTableRow" objType="Subrecord" recordType="FNAM">
     <Fields>
       <String name="Bayer" binaryType="PrependLengthWithNullIfContent" />
@@ -61,15 +69,15 @@
       <String name="Special" binaryType="PrependLengthWithNullIfContent" />
       <String name="SpectralClass" binaryType="PrependLengthWithNullIfContent" />
       <String name="Base" binaryType="PrependLengthWithNullIfContent" />
-      <String name="Type" binaryType="PrependLengthWithNullIfContent" />
+      <String name="StarType" binaryType="PrependLengthWithNullIfContent" />
       <String name="Variable" binaryType="PrependLengthWithNullIfContent" />
       <String name="VelocityX" binaryType="PrependLengthWithNullIfContent" />
       <String name="VelocityY" binaryType="PrependLengthWithNullIfContent" />
       <String name="VelocityZ" binaryType="PrependLengthWithNullIfContent" />
       <Float name="Magnitude" />
-      <Float name="AuDist" />
+      <Float name="CompanionDistanceAu" />
       <Float name="ColorIndex" />
-      <Float name="CompDist" />
+      <Float name="CompanionDistance" />
       <Float name="Declination" />
       <Float name="DeclinationRadians" />
       <Float name="Distance" />
@@ -87,7 +95,7 @@
       <Float name="VariableMin" />
       <Float name="VariableMax" />
       <UInt32 name="Comp" />
-      <UInt32 name="Comp2" />
+      <UInt32 name="CompanionId" />
       <UInt32 name="CompPrimary" />
       <UInt32 name="Flamsteed" />
       <UInt32 name="HD" />

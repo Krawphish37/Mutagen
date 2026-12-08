@@ -186,7 +186,7 @@ public class GameReadSubrecordTests
                 OuterHabitableZone = 2,
                 HIP = 71683,
                 TemperatureInK = 5790,
-                AuDist = 0.5f,
+                CompanionDistanceAu = 0.5f,
                 Constellation = "Cen",
             },
         };
@@ -219,7 +219,7 @@ public class GameReadSubrecordTests
             row.CatalogueId.ShouldBe("HD 1");
             row.SpectralClass.ShouldBe("G2");
             row.Magnitude.ShouldBe(4.5f);
-            row.AuDist.ShouldBe(0.5f);
+            row.CompanionDistanceAu.ShouldBe(0.5f);
             row.Constellation.ShouldBe("Cen");
             row.InnerHabitableZone.ShouldBe(1f);
             row.OuterHabitableZone.ShouldBe(2f);
@@ -479,6 +479,35 @@ public class GameReadSubrecordTests
         foreach (var read in ReadBoth<ICellGetter>(All(written), f => Cell.CreateFromBinary(f), (s, p) => CellBinaryOverlay.CellFactory(s, p)))
         {
             read.LightInheritFlags.ShouldBe(CellLighting.InheritFlag.AmbientColor | CellLighting.InheritFlag.FogColor);
+        }
+    }
+
+    // REGN WNAM and LNAM after RCLR, RLDM after the region data (the Creation Kit's saver, CK +337CD10;
+    // the game's loader +900D10 reads all three; roundtrip/overnight/uk-p)
+    [Fact]
+    public void Region_WNAM_LNAM_RLDM()
+    {
+        var region = new Region(Key(0x800), StarfieldRelease.Starfield)
+        {
+            Map = new RegionMap { Name = "Map" },
+            LodDisplayDistanceMultiplier = 0.5f,
+        };
+        region.Worldspace.SetTo(Key(0x801));
+        region.Location.SetTo(Key(0x802));
+        var written = Written(region);
+        Sub(written, "WNAM").ShouldBe(U32(0x801));
+        Sub(written, "LNAM").ShouldBe(U32(0x802));
+        var order = written.EnumerateSubrecords().Select(x => x.RecordType.Type).ToList();
+        order.IndexOf("WNAM").ShouldBeGreaterThan(order.IndexOf("RCLR"));
+        order.IndexOf("LNAM").ShouldBeGreaterThan(order.IndexOf("WNAM"));
+        order.IndexOf("RDAT").ShouldBeGreaterThan(order.IndexOf("LNAM"));
+        order.Last().ShouldBe("RLDM");
+        foreach (var read in ReadBoth<IRegionGetter>(All(written), f => Region.CreateFromBinary(f), (s, p) => RegionBinaryOverlay.RegionFactory(s, p)))
+        {
+            read.Worldspace.FormKey.ID.ShouldBe(0x801u);
+            read.Location.FormKey.ID.ShouldBe(0x802u);
+            read.Map.ShouldNotBeNull();
+            read.LodDisplayDistanceMultiplier.ShouldBe(0.5f);
         }
     }
 }

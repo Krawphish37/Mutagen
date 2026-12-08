@@ -27,14 +27,29 @@ public readonly struct CoverEdgeData
     public float LineOfSightDistanceLeft => ((First >> 11) & 0x7) * 0.1f;
     /// <summary>First word, bits 14 to 16, in steps of 0.1</summary>
     public float LineOfSightDistanceRight => ((First >> 14) & 0x7) * 0.1f;
-    // First word, bits 17 to 20 and 21 to 24: a sideways shift of the left and of the right end (steps of 0.1), not named
+    /// <summary>First word, bits 17 to 20: the sideways offset of the cover edge from the navmesh edge at the left end,
+    /// in steps of 0.1 (measured by the Creation Kit's cover generator; no label of its own)</summary>
+    public float EdgeOffsetLeft => ((First >> 17) & 0xF) * 0.1f;
+    /// <summary>First word, bits 21 to 24: the same at the right end</summary>
+    public float EdgeOffsetRight => ((First >> 21) & 0xF) * 0.1f;
     public bool FirstInGroup => (First & 0x8000_0000) != 0;
-    // Second word, bits 0 to 3 and 4 to 7: how far the cover reaches past the left and the right end (steps of 0.25),
-    // not named; bits 10 to 12 and 13 to 15: a second pair of the same (the game uses the smaller of each side's two)
-    /// <summary>Second word, bit 8: the cover may reach past its left end (name proposed, from the game's cover code)</summary>
-    public bool CanExtendLeft => (Second & 0x100) != 0;
-    /// <summary>Second word, bit 9: the cover may reach past its right end (name proposed, from the game's cover code)</summary>
-    public bool CanExtendRight => (Second & 0x200) != 0;
+    /// <summary>Second word, bits 0 to 3: how far the cover reaches past its left end, in steps of 0.25 (drawn by the
+    /// Creation Kit's "Show Edge Extents"; the game uses the smaller of each side's edge and navmesh extent)</summary>
+    public float EdgeExtentLeft => (Second & 0xF) * 0.25f;
+    /// <summary>Second word, bits 4 to 7: the same past the right end</summary>
+    public float EdgeExtentRight => ((Second >> 4) & 0xF) * 0.25f;
+    /// <summary>Second word, bit 8: the left end may be extended by the game setting fCombatCoverExtendEdgeDistance.
+    /// The Creation Kit sets it only on narrow cover (width 1.0 or less), at an end that is not continuous, when the
+    /// other end has a line-of-sight distance and its ray tests past the end hit (CK +12F2970); the game widens the
+    /// cover's span by the setting (+1B876B0) (roundtrip/overnight/uk-n)</summary>
+    public bool ExtendEdgeLeft => (Second & 0x100) != 0;
+    /// <summary>Second word, bit 9: the same at the right end</summary>
+    public bool ExtendEdgeRight => (Second & 0x200) != 0;
+    /// <summary>Second word, bits 10 to 12: the navmesh's reach past the left end, in steps of 0.25 (drawn by the
+    /// Creation Kit's "Show NavMesh Extents")</summary>
+    public float NavMeshExtentLeft => ((Second >> 10) & 0x7) * 0.25f;
+    /// <summary>Second word, bits 13 to 15: the same past the right end</summary>
+    public float NavMeshExtentRight => ((Second >> 13) & 0x7) * 0.25f;
 }
 
 public static class CoverEdgeDataMixIn

@@ -2466,6 +2466,9 @@
     <Compile Include="Records\Major Records\BiomeMarker.cs">
       <DependentUpon>BiomeMarker.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\LocationReferenceType.cs">
+      <DependentUpon>LocationReferenceType.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\GenericBaseForm.cs">
       <DependentUpon>GenericBaseForm.xml</DependentUpon>
     </Compile>

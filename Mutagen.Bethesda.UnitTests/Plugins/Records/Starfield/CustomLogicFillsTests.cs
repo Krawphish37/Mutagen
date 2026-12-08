@@ -115,7 +115,7 @@ public class CustomLogicFillsTests
     public void EveryStep_SaysWhatItFills()
     {
         var steps = Steps();
-        steps.Count.ShouldBe(46); // 46 with Spell.TailParse (SPIT's two sizes)
+        steps.Count.ShouldBe(47); // 46 with Spell.TailParse (SPIT's two sizes), 47 with ObjectEffect.TailParse (ENIT's)
         foreach (var step in steps)
         {
             step.Fills.ShouldNotBeNull($"{step} has no fills attribute");

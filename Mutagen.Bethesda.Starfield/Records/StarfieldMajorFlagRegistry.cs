@@ -41,6 +41,7 @@ public static class StarfieldMajorFlagRegistry
         Add("KYWD", typeof(IKeywordGetter), typeof(Keyword.MajorFlag));
         Add("LAYR", typeof(ILayerGetter), typeof(Layer.MajorFlag));
         Add("LCTN", typeof(ILocationGetter), typeof(Location.MajorFlag));
+        Add("LCRT", typeof(ILocationReferenceTypeGetter), typeof(LocationReferenceType.MajorFlag));
         Add("LIGH", typeof(ILightGetter), typeof(Light.MajorFlag));
         Add("LSCR", typeof(ILoadScreenGetter), typeof(LoadScreen.MajorFlag));
         Add("LVLB", typeof(ILeveledBaseFormGetter), typeof(LeveledBaseForm.MajorFlag));

@@ -56,15 +56,15 @@ namespace Mutagen.Bethesda.Starfield
         #region Operation
         public SnapTemplateBehavior.OperationType Operation { get; set; } = default(SnapTemplateBehavior.OperationType);
         #endregion
-        #region BaseObject
-        private readonly IFormLink<IBaseObjectGetter> _BaseObject = new FormLink<IBaseObjectGetter>();
-        public IFormLink<IBaseObjectGetter> BaseObject
+        #region Payload
+        private readonly IFormLink<IBaseObjectGetter> _Payload = new FormLink<IBaseObjectGetter>();
+        public IFormLink<IBaseObjectGetter> Payload
         {
-            get => _BaseObject;
-            set => _BaseObject.SetTo(value);
+            get => _Payload;
+            set => _Payload.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IBaseObjectGetter> ISnapTemplateBehaviorItemGetter.BaseObject => this.BaseObject;
+        IFormLinkGetter<IBaseObjectGetter> ISnapTemplateBehaviorItemGetter.Payload => this.Payload;
         #endregion
         #region PayloadEvent
         public String? PayloadEvent { get; set; }
@@ -95,15 +95,15 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<ISnapTemplateNodeGetter> ISnapTemplateBehaviorItemGetter.SnapTemplateNode => this.SnapTemplateNode;
         #endregion
-        #region Keyword
-        private readonly IFormLink<IKeywordGetter> _Keyword = new FormLink<IKeywordGetter>();
-        public IFormLink<IKeywordGetter> Keyword
+        #region GroupKeyword
+        private readonly IFormLink<IKeywordGetter> _GroupKeyword = new FormLink<IKeywordGetter>();
+        public IFormLink<IKeywordGetter> GroupKeyword
         {
-            get => _Keyword;
-            set => _Keyword.SetTo(value);
+            get => _GroupKeyword;
+            set => _GroupKeyword.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IKeywordGetter> ISnapTemplateBehaviorItemGetter.Keyword => this.Keyword;
+        IFormLinkGetter<IKeywordGetter> ISnapTemplateBehaviorItemGetter.GroupKeyword => this.GroupKeyword;
         #endregion
 
         #region To String
@@ -145,27 +145,27 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             {
                 this.Operation = initialValue;
-                this.BaseObject = initialValue;
+                this.Payload = initialValue;
                 this.PayloadEvent = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.SnapTemplateNode = initialValue;
-                this.Keyword = initialValue;
+                this.GroupKeyword = initialValue;
             }
 
             public Mask(
                 TItem Operation,
-                TItem BaseObject,
+                TItem Payload,
                 TItem PayloadEvent,
                 TItem Conditions,
                 TItem SnapTemplateNode,
-                TItem Keyword)
+                TItem GroupKeyword)
             {
                 this.Operation = Operation;
-                this.BaseObject = BaseObject;
+                this.Payload = Payload;
                 this.PayloadEvent = PayloadEvent;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.SnapTemplateNode = SnapTemplateNode;
-                this.Keyword = Keyword;
+                this.GroupKeyword = GroupKeyword;
             }
 
             #pragma warning disable CS8618
@@ -178,11 +178,11 @@ namespace Mutagen.Bethesda.Starfield
 
             #region Members
             public TItem Operation;
-            public TItem BaseObject;
+            public TItem Payload;
             public TItem PayloadEvent;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public TItem SnapTemplateNode;
-            public TItem Keyword;
+            public TItem GroupKeyword;
             #endregion
 
             #region Equals
@@ -196,22 +196,22 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Operation, rhs.Operation)) return false;
-                if (!object.Equals(this.BaseObject, rhs.BaseObject)) return false;
+                if (!object.Equals(this.Payload, rhs.Payload)) return false;
                 if (!object.Equals(this.PayloadEvent, rhs.PayloadEvent)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.SnapTemplateNode, rhs.SnapTemplateNode)) return false;
-                if (!object.Equals(this.Keyword, rhs.Keyword)) return false;
+                if (!object.Equals(this.GroupKeyword, rhs.GroupKeyword)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.Operation);
-                hash.Add(this.BaseObject);
+                hash.Add(this.Payload);
                 hash.Add(this.PayloadEvent);
                 hash.Add(this.Conditions);
                 hash.Add(this.SnapTemplateNode);
-                hash.Add(this.Keyword);
+                hash.Add(this.GroupKeyword);
                 return hash.ToHashCode();
             }
 
@@ -221,7 +221,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Operation)) return false;
-                if (!eval(this.BaseObject)) return false;
+                if (!eval(this.Payload)) return false;
                 if (!eval(this.PayloadEvent)) return false;
                 if (this.Conditions != null)
                 {
@@ -236,7 +236,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.SnapTemplateNode)) return false;
-                if (!eval(this.Keyword)) return false;
+                if (!eval(this.GroupKeyword)) return false;
                 return true;
             }
             #endregion
@@ -245,7 +245,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Operation)) return true;
-                if (eval(this.BaseObject)) return true;
+                if (eval(this.Payload)) return true;
                 if (eval(this.PayloadEvent)) return true;
                 if (this.Conditions != null)
                 {
@@ -260,7 +260,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.SnapTemplateNode)) return true;
-                if (eval(this.Keyword)) return true;
+                if (eval(this.GroupKeyword)) return true;
                 return false;
             }
             #endregion
@@ -276,7 +276,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Operation = eval(this.Operation);
-                obj.BaseObject = eval(this.BaseObject);
+                obj.Payload = eval(this.Payload);
                 obj.PayloadEvent = eval(this.PayloadEvent);
                 if (Conditions != null)
                 {
@@ -294,7 +294,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.SnapTemplateNode = eval(this.SnapTemplateNode);
-                obj.Keyword = eval(this.Keyword);
+                obj.GroupKeyword = eval(this.GroupKeyword);
             }
             #endregion
 
@@ -317,9 +317,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Operation, "Operation");
                     }
-                    if (printMask?.BaseObject ?? true)
+                    if (printMask?.Payload ?? true)
                     {
-                        sb.AppendItem(BaseObject, "BaseObject");
+                        sb.AppendItem(Payload, "Payload");
                     }
                     if (printMask?.PayloadEvent ?? true)
                     {
@@ -348,9 +348,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(SnapTemplateNode, "SnapTemplateNode");
                     }
-                    if (printMask?.Keyword ?? true)
+                    if (printMask?.GroupKeyword ?? true)
                     {
-                        sb.AppendItem(Keyword, "Keyword");
+                        sb.AppendItem(GroupKeyword, "GroupKeyword");
                     }
                 }
             }
@@ -377,11 +377,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             public Exception? Operation;
-            public Exception? BaseObject;
+            public Exception? Payload;
             public Exception? PayloadEvent;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public Exception? SnapTemplateNode;
-            public Exception? Keyword;
+            public Exception? GroupKeyword;
             #endregion
 
             #region IErrorMask
@@ -392,16 +392,16 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     case SnapTemplateBehaviorItem_FieldIndex.Operation:
                         return Operation;
-                    case SnapTemplateBehaviorItem_FieldIndex.BaseObject:
-                        return BaseObject;
+                    case SnapTemplateBehaviorItem_FieldIndex.Payload:
+                        return Payload;
                     case SnapTemplateBehaviorItem_FieldIndex.PayloadEvent:
                         return PayloadEvent;
                     case SnapTemplateBehaviorItem_FieldIndex.Conditions:
                         return Conditions;
                     case SnapTemplateBehaviorItem_FieldIndex.SnapTemplateNode:
                         return SnapTemplateNode;
-                    case SnapTemplateBehaviorItem_FieldIndex.Keyword:
-                        return Keyword;
+                    case SnapTemplateBehaviorItem_FieldIndex.GroupKeyword:
+                        return GroupKeyword;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -415,8 +415,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapTemplateBehaviorItem_FieldIndex.Operation:
                         this.Operation = ex;
                         break;
-                    case SnapTemplateBehaviorItem_FieldIndex.BaseObject:
-                        this.BaseObject = ex;
+                    case SnapTemplateBehaviorItem_FieldIndex.Payload:
+                        this.Payload = ex;
                         break;
                     case SnapTemplateBehaviorItem_FieldIndex.PayloadEvent:
                         this.PayloadEvent = ex;
@@ -427,8 +427,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapTemplateBehaviorItem_FieldIndex.SnapTemplateNode:
                         this.SnapTemplateNode = ex;
                         break;
-                    case SnapTemplateBehaviorItem_FieldIndex.Keyword:
-                        this.Keyword = ex;
+                    case SnapTemplateBehaviorItem_FieldIndex.GroupKeyword:
+                        this.GroupKeyword = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -443,8 +443,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapTemplateBehaviorItem_FieldIndex.Operation:
                         this.Operation = (Exception?)obj;
                         break;
-                    case SnapTemplateBehaviorItem_FieldIndex.BaseObject:
-                        this.BaseObject = (Exception?)obj;
+                    case SnapTemplateBehaviorItem_FieldIndex.Payload:
+                        this.Payload = (Exception?)obj;
                         break;
                     case SnapTemplateBehaviorItem_FieldIndex.PayloadEvent:
                         this.PayloadEvent = (Exception?)obj;
@@ -455,8 +455,8 @@ namespace Mutagen.Bethesda.Starfield
                     case SnapTemplateBehaviorItem_FieldIndex.SnapTemplateNode:
                         this.SnapTemplateNode = (Exception?)obj;
                         break;
-                    case SnapTemplateBehaviorItem_FieldIndex.Keyword:
-                        this.Keyword = (Exception?)obj;
+                    case SnapTemplateBehaviorItem_FieldIndex.GroupKeyword:
+                        this.GroupKeyword = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -467,11 +467,11 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (Overall != null) return true;
                 if (Operation != null) return true;
-                if (BaseObject != null) return true;
+                if (Payload != null) return true;
                 if (PayloadEvent != null) return true;
                 if (Conditions != null) return true;
                 if (SnapTemplateNode != null) return true;
-                if (Keyword != null) return true;
+                if (GroupKeyword != null) return true;
                 return false;
             }
             #endregion
@@ -501,7 +501,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Operation, "Operation");
                 }
                 {
-                    sb.AppendItem(BaseObject, "BaseObject");
+                    sb.AppendItem(Payload, "Payload");
                 }
                 {
                     sb.AppendItem(PayloadEvent, "PayloadEvent");
@@ -528,7 +528,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(SnapTemplateNode, "SnapTemplateNode");
                 }
                 {
-                    sb.AppendItem(Keyword, "Keyword");
+                    sb.AppendItem(GroupKeyword, "GroupKeyword");
                 }
             }
             #endregion
@@ -539,11 +539,11 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Operation = this.Operation.Combine(rhs.Operation);
-                ret.BaseObject = this.BaseObject.Combine(rhs.BaseObject);
+                ret.Payload = this.Payload.Combine(rhs.Payload);
                 ret.PayloadEvent = this.PayloadEvent.Combine(rhs.PayloadEvent);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.SnapTemplateNode = this.SnapTemplateNode.Combine(rhs.SnapTemplateNode);
-                ret.Keyword = this.Keyword.Combine(rhs.Keyword);
+                ret.GroupKeyword = this.GroupKeyword.Combine(rhs.GroupKeyword);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -568,11 +568,11 @@ namespace Mutagen.Bethesda.Starfield
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Operation;
-            public bool BaseObject;
+            public bool Payload;
             public bool PayloadEvent;
             public Condition.TranslationMask? Conditions;
             public bool SnapTemplateNode;
-            public bool Keyword;
+            public bool GroupKeyword;
             #endregion
 
             #region Ctors
@@ -583,10 +583,10 @@ namespace Mutagen.Bethesda.Starfield
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Operation = defaultOn;
-                this.BaseObject = defaultOn;
+                this.Payload = defaultOn;
                 this.PayloadEvent = defaultOn;
                 this.SnapTemplateNode = defaultOn;
-                this.Keyword = defaultOn;
+                this.GroupKeyword = defaultOn;
             }
 
             #endregion
@@ -603,11 +603,11 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Operation, null));
-                ret.Add((BaseObject, null));
+                ret.Add((Payload, null));
                 ret.Add((PayloadEvent, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((SnapTemplateNode, null));
-                ret.Add((Keyword, null));
+                ret.Add((GroupKeyword, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -687,11 +687,11 @@ namespace Mutagen.Bethesda.Starfield
         ISnapTemplateBehaviorItemGetter
     {
         new SnapTemplateBehavior.OperationType Operation { get; set; }
-        new IFormLink<IBaseObjectGetter> BaseObject { get; set; }
+        new IFormLink<IBaseObjectGetter> Payload { get; set; }
         new String? PayloadEvent { get; set; }
         new ExtendedList<Condition>? Conditions { get; set; }
         new IFormLink<ISnapTemplateNodeGetter> SnapTemplateNode { get; set; }
-        new IFormLink<IKeywordGetter> Keyword { get; set; }
+        new IFormLink<IKeywordGetter> GroupKeyword { get; set; }
     }
 
     public partial interface ISnapTemplateBehaviorItemGetter :
@@ -708,11 +708,11 @@ namespace Mutagen.Bethesda.Starfield
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => SnapTemplateBehaviorItem_Registration.Instance;
         SnapTemplateBehavior.OperationType Operation { get; }
-        IFormLinkGetter<IBaseObjectGetter> BaseObject { get; }
+        IFormLinkGetter<IBaseObjectGetter> Payload { get; }
         String? PayloadEvent { get; }
         IReadOnlyList<IConditionGetter>? Conditions { get; }
         IFormLinkGetter<ISnapTemplateNodeGetter> SnapTemplateNode { get; }
-        IFormLinkGetter<IKeywordGetter> Keyword { get; }
+        IFormLinkGetter<IKeywordGetter> GroupKeyword { get; }
 
     }
 
@@ -883,11 +883,11 @@ namespace Mutagen.Bethesda.Starfield
     internal enum SnapTemplateBehaviorItem_FieldIndex
     {
         Operation = 0,
-        BaseObject = 1,
+        Payload = 1,
         PayloadEvent = 2,
         Conditions = 3,
         SnapTemplateNode = 4,
-        Keyword = 5,
+        GroupKeyword = 5,
     }
     #endregion
 
@@ -986,20 +986,20 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Operation = default(SnapTemplateBehavior.OperationType);
-            item.BaseObject.Clear();
+            item.Payload.Clear();
             item.PayloadEvent = default;
             item.Conditions = null;
             item.SnapTemplateNode.Clear();
-            item.Keyword.Clear();
+            item.GroupKeyword.Clear();
         }
         
         #region Mutagen
         public void RemapLinks(ISnapTemplateBehaviorItem obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.BaseObject.Relink(mapping);
+            obj.Payload.Relink(mapping);
             obj.Conditions?.RemapLinks(mapping);
             obj.SnapTemplateNode.Relink(mapping);
-            obj.Keyword.Relink(mapping);
+            obj.GroupKeyword.Relink(mapping);
         }
         
         #endregion
@@ -1045,14 +1045,14 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Operation = item.Operation == rhs.Operation;
-            ret.BaseObject = item.BaseObject.Equals(rhs.BaseObject);
+            ret.Payload = item.Payload.Equals(rhs.Payload);
             ret.PayloadEvent = string.Equals(item.PayloadEvent, rhs.PayloadEvent);
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.SnapTemplateNode = item.SnapTemplateNode.Equals(rhs.SnapTemplateNode);
-            ret.Keyword = item.Keyword.Equals(rhs.Keyword);
+            ret.GroupKeyword = item.GroupKeyword.Equals(rhs.GroupKeyword);
         }
         
         public string Print(
@@ -1101,9 +1101,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Operation, "Operation");
             }
-            if (printMask?.BaseObject ?? true)
+            if (printMask?.Payload ?? true)
             {
-                sb.AppendItem(item.BaseObject.FormKey, "BaseObject");
+                sb.AppendItem(item.Payload.FormKey, "Payload");
             }
             if ((printMask?.PayloadEvent ?? true)
                 && item.PayloadEvent is {} PayloadEventItem)
@@ -1129,9 +1129,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.SnapTemplateNode.FormKey, "SnapTemplateNode");
             }
-            if (printMask?.Keyword ?? true)
+            if (printMask?.GroupKeyword ?? true)
             {
-                sb.AppendItem(item.Keyword.FormKey, "Keyword");
+                sb.AppendItem(item.GroupKeyword.FormKey, "GroupKeyword");
             }
         }
         
@@ -1146,9 +1146,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.Operation != rhs.Operation) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.BaseObject) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.Payload) ?? true))
             {
-                if (!lhs.BaseObject.Equals(rhs.BaseObject)) return false;
+                if (!lhs.Payload.Equals(rhs.Payload)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.PayloadEvent) ?? true))
             {
@@ -1162,9 +1162,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.SnapTemplateNode.Equals(rhs.SnapTemplateNode)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.Keyword) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.GroupKeyword) ?? true))
             {
-                if (!lhs.Keyword.Equals(rhs.Keyword)) return false;
+                if (!lhs.GroupKeyword.Equals(rhs.GroupKeyword)) return false;
             }
             return true;
         }
@@ -1173,7 +1173,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             var hash = new HashCode();
             hash.Add(item.Operation);
-            hash.Add(item.BaseObject);
+            hash.Add(item.Payload);
             if (item.PayloadEvent is {} PayloadEventitem)
             {
                 hash.Add(PayloadEventitem);
@@ -1186,7 +1186,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             hash.Add(item.SnapTemplateNode);
-            hash.Add(item.Keyword);
+            hash.Add(item.GroupKeyword);
             return hash.ToHashCode();
         }
         
@@ -1201,7 +1201,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ISnapTemplateBehaviorItemGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.BaseObject);
+            yield return FormLinkInformation.Factory(obj.Payload);
             if (obj.Conditions is {} ConditionsItem)
             {
                 foreach (var item in ConditionsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
@@ -1210,7 +1210,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
             }
             yield return FormLinkInformation.Factory(obj.SnapTemplateNode);
-            yield return FormLinkInformation.Factory(obj.Keyword);
+            yield return FormLinkInformation.Factory(obj.GroupKeyword);
             yield break;
         }
         
@@ -1233,9 +1233,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Operation = rhs.Operation;
             }
-            if ((copyMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.BaseObject) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.Payload) ?? true))
             {
-                item.BaseObject.SetTo(rhs.BaseObject.FormKey);
+                item.Payload.SetTo(rhs.Payload.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.PayloadEvent) ?? true))
             {
@@ -1277,9 +1277,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.SnapTemplateNode.SetTo(rhs.SnapTemplateNode.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.Keyword) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.GroupKeyword) ?? true))
             {
-                item.Keyword.SetTo(rhs.Keyword.FormKey);
+                item.GroupKeyword.SetTo(rhs.GroupKeyword.FormKey);
             }
             DeepCopyInCustom(
                 item: item,
@@ -1397,7 +1397,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.ENAM));
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.BaseObject,
+                item: item.Payload,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -1423,7 +1423,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM));
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Keyword,
+                item: item.GroupKeyword,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
         }
 
@@ -1480,11 +1480,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BaseObject");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Payload");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BaseObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.Payload.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SnapTemplateBehaviorItem_FieldIndex.BaseObject;
+                    return (int)SnapTemplateBehaviorItem_FieldIndex.Payload;
                 }
                 case RecordTypeInts.ANAM:
                 {
@@ -1523,11 +1523,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Keyword");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GroupKeyword");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Keyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.GroupKeyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SnapTemplateBehaviorItem_FieldIndex.Keyword;
+                    return (int)SnapTemplateBehaviorItem_FieldIndex.GroupKeyword;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1602,9 +1602,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _OperationLocation;
         public SnapTemplateBehavior.OperationType Operation => EnumBinaryTranslation<SnapTemplateBehavior.OperationType, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_OperationLocation, _recordData, _package, 4);
         #endregion
-        #region BaseObject
-        private int? _BaseObjectLocation;
-        public IFormLinkGetter<IBaseObjectGetter> BaseObject => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IBaseObjectGetter>(_package, _recordData, _BaseObjectLocation);
+        #region Payload
+        private int? _PayloadLocation;
+        public IFormLinkGetter<IBaseObjectGetter> Payload => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IBaseObjectGetter>(_package, _recordData, _PayloadLocation);
         #endregion
         #region PayloadEvent
         private int? _PayloadEventLocation;
@@ -1615,9 +1615,9 @@ namespace Mutagen.Bethesda.Starfield
         private int? _SnapTemplateNodeLocation;
         public IFormLinkGetter<ISnapTemplateNodeGetter> SnapTemplateNode => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISnapTemplateNodeGetter>(_package, _recordData, _SnapTemplateNodeLocation);
         #endregion
-        #region Keyword
-        private int? _KeywordLocation;
-        public IFormLinkGetter<IKeywordGetter> Keyword => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _KeywordLocation);
+        #region GroupKeyword
+        private int? _GroupKeywordLocation;
+        public IFormLinkGetter<IKeywordGetter> GroupKeyword => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _GroupKeywordLocation);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1690,8 +1690,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.PNAM:
                 {
-                    _BaseObjectLocation = (stream.Position - offset);
-                    return (int)SnapTemplateBehaviorItem_FieldIndex.BaseObject;
+                    _PayloadLocation = (stream.Position - offset);
+                    return (int)SnapTemplateBehaviorItem_FieldIndex.Payload;
                 }
                 case RecordTypeInts.ANAM:
                 {
@@ -1719,8 +1719,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.VNAM:
                 {
-                    _KeywordLocation = (stream.Position - offset);
-                    return (int)SnapTemplateBehaviorItem_FieldIndex.Keyword;
+                    _GroupKeywordLocation = (stream.Position - offset);
+                    return (int)SnapTemplateBehaviorItem_FieldIndex.GroupKeyword;
                 }
                 default:
                     return ParseResult.Stop;

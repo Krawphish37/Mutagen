@@ -3,12 +3,25 @@
   <Object name="Region" recordType="REGN" objType="Record" baseClass="StarfieldMajorRecord" majorFlag="true">
     <Fields>
       <Color name="MapColor" recordType="RCLR" binaryType="Alpha" nullable="False" />
+      <!-- WNAM: kept only if it is a worldspace (+9018B0). The game takes a region only for its own worldspace, or for
+           any if it has none: the per-cell region pass (+1A821D0), the map name (+BBD420) and the border test
+           (+1829EC0). With the Border Region flag the worldspace is marked as having a border. No REGN in Data has it;
+           Skyrim and Fallout 4 have it (roundtrip/overnight/uk-p). -->
+      <FormLink name="Worldspace" refName="Worldspace" recordType="WNAM" />
+      <!-- LNAM: kept only if it is a location; the Creation Kit's label is "Location". No game reader was found and no
+           REGN in Data has it (roundtrip/overnight/uk-p). -->
+      <FormLink name="Location" refName="Location" recordType="LNAM" />
       <RefList name="RegionAreas" refName="RegionArea" />
       <CustomLogic name="RegionAreaLogic" recordType="RDAT" fills="Weather,Map,Sounds" />
       <RefDirect name="Weather" refName="RegionWeather" binary="NoGeneration" nullable="True" />
       <!-- Region data of type 4, with RDMP. No REGN in Data has it. -->
       <RefDirect name="Map" refName="RegionMap" binary="NoGeneration" nullable="True" />
       <RefDirect name="Sounds" refName="RegionSounds" binary="NoGeneration" nullable="True" />
+      <!-- RLDM: scales the fade distances of the LOD blocks (fBlockLevel0/1/2Distance, +EC4DA0); the smallest of the
+           worldspace's regions is used, 0 counting as 1.0 (+1A821D0). The Creation Kit's label is "LOD Display
+           Distance Modifier"; it writes RLDM after the region data and only when it is not 0 (CK +337CDE2). No REGN in
+           Data has it. Name as in Mutagen's Fallout 4 (roundtrip/overnight/uk-p). -->
+      <Float name="LodDisplayDistanceMultiplier" recordType="RLDM" />
     </Fields>
     <LinkInterface>IEmittance</LinkInterface>
   </Object>

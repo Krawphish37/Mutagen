@@ -88,9 +88,9 @@ partial class WaterCurrentBinaryWriteTranslation
             foreach (var entry in list)
             {
                 P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.LinearVelocity);
-                WriteFour(writer, entry.Unknown1);
+                writer.Write(entry.LinearVelocityPolar);
                 P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.RotationalVelocity);
-                WriteFour(writer, entry.Unknown2);
+                writer.Write(entry.EdgeWeight);
                 P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, entry.Shape1);
                 writer.Write((uint)entry.Type);
                 // The fourth row by the type, as the game steps: not by whether the entry was read with one
@@ -99,13 +99,6 @@ partial class WaterCurrentBinaryWriteTranslation
                 writer.Write(entry.Shape2W);
             }
         }
-    }
-
-    private static void WriteFour(MutagenWriter writer, ReadOnlyMemorySlice<byte> bytes)
-    {
-        Span<byte> four = stackalloc byte[4];
-        bytes.Span.Slice(0, Math.Min(4, bytes.Length)).CopyTo(four);
-        writer.Write(four);
     }
 }
 

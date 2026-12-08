@@ -23,11 +23,11 @@ public class KeyBaseObjectTests
         var snap = mod.SnapTemplateBehaviors.AddNew("TestSnapBehavior");
         snap.Items.Add(new SnapTemplateBehaviorItem()
         {
-            BaseObject = new FormLink<IBaseObjectGetter>(key.FormKey),
+            Payload = new FormLink<IBaseObjectGetter>(key.FormKey),
         });
         snap.Items.Add(new SnapTemplateBehaviorItem()
         {
-            BaseObject = new FormLink<IBaseObjectGetter>(misc.FormKey),
+            Payload = new FormLink<IBaseObjectGetter>(misc.FormKey),
         });
         return mod;
     }
@@ -47,7 +47,7 @@ public class KeyBaseObjectTests
         items.Count.ShouldBe(2);
         foreach (var item in items)
         {
-            item.BaseObject.TryResolve(linkCache, out _).ShouldBeTrue();
+            item.Payload.TryResolve(linkCache, out _).ShouldBeTrue();
         }
     }
 

@@ -34,7 +34,7 @@ partial class NpcRaceOverrideBinaryCreateTranslation
         var sections = (NpcRaceOverride.Section)frame.ReadUInt32();
         if (sections.HasFlag(NpcRaceOverride.Section.Size))
         {
-            // Stored as a signed byte; -1 is Size.Unknown
+            // Stored as a signed byte; -1 is Size.None (no item selected in the editor)
             var at = ValuePositionRecorder.Here(frame);
             item.Size = (Size)(sbyte)frame.ReadUInt8();
             ValuePositionRecorder.Value(frame, nameof(item.Size), at);

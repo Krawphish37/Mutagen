@@ -2778,28 +2778,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Flags,
                     length: 4);
-                EnumBinaryTranslation<CastType, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.CastType,
-                    length: 1);
-                writer.Write(item.EnchantmentAmount);
-                EnumBinaryTranslation<TargetType, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.TargetType,
-                    length: 1);
-                EnumBinaryTranslation<ObjectEffect.EnchantTypeEnum, MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer,
-                    item.EnchantType,
-                    length: 1);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                ObjectEffectBinaryWriteTranslation.WriteBinaryTailParse(
                     writer: writer,
-                    item: item.ChargeTime);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.BaseEnchantment);
-                FormLinkBinaryTranslation.Instance.Write(
-                    writer: writer,
-                    item: item.WornRestrictions);
+                    item: item);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IEffectGetter>.Instance.Write(
                 writer: writer,
@@ -2812,6 +2793,19 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
+        }
+
+        public static partial void WriteBinaryTailParseCustom(
+            MutagenWriter writer,
+            IObjectEffectGetter item);
+
+        public static void WriteBinaryTailParse(
+            MutagenWriter writer,
+            IObjectEffectGetter item)
+        {
+            WriteBinaryTailParseCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2958,39 +2952,10 @@ namespace Mutagen.Bethesda.Starfield
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "CastType");
-                    item.CastType = EnumBinaryTranslation<CastType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EnchantmentAmount");
-                    item.EnchantmentAmount = dataFrame.ReadInt32();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "TargetType");
-                    item.TargetType = EnumBinaryTranslation<TargetType, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "EnchantType");
-                    item.EnchantType = EnumBinaryTranslation<ObjectEffect.EnchantTypeEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 1);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ChargeTime");
-                    item.ChargeTime = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseEnchantment");
-                    item.BaseEnchantment.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "WornRestrictions");
-                    item.WornRestrictions.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "TailParse");
+                    ObjectEffectBinaryCreateTranslation.FillBinaryTailParseCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ObjectEffect_FieldIndex.WornRestrictions;
                 }
@@ -3030,6 +2995,10 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryTailParseCustom(
+            MutagenFrame frame,
+            IObjectEffectInternal item);
 
     }
 
@@ -3122,41 +3091,21 @@ namespace Mutagen.Bethesda.Starfield
         private bool _Flags_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _FlagsLocation + 1 >= 4;
         public ObjectEffect.Flag Flags => _Flags_IsSet ? (ObjectEffect.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(ObjectEffect.Flag);
         #endregion
-        #region CastType
-        private int _CastTypeLocation => _ENITLocation!.Value.Min + 0x8;
-        private bool _CastType_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _CastTypeLocation + 1 >= 1;
-        public CastType CastType => _CastType_IsSet ? (CastType)_recordData.Span.Slice(_CastTypeLocation, 0x1)[0] : default(CastType);
+        #region TailParse
+        private int _TailParseLocation => _ENITLocation!.Value.Min + 0x8;
+        private bool _TailParse_IsSet => _ENITLocation.HasValue;
+        partial void TailParseCustomParse(
+            OverlayStream stream,
+            int offset);
+        protected int TailParseEndingPos;
         #endregion
-        #region EnchantmentAmount
-        private int _EnchantmentAmountLocation => _ENITLocation!.Value.Min + 0x9;
-        private bool _EnchantmentAmount_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _EnchantmentAmountLocation + 1 >= 4;
-        public Int32 EnchantmentAmount => _EnchantmentAmount_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_EnchantmentAmountLocation, 4)) : default(Int32);
-        #endregion
-        #region TargetType
-        private int _TargetTypeLocation => _ENITLocation!.Value.Min + 0xD;
-        private bool _TargetType_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _TargetTypeLocation + 1 >= 1;
-        public TargetType TargetType => _TargetType_IsSet ? (TargetType)_recordData.Span.Slice(_TargetTypeLocation, 0x1)[0] : default(TargetType);
-        #endregion
-        #region EnchantType
-        private int _EnchantTypeLocation => _ENITLocation!.Value.Min + 0xE;
-        private bool _EnchantType_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _EnchantTypeLocation + 1 >= 1;
-        public ObjectEffect.EnchantTypeEnum EnchantType => _EnchantType_IsSet ? (ObjectEffect.EnchantTypeEnum)_recordData.Span.Slice(_EnchantTypeLocation, 0x1)[0] : default(ObjectEffect.EnchantTypeEnum);
-        #endregion
-        #region ChargeTime
-        private int _ChargeTimeLocation => _ENITLocation!.Value.Min + 0xF;
-        private bool _ChargeTime_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _ChargeTimeLocation + 1 >= 4;
-        public Single ChargeTime => _ChargeTime_IsSet ? _recordData.Slice(_ChargeTimeLocation, 4).Float() : default(Single);
-        #endregion
-        #region BaseEnchantment
-        private int _BaseEnchantmentLocation => _ENITLocation!.Value.Min + 0x13;
-        private bool _BaseEnchantment_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _BaseEnchantmentLocation + 1 >= 4;
-        public IFormLinkGetter<IObjectEffectGetter> BaseEnchantment => _BaseEnchantment_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IObjectEffectGetter>(_package, _recordData.Span.Slice(_BaseEnchantmentLocation, 0x4), isSet: _BaseEnchantment_IsSet) : FormLink<IObjectEffectGetter>.Null;
-        #endregion
-        #region WornRestrictions
-        private int _WornRestrictionsLocation => _ENITLocation!.Value.Min + 0x17;
-        private bool _WornRestrictions_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _WornRestrictionsLocation + 1 >= 4;
-        public IFormLinkGetter<IFormListGetter> WornRestrictions => _WornRestrictions_IsSet ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFormListGetter>(_package, _recordData.Span.Slice(_WornRestrictionsLocation, 0x4), isSet: _WornRestrictions_IsSet) : FormLink<IFormListGetter>.Null;
-        #endregion
+        protected int CastTypeEndingPos;
+        protected int EnchantmentAmountEndingPos;
+        protected int TargetTypeEndingPos;
+        protected int EnchantTypeEndingPos;
+        protected int ChargeTimeEndingPos;
+        protected int BaseEnchantmentEndingPos;
+        protected int WornRestrictionsEndingPos;
         public IReadOnlyList<IEffectGetter> Effects { get; private set; } = [];
         partial void CustomFactoryEnd(
             OverlayStream stream,

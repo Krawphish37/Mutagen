@@ -49,7 +49,7 @@ public class NpcRaceOverrideTests
         foreach (var npc in Read(Record("NPC_", Subrecord("ACBS", Acbs), Subrecord("ONA2", Tunneling))))
         {
             var o = npc.RaceOverrides!;
-            o.Size.ShouldBe(Size.Unknown);
+            o.Size.ShouldBe(Size.None);
             o.Movement!.AccelerationRate.ShouldBe(1f);
             o.Movement.AngularAccelerationRate.ShouldBe(0.25f);
             o.Movement.AngularTolerance.ShouldBe(45f);
@@ -101,7 +101,7 @@ public class NpcRaceOverrideTests
         foreach (var npc in Read(Record("NPC_", Subrecord("ACBS", Acbs), Subrecord("ONA2", BlisterCrab))))
         {
             var o = npc.RaceOverrides!;
-            o.Size.ShouldBe(Size.Unknown);
+            o.Size.ShouldBe(Size.None);
             o.Movement.ShouldNotBeNull();
             o.Flight.ShouldBeNull();
             o.UnarmedWeapon.ShouldBeNull();

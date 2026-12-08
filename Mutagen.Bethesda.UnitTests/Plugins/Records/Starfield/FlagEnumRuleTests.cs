@@ -50,9 +50,9 @@ public class FlagEnumRuleTests
     public void EnumerateContainedFlags_Returns()
     {
         var enums = FlagEnums().ToArray();
-        // Every header-flag enum is covered (59 MajorFlag enums: the registry's and PlacedObject's eight)
+        // Every header-flag enum is covered (60 MajorFlag enums: the registry's and PlacedObject's eight)
         StarfieldMajorFlagRegistry.EnumTypesByRecordType.Values.ShouldAllBe(e => enums.Contains(e));
-        enums.Count(t => t.Name.EndsWith("MajorFlag")).ShouldBe(59);
+        enums.Count(t => t.Name.EndsWith("MajorFlag")).ShouldBe(60);
         var hung = new List<string>();
         foreach (var t in enums)
         {

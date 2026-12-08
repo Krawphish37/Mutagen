@@ -135,16 +135,20 @@
          Circle: Shape1 = centre x, centre y, radius.
          Capsule: Shape1 = start x, start y, radius; Shape2 = end x, end y, radius; Shape2W = 2.0.
          Plane: Shape1 = a point of the plane; Shape2 = its normal; Shape2W = radius.
-       The fourth value of each velocity row has no name in either program (in the game, the first turns x and y into
-       "around and towards the centre" and the second is the least weight at the zone's edge); 0 from the Creation Kit.
+       The fourth value of each velocity row is read by the game's evaluator (+2489A10) and has no name in either
+       program, so the names are ours. LinearVelocityPolar: compared with 0.0 only (+2489C2A); when not 0, in a zone
+       action LinearVelocity's x is a speed around the zone's centre (clockwise from above when positive) and y a speed
+       away from it, z unchanged. EdgeWeight: the zone's weight at its edge, weight = EdgeWeight + (1 - EdgeWeight) x
+       strength, strength 1 at the centre and 0 at the radius; it blends both velocities. Neither matters in a
+       whole-water action. The Creation Kit writes 0 for both (roundtrip/overnight/uk-m).
        In Data: six subrecords of one entry each, five Circle and one Plane, every shape equal to the position of the
        zone marker that points at it and every velocity zero (roundtrip/overnight/uk-c). -->
   <Object name="WaterCurrent" objType="Subrecord">
     <Fields>
       <P3Float name="LinearVelocity" />
-      <ByteArray name="Unknown1" byteLength="4" nullable="False" />
+      <Float name="LinearVelocityPolar" />
       <P3Float name="RotationalVelocity" />
-      <ByteArray name="Unknown2" byteLength="4" nullable="False" />
+      <Float name="EdgeWeight" />
       <P3Float name="Shape1" />
       <Enum name="Type" enumName="WaterCurrent.ZoneType" byteLength="4" />
       <Break />

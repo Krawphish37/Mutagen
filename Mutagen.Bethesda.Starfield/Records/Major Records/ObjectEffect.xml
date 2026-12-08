@@ -15,13 +15,19 @@
         <Fields>
           <Int32 name="EnchantmentCost" />
           <Enum name="Flags" enumName="ObjectEffect.Flag" byteLength="4" />
-          <Enum name="CastType" enumName="CastType" byteLength="1" />
-          <Int32 name="EnchantmentAmount" />
-          <Enum name="TargetType" enumName="TargetType" byteLength="1" />
-          <Enum name="EnchantType" enumName="ObjectEffect.EnchantTypeEnum" byteLength="1" />
-          <Float name="ChargeTime" />
-          <FormLink name="BaseEnchantment" refName="ObjectEffect" />
-          <FormLink name="WornRestrictions" refName="FormList" />
+          <!-- The ENIT unpacker (+4F7EC0) decides by size alone, like SPIT's: at 27 bytes CastType, TargetType and
+               EnchantType are one byte each; at any other size each is the low byte of four (36 bytes in all, the
+               Fallout 4 form); the form version is not read. The Creation Kit's reader (CK +33145B0) does the same.
+               TailParse reads either; Mutagen writes the 27-byte form, the only one in Data (385 ENIT).
+               layoutOffset: the places in the 27-byte form (roundtrip/overnight/uk-p). -->
+          <CustomLogic name="TailParse" fills="CastType,EnchantmentAmount,TargetType,EnchantType,ChargeTime,BaseEnchantment,WornRestrictions" />
+          <Enum name="CastType" enumName="CastType" byteLength="1" binary="NoGeneration" layoutOffset="8" layoutEncoding="uint8" />
+          <Int32 name="EnchantmentAmount" binary="NoGeneration" layoutOffset="9" layoutEncoding="int32" />
+          <Enum name="TargetType" enumName="TargetType" byteLength="1" binary="NoGeneration" layoutOffset="13" layoutEncoding="uint8" />
+          <Enum name="EnchantType" enumName="ObjectEffect.EnchantTypeEnum" byteLength="1" binary="NoGeneration" layoutOffset="14" layoutEncoding="uint8" />
+          <Float name="ChargeTime" binary="NoGeneration" layoutOffset="15" layoutEncoding="float" />
+          <FormLink name="BaseEnchantment" refName="ObjectEffect" binary="NoGeneration" layoutOffset="19" />
+          <FormLink name="WornRestrictions" refName="FormList" binary="NoGeneration" layoutOffset="23" />
         </Fields>
       </Data>
       <RefList name="Effects" refName="Effect" nullable="False" />

@@ -332,7 +332,7 @@ public class HandReadLayoutSyntheticTests
             EditorID = "LayoutRaceOverrides",
             RaceOverrides = new NpcRaceOverride
             {
-                Size = Size.Unknown,
+                Size = Size.None,
                 Flight = new NpcRaceOverrideFlight { FlightRadius = 2.5f },
                 FlagOverrides = new NpcRaceOverrideFlags { RaceDataFlags = (Race.Flag)0x8000_0000_0000_0001, OverrideActive = Race.Flag.Playable },
                 General = general,

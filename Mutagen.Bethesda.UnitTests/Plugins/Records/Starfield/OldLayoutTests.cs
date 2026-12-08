@@ -278,6 +278,31 @@ public class OldLayoutTests
         }
     }
 
+    // ---- ENCH ENIT (+4F7EC0, CK +33145B0): at any size but 27 the three enums take four bytes each, the low byte kept
+
+    [Fact]
+    public void ObjectEffect_ENIT_36Bytes_EnumsTakeFourBytes_WrittenAs27()
+    {
+        var enit = Cat(U32(11), U32(4), U32(0xAABBCC01), U32(7), U32(0x11223302), U32(0x44556606), Floats(1.5f), U32(0x111), U32(0x222));
+        enit.Length.ShouldBe(36);
+        var bytes = Record("ENCH", Subrecord("ENIT", enit));
+        foreach (var ench in ReadBoth<IObjectEffectGetter>(bytes, f => ObjectEffect.CreateFromBinary(f), (s, p) => ObjectEffectBinaryOverlay.ObjectEffectFactory(s, p)))
+        {
+            ench.EnchantmentCost.ShouldBe(11);
+            ench.Flags.ShouldBe(ObjectEffect.Flag.ExtendDurationOnRecast);
+            ((int)ench.CastType).ShouldBe(1);
+            ench.EnchantmentAmount.ShouldBe(7);
+            ((int)ench.TargetType).ShouldBe(2);
+            ench.EnchantType.ShouldBe(ObjectEffect.EnchantTypeEnum.Enchantment);
+            ench.ChargeTime.ShouldBe(1.5f);
+            ench.BaseEnchantment.FormKey.ID.ShouldBe(0x111u);
+            ench.WornRestrictions.FormKey.ID.ShouldBe(0x222u);
+            var written = Sub(w => ench.WriteToBinary(w), "ENIT");
+            written.Length.ShouldBe(ObjectEffect.DataLength);
+            written.ShouldBe(Cat(U32(11), U32(4), new byte[] { 1 }, U32(7), new byte[] { 2, 6 }, Floats(1.5f), U32(0x111), U32(0x222)));
+        }
+    }
+
     // ---- SPEL SPIT (+4FCFF0): at any size but 27 the three enums take four bytes each, the low byte kept
 
     [Fact]
