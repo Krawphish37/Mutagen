@@ -117,9 +117,9 @@ partial class ObjectEffectBinaryOverlay
     public ObjectEffect.EnchantTypeEnum EnchantType => (ObjectEffect.EnchantTypeEnum)ByteAt(EnchantTypeAt);
     public Single ChargeTime => Has4(ChargeTimeAt) ? Enit.Slice(ChargeTimeAt, 4).Float() : default;
     public IFormLinkGetter<IObjectEffectGetter> BaseEnchantment => Has4(BaseEnchantmentAt)
-        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IObjectEffectGetter>(_package, Enit.Span.Slice(BaseEnchantmentAt, 4))
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IObjectEffectGetter>(_package, Enit.Span.Slice(BaseEnchantmentAt, 4), isSet: true)
         : FormLink<IObjectEffectGetter>.Null;
     public IFormLinkGetter<IFormListGetter> WornRestrictions => Has4(WornRestrictionsAt)
-        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFormListGetter>(_package, Enit.Span.Slice(WornRestrictionsAt, 4))
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFormListGetter>(_package, Enit.Span.Slice(WornRestrictionsAt, 4), isSet: true)
         : FormLink<IFormListGetter>.Null;
 }

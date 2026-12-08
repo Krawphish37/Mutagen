@@ -137,6 +137,6 @@ partial class SpellBinaryOverlay
     public Single CastDuration => FloatAt(CastDurationAt);
     public Single Range => FloatAt(RangeAt);
     public IFormLinkGetter<IPerkGetter> CastingPerk => Spit.Length >= CastingPerkAt + 4
-        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IPerkGetter>(_package, Spit.Span.Slice(CastingPerkAt, 4))
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IPerkGetter>(_package, Spit.Span.Slice(CastingPerkAt, 4), isSet: true)
         : FormLink<IPerkGetter>.Null;
 }
