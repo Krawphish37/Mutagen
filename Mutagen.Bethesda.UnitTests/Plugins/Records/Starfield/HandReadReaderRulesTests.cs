@@ -15,8 +15,9 @@ namespace Mutagen.Bethesda.UnitTests.Plugins.Records.Starfield;
 // real-data run):
 //   - Layouts/HandReadLayouts.xml's class= on a dialogue response's script fragments: the reader always makes a plain
 //     ScriptFragments, though SceneScriptFragments derives from it;
-//   - a gendered value with genderEnumRecord (ArmorAddon.BoneDataModifiers after BSMP), as docs/Contributing/development
-//     /Code-Generation.md describes it ("Gendered values in the binary").
+//   - a gendered value after a gender subrecord (ArmorAddon's BSMP blocks: BoneScaleModifiers and BoneDataModifiers,
+//     read by hand in ArmorAddon.cs by the rules docs/Contributing/development/Code-Generation.md gives for
+//     genderEnumRecord, "Gendered values in the binary").
 public class HandReadReaderRulesTests
 {
     private static XElement LayoutRoot() => XDocument.Load(HandReadLayoutFileTests.LayoutPath()).Root!;
@@ -62,7 +63,7 @@ public class HandReadReaderRulesTests
         other.Errors.ShouldHaveSingleItem().ShouldContain("Mutagen made SceneScriptFragments");
     }
 
-    // ArmorAddon.BoneDataModifiers: genderEnumRecord="BSMP", items BNAM
+    // ArmorAddon.BoneDataModifiers: after BSMP, items BNAM (with BoneScaleModifiers, ArmorAddon.cs BoneDataLogic)
     private const string Bsmp0 = "42534D50040000000000", Bsmp1 = "42534D50040001000000";
     private static string Bnam(uint id) => "424E414D0400" + Convert.ToHexString(BitConverter.GetBytes(id));
 
@@ -75,8 +76,8 @@ public class HandReadReaderRulesTests
     public void GenderEnumRecord_HalvesInAnyOrder_EachFollowedByItsItems()
     {
         var arma = XDocument.Load(Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(HandReadLayoutFileTests.LayoutPath()))!, "Records", "Major Records", "ArmorAddon.xml"));
-        arma.Descendants().Single(e => e.Name.LocalName == "Gendered" && (string?)e.Attribute("name") == "BoneDataModifiers")
-            .Attribute("genderEnumRecord")!.Value.ShouldBe("BSMP");
+        arma.Descendants().Single(e => e.Name.LocalName == "CustomLogic" && (string?)e.Attribute("name") == "BoneDataLogic")
+            .Elements().Where(e => e.Name.LocalName == "RecordType").Select(e => e.Value).ShouldContain("BSMP");
 
         // female first, then male: each BSMP's int32 says which half the BNAM run after it is
         foreach (var a in ReadArma(Bsmp1 + Bnam(0x801) + Bsmp0 + Bnam(0x802) + Bnam(0x803)))

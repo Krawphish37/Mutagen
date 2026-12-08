@@ -23,6 +23,7 @@ using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Internals;
 using Mutagen.Bethesda.Plugins.Records.Mapping;
+using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Starfield.Assets;
 using Mutagen.Bethesda.Starfield.Internals;
 using Mutagen.Bethesda.Translations.Binary;
@@ -71,6 +72,26 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte>? IModelGetter.TextureFileHashes => this.TextureFileHashes;
         #endregion
+        #region LightLayer
+        public Light.LightLayer? LightLayer { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Light.LightLayer? IModelGetter.LightLayer => this.LightLayer;
+        #endregion
+        #region Flags
+        public Model.Flag? Flags { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Model.Flag? IModelGetter.Flags => this.Flags;
+        #endregion
+        #region ColorRemappingIndex
+        public Single? ColorRemappingIndex { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Single? IModelGetter.ColorRemappingIndex => this.ColorRemappingIndex;
+        #endregion
+        #region FlagsVestigial
+        public Model.Flag? FlagsVestigial { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Model.Flag? IModelGetter.FlagsVestigial => this.FlagsVestigial;
+        #endregion
         #region MaterialSwaps
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? _MaterialSwaps;
@@ -99,25 +120,19 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region LightLayer
-        public Light.LightLayer? LightLayer { get; set; }
+        #region MaterialPermutations
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Light.LightLayer? IModelGetter.LightLayer => this.LightLayer;
+        private ExtendedList<ModelMaterialPermutation>? _MaterialPermutations;
+        public ExtendedList<ModelMaterialPermutation>? MaterialPermutations
+        {
+            get => this._MaterialPermutations;
+            set => this._MaterialPermutations = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<IModelMaterialPermutationGetter>? IModelGetter.MaterialPermutations => _MaterialPermutations;
         #endregion
-        #region Flags
-        public Model.Flag? Flags { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Model.Flag? IModelGetter.Flags => this.Flags;
-        #endregion
-        #region ColorRemappingIndex
-        public Single? ColorRemappingIndex { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Single? IModelGetter.ColorRemappingIndex => this.ColorRemappingIndex;
-        #endregion
-        #region FlagsVestigial
-        public Model.Flag? FlagsVestigial { get; set; }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Model.Flag? IModelGetter.FlagsVestigial => this.FlagsVestigial;
+
         #endregion
 
         #region To String
@@ -160,32 +175,35 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.File = initialValue;
                 this.TextureFileHashes = initialValue;
-                this.MaterialSwaps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.MaterialSwaps2 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.LightLayer = initialValue;
                 this.Flags = initialValue;
                 this.ColorRemappingIndex = initialValue;
                 this.FlagsVestigial = initialValue;
+                this.MaterialSwaps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.MaterialSwaps2 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.MaterialPermutations = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ModelMaterialPermutation.Mask<TItem>?>>?>(initialValue, []);
             }
 
             public Mask(
                 TItem File,
                 TItem TextureFileHashes,
-                TItem MaterialSwaps,
-                TItem MaterialSwaps2,
                 TItem LightLayer,
                 TItem Flags,
                 TItem ColorRemappingIndex,
-                TItem FlagsVestigial)
+                TItem FlagsVestigial,
+                TItem MaterialSwaps,
+                TItem MaterialSwaps2,
+                TItem MaterialPermutations)
             {
                 this.File = File;
                 this.TextureFileHashes = TextureFileHashes;
-                this.MaterialSwaps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MaterialSwaps, []);
-                this.MaterialSwaps2 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MaterialSwaps2, []);
                 this.LightLayer = LightLayer;
                 this.Flags = Flags;
                 this.ColorRemappingIndex = ColorRemappingIndex;
                 this.FlagsVestigial = FlagsVestigial;
+                this.MaterialSwaps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MaterialSwaps, []);
+                this.MaterialSwaps2 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MaterialSwaps2, []);
+                this.MaterialPermutations = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ModelMaterialPermutation.Mask<TItem>?>>?>(MaterialPermutations, []);
             }
 
             #pragma warning disable CS8618
@@ -199,12 +217,13 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem File;
             public TItem TextureFileHashes;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MaterialSwaps;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MaterialSwaps2;
             public TItem LightLayer;
             public TItem Flags;
             public TItem ColorRemappingIndex;
             public TItem FlagsVestigial;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MaterialSwaps;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MaterialSwaps2;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ModelMaterialPermutation.Mask<TItem>?>>?>? MaterialPermutations;
             #endregion
 
             #region Equals
@@ -219,12 +238,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.File, rhs.File)) return false;
                 if (!object.Equals(this.TextureFileHashes, rhs.TextureFileHashes)) return false;
-                if (!object.Equals(this.MaterialSwaps, rhs.MaterialSwaps)) return false;
-                if (!object.Equals(this.MaterialSwaps2, rhs.MaterialSwaps2)) return false;
                 if (!object.Equals(this.LightLayer, rhs.LightLayer)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.ColorRemappingIndex, rhs.ColorRemappingIndex)) return false;
                 if (!object.Equals(this.FlagsVestigial, rhs.FlagsVestigial)) return false;
+                if (!object.Equals(this.MaterialSwaps, rhs.MaterialSwaps)) return false;
+                if (!object.Equals(this.MaterialSwaps2, rhs.MaterialSwaps2)) return false;
+                if (!object.Equals(this.MaterialPermutations, rhs.MaterialPermutations)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -232,12 +252,13 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.File);
                 hash.Add(this.TextureFileHashes);
-                hash.Add(this.MaterialSwaps);
-                hash.Add(this.MaterialSwaps2);
                 hash.Add(this.LightLayer);
                 hash.Add(this.Flags);
                 hash.Add(this.ColorRemappingIndex);
                 hash.Add(this.FlagsVestigial);
+                hash.Add(this.MaterialSwaps);
+                hash.Add(this.MaterialSwaps2);
+                hash.Add(this.MaterialPermutations);
                 return hash.ToHashCode();
             }
 
@@ -248,6 +269,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.File)) return false;
                 if (!eval(this.TextureFileHashes)) return false;
+                if (!eval(this.LightLayer)) return false;
+                if (!eval(this.Flags)) return false;
+                if (!eval(this.ColorRemappingIndex)) return false;
+                if (!eval(this.FlagsVestigial)) return false;
                 if (this.MaterialSwaps != null)
                 {
                     if (!eval(this.MaterialSwaps.Overall)) return false;
@@ -270,10 +295,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (!eval(this.LightLayer)) return false;
-                if (!eval(this.Flags)) return false;
-                if (!eval(this.ColorRemappingIndex)) return false;
-                if (!eval(this.FlagsVestigial)) return false;
+                if (this.MaterialPermutations != null)
+                {
+                    if (!eval(this.MaterialPermutations.Overall)) return false;
+                    if (this.MaterialPermutations.Specific != null)
+                    {
+                        foreach (var item in this.MaterialPermutations.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return true;
             }
             #endregion
@@ -283,6 +316,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.File)) return true;
                 if (eval(this.TextureFileHashes)) return true;
+                if (eval(this.LightLayer)) return true;
+                if (eval(this.Flags)) return true;
+                if (eval(this.ColorRemappingIndex)) return true;
+                if (eval(this.FlagsVestigial)) return true;
                 if (this.MaterialSwaps != null)
                 {
                     if (eval(this.MaterialSwaps.Overall)) return true;
@@ -305,10 +342,18 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (eval(this.LightLayer)) return true;
-                if (eval(this.Flags)) return true;
-                if (eval(this.ColorRemappingIndex)) return true;
-                if (eval(this.FlagsVestigial)) return true;
+                if (this.MaterialPermutations != null)
+                {
+                    if (eval(this.MaterialPermutations.Overall)) return true;
+                    if (this.MaterialPermutations.Specific != null)
+                    {
+                        foreach (var item in this.MaterialPermutations.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
+                }
                 return false;
             }
             #endregion
@@ -325,6 +370,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.File = eval(this.File);
                 obj.TextureFileHashes = eval(this.TextureFileHashes);
+                obj.LightLayer = eval(this.LightLayer);
+                obj.Flags = eval(this.Flags);
+                obj.ColorRemappingIndex = eval(this.ColorRemappingIndex);
+                obj.FlagsVestigial = eval(this.FlagsVestigial);
                 if (MaterialSwaps != null)
                 {
                     obj.MaterialSwaps = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.MaterialSwaps.Overall), []);
@@ -353,10 +402,21 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.LightLayer = eval(this.LightLayer);
-                obj.Flags = eval(this.Flags);
-                obj.ColorRemappingIndex = eval(this.ColorRemappingIndex);
-                obj.FlagsVestigial = eval(this.FlagsVestigial);
+                if (MaterialPermutations != null)
+                {
+                    obj.MaterialPermutations = new MaskItem<R, IEnumerable<MaskItemIndexed<R, ModelMaterialPermutation.Mask<R>?>>?>(eval(this.MaterialPermutations.Overall), []);
+                    if (MaterialPermutations.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, ModelMaterialPermutation.Mask<R>?>>();
+                        obj.MaterialPermutations.Specific = l;
+                        foreach (var item in MaterialPermutations.Specific)
+                        {
+                            MaskItemIndexed<R, ModelMaterialPermutation.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, ModelMaterialPermutation.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
             }
             #endregion
 
@@ -382,6 +442,22 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.TextureFileHashes ?? true)
                     {
                         sb.AppendItem(TextureFileHashes, "TextureFileHashes");
+                    }
+                    if (printMask?.LightLayer ?? true)
+                    {
+                        sb.AppendItem(LightLayer, "LightLayer");
+                    }
+                    if (printMask?.Flags ?? true)
+                    {
+                        sb.AppendItem(Flags, "Flags");
+                    }
+                    if (printMask?.ColorRemappingIndex ?? true)
+                    {
+                        sb.AppendItem(ColorRemappingIndex, "ColorRemappingIndex");
+                    }
+                    if (printMask?.FlagsVestigial ?? true)
+                    {
+                        sb.AppendItem(FlagsVestigial, "FlagsVestigial");
                     }
                     if ((printMask?.MaterialSwaps?.Overall ?? true)
                         && MaterialSwaps is {} MaterialSwapsItem)
@@ -425,21 +501,24 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.LightLayer ?? true)
+                    if ((printMask?.MaterialPermutations?.Overall ?? true)
+                        && MaterialPermutations is {} MaterialPermutationsItem)
                     {
-                        sb.AppendItem(LightLayer, "LightLayer");
-                    }
-                    if (printMask?.Flags ?? true)
-                    {
-                        sb.AppendItem(Flags, "Flags");
-                    }
-                    if (printMask?.ColorRemappingIndex ?? true)
-                    {
-                        sb.AppendItem(ColorRemappingIndex, "ColorRemappingIndex");
-                    }
-                    if (printMask?.FlagsVestigial ?? true)
-                    {
-                        sb.AppendItem(FlagsVestigial, "FlagsVestigial");
+                        sb.AppendLine("MaterialPermutations =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(MaterialPermutationsItem.Overall);
+                            if (MaterialPermutationsItem.Specific != null)
+                            {
+                                foreach (var subItem in MaterialPermutationsItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -467,12 +546,13 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? File;
             public Exception? TextureFileHashes;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MaterialSwaps;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MaterialSwaps2;
             public Exception? LightLayer;
             public Exception? Flags;
             public Exception? ColorRemappingIndex;
             public Exception? FlagsVestigial;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MaterialSwaps;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MaterialSwaps2;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ModelMaterialPermutation.ErrorMask?>>?>? MaterialPermutations;
             #endregion
 
             #region IErrorMask
@@ -485,10 +565,6 @@ namespace Mutagen.Bethesda.Starfield
                         return File;
                     case Model_FieldIndex.TextureFileHashes:
                         return TextureFileHashes;
-                    case Model_FieldIndex.MaterialSwaps:
-                        return MaterialSwaps;
-                    case Model_FieldIndex.MaterialSwaps2:
-                        return MaterialSwaps2;
                     case Model_FieldIndex.LightLayer:
                         return LightLayer;
                     case Model_FieldIndex.Flags:
@@ -497,6 +573,12 @@ namespace Mutagen.Bethesda.Starfield
                         return ColorRemappingIndex;
                     case Model_FieldIndex.FlagsVestigial:
                         return FlagsVestigial;
+                    case Model_FieldIndex.MaterialSwaps:
+                        return MaterialSwaps;
+                    case Model_FieldIndex.MaterialSwaps2:
+                        return MaterialSwaps2;
+                    case Model_FieldIndex.MaterialPermutations:
+                        return MaterialPermutations;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -513,12 +595,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Model_FieldIndex.TextureFileHashes:
                         this.TextureFileHashes = ex;
                         break;
-                    case Model_FieldIndex.MaterialSwaps:
-                        this.MaterialSwaps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
-                        break;
-                    case Model_FieldIndex.MaterialSwaps2:
-                        this.MaterialSwaps2 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
-                        break;
                     case Model_FieldIndex.LightLayer:
                         this.LightLayer = ex;
                         break;
@@ -530,6 +606,15 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case Model_FieldIndex.FlagsVestigial:
                         this.FlagsVestigial = ex;
+                        break;
+                    case Model_FieldIndex.MaterialSwaps:
+                        this.MaterialSwaps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case Model_FieldIndex.MaterialSwaps2:
+                        this.MaterialSwaps2 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                        break;
+                    case Model_FieldIndex.MaterialPermutations:
+                        this.MaterialPermutations = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ModelMaterialPermutation.ErrorMask?>>?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -547,12 +632,6 @@ namespace Mutagen.Bethesda.Starfield
                     case Model_FieldIndex.TextureFileHashes:
                         this.TextureFileHashes = (Exception?)obj;
                         break;
-                    case Model_FieldIndex.MaterialSwaps:
-                        this.MaterialSwaps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
-                        break;
-                    case Model_FieldIndex.MaterialSwaps2:
-                        this.MaterialSwaps2 = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
-                        break;
                     case Model_FieldIndex.LightLayer:
                         this.LightLayer = (Exception?)obj;
                         break;
@@ -565,6 +644,15 @@ namespace Mutagen.Bethesda.Starfield
                     case Model_FieldIndex.FlagsVestigial:
                         this.FlagsVestigial = (Exception?)obj;
                         break;
+                    case Model_FieldIndex.MaterialSwaps:
+                        this.MaterialSwaps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                        break;
+                    case Model_FieldIndex.MaterialSwaps2:
+                        this.MaterialSwaps2 = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                        break;
+                    case Model_FieldIndex.MaterialPermutations:
+                        this.MaterialPermutations = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ModelMaterialPermutation.ErrorMask?>>?>)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -575,12 +663,13 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (File != null) return true;
                 if (TextureFileHashes != null) return true;
-                if (MaterialSwaps != null) return true;
-                if (MaterialSwaps2 != null) return true;
                 if (LightLayer != null) return true;
                 if (Flags != null) return true;
                 if (ColorRemappingIndex != null) return true;
                 if (FlagsVestigial != null) return true;
+                if (MaterialSwaps != null) return true;
+                if (MaterialSwaps2 != null) return true;
+                if (MaterialPermutations != null) return true;
                 return false;
             }
             #endregion
@@ -611,6 +700,18 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 {
                     sb.AppendItem(TextureFileHashes, "TextureFileHashes");
+                }
+                {
+                    sb.AppendItem(LightLayer, "LightLayer");
+                }
+                {
+                    sb.AppendItem(Flags, "Flags");
+                }
+                {
+                    sb.AppendItem(ColorRemappingIndex, "ColorRemappingIndex");
+                }
+                {
+                    sb.AppendItem(FlagsVestigial, "FlagsVestigial");
                 }
                 if (MaterialSwaps is {} MaterialSwapsItem)
                 {
@@ -652,17 +753,23 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                if (MaterialPermutations is {} MaterialPermutationsItem)
                 {
-                    sb.AppendItem(LightLayer, "LightLayer");
-                }
-                {
-                    sb.AppendItem(Flags, "Flags");
-                }
-                {
-                    sb.AppendItem(ColorRemappingIndex, "ColorRemappingIndex");
-                }
-                {
-                    sb.AppendItem(FlagsVestigial, "FlagsVestigial");
+                    sb.AppendLine("MaterialPermutations =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(MaterialPermutationsItem.Overall);
+                        if (MaterialPermutationsItem.Specific != null)
+                        {
+                            foreach (var subItem in MaterialPermutationsItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
                 }
             }
             #endregion
@@ -674,12 +781,13 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.File = this.File.Combine(rhs.File);
                 ret.TextureFileHashes = this.TextureFileHashes.Combine(rhs.TextureFileHashes);
-                ret.MaterialSwaps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MaterialSwaps?.Overall, rhs.MaterialSwaps?.Overall), Noggog.ExceptionExt.Combine(this.MaterialSwaps?.Specific, rhs.MaterialSwaps?.Specific));
-                ret.MaterialSwaps2 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MaterialSwaps2?.Overall, rhs.MaterialSwaps2?.Overall), Noggog.ExceptionExt.Combine(this.MaterialSwaps2?.Specific, rhs.MaterialSwaps2?.Specific));
                 ret.LightLayer = this.LightLayer.Combine(rhs.LightLayer);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.ColorRemappingIndex = this.ColorRemappingIndex.Combine(rhs.ColorRemappingIndex);
                 ret.FlagsVestigial = this.FlagsVestigial.Combine(rhs.FlagsVestigial);
+                ret.MaterialSwaps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MaterialSwaps?.Overall, rhs.MaterialSwaps?.Overall), Noggog.ExceptionExt.Combine(this.MaterialSwaps?.Specific, rhs.MaterialSwaps?.Specific));
+                ret.MaterialSwaps2 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MaterialSwaps2?.Overall, rhs.MaterialSwaps2?.Overall), Noggog.ExceptionExt.Combine(this.MaterialSwaps2?.Specific, rhs.MaterialSwaps2?.Specific));
+                ret.MaterialPermutations = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ModelMaterialPermutation.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.MaterialPermutations?.Overall, rhs.MaterialPermutations?.Overall), Noggog.ExceptionExt.Combine(this.MaterialPermutations?.Specific, rhs.MaterialPermutations?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -705,12 +813,13 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool File;
             public bool TextureFileHashes;
-            public bool MaterialSwaps;
-            public bool MaterialSwaps2;
             public bool LightLayer;
             public bool Flags;
             public bool ColorRemappingIndex;
             public bool FlagsVestigial;
+            public bool MaterialSwaps;
+            public bool MaterialSwaps2;
+            public ModelMaterialPermutation.TranslationMask? MaterialPermutations;
             #endregion
 
             #region Ctors
@@ -722,12 +831,12 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.File = defaultOn;
                 this.TextureFileHashes = defaultOn;
-                this.MaterialSwaps = defaultOn;
-                this.MaterialSwaps2 = defaultOn;
                 this.LightLayer = defaultOn;
                 this.Flags = defaultOn;
                 this.ColorRemappingIndex = defaultOn;
                 this.FlagsVestigial = defaultOn;
+                this.MaterialSwaps = defaultOn;
+                this.MaterialSwaps2 = defaultOn;
             }
 
             #endregion
@@ -745,12 +854,13 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((File, null));
                 ret.Add((TextureFileHashes, null));
-                ret.Add((MaterialSwaps, null));
-                ret.Add((MaterialSwaps2, null));
                 ret.Add((LightLayer, null));
                 ret.Add((Flags, null));
                 ret.Add((ColorRemappingIndex, null));
                 ret.Add((FlagsVestigial, null));
+                ret.Add((MaterialSwaps, null));
+                ret.Add((MaterialSwaps2, null));
+                ret.Add((MaterialPermutations == null ? DefaultOn : !MaterialPermutations.GetCrystal().CopyNothing, MaterialPermutations?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -836,12 +946,13 @@ namespace Mutagen.Bethesda.Starfield
     {
         new AssetLink<StarfieldModelAssetType>? File { get; set; }
         new MemorySlice<Byte>? TextureFileHashes { get; set; }
-        new ExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps { get; set; }
-        new ExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps2 { get; set; }
         new Light.LightLayer? LightLayer { get; set; }
         new Model.Flag? Flags { get; set; }
         new Single? ColorRemappingIndex { get; set; }
         new Model.Flag? FlagsVestigial { get; set; }
+        new ExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps { get; set; }
+        new ExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps2 { get; set; }
+        new ExtendedList<ModelMaterialPermutation>? MaterialPermutations { get; set; }
     }
 
     public partial interface IModelGetter :
@@ -860,12 +971,13 @@ namespace Mutagen.Bethesda.Starfield
         static ILoquiRegistration StaticRegistration => Model_Registration.Instance;
         AssetLinkGetter<StarfieldModelAssetType>? File { get; }
         ReadOnlyMemorySlice<Byte>? TextureFileHashes { get; }
-        IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps { get; }
-        IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps2 { get; }
         Light.LightLayer? LightLayer { get; }
         Model.Flag? Flags { get; }
         Single? ColorRemappingIndex { get; }
         Model.Flag? FlagsVestigial { get; }
+        IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps { get; }
+        IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps2 { get; }
+        IReadOnlyList<IModelMaterialPermutationGetter>? MaterialPermutations { get; }
 
     }
 
@@ -1037,12 +1149,13 @@ namespace Mutagen.Bethesda.Starfield
     {
         File = 0,
         TextureFileHashes = 1,
-        MaterialSwaps = 2,
-        MaterialSwaps2 = 3,
-        LightLayer = 4,
-        Flags = 5,
-        ColorRemappingIndex = 6,
-        FlagsVestigial = 7,
+        LightLayer = 2,
+        Flags = 3,
+        ColorRemappingIndex = 4,
+        FlagsVestigial = 5,
+        MaterialSwaps = 6,
+        MaterialSwaps2 = 7,
+        MaterialPermutations = 8,
     }
     #endregion
 
@@ -1053,9 +1166,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 8;
+        public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 8;
+        public const ushort FieldCount = 9;
 
         public static readonly Type MaskType = typeof(Model.Mask<>);
 
@@ -1136,12 +1249,13 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.File = default;
             item.TextureFileHashes = default;
-            item.MaterialSwaps = null;
-            item.MaterialSwaps2 = null;
             item.LightLayer = default;
             item.Flags = default;
             item.ColorRemappingIndex = default;
             item.FlagsVestigial = default;
+            item.MaterialSwaps = null;
+            item.MaterialSwaps2 = null;
+            item.MaterialPermutations = null;
         }
         
         #region Mutagen
@@ -1184,6 +1298,7 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
+                fillStructs: ModelBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: ModelBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
@@ -1216,6 +1331,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.File = object.Equals(item.File, rhs.File);
             ret.TextureFileHashes = MemorySliceExt.SequenceEqual(item.TextureFileHashes, rhs.TextureFileHashes);
+            ret.LightLayer = item.LightLayer == rhs.LightLayer;
+            ret.Flags = item.Flags == rhs.Flags;
+            ret.ColorRemappingIndex = item.ColorRemappingIndex.EqualsWithin(rhs.ColorRemappingIndex);
+            ret.FlagsVestigial = item.FlagsVestigial == rhs.FlagsVestigial;
             ret.MaterialSwaps = item.MaterialSwaps.CollectionEqualsHelper(
                 rhs.MaterialSwaps,
                 (l, r) => object.Equals(l, r),
@@ -1224,10 +1343,10 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.MaterialSwaps2,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.LightLayer = item.LightLayer == rhs.LightLayer;
-            ret.Flags = item.Flags == rhs.Flags;
-            ret.ColorRemappingIndex = item.ColorRemappingIndex.EqualsWithin(rhs.ColorRemappingIndex);
-            ret.FlagsVestigial = item.FlagsVestigial == rhs.FlagsVestigial;
+            ret.MaterialPermutations = item.MaterialPermutations.CollectionEqualsHelper(
+                rhs.MaterialPermutations,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
         }
         
         public string Print(
@@ -1282,6 +1401,26 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendLine($"TextureFileHashes => {SpanExt.ToHexString(TextureFileHashesItem)}");
             }
+            if ((printMask?.LightLayer ?? true)
+                && item.LightLayer is {} LightLayerItem)
+            {
+                sb.AppendItem(LightLayerItem, "LightLayer");
+            }
+            if ((printMask?.Flags ?? true)
+                && item.Flags is {} FlagsItem)
+            {
+                sb.AppendItem(FlagsItem, "Flags");
+            }
+            if ((printMask?.ColorRemappingIndex ?? true)
+                && item.ColorRemappingIndex is {} ColorRemappingIndexItem)
+            {
+                sb.AppendItem(ColorRemappingIndexItem, "ColorRemappingIndex");
+            }
+            if ((printMask?.FlagsVestigial ?? true)
+                && item.FlagsVestigial is {} FlagsVestigialItem)
+            {
+                sb.AppendItem(FlagsVestigialItem, "FlagsVestigial");
+            }
             if ((printMask?.MaterialSwaps?.Overall ?? true)
                 && item.MaterialSwaps is {} MaterialSwapsItem)
             {
@@ -1312,25 +1451,20 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.LightLayer ?? true)
-                && item.LightLayer is {} LightLayerItem)
+            if ((printMask?.MaterialPermutations?.Overall ?? true)
+                && item.MaterialPermutations is {} MaterialPermutationsItem)
             {
-                sb.AppendItem(LightLayerItem, "LightLayer");
-            }
-            if ((printMask?.Flags ?? true)
-                && item.Flags is {} FlagsItem)
-            {
-                sb.AppendItem(FlagsItem, "Flags");
-            }
-            if ((printMask?.ColorRemappingIndex ?? true)
-                && item.ColorRemappingIndex is {} ColorRemappingIndexItem)
-            {
-                sb.AppendItem(ColorRemappingIndexItem, "ColorRemappingIndex");
-            }
-            if ((printMask?.FlagsVestigial ?? true)
-                && item.FlagsVestigial is {} FlagsVestigialItem)
-            {
-                sb.AppendItem(FlagsVestigialItem, "FlagsVestigial");
+                sb.AppendLine("MaterialPermutations =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in MaterialPermutationsItem)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
             }
         }
         
@@ -1349,14 +1483,6 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!MemorySliceExt.SequenceEqual(lhs.TextureFileHashes, rhs.TextureFileHashes)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialSwaps) ?? true))
-            {
-                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialSwaps2) ?? true))
-            {
-                if (!lhs.MaterialSwaps2.SequenceEqualNullable(rhs.MaterialSwaps2)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.LightLayer) ?? true))
             {
                 if (lhs.LightLayer != rhs.LightLayer) return false;
@@ -1373,6 +1499,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.FlagsVestigial != rhs.FlagsVestigial) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialSwaps) ?? true))
+            {
+                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialSwaps2) ?? true))
+            {
+                if (!lhs.MaterialSwaps2.SequenceEqualNullable(rhs.MaterialSwaps2)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialPermutations) ?? true))
+            {
+                if (!lhs.MaterialPermutations.SequenceEqualNullable(rhs.MaterialPermutations, (l, r) => ((ModelMaterialPermutationCommon)((IModelMaterialPermutationGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Model_FieldIndex.MaterialPermutations)))) return false;
+            }
             return true;
         }
         
@@ -1386,20 +1524,6 @@ namespace Mutagen.Bethesda.Starfield
             if (item.TextureFileHashes is {} TextureFileHashesItem)
             {
                 hash.AddBytes(TextureFileHashesItem);
-            }
-            if (item.MaterialSwaps is {} MaterialSwapsitem)
-            {
-                foreach (var subItem in MaterialSwapsitem)
-                {
-                    hash.Add(subItem);
-                }
-            }
-            if (item.MaterialSwaps2 is {} MaterialSwaps2item)
-            {
-                foreach (var subItem in MaterialSwaps2item)
-                {
-                    hash.Add(subItem);
-                }
             }
             if (item.LightLayer is {} LightLayeritem)
             {
@@ -1416,6 +1540,27 @@ namespace Mutagen.Bethesda.Starfield
             if (item.FlagsVestigial is {} FlagsVestigialitem)
             {
                 hash.Add(FlagsVestigialitem);
+            }
+            if (item.MaterialSwaps is {} MaterialSwapsitem)
+            {
+                foreach (var subItem in MaterialSwapsitem)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.MaterialSwaps2 is {} MaterialSwaps2item)
+            {
+                foreach (var subItem in MaterialSwaps2item)
+                {
+                    hash.Add(subItem);
+                }
+            }
+            if (item.MaterialPermutations is {} MaterialPermutationsitem)
+            {
+                foreach (var subItem in MaterialPermutationsitem)
+                {
+                    hash.Add(subItem);
+                }
             }
             return hash.ToHashCode();
         }
@@ -1487,6 +1632,22 @@ namespace Mutagen.Bethesda.Starfield
                     item.TextureFileHashes = default;
                 }
             }
+            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.LightLayer) ?? true))
+            {
+                item.LightLayer = rhs.LightLayer;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.Flags) ?? true))
+            {
+                item.Flags = rhs.Flags;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.ColorRemappingIndex) ?? true))
+            {
+                item.ColorRemappingIndex = rhs.ColorRemappingIndex;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.FlagsVestigial) ?? true))
+            {
+                item.FlagsVestigial = rhs.FlagsVestigial;
+            }
             if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialSwaps) ?? true))
             {
                 errorMask?.PushIndex((int)Model_FieldIndex.MaterialSwaps);
@@ -1541,21 +1702,37 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.LightLayer) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.MaterialPermutations) ?? true))
             {
-                item.LightLayer = rhs.LightLayer;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.Flags) ?? true))
-            {
-                item.Flags = rhs.Flags;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.ColorRemappingIndex) ?? true))
-            {
-                item.ColorRemappingIndex = rhs.ColorRemappingIndex;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.FlagsVestigial) ?? true))
-            {
-                item.FlagsVestigial = rhs.FlagsVestigial;
+                errorMask?.PushIndex((int)Model_FieldIndex.MaterialPermutations);
+                try
+                {
+                    if ((rhs.MaterialPermutations != null))
+                    {
+                        item.MaterialPermutations = 
+                            rhs.MaterialPermutations
+                            .Select(r =>
+                            {
+                                return r.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                            })
+                            .ToExtendedList<ModelMaterialPermutation>();
+                    }
+                    else
+                    {
+                        item.MaterialPermutations = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
             }
             DeepCopyInCustom(
                 item: item,
@@ -1661,6 +1838,12 @@ namespace Mutagen.Bethesda.Starfield
     {
         public static readonly ModelBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            IModelGetter item,
+            MutagenWriter writer)
+        {
+        }
+
         public static void WriteRecordTypes(
             IModelGetter item,
             MutagenWriter writer,
@@ -1675,28 +1858,10 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.TextureFileHashes,
                 header: translationParams.ConvertToCustom(RecordTypes.MODT));
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Write(
+            ModelBinaryWriteTranslation.WriteBinaryMaterialSwapsLogic(
                 writer: writer,
-                items: item.MaterialSwaps,
-                recordType: translationParams.ConvertToCustom(RecordTypes.MOLM),
-                countLengthLength: 2,
-                transl: (MutagenWriter subWriter, IFormLinkGetter<ILayeredMaterialSwapGetter> subItem, TypedWriteParams conv) =>
-                {
-                    FormLinkBinaryTranslation.Instance.Write(
-                        writer: subWriter,
-                        item: subItem);
-                });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Write(
-                writer: writer,
-                items: item.MaterialSwaps2,
-                recordType: translationParams.ConvertToCustom(RecordTypes.MOLM),
-                countLengthLength: 2,
-                transl: (MutagenWriter subWriter, IFormLinkGetter<ILayeredMaterialSwapGetter> subItem, TypedWriteParams conv) =>
-                {
-                    FormLinkBinaryTranslation.Instance.Write(
-                        writer: subWriter,
-                        item: subItem);
-                });
+                item: item,
+                translationParams: translationParams);
             EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.LightLayer,
@@ -1718,11 +1883,30 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.MODF));
         }
 
+        public static partial void WriteBinaryMaterialSwapsLogicCustom(
+            MutagenWriter writer,
+            IModelGetter item,
+            TypedWriteParams translationParams);
+
+        public static void WriteBinaryMaterialSwapsLogic(
+            MutagenWriter writer,
+            IModelGetter item,
+            TypedWriteParams translationParams)
+        {
+            WriteBinaryMaterialSwapsLogicCustom(
+                writer: writer,
+                item: item,
+                translationParams: translationParams);
+        }
+
         public void Write(
             MutagenWriter writer,
             IModelGetter item,
             TypedWriteParams translationParams)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer);
             WriteRecordTypes(
                 item: item,
                 writer: writer,
@@ -1745,6 +1929,12 @@ namespace Mutagen.Bethesda.Starfield
     internal partial class ModelBinaryCreateTranslation
     {
         public static readonly ModelBinaryCreateTranslation Instance = new ModelBinaryCreateTranslation();
+
+        public static void FillBinaryStructs(
+            IModel item,
+            MutagenFrame frame)
+        {
+        }
 
         public static ParseResult FillBinaryRecordTypes(
             IModel item,
@@ -1778,67 +1968,13 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.MOLM:
                 {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)Model_FieldIndex.TextureFileHashes)
-                    {
-                        if (lastParsed.ShortCircuit((int)Model_FieldIndex.MaterialSwaps, translationParams)) return ParseResult.Stop;
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MaterialSwaps");
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.MaterialSwaps = 
-                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Parse(
-                                amount: ValuePositionRecorder.Counted(frame, frame.ReadUInt16(), 2),
-                                reader: frame,
-                                transl: FormLinkBinaryTranslation.Instance.Parse)
-                            .CastExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>();
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)Model_FieldIndex.MaterialSwaps, nextRecordType);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Model_FieldIndex.MaterialSwaps)
-                    {
-                        if (lastParsed.ShortCircuit((int)Model_FieldIndex.MaterialSwaps2, translationParams)) return ParseResult.Stop;
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MaterialSwaps2");
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.MaterialSwaps2 = 
-                            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Parse(
-                                amount: ValuePositionRecorder.Counted(frame, frame.ReadUInt16(), 2),
-                                reader: frame,
-                                transl: FormLinkBinaryTranslation.Instance.Parse)
-                            .CastExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>();
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)Model_FieldIndex.MaterialSwaps2, nextRecordType);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
-                        {
-                            case 0:
-                                if (lastParsed.ShortCircuit((int)Model_FieldIndex.MaterialSwaps, translationParams)) return ParseResult.Stop;
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MaterialSwaps");
-                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.MaterialSwaps = 
-                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Parse(
-                                        amount: ValuePositionRecorder.Counted(frame, frame.ReadUInt16(), 2),
-                                        reader: frame,
-                                        transl: FormLinkBinaryTranslation.Instance.Parse)
-                                    .CastExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>();
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)Model_FieldIndex.MaterialSwaps, nextRecordType);
-                            case 1:
-                                if (lastParsed.ShortCircuit((int)Model_FieldIndex.MaterialSwaps2, translationParams)) return ParseResult.Stop;
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MaterialSwaps2");
-                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.MaterialSwaps2 = 
-                                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILayeredMaterialSwapGetter>>.Instance.Parse(
-                                        amount: ValuePositionRecorder.Counted(frame, frame.ReadUInt16(), 2),
-                                        reader: frame,
-                                        transl: FormLinkBinaryTranslation.Instance.Parse)
-                                    .CastExtendedList<IFormLinkGetter<ILayeredMaterialSwapGetter>>();
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)Model_FieldIndex.MaterialSwaps2, nextRecordType);
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
+                    if (lastParsed.ShortCircuit((int)Model_FieldIndex.LightLayer, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "MaterialSwapsLogic");
+                    return ModelBinaryCreateTranslation.FillBinaryMaterialSwapsLogicCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.FLLD:
                 {
@@ -1886,6 +2022,11 @@ namespace Mutagen.Bethesda.Starfield
                     return ParseResult.Stop;
             }
         }
+
+        public static partial ParseResult FillBinaryMaterialSwapsLogicCustom(
+            MutagenFrame frame,
+            IModel item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1960,8 +2101,12 @@ namespace Mutagen.Bethesda.Starfield
         private int? _TextureFileHashesLocation;
         public ReadOnlyMemorySlice<Byte>? TextureFileHashes => _TextureFileHashesLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _TextureFileHashesLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
-        public IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps { get; private set; }
-        public IReadOnlyList<IFormLinkGetter<ILayeredMaterialSwapGetter>>? MaterialSwaps2 { get; private set; }
+        #region MaterialSwapsLogic
+        public partial ParseResult MaterialSwapsLogicCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
+        #endregion
         #region LightLayer
         private int? _LightLayerLocation;
         public Light.LightLayer? LightLayer => EnumBinaryTranslation<Light.LightLayer, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_LightLayerLocation, _recordData, _package, 4);
@@ -2055,67 +2200,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.MOLM:
                 {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)Model_FieldIndex.TextureFileHashes)
-                    {
-                        if (lastParsed.ShortCircuit((int)Model_FieldIndex.MaterialSwaps, translationParams)) return ParseResult.Stop;
-                        stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                        var count = stream.ReadUInt16();
-                        this.MaterialSwaps = BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<ILayeredMaterialSwapGetter>>(
-                            stream: stream,
-                            package: _package,
-                            itemLength: 4,
-                            count: count,
-                            getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<ILayeredMaterialSwapGetter>(p, s));
-                        return new ParseResult((int)Model_FieldIndex.MaterialSwaps, type);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Model_FieldIndex.MaterialSwaps)
-                    {
-                        if (lastParsed.ShortCircuit((int)Model_FieldIndex.MaterialSwaps2, translationParams)) return ParseResult.Stop;
-                        stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                        var count = stream.ReadUInt16();
-                        this.MaterialSwaps2 = BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<ILayeredMaterialSwapGetter>>(
-                            stream: stream,
-                            package: _package,
-                            itemLength: 4,
-                            count: count,
-                            getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<ILayeredMaterialSwapGetter>(p, s));
-                        return new ParseResult((int)Model_FieldIndex.MaterialSwaps2, type);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
-                        {
-                            case 0:
-                            {
-                                if (lastParsed.ShortCircuit((int)Model_FieldIndex.MaterialSwaps, translationParams)) return ParseResult.Stop;
-                                stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                                var count = stream.ReadUInt16();
-                                this.MaterialSwaps = BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<ILayeredMaterialSwapGetter>>(
-                                    stream: stream,
-                                    package: _package,
-                                    itemLength: 4,
-                                    count: count,
-                                    getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<ILayeredMaterialSwapGetter>(p, s));
-                                return new ParseResult((int)Model_FieldIndex.MaterialSwaps, type);
-                            }
-                            case 1:
-                            {
-                                if (lastParsed.ShortCircuit((int)Model_FieldIndex.MaterialSwaps2, translationParams)) return ParseResult.Stop;
-                                stream.Position += _package.MetaData.Constants.SubConstants.HeaderLength;
-                                var count = stream.ReadUInt16();
-                                this.MaterialSwaps2 = BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<ILayeredMaterialSwapGetter>>(
-                                    stream: stream,
-                                    package: _package,
-                                    itemLength: 4,
-                                    count: count,
-                                    getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<ILayeredMaterialSwapGetter>(p, s));
-                                return new ParseResult((int)Model_FieldIndex.MaterialSwaps2, type);
-                            }
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
+                    if (lastParsed.ShortCircuit((int)Model_FieldIndex.LightLayer, translationParams)) return ParseResult.Stop;
+                    return MaterialSwapsLogicCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.FLLD:
                 {

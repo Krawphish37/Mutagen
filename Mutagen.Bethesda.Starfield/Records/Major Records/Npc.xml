@@ -31,19 +31,20 @@
         <Interface>INpcTemplateTarget</Interface>
       </FormLink>
       <FormLink name="LegendaryChance" refName="Global" recordType="LTPC" />
+      <RefDirect name="TemplateActors" refName="TemplateActors" />
       <!-- CREA: eight form IDs, a list of its own beside the template actors (+5D2590 keeps it at +0x40 of the
            actor base data, TPTA at +0x38). The Creation Kit treats its entries as template actors (the template
            loop check walks them, CK +18A5D50). The game only loads and copies it. No NPC_ in Data has it.
            CRET: flags for that list. In the Creation Kit's setter (CK +F44680) bit i (1 to 7) means slot i follows
            slot 0: writing slot 0 also writes every slot whose bit is set. Neither program has a name for either,
-           no window sets them and the game reads neither (roundtrip/overnight/uk-a). No NPC_ in Data has it. -->
+           no window sets them and the game reads neither (roundtrip/overnight/uk-a, uk-q). No NPC_ in Data has it.
+           The Creation Kit writes them after TPTA: LTPC, TPTA, CREA, then CRET when it isn't 0 (CK +F2F670). -->
       <List name="CREA" recordType="CREA" unknown="true">
         <FormLink>
           <Interface>INpcTemplateTarget</Interface>
         </FormLink>
       </List>
       <UInt32 name="CRET" recordType="CRET" unknown="true" />
-      <RefDirect name="TemplateActors" refName="TemplateActors" />
       <FormLink name="Race" refName="Race" recordType="RNAM" nullable="False" />
       <List name="ActorEffect" >
         <FormLink recordType="SPLO">

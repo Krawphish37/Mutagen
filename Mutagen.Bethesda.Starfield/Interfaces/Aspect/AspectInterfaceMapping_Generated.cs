@@ -504,6 +504,7 @@ namespace Mutagen.Bethesda.Starfield
                     MaterialType_Registration.Instance,
                     Message_Registration.Instance,
                     MiscItem_Registration.Instance,
+                    ModelMaterialPermutation_Registration.Instance,
                     MorphGroup_Registration.Instance,
                     MoveableStatic_Registration.Instance,
                     MovementType_Registration.Instance,

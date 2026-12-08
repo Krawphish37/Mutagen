@@ -120,6 +120,10 @@ public class CustomLogicTranslationGeneration : BinaryTranslationGeneration
             args.SemiColon = true;
             args.Add($"{nameof(MutagenWriter)} writer");
             args.Add($"{obj.Interface(getter: true, internalInterface: true)} item");
+            if (field is CustomLogic { TypedWrite: true })
+            {
+                args.Add($"{nameof(TypedWriteParams)} translationParams");
+            }
         }
         sb.AppendLine();
         using (var args = sb.Function(
@@ -128,6 +132,10 @@ public class CustomLogicTranslationGeneration : BinaryTranslationGeneration
             args.Wheres.AddRange(obj.GenerateWhereClauses(LoquiInterfaceType.IGetter, defs: obj.Generics));
             args.Add($"{nameof(MutagenWriter)} writer");
             args.Add($"{obj.Interface(getter: true, internalInterface: true)} item");
+            if (field is CustomLogic { TypedWrite: true })
+            {
+                args.Add($"{nameof(TypedWriteParams)} translationParams");
+            }
         }
         using (sb.CurlyBrace())
         {
@@ -136,6 +144,10 @@ public class CustomLogicTranslationGeneration : BinaryTranslationGeneration
             {
                 args.Add("writer: writer");
                 args.Add("item: item");
+                if (field is CustomLogic { TypedWrite: true })
+                {
+                    args.Add("translationParams: translationParams");
+                }
             }
         }
         sb.AppendLine();
@@ -152,6 +164,10 @@ public class CustomLogicTranslationGeneration : BinaryTranslationGeneration
         {
             args.Add($"writer: {writerAccessor}");
             args.Add("item: item");
+            if (field is CustomLogic { TypedWrite: true })
+            {
+                args.Add("translationParams: translationParams");
+            }
         }
     }
 

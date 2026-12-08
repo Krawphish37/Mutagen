@@ -5,6 +5,10 @@
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <!-- Read by the game (each VNAM after a non-zero KNAM goes into a map); in no plugin -->
       <RefList name="SwapMap" refName="ObjectSwapItem" />
+      <!-- DATA has no field: the loader (+9EDC40) hands it to the shared reader of a form's value, health, weight and
+           attack damage (+5E1F40), which reads any size and keeps each value only for a form that has that component.
+           An object swap has none of them, so all of it is dropped. The Creation Kit writes only KNAM and VNAM
+           (CK +22F2F10); no OSWP in Data has DATA (roundtrip/overnight/uk-q). -->
     </Fields>
   </Object>
   <Object name="ObjectSwapItem" objType="Subrecord">

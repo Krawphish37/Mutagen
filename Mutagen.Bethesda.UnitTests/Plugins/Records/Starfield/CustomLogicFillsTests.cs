@@ -115,7 +115,7 @@ public class CustomLogicFillsTests
     public void EveryStep_SaysWhatItFills()
     {
         var steps = Steps();
-        steps.Count.ShouldBe(47); // 46 with Spell.TailParse (SPIT's two sizes), 47 with ObjectEffect.TailParse (ENIT's)
+        steps.Count.ShouldBe(50); // 46 with Spell.TailParse (SPIT's two sizes), 47 with ObjectEffect.TailParse (ENIT's), 49 with the two MaterialSwapsLogic (MOLM by form version), 50 with ArmorAddon.BoneDataLogic (BSMP blocks)
         foreach (var step in steps)
         {
             step.Fills.ShouldNotBeNull($"{step} has no fills attribute");

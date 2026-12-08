@@ -535,8 +535,14 @@
     <Property name="ActorValueModulationEntryType" type="String" field="String" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="ActorValueModulationSubType" type="String" field="String" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="ActorValueModulationEntryValue" type="String" field="String" nullable="true" binary="Normal" subrecords="VNAM" />
-    <Property name="BoneDataModifiers" type="IGenderedItem&lt;ExtendedList&lt;IFormLinkGetter&lt;IBoneModifierGetter&gt;&gt;&gt;" field="Gendered" nullable="false" binary="Normal" subrecords="BSMP" />
+    <Step name="BoneDataLogic" fills="BoneScaleModifiers,BoneDataModifiers" subrecords="BSMP,BSMB,BSMS,BNAM" />
+    <Property name="BoneScaleModifiers" type="IGenderedItem&lt;ExtendedList&lt;ArmorAddonBoneScaleModifier&gt;&gt;" field="Gendered" nullable="false" binary="NoGeneration" subrecords="BSMB,BSMS" filledBy="BoneDataLogic" />
+    <Property name="BoneDataModifiers" type="IGenderedItem&lt;ExtendedList&lt;IFormLinkGetter&lt;IBoneModifierGetter&gt;&gt;&gt;" field="Gendered" nullable="false" binary="NoGeneration" filledBy="BoneDataLogic" />
     <Property name="MajorFlags" type="ArmorAddon.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
+  </Object>
+  <Object name="ArmorAddonBoneScaleModifier" objType="Subrecord" recordTypes="BSMB,BSMS">
+    <Property name="BoneName" type="String" field="String" nullable="true" binary="Normal" subrecords="BSMB" />
+    <Property name="ScaleDelta" type="P3Float" field="P3Float" nullable="true" binary="Normal" subrecords="BSMS" />
   </Object>
   <Object name="ArmorAddonModel" objType="Subrecord" recordTypes="INDX">
     <Property name="AddonIndex" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="INDX" />
@@ -556,12 +562,14 @@
   <Object name="ArmorModel" objType="Subrecord" recordTypes="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF">
     <Property name="File" type="AssetLink&lt;StarfieldModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="MODL" />
     <Property name="TextureFileHashes" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="MODT" />
-    <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="MOLM" />
-    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="MOLM" />
+    <Step name="MaterialSwapsLogic" fills="MaterialSwaps,MaterialSwaps2,MaterialPermutations" subrecords="MOLM" />
     <Property name="LightLayer" type="Light.LightLayer" field="Enum" nullable="true" binary="Normal" subrecords="FLLD" />
     <Property name="EditorFlags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="XFLG" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="true" binary="Normal" subrecords="MODC" />
     <Property name="Flags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="MODF" />
+    <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialPermutations" type="ExtendedList&lt;ModelMaterialPermutation&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
   </Object>
   <Object name="ArmorModification" baseClass="AObjectModification" objType="Record" recordTypes="OMOD">
     <Property name="Properties" type="ExtendedList&lt;AObjectModProperty&lt;Armor.Property&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
@@ -6689,15 +6697,28 @@
   <Object name="Model" objType="Subrecord" recordTypes="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF">
     <Property name="File" type="AssetLink&lt;StarfieldModelAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="MODL" />
     <Property name="TextureFileHashes" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="MODT" />
-    <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="MOLM" />
-    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="MOLM" />
+    <Step name="MaterialSwapsLogic" fills="MaterialSwaps,MaterialSwaps2,MaterialPermutations" subrecords="MOLM" />
     <Property name="LightLayer" type="Light.LightLayer" field="Enum" nullable="true" binary="Normal" subrecords="FLLD" />
     <Property name="Flags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="XFLG" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="true" binary="Normal" subrecords="MODC" />
     <Property name="FlagsVestigial" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="MODF" />
+    <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialPermutations" type="ExtendedList&lt;ModelMaterialPermutation&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
   </Object>
   <Object name="ModelComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
+  </Object>
+  <Object name="ModelMaterialPermutation" objType="Subrecord" enteredBy="ModelMaterialPermutation.ReadMolm">
+    <Property name="Name" type="String" field="String" nullable="false" binary="Normal" filledBy="ModelMaterialPermutation.ReadMolm" />
+    <Property name="Materials" type="ExtendedList&lt;ModelMaterialPermutationEntry&gt;" field="List" nullable="false" binary="Normal" filledBy="ModelMaterialPermutation.ReadMolm" />
+  </Object>
+  <Object name="ModelMaterialPermutationEntry" objType="Subrecord" enteredBy="ModelMaterialPermutationEntry.ReadMolm">
+    <Property name="MeshPart" type="String" field="String" nullable="false" binary="Normal" filledBy="ModelMaterialPermutationEntry.ReadMolm" />
+    <Property name="FileHash" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="ModelMaterialPermutationEntry.ReadMolm" />
+    <Property name="Extension" type="String" field="String" nullable="false" binary="Normal" filledBy="ModelMaterialPermutationEntry.ReadMolm" />
+    <Property name="FolderHash" type="UInt32" field="UInt32" nullable="false" binary="Normal" filledBy="ModelMaterialPermutationEntry.ReadMolm" />
+    <Property name="MaterialPath" type="String" field="String" nullable="false" binary="Normal" filledBy="ModelMaterialPermutationEntry.ReadMolm" />
   </Object>
   <Object name="MorphGroup" objType="Subrecord" recordTypes="MPGN,MPGM">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="MPGN" />
@@ -7002,9 +7023,9 @@
     <Property name="DefaultTemplate" type="IFormLinkNullable&lt;INpcTemplateTargetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TPLT" />
     <Property name="LegendaryTemplate" type="IFormLinkNullable&lt;INpcTemplateTargetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LTPT" />
     <Property name="LegendaryChance" type="IFormLinkNullable&lt;IGlobalGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="LTPC" />
+    <Property name="TemplateActors" type="TemplateActors" field="Loqui" nullable="true" binary="Normal" subrecords="TPTA" />
     <Property name="CREA" type="ExtendedList&lt;IFormLinkGetter&lt;INpcTemplateTargetGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="CREA" />
     <Property name="CRET" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="CRET" />
-    <Property name="TemplateActors" type="TemplateActors" field="Loqui" nullable="true" binary="Normal" subrecords="TPTA" />
     <Property name="Race" type="IFormLink&lt;IRaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="RNAM" />
     <Property name="ActorEffect" type="ExtendedList&lt;IFormLinkGetter&lt;ISpellRecordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="SPLO" />
     <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DAMC,DSDL,DSTD" />

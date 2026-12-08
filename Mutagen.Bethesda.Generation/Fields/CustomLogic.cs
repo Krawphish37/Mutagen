@@ -9,6 +9,12 @@ public class CustomLogic : NothingType
 {
     public bool IsRecordType = false;
 
+    /// <summary>
+    /// typedWrite="true": the custom writer also gets the TypedWriteParams, so it can write a subrecord under the type
+    /// a containing record maps it to (ConvertToCustom), as generated fields do
+    /// </summary>
+    public bool TypedWrite = false;
+
     public override string ToString()
     {
         return "Custom";
@@ -18,6 +24,7 @@ public class CustomLogic : NothingType
     {
         await base.Load(node, requireName);
         IsRecordType = node.GetAttribute<bool>("isUntypedRecordType", false);
+        TypedWrite = node.GetAttribute<bool>("typedWrite", false);
         var data = this.GetFieldData();
         foreach (var item in node.Elements(XName.Get("RecordType", LoquiGenerator.Namespace)))
         {

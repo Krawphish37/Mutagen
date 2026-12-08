@@ -23,15 +23,17 @@ These hold no data of their own beyond what the file's bytes say (the header fla
 went), but they are written by the serializer and compared by equality like any field.
 
 ### Gendered values in the binary
-A `<Gendered>` field holds a male and a female half. With `genderEnumRecord="SIG"` (Starfield's
-`ArmorAddon.BoneDataModifiers`, after `BSMP`), the halves follow a subrecord that says the gender
-(`GenderedItemBinaryTranslation.ParseRequired`, the overlay's `GenderedItemBinaryOverlay.Factory`):
+A `<Gendered>` field holds a male and a female half. With `genderEnumRecord="SIG"`, the halves follow a subrecord
+that says the gender (`GenderedItemBinaryTranslation.ParseRequired`, the overlay's `GenderedItemBinaryOverlay.Factory`).
+Starfield's ARMA used it for `BoneDataModifiers` after `BSMP`; since a `BSMP` also leads that sex's bone scale
+modifiers (`BSMB`, `BSMS`), both are read by hand there (`ArmorAddon.cs`, `BoneDataLogic`) by the same rules:
 
 - **Reading:** up to two `SIG` subrecords in a row, in any order. Each holds an int32: 0 male, 1 female. Right after
   it come that half's subrecords, the field's own form (for a list, the run of its item subrecords). A gender other
   than 0 or 1 reads no half. A half the file doesn't have is empty. A later `SIG` in the same record continues the
   same value.
-- **Writing:** both halves, always. First `SIG` 0 and the male half, then `SIG` 1 and the female half.
+- **Writing:** first `SIG` 0 and the male half, then `SIG` 1 and the female half. A half the record was read
+  without (its `SIG` absent) is left out again while it is still empty; otherwise both are written.
 
 The marker forms (`maleMarker`/`femaleMarker`, `markerType`) are read through their own attributes, which the xml
 carries.

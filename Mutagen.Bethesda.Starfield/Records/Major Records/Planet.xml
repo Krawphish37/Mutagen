@@ -21,7 +21,11 @@
       <!-- JNAM: its presence gives the body the game's (empty) BSGalaxy::DynamicData component; the byte itself is
            read and dropped. No PNDT in Data has it.
            The loader also has a case for MNAM here: 112 bytes copied whole into BSGalaxy::PlayerKnowledge, pointers
-           included. A tool cannot produce that, so there is no field for it. -->
+           included. A tool cannot produce that, so there is no field for it. Only the first four bytes (the flags
+           NNAM holds) are plain data; the rest is a list, a hash map and a tree the game fills in play and keeps in
+           save games. A shorter MNAM is no safer: the reader fills the rest with zeros, leaving the tree's head null
+           for the copy that follows. The Creation Kit reads MNAM the same way but writes only NNAM (CK +152E080);
+           no PNDT in Data has it (roundtrip/overnight/uk-q). -->
       <UInt8 name="DynamicData" recordType="JNAM" />
       <RefDirect name="BiomeNoise" refName="BiomeNoise" />
       <Enum name="PlayerKnowledge" enumName="Planet.PlayerKnowledgeFlag" byteLength="4" recordType="NNAM" />

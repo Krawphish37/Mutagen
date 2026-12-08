@@ -315,6 +315,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - MaterialType
 - Message
 - MiscItem
+- ModelMaterialPermutation
 - MorphGroup
 - MoveableStatic
 - MovementType
@@ -965,6 +966,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### ModelComponent
 - IModeled
+### ModelMaterialPermutation
+- INamed
 ### MorphableObject
 - IHaveVirtualMachineAdapter
 - IModeled

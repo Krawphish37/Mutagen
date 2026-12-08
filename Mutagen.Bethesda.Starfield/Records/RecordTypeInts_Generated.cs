@@ -222,7 +222,9 @@ public partial class RecordTypeInts
     public const int BREA = 0x41455242;
     public const int BRIB = 0x42495242;
     public const int BSIZ = 0x5A495342;
+    public const int BSMB = 0x424D5342;
     public const int BSMP = 0x504D5342;
+    public const int BSMS = 0x534D5342;
     public const int BSTT = 0x54545342;
     public const int BTPS = 0x53505442;
     public const int BTXT = 0x54585442;

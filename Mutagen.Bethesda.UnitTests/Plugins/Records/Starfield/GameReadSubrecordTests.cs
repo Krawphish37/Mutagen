@@ -351,17 +351,20 @@ public class GameReadSubrecordTests
         }
     }
 
-    // CREA is a list of its own beside the template actors, written before CRET (roundtrip/overnight/uk-a)
+    // CREA is a list of its own beside the template actors (roundtrip/overnight/uk-a), written after TPTA and before
+    // CRET, as the Creation Kit writes them (CK +F2F670; roundtrip/overnight/uk-q)
     [Fact]
     public void Npc_CREA_BeforeCRET()
     {
-        var npc = new Npc(Key(0x800), StarfieldRelease.Starfield) { CRET = 0x2 };
+        var npc = new Npc(Key(0x800), StarfieldRelease.Starfield) { CRET = 0x2, TemplateActors = new TemplateActors() };
         npc.CREA = new();
         for (uint i = 0; i < 8; i++) npc.CREA.Add(new FormLink<INpcTemplateTargetGetter>(Key(0x300 + i)));
         var written = Written(npc);
         Sub(written, "CREA").ShouldBe(Enumerable.Range(0, 8).SelectMany(i => U32((uint)(0x300 + i))).ToArray());
         var order = written.EnumerateSubrecords().Select(x => x.RecordType.Type).ToList();
         order.IndexOf("CREA").ShouldBeLessThan(order.IndexOf("CRET"));
+        order.IndexOf("TPTA").ShouldBeGreaterThanOrEqualTo(0);
+        order.IndexOf("TPTA").ShouldBeLessThan(order.IndexOf("CREA"));
         foreach (var read in ReadBoth<INpcGetter>(All(written), f => Npc.CreateFromBinary(f), (s, p) => NpcBinaryOverlay.NpcFactory(s, p)))
         {
             var list = read.CREA.ShouldNotBeNull();
@@ -508,6 +511,53 @@ public class GameReadSubrecordTests
             read.Location.FormKey.ID.ShouldBe(0x802u);
             read.Map.ShouldNotBeNull();
             read.LodDisplayDistanceMultiplier.ShouldBe(0.5f);
+        }
+    }
+
+    // ARMA: per sex, BSMP, then the bone scale modifiers (BSMB, then BSMS), then the bone modifiers (BNAM), as the
+    // Creation Kit writes them (CK +26EDB60); the game keeps the pairs per sex and reads them (+A77370, +CE5540;
+    // roundtrip/overnight/uk-q). A BSMS without a BSMB is a pair without a name.
+    [Fact]
+    public void ArmorAddon_BoneScaleModifiers()
+    {
+        var arma = new ArmorAddon(Key(0x800), StarfieldRelease.Starfield);
+        arma.BoneScaleModifiers.Male.Add(new ArmorAddonBoneScaleModifier { BoneName = "RLeg_Calf_skin", ScaleDelta = new P3Float(0, 0.2f, 0.3f) });
+        arma.BoneScaleModifiers.Female.Add(new ArmorAddonBoneScaleModifier { BoneName = "LLeg_Calf_skin", ScaleDelta = new P3Float(0, 0.1f, 0) });
+        arma.BoneScaleModifiers.Female.Add(new ArmorAddonBoneScaleModifier { ScaleDelta = new P3Float(0, 0, 0.5f) });
+        arma.BoneDataModifiers.Male.Add(new FormLink<IBoneModifierGetter>(Key(0x801)));
+        arma.BoneDataModifiers.Female.Add(new FormLink<IBoneModifierGetter>(Key(0x802)));
+        var written = Written(arma);
+        var order = written.EnumerateSubrecords().Select(x => x.RecordType.Type)
+            .Where(t => t is "BSMP" or "BSMB" or "BSMS" or "BNAM").ToList();
+        order.ShouldBe(["BSMP", "BSMB", "BSMS", "BNAM", "BSMP", "BSMB", "BSMS", "BSMS", "BNAM"]);
+        Subs(written, "BSMP").Select(x => BitConverter.ToInt32(x)).ShouldBe([0, 1]);
+        Subs(written, "BSMB")[0].ShouldBe(Zstring("RLeg_Calf_skin"));
+        Subs(written, "BSMS")[0].ShouldBe(Floats(0, 0.2f, 0.3f));
+        foreach (var read in ReadBoth<IArmorAddonGetter>(All(written), f => ArmorAddon.CreateFromBinary(f), (s, p) => ArmorAddonBinaryOverlay.ArmorAddonFactory(s, p)))
+        {
+            var male = read.BoneScaleModifiers.Male.ShouldHaveSingleItem();
+            male.BoneName.ShouldBe("RLeg_Calf_skin");
+            male.ScaleDelta.ShouldBe(new P3Float(0, 0.2f, 0.3f));
+            read.BoneScaleModifiers.Female.Count.ShouldBe(2);
+            read.BoneScaleModifiers.Female[0].BoneName.ShouldBe("LLeg_Calf_skin");
+            read.BoneScaleModifiers.Female[1].BoneName.ShouldBeNull();
+            read.BoneScaleModifiers.Female[1].ScaleDelta.ShouldBe(new P3Float(0, 0, 0.5f));
+            read.BoneDataModifiers.Male.ShouldHaveSingleItem().FormKey.ID.ShouldBe(0x801u);
+            read.BoneDataModifiers.Female.ShouldHaveSingleItem().FormKey.ID.ShouldBe(0x802u);
+            Write(w => read.WriteToBinary(w)).ShouldBe(All(written));
+        }
+        // A pair and a BNAM before any BSMP are the male half's, as the game's sex starts male; after another
+        // subrecord, a BNAM is still the last BSMP's sex
+        var bsmp1 = Cat(Encoding.ASCII.GetBytes("BSMP"), BitConverter.GetBytes((ushort)4), U32(1));
+        var bnam = (uint id) => Cat(Encoding.ASCII.GetBytes("BNAM"), BitConverter.GetBytes((ushort)4), U32(id));
+        var bsms = Cat(Encoding.ASCII.GetBytes("BSMS"), BitConverter.GetBytes((ushort)12), Floats(0, 1, 2));
+        var mnam = Cat(Encoding.ASCII.GetBytes("MNAM"), BitConverter.GetBytes((ushort)4), U32(0));
+        var record = Record("ARMA", Cat(bsms, bnam(0x803), bsmp1, bnam(0x804), mnam, bnam(0x805)));
+        foreach (var read in ReadBoth<IArmorAddonGetter>(record, f => ArmorAddon.CreateFromBinary(f), (s, p) => ArmorAddonBinaryOverlay.ArmorAddonFactory(s, p)))
+        {
+            read.BoneScaleModifiers.Male.ShouldHaveSingleItem().ScaleDelta.ShouldBe(new P3Float(0, 1, 2));
+            read.BoneDataModifiers.Male.Select(l => l.FormKey.ID).ShouldBe([0x803u]);
+            read.BoneDataModifiers.Female.Select(l => l.FormKey.ID).ShouldBe([0x804u, 0x805u]);
         }
     }
 }

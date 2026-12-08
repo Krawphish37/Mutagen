@@ -109,13 +109,40 @@
       <String name="ActorValueModulationEntryType" recordType="TNAM" />
       <String name="ActorValueModulationSubType" recordType="SNAM" />
       <String name="ActorValueModulationEntryValue" recordType="VNAM" />
-      <Gendered name="BoneDataModifiers" genderEnumRecord="BSMP" nullable="false">
+      <!-- BSMP (an int32, 0 male, 1 female) sets the sex of everything after it until the next BSMP: the bone scale
+           modifiers, each a BSMB (bone name) then a BSMS (three floats), and the bone modifiers (BNAM). The game's
+           ARMA loader (+A77370) files each BSMS under the last BSMB in a per-sex map (ARMA +0x220); when a worn
+           armor's skinned geometry is updated (+CEEA20, +CE5540) it adds the second and third floats to the race's
+           values for that bone; the first is not used. The Creation Kit writes, for sex 0 then 1: BSMP, the pairs
+           (those with a value other than 0), then the BNAMs (CK +26EDB60, +239AD00). Fallout 4's names: "Bone Scale
+           Modifiers", "Bone Name", "Bone Scale Delta". No ARMA in Data has a pair (roundtrip/overnight/uk-q).
+           Before the first BSMP the game's sex is male; after any other subrecord it is still the last BSMP's. -->
+      <CustomLogic name="BoneDataLogic" fills="BoneScaleModifiers,BoneDataModifiers">
+        <RecordType>BSMP</RecordType>
+        <RecordType>BSMB</RecordType>
+        <RecordType>BSMS</RecordType>
+        <RecordType>BNAM</RecordType>
+      </CustomLogic>
+      <Gendered name="BoneScaleModifiers" nullable="false" binary="NoGeneration">
+        <Fields>
+          <RefList refName="ArmorAddonBoneScaleModifier" />
+        </Fields>
+      </Gendered>
+      <Gendered name="BoneDataModifiers" nullable="false" binary="NoGeneration">
         <Fields>
           <List>
-            <FormLink recordType="BNAM" refName="BoneModifier" />
+            <FormLink refName="BoneModifier" />
           </List>
         </Fields>
       </Gendered>
+    </Fields>
+  </Object>
+  <Object name="ArmorAddonBoneScaleModifier" objType="Subrecord">
+    <Fields>
+      <!-- At most 259 characters: the game reads 0x104 bytes -->
+      <String name="BoneName" recordType="BSMB" />
+      <!-- The game adds Y and Z to the race's values for the bone; X is not used -->
+      <P3Float name="ScaleDelta" recordType="BSMS" />
     </Fields>
   </Object>
   <Object name="ArmorAddonSkinTexture" objType="Subrecord">

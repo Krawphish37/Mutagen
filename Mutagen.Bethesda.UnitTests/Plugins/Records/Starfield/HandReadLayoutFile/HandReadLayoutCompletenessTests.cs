@@ -24,6 +24,12 @@ public class HandReadLayoutCompletenessTests
         ["ResearchProject.Conditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader",
         ["ScenePhase.StartConditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader",
         ["ScenePhase.CompletionConditions"] = "conditions (CTDA, then CIS1, CIS2) by the condition reader, between NEXT markers",
+        ["Model.MaterialSwaps"] = "a model's MOLM, read by the record's form version (MaterialSwapsBinary); models sit in most record types, which this file doesn't walk. Data's swaps are held by the round trips, the older forms (none in Data) by OldLayoutTests",
+        ["Model.MaterialSwaps2"] = "a model's MOLM, read by the record's form version (MaterialSwapsBinary); models sit in most record types, which this file doesn't walk. Data's swaps are held by the round trips, the older forms (none in Data) by OldLayoutTests",
+        ["Model.MaterialPermutations"] = "a model's MOLM, read by the record's form version (MaterialSwapsBinary); models sit in most record types, which this file doesn't walk. Data's swaps are held by the round trips, the older forms (none in Data) by OldLayoutTests",
+        ["ArmorModel.MaterialSwaps"] = "a model's MOLM, read by the record's form version (MaterialSwapsBinary); models sit in most record types, which this file doesn't walk. Data's swaps are held by the round trips, the older forms (none in Data) by OldLayoutTests",
+        ["ArmorModel.MaterialSwaps2"] = "a model's MOLM, read by the record's form version (MaterialSwapsBinary); models sit in most record types, which this file doesn't walk. Data's swaps are held by the round trips, the older forms (none in Data) by OldLayoutTests",
+        ["ArmorModel.MaterialPermutations"] = "a model's MOLM, read by the record's form version (MaterialSwapsBinary); models sit in most record types, which this file doesn't walk. Data's swaps are held by the round trips, the older forms (none in Data) by OldLayoutTests",
         ["Activity.ConfigurationLinks"] = "the decimal FormIDs of ATAV's JSON \"Stream\" array, text in the Configuration string, not bytes of their own",
     };
 

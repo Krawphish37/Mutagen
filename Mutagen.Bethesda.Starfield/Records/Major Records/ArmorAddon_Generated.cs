@@ -226,6 +226,10 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         String? IArmorAddonGetter.ActorValueModulationEntryValue => this.ActorValueModulationEntryValue;
         #endregion
+        #region BoneScaleModifiers
+        public IGenderedItem<ExtendedList<ArmorAddonBoneScaleModifier>> BoneScaleModifiers { get; set; } = new GenderedItem<ExtendedList<ArmorAddonBoneScaleModifier>>(new ExtendedList<ArmorAddonBoneScaleModifier>(), new ExtendedList<ArmorAddonBoneScaleModifier>());
+        IGenderedItemGetter<IReadOnlyList<IArmorAddonBoneScaleModifierGetter>> IArmorAddonGetter.BoneScaleModifiers => this.BoneScaleModifiers;
+        #endregion
         #region BoneDataModifiers
         public IGenderedItem<ExtendedList<IFormLinkGetter<IBoneModifierGetter>>> BoneDataModifiers { get; set; } = new GenderedItem<ExtendedList<IFormLinkGetter<IBoneModifierGetter>>>(new ExtendedList<IFormLinkGetter<IBoneModifierGetter>>(), new ExtendedList<IFormLinkGetter<IBoneModifierGetter>>());
         IGenderedItemGetter<IReadOnlyList<IFormLinkGetter<IBoneModifierGetter>>> IArmorAddonGetter.BoneDataModifiers => this.BoneDataModifiers;
@@ -280,6 +284,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ActorValueModulationEntryType = initialValue;
                 this.ActorValueModulationSubType = initialValue;
                 this.ActorValueModulationEntryValue = initialValue;
+                this.BoneScaleModifiers = new GenderedItem<TItem>(initialValue, initialValue);
                 this.BoneDataModifiers = new GenderedItem<TItem>(initialValue, initialValue);
             }
 
@@ -318,6 +323,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem ActorValueModulationEntryType,
                 TItem ActorValueModulationSubType,
                 TItem ActorValueModulationEntryValue,
+                TItem BoneScaleModifiers,
                 TItem BoneDataModifiers)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -355,6 +361,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.ActorValueModulationEntryType = ActorValueModulationEntryType;
                 this.ActorValueModulationSubType = ActorValueModulationSubType;
                 this.ActorValueModulationEntryValue = ActorValueModulationEntryValue;
+                this.BoneScaleModifiers = new GenderedItem<TItem>(BoneScaleModifiers, BoneScaleModifiers);
                 this.BoneDataModifiers = new GenderedItem<TItem>(BoneDataModifiers, BoneDataModifiers);
             }
 
@@ -392,6 +399,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem ActorValueModulationEntryType;
             public TItem ActorValueModulationSubType;
             public TItem ActorValueModulationEntryValue;
+            public GenderedItem<TItem> BoneScaleModifiers;
             public GenderedItem<TItem> BoneDataModifiers;
             #endregion
 
@@ -431,6 +439,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.ActorValueModulationEntryType, rhs.ActorValueModulationEntryType)) return false;
                 if (!object.Equals(this.ActorValueModulationSubType, rhs.ActorValueModulationSubType)) return false;
                 if (!object.Equals(this.ActorValueModulationEntryValue, rhs.ActorValueModulationEntryValue)) return false;
+                if (!object.Equals(this.BoneScaleModifiers, rhs.BoneScaleModifiers)) return false;
                 if (!object.Equals(this.BoneDataModifiers, rhs.BoneDataModifiers)) return false;
                 return true;
             }
@@ -462,6 +471,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.ActorValueModulationEntryType);
                 hash.Add(this.ActorValueModulationSubType);
                 hash.Add(this.ActorValueModulationEntryValue);
+                hash.Add(this.BoneScaleModifiers);
                 hash.Add(this.BoneDataModifiers);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -543,6 +553,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.ActorValueModulationEntryType)) return false;
                 if (!eval(this.ActorValueModulationSubType)) return false;
                 if (!eval(this.ActorValueModulationEntryValue)) return false;
+                if (!eval(this.BoneScaleModifiers.Male) || !eval(this.BoneScaleModifiers.Female)) return false;
                 if (!eval(this.BoneDataModifiers.Male) || !eval(this.BoneDataModifiers.Female)) return false;
                 return true;
             }
@@ -622,6 +633,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.ActorValueModulationEntryType)) return true;
                 if (eval(this.ActorValueModulationSubType)) return true;
                 if (eval(this.ActorValueModulationEntryValue)) return true;
+                if (eval(this.BoneScaleModifiers.Male) || eval(this.BoneScaleModifiers.Female)) return true;
                 if (eval(this.BoneDataModifiers.Male) || eval(this.BoneDataModifiers.Female)) return true;
                 return false;
             }
@@ -718,6 +730,9 @@ namespace Mutagen.Bethesda.Starfield
                 obj.ActorValueModulationEntryType = eval(this.ActorValueModulationEntryType);
                 obj.ActorValueModulationSubType = eval(this.ActorValueModulationSubType);
                 obj.ActorValueModulationEntryValue = eval(this.ActorValueModulationEntryValue);
+                obj.BoneScaleModifiers = new GenderedItem<R>(
+                    eval(this.BoneScaleModifiers.Male),
+                    eval(this.BoneScaleModifiers.Female));
                 obj.BoneDataModifiers = new GenderedItem<R>(
                     eval(this.BoneDataModifiers.Male),
                     eval(this.BoneDataModifiers.Female));
@@ -895,6 +910,10 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     if ((true))
                     {
+                        sb.AppendLine($"BoneScaleModifiers => {BoneScaleModifiers}");
+                    }
+                    if ((true))
+                    {
                         sb.AppendLine($"BoneDataModifiers => {BoneDataModifiers}");
                     }
                 }
@@ -933,6 +952,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? ActorValueModulationEntryType;
             public Exception? ActorValueModulationSubType;
             public Exception? ActorValueModulationEntryValue;
+            public MaskItem<Exception?, GenderedItem<Exception?>?>? BoneScaleModifiers;
             public MaskItem<Exception?, GenderedItem<Exception?>?>? BoneDataModifiers;
             #endregion
 
@@ -992,6 +1012,8 @@ namespace Mutagen.Bethesda.Starfield
                         return ActorValueModulationSubType;
                     case ArmorAddon_FieldIndex.ActorValueModulationEntryValue:
                         return ActorValueModulationEntryValue;
+                    case ArmorAddon_FieldIndex.BoneScaleModifiers:
+                        return BoneScaleModifiers;
                     case ArmorAddon_FieldIndex.BoneDataModifiers:
                         return BoneDataModifiers;
                     default:
@@ -1078,6 +1100,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case ArmorAddon_FieldIndex.ActorValueModulationEntryValue:
                         this.ActorValueModulationEntryValue = ex;
+                        break;
+                    case ArmorAddon_FieldIndex.BoneScaleModifiers:
+                        this.BoneScaleModifiers = new MaskItem<Exception?, GenderedItem<Exception?>?>(ex, null);
                         break;
                     case ArmorAddon_FieldIndex.BoneDataModifiers:
                         this.BoneDataModifiers = new MaskItem<Exception?, GenderedItem<Exception?>?>(ex, null);
@@ -1168,6 +1193,9 @@ namespace Mutagen.Bethesda.Starfield
                     case ArmorAddon_FieldIndex.ActorValueModulationEntryValue:
                         this.ActorValueModulationEntryValue = (Exception?)obj;
                         break;
+                    case ArmorAddon_FieldIndex.BoneScaleModifiers:
+                        this.BoneScaleModifiers = (MaskItem<Exception?, GenderedItem<Exception?>?>?)obj;
+                        break;
                     case ArmorAddon_FieldIndex.BoneDataModifiers:
                         this.BoneDataModifiers = (MaskItem<Exception?, GenderedItem<Exception?>?>?)obj;
                         break;
@@ -1205,6 +1233,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (ActorValueModulationEntryType != null) return true;
                 if (ActorValueModulationSubType != null) return true;
                 if (ActorValueModulationEntryValue != null) return true;
+                if (BoneScaleModifiers != null) return true;
                 if (BoneDataModifiers != null) return true;
                 return false;
             }
@@ -1360,6 +1389,9 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(ActorValueModulationEntryValue, "ActorValueModulationEntryValue");
                 }
                 {
+                    sb.AppendLine($"BoneScaleModifiers => {BoneScaleModifiers}");
+                }
+                {
                     sb.AppendLine($"BoneDataModifiers => {BoneDataModifiers}");
                 }
             }
@@ -1395,6 +1427,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.ActorValueModulationEntryType = this.ActorValueModulationEntryType.Combine(rhs.ActorValueModulationEntryType);
                 ret.ActorValueModulationSubType = this.ActorValueModulationSubType.Combine(rhs.ActorValueModulationSubType);
                 ret.ActorValueModulationEntryValue = this.ActorValueModulationEntryValue.Combine(rhs.ActorValueModulationEntryValue);
+                ret.BoneScaleModifiers = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.BoneScaleModifiers?.Overall, rhs.BoneScaleModifiers?.Overall), GenderedItem.Combine(this.BoneScaleModifiers?.Specific, rhs.BoneScaleModifiers?.Specific));
                 ret.BoneDataModifiers = new MaskItem<Exception?, GenderedItem<Exception?>?>(Noggog.ExceptionExt.Combine(this.BoneDataModifiers?.Overall, rhs.BoneDataModifiers?.Overall), GenderedItem.Combine(this.BoneDataModifiers?.Specific, rhs.BoneDataModifiers?.Specific));
                 return ret;
             }
@@ -1443,6 +1476,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool ActorValueModulationEntryType;
             public bool ActorValueModulationSubType;
             public bool ActorValueModulationEntryValue;
+            public GenderedItem<bool>? BoneScaleModifiers;
             public GenderedItem<bool>? BoneDataModifiers;
             #endregion
 
@@ -1502,6 +1536,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ActorValueModulationEntryType, null));
                 ret.Add((ActorValueModulationSubType, null));
                 ret.Add((ActorValueModulationEntryValue, null));
+                ret.Add(GenderedItem.GetCrystal(BoneScaleModifiers, DefaultOn));
                 ret.Add(GenderedItem.GetCrystal(BoneDataModifiers, DefaultOn));
             }
 
@@ -1690,6 +1725,7 @@ namespace Mutagen.Bethesda.Starfield
         new String? ActorValueModulationEntryType { get; set; }
         new String? ActorValueModulationSubType { get; set; }
         new String? ActorValueModulationEntryValue { get; set; }
+        new IGenderedItem<ExtendedList<ArmorAddonBoneScaleModifier>> BoneScaleModifiers { get; set; }
         new IGenderedItem<ExtendedList<IFormLinkGetter<IBoneModifierGetter>>> BoneDataModifiers { get; set; }
         #region Mutagen
         new ArmorAddon.MajorFlag MajorFlags { get; set; }
@@ -1707,6 +1743,7 @@ namespace Mutagen.Bethesda.Starfield
         new IGenderedItem<ArmorModel?>? AltSkeleton { get; set; }
         new IGenderedItem<ArmorAddonSkinTexture?>? SkinTexture { get; set; }
         new IGenderedItem<ArmorAddonMorph?>? Morphs { get; set; }
+        new IGenderedItem<ExtendedList<ArmorAddonBoneScaleModifier>> BoneScaleModifiers { get; set; }
         new IGenderedItem<ExtendedList<IFormLinkGetter<IBoneModifierGetter>>> BoneDataModifiers { get; set; }
     }
 
@@ -1752,6 +1789,7 @@ namespace Mutagen.Bethesda.Starfield
         String? ActorValueModulationEntryType { get; }
         String? ActorValueModulationSubType { get; }
         String? ActorValueModulationEntryValue { get; }
+        IGenderedItemGetter<IReadOnlyList<IArmorAddonBoneScaleModifierGetter>> BoneScaleModifiers { get; }
         IGenderedItemGetter<IReadOnlyList<IFormLinkGetter<IBoneModifierGetter>>> BoneDataModifiers { get; }
 
         #region Mutagen
@@ -1960,7 +1998,8 @@ namespace Mutagen.Bethesda.Starfield
         ActorValueModulationEntryType = 31,
         ActorValueModulationSubType = 32,
         ActorValueModulationEntryValue = 33,
-        BoneDataModifiers = 34,
+        BoneScaleModifiers = 34,
+        BoneDataModifiers = 35,
     }
     #endregion
 
@@ -1971,9 +2010,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 26;
+        public const ushort AdditionalFieldCount = 27;
 
-        public const ushort FieldCount = 35;
+        public const ushort FieldCount = 36;
 
         public static readonly Type MaskType = typeof(ArmorAddon.Mask<>);
 
@@ -2060,6 +2099,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.SNAM,
                 RecordTypes.VNAM,
                 RecordTypes.BSMP,
+                RecordTypes.BSMB,
+                RecordTypes.BSMS,
                 RecordTypes.BNAM);
             return new RecordTriggerSpecs(
                 allRecordTypes: all,
@@ -2228,6 +2269,8 @@ namespace Mutagen.Bethesda.Starfield
             item.ActorValueModulationEntryType = default;
             item.ActorValueModulationSubType = default;
             item.ActorValueModulationEntryValue = default;
+            item.BoneScaleModifiers.Male.Clear();
+            item.BoneScaleModifiers.Female.Clear();
             item.BoneDataModifiers.Male.Clear();
             item.BoneDataModifiers.Female.Clear();
             base.Clear(item);
@@ -2433,6 +2476,9 @@ namespace Mutagen.Bethesda.Starfield
             ret.ActorValueModulationEntryType = string.Equals(item.ActorValueModulationEntryType, rhs.ActorValueModulationEntryType);
             ret.ActorValueModulationSubType = string.Equals(item.ActorValueModulationSubType, rhs.ActorValueModulationSubType);
             ret.ActorValueModulationEntryValue = string.Equals(item.ActorValueModulationEntryValue, rhs.ActorValueModulationEntryValue);
+            ret.BoneScaleModifiers = new GenderedItem<bool>(
+                male: item.BoneScaleModifiers.Male.SequenceEqualNullable(rhs.BoneScaleModifiers.Male),
+                female: item.BoneScaleModifiers.Female.SequenceEqualNullable(rhs.BoneScaleModifiers.Female));
             ret.BoneDataModifiers = new GenderedItem<bool>(
                 male: item.BoneDataModifiers.Male.SequenceEqualNullable(rhs.BoneDataModifiers.Male),
                 female: item.BoneDataModifiers.Female.SequenceEqualNullable(rhs.BoneDataModifiers.Female));
@@ -2628,6 +2674,10 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (true)
             {
+                item.BoneScaleModifiers.Print(sb, "BoneScaleModifiers");
+            }
+            if (true)
+            {
                 item.BoneDataModifiers.Print(sb, "BoneDataModifiers");
             }
         }
@@ -2792,6 +2842,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!string.Equals(lhs.ActorValueModulationEntryValue, rhs.ActorValueModulationEntryValue)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneScaleModifiers) ?? true))
+            {
+                if (!Equals(lhs.BoneScaleModifiers, rhs.BoneScaleModifiers)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneDataModifiers) ?? true))
             {
                 if (!Equals(lhs.BoneDataModifiers, rhs.BoneDataModifiers)) return false;
@@ -2891,6 +2945,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(ActorValueModulationEntryValueitem);
             }
+            hash.Add(HashCode.Combine(item.BoneScaleModifiers.Male, item.BoneScaleModifiers.Female));
             hash.Add(HashCode.Combine(item.BoneDataModifiers.Male, item.BoneDataModifiers.Female));
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -3383,6 +3438,17 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.ActorValueModulationEntryValue = rhs.ActorValueModulationEntryValue;
             }
+            if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneScaleModifiers) ?? true))
+            {
+                var BoneScaleModifiersCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.BoneScaleModifiers);
+                item.BoneScaleModifiers = new GenderedItem<ExtendedList<ArmorAddonBoneScaleModifier>>(
+                    male: (BoneScaleModifiersCrystal?.GetShouldTranslate(0) ?? true)
+                        ? rhs.BoneScaleModifiers.Male.Select(x => x.DeepCopy()).ToExtendedList<ArmorAddonBoneScaleModifier>()
+                        : item.BoneScaleModifiers.Male,
+                    female: (BoneScaleModifiersCrystal?.GetShouldTranslate(1) ?? true)
+                        ? rhs.BoneScaleModifiers.Female.Select(x => x.DeepCopy()).ToExtendedList<ArmorAddonBoneScaleModifier>()
+                        : item.BoneScaleModifiers.Female);
+            }
             if ((copyMask?.GetShouldTranslate((int)ArmorAddon_FieldIndex.BoneDataModifiers) ?? true))
             {
                 var BoneDataModifiersCrystal = copyMask?.GetSubCrystal((int)ArmorAddon_FieldIndex.BoneDataModifiers);
@@ -3553,6 +3619,15 @@ namespace Mutagen.Bethesda.Starfield
         IBinaryWriteTranslator
     {
         public new static readonly ArmorAddonBinaryWriteTranslation Instance = new();
+
+        public static void WriteEmbedded(
+            IArmorAddonGetter item,
+            MutagenWriter writer)
+        {
+            StarfieldMajorRecordBinaryWriteTranslation.WriteEmbedded(
+                item: item,
+                writer: writer);
+        }
 
         public static void WriteRecordTypes(
             IArmorAddonGetter item,
@@ -3733,23 +3808,22 @@ namespace Mutagen.Bethesda.Starfield
                 item: item.ActorValueModulationEntryValue,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM),
                 binaryType: StringBinaryType.NullTerminate);
-            GenderedItemBinaryTranslation.WriteGenderedEnumRecord(
+            ArmorAddonBinaryWriteTranslation.WriteBinaryBoneDataLogic(
                 writer: writer,
-                item: item.BoneDataModifiers,
-                genderEnumRecord: RecordTypes.BSMP,
-                transl: (MutagenWriter subWriter, IReadOnlyList<IFormLinkGetter<IBoneModifierGetter>> subItem) =>
-                {
-                    Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IBoneModifierGetter>>.Instance.Write(
-                        writer: subWriter,
-                        items: subItem,
-                        transl: (MutagenWriter subWriter, IFormLinkGetter<IBoneModifierGetter> subItem, TypedWriteParams conv) =>
-                        {
-                            FormLinkBinaryTranslation.Instance.Write(
-                                writer: subWriter,
-                                item: subItem,
-                                header: translationParams.ConvertToCustom(RecordTypes.BNAM));
-                        });
-                });
+                item: item);
+        }
+
+        public static partial void WriteBinaryBoneDataLogicCustom(
+            MutagenWriter writer,
+            IArmorAddonGetter item);
+
+        public static void WriteBinaryBoneDataLogic(
+            MutagenWriter writer,
+            IArmorAddonGetter item)
+        {
+            WriteBinaryBoneDataLogicCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -3806,6 +3880,15 @@ namespace Mutagen.Bethesda.Starfield
         public new static readonly ArmorAddonBinaryCreateTranslation Instance = new ArmorAddonBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.ARMA;
+        public static void FillBinaryStructs(
+            IArmorAddonInternal item,
+            MutagenFrame frame)
+        {
+            StarfieldMajorRecordBinaryCreateTranslation.FillBinaryStructs(
+                item: item,
+                frame: frame);
+        }
+
         public static ParseResult FillBinaryRecordTypes(
             IArmorAddonInternal item,
             MutagenFrame frame,
@@ -4184,25 +4267,16 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)ArmorAddon_FieldIndex.ActorValueModulationEntryValue;
                 }
                 case RecordTypeInts.BSMP:
+                case RecordTypeInts.BSMB:
+                case RecordTypeInts.BSMS:
+                case RecordTypeInts.BNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BoneDataModifiers");
-                    item.BoneDataModifiers = Mutagen.Bethesda.Plugins.Binary.Translations.GenderedItemBinaryTranslation.ParseRequired<ExtendedList<IFormLinkGetter<IBoneModifierGetter>>>(
-                        frame: frame,
-                        genderEnumRecord: RecordTypes.BSMP,
-                        contentMarker: RecordTypes.BNAM,
-                        transl: (MutagenFrame r, [MaybeNullWhen(false)] out ExtendedList<IFormLinkGetter<IBoneModifierGetter>> genSubItem) =>
-                        {
-                            genSubItem = new ExtendedList<IFormLinkGetter<IBoneModifierGetter>>();
-                            genSubItem.SetTo(
-                                Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IBoneModifierGetter>>.Instance.Parse(
-                                    reader: frame,
-                                    triggeringRecord: translationParams.ConvertToCustom(RecordTypes.BNAM),
-                                    transl: FormLinkBinaryTranslation.Instance.Parse));
-                            return true;
-                        },
-                        existing: item.BoneDataModifiers);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "BoneDataLogic");
+                    return ArmorAddonBinaryCreateTranslation.FillBinaryBoneDataLogicCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ArmorAddon_FieldIndex.BoneDataModifiers;
                 }
                 case RecordTypeInts.XXXX:
                 {
@@ -4220,6 +4294,11 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial ParseResult FillBinaryBoneDataLogicCustom(
+            MutagenFrame frame,
+            IArmorAddonInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -4372,10 +4451,11 @@ namespace Mutagen.Bethesda.Starfield
         private int? _ActorValueModulationEntryValueLocation;
         public String? ActorValueModulationEntryValue => _ActorValueModulationEntryValueLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ActorValueModulationEntryValueLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
-        #region BoneDataModifiers
-        private int? _BoneDataModifiersLocation;
-        private IGenderedItemGetter<IReadOnlyList<IFormLinkGetter<IBoneModifierGetter>>>? _BoneDataModifiersOverlay;
-        public IGenderedItemGetter<IReadOnlyList<IFormLinkGetter<IBoneModifierGetter>>> BoneDataModifiers => _BoneDataModifiersOverlay ?? new GenderedItem<IReadOnlyList<IFormLinkGetter<IBoneModifierGetter>>>([], []);
+        #region BoneDataLogic
+        public partial ParseResult BoneDataLogicCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -4743,27 +4823,14 @@ namespace Mutagen.Bethesda.Starfield
                     return (int)ArmorAddon_FieldIndex.ActorValueModulationEntryValue;
                 }
                 case RecordTypeInts.BSMP:
+                case RecordTypeInts.BSMB:
+                case RecordTypeInts.BSMS:
+                case RecordTypeInts.BNAM:
                 {
-                    _BoneDataModifiersOverlay = GenderedItemBinaryOverlay.Factory<IReadOnlyList<IFormLinkGetter<IBoneModifierGetter>>>(
-                        package: _package,
-                        genderEnumRecord: RecordTypes.BSMP,
-                        getDefault: () => [],
-                        stream: stream,
-                        creator: (s, p) => 
-                        {
-                            return BinaryOverlayList.FactoryByArray<IFormLinkGetter<IBoneModifierGetter>>(
-                                mem: s.RemainingMemory,
-                                package: _package,
-                                getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IBoneModifierGetter>(p, s),
-                                locs: ParseRecordLocations(
-                                    stream: s,
-                                    constants: _package.MetaData.Constants.SubConstants,
-                                    trigger: RecordTypes.BNAM,
-                                    skipHeader: true,
-                                    translationParams: translationParams));
-                        },
-                        existing: _BoneDataModifiersOverlay);
-                    return (int)ArmorAddon_FieldIndex.BoneDataModifiers;
+                    return BoneDataLogicCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.XXXX:
                 {

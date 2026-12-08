@@ -7212,5 +7212,14 @@
     <Compile Include="Records\Common Subrecords\AttachParentSlotGroup_Generated.cs">
       <DependentUpon>Component.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\ModelMaterialPermutation_Generated.cs">
+      <DependentUpon>Model.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Common Subrecords\ModelMaterialPermutationEntry_Generated.cs">
+      <DependentUpon>Model.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\ArmorAddonBoneScaleModifier_Generated.cs">
+      <DependentUpon>ArmorAddon.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

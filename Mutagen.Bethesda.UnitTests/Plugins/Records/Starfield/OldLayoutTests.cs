@@ -278,6 +278,103 @@ public class OldLayoutTests
         }
     }
 
+    // ---- MOLM (+5EF850): swaps from form version 259, with a skipped second list from 279 to 348; below 259 the
+    // model's material permutations (238 to 258 counted and named, 206 to 237 one unnamed, below 206 with a path)
+
+    private static byte[] U16(ushort value) => BitConverter.GetBytes(value);
+    private static byte[] Str(string s) => Cat(U16((ushort)s.Length), Encoding.ASCII.GetBytes(s));
+    private static byte[] MaterialId => Cat(U32(0x11), Encoding.ASCII.GetBytes("mat\0"), U32(0x22));
+
+    private static IEnumerable<IStaticGetter> ReadStatic(byte[] molm, ushort version) =>
+        ReadBoth<IStaticGetter>(AtVersion(Record("STAT", Subrecord("MODL", Zstring("a.nif")), Subrecord("MOLM", molm)), version),
+            f => Static.CreateFromBinary(f), (s, p) => StaticBinaryOverlay.StaticFactory(s, p));
+
+    [Theory]
+    [InlineData(259)]
+    [InlineData(575)]
+    public void Model_MOLM_Swaps(ushort version)
+    {
+        var molm = Cat(U16(1), U32(0x111));
+        foreach (var stat in ReadStatic(molm, version))
+        {
+            stat.Model!.MaterialSwaps!.Single().FormKey.ID.ShouldBe(0x111u);
+            stat.Model.MaterialPermutations.ShouldBeNull();
+            Sub(w => stat.WriteToBinary(w), "MOLM").ShouldBe(molm);
+        }
+    }
+
+    [Fact]
+    public void Model_MOLM_SecondListSkipped_279To348()
+    {
+        var molm = Cat(U16(1), U32(0x111), U16(2), U32(0xAAAA), U32(0xBBBB));
+        foreach (var stat in ReadStatic(molm, 300))
+        {
+            stat.Model!.MaterialSwaps!.Single().FormKey.ID.ShouldBe(0x111u);
+            Sub(w => stat.WriteToBinary(w), "MOLM").ShouldBe(Cat(U16(1), U32(0x111), U16(0)));
+        }
+    }
+
+    [Fact]
+    public void Model_MOLM_NamedPermutations_238To258()
+    {
+        var molm = Cat(U16(1), Str("default"), U16(1), Str("mesh:0"), MaterialId);
+        foreach (var stat in ReadStatic(molm, 0xEE))
+        {
+            stat.Model!.MaterialSwaps.ShouldBeNull();
+            var permutation = stat.Model.MaterialPermutations!.Single();
+            permutation.Name.ShouldBe("default");
+            var entry = permutation.Materials.Single();
+            entry.MeshPart.ShouldBe("mesh:0");
+            entry.FileHash.ShouldBe(0x11u);
+            entry.Extension.ShouldBe("mat");
+            entry.FolderHash.ShouldBe(0x22u);
+            Sub(w => stat.WriteToBinary(w), "MOLM").ShouldBe(molm);
+        }
+    }
+
+    [Fact]
+    public void Model_MOLM_OneUnnamedPermutation_206To237()
+    {
+        var molm = Cat(U16(1), Str("mesh:0"), MaterialId);
+        foreach (var stat in ReadStatic(molm, 0xCE))
+        {
+            var permutation = stat.Model!.MaterialPermutations!.Single();
+            permutation.Name.ShouldBe(string.Empty);
+            permutation.Materials.Single().FolderHash.ShouldBe(0x22u);
+            Sub(w => stat.WriteToBinary(w), "MOLM").ShouldBe(molm);
+        }
+    }
+
+    [Fact]
+    public void Model_MOLM_MaterialPath_Below206()
+    {
+        var molm = Cat(U16(1), Str("mesh:0"), Str("materials\\a.mat"));
+        foreach (var stat in ReadStatic(molm, 0xCD))
+        {
+            var entry = stat.Model!.MaterialPermutations!.Single().Materials.Single();
+            entry.MeshPart.ShouldBe("mesh:0");
+            entry.MaterialPath.ShouldBe("materials\\a.mat");
+            Sub(w => stat.WriteToBinary(w), "MOLM").ShouldBe(molm);
+        }
+    }
+
+    [Theory]
+    [InlineData(575)]
+    [InlineData(0xEE)]
+    public void ArmorAddon_MLM2_KeepsItsType(ushort version)
+    {
+        var old = version < 259;
+        var mlm2 = old ? Cat(U16(1), Str("default"), U16(1), Str("mesh:0"), MaterialId) : Cat(U16(1), U32(0x111));
+        var bytes = AtVersion(Record("ARMA", Subrecord("MOD3", Zstring("f.nif")), Subrecord("MLM2", mlm2)), version);
+        foreach (var arma in ReadBoth<IArmorAddonGetter>(bytes, f => ArmorAddon.CreateFromBinary(f), (s, p) => ArmorAddonBinaryOverlay.ArmorAddonFactory(s, p)))
+        {
+            var female = arma.WorldModel!.Female!;
+            if (old) female.MaterialPermutations!.Single().Name.ShouldBe("default");
+            else female.MaterialSwaps!.Single().FormKey.ID.ShouldBe(0x111u);
+            Sub(w => arma.WriteToBinary(w), "MLM2").ShouldBe(mlm2);
+        }
+    }
+
     // ---- ENCH ENIT (+4F7EC0, CK +33145B0): at any size but 27 the three enums take four bytes each, the low byte kept
 
     [Fact]

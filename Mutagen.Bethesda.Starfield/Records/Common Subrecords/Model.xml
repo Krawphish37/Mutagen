@@ -4,17 +4,28 @@
     <Fields>
       <AssetLink name="File" recordType="MODL" assetType="StarfieldModel" />
       <ByteArray name="TextureFileHashes" recordType="MODT" />
-      <List name="MaterialSwaps" recordType="MOLM" counterLength="2"  >
-        <FormLink refName="LayeredMaterialSwap" />
-      </List>
-      <!-- A second MOLM exists on at least one record in Starfield.esm. -->
-      <List name="MaterialSwaps2" recordType="MOLM" counterLength="2"  >
-        <FormLink refName="LayeredMaterialSwap" />
-      </List>
+      <!-- A second MOLM exists on at least one record in Starfield.esm.
+           MOLM, read by the record's form version (the model reader +5EF850; roundtrip/overnight/ol, item 4). From 259
+           (0x103): a UInt16 count and that many material swaps; 279 to 348 add a second counted list of 4-byte values
+           the game skips (not kept; written empty). Of two MOLM the game keeps the last non-empty one. Below 259 the
+           subrecord holds the model's layered material permutations instead (MaterialPermutations): 238 to 258 a
+           counted list of named permutations, as XMPM; 206 to 237 one permutation the game names itself; below 206
+           the same with a material path in place of the 12-byte material id. No file in Data has a form below 575. -->
+      <CustomLogic name="MaterialSwapsLogic" recordType="MOLM" typedWrite="true" fills="MaterialSwaps,MaterialSwaps2,MaterialPermutations" />
       <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
       <Enum name="Flags" recordType="XFLG" enumName="Model.Flag" byteLength="1" />
       <Float name="ColorRemappingIndex" recordType="MODC" />
       <Enum name="FlagsVestigial" enumName="Model.Flag" byteLength="1" recordType="MODF" />
+      <!-- Filled by MaterialSwapsLogic above. Kept after the subrecord fields: a field read by hand has no record
+           type, and one in front would end the model's triggers at MOLM (FLLD, XFLG, MODC and MODF no longer
+           starting a model). -->
+      <List name="MaterialSwaps" binary="NoGeneration" nullable="True">
+        <FormLink refName="LayeredMaterialSwap" />
+      </List>
+      <List name="MaterialSwaps2" binary="NoGeneration" nullable="True">
+        <FormLink refName="LayeredMaterialSwap" />
+      </List>
+      <RefList name="MaterialPermutations" refName="ModelMaterialPermutation" binary="NoGeneration" nullable="True" />
     </Fields>
   </Object>
   <!-- A model of an armor or armor addon (ARMO, ARMA): its flags are the subrecord Model calls vestigial. Every model
@@ -26,16 +37,42 @@
     <Fields>
       <AssetLink name="File" recordType="MODL" assetType="StarfieldModel" />
       <ByteArray name="TextureFileHashes" recordType="MODT" />
-      <List name="MaterialSwaps" recordType="MOLM" counterLength="2"  >
-        <FormLink refName="LayeredMaterialSwap" />
-      </List>
-      <List name="MaterialSwaps2" recordType="MOLM" counterLength="2"  >
-        <FormLink refName="LayeredMaterialSwap" />
-      </List>
+      <!-- MOLM (MLM1 to MLM4 by the record's mapping): as Model's -->
+      <CustomLogic name="MaterialSwapsLogic" recordType="MOLM" typedWrite="true" fills="MaterialSwaps,MaterialSwaps2,MaterialPermutations" />
       <Enum name="LightLayer" enumName="Light.LightLayer" byteLength="4" recordType="FLLD" />
       <Enum name="EditorFlags" recordType="XFLG" enumName="Model.Flag" byteLength="1" />
       <Float name="ColorRemappingIndex" recordType="MODC" />
       <Enum name="Flags" enumName="Model.Flag" byteLength="1" recordType="MODF" />
+      <!-- Filled by MaterialSwapsLogic above. Kept after the subrecord fields: a field read by hand has no record
+           type, and one in front would end the model's triggers at MOLM (FLLD, XFLG, MODC and MODF no longer
+           starting a model). -->
+      <List name="MaterialSwaps" binary="NoGeneration" nullable="True">
+        <FormLink refName="LayeredMaterialSwap" />
+      </List>
+      <List name="MaterialSwaps2" binary="NoGeneration" nullable="True">
+        <FormLink refName="LayeredMaterialSwap" />
+      </List>
+      <RefList name="MaterialPermutations" refName="ModelMaterialPermutation" binary="NoGeneration" nullable="True" />
+    </Fields>
+  </Object>
+  <!-- One of a model's layered material permutations, in MOLM below form version 259 (XMPM has the same in
+       PlanetModelMaterialPermutation). Read and written by Model's MaterialSwapsLogic. -->
+  <Object name="ModelMaterialPermutation" enteredBy="ModelMaterialPermutation.ReadMolm" objType="Subrecord">
+    <Fields>
+      <!-- Empty for the one permutation of form versions below 238, which the game names itself -->
+      <String name="Name" binaryType="PrependLengthUShort" />
+      <RefList name="Materials" counterLength="2" refName="ModelMaterialPermutationEntry" />
+    </Fields>
+  </Object>
+  <Object name="ModelMaterialPermutationEntry" enteredBy="ModelMaterialPermutationEntry.ReadMolm" objType="Subrecord">
+    <Fields>
+      <String name="MeshPart" binaryType="PrependLengthUShort" />
+      <!-- The 12-byte material id, split as XMPM's -->
+      <UInt32 name="FileHash" />
+      <String name="Extension" binaryType="NullTerminate" />
+      <UInt32 name="FolderHash" />
+      <!-- Below form version 206: a material path in place of the id, which the game turns into an id by a lookup -->
+      <String name="MaterialPath" binaryType="PrependLengthUShort" />
     </Fields>
   </Object>
   <Object name="FirstPersonModel" objType="Subrecord">

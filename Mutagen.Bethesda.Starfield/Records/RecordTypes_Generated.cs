@@ -224,7 +224,9 @@ public partial class RecordTypes
     public static readonly RecordType BREA = new(0x41455242);
     public static readonly RecordType BRIB = new(0x42495242);
     public static readonly RecordType BSIZ = new(0x5A495342);
+    public static readonly RecordType BSMB = new(0x424D5342);
     public static readonly RecordType BSMP = new(0x504D5342);
+    public static readonly RecordType BSMS = new(0x534D5342);
     public static readonly RecordType BSTT = new(0x54545342);
     public static readonly RecordType BTPS = new(0x53505442);
     public static readonly RecordType BTXT = new(0x54585442);

@@ -737,6 +737,9 @@
       <RefDirect name="Weapon" refName="VehicleWeaponData" />
       <RefDirect name="WWise" refName="VehicleWWiseData" />
       <RefDirect name="Material" refName="VehicleMaterialTable" />
+      <!-- VWFX has no field: the game (+37AB50) reads its size/4 form IDs into a list it frees at once, without
+           resolving them; the Creation Kit does the same (CK +D35B80) and never writes it. Neither has a name for it;
+           no component in Data has it (roundtrip/overnight/uk-q). -->
     </Fields>
   </Object>
   <Object name="OverlayDesignatedPlacementInfoComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSOverlayDesignatedPlacementInfo_Component">
