@@ -202,9 +202,10 @@
     </Sub>
   </Record>
 
-  <!-- REGN: each RDAT starts a region data block; its first uint32 picks the block (3 weather, 7 sound), whose generated
-       reader reads on from the RDAT: the weather's RDWT list. RegionBinaryCreateTranslation.FillBinaryRegionAreaLogicCustom
-       and ParseRegionData (Records/Major Records/Region.cs). -->
+  <!-- REGN: each RDAT starts a region data block; its first uint32 picks the block (3 weather, 4 map, 7 sound), whose
+       generated reader reads on from the RDAT: the weather's RDWT list, the map's RDMP name, the sound's RDMO music and
+       RDSN sounds. RegionBinaryCreateTranslation.FillBinaryRegionAreaLogicCustom and ParseRegionData (Records/Major
+       Records/Region.cs). -->
   <Record sig="REGN" object="Region">
     <Segments start="RDAT">
       <Sub sig="RDAT">
@@ -212,6 +213,13 @@
         <Switch on="type">
           <Case value="3">
             <Object field="Weather">
+              <U8 field="Flags" />
+              <U8 field="Priority" />
+              <Bytes length="2" why="padding, written as zeros" />
+            </Object>
+          </Case>
+          <Case value="4">
+            <Object field="Map">
               <U8 field="Flags" />
               <U8 field="Priority" />
               <Bytes length="2" why="padding, written as zeros" />
@@ -228,6 +236,8 @@
       </Sub>
       <Switch on="type">
         <Case value="3"><Object field="Weather" reader="generated"><Generated sigs="RDWT" /></Object></Case>
+        <Case value="4"><Object field="Map" reader="generated"><Generated sigs="RDMP" /></Object></Case>
+        <Case value="7"><Object field="Sounds" reader="generated"><Generated sigs="RDMO,RDSN" /></Object></Case>
         <Default />
       </Switch>
     </Segments>
