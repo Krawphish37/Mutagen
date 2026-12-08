@@ -131,7 +131,7 @@
       <Gendered name="BoneDataModifiers" nullable="false" binary="NoGeneration">
         <Fields>
           <List>
-            <FormLink refName="BoneModifier" />
+            <FormLink recordType="BNAM" refName="BoneModifier" />
           </List>
         </Fields>
       </Gendered>

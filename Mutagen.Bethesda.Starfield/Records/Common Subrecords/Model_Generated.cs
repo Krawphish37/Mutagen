@@ -1298,7 +1298,6 @@ namespace Mutagen.Bethesda.Starfield
                 record: item,
                 frame: frame,
                 translationParams: translationParams,
-                fillStructs: ModelBinaryCreateTranslation.FillBinaryStructs,
                 fillTyped: ModelBinaryCreateTranslation.FillBinaryRecordTypes);
         }
         
@@ -1838,12 +1837,6 @@ namespace Mutagen.Bethesda.Starfield
     {
         public static readonly ModelBinaryWriteTranslation Instance = new();
 
-        public static void WriteEmbedded(
-            IModelGetter item,
-            MutagenWriter writer)
-        {
-        }
-
         public static void WriteRecordTypes(
             IModelGetter item,
             MutagenWriter writer,
@@ -1904,9 +1897,6 @@ namespace Mutagen.Bethesda.Starfield
             IModelGetter item,
             TypedWriteParams translationParams)
         {
-            WriteEmbedded(
-                item: item,
-                writer: writer);
             WriteRecordTypes(
                 item: item,
                 writer: writer,
@@ -1929,12 +1919,6 @@ namespace Mutagen.Bethesda.Starfield
     internal partial class ModelBinaryCreateTranslation
     {
         public static readonly ModelBinaryCreateTranslation Instance = new ModelBinaryCreateTranslation();
-
-        public static void FillBinaryStructs(
-            IModel item,
-            MutagenFrame frame)
-        {
-        }
 
         public static ParseResult FillBinaryRecordTypes(
             IModel item,

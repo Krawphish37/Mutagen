@@ -16,16 +16,16 @@
       <Enum name="Flags" recordType="XFLG" enumName="Model.Flag" byteLength="1" />
       <Float name="ColorRemappingIndex" recordType="MODC" />
       <Enum name="FlagsVestigial" enumName="Model.Flag" byteLength="1" recordType="MODF" />
-      <!-- Filled by MaterialSwapsLogic above. Kept after the subrecord fields: a field read by hand has no record
-           type, and one in front would end the model's triggers at MOLM (FLLD, XFLG, MODC and MODF no longer
-           starting a model). -->
-      <List name="MaterialSwaps" binary="NoGeneration" nullable="True">
+      <!-- Filled by MaterialSwapsLogic above; recordType and counterLength say where their bytes are, for readers of
+           this xml. Kept after the subrecord fields: a field read by hand without a record type there would end the
+           model's triggers at MOLM (FLLD, XFLG, MODC and MODF no longer starting a model). -->
+      <List name="MaterialSwaps" recordType="MOLM" counterLength="2" binary="NoGeneration" nullable="True">
         <FormLink refName="LayeredMaterialSwap" />
       </List>
-      <List name="MaterialSwaps2" binary="NoGeneration" nullable="True">
+      <List name="MaterialSwaps2" recordType="MOLM" counterLength="2" binary="NoGeneration" nullable="True">
         <FormLink refName="LayeredMaterialSwap" />
       </List>
-      <RefList name="MaterialPermutations" refName="ModelMaterialPermutation" binary="NoGeneration" nullable="True" />
+      <RefList name="MaterialPermutations" recordType="MOLM" refName="ModelMaterialPermutation" binary="NoGeneration" nullable="True" />
     </Fields>
   </Object>
   <!-- A model of an armor or armor addon (ARMO, ARMA): its flags are the subrecord Model calls vestigial. Every model
@@ -43,16 +43,16 @@
       <Enum name="EditorFlags" recordType="XFLG" enumName="Model.Flag" byteLength="1" />
       <Float name="ColorRemappingIndex" recordType="MODC" />
       <Enum name="Flags" enumName="Model.Flag" byteLength="1" recordType="MODF" />
-      <!-- Filled by MaterialSwapsLogic above. Kept after the subrecord fields: a field read by hand has no record
-           type, and one in front would end the model's triggers at MOLM (FLLD, XFLG, MODC and MODF no longer
-           starting a model). -->
-      <List name="MaterialSwaps" binary="NoGeneration" nullable="True">
+      <!-- Filled by MaterialSwapsLogic above; recordType and counterLength say where their bytes are, for readers of
+           this xml. Kept after the subrecord fields: a field read by hand without a record type there would end the
+           model's triggers at MOLM (FLLD, XFLG, MODC and MODF no longer starting a model). -->
+      <List name="MaterialSwaps" recordType="MOLM" counterLength="2" binary="NoGeneration" nullable="True">
         <FormLink refName="LayeredMaterialSwap" />
       </List>
-      <List name="MaterialSwaps2" binary="NoGeneration" nullable="True">
+      <List name="MaterialSwaps2" recordType="MOLM" counterLength="2" binary="NoGeneration" nullable="True">
         <FormLink refName="LayeredMaterialSwap" />
       </List>
-      <RefList name="MaterialPermutations" refName="ModelMaterialPermutation" binary="NoGeneration" nullable="True" />
+      <RefList name="MaterialPermutations" recordType="MOLM" refName="ModelMaterialPermutation" binary="NoGeneration" nullable="True" />
     </Fields>
   </Object>
   <!-- One of a model's layered material permutations, in MOLM below form version 259 (XMPM has the same in

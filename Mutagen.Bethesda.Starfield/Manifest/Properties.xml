@@ -567,9 +567,9 @@
     <Property name="EditorFlags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="XFLG" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="true" binary="Normal" subrecords="MODC" />
     <Property name="Flags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="MODF" />
-    <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
-    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
-    <Property name="MaterialPermutations" type="ExtendedList&lt;ModelMaterialPermutation&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialPermutations" type="ExtendedList&lt;ModelMaterialPermutation&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
   </Object>
   <Object name="ArmorModification" baseClass="AObjectModification" objType="Record" recordTypes="OMOD">
     <Property name="Properties" type="ExtendedList&lt;AObjectModProperty&lt;Armor.Property&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
@@ -6702,9 +6702,9 @@
     <Property name="Flags" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="XFLG" />
     <Property name="ColorRemappingIndex" type="Single" field="Float" nullable="true" binary="Normal" subrecords="MODC" />
     <Property name="FlagsVestigial" type="Model.Flag" field="Enum" nullable="true" binary="Normal" subrecords="MODF" />
-    <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
-    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
-    <Property name="MaterialPermutations" type="ExtendedList&lt;ModelMaterialPermutation&gt;" field="List" nullable="true" binary="NoGeneration" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialSwaps" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialSwaps2" type="ExtendedList&lt;IFormLinkGetter&lt;ILayeredMaterialSwapGetter&gt;&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
+    <Property name="MaterialPermutations" type="ExtendedList&lt;ModelMaterialPermutation&gt;" field="List" nullable="true" binary="NoGeneration" subrecords="MOLM" filledBy="MaterialSwapsLogic" />
   </Object>
   <Object name="ModelComponent" baseClass="AComponent" objType="Subrecord" recordTypes="BFCB">
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODT,MOLM,FLLD,XFLG,MODC,MODF" />
