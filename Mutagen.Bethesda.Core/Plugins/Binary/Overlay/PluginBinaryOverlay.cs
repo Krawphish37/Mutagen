@@ -1023,6 +1023,17 @@ internal abstract class PluginBinaryOverlay : ILoquiObject
     {
         lock (stream)
         {
+            // Noggog's BinaryReadStream (CSharpExt 4.3.0) loses its place in one case: after a read larger than its
+            // buffer, a seek to exactly the end of the window it has buffered since keeps the unread rest of that
+            // window and lands short, and the seek throws ("Value does not fall within the expected range"). An
+            // overlay reads its top-level groups in any order when they are written in parallel, so some orders hit
+            // it (a plugin whose group starts 4,096 bytes after the end of a group of more than 8 KB, with smaller
+            // groups between). A seek to the start first leaves the stream buffered from a known place; it costs one
+            // buffer's read per group extracted.
+            if (min != 0 && stream is BinaryReadStream)
+            {
+                stream.Position = 0;
+            }
             stream.Position = min;
             var size = checked((int)(max - min));
             if (stream.IsPersistantBacking)
