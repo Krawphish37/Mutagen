@@ -854,6 +854,17 @@
         </xs:documentation>
       </xs:annotation>
     </xs:attribute>
+    <xs:attribute name="layoutSize" type="xs:int" >
+      <xs:annotation>
+        <xs:documentation>
+          Description only, ignored by the generator (C186). For a step that reads its subrecord in more than one form: the
+          size of the subrecord's content in the form the layoutOffsets describe, for the fields the step fills and for
+          the fields after it in the same subrecord. A subrecord of any other size is another form, read only by the
+          hand-written step, and those layoutOffsets don't hold in it. Mutagen writes this form. Held against the readers
+          by the Starfield unit tests HandReadLayoutEncodingTests (EverySizedStepsPlacesFillItsSize).
+        </xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
   </xs:complexType>
 
   <xs:complexType name="MarkerType">

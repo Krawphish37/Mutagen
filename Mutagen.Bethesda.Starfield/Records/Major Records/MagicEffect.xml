@@ -40,8 +40,9 @@
           <!-- DATA has two forms. 136 bytes: CastType and TargetType one byte each (every file). Any other size is read as
                the alternate form (142 bytes): four bytes each, of which the low byte is kept. Always written as 136.
                The step has no fixed length, so the generated reader gives the fields after it no fixed place; their
-               layoutOffset is their place in the 136-byte form, which the property manifest takes as their offset. -->
-          <CustomLogic name="TargetTypeParse" fills="TargetType" />
+               layoutOffset is their place in the 136-byte form, which the property manifest takes as their offset;
+               the step's layoutSize says which form that is. -->
+          <CustomLogic name="TargetTypeParse" fills="TargetType" layoutSize="136" />
           <Enum name="TargetType" enumName="TargetType" byteLength="1" binary="NoGeneration" layoutOffset="101" />
           <Float name="DualCastingScale" layoutOffset="102" />
           <Enum name="Flags" enumName="MagicEffect.Flag" byteLength="4" layoutOffset="106" />

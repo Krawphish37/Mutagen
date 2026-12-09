@@ -952,4 +952,82 @@ public class HandReadLayoutEncodingTests
             }
         }
     }
+
+    // ---- layoutSize (C186): a step that reads its subrecord in two forms gives the size of the form its places describe ----
+
+    private static int PlacedWidth(XElement field)
+    {
+        var enc = (string?)field.Attribute("layoutEncoding");
+        if (enc is "uint8" or "int8") return 1;
+        if (enc is "uint16" or "int16") return 2;
+        if (enc is "uint32" or "int32" or "float") return 4;
+        if (field.Attribute("byteLength") is { } len) return int.Parse(len.Value);
+        return field.Name.LocalName switch
+        {
+            "Float" or "Int32" or "UInt32" or "FormLink" => 4,
+            "UInt16" or "Int16" => 2,
+            "UInt8" or "Int8" or "Bool" => 1,
+            var k => throw new InvalidDataException($"a placed {k} this test can't size"),
+        };
+    }
+
+    [Fact]
+    public void EverySizedStepsPlacesFillItsSize()
+    {
+        var found = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(RecordsDir(), "*.xml", SearchOption.AllDirectories))
+        {
+            foreach (var obj in XDocument.Load(file).Root!.Elements(Loqui + "Object"))
+            {
+                foreach (var step in obj.Descendants(Loqui + "CustomLogic"))
+                {
+                    if (step.Attribute("layoutSize") is not { } sizeAttr) continue;
+                    var size = int.Parse(sizeAttr.Value);
+                    var fills = ((string?)step.Attribute("fills") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+                    // the fields after the step in its subrecord, which the step's fills are among: each at its place
+                    var after = step.ElementsAfterSelf().ToList();
+                    after.ShouldNotBeEmpty();
+                    fills.ShouldBeSubsetOf(after.Select(f => (string)f.Attribute("name")!));
+                    var places = after.Select(f => (Name: (string)f.Attribute("name")!, At: int.Parse((string)f.Attribute("layoutOffset")!), Width: PlacedWidth(f))).ToList();
+                    for (var i = 1; i < places.Count; i++)
+                        places[i].At.ShouldBe(places[i - 1].At + places[i - 1].Width, $"{obj.Attribute("name")!.Value}.{places[i].Name}");
+                    (places[^1].At + places[^1].Width).ShouldBe(size, $"{obj.Attribute("name")!.Value}.{step.Attribute("name")!.Value}");
+                    found.Add($"{obj.Attribute("name")!.Value}.{step.Attribute("name")!.Value} {size}");
+                }
+            }
+        }
+        found.Order().ShouldBe(["MagicEffect.TargetTypeParse 136", "ObjectEffect.TailParse 27", "Spell.TailParse 27"]);
+        MagicEffect.DataLength.ShouldBe(136);
+        Spell.DataLength.ShouldBe(27);
+        ObjectEffect.DataLength.ShouldBe(27);
+    }
+
+    [Fact]
+    public void SizedStepsWriteTheFormTheirPlacesDescribe()
+    {
+        var mod = NewMod();
+        var effect = new MagicEffect(mod) { TargetType = TargetType.Aimed, TaperWeight = 2.5f, MinimumSkillLevel = 7 };
+        mod.MagicEffects.Add(effect);
+        var spell = new Spell(mod) { TargetType = TargetType.Touch, Range = 3.5f };
+        mod.Spells.Add(spell);
+        var enchantment = new ObjectEffect(mod) { TargetType = TargetType.Aimed, ChargeTime = 1.5f };
+        mod.ObjectEffects.Add(enchantment);
+        using var written = new Written(mod);
+
+        var data = Sub(written.Bytes, effect.FormKey, "DATA");
+        data.Length.ShouldBe(136);
+        data[Offset("MagicEffect.TargetType")].ShouldBe((byte)TargetType.Aimed);
+        U32(data, Offset("MagicEffect.MinimumSkillLevel")).ShouldBe(7u);
+        F(data, Offset("MagicEffect.TaperWeight")).ShouldBe(2.5f);
+
+        var spit = Sub(written.Bytes, spell.FormKey, "SPIT");
+        spit.Length.ShouldBe(27);
+        spit[Offset("Spell.TargetType")].ShouldBe((byte)TargetType.Touch);
+        F(spit, Offset("Spell.Range")).ShouldBe(3.5f);
+
+        var enit = Sub(written.Bytes, enchantment.FormKey, "ENIT");
+        enit.Length.ShouldBe(27);
+        enit[Offset("ObjectEffect.TargetType")].ShouldBe((byte)TargetType.Aimed);
+        F(enit, Offset("ObjectEffect.ChargeTime")).ShouldBe(1.5f);
+    }
 }
