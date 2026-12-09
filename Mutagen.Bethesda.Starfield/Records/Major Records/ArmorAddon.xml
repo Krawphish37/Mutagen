@@ -16,7 +16,9 @@
           <UInt8 name="WeightSliderMale" />
           <UInt8 name="WeightSliderFemale" />
           <UInt8 name="DetectionSoundValue" />
-          <!-- From form version 0x18D; from 0x187 to 0x18C DNAM ends before it -->
+          <!-- From form version 0x18D; from 0x187 to 0x18C DNAM ends before it. Below 0x187 the game (+A79B70) reads it
+               at +4, before the five bytes, which then start at +8; that oldest form is not read here (no ARMA in
+               the Data folder is below 0x18D) -->
           <Float name="HealthBarOffset">
             <Versioning formVersion="397" action="Add" />
           </Float>

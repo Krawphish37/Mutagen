@@ -17,7 +17,13 @@ public partial class Model
     public enum Flag
     {
         HasFaceBonesModel = 0x01,
-        HasFirstPersonModel = 0x02
+        /// <summary>
+        /// The model uses its own material swap (MOLM) in place of the object's. The Creation Kit's checkbox for this
+        /// bit, in "Select Model and Optional Material Swap", is labelled "Support Model Only Swap" (its handler sets
+        /// and clears 0x02, CK +ECF580); the game takes the model's own layered swaps when the bit is set (+4452C0,
+        /// +566A00). Was HasFirstPersonModel, a name no code supports.
+        /// </summary>
+        SupportModelOnlySwap = 0x02
     }
 }
 

@@ -511,9 +511,8 @@
     <Fields>
       <FormLink name="Npc" refName="Npc" />
       <Float name="Value" />
-      <FormLink name="CurveTable" refName="CurveTable">
-        <Versioning formVersion="152" action="Add" />
-      </FormLink>
+      <!-- Always there: every PRPS/DAMA list goes through the 12-byte triple reader (+452E20) at every form version -->
+      <FormLink name="CurveTable" refName="CurveTable" />
     </Fields>
   </Object>
   <Object name="SpaceshipHullCodeComponent" objType="Subrecord" baseClass="AComponent" selectorValue="BGSSpaceshipHullCode_Component">

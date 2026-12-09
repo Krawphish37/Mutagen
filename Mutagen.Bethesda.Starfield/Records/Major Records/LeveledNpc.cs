@@ -62,7 +62,7 @@ partial class LeveledNpcBinaryWriteTranslation
         using var s = HeaderExport.Subrecord(writer, RecordTypes.LVLD);
         if (formVersion < LeveledNpcBinaryCreateTranslation.FloatChanceNoneVersion)
         {
-            writer.Write((byte)Math.Round(Math.Clamp(chanceNone, 0f, 255f)));
+            writer.Write((byte)Math.Round(Math.Clamp(chanceNone, 0f, 100f)));
         }
         else
         {

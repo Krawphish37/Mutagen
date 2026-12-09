@@ -2,6 +2,9 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="NavigationMeshObstacleCoverManager" recordType="NOCM" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
+      <!-- The game reads the sub-objects as groups: each NAM1 (Model) closes a group of the obstacles since the last
+           NAM1, so only the last item of a group carries a Model; it ignores INDX (Index). A tool that builds these
+           sets Model on the last item of each group only -->
       <RefList name="SubObjects" refName="NavigationMeshObstacleManagerSubObject" />
     </Fields>
   </Object>

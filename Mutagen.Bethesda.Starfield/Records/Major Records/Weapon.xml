@@ -270,9 +270,8 @@
     <Fields>
       <FormLink name="DamageType" refName="DamageType" />
       <UInt32 name="Value" />
-      <FormLink name="CurveTable" refName="CurveTable" >
-        <Versioning formVersion="152" action="Add" />
-      </FormLink>
+      <!-- Always there: every PRPS/DAMA list goes through the 12-byte triple reader (+452E20) at every form version -->
+      <FormLink name="CurveTable" refName="CurveTable" />
     </Fields>
   </Object>
 </Loqui>
