@@ -345,6 +345,9 @@ public sealed record GameConstants
     {
         // Skyrim.esm holds float.Epsilon as a value (4 explosions' ISRadius: FXDragonFireExplosion, ...)
         ExactFloats = true,
+        // Skyrim's own plugins hold a record type's subrecords in more than one order (REFR, ACHR, CELL), and
+        // compressed records whose bytes another compressor wouldn't give again
+        KeepSubrecordOrder = true,
     };
 
     public static readonly GameConstants EnderalLE = SkyrimLE with
