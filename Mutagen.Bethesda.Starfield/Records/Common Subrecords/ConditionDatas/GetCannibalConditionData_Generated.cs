@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetCannibalConditionData_Registration : IBinaryFactory<GetCannibalConditionData>
+    {
+        GetCannibalConditionData IBinaryFactory<GetCannibalConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetCannibalConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

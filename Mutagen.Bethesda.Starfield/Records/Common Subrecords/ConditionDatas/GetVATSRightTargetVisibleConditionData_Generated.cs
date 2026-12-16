@@ -1212,6 +1212,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetVATSRightTargetVisibleConditionData_Registration : IBinaryFactory<GetVATSRightTargetVisibleConditionData>
+    {
+        GetVATSRightTargetVisibleConditionData IBinaryFactory<GetVATSRightTargetVisibleConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetVATSRightTargetVisibleConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

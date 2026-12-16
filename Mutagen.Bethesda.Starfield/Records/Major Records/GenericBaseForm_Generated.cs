@@ -1854,7 +1854,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)GenericBaseForm_FieldIndex.ObjectTemplateInstanceData) ?? true))
             {
-                if (!lhs.ObjectTemplateInstanceData.SequenceEqualNullable(rhs.ObjectTemplateInstanceData)) return false;
+                if (!lhs.ObjectTemplateInstanceData.SequenceEqual(rhs.ObjectTemplateInstanceData, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)GenericBaseForm_FieldIndex.ObjectTemplates) ?? true))
             {
@@ -2435,6 +2435,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GenericBaseForm_Registration :
+        IBinaryFactory<GenericBaseForm>,
+        IBinaryOverlayFactory<IGenericBaseFormGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => GenericBaseForm.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new GenericBaseForm(formKey, release.ToStarfieldRelease());
+        GenericBaseForm IBinaryFactory<GenericBaseForm>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GenericBaseForm.CreateFromBinary(frame, translationParams);
+        IGenericBaseFormGetter IBinaryOverlayFactory<IGenericBaseFormGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => GenericBaseFormBinaryOverlay.GenericBaseFormFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

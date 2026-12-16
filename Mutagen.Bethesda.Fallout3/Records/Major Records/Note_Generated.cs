@@ -1665,7 +1665,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Note_FieldIndex.Quests) ?? true))
             {
-                if (!lhs.Quests.SequenceEqualNullable(rhs.Quests)) return false;
+                if (!lhs.Quests.SequenceEqual(rhs.Quests, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Note_FieldIndex.Texture) ?? true))
             {
@@ -2187,6 +2187,26 @@ namespace Mutagen.Bethesda.Fallout3
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout3
+{
+    internal partial class Note_Registration :
+        IBinaryFactory<Note>,
+        IBinaryOverlayFactory<INoteGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Note.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Note(formKey, release.ToFallout3Release());
+        Note IBinaryFactory<Note>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Note.CreateFromBinary(frame, translationParams);
+        INoteGetter IBinaryOverlayFactory<INoteGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => NoteBinaryOverlay.NoteFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout3
 {

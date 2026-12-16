@@ -1692,7 +1692,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.CuePoints) ?? true))
             {
-                if (!lhs.CuePoints.SequenceEqualNullable(rhs.CuePoints)) return false;
+                if (!lhs.CuePoints.SequenceEqualNullable(rhs.CuePoints, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.Conditions) ?? true))
             {
@@ -1700,7 +1700,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)MusicTrack_FieldIndex.Tracks) ?? true))
             {
-                if (!lhs.Tracks.SequenceEqualNullable(rhs.Tracks)) return false;
+                if (!lhs.Tracks.SequenceEqualNullable(rhs.Tracks, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -2207,6 +2207,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class MusicTrack_Registration :
+        IBinaryFactory<MusicTrack>,
+        IBinaryOverlayFactory<IMusicTrackGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MusicTrack.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MusicTrack(formKey, release.ToSkyrimRelease());
+        MusicTrack IBinaryFactory<MusicTrack>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MusicTrack.CreateFromBinary(frame, translationParams);
+        IMusicTrackGetter IBinaryOverlayFactory<IMusicTrackGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MusicTrackBinaryOverlay.MusicTrackFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

@@ -3236,7 +3236,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.FilterString) ?? true))
             {
@@ -3244,11 +3244,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.Flora) ?? true))
             {
-                if (!lhs.Flora.SequenceEqualNullable(rhs.Flora)) return false;
+                if (!lhs.Flora.SequenceEqualNullable(rhs.Flora, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.ResourceGeneration) ?? true))
             {
-                if (!lhs.ResourceGeneration.SequenceEqualNullable(rhs.ResourceGeneration)) return false;
+                if (!lhs.ResourceGeneration.SequenceEqual(rhs.ResourceGeneration, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.ProceduralObjectGeneration) ?? true))
             {
@@ -3256,11 +3256,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.ObjectSwaps) ?? true))
             {
-                if (!lhs.ObjectSwaps.SequenceEqualNullable(rhs.ObjectSwaps)) return false;
+                if (!lhs.ObjectSwaps.SequenceEqual(rhs.ObjectSwaps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.MaterialSwaps) ?? true))
             {
-                if (!lhs.MaterialSwaps.SequenceEqualNullable(rhs.MaterialSwaps)) return false;
+                if (!lhs.MaterialSwaps.SequenceEqual(rhs.MaterialSwaps, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Biome_FieldIndex.Climate) ?? true))
             {
@@ -4168,6 +4168,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Biome_Registration :
+        IBinaryFactory<Biome>,
+        IBinaryOverlayFactory<IBiomeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Biome.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Biome(formKey, release.ToStarfieldRelease());
+        Biome IBinaryFactory<Biome>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Biome.CreateFromBinary(frame, translationParams);
+        IBiomeGetter IBinaryOverlayFactory<IBiomeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeBinaryOverlay.BiomeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

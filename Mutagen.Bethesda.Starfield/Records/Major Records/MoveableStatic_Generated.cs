@@ -2505,7 +2505,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)MoveableStatic_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MoveableStatic_FieldIndex.Properties) ?? true))
             {
@@ -3315,6 +3315,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class MoveableStatic_Registration :
+        IBinaryFactory<MoveableStatic>,
+        IBinaryOverlayFactory<IMoveableStaticGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => MoveableStatic.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new MoveableStatic(formKey, release.ToStarfieldRelease());
+        MoveableStatic IBinaryFactory<MoveableStatic>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => MoveableStatic.CreateFromBinary(frame, translationParams);
+        IMoveableStaticGetter IBinaryOverlayFactory<IMoveableStaticGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => MoveableStaticBinaryOverlay.MoveableStaticFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

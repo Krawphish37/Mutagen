@@ -1938,7 +1938,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)SoulGem_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SoulGem_FieldIndex.Value) ?? true))
             {
@@ -2524,6 +2524,26 @@ namespace Mutagen.Bethesda.Skyrim
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Skyrim
+{
+    internal partial class SoulGem_Registration :
+        IBinaryFactory<SoulGem>,
+        IBinaryOverlayFactory<ISoulGemGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SoulGem.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SoulGem(formKey, release.ToSkyrimRelease());
+        SoulGem IBinaryFactory<SoulGem>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SoulGem.CreateFromBinary(frame, translationParams);
+        ISoulGemGetter IBinaryOverlayFactory<ISoulGemGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SoulGemBinaryOverlay.SoulGemFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Skyrim
 {

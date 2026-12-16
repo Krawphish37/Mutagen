@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsBleedingOutConditionData_Registration : IBinaryFactory<IsBleedingOutConditionData>
+    {
+        IsBleedingOutConditionData IBinaryFactory<IsBleedingOutConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsBleedingOutConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

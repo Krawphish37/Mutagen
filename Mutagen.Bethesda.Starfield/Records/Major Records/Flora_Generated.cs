@@ -3216,7 +3216,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.Properties) ?? true))
             {
@@ -3260,7 +3260,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.AttachParentSlots) ?? true))
             {
-                if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
+                if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Flora_FieldIndex.AttachParentSlotGroups) ?? true))
             {
@@ -4301,6 +4301,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Flora_Registration :
+        IBinaryFactory<Flora>,
+        IBinaryOverlayFactory<IFloraGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Flora.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Flora(formKey, release.ToStarfieldRelease());
+        Flora IBinaryFactory<Flora>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Flora.CreateFromBinary(frame, translationParams);
+        IFloraGetter IBinaryOverlayFactory<IFloraGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => FloraBinaryOverlay.FloraFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

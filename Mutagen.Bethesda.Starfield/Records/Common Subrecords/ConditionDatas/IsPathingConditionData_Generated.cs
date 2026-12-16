@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPathingConditionData_Registration : IBinaryFactory<IsPathingConditionData>
+    {
+        IsPathingConditionData IBinaryFactory<IsPathingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPathingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

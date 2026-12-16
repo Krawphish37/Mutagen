@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0</TargetFrameworks>
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <Description>A C# library for manipulating, creating, and analyzing Starfield mods</Description>
@@ -189,6 +189,7 @@
     </Compile>
     <Compile Include="Interfaces\Link\IStaticTarget_Generated.cs" />
     <Compile Include="InternalsPermissions.cs" />
+    <Compile Include="StarfieldGameModule.cs" />
     <Compile Include="Plugins\Cache\Internal\StarfieldOverrideMaskRegistration.cs" />
     <Compile Include="Records\Common Subrecords\AComponent.cs">
       <DependentUpon>Component.xml</DependentUpon>
@@ -7221,5 +7222,6 @@
     <Compile Include="Records\Major Records\ArmorAddonBoneScaleModifier_Generated.cs">
       <DependentUpon>ArmorAddon.xml</DependentUpon>
     </Compile>
+    <Compile Include="StarfieldGameModule_Generated.cs" />
   </ItemGroup>
 </Project>

@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsSwimmingConditionData_Registration : IBinaryFactory<IsSwimmingConditionData>
+    {
+        IsSwimmingConditionData IBinaryFactory<IsSwimmingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSwimmingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -1955,7 +1955,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)BiomeMarker_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BiomeMarker_FieldIndex.Conditions) ?? true))
             {
@@ -2554,6 +2554,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class BiomeMarker_Registration :
+        IBinaryFactory<BiomeMarker>,
+        IBinaryOverlayFactory<IBiomeMarkerGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => BiomeMarker.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new BiomeMarker(formKey, release.ToStarfieldRelease());
+        BiomeMarker IBinaryFactory<BiomeMarker>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => BiomeMarker.CreateFromBinary(frame, translationParams);
+        IBiomeMarkerGetter IBinaryOverlayFactory<IBiomeMarkerGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => BiomeMarkerBinaryOverlay.BiomeMarkerFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

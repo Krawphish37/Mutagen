@@ -651,6 +651,7 @@ internal sealed class ModHeaderWriteLogic
             case OverriddenFormsOption.NoCheck:
                 break;
             case OverriddenFormsOption.Iterate:
+                if (!_constants.AlwaysListsOverriddenForms && !IsMaster()) break;
                 CollectOverriddenForms();
                 break;
             case OverriddenFormsOption.Auto:
@@ -663,15 +664,34 @@ internal sealed class ModHeaderWriteLogic
         }
     }
 
+    // The game's rule (GameConstants). For Starfield it picks the same records as OverriddenFormsBaseline.IsCandidate,
+    // which the baseline of a read mod is made with
     private void CollectOverriddenForms()
     {
         _recordContextIterationActions.Add(context =>
         {
-            if (OverriddenFormsBaseline.IsCandidate(context, _modKey))
+            if (context.Record.FormKey.ModKey == _modKey) return;
+            if (Enums.HasFlag(context.Record.MajorRecordFlagsRaw, Constants.Persistent)) return;
+            if (context.Parent?.Record is IMajorRecordGetter parent
+                    ? IsOfType(parent, _constants.OverriddenFormsExcludedParentTypes)
+                    : !IsOfType(context.Record, _constants.TopLevelOverriddenFormTypes))
             {
-                _overriddenForms.Add(context.Record.FormKey);
+                return;
             }
+            _overriddenForms.Add(context.Record.FormKey);
         });
+    }
+
+    private static bool IsOfType(IMajorRecordGetter record, IReadOnlyCollection<RecordType> types)
+    {
+        return record.Registration is ITriggeringRecordRegistration registration
+            && types.Contains(registration.TriggeringRecordType);
+    }
+
+    private bool IsMaster()
+    {
+        return _mod.IsMaster
+            || (_constants.ExtensionMarksMaster && _modKey.Type != ModType.Plugin);
     }
 
     private void SetOverriddenForms(

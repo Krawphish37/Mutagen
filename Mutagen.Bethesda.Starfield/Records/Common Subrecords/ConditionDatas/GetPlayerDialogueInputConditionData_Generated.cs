@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetPlayerDialogueInputConditionData_Registration : IBinaryFactory<GetPlayerDialogueInputConditionData>
+    {
+        GetPlayerDialogueInputConditionData IBinaryFactory<GetPlayerDialogueInputConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPlayerDialogueInputConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

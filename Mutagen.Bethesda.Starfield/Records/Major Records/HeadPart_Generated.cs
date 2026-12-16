@@ -2149,7 +2149,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadPart_FieldIndex.ExtraParts) ?? true))
             {
-                if (!lhs.ExtraParts.SequenceEqualNullable(rhs.ExtraParts)) return false;
+                if (!lhs.ExtraParts.SequenceEqual(rhs.ExtraParts, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)HeadPart_FieldIndex.Parts) ?? true))
             {
@@ -2762,6 +2762,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class HeadPart_Registration :
+        IBinaryFactory<HeadPart>,
+        IBinaryOverlayFactory<IHeadPartGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => HeadPart.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new HeadPart(formKey, release.ToStarfieldRelease());
+        HeadPart IBinaryFactory<HeadPart>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => HeadPart.CreateFromBinary(frame, translationParams);
+        IHeadPartGetter IBinaryOverlayFactory<IHeadPartGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => HeadPartBinaryOverlay.HeadPartFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

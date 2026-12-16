@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsContinuingPackagePCNearConditionData_Registration : IBinaryFactory<IsContinuingPackagePCNearConditionData>
+    {
+        IsContinuingPackagePCNearConditionData IBinaryFactory<IsContinuingPackagePCNearConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsContinuingPackagePCNearConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

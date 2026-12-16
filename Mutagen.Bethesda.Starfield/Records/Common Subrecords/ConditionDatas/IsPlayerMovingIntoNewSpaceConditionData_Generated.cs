@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPlayerMovingIntoNewSpaceConditionData_Registration : IBinaryFactory<IsPlayerMovingIntoNewSpaceConditionData>
+    {
+        IsPlayerMovingIntoNewSpaceConditionData IBinaryFactory<IsPlayerMovingIntoNewSpaceConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPlayerMovingIntoNewSpaceConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

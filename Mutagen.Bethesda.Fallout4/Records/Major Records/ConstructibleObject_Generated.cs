@@ -1976,7 +1976,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)ConstructibleObject_FieldIndex.Categories) ?? true))
             {
-                if (!lhs.Categories.SequenceEqualNullable(rhs.Categories)) return false;
+                if (!lhs.Categories.SequenceEqualNullable(rhs.Categories, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ConstructibleObject_FieldIndex.CreatedObjectCounts) ?? true))
             {
@@ -2543,6 +2543,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class ConstructibleObject_Registration :
+        IBinaryFactory<ConstructibleObject>,
+        IBinaryOverlayFactory<IConstructibleObjectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => ConstructibleObject.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new ConstructibleObject(formKey, release.ToFallout4Release());
+        ConstructibleObject IBinaryFactory<ConstructibleObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => ConstructibleObject.CreateFromBinary(frame, translationParams);
+        IConstructibleObjectGetter IBinaryOverlayFactory<IConstructibleObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => ConstructibleObjectBinaryOverlay.ConstructibleObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

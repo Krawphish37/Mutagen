@@ -470,7 +470,6 @@ partial class PerkBinaryWriteTranslation
                         writer.Write((byte)paramType);
                     }
                 }
-
                 WriteFunctionParameters(writer, effect);
                 switch (effect)
                 {
@@ -546,8 +545,6 @@ partial class PerkBinaryWriteTranslation
         }
     }
 
-    // EPFB, EPF2 and EPF3 are read on every kind of effect, so they are written on every kind,
-    // each only when it is set (an activate choice without EPF3 stays without it)
     private static void WriteFunctionParameters(MutagenWriter writer, IAPerkEffectGetter effect)
     {
         if (effect.PerkEntryID is { } id)

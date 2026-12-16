@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsPCSleepingConditionData_Registration : IBinaryFactory<IsPCSleepingConditionData>
+    {
+        IsPCSleepingConditionData IBinaryFactory<IsPCSleepingConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsPCSleepingConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

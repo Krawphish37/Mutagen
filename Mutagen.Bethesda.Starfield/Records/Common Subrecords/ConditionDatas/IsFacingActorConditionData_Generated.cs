@@ -1212,6 +1212,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsFacingActorConditionData_Registration : IBinaryFactory<IsFacingActorConditionData>
+    {
+        IsFacingActorConditionData IBinaryFactory<IsFacingActorConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsFacingActorConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

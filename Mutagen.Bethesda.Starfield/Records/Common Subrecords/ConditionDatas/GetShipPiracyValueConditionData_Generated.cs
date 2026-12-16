@@ -1212,6 +1212,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetShipPiracyValueConditionData_Registration : IBinaryFactory<GetShipPiracyValueConditionData>
+    {
+        GetShipPiracyValueConditionData IBinaryFactory<GetShipPiracyValueConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetShipPiracyValueConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

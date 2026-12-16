@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetIsLockBrokenConditionData_Registration : IBinaryFactory<GetIsLockBrokenConditionData>
+    {
+        GetIsLockBrokenConditionData IBinaryFactory<GetIsLockBrokenConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetIsLockBrokenConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

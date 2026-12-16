@@ -1606,11 +1606,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Scenes) ?? true))
             {
-                if (!lhs.Scenes.SequenceEqualNullable(rhs.Scenes)) return false;
+                if (!lhs.Scenes.SequenceEqualNullable(rhs.Scenes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SpeechChallenge_FieldIndex.Difficulty) ?? true))
             {
@@ -2082,6 +2082,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SpeechChallenge_Registration :
+        IBinaryFactory<SpeechChallenge>,
+        IBinaryOverlayFactory<ISpeechChallengeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SpeechChallenge.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SpeechChallenge(formKey, release.ToStarfieldRelease());
+        SpeechChallenge IBinaryFactory<SpeechChallenge>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SpeechChallenge.CreateFromBinary(frame, translationParams);
+        ISpeechChallengeGetter IBinaryOverlayFactory<ISpeechChallengeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SpeechChallengeBinaryOverlay.SpeechChallengeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

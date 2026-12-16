@@ -2643,7 +2643,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.AttachParentSlots) ?? true))
             {
-                if (!lhs.AttachParentSlots.SequenceEqualNullable(rhs.AttachParentSlots)) return false;
+                if (!lhs.AttachParentSlots.SequenceEqual(rhs.AttachParentSlots, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.Items) ?? true))
             {
@@ -2655,11 +2655,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.TargetOmodKeywords) ?? true))
             {
-                if (!lhs.TargetOmodKeywords.SequenceEqualNullable(rhs.TargetOmodKeywords)) return false;
+                if (!lhs.TargetOmodKeywords.SequenceEqualNullable(rhs.TargetOmodKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.FilterKeywords) ?? true))
             {
-                if (!lhs.FilterKeywords.SequenceEqualNullable(rhs.FilterKeywords)) return false;
+                if (!lhs.FilterKeywords.SequenceEqualNullable(rhs.FilterKeywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)AObjectModification_FieldIndex.LooseMod) ?? true))
             {
@@ -3338,6 +3338,20 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class AObjectModification_Registration :
+        IGrupRecordRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => AObjectModification.GrupRecordType;
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

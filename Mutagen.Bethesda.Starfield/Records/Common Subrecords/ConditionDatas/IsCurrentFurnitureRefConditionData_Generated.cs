@@ -1212,6 +1212,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsCurrentFurnitureRefConditionData_Registration : IBinaryFactory<IsCurrentFurnitureRefConditionData>
+    {
+        IsCurrentFurnitureRefConditionData IBinaryFactory<IsCurrentFurnitureRefConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsCurrentFurnitureRefConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

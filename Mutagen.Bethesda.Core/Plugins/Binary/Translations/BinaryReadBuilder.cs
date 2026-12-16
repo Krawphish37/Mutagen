@@ -5,9 +5,9 @@ using Mutagen.Bethesda.Plugins.Analysis;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Cache.Internals.Implementations;
 using Mutagen.Bethesda.Plugins.Masters;
-using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Strings;
@@ -1630,50 +1630,29 @@ internal static class BinaryReadBuilderHelper
             loadOrder = p.KnownMasters;
         }
 
+        LazyMasterLinkCaches? masterLinkCaches = null;
         if (linkCache == null && loadOrder != null && loadOrder.Count > 0)
         {
             var dataFolder = p._dataFolderGetter?.Invoke(p);
             if (dataFolder != null)
             {
                 var fileSystem = p.Params.FileSystem.GetOrDefault();
-                var modOverlays = new List<IModGetter>();
+                var mastersOnDisk = loadOrder
+                    .Select(master => new ModPath(master.ModKey, Path.Combine(dataFolder.Value, master.ModKey.FileName)))
+                    .Where(modPath => fileSystem.File.Exists(modPath.Path))
+                    .ToArray();
 
-                // Create parameters with MasterFlagsLookup for loading master mods (needed for Starfield)
-                var masterFlagsLookup = loadOrder != null && loadOrder.Count > 0
-                    ? new LoadOrder<IModMasterStyledGetter>(
-                        p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey))
-                    : null;
-
-                var loadParams = new BinaryReadParameters
+                // Masters are only opened if a record type lookup actually needs one
+                if (mastersOnDisk.Length > 0)
                 {
-                    FileSystem = fileSystem,
-                    MasterFlagsLookup = masterFlagsLookup
-                };
-
-                foreach (var master in loadOrder!)
-                {
-                    var modPath = Path.Combine(dataFolder.Value, master.ModKey.FileName);
-                    if (fileSystem.File.Exists(modPath))
-                    {
-                        var masterPath = new ModPath(master.ModKey, modPath);
-                        var overlay = ModFactory<IModGetter>.Importer(
-                            masterPath,
-                            p.GameRelease,
-                            loadParams with
-                            {
-                                MasterFlagsLookup = WithMastersOfMaster(
-                                    masterFlagsLookup, masterPath, p.GameRelease, dataFolder.Value, fileSystem)
-                            });
-                        modOverlays.Add(overlay);
-                    }
-                }
-
-                if (modOverlays.Count > 0)
-                {
-                    linkCache = new ImmutableLoadOrderLinkCache(
-                        modOverlays,
-                        gameCategory: p.GameRelease.ToCategory(),
-                        prefs: null);
+                    // The masters of each master (our C64, Watchtower-style masters) are added inside
+                    // LazyMasterLinkCaches.MasterFlagsFor when that master is opened
+                    masterLinkCaches = new LazyMasterLinkCaches(
+                        p.GameRelease,
+                        dataFolder.Value,
+                        fileSystem,
+                        mastersOnDisk,
+                        p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey).ToArray());
                 }
             }
         }
@@ -1686,36 +1665,9 @@ internal static class BinaryReadBuilderHelper
                     ? new LoadOrder<IModMasterStyledGetter>(
                         p.KnownMasters.And(loadOrder).Distinct(x => x.ModKey))
                     : null,
-                LinkCache = linkCache
+                LinkCache = linkCache,
+                MasterLinkCaches = masterLinkCaches
             }
         };
-    }
-
-    /// <summary>
-    /// A master can have masters of its own that the mod being read doesn't list (in Starfield, a mod on a plugin
-    /// whose masters are medium or small, like Watchtower's).  Reading that master needs their styles too, so they're
-    /// added from the data folder.  One left missing there still fails, naming it.
-    /// </summary>
-    private static IReadOnlyCache<IModMasterStyledGetter, ModKey>? WithMastersOfMaster(
-        LoadOrder<IModMasterStyledGetter>? lookup,
-        ModPath masterPath,
-        GameRelease release,
-        DirectoryPath dataFolder,
-        IFileSystem fileSystem)
-    {
-        if (lookup == null) return null;
-        if (!GameConstants.Get(release).SeparateMasterLoadOrders) return lookup;
-        var header = ModHeaderFrame.FromPath(masterPath, release, fileSystem);
-        List<IModMasterStyledGetter>? added = null;
-        foreach (var masterOfMaster in header.Masters(masterPath.ModKey).Select(x => x.Master))
-        {
-            if (lookup.ContainsKey(masterOfMaster)) continue;
-            var path = Path.Combine(dataFolder, masterOfMaster.FileName);
-            if (!fileSystem.File.Exists(path)) continue;
-            added ??= new List<IModMasterStyledGetter>();
-            added.Add(KeyedMasterStyle.FromPath(new ModPath(masterOfMaster, path), release, fileSystem));
-        }
-        if (added == null) return lookup;
-        return new LoadOrder<IModMasterStyledGetter>(lookup.ListedOrder.Concat(added), disposeItems: false);
     }
 }

@@ -4864,15 +4864,15 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.LandscapeTextures) ?? true))
             {
-                if (!lhs.LandscapeTextures.SequenceEqualNullable(rhs.LandscapeTextures)) return false;
+                if (!lhs.LandscapeTextures.SequenceEqual(rhs.LandscapeTextures, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.CellWaterHeightLocations) ?? true))
             {
-                if (!lhs.CellWaterHeightLocations.SequenceEqualNullable(rhs.CellWaterHeightLocations)) return false;
+                if (!lhs.CellWaterHeightLocations.SequenceEqualNullable(rhs.CellWaterHeightLocations, (l, r) => l.Equals(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.WaterHeights) ?? true))
             {
-                if (!lhs.WaterHeights.SequenceEqualNullable(rhs.WaterHeights)) return false;
+                if (!lhs.WaterHeights.SequenceEqualNullable(rhs.WaterHeights, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Worldspace_FieldIndex.NavmeshToolFlags) ?? true))
             {
@@ -6602,6 +6602,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class Worldspace_Registration :
+        IBinaryFactory<Worldspace>,
+        IBinaryOverlayFactory<IWorldspaceGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => Worldspace.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new Worldspace(formKey, release.ToStarfieldRelease());
+        Worldspace IBinaryFactory<Worldspace>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => Worldspace.CreateFromBinary(frame, translationParams);
+        IWorldspaceGetter IBinaryOverlayFactory<IWorldspaceGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => WorldspaceBinaryOverlay.WorldspaceFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

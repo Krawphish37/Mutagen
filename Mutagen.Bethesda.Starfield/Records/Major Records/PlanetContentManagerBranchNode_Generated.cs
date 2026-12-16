@@ -1887,7 +1887,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerBranchNode_FieldIndex.Nodes) ?? true))
             {
-                if (!lhs.Nodes.SequenceEqualNullable(rhs.Nodes)) return false;
+                if (!lhs.Nodes.SequenceEqual(rhs.Nodes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerBranchNode_FieldIndex.Conditions) ?? true))
             {
@@ -1895,7 +1895,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerBranchNode_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlanetContentManagerBranchNode_FieldIndex.ParentNode) ?? true))
             {
@@ -2427,6 +2427,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class PlanetContentManagerBranchNode_Registration :
+        IBinaryFactory<PlanetContentManagerBranchNode>,
+        IBinaryOverlayFactory<IPlanetContentManagerBranchNodeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlanetContentManagerBranchNode.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlanetContentManagerBranchNode(formKey, release.ToStarfieldRelease());
+        PlanetContentManagerBranchNode IBinaryFactory<PlanetContentManagerBranchNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlanetContentManagerBranchNode.CreateFromBinary(frame, translationParams);
+        IPlanetContentManagerBranchNodeGetter IBinaryOverlayFactory<IPlanetContentManagerBranchNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlanetContentManagerBranchNodeBinaryOverlay.PlanetContentManagerBranchNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

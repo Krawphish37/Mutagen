@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class IsSmallBumpConditionData_Registration : IBinaryFactory<IsSmallBumpConditionData>
+    {
+        IsSmallBumpConditionData IBinaryFactory<IsSmallBumpConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => IsSmallBumpConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

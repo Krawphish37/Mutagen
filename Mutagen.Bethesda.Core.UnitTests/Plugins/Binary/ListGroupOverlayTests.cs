@@ -58,7 +58,6 @@ public abstract class AListGroupOverlayTests
             stream,
             listGroup,
             new BinaryOverlayFactoryPackage(meta),
-            objectType: ObjectType.Group,
             offset: 0);
     }
 

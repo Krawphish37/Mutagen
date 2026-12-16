@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetItemHealthPercentConditionData_Registration : IBinaryFactory<GetItemHealthPercentConditionData>
+    {
+        GetItemHealthPercentConditionData IBinaryFactory<GetItemHealthPercentConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetItemHealthPercentConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

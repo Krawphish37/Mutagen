@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+        <TargetFrameworks>net10.0</TargetFrameworks>
         <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
         <EnableAotAnalyzer>true</EnableAotAnalyzer>
         <EnableDefaultCompileItems>False</EnableDefaultCompileItems>
@@ -302,6 +302,7 @@
         <Compile Include="Plugins\Cache\Internals\Implementations\Internal\LinkCacheItem.cs" />
         <Compile Include="Plugins\Cache\Internals\Implementations\MutableLoadOrderLinkCache.cs" />
         <Compile Include="Plugins\Cache\Internals\Implementations\MutableModLinkCache.cs" />
+        <Compile Include="Plugins\Cache\Internals\LazyMasterLinkCaches.cs" />
         <Compile Include="Plugins\Cache\Internals\OverrideMaskRegistrations.cs" />
         <Compile Include="Plugins\Cache\ILinkUsageCache.cs" />
         <Compile Include="Plugins\Cache\LinkCacheOverridesMixIn.cs" />
@@ -359,6 +360,13 @@
         <Compile Include="Plugins\Implicit\ImplicitRegistration.cs" />
         <Compile Include="Plugins\Internals\RecordCollection.cs" />
         <Compile Include="Plugins\Internals\RecordTriggerSpecs.cs" />
+        <Compile Include="Plugins\Internals\ITriggeringRecordRegistration.cs" />
+        <Compile Include="Plugins\Internals\IGrupRecordRegistration.cs" />
+        <Compile Include="Plugins\Internals\IMajorRecordInstantiator.cs" />
+        <Compile Include="Plugins\Internals\IBinaryFactory.cs" />
+        <Compile Include="Plugins\Internals\IBinaryOverlayFactory.cs" />
+        <Compile Include="Plugins\Internals\ISubgroupRegistration.cs" />
+        <Compile Include="Plugins\Internals\RegistrationCapability.cs" />
         <Compile Include="Plugins\IO\DI\AssociatedFilesLocator.cs" />
         <Compile Include="Plugins\IO\DI\ModFilesMover.cs" />
         <Compile Include="Plugins\IO\AssociatedModFileCategory.cs" />
@@ -614,6 +622,8 @@
         <Compile Include="Plugins\Utility\HeaderVersionHelper.cs" />
         <Compile Include="Plugins\Utility\ModCompaction.cs" />
         <Compile Include="Plugins\Utility\MutagenStrongInjectModule.cs" />
+        <Compile Include="Plugins\GameRuntime.cs" />
+        <Compile Include="Plugins\IGameModule.cs" />
         <Compile Include="Plugins\Warmup.cs">
             <CodeLanguage>cs</CodeLanguage>
             <DefaultPackFolder>content</DefaultPackFolder>

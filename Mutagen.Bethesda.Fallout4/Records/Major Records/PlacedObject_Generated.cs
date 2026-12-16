@@ -150,7 +150,9 @@ namespace Mutagen.Bethesda.Fallout4
         IBoundingGetter? IPlacedObjectGetter.OcclusionPlane => this.OcclusionPlane;
         #endregion
         #region Unknown
-        public Int16 Unknown { get; set; } = default(Int16);
+        public Int16? Unknown { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        Int16? IPlacedObjectGetter.Unknown => this.Unknown;
         #endregion
         #region LightingTemplate
         private readonly IFormLinkNullable<ILightingTemplateGetter> _LightingTemplate = new FormLinkNullable<ILightingTemplateGetter>();
@@ -4016,7 +4018,7 @@ namespace Mutagen.Bethesda.Fallout4
         new Bounding? RoomPortal { get; set; }
         new MemorySlice<Byte>? XORD { get; set; }
         new Bounding? OcclusionPlane { get; set; }
-        new Int16 Unknown { get; set; }
+        new Int16? Unknown { get; set; }
         new IFormLinkNullable<ILightingTemplateGetter> LightingTemplate { get; set; }
         new IFormLinkNullable<IImageSpaceGetter> ImageSpace { get; set; }
         new ExtendedList<IFormLinkGetter<IPlacedObjectGetter>> LinkedRooms { get; }
@@ -4121,7 +4123,7 @@ namespace Mutagen.Bethesda.Fallout4
         IBoundingGetter? RoomPortal { get; }
         ReadOnlyMemorySlice<Byte>? XORD { get; }
         IBoundingGetter? OcclusionPlane { get; }
-        Int16 Unknown { get; }
+        Int16? Unknown { get; }
         IFormLinkNullableGetter<ILightingTemplateGetter> LightingTemplate { get; }
         IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace { get; }
         IReadOnlyList<IFormLinkGetter<IPlacedObjectGetter>> LinkedRooms { get; }
@@ -4607,7 +4609,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.RoomPortal = null;
             item.XORD = default;
             item.OcclusionPlane = null;
-            item.Unknown = default(Int16);
+            item.Unknown = default;
             item.LightingTemplate.Clear();
             item.ImageSpace.Clear();
             item.LinkedRooms.Clear();
@@ -5061,9 +5063,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 OcclusionPlaneItem?.Print(sb, "OcclusionPlane");
             }
-            if (printMask?.Unknown ?? true)
+            if ((printMask?.Unknown ?? true)
+                && item.Unknown is {} UnknownItem)
             {
-                sb.AppendItem(item.Unknown, "Unknown");
+                sb.AppendItem(UnknownItem, "Unknown");
             }
             if (printMask?.LightingTemplate ?? true)
             {
@@ -5556,7 +5559,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LinkedRooms) ?? true))
             {
-                if (!lhs.LinkedRooms.SequenceEqualNullable(rhs.LinkedRooms)) return false;
+                if (!lhs.LinkedRooms.SequenceEqual(rhs.LinkedRooms, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsMultiBoundPrimitive) ?? true))
             {
@@ -5588,7 +5591,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LitWater) ?? true))
             {
-                if (!lhs.LitWater.SequenceEqualNullable(rhs.LitWater)) return false;
+                if (!lhs.LitWater.SequenceEqual(rhs.LitWater, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Alpha) ?? true))
             {
@@ -5736,7 +5739,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LocationRefTypes) ?? true))
             {
-                if (!lhs.LocationRefTypes.SequenceEqualNullable(rhs.LocationRefTypes)) return false;
+                if (!lhs.LocationRefTypes.SequenceEqualNullable(rhs.LocationRefTypes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsIgnoredBySandbox) ?? true))
             {
@@ -5844,7 +5847,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.DistantLodData) ?? true))
             {
-                if (!lhs.DistantLodData.SequenceEqualNullable(rhs.DistantLodData)) return false;
+                if (!lhs.DistantLodData.SequenceEqualNullable(rhs.DistantLodData, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Position) ?? true))
             {
@@ -5918,7 +5921,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(OcclusionPlaneitem);
             }
-            hash.Add(item.Unknown);
+            if (item.Unknown is {} Unknownitem)
+            {
+                hash.Add(Unknownitem);
+            }
             hash.Add(item.LightingTemplate);
             hash.Add(item.ImageSpace);
             foreach (var subItem in item.LinkedRooms)
@@ -7479,6 +7485,26 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class PlacedObject_Registration :
+        IBinaryFactory<PlacedObject>,
+        IBinaryOverlayFactory<IPlacedObjectGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => PlacedObject.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new PlacedObject(formKey, release.ToFallout4Release());
+        PlacedObject IBinaryFactory<PlacedObject>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => PlacedObject.CreateFromBinary(frame, translationParams);
+        IPlacedObjectGetter IBinaryOverlayFactory<IPlacedObjectGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => PlacedObjectBinaryOverlay.PlacedObjectFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

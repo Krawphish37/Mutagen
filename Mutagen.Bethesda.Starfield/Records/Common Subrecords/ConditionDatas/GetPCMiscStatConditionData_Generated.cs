@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetPCMiscStatConditionData_Registration : IBinaryFactory<GetPCMiscStatConditionData>
+    {
+        GetPCMiscStatConditionData IBinaryFactory<GetPCMiscStatConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetPCMiscStatConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

@@ -689,8 +689,7 @@ internal static class PluginUtilityTranslation
 
     internal static RecordType GetRecordType<T>()
     {
-        return (RecordType)LoquiRegistration.GetRegister(typeof(T))!.GetType()
-            .GetField(Constants.TriggeringRecordTypeMember)!.GetValue(null)!;
+        return RegistrationCapability.Get<ITriggeringRecordRegistration, T>().TriggeringRecordType;
     }
 
     internal static ReadOnlyMemorySlice<byte>? ReadByteArrayWithOverflow(

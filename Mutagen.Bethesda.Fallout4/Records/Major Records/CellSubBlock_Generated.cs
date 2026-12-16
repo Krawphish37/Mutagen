@@ -1427,8 +1427,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (iterateNestedRecords)
             {
-                foreach (var item in obj.Cells.WhereCastable<ICellGetter, IAssetLinkContainer>()
-                    .SelectMany((f) => f.EnumerateListedAssetLinks(iterateNestedRecords)))
+                foreach (var item in obj.Cells.SelectMany(f => f.EnumerateListedAssetLinks(iterateNestedRecords)))
                 {
                     yield return item;
                 }
@@ -1826,8 +1825,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             if (iterateNestedRecords)
             {
-                foreach (var item in obj.Cells.WhereCastable<ICellGetter, IAssetLinkContainerGetter>()
-                    .SelectMany((f) => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
+                foreach (var item in obj.Cells.SelectMany(f => f.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords)))
                 {
                     yield return item;
                 }
@@ -1987,6 +1985,24 @@ namespace Mutagen.Bethesda.Fallout4
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Fallout4
+{
+    internal partial class CellSubBlock_Registration :
+        IBinaryFactory<CellSubBlock>,
+        IBinaryOverlayFactory<ICellSubBlockGetter>,
+        IGrupRecordRegistration,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => CellSubBlock.GrupRecordType;
+        CellSubBlock IBinaryFactory<CellSubBlock>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => CellSubBlock.CreateFromBinary(frame, translationParams);
+        ICellSubBlockGetter IBinaryOverlayFactory<ICellSubBlockGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => CellSubBlockBinaryOverlay.CellSubBlockFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Fallout4
 {

@@ -2035,7 +2035,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.Keywords) ?? true))
             {
-                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords)) return false;
+                if (!lhs.Keywords.SequenceEqualNullable(rhs.Keywords, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.Color) ?? true))
             {
@@ -2051,11 +2051,11 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.AdjacentSnapNodes) ?? true))
             {
-                if (!lhs.AdjacentSnapNodes.SequenceEqualNullable(rhs.AdjacentSnapNodes)) return false;
+                if (!lhs.AdjacentSnapNodes.SequenceEqual(rhs.AdjacentSnapNodes, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.SnapAngles) ?? true))
             {
-                if (!lhs.SnapAngles.SequenceEqualNullable(rhs.SnapAngles)) return false;
+                if (!lhs.SnapAngles.SequenceEqual(rhs.SnapAngles, (l, r) => l.EqualsWithin(r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SnapTemplateNode_FieldIndex.ArtObject) ?? true))
             {
@@ -2643,6 +2643,26 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class SnapTemplateNode_Registration :
+        IBinaryFactory<SnapTemplateNode>,
+        IBinaryOverlayFactory<ISnapTemplateNodeGetter>,
+        IGrupRecordRegistration,
+        IMajorRecordInstantiator,
+        ITriggeringRecordRegistration
+    {
+        RecordType ITriggeringRecordRegistration.TriggeringRecordType => TriggeringRecordType;
+        RecordType IGrupRecordRegistration.GrupRecordType => SnapTemplateNode.GrupRecordType;
+        IMajorRecord IMajorRecordInstantiator.Instantiate(FormKey formKey, GameRelease release) => new SnapTemplateNode(formKey, release.ToStarfieldRelease());
+        SnapTemplateNode IBinaryFactory<SnapTemplateNode>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => SnapTemplateNode.CreateFromBinary(frame, translationParams);
+        ISnapTemplateNodeGetter IBinaryOverlayFactory<ISnapTemplateNodeGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => SnapTemplateNodeBinaryOverlay.SnapTemplateNodeFactory(stream, package, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {

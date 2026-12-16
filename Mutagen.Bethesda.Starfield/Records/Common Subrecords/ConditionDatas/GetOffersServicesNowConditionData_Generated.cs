@@ -1194,6 +1194,17 @@ namespace Mutagen.Bethesda.Starfield
 }
 
 #region Modules
+#region Mutagen
+namespace Mutagen.Bethesda.Starfield
+{
+    internal partial class GetOffersServicesNowConditionData_Registration : IBinaryFactory<GetOffersServicesNowConditionData>
+    {
+        GetOffersServicesNowConditionData IBinaryFactory<GetOffersServicesNowConditionData>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => GetOffersServicesNowConditionData.CreateFromBinary(frame, translationParams);
+    }
+}
+
+#endregion
+
 #region Binary Translation
 namespace Mutagen.Bethesda.Starfield
 {
