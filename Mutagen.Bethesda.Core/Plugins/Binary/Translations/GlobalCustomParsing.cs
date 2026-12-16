@@ -29,6 +29,8 @@ internal static class GlobalCustomParsing
     /// <exception cref="ArgumentException">If FNAM not present or malformed</exception>
     public static char? GetGlobalChar(MajorRecordFrame frame)
     {
+        // A compressed global (none in the games' own files; a tool can write one) holds its subrecords compressed
+        if (frame.IsCompressed) frame = frame.Decompress(out _);
         if (!frame.TryFindSubrecord(FNAM, out var fnamMeta)) return null;
         if (fnamMeta.Content.Length != 1)
         {
@@ -61,7 +63,7 @@ internal static class GlobalCustomParsing
         frame.Reader.Position = initialPos + frame.MetaData.Constants.MajorConstants.TypeAndLengthLength;
 
         // Read data.  FLTV is optional, as Data is nullable
-        if (majorMeta.TryFindSubrecord(FLTV, out var fltv))
+        if ((majorMeta.IsCompressed ? majorMeta.Decompress(out _) : majorMeta).TryFindSubrecord(FLTV, out var fltv))
         {
             g.RawFloat = fltv.AsFloat();
         }
