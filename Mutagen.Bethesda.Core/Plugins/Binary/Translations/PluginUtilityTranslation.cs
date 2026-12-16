@@ -785,9 +785,11 @@ internal static class PluginUtilityTranslation
                 writeEmbedded(item, writer);
                 // A header FormID read as stored, not as Mutagen would write it, goes back as read (RawHeaderFormIds)
                 RawHeaderFormIds.Restore(item, writer, headerPos);
-                // Starfield keeps what a deleted record holds. Writing the header only would lose it:
-                // a placed reference's base object, a global's value, a cell's data.
-                if (item.IsDeleted && writer.MetaData.Constants.Release.ToCategory() != GameCategory.Starfield)
+                // Starfield and Skyrim keep what a deleted record holds. Writing the header only would lose it:
+                // a placed reference's base object, a global's value, a cell's data. (Skyrim's own plugins hold
+                // deleted placed references with their base object: Update.esm, Dawnguard.esm, HearthFires.esm.)
+                if (item.IsDeleted
+                    && writer.MetaData.Constants.Release.ToCategory() is not (GameCategory.Starfield or GameCategory.Skyrim))
                 {
                     if (item.IsCompressed)
                     {
