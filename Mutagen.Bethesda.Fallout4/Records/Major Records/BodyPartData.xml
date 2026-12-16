@@ -31,11 +31,11 @@
           <Float name="ExplodableLimbReplacementScale" />
           <Enum name="Flags" enumName="BodyPart.Flag" byteLength="1" />
           <Enum name="Type" enumName="BodyPart.PartType" byteLength="1" />
-          <Percent name="HealthPercent" integerType="Byte" />
+          <Percent name="HealthPercent" integerType="ByteHundred" />
           <FormLink name="ActorValue" refName="ActorValueInformation" />
-          <Percent name="ToHitChance" integerType="Byte" />
-          <Percent name="ExplosionChance" integerType="Byte" />
-          <Percent name="NonLethalDismembermentChance" integerType="Byte" />
+          <Percent name="ToHitChance" integerType="ByteHundred" />
+          <Percent name="ExplosionChance" integerType="ByteHundred" />
+          <Percent name="NonLethalDismembermentChance" integerType="ByteHundred" />
           <UInt8 name="SeverableDebrisCount" />
           <UInt8 name="ExplodableDebrisCount" />
           <UInt8 name="SeverableDecalCount" />

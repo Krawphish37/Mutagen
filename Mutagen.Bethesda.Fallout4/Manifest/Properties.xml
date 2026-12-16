@@ -1239,7 +1239,7 @@
   </Object>
   <Object name="FilterKeywordChance" objType="Subrecord">
     <Property name="FilterKeyword" type="IFormLink&lt;IKeywordGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Chance" type="Percent" field="Percent" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Chance" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="FindMatchingRefFromEvent" objType="Subrecord" recordTypes="ALFE,ALFD">
     <Property name="FromEvent" type="RecordType" field="Record" nullable="true" binary="Normal" subrecords="ALFE" />

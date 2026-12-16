@@ -13,8 +13,8 @@
           <Float name="DecayHfRatio" integerType="Byte" divisor="100" />
           <UInt8 name="ReflectDelayMS" />
           <UInt8 name="ReverbDelayMS" />
-          <Percent name="DiffusionPercent" integerType="Byte" />
-          <Percent name="DensityPercent" integerType="Byte" />
+          <Percent name="DiffusionPercent" integerType="ByteHundred" />
+          <Percent name="DensityPercent" integerType="ByteHundred" />
           <UInt8 name="Unknown" />
         </Fields>
       </Data>

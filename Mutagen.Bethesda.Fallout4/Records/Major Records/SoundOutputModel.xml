@@ -14,7 +14,7 @@
     <Fields>
       <Enum name="Flags" enumName="SoundOutputModel.Flag" byteLength="1" />
       <UInt16 name="Unknown" />
-      <Percent name="ReverbSendPercent" integerType="Byte" />
+      <Percent name="ReverbSendPercent" integerType="ByteHundred" />
     </Fields>
   </Object>
   <Object name="SoundOutputChannels" objType="Subrecord" recordType="ONAM">
