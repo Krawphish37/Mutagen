@@ -49,7 +49,7 @@ public class ExactFloatTests
     [InlineData(0x0000_0001u)]
     public void OtherGames_KeepTheZeroRule(uint bits)
     {
-        GameConstants.SkyrimSE.ExactFloats.ShouldBeFalse();
+        GameConstants.SkyrimSE.ExactFloats.ShouldBeTrue();
         GameConstants.Fallout4.ExactFloats.ShouldBeFalse();
         GameConstants.Oblivion.ExactFloats.ShouldBeFalse();
         GameConstants.Starfield.ExactFloats.ShouldBeTrue();

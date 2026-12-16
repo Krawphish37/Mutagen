@@ -87,9 +87,12 @@ public class CompressionUnitTests
             .FromPath(filePath)
             .WithFileSystem(fileSystem)
             .Construct();
+        // A deleted Skyrim record keeps its content, as the game's own plugins have it (Skyrim.esm: 215 deleted
+        // placed objects with their base and position), so it stays compressed too
         var overlayNpc = overlay.Npcs.ShouldHaveSingleItem();
         overlayNpc.IsDeleted.ShouldBeTrue();
-        overlayNpc.IsCompressed.ShouldBeFalse();
+        overlayNpc.IsCompressed.ShouldBeTrue();
+        overlayNpc.EditorID.ShouldBe("Test123");
 
         var reimport = SkyrimMod.Create(mod.SkyrimRelease)
             .FromPath(filePath)
@@ -98,7 +101,7 @@ public class CompressionUnitTests
             .Construct();
         var reimportNpc = reimport.Npcs.ShouldHaveSingleItem();
         reimportNpc.IsDeleted.ShouldBeTrue();
-        reimportNpc.IsCompressed.ShouldBeFalse();
+        reimportNpc.IsCompressed.ShouldBeTrue();
     }
 
     [Theory, MutagenModAutoData(GameRelease.Starfield)]

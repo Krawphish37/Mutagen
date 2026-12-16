@@ -69,6 +69,8 @@ public sealed class StringsWriter : IDisposable
             var asked = str.Select(x => new ValueTuple<Language, string, uint>(x.Key, x.Value, readKey)).ToArray();
             lock (_indexLock)
             {
+                // An ID given out here to a new text: the bytes asked about hold a subrecord this writer just wrote
+                if (_newIndices.Contains(readKey)) return readKey;
                 return _keptStrings.TryGetValue((source, readKey), out var kept) && kept.SequenceEqual(asked) ? readKey : 0;
             }
         }

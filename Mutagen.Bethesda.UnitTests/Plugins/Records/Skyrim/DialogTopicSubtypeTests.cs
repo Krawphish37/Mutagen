@@ -275,7 +275,9 @@ public class DialogTopicSubtypeTests
 
         Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x07, 0x4F, 0x00 });
         Subrecord(written, "SNAM").ShouldBe(Encoding.ASCII.GetBytes("HELO"));
-        Write(ReadOverlay(bytes)).ShouldBe(written);
+        // A read-only record can't have been changed: it is written with the bytes it was read from
+        // (GameConstants.KeepUnchangedRecordBytes), not renumbered
+        Write(ReadOverlay(bytes)).ShouldBe(bytes);
     }
 
     [Fact]
@@ -290,7 +292,9 @@ public class DialogTopicSubtypeTests
         Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x07, 0x67, 0x00 });
         Subrecord(written, "SNAM").ShouldBe(Encoding.ASCII.GetBytes("FVDL"));
         ReadDirect(written).Subtype.ShouldBe(DialogTopic.SubtypeEnum.CustomFVDL);
-        Write(ReadOverlay(bytes)).ShouldBe(written);
+        // A read-only record can't have been changed: it is written with the bytes it was read from
+        // (GameConstants.KeepUnchangedRecordBytes), not renumbered
+        Write(ReadOverlay(bytes)).ShouldBe(bytes);
     }
 
     [Fact]
@@ -302,7 +306,9 @@ public class DialogTopicSubtypeTests
 
         Subrecord(written, "SNAM").ShouldBe(Encoding.ASCII.GetBytes("CUST"));
         Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x00, 0x00, 0x00 });
-        Write(ReadOverlay(bytes)).ShouldBe(written);
+        // A read-only record can't have been changed: it is written with the bytes it was read from
+        // (GameConstants.KeepUnchangedRecordBytes), not renumbered
+        Write(ReadOverlay(bytes)).ShouldBe(bytes);
     }
 
     [Fact]

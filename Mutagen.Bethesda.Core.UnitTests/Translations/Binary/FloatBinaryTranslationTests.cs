@@ -20,7 +20,7 @@ public class FloatBinaryTranslationTests
     private byte[] GetWriteArray(Action<FloatBinaryTranslation<MutagenFrame, MutagenWriter>, MutagenWriter> toDo)
     {
         var memStream = new MemoryStream();
-        using var writer = new MutagenWriter(memStream, GameConstants.SkyrimSE);
+        using var writer = new MutagenWriter(memStream, GameConstants.Fallout4);
         toDo(FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance, writer);
         memStream.Position = 0;
         return memStream.ToArray();
@@ -369,7 +369,7 @@ public class FloatBinaryTranslationTests
         var mutagenFrame = new MutagenFrame(
             new MutagenInterfaceReadStream(
                 new BinaryReadStream(memStream),
-                new ParsingMeta(GameConstants.SkyrimSE, ModKey.Null, SeparatedMasterPackage.EmptyNull)));
+                new ParsingMeta(GameConstants.Fallout4, ModKey.Null, SeparatedMasterPackage.EmptyNull)));
         return toDo(FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance, mutagenFrame);
     }
 

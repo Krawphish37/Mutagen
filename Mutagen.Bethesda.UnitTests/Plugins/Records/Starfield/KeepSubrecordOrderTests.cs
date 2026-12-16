@@ -34,11 +34,12 @@ public class KeepSubrecordOrderTests
     }
 
     [Fact]
-    public void OnlyStarfieldKeepsOrder()
+    public void OnlyStarfieldAndSkyrimKeepOrder()
     {
         GameConstants.Starfield.KeepSubrecordOrder.ShouldBeTrue();
         GameConstants.Fallout4.KeepSubrecordOrder.ShouldBeFalse();
-        GameConstants.SkyrimSE.KeepSubrecordOrder.ShouldBeFalse();
+        GameConstants.SkyrimSE.KeepSubrecordOrder.ShouldBeTrue();
+        GameConstants.SkyrimLE.KeepSubrecordOrder.ShouldBeTrue();
         GameConstants.Oblivion.KeepSubrecordOrder.ShouldBeFalse();
     }
 

@@ -26,8 +26,12 @@ public static class UnchangedRecordBytes
 /// Writing a record serializes it as usual. Then, when the result is not what was read:<br/>
 /// - A read-only record (an overlay) can't have been changed: the bytes it was read from are written.<br/>
 /// - Another record: the kept bytes are read again and serialized the same way. Where the record gives the same
-/// subrecord as that does, the subrecord is unchanged and its kept bytes are written; a subrecord that differs is
-/// written from the record. A changed subrecord is never written with its old content.<br/>
+/// subrecord as that does, the subrecord is taken as unchanged and its kept bytes are put in; a subrecord that
+/// differs is put in from the record. That mix is then read and serialized as well, and is written only if it gives
+/// exactly what the record gives; otherwise the record is written from its fields alone. (The kept and the written
+/// subrecords are matched by place. Where Mutagen writes repeated subrecords in another order than the file had
+/// them, a furniture's markers by number, the places don't match and the mix would put a change on the wrong
+/// entry: reading the mix back finds that.) So what is written always reads back as the record.<br/>
 /// Only when FormIDs mean the same in the file read and the file written (the read file's masters and itself are the
 /// first names of the written file's masters and itself).<br/>
 /// An overlay keeps nothing extra (it holds its bytes). A full import keeps a copy of each record's subrecords unless
@@ -52,7 +56,10 @@ internal static class ContentOriginals
         }
 
         /// <summary>The record as a file would hold it, uncompressed: to read it again</summary>
-        public byte[] RecordBytes(RecordType type)
+        public byte[] RecordBytes(RecordType type) => RecordBytes(type, Content);
+
+        /// <summary>A record with this record's header and other subrecords, as a file would hold it: to read it</summary>
+        public byte[] RecordBytes(RecordType type, ReadOnlyMemorySlice<byte> Content)
         {
             var major = Meta.Constants.MajorConstants;
             var bytes = new byte[major.TypeAndLengthLength + HeaderRest.Length + Content.Length];
@@ -177,12 +184,13 @@ internal static class ContentOriginals
     /// <param name="written">The record's subrecords as Mutagen writes them now</param>
     /// <param name="kept">The subrecords it was read with</param>
     /// <param name="unchangeable">The record is read-only (an overlay)</param>
-    /// <param name="again">Gives the subrecords Mutagen writes for the kept bytes read again; null if that can't be done</param>
+    /// <param name="again">Gives the subrecords Mutagen writes for subrecords read as this record's (null: the kept
+    /// ones); null if that can't be done</param>
     internal static void Write(
         ReadOnlySpan<byte> written,
         Holder kept,
         bool unchangeable,
-        Func<byte[]?> again,
+        Func<byte[]?, byte[]?> again,
         MutagenWriter writer)
     {
         var original = kept.Content.Span;
@@ -191,7 +199,7 @@ internal static class ContentOriginals
             writer.Write(original);
             return;
         }
-        var fromKept = again();
+        var fromKept = again(null);
         if (fromKept == null)
         {
             writer.Write(written);
@@ -224,11 +232,28 @@ internal static class ContentOriginals
                 return;
             }
         }
+        var mix = new byte[Math.Max(written.Length, original.Length) + written.Length];
+        int length = 0, taken = 0;
         for (int i = 0; i < w.Count; i++)
         {
             var now = written.Slice(w[i].Start, w[i].End - w[i].Start);
             var then = fromKept.AsSpan(a[i].Start, a[i].End - a[i].Start);
-            writer.Write(now.SequenceEqual(then) ? original.Slice(k[i].Start, k[i].End - k[i].Start) : now);
+            var keptOne = original.Slice(k[i].Start, k[i].End - k[i].Start);
+            bool same = now.SequenceEqual(then);
+            var put = same ? keptOne : now;
+            if (same && !keptOne.SequenceEqual(now)) taken++;
+            if (length + put.Length > mix.Length) Array.Resize(ref mix, (length + put.Length) * 2);
+            put.CopyTo(mix.AsSpan(length));
+            length += put.Length;
         }
+        if (taken == 0)
+        {
+            writer.Write(written);
+            return;
+        }
+        // The mix must read back as the record: Mutagen's reader and writer give for it what the record gives
+        var mixed = mix.AsSpan(0, length).ToArray();
+        var fromMix = again(mixed);
+        writer.Write(fromMix != null && written.SequenceEqual(fromMix) ? mixed : written);
     }
 }

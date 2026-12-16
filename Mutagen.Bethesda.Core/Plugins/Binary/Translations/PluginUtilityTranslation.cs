@@ -952,17 +952,19 @@ internal static class PluginUtilityTranslation
             ordered.GetBuffer().AsSpan(0, checked((int)ordered.Length)),
             kept,
             unchangeable,
-            () => WrittenFromKept(item, kept, writer, writerToUse, translationParams, type, writeRecordTypes, endMarker),
+            content => WrittenFromKept(item, kept, content, writer, writerToUse, translationParams, type, writeRecordTypes, endMarker),
             writerToUse);
     }
 
     /// <summary>
-    /// The subrecords Mutagen writes for a record's kept bytes: the bytes read again by the full import's reader into a
-    /// record of their own, and that record written the way <paramref name="item"/> is. Null when that can't be done.
+    /// The subrecords Mutagen writes for a record's kept bytes (or for <paramref name="content"/>, read as that
+    /// record's subrecords): the bytes read again by the full import's reader into a record of their own, and that
+    /// record written the way <paramref name="item"/> is. Null when that can't be done.
     /// </summary>
     private static byte[]? WrittenFromKept<TMajor>(
         TMajor item,
         ContentOriginals.Holder kept,
+        byte[]? content,
         MutagenWriter writer,
         MutagenWriter writerToUse,
         TypedWriteParams translationParams,
@@ -983,7 +985,8 @@ internal static class PluginUtilityTranslation
                 var formVersion = kept.Meta.FormVersion;
                 try
                 {
-                    again = creator(new MutagenFrame(new MutagenMemoryReadStream(kept.RecordBytes(recordType), kept.Meta)));
+                    again = creator(new MutagenFrame(new MutagenMemoryReadStream(
+                        content == null ? kept.RecordBytes(recordType) : kept.RecordBytes(recordType, content), kept.Meta)));
                 }
                 finally
                 {
