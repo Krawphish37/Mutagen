@@ -100,6 +100,8 @@ partial class CellBinaryCreateTranslation
             {
                 return;
             }
+            // Groups read with nothing in them are noted, so that they are written again (CellEmptyGroups)
+            var emptyGroups = groupMeta.ContentLength == 0 ? CellEmptyGroups.Kind.Children : CellEmptyGroups.Kind.None;
             var subFrame = frame.SpawnWithLength(groupMeta.ContentLength);
             while (!subFrame.Complete)
             {
@@ -109,6 +111,12 @@ partial class CellBinaryCreateTranslation
                     throw new ArgumentException();
                 }
                 GroupTypeEnum type = (GroupTypeEnum)persistGroupMeta.GroupType;
+                if (persistGroupMeta.ContentLength == 0)
+                {
+                    emptyGroups |= type == GroupTypeEnum.CellTemporaryChildren ? CellEmptyGroups.Kind.Temporary
+                        : type == GroupTypeEnum.CellPersistentChildren ? CellEmptyGroups.Kind.Persistent
+                        : CellEmptyGroups.Kind.None;
+                }
                 var itemFrame = frame.SpawnWithLength(persistGroupMeta.TotalLength);
                 switch (type)
                 {
@@ -126,6 +134,7 @@ partial class CellBinaryCreateTranslation
                         throw new NotImplementedException();
                 }
             }
+            CellEmptyGroups.Remember(obj, emptyGroups);
         }
         catch (Exception ex)
         {
@@ -288,10 +297,17 @@ partial class CellBinaryWriteTranslation
         {
             var navMeshes = obj.NavigationMeshes;
             var landscape = obj.Landscape;
-            if ((obj.Persistent?.Count ?? 0) == 0
-                && (obj.Temporary?.Count ?? 0) == 0
-                && navMeshes.Count == 0
-                && landscape == null) return;
+            // A group read with nothing in it is written again, empty (CellEmptyGroups)
+            var emptyGroups = CellEmptyGroups.Get(obj);
+            var writePersistent = obj.Persistent?.Count > 0
+                || (emptyGroups & CellEmptyGroups.Kind.Persistent) != 0;
+            var writeTemporary = obj.Temporary?.Count > 0
+                || navMeshes.Count > 0
+                || landscape != null
+                || (emptyGroups & CellEmptyGroups.Kind.Temporary) != 0;
+            if (!writePersistent
+                && !writeTemporary
+                && (emptyGroups & CellEmptyGroups.Kind.Children) == 0) return;
             using (HeaderExport.Header(writer, RecordTypes.GRUP, ObjectType.Group))
             {
                 FormKeyBinaryTranslation.Instance.Write(
@@ -300,7 +316,7 @@ partial class CellBinaryWriteTranslation
                 writer.Write((int)GroupTypeEnum.CellChildren);
                 writer.Write(obj.Timestamp);
                 writer.Write(obj.UnknownGroupData);
-                if (obj.Persistent?.Count > 0)
+                if (writePersistent)
                 {
                     using (HeaderExport.Header(writer, RecordTypes.GRUP, ObjectType.Group))
                     {
@@ -310,15 +326,16 @@ partial class CellBinaryWriteTranslation
                         writer.Write((int)GroupTypeEnum.CellPersistentChildren);
                         writer.Write(obj.PersistentTimestamp);
                         writer.Write(obj.PersistentUnknownGroupData);
-                        ListBinaryTranslation<IPlacedGetter>.Instance.Write(
-                            writer: writer,
-                            items: obj.Persistent,
-                            transl: WritePlaced);
+                        if (obj.Persistent != null)
+                        {
+                            ListBinaryTranslation<IPlacedGetter>.Instance.Write(
+                                writer: writer,
+                                items: obj.Persistent,
+                                transl: WritePlaced);
+                        }
                     }
                 }
-                if (obj.Temporary?.Count > 0
-                    || navMeshes.Count > 0
-                    || landscape != null)
+                if (writeTemporary)
                 {
                     using (HeaderExport.Header(writer, RecordTypes.GRUP, ObjectType.Group))
                     {
@@ -482,6 +499,8 @@ partial class CellBinaryOverlay
         {
             return;
         }
+        // Groups read with nothing in them are noted, so that they are written again (CellEmptyGroups)
+        var emptyGroups = groupMeta.ContentLength == 0 ? CellEmptyGroups.Kind.Children : CellEmptyGroups.Kind.None;
         this._grupData = stream.ReadMemory(checked((int)groupMeta.TotalLength));
         stream = new OverlayStream(this._grupData.Value, stream.MetaData);
         finalPos = stream.Length;
@@ -560,6 +579,12 @@ partial class CellBinaryOverlay
             }
 
             GroupTypeEnum type = (GroupTypeEnum)subGroupMeta.GroupType;
+            if (subGroupMeta.ContentLength == 0)
+            {
+                emptyGroups |= type == GroupTypeEnum.CellTemporaryChildren ? CellEmptyGroups.Kind.Temporary
+                    : type == GroupTypeEnum.CellPersistentChildren ? CellEmptyGroups.Kind.Persistent
+                    : CellEmptyGroups.Kind.None;
+            }
             switch (type)
             {
                 case GroupTypeEnum.CellPersistentChildren:
@@ -630,6 +655,7 @@ partial class CellBinaryOverlay
                     throw new NotImplementedException();
             }
         }
+        CellEmptyGroups.Remember(this, emptyGroups);
     }
 
     partial void FlagsCustomParse(OverlayStream stream, int finalPos, int offset)

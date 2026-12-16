@@ -341,7 +341,11 @@ public sealed record GameConstants
         pluginsFileInGameFolder: false,
         smallMasterFlag: 0x0000_0200,
         mediumMasterFlag: null,
-        encodings: new(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._1252));
+        encodings: new(NonTranslated: MutagenEncoding._1252, NonLocalized: MutagenEncoding._1252))
+    {
+        // Skyrim.esm holds float.Epsilon as a value (4 explosions' ISRadius: FXDragonFireExplosion, ...)
+        ExactFloats = true,
+    };
 
     public static readonly GameConstants EnderalLE = SkyrimLE with
     {
