@@ -79,6 +79,13 @@ public sealed record GameConstants
     /// </summary>
     public bool KeepSubrecordOrder { get; init; }
 
+    /// <summary>
+    /// Whether a record read from a file is written back with the bytes it was read with, subrecord by subrecord, where
+    /// it is unchanged. For games whose records hold values Mutagen's fields write in other bytes (a color stored as
+    /// floats, the bytes after a text's end in a fixed-length field). See ContentOriginals.
+    /// </summary>
+    public bool KeepUnchangedRecordBytes { get; init; }
+
     public bool UsesStrings => StringsLanguageFormat != null;
     
     public bool SeparateMasterLoadOrders { get; init; }
@@ -348,6 +355,9 @@ public sealed record GameConstants
         // Skyrim's own plugins hold a record type's subrecords in more than one order (REFR, ACHR, CELL), and
         // compressed records whose bytes another compressor wouldn't give again
         KeepSubrecordOrder = true,
+        // And values Mutagen's fields write in other bytes: float colors (XPRM, QNAM), the bytes after a LOD path's
+        // end (MNAM), a dialog topic's subtype number (DATA)
+        KeepUnchangedRecordBytes = true,
     };
 
     public static readonly GameConstants EnderalLE = SkyrimLE with

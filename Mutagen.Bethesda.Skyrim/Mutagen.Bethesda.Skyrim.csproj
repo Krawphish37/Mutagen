@@ -1610,7 +1610,7 @@
     <Compile Include="Records\Major Records\Cell.cs">
       <DependentUpon>Cell.xml</DependentUpon>
     </Compile>
-    <Compile Include="Records\Major Records\CellEmptyGroups.cs" />
+    <Compile Include="Records\Major Records\CellChildGroups.cs" />
     <Compile Include="Records\Major Records\CellGrid.cs">
       <DependentUpon>Cell.xml</DependentUpon>
     </Compile>

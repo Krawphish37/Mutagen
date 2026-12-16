@@ -100,8 +100,8 @@ partial class CellBinaryCreateTranslation
             {
                 return;
             }
-            // Groups read with nothing in them are noted, so that they are written again (CellEmptyGroups)
-            var emptyGroups = groupMeta.ContentLength == 0 ? CellEmptyGroups.Kind.Children : CellEmptyGroups.Kind.None;
+            // Groups read with nothing in them are noted, so that they are written again (EmptyChildGroups)
+            var emptyGroups = groupMeta.ContentLength == 0 ? EmptyChildGroups.Kind.Children : EmptyChildGroups.Kind.None;
             var subFrame = frame.SpawnWithLength(groupMeta.ContentLength);
             while (!subFrame.Complete)
             {
@@ -113,9 +113,9 @@ partial class CellBinaryCreateTranslation
                 GroupTypeEnum type = (GroupTypeEnum)persistGroupMeta.GroupType;
                 if (persistGroupMeta.ContentLength == 0)
                 {
-                    emptyGroups |= type == GroupTypeEnum.CellTemporaryChildren ? CellEmptyGroups.Kind.Temporary
-                        : type == GroupTypeEnum.CellPersistentChildren ? CellEmptyGroups.Kind.Persistent
-                        : CellEmptyGroups.Kind.None;
+                    emptyGroups |= type == GroupTypeEnum.CellTemporaryChildren ? EmptyChildGroups.Kind.Temporary
+                        : type == GroupTypeEnum.CellPersistentChildren ? EmptyChildGroups.Kind.Persistent
+                        : EmptyChildGroups.Kind.None;
                 }
                 var itemFrame = frame.SpawnWithLength(persistGroupMeta.TotalLength);
                 switch (type)
@@ -134,7 +134,7 @@ partial class CellBinaryCreateTranslation
                         throw new NotImplementedException();
                 }
             }
-            CellEmptyGroups.Remember(obj, emptyGroups);
+            EmptyChildGroups.Remember(obj, emptyGroups);
         }
         catch (Exception ex)
         {
@@ -240,10 +240,15 @@ partial class CellBinaryCreateTranslation
         }
         obj.TemporaryTimestamp = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.LastModifiedData);
         obj.TemporaryUnknownGroupData = BinaryPrimitives.ReadInt32LittleEndian(groupMeta.HeaderData.Slice(groupMeta.HeaderData.Length - 4));
+        // What each record of the group is, in order (CellTemporaryOrder)
+        var kinds = new List<byte>();
         var items = ListBinaryTranslation<IPlaced>.Instance.Parse(
             reader: frame,
             transl: (MutagenFrame r, RecordType header, [MaybeNullWhen(false)] out IPlaced placed) =>
             {
+                kinds.Add(header.TypeInt == RecordTypeInts.NAVM ? CellTemporaryOrder.Navmesh
+                    : header.TypeInt == RecordTypeInts.LAND ? CellTemporaryOrder.Landscape
+                    : CellTemporaryOrder.Placed);
                 switch (header.TypeInt)
                 {
                     case RecordTypeInts.ACHR:
@@ -286,6 +291,7 @@ partial class CellBinaryCreateTranslation
                 }
             });
         obj.Temporary.SetTo(new ExtendedList<IPlaced>(items));
+        CellTemporaryOrder.Remember(obj, kinds);
     }
 }
 
@@ -297,17 +303,17 @@ partial class CellBinaryWriteTranslation
         {
             var navMeshes = obj.NavigationMeshes;
             var landscape = obj.Landscape;
-            // A group read with nothing in it is written again, empty (CellEmptyGroups)
-            var emptyGroups = CellEmptyGroups.Get(obj);
+            // A group read with nothing in it is written again, empty (EmptyChildGroups)
+            var emptyGroups = EmptyChildGroups.Get(obj);
             var writePersistent = obj.Persistent?.Count > 0
-                || (emptyGroups & CellEmptyGroups.Kind.Persistent) != 0;
+                || (emptyGroups & EmptyChildGroups.Kind.Persistent) != 0;
             var writeTemporary = obj.Temporary?.Count > 0
                 || navMeshes.Count > 0
                 || landscape != null
-                || (emptyGroups & CellEmptyGroups.Kind.Temporary) != 0;
+                || (emptyGroups & EmptyChildGroups.Kind.Temporary) != 0;
             if (!writePersistent
                 && !writeTemporary
-                && (emptyGroups & CellEmptyGroups.Kind.Children) == 0) return;
+                && (emptyGroups & EmptyChildGroups.Kind.Children) == 0) return;
             using (HeaderExport.Header(writer, RecordTypes.GRUP, ObjectType.Group))
             {
                 FormKeyBinaryTranslation.Instance.Write(
@@ -345,17 +351,35 @@ partial class CellBinaryWriteTranslation
                         writer.Write((int)GroupTypeEnum.CellTemporaryChildren);
                         writer.Write(obj.TemporaryTimestamp);
                         writer.Write(obj.TemporaryUnknownGroupData);
-                        landscape?.WriteToBinary(writer);
-                        foreach (var navMesh in navMeshes)
+                        // In the order the group was read in, when that isn't Mutagen's (CellTemporaryOrder)
+                        var runs = CellTemporaryOrder.Get(obj, landscape != null, navMeshes.Count, obj.Temporary?.Count ?? 0);
+                        if (runs != null)
                         {
-                            navMesh.WriteToBinary(writer);
+                            int nextNavMesh = 0, nextPlaced = 0;
+                            foreach (var run in runs)
+                            {
+                                for (int i = 0; i < run.Count; i++)
+                                {
+                                    if (run.What == CellTemporaryOrder.Landscape) landscape!.WriteToBinary(writer);
+                                    else if (run.What == CellTemporaryOrder.Navmesh) navMeshes[nextNavMesh++].WriteToBinary(writer);
+                                    else WritePlaced(writer, obj.Temporary![nextPlaced++]);
+                                }
+                            }
                         }
-                        if (obj.Temporary != null)
+                        else
                         {
-                            ListBinaryTranslation<IPlacedGetter>.Instance.Write(
-                                writer: writer,
-                                items: obj.Temporary,
-                                transl: WritePlaced);
+                            landscape?.WriteToBinary(writer);
+                            foreach (var navMesh in navMeshes)
+                            {
+                                navMesh.WriteToBinary(writer);
+                            }
+                            if (obj.Temporary != null)
+                            {
+                                ListBinaryTranslation<IPlacedGetter>.Instance.Write(
+                                    writer: writer,
+                                    items: obj.Temporary,
+                                    transl: WritePlaced);
+                            }
                         }
                     }
                 }
@@ -460,6 +484,7 @@ partial class CellBinaryOverlay
             finalPos: finalPos,
             offset: offset);
         ret.FillSubrecordTypes(
+            majorReference: ret,
             stream: stream,
             finalPos: finalPos,
             offset: offset,
@@ -499,8 +524,8 @@ partial class CellBinaryOverlay
         {
             return;
         }
-        // Groups read with nothing in them are noted, so that they are written again (CellEmptyGroups)
-        var emptyGroups = groupMeta.ContentLength == 0 ? CellEmptyGroups.Kind.Children : CellEmptyGroups.Kind.None;
+        // Groups read with nothing in them are noted, so that they are written again (EmptyChildGroups)
+        var emptyGroups = groupMeta.ContentLength == 0 ? EmptyChildGroups.Kind.Children : EmptyChildGroups.Kind.None;
         this._grupData = stream.ReadMemory(checked((int)groupMeta.TotalLength));
         stream = new OverlayStream(this._grupData.Value, stream.MetaData);
         finalPos = stream.Length;
@@ -581,9 +606,9 @@ partial class CellBinaryOverlay
             GroupTypeEnum type = (GroupTypeEnum)subGroupMeta.GroupType;
             if (subGroupMeta.ContentLength == 0)
             {
-                emptyGroups |= type == GroupTypeEnum.CellTemporaryChildren ? CellEmptyGroups.Kind.Temporary
-                    : type == GroupTypeEnum.CellPersistentChildren ? CellEmptyGroups.Kind.Persistent
-                    : CellEmptyGroups.Kind.None;
+                emptyGroups |= type == GroupTypeEnum.CellTemporaryChildren ? EmptyChildGroups.Kind.Temporary
+                    : type == GroupTypeEnum.CellPersistentChildren ? EmptyChildGroups.Kind.Persistent
+                    : EmptyChildGroups.Kind.None;
             }
             switch (type)
             {
@@ -606,6 +631,8 @@ partial class CellBinaryOverlay
                 case GroupTypeEnum.CellTemporaryChildren:
                 {
                     this._temporaryLocation = checked((int)subGroupLocation);
+                    // What each record of the group is, in order (CellTemporaryOrder)
+                    var kinds = new List<byte>();
                     List<int> ret = new List<int>();
                     var subStartPos = stream.Position;
                     var endPos = stream.Position + subGroupMeta.ContentLength;
@@ -616,6 +643,7 @@ partial class CellBinaryOverlay
                         var recType = majorMeta.RecordType;
                         if (TypicalPlacedTypes.TriggeringRecordTypes.Contains(recType))
                         {
+                            kinds.Add(CellTemporaryOrder.Placed);
                             ret.Add(checked((int)(stream.Position - subStartPos)));
                             stream.Position += (int)majorMeta.TotalLength;
                         }
@@ -624,17 +652,23 @@ partial class CellBinaryOverlay
                             switch (recType.TypeInt)
                             {
                                 case RecordTypeInts.NAVM:
+                                {
+                                    var navMem = stream.RemainingMemory;
+                                    var navLocs = ParseRecordLocations(
+                                        stream: stream,
+                                        constants: _package.MetaData.Constants.MajorConstants,
+                                        trigger: recType,
+                                        skipHeader: false);
+                                    for (int i = 0; i < navLocs.Count; i++) kinds.Add(CellTemporaryOrder.Navmesh);
                                     this.NavigationMeshes = BinaryOverlayList.FactoryByArray<INavigationMeshGetter>(
-                                        mem: stream.RemainingMemory,
+                                        mem: navMem,
                                         package: _package,
                                         getter: (s, p) => NavigationMeshBinaryOverlay.NavigationMeshFactory(s, p),
-                                        locs: ParseRecordLocations(
-                                            stream: stream,
-                                            constants: _package.MetaData.Constants.MajorConstants,
-                                            trigger: recType,
-                                            skipHeader: false));
+                                        locs: navLocs);
                                     break;
+                                }
                                 case RecordTypeInts.LAND:
+                                    kinds.Add(CellTemporaryOrder.Landscape);
                                     _landscapeLocation = checked((int)stream.Position);
                                     stream.Position += (int)majorMeta.TotalLength;
                                     break;
@@ -649,13 +683,14 @@ partial class CellBinaryOverlay
                         getter: TypicalGetter,
                         typeGetter: TypicalType,
                         locs: ret.ToArray());
+                    CellTemporaryOrder.Remember(this, kinds);
                     break;
                 }
                 default:
                     throw new NotImplementedException();
             }
         }
-        CellEmptyGroups.Remember(this, emptyGroups);
+        EmptyChildGroups.Remember(this, emptyGroups);
     }
 
     partial void FlagsCustomParse(OverlayStream stream, int finalPos, int offset)

@@ -293,6 +293,8 @@ partial class DialogTopicBinaryCreateTranslation
             {
                 return;
             }
+            // A children group read with nothing in it is noted, so that it is written again (EmptyChildGroups)
+            EmptyChildGroups.Remember(obj, groupMeta.ContentLength == 0 ? EmptyChildGroups.Kind.Children : EmptyChildGroups.Kind.None);
             frame.Reader.Position += groupMeta.HeaderLength;
             obj.Responses.SetTo(ListBinaryTranslation<DialogResponses>.Instance.Parse(
                 reader: frame.SpawnWithLength(groupMeta.ContentLength),
@@ -382,8 +384,10 @@ partial class DialogTopicBinaryWriteTranslation
     {
         try
         {
-            if (obj.Responses is not { } resp
-                || resp.Count == 0)
+            var resp = (IReadOnlyList<IDialogResponsesGetter>?)obj.Responses ?? Array.Empty<IDialogResponsesGetter>();
+            // A children group read with nothing in it is written again, empty (EmptyChildGroups)
+            if (resp.Count == 0
+                && (EmptyChildGroups.Get(obj) & EmptyChildGroups.Kind.Children) == 0)
             {
                 return;
             }
@@ -430,6 +434,8 @@ partial class DialogTopicBinaryOverlay
             if (!stream.TryGetGroupHeader(out var groupMeta)) return;
             if (groupMeta.GroupType != (int)GroupTypeEnum.TopicChildren) return;
             this._grupData = stream.ReadMemory(checked((int)groupMeta.TotalLength));
+            // A children group read with nothing in it is noted, so that it is written again (EmptyChildGroups)
+            EmptyChildGroups.Remember(this, groupMeta.ContentLength == 0 ? EmptyChildGroups.Kind.Children : EmptyChildGroups.Kind.None);
             var formKey = FormKey.Factory(
                 _package.MetaData.MasterReferences, 
                 new FormID(BinaryPrimitives.ReadUInt32LittleEndian(groupMeta.ContainedRecordTypeData)),
