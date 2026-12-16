@@ -11,6 +11,7 @@ using Loqui.Internal;
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Oblivion.Internals;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Aspects;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -60,7 +61,7 @@ namespace Mutagen.Bethesda.Oblivion
         Skill? IBookDataGetter.Teaches => this.Teaches;
         #endregion
         #region Value
-        public Single Value { get; set; } = default(Single);
+        public UInt32 Value { get; set; } = default(UInt32);
         #endregion
         #region Weight
         public Single Weight { get; set; } = default(Single);
@@ -513,18 +514,20 @@ namespace Mutagen.Bethesda.Oblivion
     #region Interface
     public partial interface IBookData :
         IBookDataGetter,
-        ILoquiObjectSetter<IBookData>
+        ILoquiObjectSetter<IBookData>,
+        IWeightValue
     {
         new Book.BookFlag Flags { get; set; }
         new Skill? Teaches { get; set; }
-        new Single Value { get; set; }
+        new UInt32 Value { get; set; }
         new Single Weight { get; set; }
     }
 
     public partial interface IBookDataGetter :
         ILoquiObject,
         IBinaryItem,
-        ILoquiObject<IBookDataGetter>
+        ILoquiObject<IBookDataGetter>,
+        IWeightValueGetter
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonInstance();
@@ -535,7 +538,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => BookData_Registration.Instance;
         Book.BookFlag Flags { get; }
         Skill? Teaches { get; }
-        Single Value { get; }
+        UInt32 Value { get; }
         Single Weight { get; }
 
     }
@@ -797,7 +800,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Flags = default(Book.BookFlag);
             item.Teaches = default;
-            item.Value = default(Single);
+            item.Value = default(UInt32);
             item.Weight = default(Single);
         }
         
@@ -854,7 +857,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Flags = item.Flags == rhs.Flags;
             ret.Teaches = item.Teaches == rhs.Teaches;
-            ret.Value = item.Value.EqualsWithin(rhs.Value);
+            ret.Value = item.Value == rhs.Value;
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
         }
         
@@ -936,7 +939,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)BookData_FieldIndex.Value) ?? true))
             {
-                if (!lhs.Value.EqualsWithin(rhs.Value)) return false;
+                if (lhs.Value != rhs.Value) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)BookData_FieldIndex.Weight) ?? true))
             {
@@ -1135,9 +1138,7 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 ((int?)item.Teaches) ?? -1,
                 length: 1);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.Value);
+            writer.Write(item.Value);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Weight);
@@ -1193,7 +1194,7 @@ namespace Mutagen.Bethesda.Oblivion
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
-            item.Value = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            item.Value = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Weight");
             item.Weight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1275,7 +1276,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
         }
         #endregion
-        public Single Value => _structData.Slice(0x2, 0x4).Float();
+        public UInt32 Value => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x2, 0x4));
         public Single Weight => _structData.Slice(0x6, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -1534,16 +1534,12 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            PercentBinaryTranslation.Write(
+            LeveledSpellBinaryWriteTranslation.WriteBinaryChanceNone(
                 writer: writer,
-                item: item.ChanceNone,
-                integerType: FloatIntegerType.ByteHundred,
-                header: translationParams.ConvertToCustom(RecordTypes.LVLD));
-            EnumBinaryTranslation<LeveledFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.Flags,
-                length: 1,
-                header: translationParams.ConvertToCustom(RecordTypes.LVLF));
+                item: item);
+            LeveledSpellBinaryWriteTranslation.WriteBinaryFlags(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ILeveledSpellEntryGetter>.Instance.Write(
                 writer: writer,
                 items: item.Entries,
@@ -1555,6 +1551,32 @@ namespace Mutagen.Bethesda.Oblivion
                         writer: subWriter,
                         translationParams: conv);
                 });
+        }
+
+        public static partial void WriteBinaryChanceNoneCustom(
+            MutagenWriter writer,
+            ILeveledSpellGetter item);
+
+        public static void WriteBinaryChanceNone(
+            MutagenWriter writer,
+            ILeveledSpellGetter item)
+        {
+            WriteBinaryChanceNoneCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            ILeveledSpellGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            ILeveledSpellGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1625,21 +1647,21 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.LVLD:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChanceNone", true);
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ChanceNone = PercentBinaryTranslation.Parse(
-                        reader: frame,
-                        integerType: FloatIntegerType.ByteHundred);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ChanceNone");
+                    LeveledSpellBinaryCreateTranslation.FillBinaryChanceNoneCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LeveledSpell_FieldIndex.ChanceNone;
                 }
                 case RecordTypeInts.LVLF:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = EnumBinaryTranslation<LeveledFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+                    LeveledSpellBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)LeveledSpell_FieldIndex.Flags;
                 }
@@ -1666,6 +1688,16 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryChanceNoneCustom(
+            MutagenFrame frame,
+            ILeveledSpellInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            ILeveledSpellInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1715,12 +1747,20 @@ namespace Mutagen.Bethesda.Oblivion
 
 
         #region ChanceNone
-        private int? _ChanceNoneLocation;
-        public Percent? ChanceNone => _ChanceNoneLocation.HasValue ? PercentBinaryTranslation.GetPercent(HeaderTranslation.ExtractSubrecordMemory(_recordData, _ChanceNoneLocation.Value, _package.MetaData.Constants), FloatIntegerType.ByteHundred) : default(Percent?);
+        partial void ChanceNoneCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial Percent? GetChanceNoneCustom();
+        public Percent? ChanceNone => GetChanceNoneCustom();
         #endregion
         #region Flags
-        private int? _FlagsLocation;
-        public LeveledFlag? Flags => EnumBinaryTranslation<LeveledFlag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 1);
+        partial void FlagsCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial LeveledFlag? GetFlagsCustom();
+        public LeveledFlag? Flags => GetFlagsCustom();
         #endregion
         public IReadOnlyList<ILeveledSpellEntryGetter> Entries { get; private set; } = [];
         partial void CustomFactoryEnd(
@@ -1794,12 +1834,18 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.LVLD:
                 {
-                    _ChanceNoneLocation = (stream.Position - offset);
+                    ChanceNoneCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)LeveledSpell_FieldIndex.ChanceNone;
                 }
                 case RecordTypeInts.LVLF:
                 {
-                    _FlagsLocation = (stream.Position - offset);
+                    FlagsCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)LeveledSpell_FieldIndex.Flags;
                 }
                 case RecordTypeInts.LVLO:

@@ -84,6 +84,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - AlchemicalApparatusData
 - AmmunitionData
 - ArmorData
+- BookData
 - ClothingData
 - KeyData
 - LightData
@@ -117,6 +118,8 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 ### Book
 - IModeled
 - INamed
+### BookData
+- IWeightValue
 ### Cell
 - INamed
 ### Class

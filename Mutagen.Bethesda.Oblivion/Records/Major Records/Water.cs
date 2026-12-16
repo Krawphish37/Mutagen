@@ -1,3 +1,4 @@
+using Mutagen.Bethesda.Oblivion.Internals;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -14,46 +15,33 @@ public partial class Water
     }
 }
 
+// The data ends early in older records (2, 42, 62 or 86 bytes), and its last 2 bytes are the damage in every length
 partial class WaterDataBinaryCreateTranslation
 {
-    public static partial void FillBinaryOddExtraBytesCustom(MutagenFrame frame, IWaterData item)
+    private static void Last(MutagenFrame frame, IWaterData item)
     {
-        if (frame.Remaining == 2)
-        {
-            frame.Position += 2;
-        }
+        if (frame.Remaining == 2) item.Damage = frame.ReadUInt16();
     }
 
-    public static partial void FillBinaryBloodCustomLogicCustom(MutagenFrame frame, IWaterData item)
-    {
-        if (frame.Remaining == 2)
-        {
-            frame.Position += 2;
-        }
-    }
+    public static partial void FillBinaryOddExtraBytesCustom(MutagenFrame frame, IWaterData item) => Last(frame, item);
 
-    public static partial void FillBinaryOilCustomLogicCustom(MutagenFrame frame, IWaterData item)
-    {
-        if (frame.Remaining == 2)
-        {
-            frame.Position += 2;
-        }
-    }
+    public static partial void FillBinaryBloodCustomLogicCustom(MutagenFrame frame, IWaterData item) => Last(frame, item);
+
+    public static partial void FillBinaryOilCustomLogicCustom(MutagenFrame frame, IWaterData item) => Last(frame, item);
 }
 
 partial class WaterDataBinaryWriteTranslation
 {
-    public static partial void WriteBinaryBloodCustomLogicCustom(MutagenWriter writer, IWaterDataGetter item)
+    private static void Last(MutagenWriter writer, IWaterDataGetter item, WaterData.VersioningBreaks end)
     {
+        if (item.Versioning.HasFlag(end)) writer.Write(item.Damage);
     }
 
-    public static partial void WriteBinaryOddExtraBytesCustom(MutagenWriter writer, IWaterDataGetter item)
-    {
-    }
+    public static partial void WriteBinaryBloodCustomLogicCustom(MutagenWriter writer, IWaterDataGetter item) => Last(writer, item, WaterData.VersioningBreaks.Break1);
 
-    public static partial void WriteBinaryOilCustomLogicCustom(MutagenWriter writer, IWaterDataGetter item)
-    {
-    }
+    public static partial void WriteBinaryOilCustomLogicCustom(MutagenWriter writer, IWaterDataGetter item) => Last(writer, item, WaterData.VersioningBreaks.Break2);
+
+    public static partial void WriteBinaryOddExtraBytesCustom(MutagenWriter writer, IWaterDataGetter item) => Last(writer, item, WaterData.VersioningBreaks.Break3);
 }
 
 partial class WaterBinaryCreateTranslation
@@ -66,7 +54,8 @@ partial class WaterBinaryCreateTranslation
         {
             return new WaterData()
             {
-                Versioning = WaterData.VersioningBreaks.Break0
+                Versioning = WaterData.VersioningBreaks.Break0,
+                Damage = frame.ReadSubrecord().AsUInt16()
             };
         }
         else
@@ -86,6 +75,11 @@ partial class WaterBinaryWriteTranslation
     public static partial void WriteBinaryDataCustom(MutagenWriter writer, IWaterGetter item)
     {
         if (item.Data is not { } data) return;
+        if (data.Versioning.HasFlag(WaterData.VersioningBreaks.Break0))
+        {
+            using (HeaderExport.Subrecord(writer, RecordTypes.DATA)) writer.Write(data.Damage);
+            return;
+        }
         data.WriteToBinary(writer);
     }
 }

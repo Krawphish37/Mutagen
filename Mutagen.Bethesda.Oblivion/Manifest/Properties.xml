@@ -131,7 +131,7 @@
   <Object name="BookData" objType="Subrecord" recordTypes="DATA">
     <Property name="Flags" type="Book.BookFlag" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
     <Property name="Teaches" type="Skill" field="Enum" nullable="true" binary="Normal" offset="1" length="1" />
-    <Property name="Value" type="Single" field="Float" nullable="false" binary="Normal" offset="2" length="4" />
+    <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="2" length="4" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" offset="6" length="4" />
   </Object>
   <Object name="Cell" baseClass="OblivionMajorRecord" objType="Record" recordTypes="CELL" customBinaryEnd="Normal">
@@ -722,8 +722,8 @@
     <Property name="LayerNumber" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="6" length="2" />
   </Object>
   <Object name="LeveledCreature" baseClass="OblivionMajorRecord" objType="Record" recordTypes="LVLC">
-    <Property name="ChanceNone" type="Percent" field="Percent" nullable="true" binary="Normal" subrecords="LVLD" />
-    <Property name="Flags" type="LeveledFlag" field="Enum" nullable="true" binary="Normal" subrecords="LVLF" />
+    <Property name="ChanceNone" type="Percent" field="Percent" nullable="true" binary="Custom" subrecords="LVLD" reader="ChanceNone" />
+    <Property name="Flags" type="LeveledFlag" field="Enum" nullable="true" binary="Custom" subrecords="LVLF" reader="Flags" />
     <Property name="Entries" type="ExtendedList&lt;LeveledCreatureEntry&gt;" field="List" nullable="false" binary="Normal" subrecords="LVLO" />
     <Property name="Script" type="IFormLinkNullable&lt;IScriptGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SCRI" />
     <Property name="Template" type="IFormLinkNullable&lt;INpcRecordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
@@ -736,8 +736,8 @@
     <Property name="Unknown2" type="Int16" field="Int16" nullable="true" binary="Normal" offset="10" length="2" />
   </Object>
   <Object name="LeveledItem" baseClass="OblivionMajorRecord" objType="Record" recordTypes="LVLI">
-    <Property name="ChanceNone" type="Percent" field="Percent" nullable="true" binary="Normal" subrecords="LVLD" />
-    <Property name="Flags" type="LeveledFlag" field="Enum" nullable="true" binary="Normal" subrecords="LVLF" />
+    <Property name="ChanceNone" type="Percent" field="Percent" nullable="true" binary="Custom" subrecords="LVLD" reader="ChanceNone" />
+    <Property name="Flags" type="LeveledFlag" field="Enum" nullable="true" binary="Custom" subrecords="LVLF" reader="Flags" />
     <Property name="Entries" type="ExtendedList&lt;LeveledItemEntry&gt;" field="List" nullable="false" binary="Normal" subrecords="LVLO" />
     <Step name="Vestigial" subrecords="DATA" />
   </Object>
@@ -749,8 +749,8 @@
     <Property name="Unknown2" type="Int16" field="Int16" nullable="true" binary="Normal" offset="10" length="2" />
   </Object>
   <Object name="LeveledSpell" baseClass="OblivionMajorRecord" objType="Record" recordTypes="LVSP">
-    <Property name="ChanceNone" type="Percent" field="Percent" nullable="true" binary="Normal" subrecords="LVLD" />
-    <Property name="Flags" type="LeveledFlag" field="Enum" nullable="true" binary="Normal" subrecords="LVLF" />
+    <Property name="ChanceNone" type="Percent" field="Percent" nullable="true" binary="Custom" subrecords="LVLD" reader="ChanceNone" />
+    <Property name="Flags" type="LeveledFlag" field="Enum" nullable="true" binary="Custom" subrecords="LVLF" reader="Flags" />
     <Property name="Entries" type="ExtendedList&lt;LeveledSpellEntry&gt;" field="List" nullable="false" binary="Normal" subrecords="LVLO" />
   </Object>
   <Object name="LeveledSpellEntry" objType="Subrecord" recordTypes="LVLO">

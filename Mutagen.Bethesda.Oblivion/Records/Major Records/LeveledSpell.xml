@@ -2,8 +2,8 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="LeveledSpell" objType="Record" recordType="LVSP" baseClass="OblivionMajorRecord">
     <Fields>
-      <Percent name="ChanceNone" recordType="LVLD" integerType="ByteHundred" />
-      <Enum name="Flags" enumName="LeveledFlag" byteLength="1" recordType="LVLF" />
+      <Percent name="ChanceNone" recordType="LVLD" integerType="ByteHundred" binary="Custom" />
+      <Enum name="Flags" enumName="LeveledFlag" byteLength="1" recordType="LVLF" binary="Custom" />
       <RefList name="Entries" refName="LeveledSpellEntry" />
     </Fields>
     <LinkInterface>ISpellRecord</LinkInterface>

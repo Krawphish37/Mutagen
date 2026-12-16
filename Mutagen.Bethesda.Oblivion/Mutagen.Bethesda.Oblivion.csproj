@@ -226,6 +226,7 @@
     <Compile Include="Records\Major Records\IdleAnimation.cs">
       <DependentUpon>IdleAnimation.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\LeveledListChance.cs" />
     <Compile Include="Records\Major Records\LeveledItem.cs">
       <DependentUpon>LeveledItem.xml</DependentUpon>
     </Compile>
