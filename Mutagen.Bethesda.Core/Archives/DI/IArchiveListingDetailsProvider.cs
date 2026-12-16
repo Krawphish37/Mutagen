@@ -1,4 +1,7 @@
-﻿using Mutagen.Bethesda.Plugins;
+﻿using System.IO.Abstractions;
+using Mutagen.Bethesda.Environments.DI;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Order.DI;
 using Noggog;
 
@@ -27,12 +30,19 @@ public class CachedArchiveListingDetailsProvider : IArchiveListingDetailsProvide
     public CachedArchiveListingDetailsProvider(
         ILoadOrderListingsProvider listingsProvider,
         IGetArchiveIniListings getArchiveIniListings,
-        IArchiveNameFromModKeyProvider archiveNameFromModKeyProvider)
+        IArchiveNameFromModKeyProvider archiveNameFromModKeyProvider,
+        IFileSystem fileSystem,
+        IGameReleaseContext gameReleaseContext,
+        IDataDirectoryProvider dataDirectoryProvider)
     {
         _getArchiveIniListings = getArchiveIniListings;
         _payload = new Lazy<Payload>(() =>
         {
             var ini = new List<FileName>(_getArchiveIniListings.TryGet().EmptyIfNull());
+            if (ini.Count == 0)
+            {
+                ini.AddRange(DefaultIniListings(fileSystem, gameReleaseContext, dataDirectoryProvider));
+            }
             var listed = new List<FileName>(
                 listingsProvider.Get()
                     .Where(x => x.Enabled)
@@ -46,6 +56,32 @@ public class CachedArchiveListingDetailsProvider : IArchiveListingDetailsProvide
                 AllSet = listed.And(ini).ToHashSet(),
             };
         });
+    }
+
+    /// <summary>
+    /// The archives the game's own default ini lists ("Skyrim_Default.ini" beside the Data folder), for a PC whose
+    /// user ini isn't there or lists none: the game hasn't been started on it yet, and it writes the user ini from
+    /// this file when it is. Without it no archive counts as the game's, and the texts of Dawnguard.esm (in
+    /// Skyrim - Interface.bsa) are found by no plugin but Skyrim.esm. Empty when the game has no such file.
+    /// </summary>
+    private IEnumerable<FileName> DefaultIniListings(
+        IFileSystem fileSystem,
+        IGameReleaseContext gameReleaseContext,
+        IDataDirectoryProvider dataDirectoryProvider)
+    {
+        string? gameFolder;
+        try
+        {
+            gameFolder = Path.GetDirectoryName(dataDirectoryProvider.Path.Path.TrimEnd('\\', '/'));
+        }
+        catch (Exception e) when (e is DirectoryNotFoundException or InvalidOperationException or ArgumentException)
+        {
+            // No data folder is known
+            return [];
+        }
+        if (string.IsNullOrEmpty(gameFolder)) return [];
+        var path = Path.Combine(gameFolder, $"{GameConstants.Get(gameReleaseContext.Release).IniName}_Default.ini");
+        return fileSystem.File.Exists(path) ? _getArchiveIniListings.Get(new FilePath(path)) : [];
     }
 
     private IReadOnlyDictionary<FileName, int> Priority(IEnumerable<FileName> e)
