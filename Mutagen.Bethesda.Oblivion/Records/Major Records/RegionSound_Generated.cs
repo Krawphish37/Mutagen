@@ -66,8 +66,7 @@ namespace Mutagen.Bethesda.Oblivion
         public RegionSound.Flag Flags { get; set; } = default(RegionSound.Flag);
         #endregion
         #region Chance
-        public Single Chance { get; set; } = default(Single);
-        public static RangeFloat Chance_Range = new RangeFloat(0f, 100f);
+        public UInt32 Chance { get; set; } = default(UInt32);
         #endregion
 
         #region To String
@@ -497,7 +496,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new IFormLink<ISoundGetter> Sound { get; set; }
         new RegionSound.Flag Flags { get; set; }
-        new Single Chance { get; set; }
+        new UInt32 Chance { get; set; }
     }
 
     public partial interface IRegionSoundGetter :
@@ -515,7 +514,7 @@ namespace Mutagen.Bethesda.Oblivion
         static ILoquiRegistration StaticRegistration => RegionSound_Registration.Instance;
         IFormLinkGetter<ISoundGetter> Sound { get; }
         RegionSound.Flag Flags { get; }
-        Single Chance { get; }
+        UInt32 Chance { get; }
 
     }
 
@@ -768,7 +767,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Sound.Clear();
             item.Flags = default(RegionSound.Flag);
-            item.Chance = default(Single);
+            item.Chance = default(UInt32);
         }
         
         #region Mutagen
@@ -821,7 +820,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Sound = item.Sound.Equals(rhs.Sound);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.Chance = item.Chance.EqualsWithin(rhs.Chance);
+            ret.Chance = item.Chance == rhs.Chance;
         }
         
         public string Print(
@@ -897,7 +896,7 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionSound_FieldIndex.Chance) ?? true))
             {
-                if (!lhs.Chance.EqualsWithin(rhs.Chance)) return false;
+                if (lhs.Chance != rhs.Chance) return false;
             }
             return true;
         }
@@ -1082,9 +1081,7 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Flags,
                 length: 4);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.Chance);
+            writer.Write(item.Chance);
         }
 
         public void Write(
@@ -1127,7 +1124,7 @@ namespace Mutagen.Bethesda.Oblivion
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Chance");
-            item.Chance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            item.Chance = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1197,7 +1194,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         public IFormLinkGetter<ISoundGetter> Sound => FormLinkBinaryTranslation.Instance.OverlayFactory<ISoundGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public RegionSound.Flag Flags => (RegionSound.Flag)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
-        public Single Chance => _structData.Slice(0x8, 0x4).Float();
+        public UInt32 Chance => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

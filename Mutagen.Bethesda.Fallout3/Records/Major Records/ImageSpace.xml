@@ -20,7 +20,7 @@
           <Float name="HdrGrassDimmer" />
           <Float name="HdrTreeDimmer" />
           <Float name="HdrSkinDimmer">
-            <Versioning formVersion="10" action="Add" />
+            <Versioning formVersion="14" action="Add" />
           </Float>
           <Float name="BloomBlurRadius" />
           <Float name="BloomAlphaMultInterior" />

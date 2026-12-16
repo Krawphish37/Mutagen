@@ -20,8 +20,8 @@
         </Fields>
       </Gendered>
       <UInt8 name="DefaultHairColor" recordType="CNAM" />
-      <Int32 name="FaceGenMainClamp" recordType="PNAM" nullable="True" />
-      <Int32 name="FaceGenFaceClamp" recordType="UNAM" nullable="True" />
+      <Float name="FaceGenMainClamp" recordType="PNAM" nullable="True" />
+      <Float name="FaceGenFaceClamp" recordType="UNAM" nullable="True" />
       <Gendered name="RaceStats" recordType="ATTR">
         <Fields>
           <RefDirect refName="RaceStats" />
@@ -53,7 +53,7 @@
       <RefDirect name="SkillBoost4" refName="SkillBoost" />
       <RefDirect name="SkillBoost5" refName="SkillBoost" />
       <RefDirect name="SkillBoost6" refName="SkillBoost" />
-      <Int32 name="Unused" />
+      <Int16 name="Unused" />
       <Gendered name="Height">
         <Fields>
           <Float />
@@ -64,7 +64,7 @@
           <Float />
         </Fields>
       </Gendered>
-      <Enum name="Flags" enumName="Race.Flag" byteLength="2" />
+      <Enum name="Flags" enumName="Race.Flag" byteLength="4" />
     </Fields>
   </Object>
   <Object name="SkillBoost" objType="Subrecord">

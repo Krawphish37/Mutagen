@@ -50,6 +50,7 @@
         <Interface>IPlaced</Interface>
       </RefList>
     </Fields>
+    <LinkInterface>IPlace</LinkInterface>
   </Object>
   <Object name="CellLighting" recordType="XCLL" objType="Subrecord">
     <Fields>

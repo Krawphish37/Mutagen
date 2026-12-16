@@ -1885,6 +1885,23 @@ namespace Mutagen.Bethesda.Oblivion
                         subItem.Remove(keys, type, throwIfUnknown: false);
                     }
                     break;
+                case "IPlace":
+                case "IPlaceGetter":
+                    foreach (var subItem in obj.SubCells)
+                    {
+                        subItem.Remove(keys, type, throwIfUnknown: false);
+                    }
+                    {
+                        if (obj.TopCell is {} TopCellitem)
+                        {
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                            if (keys.Contains(TopCellitem.FormKey))
+                            {
+                                obj.TopCell = null;
+                            }
+                        }
+                    }
+                    break;
                 case "IPlaced":
                 case "IPlacedGetter":
                     {

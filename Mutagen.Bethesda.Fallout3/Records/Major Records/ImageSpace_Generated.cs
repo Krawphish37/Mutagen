@@ -3342,7 +3342,7 @@ namespace Mutagen.Bethesda.Fallout3
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.HdrTreeDimmer);
-                if (writer.MetaData.FormVersion!.Value >= 10)
+                if (writer.MetaData.FormVersion!.Value >= 14)
                 {
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
@@ -3555,12 +3555,12 @@ namespace Mutagen.Bethesda.Fallout3
                     item.HdrTreeDimmer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 10)) ValuePositionRecorder.Field(dataFrame, "HdrSkinDimmer");
-                    if (frame.MetaData.FormVersion!.Value >= 10)
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 14)) ValuePositionRecorder.Field(dataFrame, "HdrSkinDimmer");
+                    if (frame.MetaData.FormVersion!.Value >= 14)
                     {
                         item.HdrSkinDimmer = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
-                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 10)) ValuePositionRecorder.End(dataFrame);
+                    if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 14)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BloomBlurRadius");
                     item.BloomBlurRadius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
@@ -3799,9 +3799,9 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region HdrSkinDimmer
         private int _HdrSkinDimmerLocation => _DNAMLocation!.Value.Min + 0x38;
-        private bool _HdrSkinDimmer_IsSet => _DNAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 10 && _DNAMLocation!.Value.Max - _HdrSkinDimmerLocation + 1 >= 4;
+        private bool _HdrSkinDimmer_IsSet => _DNAMLocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 14 && _DNAMLocation!.Value.Max - _HdrSkinDimmerLocation + 1 >= 4;
         public Single HdrSkinDimmer => _HdrSkinDimmer_IsSet ? _recordData.Slice(_HdrSkinDimmerLocation, 4).Float() : default(Single);
-        int HdrSkinDimmerVersioningOffset => _package.FormVersion!.FormVersion!.Value < 10 ? -4 : 0;
+        int HdrSkinDimmerVersioningOffset => _package.FormVersion!.FormVersion!.Value < 14 ? -4 : 0;
         #endregion
         #region BloomBlurRadius
         private int _BloomBlurRadiusLocation => _DNAMLocation!.Value.Min + HdrSkinDimmerVersioningOffset + 0x3C;

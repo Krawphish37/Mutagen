@@ -132,14 +132,14 @@ namespace Mutagen.Bethesda.Oblivion
         Byte? IRaceGetter.DefaultHairColor => this.DefaultHairColor;
         #endregion
         #region FaceGenMainClamp
-        public Int32? FaceGenMainClamp { get; set; }
+        public Single? FaceGenMainClamp { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IRaceGetter.FaceGenMainClamp => this.FaceGenMainClamp;
+        Single? IRaceGetter.FaceGenMainClamp => this.FaceGenMainClamp;
         #endregion
         #region FaceGenFaceClamp
-        public Int32? FaceGenFaceClamp { get; set; }
+        public Single? FaceGenFaceClamp { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IRaceGetter.FaceGenFaceClamp => this.FaceGenFaceClamp;
+        Single? IRaceGetter.FaceGenFaceClamp => this.FaceGenFaceClamp;
         #endregion
         #region RaceStats
         public IGenderedItem<RaceStats>? RaceStats { get; set; }
@@ -1482,8 +1482,8 @@ namespace Mutagen.Bethesda.Oblivion
         new IGenderedItem<IFormLinkGetter<IRaceGetter>>? Voices { get; set; }
         new IGenderedItem<IFormLinkGetter<IHairGetter>>? DefaultHair { get; set; }
         new Byte? DefaultHairColor { get; set; }
-        new Int32? FaceGenMainClamp { get; set; }
-        new Int32? FaceGenFaceClamp { get; set; }
+        new Single? FaceGenMainClamp { get; set; }
+        new Single? FaceGenFaceClamp { get; set; }
         new IGenderedItem<RaceStats>? RaceStats { get; set; }
         new ExtendedList<FacePartItem> FaceData { get; }
         new IGenderedItem<BodyData?>? BodyData { get; set; }
@@ -1529,8 +1529,8 @@ namespace Mutagen.Bethesda.Oblivion
         IGenderedItemGetter<IFormLinkGetter<IRaceGetter>>? Voices { get; }
         IGenderedItemGetter<IFormLinkGetter<IHairGetter>>? DefaultHair { get; }
         Byte? DefaultHairColor { get; }
-        Int32? FaceGenMainClamp { get; }
-        Int32? FaceGenFaceClamp { get; }
+        Single? FaceGenMainClamp { get; }
+        Single? FaceGenFaceClamp { get; }
         IGenderedItemGetter<IRaceStatsGetter>? RaceStats { get; }
         IReadOnlyList<IFacePartItemGetter> FaceData { get; }
         IGenderedItemGetter<IBodyDataGetter?>? BodyData { get; }
@@ -1977,8 +1977,8 @@ namespace Mutagen.Bethesda.Oblivion
                 maskGetter: (l, r, i) => EqualityComparer<IFormLinkGetter<IHairGetter>>.Default.Equals(l, r),
                 include: include);
             ret.DefaultHairColor = item.DefaultHairColor == rhs.DefaultHairColor;
-            ret.FaceGenMainClamp = item.FaceGenMainClamp == rhs.FaceGenMainClamp;
-            ret.FaceGenFaceClamp = item.FaceGenFaceClamp == rhs.FaceGenFaceClamp;
+            ret.FaceGenMainClamp = item.FaceGenMainClamp.EqualsWithin(rhs.FaceGenMainClamp);
+            ret.FaceGenFaceClamp = item.FaceGenFaceClamp.EqualsWithin(rhs.FaceGenFaceClamp);
             ret.RaceStats = GenderedItem.EqualityMaskHelper(
                 lhs: item.RaceStats,
                 rhs: rhs.RaceStats,
@@ -2280,11 +2280,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FaceGenMainClamp) ?? true))
             {
-                if (lhs.FaceGenMainClamp != rhs.FaceGenMainClamp) return false;
+                if (!lhs.FaceGenMainClamp.EqualsWithin(rhs.FaceGenMainClamp)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.FaceGenFaceClamp) ?? true))
             {
-                if (lhs.FaceGenFaceClamp != rhs.FaceGenFaceClamp) return false;
+                if (!lhs.FaceGenFaceClamp.EqualsWithin(rhs.FaceGenFaceClamp)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Race_FieldIndex.RaceStats) ?? true))
             {
@@ -3109,11 +3109,11 @@ namespace Mutagen.Bethesda.Oblivion
                 writer: writer,
                 item: item.DefaultHairColor,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.FaceGenMainClamp,
                 header: translationParams.ConvertToCustom(RecordTypes.PNAM));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.FaceGenFaceClamp,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM));
@@ -3340,7 +3340,7 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FaceGenMainClamp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FaceGenMainClamp = frame.ReadInt32();
+                    item.FaceGenMainClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FaceGenMainClamp;
                 }
@@ -3348,7 +3348,7 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FaceGenFaceClamp");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FaceGenFaceClamp = frame.ReadInt32();
+                    item.FaceGenFaceClamp = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.FaceGenFaceClamp;
                 }
@@ -3542,11 +3542,11 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
         #region FaceGenMainClamp
         private int? _FaceGenMainClampLocation;
-        public Int32? FaceGenMainClamp => _FaceGenMainClampLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FaceGenMainClampLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        public Single? FaceGenMainClamp => _FaceGenMainClampLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FaceGenMainClampLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region FaceGenFaceClamp
         private int? _FaceGenFaceClampLocation;
-        public Int32? FaceGenFaceClamp => _FaceGenFaceClampLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _FaceGenFaceClampLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        public Single? FaceGenFaceClamp => _FaceGenFaceClampLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FaceGenFaceClampLocation.Value, _package.MetaData.Constants).Float() : default(Single?);
         #endregion
         #region RaceStats
         private int? _RaceStatsLocation;

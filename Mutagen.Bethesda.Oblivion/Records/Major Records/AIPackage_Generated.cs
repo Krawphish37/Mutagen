@@ -1055,6 +1055,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             base.RemapLinks(obj, mapping);
             obj.Location?.RemapLinks(mapping);
+            obj.Target?.RemapLinks(mapping);
             obj.Conditions.RemapLinks(mapping);
         }
         
@@ -1400,6 +1401,13 @@ namespace Mutagen.Bethesda.Oblivion
             if (obj.Location is {} LocationItems)
             {
                 foreach (var item in LocationItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            if (obj.Target is {} TargetItems)
+            {
+                foreach (var item in TargetItems.EnumerateFormLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }

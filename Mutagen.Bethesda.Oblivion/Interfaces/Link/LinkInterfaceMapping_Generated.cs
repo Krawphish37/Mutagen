@@ -82,6 +82,7 @@ internal class OblivionLinkInterfaceMapping : IInterfaceMapping
             true,
             new ILoquiRegistration[]
             {
+                Cell_Registration.Instance,
                 Worldspace_Registration.Instance,
             },
             new InterfaceMappingTypes(

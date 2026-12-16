@@ -2424,10 +2424,10 @@
     <Property name="SkillBoost4" type="SkillBoost" field="Loqui" nullable="false" binary="Normal" offset="8" length="2" />
     <Property name="SkillBoost5" type="SkillBoost" field="Loqui" nullable="false" binary="Normal" offset="10" length="2" />
     <Property name="SkillBoost6" type="SkillBoost" field="Loqui" nullable="false" binary="Normal" offset="12" length="2" />
-    <Property name="Unused" type="Int32" field="Int32" nullable="false" binary="Normal" offset="14" length="4" />
-    <Property name="Height" type="IGenderedItem&lt;Single&gt;" field="Gendered" nullable="false" binary="Normal" offset="18" length="8" />
-    <Property name="Weight" type="IGenderedItem&lt;Single&gt;" field="Gendered" nullable="false" binary="Normal" offset="26" length="8" />
-    <Property name="Flags" type="Race.Flag" field="Enum" nullable="false" binary="Normal" offset="34" length="2" />
+    <Property name="Unused" type="Int16" field="Int16" nullable="false" binary="Normal" offset="14" length="2" />
+    <Property name="Height" type="IGenderedItem&lt;Single&gt;" field="Gendered" nullable="false" binary="Normal" offset="16" length="8" />
+    <Property name="Weight" type="IGenderedItem&lt;Single&gt;" field="Gendered" nullable="false" binary="Normal" offset="24" length="8" />
+    <Property name="Flags" type="Race.Flag" field="Enum" nullable="false" binary="Normal" offset="32" length="4" />
   </Object>
   <Object name="RaceRelation" objType="Subrecord" recordTypes="XNAM">
     <Property name="Race" type="IFormLink&lt;IRaceGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
