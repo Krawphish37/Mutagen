@@ -146,6 +146,7 @@ public static class GameSettingUtility
     /// <summary>
     /// Takes a span aligned to a major record, and attempts to locate the game setting type.
     /// Will throw if the span is misaligned or doesn't start at a valid major record header.
+    /// A record with no content at all gives <see cref="GameSettingType.Int"/>.
     /// </summary>
     /// <param name="span">Data beginning at the start of a major record</param>
     /// <param name="meta">Game meta information to use in parsing</param>
@@ -153,6 +154,12 @@ public static class GameSettingUtility
     public static GetResponse<GameSettingType> GetGameSettingType(ReadOnlyMemorySlice<byte> span, GameConstants meta)
     {
         var majorMeta = meta.MajorRecord(span);
+        // A compressed game setting (none in the games' own files; a tool can write one) holds its subrecords compressed
+        if (majorMeta.IsCompressed) majorMeta = majorMeta.Decompress(out _);
+        // A game setting with no content at all (one flagged deleted is written that way) has no name to take its type
+        // from. The game passes over a game setting whose first subrecord is not its name. It is read as a whole-number
+        // setting with no name and no value, which is written back with no content.
+        if (majorMeta.Content.Length == 0) return GetResponse<GameSettingType>.Succeed(GameSettingType.Int);
         var edidFrame = majorMeta.FindSubrecord(RecordTypes.EDID);
         var edid = edidFrame.AsString(MutagenEncoding._1252);
         if (edid.Length == 0)
