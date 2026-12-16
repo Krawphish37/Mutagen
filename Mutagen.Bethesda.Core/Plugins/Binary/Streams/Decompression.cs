@@ -17,10 +17,25 @@ public static class Decompression
         return buf;
     }
     
+    /// <summary>
+    /// Unpacks a record's compressed content. Content that unpacks whole but ends in a wrong checksum is taken as it
+    /// unpacks: FalloutNV.esm holds one such record (LAND 00150FC0, all 4,385 bytes of its three subrecords there, the 4
+    /// checksum bytes after them wrong), and the game loads it. Content that doesn't unpack to the length the record
+    /// states still throws.
+    /// </summary>
     public static void Decompress(ReadOnlyMemorySlice<byte> bytes, Span<byte> destination)
     {
-        using var stream = new ZLibStream(new ByteMemorySliceStream(bytes), CompressionMode.Decompress);
-        stream.ReadExactly(destination);
+        try
+        {
+            using var stream = new ZLibStream(new ByteMemorySliceStream(bytes), CompressionMode.Decompress);
+            stream.ReadExactly(destination);
+        }
+        catch (InvalidDataException) when (bytes.Length > 2)
+        {
+            // The same bytes without the 2-byte header and the checksum's say
+            using var stream = new DeflateStream(new ByteMemorySliceStream(bytes.Slice(2)), CompressionMode.Decompress);
+            stream.ReadExactly(destination);
+        }
     }
 
     internal static ReadOnlyMemorySlice<byte> DecompressMajorRecordSpan(ReadOnlyMemorySlice<byte> slice, GameConstants meta)
