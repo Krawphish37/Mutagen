@@ -578,6 +578,14 @@ internal static class PluginUtilityTranslation
 
             var len = checked((int)groupHeader.ContentLength);
             var finalPos = frame.Position + groupHeader.TotalLength;
+            if (len == 0 && frame.MetaData.Constants.KeepUnchangedRecordBytes)
+            {
+                // An empty top-level group holds nothing to read, and is written back from its header as noted above.
+                // Read into its record type's group, its header would replace the one of a group of the same type
+                // that holds records (Skyrim.esm: two HAZD groups, the second empty)
+                frame.Position = finalPos;
+                continue;
+            }
 
             var parsed = fillTyped(
                 record: record,
@@ -988,13 +996,18 @@ internal static class PluginUtilityTranslation
             return null;
         }
         if (again is not TMajor typed || again.GetType() != item.GetType()) return null;
-        var writerFormVersion = writer.MetaData.FormVersion;
+        // Written only to compare: a text isn't given a place in the string files a second time (OnlyAsk). A text
+        // that kept the ID it was read with gives that ID again; any other gives 0, so its subrecord differs from
+        // the record's own and is written from the record.
+        var meta = writerToUse.MetaData;
+        var writerFormVersion = meta.FormVersion;
         try
         {
-            writer.MetaData.FormVersion = typed.FormVersion;
+            meta.FormVersion = typed.FormVersion;
+            Mutagen.Bethesda.Strings.StringsWriter.OnlyAsk = true;
             using var rented = RecordBuffer.Rent();
             var buffer = rented.Stream;
-            using (var bufferWriter = new MutagenWriter(buffer, writerToUse.MetaData, dispose: false))
+            using (var bufferWriter = new MutagenWriter(buffer, meta, dispose: false))
             {
                 writeRecordTypes(typed, bufferWriter, translationParams);
                 MajorRecordUnknownSubrecords.Write(typed, writer, bufferWriter);
@@ -1010,7 +1023,7 @@ internal static class PluginUtilityTranslation
                 if (ownForms != null) Mutagen.Bethesda.Plugins.Masters.OwnFormIdForms.Restore(written, ownForms, writerToUse);
             }
             using var result = new MemoryStream();
-            using (var resultWriter = new MutagenWriter(result, writerToUse.MetaData, dispose: false))
+            using (var resultWriter = new MutagenWriter(result, meta, dispose: false))
             {
                 if (!writer.MetaData.Constants.KeepSubrecordOrder
                     || !SubrecordOrder.TryGet(typed, out var order)
@@ -1023,7 +1036,8 @@ internal static class PluginUtilityTranslation
         }
         finally
         {
-            writer.MetaData.FormVersion = writerFormVersion;
+            Mutagen.Bethesda.Strings.StringsWriter.OnlyAsk = false;
+            meta.FormVersion = writerFormVersion;
         }
     }
 

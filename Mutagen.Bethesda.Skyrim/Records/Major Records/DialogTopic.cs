@@ -267,6 +267,42 @@ public partial class DialogTopic
         _subtypeLookup.TryGetValue(subtype, out var found) ? found.Category : null;
 }
 
+/// <summary>
+/// Keeps the number a dialog topic's response counter (TIFC) held in the file. Mutagen writes the counter from the
+/// number of responses; the game's own plugins hold topics whose counter says another number (Skyrim.esm,
+/// Dawnguard.esm, Dragonborn.esm: 223 topics). The number read is written back while the topic holds as many
+/// responses as it was read with; after that, the number of responses. A copy of the topic doesn't take it over.
+/// </summary>
+internal static class TopicResponseCounts
+{
+    private sealed class Entry
+    {
+        public int Stored;
+        // The responses the topic was read with: 0 until its children group is read
+        public int Responses;
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, Entry> Counts = new();
+
+    internal static void Stored(object topic, int? stored)
+    {
+        if (stored == null) Counts.Remove(topic);
+        else Counts.AddOrUpdate(topic, new Entry { Stored = stored.Value });
+    }
+
+    /// <summary>The topic's children group was read, with this many responses</summary>
+    internal static void ReadWith(object topic, int count)
+    {
+        if (Counts.TryGetValue(topic, out var entry)) entry.Responses = count;
+    }
+
+    internal static int? Get(object topic, int responses)
+    {
+        if (!Counts.TryGetValue(topic, out var entry)) return null;
+        return entry.Responses == responses ? entry.Stored : null;
+    }
+}
+
 partial class DialogTopicBinaryCreateTranslation
 {
     public static partial void CustomBinaryEndImport(MutagenFrame frame, IDialogTopicInternal obj)
@@ -304,6 +340,7 @@ partial class DialogTopicBinaryCreateTranslation
                         frame: r,
                         item: out listItem);
                 }));
+            TopicResponseCounts.ReadWith(obj, obj.Responses.Count);
         }
         catch (Exception ex)
         {
@@ -335,8 +372,10 @@ partial class DialogTopicBinaryCreateTranslation
 
     public static partial ParseResult FillBinaryResponseCountCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)
     {
-        // Skip counter
-        frame.ReadSubrecord();
+        // The counter isn't a field: it is written from the number of responses. The number the file held is noted,
+        // to write it back while the topic holds as many responses as it was read with (TopicResponseCounts)
+        var counter = frame.ReadSubrecord();
+        TopicResponseCounts.Stored(item, counter.Content.Length == 4 ? BinaryPrimitives.ReadInt32LittleEndian(counter.Content) : null);
         return null;
     }
 }
@@ -363,20 +402,11 @@ partial class DialogTopicBinaryWriteTranslation
 
     public static partial void WriteBinaryResponseCountCustom(MutagenWriter writer, IDialogTopicGetter item)
     {
-        if (item.Responses is not { } resp
-            || resp.Count == 0)
+        var count = ((IReadOnlyList<IDialogResponsesGetter>?)item.Responses)?.Count ?? 0;
+        using (HeaderExport.Subrecord(writer, RecordTypes.TIFC))
         {
-            using (HeaderExport.Subrecord(writer, RecordTypes.TIFC))
-            {
-                writer.WriteZeros(4);
-            }
-        }
-        else
-        {
-            using (HeaderExport.Subrecord(writer, RecordTypes.TIFC))
-            {
-                writer.Write(resp.Count);
-            }
+            // The number the file held, while the topic holds as many responses as it was read with
+            writer.Write(TopicResponseCounts.Get(item, count) ?? count);
         }
     }
 
@@ -456,6 +486,7 @@ partial class DialogTopicBinaryOverlay
                     trigger: DialogResponses_Registration.TriggeringRecordType,
                     constants: stream.MetaData.Constants.MajorConstants,
                     skipHeader: false));
+            TopicResponseCounts.ReadWith(this, this.Responses.Count);
         }
         catch (Exception ex)
         {
@@ -466,6 +497,8 @@ partial class DialogTopicBinaryOverlay
 
     public partial ParseResult ResponseCountCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
     {
+        var counter = _package.MetaData.Constants.Subrecord(stream.RemainingMemory);
+        TopicResponseCounts.Stored(this, counter.Content.Length == 4 ? BinaryPrimitives.ReadInt32LittleEndian(counter.Content) : null);
         return null;
     }
 

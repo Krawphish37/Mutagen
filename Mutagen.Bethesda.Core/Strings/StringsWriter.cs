@@ -25,6 +25,16 @@ public sealed class StringsWriter : IDisposable
     private uint _index = 0;
     private readonly object _indexLock = new();
     private readonly HashSet<uint> _usedIndices = new();
+    // The IDs given out here to new texts (NextIndex), as against the ones texts were read with
+    private readonly HashSet<uint> _newIndices = new();
+
+    /// <summary>
+    /// While set on a thread, registering a text there changes nothing: it answers the ID the text was read with if
+    /// that ID is kept for exactly this text, and 0 otherwise. Used to write a record a second time for a comparison
+    /// (ContentOriginals) without a second entry in the string files.
+    /// </summary>
+    [ThreadStatic]
+    internal static bool OnlyAsk;
     private readonly Dictionary<(StringsSource Source, uint Key), ValueTuple<Language, string, uint>[]> _keptStrings = new();
     // The tables the plugin's own strings were read from (TryRegisterOriginalKey): a table whose strings are as they
     // were read is written back as it was read, and one that changed keeps the bytes of the strings that did not
@@ -48,6 +58,20 @@ public sealed class StringsWriter : IDisposable
 
     public uint Register(ITranslatedStringGetter str, StringsSource source)
     {
+        if (OnlyAsk)
+        {
+            if (str is not TranslatedString { StringsKey: { } readKey } read
+                || read.StringsSource != source
+                || read.StringsMod != ModKey)
+            {
+                return 0;
+            }
+            var asked = str.Select(x => new ValueTuple<Language, string, uint>(x.Key, x.Value, readKey)).ToArray();
+            lock (_indexLock)
+            {
+                return _keptStrings.TryGetValue((source, readKey), out var kept) && kept.SequenceEqual(asked) ? readKey : 0;
+            }
+        }
         if (TryRegisterOriginalKey(str, source, out var key))
         {
             return key;
@@ -116,7 +140,9 @@ public sealed class StringsWriter : IDisposable
                 key = originalKey;
                 return true;
             }
-            if (!_usedIndices.Add(originalKey)) return false;
+            // An ID given to a new text is taken. One another of the plugin's three tables holds isn't: the game's own
+            // files use one ID in two tables (Skyrim.esm: 0x12 in both STRINGS and ILSTRINGS), each table is its own
+            if (!_usedIndices.Add(originalKey) && _newIndices.Contains(originalKey)) return false;
             _keptStrings[(source, originalKey)] = entries;
         }
         // A key that holds no text in any language stays as it was, pointing at nothing
@@ -138,15 +164,54 @@ public sealed class StringsWriter : IDisposable
         return true;
     }
 
+    // The IDs the plugin's own tables hold, as they were read: a new text isn't given one of them. Without this a
+    // new text took ID 1, 2, ... and each text that had that ID in the file, written later, was given another one
+    // (Skyrim.esm with one new armor name: thousands of other texts renumbered).
+    private HashSet<uint>? _originalIds;
+
+    private HashSet<uint> OriginalIds()
+    {
+        if (_originalIds != null) return _originalIds;
+        var ids = new HashSet<uint>();
+        if (_original == null && !_originalLooked)
+        {
+            _originalLooked = true;
+            _original = StringsFolderLookupOverlay.ReopenLastRead(ModKey);
+        }
+        if (_original != null)
+        {
+            foreach (var source in new[] { StringsSource.Normal, StringsSource.IL, StringsSource.DL })
+            {
+                foreach (var item in _original.Get(source).Values)
+                {
+                    try
+                    {
+                        if (item.StringsLookup.Value is StringsLookupOverlay table)
+                        {
+                            foreach (var id in table.Locations.Keys) ids.Add(id);
+                        }
+                    }
+                    catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
+                    {
+                        // A table that can't be opened now holds no ID to keep free
+                    }
+                }
+            }
+        }
+        return _originalIds = ids;
+    }
+
     private uint NextIndex()
     {
         lock (_indexLock)
         {
+            var originalIds = OriginalIds();
             do
             {
                 _index = checked(_index + 1);
             }
-            while (!_usedIndices.Add(_index));
+            while (originalIds.Contains(_index) || !_usedIndices.Add(_index));
+            _newIndices.Add(_index);
             return _index;
         }
     }
