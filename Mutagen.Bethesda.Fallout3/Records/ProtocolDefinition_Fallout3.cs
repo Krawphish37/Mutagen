@@ -95,7 +95,6 @@ internal class ProtocolDefinition_Fallout3 : IProtocolRegistration
             EncounterZone_Registration.Instance,
             Explosion_Registration.Instance,
             ExtraData_Registration.Instance,
-            Eye_Registration.Instance,
             Eyes_Registration.Instance,
             FaceGenData_Registration.Instance,
             Faction_Registration.Instance,

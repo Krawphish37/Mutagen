@@ -117,6 +117,9 @@ namespace Mutagen.Bethesda.Fallout3
         #region RunOnType
         public Condition.RunOn RunOnType { get; set; } = default(Condition.RunOn);
         #endregion
+        #region ReferenceUnused
+        public Int32 ReferenceUnused { get; set; } = default(Int32);
+        #endregion
         #region Reference
         private readonly IFormLink<IPlacedGetter> _Reference = new FormLink<IPlacedGetter>();
         public IFormLink<IPlacedGetter> Reference
@@ -178,6 +181,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.SecondParameter = initialValue;
                 this.SecondParameterRecord = initialValue;
                 this.RunOnType = initialValue;
+                this.ReferenceUnused = initialValue;
                 this.Reference = initialValue;
             }
 
@@ -194,6 +198,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem SecondParameter,
                 TItem SecondParameterRecord,
                 TItem RunOnType,
+                TItem ReferenceUnused,
                 TItem Reference)
             {
                 this.Versioning = Versioning;
@@ -208,6 +213,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.SecondParameter = SecondParameter;
                 this.SecondParameterRecord = SecondParameterRecord;
                 this.RunOnType = RunOnType;
+                this.ReferenceUnused = ReferenceUnused;
                 this.Reference = Reference;
             }
 
@@ -232,6 +238,7 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem SecondParameter;
             public TItem SecondParameterRecord;
             public TItem RunOnType;
+            public TItem ReferenceUnused;
             public TItem Reference;
             #endregion
 
@@ -257,6 +264,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.SecondParameter, rhs.SecondParameter)) return false;
                 if (!object.Equals(this.SecondParameterRecord, rhs.SecondParameterRecord)) return false;
                 if (!object.Equals(this.RunOnType, rhs.RunOnType)) return false;
+                if (!object.Equals(this.ReferenceUnused, rhs.ReferenceUnused)) return false;
                 if (!object.Equals(this.Reference, rhs.Reference)) return false;
                 return true;
             }
@@ -275,6 +283,7 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.SecondParameter);
                 hash.Add(this.SecondParameterRecord);
                 hash.Add(this.RunOnType);
+                hash.Add(this.ReferenceUnused);
                 hash.Add(this.Reference);
                 return hash.ToHashCode();
             }
@@ -296,6 +305,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.SecondParameter)) return false;
                 if (!eval(this.SecondParameterRecord)) return false;
                 if (!eval(this.RunOnType)) return false;
+                if (!eval(this.ReferenceUnused)) return false;
                 if (!eval(this.Reference)) return false;
                 return true;
             }
@@ -316,6 +326,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.SecondParameter)) return true;
                 if (eval(this.SecondParameterRecord)) return true;
                 if (eval(this.RunOnType)) return true;
+                if (eval(this.ReferenceUnused)) return true;
                 if (eval(this.Reference)) return true;
                 return false;
             }
@@ -343,6 +354,7 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.SecondParameter = eval(this.SecondParameter);
                 obj.SecondParameterRecord = eval(this.SecondParameterRecord);
                 obj.RunOnType = eval(this.RunOnType);
+                obj.ReferenceUnused = eval(this.ReferenceUnused);
                 obj.Reference = eval(this.Reference);
             }
             #endregion
@@ -410,6 +422,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(RunOnType, "RunOnType");
                     }
+                    if (printMask?.ReferenceUnused ?? true)
+                    {
+                        sb.AppendItem(ReferenceUnused, "ReferenceUnused");
+                    }
                     if (printMask?.Reference ?? true)
                     {
                         sb.AppendItem(Reference, "Reference");
@@ -450,6 +466,7 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? SecondParameter;
             public Exception? SecondParameterRecord;
             public Exception? RunOnType;
+            public Exception? ReferenceUnused;
             public Exception? Reference;
             #endregion
 
@@ -483,6 +500,8 @@ namespace Mutagen.Bethesda.Fallout3
                         return SecondParameterRecord;
                     case Condition_FieldIndex.RunOnType:
                         return RunOnType;
+                    case Condition_FieldIndex.ReferenceUnused:
+                        return ReferenceUnused;
                     case Condition_FieldIndex.Reference:
                         return Reference;
                     default:
@@ -530,6 +549,9 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Condition_FieldIndex.RunOnType:
                         this.RunOnType = ex;
+                        break;
+                    case Condition_FieldIndex.ReferenceUnused:
+                        this.ReferenceUnused = ex;
                         break;
                     case Condition_FieldIndex.Reference:
                         this.Reference = ex;
@@ -580,6 +602,9 @@ namespace Mutagen.Bethesda.Fallout3
                     case Condition_FieldIndex.RunOnType:
                         this.RunOnType = (Exception?)obj;
                         break;
+                    case Condition_FieldIndex.ReferenceUnused:
+                        this.ReferenceUnused = (Exception?)obj;
+                        break;
                     case Condition_FieldIndex.Reference:
                         this.Reference = (Exception?)obj;
                         break;
@@ -603,6 +628,7 @@ namespace Mutagen.Bethesda.Fallout3
                 if (SecondParameter != null) return true;
                 if (SecondParameterRecord != null) return true;
                 if (RunOnType != null) return true;
+                if (ReferenceUnused != null) return true;
                 if (Reference != null) return true;
                 return false;
             }
@@ -666,6 +692,9 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(RunOnType, "RunOnType");
                 }
                 {
+                    sb.AppendItem(ReferenceUnused, "ReferenceUnused");
+                }
+                {
                     sb.AppendItem(Reference, "Reference");
                 }
             }
@@ -688,6 +717,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.SecondParameter = this.SecondParameter.Combine(rhs.SecondParameter);
                 ret.SecondParameterRecord = this.SecondParameterRecord.Combine(rhs.SecondParameterRecord);
                 ret.RunOnType = this.RunOnType.Combine(rhs.RunOnType);
+                ret.ReferenceUnused = this.ReferenceUnused.Combine(rhs.ReferenceUnused);
                 ret.Reference = this.Reference.Combine(rhs.Reference);
                 return ret;
             }
@@ -724,6 +754,7 @@ namespace Mutagen.Bethesda.Fallout3
             public bool SecondParameter;
             public bool SecondParameterRecord;
             public bool RunOnType;
+            public bool ReferenceUnused;
             public bool Reference;
             #endregion
 
@@ -746,6 +777,7 @@ namespace Mutagen.Bethesda.Fallout3
                 this.SecondParameter = defaultOn;
                 this.SecondParameterRecord = defaultOn;
                 this.RunOnType = defaultOn;
+                this.ReferenceUnused = defaultOn;
                 this.Reference = defaultOn;
             }
 
@@ -774,6 +806,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((SecondParameter, null));
                 ret.Add((SecondParameterRecord, null));
                 ret.Add((RunOnType, null));
+                ret.Add((ReferenceUnused, null));
                 ret.Add((Reference, null));
             }
 
@@ -871,6 +904,7 @@ namespace Mutagen.Bethesda.Fallout3
         new Int32 SecondParameter { get; set; }
         new IFormLink<IFallout3MajorRecordGetter> SecondParameterRecord { get; set; }
         new Condition.RunOn RunOnType { get; set; }
+        new Int32 ReferenceUnused { get; set; }
         new IFormLink<IPlacedGetter> Reference { get; set; }
     }
 
@@ -899,6 +933,7 @@ namespace Mutagen.Bethesda.Fallout3
         Int32 SecondParameter { get; }
         IFormLinkGetter<IFallout3MajorRecordGetter> SecondParameterRecord { get; }
         Condition.RunOn RunOnType { get; }
+        Int32 ReferenceUnused { get; }
         IFormLinkGetter<IPlacedGetter> Reference { get; }
 
     }
@@ -1081,7 +1116,8 @@ namespace Mutagen.Bethesda.Fallout3
         SecondParameter = 9,
         SecondParameterRecord = 10,
         RunOnType = 11,
-        Reference = 12,
+        ReferenceUnused = 12,
+        Reference = 13,
     }
     #endregion
 
@@ -1092,9 +1128,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 13;
+        public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 13;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(Condition.Mask<>);
 
@@ -1179,6 +1215,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.SecondParameter = default(Int32);
             item.SecondParameterRecord.Clear();
             item.RunOnType = default(Condition.RunOn);
+            item.ReferenceUnused = default(Int32);
             item.Reference.Clear();
         }
         
@@ -1251,6 +1288,7 @@ namespace Mutagen.Bethesda.Fallout3
             ret.SecondParameter = item.SecondParameter == rhs.SecondParameter;
             ret.SecondParameterRecord = item.SecondParameterRecord.Equals(rhs.SecondParameterRecord);
             ret.RunOnType = item.RunOnType == rhs.RunOnType;
+            ret.ReferenceUnused = item.ReferenceUnused == rhs.ReferenceUnused;
             ret.Reference = item.Reference.Equals(rhs.Reference);
         }
         
@@ -1344,6 +1382,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.RunOnType, "RunOnType");
             }
+            if (printMask?.ReferenceUnused ?? true)
+            {
+                sb.AppendItem(item.ReferenceUnused, "ReferenceUnused");
+            }
             if (printMask?.Reference ?? true)
             {
                 sb.AppendItem(item.Reference.FormKey, "Reference");
@@ -1405,6 +1447,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.RunOnType != rhs.RunOnType) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.ReferenceUnused) ?? true))
+            {
+                if (lhs.ReferenceUnused != rhs.ReferenceUnused) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.Reference) ?? true))
             {
                 if (!lhs.Reference.Equals(rhs.Reference)) return false;
@@ -1427,6 +1473,7 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.SecondParameter);
             hash.Add(item.SecondParameterRecord);
             hash.Add(item.RunOnType);
+            hash.Add(item.ReferenceUnused);
             hash.Add(item.Reference);
             return hash.ToHashCode();
         }
@@ -1516,6 +1563,10 @@ namespace Mutagen.Bethesda.Fallout3
                 item.RunOnType = rhs.RunOnType;
             }
             if (rhs.Versioning.HasFlag(Condition.VersioningBreaks.Break1)) return;
+            if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.ReferenceUnused) ?? true))
+            {
+                item.ReferenceUnused = rhs.ReferenceUnused;
+            }
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.Reference) ?? true))
             {
                 item.Reference.SetTo(rhs.Reference.FormKey);
@@ -1671,9 +1722,9 @@ namespace Mutagen.Bethesda.Fallout3
                     length: 4);
                 if (!item.Versioning.HasFlag(Condition.VersioningBreaks.Break1))
                 {
-                    FormLinkBinaryTranslation.Instance.Write(
+                    ConditionBinaryWriteTranslation.WriteBinaryReference(
                         writer: writer,
-                        item: item.Reference);
+                        item: item);
                 }
             }
         }
@@ -1726,6 +1777,19 @@ namespace Mutagen.Bethesda.Fallout3
             IConditionGetter item)
         {
             WriteBinarySecondParameterCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryReferenceCustom(
+            MutagenWriter writer,
+            IConditionGetter item);
+
+        public static void WriteBinaryReference(
+            MutagenWriter writer,
+            IConditionGetter item)
+        {
+            WriteBinaryReferenceCustom(
                 writer: writer,
                 item: item);
         }
@@ -1811,8 +1875,10 @@ namespace Mutagen.Bethesda.Fallout3
                 item.Versioning |= Condition.VersioningBreaks.Break1;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reference");
-            item.Reference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Reference");
+            ConditionBinaryCreateTranslation.FillBinaryReferenceCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1829,6 +1895,10 @@ namespace Mutagen.Bethesda.Fallout3
             ICondition item);
 
         public static partial void FillBinarySecondParameterCustom(
+            MutagenFrame frame,
+            ICondition item);
+
+        public static partial void FillBinaryReferenceCustom(
             MutagenFrame frame,
             ICondition item);
 
@@ -1906,20 +1976,21 @@ namespace Mutagen.Bethesda.Fallout3
         #region ComparisonValue
         public partial Single GetComparisonValueCustom(int location);
         public Single ComparisonValue => GetComparisonValueCustom(location: 0x4);
-        protected int ComparisonValueEndingPos;
-        partial void CustomComparisonValueEndPos();
         #endregion
-        public Condition.FunctionEnum Function => (Condition.FunctionEnum)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ComparisonValueEndingPos, 0x4));
+        public Condition.FunctionEnum Function => (Condition.FunctionEnum)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         #region FirstParameter
         public partial Int32 GetFirstParameterCustom(int location);
-        public Int32 FirstParameter => GetFirstParameterCustom(location: ComparisonValueEndingPos + 0x4);
+        public Int32 FirstParameter => GetFirstParameterCustom(location: 0xC);
         #endregion
         #region SecondParameter
         public partial Int32 GetSecondParameterCustom(int location);
-        public Int32 SecondParameter => GetSecondParameterCustom(location: ComparisonValueEndingPos + 0x8);
+        public Int32 SecondParameter => GetSecondParameterCustom(location: 0x10);
         #endregion
-        public Condition.RunOn RunOnType => _structData.Span.Length <= ComparisonValueEndingPos + 0xC ? default(Condition.RunOn) : (Condition.RunOn)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ComparisonValueEndingPos + 0xC, 0x4));
-        public IFormLinkGetter<IPlacedGetter> Reference => _structData.Length <= ComparisonValueEndingPos + 0x10 ? FormLink<IPlacedGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(ComparisonValueEndingPos + 0x10, 0x4));
+        public Condition.RunOn RunOnType => _structData.Span.Length <= 0x14 ? default(Condition.RunOn) : (Condition.RunOn)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x14, 0x4));
+        #region Reference
+        public partial IFormLinkGetter<IPlacedGetter> GetReferenceCustom(int location);
+        public IFormLinkGetter<IPlacedGetter> Reference => GetReferenceCustom(location: 0x18);
+        #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1945,17 +2016,17 @@ namespace Mutagen.Bethesda.Fallout3
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
+                length: 0x1C,
                 memoryPair: out var memoryPair,
-                offset: out var offset,
-                finalPos: out var finalPos);
+                offset: out var offset);
             var ret = new ConditionBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            if (ret._structData.Length <= ret.ComparisonValueEndingPos + 0xC)
+            if (ret._structData.Length <= 0x14)
             {
                 ret.Versioning |= Condition.VersioningBreaks.Break0;
             }
-            if (ret._structData.Length <= ret.ComparisonValueEndingPos + 0x10)
+            if (ret._structData.Length <= 0x18)
             {
                 ret.Versioning |= Condition.VersioningBreaks.Break1;
             }

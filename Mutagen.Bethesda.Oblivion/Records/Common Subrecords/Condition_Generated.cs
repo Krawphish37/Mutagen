@@ -1768,19 +1768,17 @@ namespace Mutagen.Bethesda.Oblivion
         #region ComparisonValue
         public partial Single GetComparisonValueCustom(int location);
         public Single ComparisonValue => GetComparisonValueCustom(location: 0x4);
-        protected int ComparisonValueEndingPos;
-        partial void CustomComparisonValueEndPos();
         #endregion
-        public Function Function => (Function)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ComparisonValueEndingPos, 0x4));
+        public Function Function => (Function)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         #region FirstParameter
         public partial Int32 GetFirstParameterCustom(int location);
-        public Int32 FirstParameter => GetFirstParameterCustom(location: ComparisonValueEndingPos + 0x4);
+        public Int32 FirstParameter => GetFirstParameterCustom(location: 0xC);
         #endregion
         #region SecondParameter
         public partial Int32 GetSecondParameterCustom(int location);
-        public Int32 SecondParameter => GetSecondParameterCustom(location: ComparisonValueEndingPos + 0x8);
+        public Int32 SecondParameter => GetSecondParameterCustom(location: 0x10);
         #endregion
-        public Int32 ThirdParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(ComparisonValueEndingPos + 0xC, 0x4));
+        public Int32 ThirdParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1818,12 +1816,13 @@ namespace Mutagen.Bethesda.Oblivion
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
+                length: 0x18,
                 memoryPair: out var memoryPair,
-                offset: out var offset,
-                finalPos: out var finalPos);
+                offset: out var offset);
             var ret = new ConditionBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
+            stream.Position += 0x18 + package.MetaData.Constants.SubConstants.HeaderLength;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

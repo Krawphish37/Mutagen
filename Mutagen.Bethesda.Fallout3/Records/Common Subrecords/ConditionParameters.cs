@@ -39,6 +39,12 @@ public partial class Condition
         return function is
             60 or 230 or 280 or 411 or 1291 or 1475 or 1476 or 1631 or 11487 or 11488 or 11557;
     }
+
+    /// <summary>True where the condition names a reference: RunOnType says Reference (IsFacingUp and IsLeftUp hold an
+    /// animation group in its place). Elsewhere the files hold leftovers there: Fallout3.esm has over 1,300 whose number
+    /// happens to be some other record's.</summary>
+    public static bool ReferenceIsUsed(Condition.FunctionEnum f, Condition.RunOn runOn) =>
+        runOn == RunOn.Reference && ((int)f & 0xFFFF) is not (106 or 285);
 }
 
 partial class ConditionBinaryCreateTranslation
@@ -63,6 +69,12 @@ partial class ConditionBinaryCreateTranslation
         if (Condition.SecondParameterIsRecord(item.Function, item.FirstParameter)) item.SecondParameterRecord.FormKey = Link(frame);
         else item.SecondParameter = frame.ReadInt32();
     }
+
+    public static partial void FillBinaryReferenceCustom(MutagenFrame frame, ICondition item)
+    {
+        if (Condition.ReferenceIsUsed(item.Function, item.RunOnType)) item.Reference.FormKey = Link(frame);
+        else item.ReferenceUnused = frame.ReadInt32();
+    }
 }
 
 partial class ConditionBinaryWriteTranslation
@@ -83,6 +95,12 @@ partial class ConditionBinaryWriteTranslation
     {
         if (Condition.SecondParameterIsRecord(item.Function, item.FirstParameter)) FormLinkBinaryTranslation.Instance.Write(writer, item.SecondParameterRecord);
         else writer.Write(item.SecondParameter);
+    }
+
+    public static partial void WriteBinaryReferenceCustom(MutagenWriter writer, IConditionGetter item)
+    {
+        if (Condition.ReferenceIsUsed(item.Function, item.RunOnType)) FormLinkBinaryTranslation.Instance.Write(writer, item.Reference);
+        else writer.Write(item.ReferenceUnused);
     }
 }
 
@@ -114,4 +132,14 @@ partial class ConditionBinaryOverlay
     public IFormLinkGetter<IFallout3MajorRecordGetter> SecondParameterRecord => SecondIsRecord
         ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout3MajorRecordGetter>(_package, _structData.Span.Slice(SecondAt, 4))
         : FormLinkGetter<IFallout3MajorRecordGetter>.Null;
+
+    private const int ReferenceAt = 0x18;
+    private bool HasReference => _structData.Length >= ReferenceAt + 4;
+
+    public partial IFormLinkGetter<IPlacedGetter> GetReferenceCustom(int location) => HasReference && Condition.ReferenceIsUsed(Function, RunOnType)
+        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(ReferenceAt, 4))
+        : FormLinkGetter<IPlacedGetter>.Null;
+
+    public Int32 ReferenceUnused => HasReference && !Condition.ReferenceIsUsed(Function, RunOnType)
+        ? BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ReferenceAt, 4)) : 0;
 }

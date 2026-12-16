@@ -189,15 +189,15 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region Eyes
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IEyeGetter>>? _Eyes;
-        public ExtendedList<IFormLinkGetter<IEyeGetter>>? Eyes
+        private ExtendedList<IFormLinkGetter<IEyesGetter>>? _Eyes;
+        public ExtendedList<IFormLinkGetter<IEyesGetter>>? Eyes
         {
             get => this._Eyes;
             set => this._Eyes = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IEyeGetter>>? IRaceGetter.Eyes => _Eyes;
+        IReadOnlyList<IFormLinkGetter<IEyesGetter>>? IRaceGetter.Eyes => _Eyes;
         #endregion
 
         #endregion
@@ -1364,7 +1364,7 @@ namespace Mutagen.Bethesda.Fallout3
         new IGenderedItem<HeadData?>? HeadData { get; set; }
         new IGenderedItem<BodyData?>? BodyData { get; set; }
         new ExtendedList<IFormLinkGetter<IHairGetter>>? Hairs { get; set; }
-        new ExtendedList<IFormLinkGetter<IEyeGetter>>? Eyes { get; set; }
+        new ExtendedList<IFormLinkGetter<IEyesGetter>>? Eyes { get; set; }
         new IGenderedItem<FaceGenData?>? FaceGenData { get; set; }
     }
 
@@ -1416,7 +1416,7 @@ namespace Mutagen.Bethesda.Fallout3
         IGenderedItemGetter<IHeadDataGetter?>? HeadData { get; }
         IGenderedItemGetter<IBodyDataGetter?>? BodyData { get; }
         IReadOnlyList<IFormLinkGetter<IHairGetter>>? Hairs { get; }
-        IReadOnlyList<IFormLinkGetter<IEyeGetter>>? Eyes { get; }
+        IReadOnlyList<IFormLinkGetter<IEyesGetter>>? Eyes { get; }
         IGenderedItemGetter<IFaceGenDataGetter?>? FaceGenData { get; }
 
     }
@@ -2677,8 +2677,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         item.Eyes = 
                             rhs.Eyes
-                                .Select(b => (IFormLinkGetter<IEyeGetter>)new FormLink<IEyeGetter>(b.FormKey))
-                            .ToExtendedList<IFormLinkGetter<IEyeGetter>>();
+                                .Select(b => (IFormLinkGetter<IEyesGetter>)new FormLink<IEyesGetter>(b.FormKey))
+                            .ToExtendedList<IFormLinkGetter<IEyesGetter>>();
                     }
                     else
                     {
@@ -3032,11 +3032,11 @@ namespace Mutagen.Bethesda.Fallout3
                         writer: subWriter,
                         item: subItem);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IEyeGetter>>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IEyesGetter>>.Instance.Write(
                 writer: writer,
                 items: item.Eyes,
                 recordType: translationParams.ConvertToCustom(RecordTypes.ENAM),
-                transl: (MutagenWriter subWriter, IFormLinkGetter<IEyeGetter> subItem, TypedWriteParams conv) =>
+                transl: (MutagenWriter subWriter, IFormLinkGetter<IEyesGetter> subItem, TypedWriteParams conv) =>
                 {
                     FormLinkBinaryTranslation.Instance.Write(
                         writer: subWriter,
@@ -3294,10 +3294,10 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Eyes");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.Eyes = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IEyeGetter>>.Instance.Parse(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IEyesGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
-                        .CastExtendedList<IFormLinkGetter<IEyeGetter>>();
+                        .CastExtendedList<IFormLinkGetter<IEyesGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Race_FieldIndex.Eyes;
                 }
@@ -3466,7 +3466,7 @@ namespace Mutagen.Bethesda.Fallout3
         public IGenderedItemGetter<IBodyDataGetter?>? BodyData => _BodyDataOverlay;
         #endregion
         public IReadOnlyList<IFormLinkGetter<IHairGetter>>? Hairs { get; private set; }
-        public IReadOnlyList<IFormLinkGetter<IEyeGetter>>? Eyes { get; private set; }
+        public IReadOnlyList<IFormLinkGetter<IEyesGetter>>? Eyes { get; private set; }
         #region FaceGenData
         private IGenderedItemGetter<IFaceGenDataGetter?>? _FaceGenDataOverlay;
         public IGenderedItemGetter<IFaceGenDataGetter?>? FaceGenData => _FaceGenDataOverlay;
@@ -3653,12 +3653,12 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    this.Eyes = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IEyeGetter>>(
+                    this.Eyes = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IEyesGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
-                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IEyeGetter>(p, s));
+                        getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IEyesGetter>(p, s));
                     return (int)Race_FieldIndex.Eyes;
                 }
                 case RecordTypeInts.MNAM:
