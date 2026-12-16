@@ -161,8 +161,8 @@ public class ValuePositionTests
             new ValuePosition("ConditionalEntries[0].Conditions", ValuePositionKind.Count, Citc, 4, new RecordType("CITC"), 5, 0, 0, 1, 0));
         One(positions, "ConditionalEntries[0].Conditions", ValuePositionKind.List).Start.ShouldBe(Citc);
         One(positions, "ConditionalEntries[0].Conditions[0]", ValuePositionKind.Object).Start.ShouldBe(CtdaContent);
-        One(positions, "ConditionalEntries[0].Conditions[0].Unknown1", ValuePositionKind.Value).ShouldBe(
-            new ValuePosition("ConditionalEntries[0].Conditions[0].Unknown1", ValuePositionKind.Value, CtdaContent + 1, 3,
+        One(positions, "ConditionalEntries[0].Conditions[0].Unused1", ValuePositionKind.Value).ShouldBe(
+            new ValuePosition("ConditionalEntries[0].Conditions[0].Unused1", ValuePositionKind.Value, CtdaContent + 1, 3,
                 new RecordType("CTDA"), 6, 0, 1, 1, 0));
         One(positions, "ConditionalEntries[0].Conditions[0].FunctionParse", ValuePositionKind.HandRead).Offset.ShouldBe(4);
 
@@ -176,11 +176,12 @@ public class ValuePositionTests
         One(positions, c + "Data.UsePackageData", ValuePositionKind.Value).BitMask.ShouldBe(0x08UL);
         (One(positions, c + "ComparisonValue", ValuePositionKind.Value) is { Offset: 4, Length: 4 }).ShouldBeTrue();
         (One(positions, c + "Data.Function", ValuePositionKind.Value) is { Offset: 8, Length: 2 }).ShouldBeTrue();
-        (One(positions, c + "Unknown2", ValuePositionKind.Value) is { Offset: 10, Length: 2 }).ShouldBeTrue();
+        (One(positions, c + "Unused2", ValuePositionKind.Value) is { Offset: 10, Length: 2 }).ShouldBeTrue();
         One(positions, c + "Data", ValuePositionKind.Object).Offset.ShouldBe(12);
         (One(positions, c + "Data.FirstParameter", ValuePositionKind.Value) is { Offset: 12, Length: 4 }).ShouldBeTrue();
         (One(positions, c + "Data.SecondParameter", ValuePositionKind.Value) is { Offset: 16, Length: 4 }).ShouldBeTrue();
-        (One(positions, c + "Data.RunOnType", ValuePositionKind.Value) is { Offset: 20, Length: 4 }).ShouldBeTrue();
+        // One byte, as the game reads it; the three after it aren't a value
+        (One(positions, c + "Data.RunOnType", ValuePositionKind.Value) is { Offset: 20, Length: 1 }).ShouldBeTrue();
         (One(positions, c + "Data.Reference", ValuePositionKind.Value) is { Offset: 24, Length: 4 }).ShouldBeTrue();
         (One(positions, c + "Data.ParameterThree", ValuePositionKind.Value) is { Offset: 28, Length: 4 }).ShouldBeTrue();
         positions[c + "Data.LinkedReferenceKeyword"].ShouldBeEmpty();
