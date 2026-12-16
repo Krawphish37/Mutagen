@@ -310,58 +310,6 @@ namespace Mutagen.Bethesda.Fallout3
         #region Luck
         public Byte Luck { get; set; } = default(Byte);
         #endregion
-        #region Unused1
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private UInt32 _Unused1;
-        public UInt32 Unused1
-        {
-            get => this._Unused1;
-            set
-            {
-                this.DATADataTypeState &= ~DATADataType.Break0;
-                this._Unused1 = value;
-            }
-        }
-        #endregion
-        #region Unused2
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private UInt32 _Unused2;
-        public UInt32 Unused2
-        {
-            get => this._Unused2;
-            set
-            {
-                this.DATADataTypeState &= ~DATADataType.Break0;
-                this._Unused2 = value;
-            }
-        }
-        #endregion
-        #region Unused3
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private UInt32 _Unused3;
-        public UInt32 Unused3
-        {
-            get => this._Unused3;
-            set
-            {
-                this.DATADataTypeState &= ~DATADataType.Break0;
-                this._Unused3 = value;
-            }
-        }
-        #endregion
-        #region Unused4
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private UInt16 _Unused4;
-        public UInt16 Unused4
-        {
-            get => this._Unused4;
-            set
-            {
-                this.DATADataTypeState &= ~DATADataType.Break0;
-                this._Unused4 = value;
-            }
-        }
-        #endregion
         #region PlayerSkills
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private PlayerSkills? _PlayerSkills;
@@ -470,9 +418,6 @@ namespace Mutagen.Bethesda.Fallout3
         #region Weight
         public Single Weight { get; set; } = default(Single);
         #endregion
-        #region DATADataTypeState
-        public Npc.DATADataType DATADataTypeState { get; set; } = default(Npc.DATADataType);
-        #endregion
 
         #region To String
 
@@ -525,10 +470,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Intelligence = initialValue;
                 this.Agility = initialValue;
                 this.Luck = initialValue;
-                this.Unused1 = initialValue;
-                this.Unused2 = initialValue;
-                this.Unused3 = initialValue;
-                this.Unused4 = initialValue;
                 this.PlayerSkills = new MaskItem<TItem, PlayerSkills.Mask<TItem>?>(initialValue, new PlayerSkills.Mask<TItem>(initialValue));
                 this.HeadParts = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Hair = initialValue;
@@ -543,7 +484,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.NAM5 = initialValue;
                 this.Height = initialValue;
                 this.Weight = initialValue;
-                this.DATADataTypeState = initialValue;
             }
 
             public Mask(
@@ -583,10 +523,6 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem Intelligence,
                 TItem Agility,
                 TItem Luck,
-                TItem Unused1,
-                TItem Unused2,
-                TItem Unused3,
-                TItem Unused4,
                 TItem PlayerSkills,
                 TItem HeadParts,
                 TItem Hair,
@@ -600,8 +536,7 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem FaceGenTextureSymmetric,
                 TItem NAM5,
                 TItem Height,
-                TItem Weight,
-                TItem DATADataTypeState)
+                TItem Weight)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -640,10 +575,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Intelligence = Intelligence;
                 this.Agility = Agility;
                 this.Luck = Luck;
-                this.Unused1 = Unused1;
-                this.Unused2 = Unused2;
-                this.Unused3 = Unused3;
-                this.Unused4 = Unused4;
                 this.PlayerSkills = new MaskItem<TItem, PlayerSkills.Mask<TItem>?>(PlayerSkills, new PlayerSkills.Mask<TItem>(PlayerSkills));
                 this.HeadParts = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(HeadParts, []);
                 this.Hair = Hair;
@@ -658,7 +589,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.NAM5 = NAM5;
                 this.Height = Height;
                 this.Weight = Weight;
-                this.DATADataTypeState = DATADataTypeState;
             }
 
             #pragma warning disable CS8618
@@ -697,10 +627,6 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem Intelligence;
             public TItem Agility;
             public TItem Luck;
-            public TItem Unused1;
-            public TItem Unused2;
-            public TItem Unused3;
-            public TItem Unused4;
             public MaskItem<TItem, PlayerSkills.Mask<TItem>?>? PlayerSkills { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? HeadParts;
             public TItem Hair;
@@ -715,7 +641,6 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem NAM5;
             public TItem Height;
             public TItem Weight;
-            public TItem DATADataTypeState;
             #endregion
 
             #region Equals
@@ -756,10 +681,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.Intelligence, rhs.Intelligence)) return false;
                 if (!object.Equals(this.Agility, rhs.Agility)) return false;
                 if (!object.Equals(this.Luck, rhs.Luck)) return false;
-                if (!object.Equals(this.Unused1, rhs.Unused1)) return false;
-                if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
-                if (!object.Equals(this.Unused3, rhs.Unused3)) return false;
-                if (!object.Equals(this.Unused4, rhs.Unused4)) return false;
                 if (!object.Equals(this.PlayerSkills, rhs.PlayerSkills)) return false;
                 if (!object.Equals(this.HeadParts, rhs.HeadParts)) return false;
                 if (!object.Equals(this.Hair, rhs.Hair)) return false;
@@ -774,7 +695,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.NAM5, rhs.NAM5)) return false;
                 if (!object.Equals(this.Height, rhs.Height)) return false;
                 if (!object.Equals(this.Weight, rhs.Weight)) return false;
-                if (!object.Equals(this.DATADataTypeState, rhs.DATADataTypeState)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -807,10 +727,6 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.Intelligence);
                 hash.Add(this.Agility);
                 hash.Add(this.Luck);
-                hash.Add(this.Unused1);
-                hash.Add(this.Unused2);
-                hash.Add(this.Unused3);
-                hash.Add(this.Unused4);
                 hash.Add(this.PlayerSkills);
                 hash.Add(this.HeadParts);
                 hash.Add(this.Hair);
@@ -825,7 +741,6 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.NAM5);
                 hash.Add(this.Height);
                 hash.Add(this.Weight);
-                hash.Add(this.DATADataTypeState);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -935,10 +850,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.Intelligence)) return false;
                 if (!eval(this.Agility)) return false;
                 if (!eval(this.Luck)) return false;
-                if (!eval(this.Unused1)) return false;
-                if (!eval(this.Unused2)) return false;
-                if (!eval(this.Unused3)) return false;
-                if (!eval(this.Unused4)) return false;
                 if (PlayerSkills != null)
                 {
                     if (!eval(this.PlayerSkills.Overall)) return false;
@@ -967,7 +878,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.NAM5)) return false;
                 if (!eval(this.Height)) return false;
                 if (!eval(this.Weight)) return false;
-                if (!eval(this.DATADataTypeState)) return false;
                 return true;
             }
             #endregion
@@ -1075,10 +985,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.Intelligence)) return true;
                 if (eval(this.Agility)) return true;
                 if (eval(this.Luck)) return true;
-                if (eval(this.Unused1)) return true;
-                if (eval(this.Unused2)) return true;
-                if (eval(this.Unused3)) return true;
-                if (eval(this.Unused4)) return true;
                 if (PlayerSkills != null)
                 {
                     if (eval(this.PlayerSkills.Overall)) return true;
@@ -1107,7 +1013,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.NAM5)) return true;
                 if (eval(this.Height)) return true;
                 if (eval(this.Weight)) return true;
-                if (eval(this.DATADataTypeState)) return true;
                 return false;
             }
             #endregion
@@ -1217,10 +1122,6 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.Intelligence = eval(this.Intelligence);
                 obj.Agility = eval(this.Agility);
                 obj.Luck = eval(this.Luck);
-                obj.Unused1 = eval(this.Unused1);
-                obj.Unused2 = eval(this.Unused2);
-                obj.Unused3 = eval(this.Unused3);
-                obj.Unused4 = eval(this.Unused4);
                 obj.PlayerSkills = this.PlayerSkills == null ? null : new MaskItem<R, PlayerSkills.Mask<R>?>(eval(this.PlayerSkills.Overall), this.PlayerSkills.Specific?.Translate(eval));
                 if (HeadParts != null)
                 {
@@ -1248,7 +1149,6 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.NAM5 = eval(this.NAM5);
                 obj.Height = eval(this.Height);
                 obj.Weight = eval(this.Weight);
-                obj.DATADataTypeState = eval(this.DATADataTypeState);
             }
             #endregion
 
@@ -1456,22 +1356,6 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(Luck, "Luck");
                     }
-                    if (printMask?.Unused1 ?? true)
-                    {
-                        sb.AppendItem(Unused1, "Unused1");
-                    }
-                    if (printMask?.Unused2 ?? true)
-                    {
-                        sb.AppendItem(Unused2, "Unused2");
-                    }
-                    if (printMask?.Unused3 ?? true)
-                    {
-                        sb.AppendItem(Unused3, "Unused3");
-                    }
-                    if (printMask?.Unused4 ?? true)
-                    {
-                        sb.AppendItem(Unused4, "Unused4");
-                    }
                     if (printMask?.PlayerSkills?.Overall ?? true)
                     {
                         PlayerSkills?.Print(sb);
@@ -1545,10 +1429,6 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(Weight, "Weight");
                     }
-                    if (printMask?.DATADataTypeState ?? true)
-                    {
-                        sb.AppendItem(DATADataTypeState, "DATADataTypeState");
-                    }
                 }
             }
             #endregion
@@ -1587,10 +1467,6 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? Intelligence;
             public Exception? Agility;
             public Exception? Luck;
-            public Exception? Unused1;
-            public Exception? Unused2;
-            public Exception? Unused3;
-            public Exception? Unused4;
             public MaskItem<Exception?, PlayerSkills.ErrorMask?>? PlayerSkills;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? HeadParts;
             public Exception? Hair;
@@ -1605,7 +1481,6 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? NAM5;
             public Exception? Height;
             public Exception? Weight;
-            public Exception? DATADataTypeState;
             #endregion
 
             #region IErrorMask
@@ -1668,14 +1543,6 @@ namespace Mutagen.Bethesda.Fallout3
                         return Agility;
                     case Npc_FieldIndex.Luck:
                         return Luck;
-                    case Npc_FieldIndex.Unused1:
-                        return Unused1;
-                    case Npc_FieldIndex.Unused2:
-                        return Unused2;
-                    case Npc_FieldIndex.Unused3:
-                        return Unused3;
-                    case Npc_FieldIndex.Unused4:
-                        return Unused4;
                     case Npc_FieldIndex.PlayerSkills:
                         return PlayerSkills;
                     case Npc_FieldIndex.HeadParts:
@@ -1704,8 +1571,6 @@ namespace Mutagen.Bethesda.Fallout3
                         return Height;
                     case Npc_FieldIndex.Weight:
                         return Weight;
-                    case Npc_FieldIndex.DATADataTypeState:
-                        return DATADataTypeState;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -1797,18 +1662,6 @@ namespace Mutagen.Bethesda.Fallout3
                     case Npc_FieldIndex.Luck:
                         this.Luck = ex;
                         break;
-                    case Npc_FieldIndex.Unused1:
-                        this.Unused1 = ex;
-                        break;
-                    case Npc_FieldIndex.Unused2:
-                        this.Unused2 = ex;
-                        break;
-                    case Npc_FieldIndex.Unused3:
-                        this.Unused3 = ex;
-                        break;
-                    case Npc_FieldIndex.Unused4:
-                        this.Unused4 = ex;
-                        break;
                     case Npc_FieldIndex.PlayerSkills:
                         this.PlayerSkills = new MaskItem<Exception?, PlayerSkills.ErrorMask?>(ex, null);
                         break;
@@ -1850,9 +1703,6 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Npc_FieldIndex.Weight:
                         this.Weight = ex;
-                        break;
-                    case Npc_FieldIndex.DATADataTypeState:
-                        this.DATADataTypeState = ex;
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -1946,18 +1796,6 @@ namespace Mutagen.Bethesda.Fallout3
                     case Npc_FieldIndex.Luck:
                         this.Luck = (Exception?)obj;
                         break;
-                    case Npc_FieldIndex.Unused1:
-                        this.Unused1 = (Exception?)obj;
-                        break;
-                    case Npc_FieldIndex.Unused2:
-                        this.Unused2 = (Exception?)obj;
-                        break;
-                    case Npc_FieldIndex.Unused3:
-                        this.Unused3 = (Exception?)obj;
-                        break;
-                    case Npc_FieldIndex.Unused4:
-                        this.Unused4 = (Exception?)obj;
-                        break;
                     case Npc_FieldIndex.PlayerSkills:
                         this.PlayerSkills = (MaskItem<Exception?, PlayerSkills.ErrorMask?>?)obj;
                         break;
@@ -2000,9 +1838,6 @@ namespace Mutagen.Bethesda.Fallout3
                     case Npc_FieldIndex.Weight:
                         this.Weight = (Exception?)obj;
                         break;
-                    case Npc_FieldIndex.DATADataTypeState:
-                        this.DATADataTypeState = (Exception?)obj;
-                        break;
                     default:
                         base.SetNthMask(index, obj);
                         break;
@@ -2039,10 +1874,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Intelligence != null) return true;
                 if (Agility != null) return true;
                 if (Luck != null) return true;
-                if (Unused1 != null) return true;
-                if (Unused2 != null) return true;
-                if (Unused3 != null) return true;
-                if (Unused4 != null) return true;
                 if (PlayerSkills != null) return true;
                 if (HeadParts != null) return true;
                 if (Hair != null) return true;
@@ -2057,7 +1888,6 @@ namespace Mutagen.Bethesda.Fallout3
                 if (NAM5 != null) return true;
                 if (Height != null) return true;
                 if (Weight != null) return true;
-                if (DATADataTypeState != null) return true;
                 return false;
             }
             #endregion
@@ -2236,18 +2066,6 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     sb.AppendItem(Luck, "Luck");
                 }
-                {
-                    sb.AppendItem(Unused1, "Unused1");
-                }
-                {
-                    sb.AppendItem(Unused2, "Unused2");
-                }
-                {
-                    sb.AppendItem(Unused3, "Unused3");
-                }
-                {
-                    sb.AppendItem(Unused4, "Unused4");
-                }
                 PlayerSkills?.Print(sb);
                 if (HeadParts is {} HeadPartsItem)
                 {
@@ -2305,9 +2123,6 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     sb.AppendItem(Weight, "Weight");
                 }
-                {
-                    sb.AppendItem(DATADataTypeState, "DATADataTypeState");
-                }
             }
             #endregion
 
@@ -2343,10 +2158,6 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Intelligence = this.Intelligence.Combine(rhs.Intelligence);
                 ret.Agility = this.Agility.Combine(rhs.Agility);
                 ret.Luck = this.Luck.Combine(rhs.Luck);
-                ret.Unused1 = this.Unused1.Combine(rhs.Unused1);
-                ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
-                ret.Unused3 = this.Unused3.Combine(rhs.Unused3);
-                ret.Unused4 = this.Unused4.Combine(rhs.Unused4);
                 ret.PlayerSkills = this.PlayerSkills.Combine(rhs.PlayerSkills, (l, r) => l.Combine(r));
                 ret.HeadParts = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.HeadParts?.Overall, rhs.HeadParts?.Overall), Noggog.ExceptionExt.Combine(this.HeadParts?.Specific, rhs.HeadParts?.Specific));
                 ret.Hair = this.Hair.Combine(rhs.Hair);
@@ -2361,7 +2172,6 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.NAM5 = this.NAM5.Combine(rhs.NAM5);
                 ret.Height = this.Height.Combine(rhs.Height);
                 ret.Weight = this.Weight.Combine(rhs.Weight);
-                ret.DATADataTypeState = this.DATADataTypeState.Combine(rhs.DATADataTypeState);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -2411,10 +2221,6 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Intelligence;
             public bool Agility;
             public bool Luck;
-            public bool Unused1;
-            public bool Unused2;
-            public bool Unused3;
-            public bool Unused4;
             public PlayerSkills.TranslationMask? PlayerSkills;
             public bool HeadParts;
             public bool Hair;
@@ -2429,7 +2235,6 @@ namespace Mutagen.Bethesda.Fallout3
             public bool NAM5;
             public bool Height;
             public bool Weight;
-            public bool DATADataTypeState;
             #endregion
 
             #region Ctors
@@ -2458,10 +2263,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Intelligence = defaultOn;
                 this.Agility = defaultOn;
                 this.Luck = defaultOn;
-                this.Unused1 = defaultOn;
-                this.Unused2 = defaultOn;
-                this.Unused3 = defaultOn;
-                this.Unused4 = defaultOn;
                 this.HeadParts = defaultOn;
                 this.Hair = defaultOn;
                 this.HairLength = defaultOn;
@@ -2475,7 +2276,6 @@ namespace Mutagen.Bethesda.Fallout3
                 this.NAM5 = defaultOn;
                 this.Height = defaultOn;
                 this.Weight = defaultOn;
-                this.DATADataTypeState = defaultOn;
             }
 
             #endregion
@@ -2510,10 +2310,6 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Intelligence, null));
                 ret.Add((Agility, null));
                 ret.Add((Luck, null));
-                ret.Add((Unused1, null));
-                ret.Add((Unused2, null));
-                ret.Add((Unused3, null));
-                ret.Add((Unused4, null));
                 ret.Add((PlayerSkills != null ? PlayerSkills.OnOverall : DefaultOn, PlayerSkills?.GetCrystal()));
                 ret.Add((HeadParts, null));
                 ret.Add((Hair, null));
@@ -2528,7 +2324,6 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((NAM5, null));
                 ret.Add((Height, null));
                 ret.Add((Weight, null));
-                ret.Add((DATADataTypeState, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -2585,11 +2380,6 @@ namespace Mutagen.Bethesda.Fallout3
         {
             get => (MajorFlag)this.MajorRecordFlagsRaw;
             set => this.MajorRecordFlagsRaw = (int)value;
-        }
-        [Flags]
-        public enum DATADataType
-        {
-            Break0 = 1
         }
         #region Equals and Hash
         public override bool Equals(object? obj)
@@ -2724,10 +2514,6 @@ namespace Mutagen.Bethesda.Fallout3
         new Byte Intelligence { get; set; }
         new Byte Agility { get; set; }
         new Byte Luck { get; set; }
-        new UInt32 Unused1 { get; set; }
-        new UInt32 Unused2 { get; set; }
-        new UInt32 Unused3 { get; set; }
-        new UInt16 Unused4 { get; set; }
         new PlayerSkills? PlayerSkills { get; set; }
         new ExtendedList<IFormLinkGetter<IHeadPartGetter>> HeadParts { get; }
         new IFormLinkNullable<IHairGetter> Hair { get; set; }
@@ -2742,7 +2528,6 @@ namespace Mutagen.Bethesda.Fallout3
         new UInt16 NAM5 { get; set; }
         new Single Height { get; set; }
         new Single Weight { get; set; }
-        new Npc.DATADataType DATADataTypeState { get; set; }
         #region Mutagen
         new Npc.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -2822,10 +2607,6 @@ namespace Mutagen.Bethesda.Fallout3
         Byte Intelligence { get; }
         Byte Agility { get; }
         Byte Luck { get; }
-        UInt32 Unused1 { get; }
-        UInt32 Unused2 { get; }
-        UInt32 Unused3 { get; }
-        UInt16 Unused4 { get; }
         IPlayerSkillsGetter? PlayerSkills { get; }
         IReadOnlyList<IFormLinkGetter<IHeadPartGetter>> HeadParts { get; }
         IFormLinkNullableGetter<IHairGetter> Hair { get; }
@@ -2840,7 +2621,6 @@ namespace Mutagen.Bethesda.Fallout3
         UInt16 NAM5 { get; }
         Single Height { get; }
         Single Weight { get; }
-        Npc.DATADataType DATADataTypeState { get; }
 
         #region Mutagen
         Npc.MajorFlag MajorFlags { get; }
@@ -3050,25 +2830,20 @@ namespace Mutagen.Bethesda.Fallout3
         Intelligence = 33,
         Agility = 34,
         Luck = 35,
-        Unused1 = 36,
-        Unused2 = 37,
-        Unused3 = 38,
-        Unused4 = 39,
-        PlayerSkills = 40,
-        HeadParts = 41,
-        Hair = 42,
-        HairLength = 43,
-        Eyes = 44,
-        HairColor = 45,
-        CombatStyle = 46,
-        ImpactMaterialType = 47,
-        FaceGenGeometrySymmetric = 48,
-        FaceGenGeometryAsymmetric = 49,
-        FaceGenTextureSymmetric = 50,
-        NAM5 = 51,
-        Height = 52,
-        Weight = 53,
-        DATADataTypeState = 54,
+        PlayerSkills = 36,
+        HeadParts = 37,
+        Hair = 38,
+        HairLength = 39,
+        Eyes = 40,
+        HairColor = 41,
+        CombatStyle = 42,
+        ImpactMaterialType = 43,
+        FaceGenGeometrySymmetric = 44,
+        FaceGenGeometryAsymmetric = 45,
+        FaceGenTextureSymmetric = 46,
+        NAM5 = 47,
+        Height = 48,
+        Weight = 49,
     }
     #endregion
 
@@ -3079,9 +2854,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 46;
+        public const ushort AdditionalFieldCount = 41;
 
-        public const ushort FieldCount = 55;
+        public const ushort FieldCount = 50;
 
         public static readonly Type MaskType = typeof(Npc.Mask<>);
 
@@ -3225,10 +3000,6 @@ namespace Mutagen.Bethesda.Fallout3
             item.Intelligence = default(Byte);
             item.Agility = default(Byte);
             item.Luck = default(Byte);
-            item.Unused1 = default(UInt32);
-            item.Unused2 = default(UInt32);
-            item.Unused3 = default(UInt32);
-            item.Unused4 = default(UInt16);
             item.PlayerSkills = null;
             item.HeadParts.Clear();
             item.Hair.Clear();
@@ -3243,7 +3014,6 @@ namespace Mutagen.Bethesda.Fallout3
             item.NAM5 = default(UInt16);
             item.Height = default(Single);
             item.Weight = default(Single);
-            item.DATADataTypeState = default(Npc.DATADataType);
             base.Clear(item);
         }
         
@@ -3395,10 +3165,6 @@ namespace Mutagen.Bethesda.Fallout3
             ret.Intelligence = item.Intelligence == rhs.Intelligence;
             ret.Agility = item.Agility == rhs.Agility;
             ret.Luck = item.Luck == rhs.Luck;
-            ret.Unused1 = item.Unused1 == rhs.Unused1;
-            ret.Unused2 = item.Unused2 == rhs.Unused2;
-            ret.Unused3 = item.Unused3 == rhs.Unused3;
-            ret.Unused4 = item.Unused4 == rhs.Unused4;
             ret.PlayerSkills = EqualsMaskHelper.EqualsHelper(
                 item.PlayerSkills,
                 rhs.PlayerSkills,
@@ -3420,7 +3186,6 @@ namespace Mutagen.Bethesda.Fallout3
             ret.NAM5 = item.NAM5 == rhs.NAM5;
             ret.Height = item.Height.EqualsWithin(rhs.Height);
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
-            ret.DATADataTypeState = item.DATADataTypeState == rhs.DATADataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -3633,22 +3398,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.Luck, "Luck");
             }
-            if (printMask?.Unused1 ?? true)
-            {
-                sb.AppendItem(item.Unused1, "Unused1");
-            }
-            if (printMask?.Unused2 ?? true)
-            {
-                sb.AppendItem(item.Unused2, "Unused2");
-            }
-            if (printMask?.Unused3 ?? true)
-            {
-                sb.AppendItem(item.Unused3, "Unused3");
-            }
-            if (printMask?.Unused4 ?? true)
-            {
-                sb.AppendItem(item.Unused4, "Unused4");
-            }
             if ((printMask?.PlayerSkills?.Overall ?? true)
                 && item.PlayerSkills is {} PlayerSkillsItem)
             {
@@ -3719,10 +3468,6 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.Weight ?? true)
             {
                 sb.AppendItem(item.Weight, "Weight");
-            }
-            if (printMask?.DATADataTypeState ?? true)
-            {
-                sb.AppendItem(item.DATADataTypeState, "DATADataTypeState");
             }
         }
         
@@ -3910,22 +3655,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.Luck != rhs.Luck) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused1) ?? true))
-            {
-                if (lhs.Unused1 != rhs.Unused1) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused2) ?? true))
-            {
-                if (lhs.Unused2 != rhs.Unused2) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused3) ?? true))
-            {
-                if (lhs.Unused3 != rhs.Unused3) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused4) ?? true))
-            {
-                if (lhs.Unused4 != rhs.Unused4) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.PlayerSkills) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.PlayerSkills, rhs.PlayerSkills, out var lhsPlayerSkills, out var rhsPlayerSkills, out var isPlayerSkillsEqual))
@@ -3985,10 +3714,6 @@ namespace Mutagen.Bethesda.Fallout3
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Weight) ?? true))
             {
                 if (!lhs.Weight.EqualsWithin(rhs.Weight)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.DATADataTypeState) ?? true))
-            {
-                if (lhs.DATADataTypeState != rhs.DATADataTypeState) return false;
             }
             return true;
         }
@@ -4075,10 +3800,6 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Intelligence);
             hash.Add(item.Agility);
             hash.Add(item.Luck);
-            hash.Add(item.Unused1);
-            hash.Add(item.Unused2);
-            hash.Add(item.Unused3);
-            hash.Add(item.Unused4);
             if (item.PlayerSkills is {} PlayerSkillsitem)
             {
                 hash.Add(PlayerSkillsitem);
@@ -4111,7 +3832,6 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.NAM5);
             hash.Add(item.Height);
             hash.Add(item.Weight);
-            hash.Add(item.DATADataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -4601,22 +4321,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Luck = rhs.Luck;
             }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused1) ?? true))
-            {
-                item.Unused1 = rhs.Unused1;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused2) ?? true))
-            {
-                item.Unused2 = rhs.Unused2;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused3) ?? true))
-            {
-                item.Unused3 = rhs.Unused3;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Unused4) ?? true))
-            {
-                item.Unused4 = rhs.Unused4;
-            }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.PlayerSkills) ?? true))
             {
                 errorMask?.PushIndex((int)Npc_FieldIndex.PlayerSkills);
@@ -4730,10 +4434,6 @@ namespace Mutagen.Bethesda.Fallout3
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Weight) ?? true))
             {
                 item.Weight = rhs.Weight;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.DATADataTypeState) ?? true))
-            {
-                item.DATADataTypeState = rhs.DATADataTypeState;
             }
             DeepCopyInCustom(
                 item: item,
@@ -5048,31 +4748,12 @@ namespace Mutagen.Bethesda.Fallout3
                 writer: writer,
                 item: item.Class,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
-            using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
-            {
-                writer.Write(item.BaseHealth);
-                writer.Write(item.Strength);
-                writer.Write(item.Perception);
-                writer.Write(item.Endurance);
-                writer.Write(item.Charisma);
-                writer.Write(item.Intelligence);
-                writer.Write(item.Agility);
-                writer.Write(item.Luck);
-                if (!item.DATADataTypeState.HasFlag(Npc.DATADataType.Break0))
-                {
-                    writer.Write(item.Unused1);
-                    writer.Write(item.Unused2);
-                    writer.Write(item.Unused3);
-                    writer.Write(item.Unused4);
-                }
-            }
-            if (item.PlayerSkills is {} PlayerSkillsItem)
-            {
-                ((PlayerSkillsBinaryWriteTranslation)((IBinaryItem)PlayerSkillsItem).BinaryWriteTranslator).Write(
-                    item: PlayerSkillsItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            NpcBinaryWriteTranslation.WriteBinaryDataParse(
+                writer: writer,
+                item: item);
+            NpcBinaryWriteTranslation.WriteBinaryPlayerSkills(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IHeadPartGetter>>.Instance.Write(
                 writer: writer,
                 items: item.HeadParts,
@@ -5132,6 +4813,32 @@ namespace Mutagen.Bethesda.Fallout3
                 writer: writer,
                 item: item.Weight,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM7));
+        }
+
+        public static partial void WriteBinaryDataParseCustom(
+            MutagenWriter writer,
+            INpcGetter item);
+
+        public static void WriteBinaryDataParse(
+            MutagenWriter writer,
+            INpcGetter item)
+        {
+            WriteBinaryDataParseCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryPlayerSkillsCustom(
+            MutagenWriter writer,
+            INpcGetter item);
+
+        public static void WriteBinaryPlayerSkills(
+            MutagenWriter writer,
+            INpcGetter item)
+        {
+            WriteBinaryPlayerSkillsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -5397,67 +5104,20 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.DATA:
                 {
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BaseHealth");
-                    item.BaseHealth = dataFrame.ReadInt32();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Strength");
-                    item.Strength = dataFrame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Perception");
-                    item.Perception = dataFrame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Endurance");
-                    item.Endurance = dataFrame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Charisma");
-                    item.Charisma = dataFrame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Intelligence");
-                    item.Intelligence = dataFrame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Agility");
-                    item.Agility = dataFrame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Luck");
-                    item.Luck = dataFrame.ReadUInt8();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Complete)
-                    {
-                        item.DATADataTypeState |= Npc.DATADataType.Break0;
-                        return (int)Npc_FieldIndex.Luck;
-                    }
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused1");
-                    item.Unused1 = dataFrame.ReadUInt32();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused2");
-                    item.Unused2 = dataFrame.ReadUInt32();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused3");
-                    item.Unused3 = dataFrame.ReadUInt32();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 2) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused4");
-                    item.Unused4 = dataFrame.ReadUInt16();
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)Npc_FieldIndex.Unused4;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "DataParse");
+                    return NpcBinaryCreateTranslation.FillBinaryDataParseCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "PlayerSkills");
-                    item.PlayerSkills = Mutagen.Bethesda.Fallout3.PlayerSkills.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "PlayerSkills");
+                    NpcBinaryCreateTranslation.FillBinaryPlayerSkillsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Npc_FieldIndex.PlayerSkills;
                 }
@@ -5582,6 +5242,16 @@ namespace Mutagen.Bethesda.Fallout3
             }
         }
 
+        public static partial ParseResult FillBinaryDataParseCustom(
+            MutagenFrame frame,
+            INpcInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryPlayerSkillsCustom(
+            MutagenFrame frame,
+            INpcInternal item,
+            PreviousParse lastParsed);
+
     }
 
 }
@@ -5692,71 +5362,19 @@ namespace Mutagen.Bethesda.Fallout3
         private int? _ClassLocation;
         public IFormLinkGetter<IClassGetter> Class => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IClassGetter>(_package, _recordData, _ClassLocation);
         #endregion
-        private RangeInt32? _DATALocation;
-        public Npc.DATADataType DATADataTypeState { get; private set; }
-        #region BaseHealth
-        private int _BaseHealthLocation => _DATALocation!.Value.Min;
-        private bool _BaseHealth_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _BaseHealthLocation + 1 >= 4;
-        public Int32 BaseHealth => _BaseHealth_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_BaseHealthLocation, 4)) : default(Int32);
-        #endregion
-        #region Strength
-        private int _StrengthLocation => _DATALocation!.Value.Min + 0x4;
-        private bool _Strength_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _StrengthLocation + 1 >= 1;
-        public Byte Strength => _Strength_IsSet ? _recordData.Span[_StrengthLocation] : default(Byte);
-        #endregion
-        #region Perception
-        private int _PerceptionLocation => _DATALocation!.Value.Min + 0x5;
-        private bool _Perception_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PerceptionLocation + 1 >= 1;
-        public Byte Perception => _Perception_IsSet ? _recordData.Span[_PerceptionLocation] : default(Byte);
-        #endregion
-        #region Endurance
-        private int _EnduranceLocation => _DATALocation!.Value.Min + 0x6;
-        private bool _Endurance_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _EnduranceLocation + 1 >= 1;
-        public Byte Endurance => _Endurance_IsSet ? _recordData.Span[_EnduranceLocation] : default(Byte);
-        #endregion
-        #region Charisma
-        private int _CharismaLocation => _DATALocation!.Value.Min + 0x7;
-        private bool _Charisma_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _CharismaLocation + 1 >= 1;
-        public Byte Charisma => _Charisma_IsSet ? _recordData.Span[_CharismaLocation] : default(Byte);
-        #endregion
-        #region Intelligence
-        private int _IntelligenceLocation => _DATALocation!.Value.Min + 0x8;
-        private bool _Intelligence_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _IntelligenceLocation + 1 >= 1;
-        public Byte Intelligence => _Intelligence_IsSet ? _recordData.Span[_IntelligenceLocation] : default(Byte);
-        #endregion
-        #region Agility
-        private int _AgilityLocation => _DATALocation!.Value.Min + 0x9;
-        private bool _Agility_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AgilityLocation + 1 >= 1;
-        public Byte Agility => _Agility_IsSet ? _recordData.Span[_AgilityLocation] : default(Byte);
-        #endregion
-        #region Luck
-        private int _LuckLocation => _DATALocation!.Value.Min + 0xA;
-        private bool _Luck_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _LuckLocation + 1 >= 1;
-        public Byte Luck => _Luck_IsSet ? _recordData.Span[_LuckLocation] : default(Byte);
-        #endregion
-        #region Unused1
-        private int _Unused1Location => _DATALocation!.Value.Min + 0xB;
-        private bool _Unused1_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Npc.DATADataType.Break0) && _DATALocation!.Value.Max - _Unused1Location + 1 >= 4;
-        public UInt32 Unused1 => _Unused1_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unused1Location, 4)) : default(UInt32);
-        #endregion
-        #region Unused2
-        private int _Unused2Location => _DATALocation!.Value.Min + 0xF;
-        private bool _Unused2_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Npc.DATADataType.Break0) && _DATALocation!.Value.Max - _Unused2Location + 1 >= 4;
-        public UInt32 Unused2 => _Unused2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unused2Location, 4)) : default(UInt32);
-        #endregion
-        #region Unused3
-        private int _Unused3Location => _DATALocation!.Value.Min + 0x13;
-        private bool _Unused3_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Npc.DATADataType.Break0) && _DATALocation!.Value.Max - _Unused3Location + 1 >= 4;
-        public UInt32 Unused3 => _Unused3_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unused3Location, 4)) : default(UInt32);
-        #endregion
-        #region Unused4
-        private int _Unused4Location => _DATALocation!.Value.Min + 0x17;
-        private bool _Unused4_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Npc.DATADataType.Break0) && _DATALocation!.Value.Max - _Unused4Location + 1 >= 2;
-        public UInt16 Unused4 => _Unused4_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_Unused4Location, 2)) : default(UInt16);
+        #region DataParse
+        public partial ParseResult DataParseCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         #region PlayerSkills
-        private RangeInt32? _PlayerSkillsLocation;
-        public IPlayerSkillsGetter? PlayerSkills => _PlayerSkillsLocation.HasValue ? PlayerSkillsBinaryOverlay.PlayerSkillsFactory(_recordData.Slice(_PlayerSkillsLocation!.Value.Min), _package) : default;
+        partial void PlayerSkillsCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial IPlayerSkillsGetter? GetPlayerSkillsCustom();
+        public IPlayerSkillsGetter? PlayerSkills => GetPlayerSkillsCustom();
         #endregion
         public IReadOnlyList<IFormLinkGetter<IHeadPartGetter>> HeadParts { get; private set; } = [];
         #region Hair
@@ -6021,17 +5639,17 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.DATA:
                 {
-                    _DATALocation = new((stream.Position - offset) + _package.MetaData.Constants.SubConstants.TypeAndLengthLength, finalPos - offset - 1);
-                    var subLen = _package.MetaData.Constants.SubrecordHeader(_recordData.Slice((stream.Position - offset))).ContentLength;
-                    if (subLen <= 0xB)
-                    {
-                        this.DATADataTypeState |= Npc.DATADataType.Break0;
-                    }
-                    return (int)Npc_FieldIndex.Unused4;
+                    return DataParseCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    _PlayerSkillsLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    PlayerSkillsCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)Npc_FieldIndex.PlayerSkills;
                 }
                 case RecordTypeInts.PNAM:

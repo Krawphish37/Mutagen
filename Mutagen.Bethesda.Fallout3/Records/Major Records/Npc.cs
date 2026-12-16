@@ -1,3 +1,11 @@
+using System.Buffers.Binary;
+using Mutagen.Bethesda.Fallout3.Internals;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Noggog;
+
 namespace Mutagen.Bethesda.Fallout3;
 
 public partial class Npc
@@ -61,5 +69,138 @@ public partial class Npc
         HollowMetal = 9,
         OrganicBug = 10,
         OrganicGlow = 11,
+    }
+}
+
+// DATA holds health and the seven attributes, 11 bytes. An older form has the skill block in front of them, 14
+// bytes (the skill values) or 28 (values, then offsets), and then has no DNAM. The game tells the two apart by
+// size alone (TESNPC::Load, case DATA: extra = size - 11; extra bytes are read into the skill block, then health
+// and the attributes), so the same is done here. Fallout3.esm has two such NPCs, FFER63Hunter and FFER07DeadGuy.
+// A record that is written afresh gets today's form: an 11-byte DATA and a DNAM.
+partial class NpcBinaryCreateTranslation
+{
+    internal const int StatsLength = 11;
+    internal const int SkillCount = 14;
+
+    /// <summary>The bytes of DATA that follow the old skill block: health, then the attributes</summary>
+    internal static ReadOnlySpan<byte> Stats(ReadOnlySpan<byte> data)
+    {
+        return data.Slice(Math.Max(0, data.Length - StatsLength));
+    }
+
+    /// <summary>The skill block in front of health in an old DATA; null when there is none</summary>
+    internal static PlayerSkills? OldSkills(ReadOnlySpan<byte> data)
+    {
+        var count = Math.Min(data.Length - StatsLength, SkillCount * 2);
+        if (count <= 0) return null;
+        var ret = new PlayerSkills();
+        for (int i = 0; i < count; i++)
+        {
+            if (i < SkillCount)
+            {
+                ret.SkillValues[(Skill)i] = data[i];
+            }
+            else
+            {
+                ret.SkillOffsets[(Skill)(i - SkillCount)] = data[i];
+            }
+        }
+        return ret;
+    }
+
+    internal static int Health(ReadOnlySpan<byte> stats) => stats.Length >= 4 ? BinaryPrimitives.ReadInt32LittleEndian(stats) : default;
+
+    internal static byte Attribute(ReadOnlySpan<byte> stats, int index) => stats.Length > 4 + index ? stats[4 + index] : default;
+
+    public static partial ParseResult FillBinaryDataParseCustom(MutagenFrame frame, INpcInternal item, PreviousParse lastParsed)
+    {
+        var sub = frame.ReadSubrecordHeader(RecordTypes.DATA);
+        var data = frame.ReadSpan(sub.ContentLength);
+        if (OldSkills(data) is { } skills)
+        {
+            item.PlayerSkills = skills;
+        }
+        var stats = Stats(data);
+        item.BaseHealth = Health(stats);
+        item.Strength = Attribute(stats, 0);
+        item.Perception = Attribute(stats, 1);
+        item.Endurance = Attribute(stats, 2);
+        item.Charisma = Attribute(stats, 3);
+        item.Intelligence = Attribute(stats, 4);
+        item.Agility = Attribute(stats, 5);
+        item.Luck = Attribute(stats, 6);
+        return (int)Npc_FieldIndex.Luck;
+    }
+
+    public static partial void FillBinaryPlayerSkillsCustom(MutagenFrame frame, INpcInternal item, PreviousParse lastParsed)
+    {
+        item.PlayerSkills = PlayerSkills.CreateFromBinary(frame: frame);
+    }
+}
+
+partial class NpcBinaryWriteTranslation
+{
+    public static partial void WriteBinaryDataParseCustom(MutagenWriter writer, INpcGetter item)
+    {
+        using var header = HeaderExport.Subrecord(writer, RecordTypes.DATA);
+        writer.Write(item.BaseHealth);
+        writer.Write(item.Strength);
+        writer.Write(item.Perception);
+        writer.Write(item.Endurance);
+        writer.Write(item.Charisma);
+        writer.Write(item.Intelligence);
+        writer.Write(item.Agility);
+        writer.Write(item.Luck);
+    }
+
+    public static partial void WriteBinaryPlayerSkillsCustom(MutagenWriter writer, INpcGetter item)
+    {
+        if (item.PlayerSkills is not { } skills) return;
+        ((PlayerSkillsBinaryWriteTranslation)((IBinaryItem)skills).BinaryWriteTranslator).Write(
+            item: skills,
+            writer: writer);
+    }
+}
+
+partial class NpcBinaryOverlay
+{
+    private int? _dataLocation;
+    private int? _playerSkillsLocation;
+    private IPlayerSkillsGetter? _oldSkills;
+
+    private ReadOnlySpan<byte> DataContent => _dataLocation.HasValue
+        ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _dataLocation.Value, _package.MetaData.Constants).Span
+        : default;
+
+    private ReadOnlySpan<byte> StatsContent => NpcBinaryCreateTranslation.Stats(DataContent);
+
+    public Int32 BaseHealth => NpcBinaryCreateTranslation.Health(StatsContent);
+    public Byte Strength => NpcBinaryCreateTranslation.Attribute(StatsContent, 0);
+    public Byte Perception => NpcBinaryCreateTranslation.Attribute(StatsContent, 1);
+    public Byte Endurance => NpcBinaryCreateTranslation.Attribute(StatsContent, 2);
+    public Byte Charisma => NpcBinaryCreateTranslation.Attribute(StatsContent, 3);
+    public Byte Intelligence => NpcBinaryCreateTranslation.Attribute(StatsContent, 4);
+    public Byte Agility => NpcBinaryCreateTranslation.Attribute(StatsContent, 5);
+    public Byte Luck => NpcBinaryCreateTranslation.Attribute(StatsContent, 6);
+
+    public partial ParseResult DataParseCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
+    {
+        _dataLocation = stream.Position - offset;
+        return (int)Npc_FieldIndex.Luck;
+    }
+
+    partial void PlayerSkillsCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        _playerSkillsLocation = stream.Position - offset;
+    }
+
+    public partial IPlayerSkillsGetter? GetPlayerSkillsCustom()
+    {
+        if (_playerSkillsLocation.HasValue)
+        {
+            return PlayerSkillsBinaryOverlay.PlayerSkillsFactory(_recordData.Slice(_playerSkillsLocation.Value), _package);
+        }
+        if (!_dataLocation.HasValue) return null;
+        return _oldSkills ??= NpcBinaryCreateTranslation.OldSkills(DataContent);
     }
 }

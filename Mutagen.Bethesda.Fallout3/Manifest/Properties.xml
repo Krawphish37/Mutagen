@@ -547,14 +547,17 @@
     <Property name="Flags" type="Condition.Flag" field="Enum" nullable="false" binary="NoGeneration" />
     <Step name="InitialParser" offset="0" length="1" />
     <Property name="Fluff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
-    <Property name="ComparisonValue" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Function" type="Condition.FunctionEnum" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="16" length="4" />
+    <Property name="ComparisonValue" type="Single" field="Float" nullable="false" binary="Custom" offset="4" reader="ComparisonValue" />
+    <Property name="ComparisonGlobal" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+    <Property name="Function" type="Condition.FunctionEnum" field="Enum" nullable="false" binary="Normal" />
+    <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Custom" reader="FirstParameter" />
+    <Property name="FirstParameterRecord" type="IFormLink&lt;IFallout3MajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+    <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Custom" reader="SecondParameter" />
+    <Property name="SecondParameterRecord" type="IFormLink&lt;IFallout3MajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
     <Break />
-    <Property name="RunOnType" type="Condition.RunOn" field="Enum" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="RunOnType" type="Condition.RunOn" field="Enum" nullable="false" binary="Normal" />
     <Break />
-    <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="24" length="4" />
+    <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" />
   </Object>
   <Object name="ConstructibleObject" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="COBJ">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="true" binary="Normal" subrecords="OBND" />
@@ -1816,19 +1819,16 @@
     <Property name="Packages" type="ExtendedList&lt;IFormLinkGetter&lt;IPackageGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="PKID" />
     <Property name="Animations" type="ExtendedList&lt;String&gt;" field="List" nullable="true" binary="Normal" subrecords="KFFZ" />
     <Property name="Class" type="IFormLink&lt;IClassGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="CNAM" />
-    <Property name="BaseHealth" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
-    <Property name="Strength" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="4" length="1" />
-    <Property name="Perception" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="5" length="1" />
-    <Property name="Endurance" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="6" length="1" />
-    <Property name="Charisma" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="7" length="1" />
-    <Property name="Intelligence" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="8" length="1" />
-    <Property name="Agility" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="9" length="1" />
-    <Property name="Luck" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="10" length="1" />
-    <Property name="Unused1" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="11" length="4" />
-    <Property name="Unused2" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="15" length="4" />
-    <Property name="Unused3" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="19" length="4" />
-    <Property name="Unused4" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="23" length="2" />
-    <Property name="PlayerSkills" type="PlayerSkills" field="Loqui" nullable="true" binary="Normal" subrecords="DNAM" />
+    <Step name="DataParse" subrecords="DATA" />
+    <Property name="BaseHealth" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
+    <Property name="Strength" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
+    <Property name="Perception" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
+    <Property name="Endurance" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
+    <Property name="Charisma" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
+    <Property name="Intelligence" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
+    <Property name="Agility" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
+    <Property name="Luck" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
+    <Property name="PlayerSkills" type="PlayerSkills" field="Loqui" nullable="true" binary="Custom" subrecords="DNAM" reader="PlayerSkills" />
     <Property name="HeadParts" type="ExtendedList&lt;IFormLinkGetter&lt;IHeadPartGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="PNAM" />
     <Property name="Hair" type="IFormLinkNullable&lt;IHairGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="HNAM" />
     <Property name="HairLength" type="Single" field="Float" nullable="true" binary="Normal" subrecords="LNAM" />
@@ -1842,7 +1842,6 @@
     <Property name="NAM5" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="NAM5" />
     <Property name="Height" type="Single" field="Float" nullable="false" binary="Normal" subrecords="NAM6" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" subrecords="NAM7" />
-    <Property name="DATADataTypeState" type="Npc.DATADataType" field="Enum" nullable="false" derived="DataType" from="DATA" />
     <Property name="MajorFlags" type="Npc.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="NpcAIData" objType="Subrecord" recordTypes="AIDT">

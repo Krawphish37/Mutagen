@@ -312,11 +312,14 @@
     <Property name="Flags" type="Condition.Flag" field="Enum" nullable="false" binary="NoGeneration" />
     <Step name="InitialParser" offset="0" length="1" />
     <Property name="Fluff" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="1" length="3" />
-    <Property name="ComparisonValue" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="Function" type="Function" field="Enum" nullable="false" binary="Normal" offset="8" length="4" />
-    <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
-    <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="16" length="4" />
-    <Property name="ThirdParameter" type="Int32" field="Int32" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="ComparisonValue" type="Single" field="Float" nullable="false" binary="Custom" offset="4" reader="ComparisonValue" />
+    <Property name="ComparisonGlobal" type="IFormLink&lt;IGlobalGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+    <Property name="Function" type="Function" field="Enum" nullable="false" binary="Normal" />
+    <Property name="FirstParameter" type="Int32" field="Int32" nullable="false" binary="Custom" reader="FirstParameter" />
+    <Property name="FirstParameterRecord" type="IFormLink&lt;IOblivionMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+    <Property name="SecondParameter" type="Int32" field="Int32" nullable="false" binary="Custom" reader="SecondParameter" />
+    <Property name="SecondParameterRecord" type="IFormLink&lt;IOblivionMajorRecordGetter&gt;" field="FormLink" nullable="false" binary="NoGeneration" />
+    <Property name="ThirdParameter" type="Int32" field="Int32" nullable="false" binary="Normal" />
   </Object>
   <Object name="Container" baseClass="OblivionMajorRecord" objType="Record" recordTypes="CONT">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="FULL" />

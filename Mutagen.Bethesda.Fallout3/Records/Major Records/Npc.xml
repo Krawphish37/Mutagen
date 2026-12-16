@@ -34,24 +34,16 @@
         <String />
       </List>
       <FormLink name="Class" recordType="CNAM" refName="Class" nullable="False" />
-      <Data recordType="DATA" nullable="False">
-        <Fields>
-          <Int32 name="BaseHealth" />
-          <UInt8 name="Strength" />
-          <UInt8 name="Perception" />
-          <UInt8 name="Endurance" />
-          <UInt8 name="Charisma" />
-          <UInt8 name="Intelligence" />
-          <UInt8 name="Agility" />
-          <UInt8 name="Luck" />
-          <Break />
-          <UInt32 name="Unused1" />
-          <UInt32 name="Unused2" />
-          <UInt32 name="Unused3" />
-          <UInt16 name="Unused4" />
-        </Fields>
-      </Data>
-      <RefDirect name="PlayerSkills" refName="PlayerSkills" />
+      <CustomLogic name="DataParse" recordType="DATA" />
+      <Int32 name="BaseHealth" binary="NoGeneration" />
+      <UInt8 name="Strength" binary="NoGeneration" />
+      <UInt8 name="Perception" binary="NoGeneration" />
+      <UInt8 name="Endurance" binary="NoGeneration" />
+      <UInt8 name="Charisma" binary="NoGeneration" />
+      <UInt8 name="Intelligence" binary="NoGeneration" />
+      <UInt8 name="Agility" binary="NoGeneration" />
+      <UInt8 name="Luck" binary="NoGeneration" />
+      <RefDirect name="PlayerSkills" refName="PlayerSkills" binary="Custom" />
       <List name="HeadParts">
         <FormLink recordType="PNAM" refName="HeadPart" />
       </List>

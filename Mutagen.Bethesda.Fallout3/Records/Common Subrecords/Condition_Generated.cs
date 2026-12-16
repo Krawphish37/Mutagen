@@ -75,14 +75,44 @@ namespace Mutagen.Bethesda.Fallout3
         #region ComparisonValue
         public Single ComparisonValue { get; set; } = default(Single);
         #endregion
+        #region ComparisonGlobal
+        private readonly IFormLink<IGlobalGetter> _ComparisonGlobal = new FormLink<IGlobalGetter>();
+        public IFormLink<IGlobalGetter> ComparisonGlobal
+        {
+            get => _ComparisonGlobal;
+            set => _ComparisonGlobal.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IGlobalGetter> IConditionGetter.ComparisonGlobal => this.ComparisonGlobal;
+        #endregion
         #region Function
         public Condition.FunctionEnum Function { get; set; } = default(Condition.FunctionEnum);
         #endregion
         #region FirstParameter
         public Int32 FirstParameter { get; set; } = default(Int32);
         #endregion
+        #region FirstParameterRecord
+        private readonly IFormLink<IFallout3MajorRecordGetter> _FirstParameterRecord = new FormLink<IFallout3MajorRecordGetter>();
+        public IFormLink<IFallout3MajorRecordGetter> FirstParameterRecord
+        {
+            get => _FirstParameterRecord;
+            set => _FirstParameterRecord.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IFallout3MajorRecordGetter> IConditionGetter.FirstParameterRecord => this.FirstParameterRecord;
+        #endregion
         #region SecondParameter
         public Int32 SecondParameter { get; set; } = default(Int32);
+        #endregion
+        #region SecondParameterRecord
+        private readonly IFormLink<IFallout3MajorRecordGetter> _SecondParameterRecord = new FormLink<IFallout3MajorRecordGetter>();
+        public IFormLink<IFallout3MajorRecordGetter> SecondParameterRecord
+        {
+            get => _SecondParameterRecord;
+            set => _SecondParameterRecord.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IFallout3MajorRecordGetter> IConditionGetter.SecondParameterRecord => this.SecondParameterRecord;
         #endregion
         #region RunOnType
         public Condition.RunOn RunOnType { get; set; } = default(Condition.RunOn);
@@ -141,9 +171,12 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Flags = initialValue;
                 this.Fluff = initialValue;
                 this.ComparisonValue = initialValue;
+                this.ComparisonGlobal = initialValue;
                 this.Function = initialValue;
                 this.FirstParameter = initialValue;
+                this.FirstParameterRecord = initialValue;
                 this.SecondParameter = initialValue;
+                this.SecondParameterRecord = initialValue;
                 this.RunOnType = initialValue;
                 this.Reference = initialValue;
             }
@@ -154,9 +187,12 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem Flags,
                 TItem Fluff,
                 TItem ComparisonValue,
+                TItem ComparisonGlobal,
                 TItem Function,
                 TItem FirstParameter,
+                TItem FirstParameterRecord,
                 TItem SecondParameter,
+                TItem SecondParameterRecord,
                 TItem RunOnType,
                 TItem Reference)
             {
@@ -165,9 +201,12 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Flags = Flags;
                 this.Fluff = Fluff;
                 this.ComparisonValue = ComparisonValue;
+                this.ComparisonGlobal = ComparisonGlobal;
                 this.Function = Function;
                 this.FirstParameter = FirstParameter;
+                this.FirstParameterRecord = FirstParameterRecord;
                 this.SecondParameter = SecondParameter;
+                this.SecondParameterRecord = SecondParameterRecord;
                 this.RunOnType = RunOnType;
                 this.Reference = Reference;
             }
@@ -186,9 +225,12 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem Flags;
             public TItem Fluff;
             public TItem ComparisonValue;
+            public TItem ComparisonGlobal;
             public TItem Function;
             public TItem FirstParameter;
+            public TItem FirstParameterRecord;
             public TItem SecondParameter;
+            public TItem SecondParameterRecord;
             public TItem RunOnType;
             public TItem Reference;
             #endregion
@@ -208,9 +250,12 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Fluff, rhs.Fluff)) return false;
                 if (!object.Equals(this.ComparisonValue, rhs.ComparisonValue)) return false;
+                if (!object.Equals(this.ComparisonGlobal, rhs.ComparisonGlobal)) return false;
                 if (!object.Equals(this.Function, rhs.Function)) return false;
                 if (!object.Equals(this.FirstParameter, rhs.FirstParameter)) return false;
+                if (!object.Equals(this.FirstParameterRecord, rhs.FirstParameterRecord)) return false;
                 if (!object.Equals(this.SecondParameter, rhs.SecondParameter)) return false;
+                if (!object.Equals(this.SecondParameterRecord, rhs.SecondParameterRecord)) return false;
                 if (!object.Equals(this.RunOnType, rhs.RunOnType)) return false;
                 if (!object.Equals(this.Reference, rhs.Reference)) return false;
                 return true;
@@ -223,9 +268,12 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.Flags);
                 hash.Add(this.Fluff);
                 hash.Add(this.ComparisonValue);
+                hash.Add(this.ComparisonGlobal);
                 hash.Add(this.Function);
                 hash.Add(this.FirstParameter);
+                hash.Add(this.FirstParameterRecord);
                 hash.Add(this.SecondParameter);
+                hash.Add(this.SecondParameterRecord);
                 hash.Add(this.RunOnType);
                 hash.Add(this.Reference);
                 return hash.ToHashCode();
@@ -241,9 +289,12 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Fluff)) return false;
                 if (!eval(this.ComparisonValue)) return false;
+                if (!eval(this.ComparisonGlobal)) return false;
                 if (!eval(this.Function)) return false;
                 if (!eval(this.FirstParameter)) return false;
+                if (!eval(this.FirstParameterRecord)) return false;
                 if (!eval(this.SecondParameter)) return false;
+                if (!eval(this.SecondParameterRecord)) return false;
                 if (!eval(this.RunOnType)) return false;
                 if (!eval(this.Reference)) return false;
                 return true;
@@ -258,9 +309,12 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.Flags)) return true;
                 if (eval(this.Fluff)) return true;
                 if (eval(this.ComparisonValue)) return true;
+                if (eval(this.ComparisonGlobal)) return true;
                 if (eval(this.Function)) return true;
                 if (eval(this.FirstParameter)) return true;
+                if (eval(this.FirstParameterRecord)) return true;
                 if (eval(this.SecondParameter)) return true;
+                if (eval(this.SecondParameterRecord)) return true;
                 if (eval(this.RunOnType)) return true;
                 if (eval(this.Reference)) return true;
                 return false;
@@ -282,9 +336,12 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.Flags = eval(this.Flags);
                 obj.Fluff = eval(this.Fluff);
                 obj.ComparisonValue = eval(this.ComparisonValue);
+                obj.ComparisonGlobal = eval(this.ComparisonGlobal);
                 obj.Function = eval(this.Function);
                 obj.FirstParameter = eval(this.FirstParameter);
+                obj.FirstParameterRecord = eval(this.FirstParameterRecord);
                 obj.SecondParameter = eval(this.SecondParameter);
+                obj.SecondParameterRecord = eval(this.SecondParameterRecord);
                 obj.RunOnType = eval(this.RunOnType);
                 obj.Reference = eval(this.Reference);
             }
@@ -325,6 +382,10 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(ComparisonValue, "ComparisonValue");
                     }
+                    if (printMask?.ComparisonGlobal ?? true)
+                    {
+                        sb.AppendItem(ComparisonGlobal, "ComparisonGlobal");
+                    }
                     if (printMask?.Function ?? true)
                     {
                         sb.AppendItem(Function, "Function");
@@ -333,9 +394,17 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(FirstParameter, "FirstParameter");
                     }
+                    if (printMask?.FirstParameterRecord ?? true)
+                    {
+                        sb.AppendItem(FirstParameterRecord, "FirstParameterRecord");
+                    }
                     if (printMask?.SecondParameter ?? true)
                     {
                         sb.AppendItem(SecondParameter, "SecondParameter");
+                    }
+                    if (printMask?.SecondParameterRecord ?? true)
+                    {
+                        sb.AppendItem(SecondParameterRecord, "SecondParameterRecord");
                     }
                     if (printMask?.RunOnType ?? true)
                     {
@@ -374,9 +443,12 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? Flags;
             public Exception? Fluff;
             public Exception? ComparisonValue;
+            public Exception? ComparisonGlobal;
             public Exception? Function;
             public Exception? FirstParameter;
+            public Exception? FirstParameterRecord;
             public Exception? SecondParameter;
+            public Exception? SecondParameterRecord;
             public Exception? RunOnType;
             public Exception? Reference;
             #endregion
@@ -397,12 +469,18 @@ namespace Mutagen.Bethesda.Fallout3
                         return Fluff;
                     case Condition_FieldIndex.ComparisonValue:
                         return ComparisonValue;
+                    case Condition_FieldIndex.ComparisonGlobal:
+                        return ComparisonGlobal;
                     case Condition_FieldIndex.Function:
                         return Function;
                     case Condition_FieldIndex.FirstParameter:
                         return FirstParameter;
+                    case Condition_FieldIndex.FirstParameterRecord:
+                        return FirstParameterRecord;
                     case Condition_FieldIndex.SecondParameter:
                         return SecondParameter;
+                    case Condition_FieldIndex.SecondParameterRecord:
+                        return SecondParameterRecord;
                     case Condition_FieldIndex.RunOnType:
                         return RunOnType;
                     case Condition_FieldIndex.Reference:
@@ -432,14 +510,23 @@ namespace Mutagen.Bethesda.Fallout3
                     case Condition_FieldIndex.ComparisonValue:
                         this.ComparisonValue = ex;
                         break;
+                    case Condition_FieldIndex.ComparisonGlobal:
+                        this.ComparisonGlobal = ex;
+                        break;
                     case Condition_FieldIndex.Function:
                         this.Function = ex;
                         break;
                     case Condition_FieldIndex.FirstParameter:
                         this.FirstParameter = ex;
                         break;
+                    case Condition_FieldIndex.FirstParameterRecord:
+                        this.FirstParameterRecord = ex;
+                        break;
                     case Condition_FieldIndex.SecondParameter:
                         this.SecondParameter = ex;
+                        break;
+                    case Condition_FieldIndex.SecondParameterRecord:
+                        this.SecondParameterRecord = ex;
                         break;
                     case Condition_FieldIndex.RunOnType:
                         this.RunOnType = ex;
@@ -472,14 +559,23 @@ namespace Mutagen.Bethesda.Fallout3
                     case Condition_FieldIndex.ComparisonValue:
                         this.ComparisonValue = (Exception?)obj;
                         break;
+                    case Condition_FieldIndex.ComparisonGlobal:
+                        this.ComparisonGlobal = (Exception?)obj;
+                        break;
                     case Condition_FieldIndex.Function:
                         this.Function = (Exception?)obj;
                         break;
                     case Condition_FieldIndex.FirstParameter:
                         this.FirstParameter = (Exception?)obj;
                         break;
+                    case Condition_FieldIndex.FirstParameterRecord:
+                        this.FirstParameterRecord = (Exception?)obj;
+                        break;
                     case Condition_FieldIndex.SecondParameter:
                         this.SecondParameter = (Exception?)obj;
+                        break;
+                    case Condition_FieldIndex.SecondParameterRecord:
+                        this.SecondParameterRecord = (Exception?)obj;
                         break;
                     case Condition_FieldIndex.RunOnType:
                         this.RunOnType = (Exception?)obj;
@@ -500,9 +596,12 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Flags != null) return true;
                 if (Fluff != null) return true;
                 if (ComparisonValue != null) return true;
+                if (ComparisonGlobal != null) return true;
                 if (Function != null) return true;
                 if (FirstParameter != null) return true;
+                if (FirstParameterRecord != null) return true;
                 if (SecondParameter != null) return true;
+                if (SecondParameterRecord != null) return true;
                 if (RunOnType != null) return true;
                 if (Reference != null) return true;
                 return false;
@@ -546,13 +645,22 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(ComparisonValue, "ComparisonValue");
                 }
                 {
+                    sb.AppendItem(ComparisonGlobal, "ComparisonGlobal");
+                }
+                {
                     sb.AppendItem(Function, "Function");
                 }
                 {
                     sb.AppendItem(FirstParameter, "FirstParameter");
                 }
                 {
+                    sb.AppendItem(FirstParameterRecord, "FirstParameterRecord");
+                }
+                {
                     sb.AppendItem(SecondParameter, "SecondParameter");
+                }
+                {
+                    sb.AppendItem(SecondParameterRecord, "SecondParameterRecord");
                 }
                 {
                     sb.AppendItem(RunOnType, "RunOnType");
@@ -573,9 +681,12 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Fluff = this.Fluff.Combine(rhs.Fluff);
                 ret.ComparisonValue = this.ComparisonValue.Combine(rhs.ComparisonValue);
+                ret.ComparisonGlobal = this.ComparisonGlobal.Combine(rhs.ComparisonGlobal);
                 ret.Function = this.Function.Combine(rhs.Function);
                 ret.FirstParameter = this.FirstParameter.Combine(rhs.FirstParameter);
+                ret.FirstParameterRecord = this.FirstParameterRecord.Combine(rhs.FirstParameterRecord);
                 ret.SecondParameter = this.SecondParameter.Combine(rhs.SecondParameter);
+                ret.SecondParameterRecord = this.SecondParameterRecord.Combine(rhs.SecondParameterRecord);
                 ret.RunOnType = this.RunOnType.Combine(rhs.RunOnType);
                 ret.Reference = this.Reference.Combine(rhs.Reference);
                 return ret;
@@ -606,9 +717,12 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Flags;
             public bool Fluff;
             public bool ComparisonValue;
+            public bool ComparisonGlobal;
             public bool Function;
             public bool FirstParameter;
+            public bool FirstParameterRecord;
             public bool SecondParameter;
+            public bool SecondParameterRecord;
             public bool RunOnType;
             public bool Reference;
             #endregion
@@ -625,9 +739,12 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Flags = defaultOn;
                 this.Fluff = defaultOn;
                 this.ComparisonValue = defaultOn;
+                this.ComparisonGlobal = defaultOn;
                 this.Function = defaultOn;
                 this.FirstParameter = defaultOn;
+                this.FirstParameterRecord = defaultOn;
                 this.SecondParameter = defaultOn;
+                this.SecondParameterRecord = defaultOn;
                 this.RunOnType = defaultOn;
                 this.Reference = defaultOn;
             }
@@ -650,9 +767,12 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Flags, null));
                 ret.Add((Fluff, null));
                 ret.Add((ComparisonValue, null));
+                ret.Add((ComparisonGlobal, null));
                 ret.Add((Function, null));
                 ret.Add((FirstParameter, null));
+                ret.Add((FirstParameterRecord, null));
                 ret.Add((SecondParameter, null));
+                ret.Add((SecondParameterRecord, null));
                 ret.Add((RunOnType, null));
                 ret.Add((Reference, null));
             }
@@ -744,9 +864,12 @@ namespace Mutagen.Bethesda.Fallout3
         new Condition.Flag Flags { get; set; }
         new MemorySlice<Byte> Fluff { get; set; }
         new Single ComparisonValue { get; set; }
+        new IFormLink<IGlobalGetter> ComparisonGlobal { get; set; }
         new Condition.FunctionEnum Function { get; set; }
         new Int32 FirstParameter { get; set; }
+        new IFormLink<IFallout3MajorRecordGetter> FirstParameterRecord { get; set; }
         new Int32 SecondParameter { get; set; }
+        new IFormLink<IFallout3MajorRecordGetter> SecondParameterRecord { get; set; }
         new Condition.RunOn RunOnType { get; set; }
         new IFormLink<IPlacedGetter> Reference { get; set; }
     }
@@ -769,9 +892,12 @@ namespace Mutagen.Bethesda.Fallout3
         Condition.Flag Flags { get; }
         ReadOnlyMemorySlice<Byte> Fluff { get; }
         Single ComparisonValue { get; }
+        IFormLinkGetter<IGlobalGetter> ComparisonGlobal { get; }
         Condition.FunctionEnum Function { get; }
         Int32 FirstParameter { get; }
+        IFormLinkGetter<IFallout3MajorRecordGetter> FirstParameterRecord { get; }
         Int32 SecondParameter { get; }
+        IFormLinkGetter<IFallout3MajorRecordGetter> SecondParameterRecord { get; }
         Condition.RunOn RunOnType { get; }
         IFormLinkGetter<IPlacedGetter> Reference { get; }
 
@@ -948,11 +1074,14 @@ namespace Mutagen.Bethesda.Fallout3
         Flags = 2,
         Fluff = 3,
         ComparisonValue = 4,
-        Function = 5,
-        FirstParameter = 6,
-        SecondParameter = 7,
-        RunOnType = 8,
-        Reference = 9,
+        ComparisonGlobal = 5,
+        Function = 6,
+        FirstParameter = 7,
+        FirstParameterRecord = 8,
+        SecondParameter = 9,
+        SecondParameterRecord = 10,
+        RunOnType = 11,
+        Reference = 12,
     }
     #endregion
 
@@ -963,9 +1092,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 10;
+        public const ushort AdditionalFieldCount = 13;
 
-        public const ushort FieldCount = 10;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(Condition.Mask<>);
 
@@ -1043,9 +1172,12 @@ namespace Mutagen.Bethesda.Fallout3
             item.Flags = default(Condition.Flag);
             item.Fluff = new byte[3];
             item.ComparisonValue = default(Single);
+            item.ComparisonGlobal.Clear();
             item.Function = default(Condition.FunctionEnum);
             item.FirstParameter = default(Int32);
+            item.FirstParameterRecord.Clear();
             item.SecondParameter = default(Int32);
+            item.SecondParameterRecord.Clear();
             item.RunOnType = default(Condition.RunOn);
             item.Reference.Clear();
         }
@@ -1053,6 +1185,11 @@ namespace Mutagen.Bethesda.Fallout3
         #region Mutagen
         public void RemapLinks(ICondition obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.ComparisonGlobal.Relink(mapping);
+            obj.FirstParameterRecord.Relink(mapping);
+            obj.SecondParameterRecord.Relink(mapping);
+            if (obj.Versioning.HasFlag(Condition.VersioningBreaks.Break0)) return;
+            if (obj.Versioning.HasFlag(Condition.VersioningBreaks.Break1)) return;
             obj.Reference.Relink(mapping);
         }
         
@@ -1107,9 +1244,12 @@ namespace Mutagen.Bethesda.Fallout3
             ret.Flags = item.Flags == rhs.Flags;
             ret.Fluff = MemoryExtensions.SequenceEqual(item.Fluff.Span, rhs.Fluff.Span);
             ret.ComparisonValue = item.ComparisonValue.EqualsWithin(rhs.ComparisonValue);
+            ret.ComparisonGlobal = item.ComparisonGlobal.Equals(rhs.ComparisonGlobal);
             ret.Function = item.Function == rhs.Function;
             ret.FirstParameter = item.FirstParameter == rhs.FirstParameter;
+            ret.FirstParameterRecord = item.FirstParameterRecord.Equals(rhs.FirstParameterRecord);
             ret.SecondParameter = item.SecondParameter == rhs.SecondParameter;
+            ret.SecondParameterRecord = item.SecondParameterRecord.Equals(rhs.SecondParameterRecord);
             ret.RunOnType = item.RunOnType == rhs.RunOnType;
             ret.Reference = item.Reference.Equals(rhs.Reference);
         }
@@ -1176,6 +1316,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.ComparisonValue, "ComparisonValue");
             }
+            if (printMask?.ComparisonGlobal ?? true)
+            {
+                sb.AppendItem(item.ComparisonGlobal.FormKey, "ComparisonGlobal");
+            }
             if (printMask?.Function ?? true)
             {
                 sb.AppendItem(item.Function, "Function");
@@ -1184,9 +1328,17 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.FirstParameter, "FirstParameter");
             }
+            if (printMask?.FirstParameterRecord ?? true)
+            {
+                sb.AppendItem(item.FirstParameterRecord.FormKey, "FirstParameterRecord");
+            }
             if (printMask?.SecondParameter ?? true)
             {
                 sb.AppendItem(item.SecondParameter, "SecondParameter");
+            }
+            if (printMask?.SecondParameterRecord ?? true)
+            {
+                sb.AppendItem(item.SecondParameterRecord.FormKey, "SecondParameterRecord");
             }
             if (printMask?.RunOnType ?? true)
             {
@@ -1225,6 +1377,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (!lhs.ComparisonValue.EqualsWithin(rhs.ComparisonValue)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.ComparisonGlobal) ?? true))
+            {
+                if (!lhs.ComparisonGlobal.Equals(rhs.ComparisonGlobal)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.Function) ?? true))
             {
                 if (lhs.Function != rhs.Function) return false;
@@ -1233,9 +1389,17 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.FirstParameter != rhs.FirstParameter) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.FirstParameterRecord) ?? true))
+            {
+                if (!lhs.FirstParameterRecord.Equals(rhs.FirstParameterRecord)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.SecondParameter) ?? true))
             {
                 if (lhs.SecondParameter != rhs.SecondParameter) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.SecondParameterRecord) ?? true))
+            {
+                if (!lhs.SecondParameterRecord.Equals(rhs.SecondParameterRecord)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Condition_FieldIndex.RunOnType) ?? true))
             {
@@ -1256,9 +1420,12 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Flags);
             hash.AddBytes(item.Fluff);
             hash.Add(item.ComparisonValue);
+            hash.Add(item.ComparisonGlobal);
             hash.Add(item.Function);
             hash.Add(item.FirstParameter);
+            hash.Add(item.FirstParameterRecord);
             hash.Add(item.SecondParameter);
+            hash.Add(item.SecondParameterRecord);
             hash.Add(item.RunOnType);
             hash.Add(item.Reference);
             return hash.ToHashCode();
@@ -1275,6 +1442,11 @@ namespace Mutagen.Bethesda.Fallout3
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IConditionGetter obj, bool iterateNestedRecords = true)
         {
+            yield return FormLinkInformation.Factory(obj.ComparisonGlobal);
+            yield return FormLinkInformation.Factory(obj.FirstParameterRecord);
+            yield return FormLinkInformation.Factory(obj.SecondParameterRecord);
+            if (obj.Versioning.HasFlag(Condition.VersioningBreaks.Break0)) yield break;
+            if (obj.Versioning.HasFlag(Condition.VersioningBreaks.Break1)) yield break;
             yield return FormLinkInformation.Factory(obj.Reference);
             yield break;
         }
@@ -1314,6 +1486,10 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.ComparisonValue = rhs.ComparisonValue;
             }
+            if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.ComparisonGlobal) ?? true))
+            {
+                item.ComparisonGlobal.SetTo(rhs.ComparisonGlobal.FormKey);
+            }
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.Function) ?? true))
             {
                 item.Function = rhs.Function;
@@ -1322,9 +1498,17 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.FirstParameter = rhs.FirstParameter;
             }
+            if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.FirstParameterRecord) ?? true))
+            {
+                item.FirstParameterRecord.SetTo(rhs.FirstParameterRecord.FormKey);
+            }
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.SecondParameter) ?? true))
             {
                 item.SecondParameter = rhs.SecondParameter;
+            }
+            if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.SecondParameterRecord) ?? true))
+            {
+                item.SecondParameterRecord.SetTo(rhs.SecondParameterRecord.FormKey);
             }
             if (rhs.Versioning.HasFlag(Condition.VersioningBreaks.Break0)) return;
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.RunOnType) ?? true))
@@ -1466,15 +1650,19 @@ namespace Mutagen.Bethesda.Fallout3
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Fluff);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            ConditionBinaryWriteTranslation.WriteBinaryComparisonValue(
                 writer: writer,
-                item: item.ComparisonValue);
+                item: item);
             EnumBinaryTranslation<Condition.FunctionEnum, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Function,
                 length: 4);
-            writer.Write(item.FirstParameter);
-            writer.Write(item.SecondParameter);
+            ConditionBinaryWriteTranslation.WriteBinaryFirstParameter(
+                writer: writer,
+                item: item);
+            ConditionBinaryWriteTranslation.WriteBinarySecondParameter(
+                writer: writer,
+                item: item);
             if (!item.Versioning.HasFlag(Condition.VersioningBreaks.Break0))
             {
                 EnumBinaryTranslation<Condition.RunOn, MutagenFrame, MutagenWriter>.Instance.Write(
@@ -1499,6 +1687,45 @@ namespace Mutagen.Bethesda.Fallout3
             IConditionGetter item)
         {
             WriteBinaryInitialParserCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryComparisonValueCustom(
+            MutagenWriter writer,
+            IConditionGetter item);
+
+        public static void WriteBinaryComparisonValue(
+            MutagenWriter writer,
+            IConditionGetter item)
+        {
+            WriteBinaryComparisonValueCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFirstParameterCustom(
+            MutagenWriter writer,
+            IConditionGetter item);
+
+        public static void WriteBinaryFirstParameter(
+            MutagenWriter writer,
+            IConditionGetter item)
+        {
+            WriteBinaryFirstParameterCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinarySecondParameterCustom(
+            MutagenWriter writer,
+            IConditionGetter item);
+
+        public static void WriteBinarySecondParameter(
+            MutagenWriter writer,
+            IConditionGetter item)
+        {
+            WriteBinarySecondParameterCustom(
                 writer: writer,
                 item: item);
         }
@@ -1549,19 +1776,25 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Fluff");
             item.Fluff = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ComparisonValue");
-            item.ComparisonValue = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ComparisonValue");
+            ConditionBinaryCreateTranslation.FillBinaryComparisonValueCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Function");
             item.Function = EnumBinaryTranslation<Condition.FunctionEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FirstParameter");
-            item.FirstParameter = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "FirstParameter");
+            ConditionBinaryCreateTranslation.FillBinaryFirstParameterCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SecondParameter");
-            item.SecondParameter = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "SecondParameter");
+            ConditionBinaryCreateTranslation.FillBinarySecondParameterCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
@@ -1584,6 +1817,18 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public static partial void FillBinaryInitialParserCustom(
+            MutagenFrame frame,
+            ICondition item);
+
+        public static partial void FillBinaryComparisonValueCustom(
+            MutagenFrame frame,
+            ICondition item);
+
+        public static partial void FillBinaryFirstParameterCustom(
+            MutagenFrame frame,
+            ICondition item);
+
+        public static partial void FillBinarySecondParameterCustom(
             MutagenFrame frame,
             ICondition item);
 
@@ -1658,12 +1903,23 @@ namespace Mutagen.Bethesda.Fallout3
             int offset);
         #endregion
         public ReadOnlyMemorySlice<Byte> Fluff => _structData.Span.Slice(0x1, 0x3).ToArray();
-        public Single ComparisonValue => _structData.Slice(0x4, 0x4).Float();
-        public Condition.FunctionEnum Function => (Condition.FunctionEnum)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
-        public Int32 FirstParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
-        public Int32 SecondParameter => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x10, 0x4));
-        public Condition.RunOn RunOnType => _structData.Span.Length <= 0x14 ? default(Condition.RunOn) : (Condition.RunOn)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x14, 0x4));
-        public IFormLinkGetter<IPlacedGetter> Reference => _structData.Length <= 0x18 ? FormLink<IPlacedGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x18, 0x4));
+        #region ComparisonValue
+        public partial Single GetComparisonValueCustom(int location);
+        public Single ComparisonValue => GetComparisonValueCustom(location: 0x4);
+        protected int ComparisonValueEndingPos;
+        partial void CustomComparisonValueEndPos();
+        #endregion
+        public Condition.FunctionEnum Function => (Condition.FunctionEnum)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ComparisonValueEndingPos, 0x4));
+        #region FirstParameter
+        public partial Int32 GetFirstParameterCustom(int location);
+        public Int32 FirstParameter => GetFirstParameterCustom(location: ComparisonValueEndingPos + 0x4);
+        #endregion
+        #region SecondParameter
+        public partial Int32 GetSecondParameterCustom(int location);
+        public Int32 SecondParameter => GetSecondParameterCustom(location: ComparisonValueEndingPos + 0x8);
+        #endregion
+        public Condition.RunOn RunOnType => _structData.Span.Length <= ComparisonValueEndingPos + 0xC ? default(Condition.RunOn) : (Condition.RunOn)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(ComparisonValueEndingPos + 0xC, 0x4));
+        public IFormLinkGetter<IPlacedGetter> Reference => _structData.Length <= ComparisonValueEndingPos + 0x10 ? FormLink<IPlacedGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(ComparisonValueEndingPos + 0x10, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1689,17 +1945,17 @@ namespace Mutagen.Bethesda.Fallout3
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x1C,
                 memoryPair: out var memoryPair,
-                offset: out var offset);
+                offset: out var offset,
+                finalPos: out var finalPos);
             var ret = new ConditionBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            if (ret._structData.Length <= 0x14)
+            if (ret._structData.Length <= ret.ComparisonValueEndingPos + 0xC)
             {
                 ret.Versioning |= Condition.VersioningBreaks.Break0;
             }
-            if (ret._structData.Length <= 0x18)
+            if (ret._structData.Length <= ret.ComparisonValueEndingPos + 0x10)
             {
                 ret.Versioning |= Condition.VersioningBreaks.Break1;
             }

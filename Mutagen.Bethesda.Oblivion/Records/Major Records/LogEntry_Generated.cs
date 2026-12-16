@@ -909,6 +909,7 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public void RemapLinks(ILogEntry obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.Conditions.RemapLinks(mapping);
             obj.ResultScript?.RemapLinks(mapping);
         }
         
@@ -1103,6 +1104,10 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ILogEntryGetter obj, bool iterateNestedRecords = true)
         {
+            foreach (var item in obj.Conditions.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
+            {
+                yield return FormLinkInformation.Factory(item);
+            }
             if (obj.ResultScript is IFormLinkContainerGetter ResultScriptlinkCont)
             {
                 foreach (var item in ResultScriptlinkCont.EnumerateFormLinks(iterateNestedRecords))
